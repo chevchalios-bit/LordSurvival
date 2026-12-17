@@ -142314,6 +142314,2156 @@
     "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
    ],
    "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.641,
+    2.005,
+    0.618
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.37,
+    2.005,
+    0.344
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.365,
+    2.005,
+    0.399
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.379,
+    2.005,
+    0.344
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.385,
+    1.995,
+    0.355
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.641,
+    2.005,
+    0.618
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.65,
+    2.005,
+    0.703
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.686,
+    2.005,
+    0.61
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.675,
+    1.995,
+    0.668
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.971,
+    2.005,
+    0.971
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    1.005
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.99,
+    2.005,
+    0.971
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ecke_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.995,
+    1.005
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.73,
+    1.99,
+    0.73
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.292
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.198
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.994,
+    0.495
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.289
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.179
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.995,
+    0.428
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.194
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.25
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ]
+  },
+  "ls_block_zaun_industrie_2m_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_ende_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.995,
+    0.517
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.98,
+    0.32
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.298
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.181
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.993,
+    0.502
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.286
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.992,
+    0.508
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.249
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.005,
+    0.17
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_2m_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_2m_gerade_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.995,
+    0.471
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "2m",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.879,
+    1.929,
+    0.879
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.48,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.481,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.48,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.481,
+    1.929,
+    0.484
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.879,
+    1.929,
+    0.879
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.879,
+    1.929,
+    0.879
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.879,
+    1.929,
+    0.879
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.88,
+    1.929,
+    0.88
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    1.005
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    1.005
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    1.005
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ecke_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    1.005
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    0.82,
+    1.95,
+    0.82
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.861,
+    0.792
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.868,
+    0.615
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.484
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_ende_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    1.859,
+    0.798
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": false,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.882,
+    0.72
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.489
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.88,
+    0.615
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.484
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.929,
+    0.48
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ]
+  },
+  "ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_industrie_alt/ls_block_zaun_industrie_stacheldraht_gerade_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.877,
+    0.735
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sd",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_pfosten/R7_Zink, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Warnschild eigen"
+   ],
+   "alt_masse_m": [
+    1.0,
+    1.95,
+    0.45
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
   }
  }
 }
