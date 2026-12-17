@@ -105,6 +105,9 @@ public static class GameRules
     /// <summary>Hat der Spieler diesen Schlüssel geändert? (Nur dann überschreibt er z. B. blutmond.json.)</summary>
     public static bool IsSet(string key) => _values.ContainsKey(key);
 
+    /// <summary>Einstellung tod_verlust als Text (nichts / Gürtel / Rucksack / alles / alles löschen).</summary>
+    public static string DeathLossMode() { var d = Find("tod_verlust"); int i = (int)Get("tod_verlust"); return d.Options[Math.Clamp(i, 0, d.Options.Length - 1)]; }
+
     private static void Recalc()
     {
         ZombieSpeedDay = Get("zombie_tempo_tag") / 100f;

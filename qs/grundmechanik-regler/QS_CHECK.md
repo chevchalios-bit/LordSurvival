@@ -10,6 +10,8 @@
 
 **M (Messung/Test):** Test `Regel G5` (GameDesignTest): Standardwerte ändern nichts (10 Schaden → 90, Verlust 0, Wiedereinstieg 60); 200 % Schaden → 80, Infektion ×3, Wiedereinstieg 100, 10 % Malus −1000 von 10000, Stufe bleibt. `SettingsValid` prüft die neue Liste eingebauter Schlüssel. GameDesignTest 45/45 grün (Cloud, `LS_TEST=GameDesignTest`). Volle Suite und Rauchtest: NICHT gelaufen, vor Merge nötig (Spiel-Thread).
 
+**Nachtrag 17.12.:** `tod_verlust` verdrahtet (nichts / alles / alles löschen; Gürtel und Rucksack wirken wie alles, bis es Gürtelgruppen gibt), Standard „alles“ = bisheriges Verhalten; im Test G5 mitgeprüft.
+
 **P (Leistung):** Nur statische Float-Felder und je ein Multiplikator in Tick/Damage; keine Belegung, kein neuer Pfad je Bild. Messung vorher/nachher nicht nötig (kein Rendern, kein neues Objekt); Release-Messung im nächsten PC-Tageslauf.
 
 **V (Vergleich Vorbild):** 7DtD DeathPenalty / DifficultyOptions, UL Infektion. Standardwerte = bisheriges Verhalten (Spielstände und Welt-Hashes unberührt, kein Weltgenerator geändert).

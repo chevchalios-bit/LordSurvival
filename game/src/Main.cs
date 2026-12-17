@@ -2665,9 +2665,10 @@ public partial class Main : Node3D
         _player.ResetMotion();
         _xpLost = _xp.DeathPenalty(GameRules.Get("tod_erfahrungsmalus"));   // Master 02 Tod: Erfahrungsmalus (Einstellung, Standard 0 %)
         // Rucksack mit Inventar an der Todesstelle (Kapitel 02 "Tod"); frühere Rucksäcke bleiben bestehen
-        if (_player.Inv.Items.Count > 0)
+        string lossMode = GameRules.DeathLossMode();   // Einstellung tod_verlust: nichts / alles / alles löschen (Gürtel/Rucksack wirken wie „alles“, bis es Gürtelgruppen gibt)
+        if (_player.Inv.Items.Count > 0 && lossMode != "nichts")
         {
-            PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
+            if (lossMode != "alles löschen") PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
             _player.Inv.Items.Clear(); _player.Inv.Inst.Clear();
         }
         // Code-QS 8.12. P2-1: Tod sofort sichern (leerer Rucksack, Rucksack an der Todesstelle, Figur tot → beim Laden Wiedereinstieg),

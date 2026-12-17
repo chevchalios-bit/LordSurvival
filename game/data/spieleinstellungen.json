@@ -373,7 +373,8 @@
     "alles löschen"
    ],
    "vorbild": "7DtD DropOnDeath",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Main.Die (nichts, alles, alles löschen; Gürtel/Rucksack wie alles bis Gürtelgruppen)"
   },
   {
    "schluessel": "beenden_verlust",
