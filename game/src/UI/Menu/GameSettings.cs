@@ -35,6 +35,9 @@ public sealed class GameSettings
     public int TextSize = 1;          // 90/100/125/150 %
     public bool PerfOverlay;
     public bool Subtitles = true;
+    /// <summary>Fahrzeug-HUD (Tacho) beim Fahren (Lord 17.12.) und seine Größe: 0 klein, 1 mittel, 2 groß (Standard).</summary>
+    public bool FahrzeugHud = true;
+    public int FahrzeugHudGroesse = 2;
     /// <summary>Oberflächenklänge an/aus (Sound-Designer 6.12.: AudioHub.UiKlang).</summary>
     public bool UiSounds = true;
     // Ton (0..100)

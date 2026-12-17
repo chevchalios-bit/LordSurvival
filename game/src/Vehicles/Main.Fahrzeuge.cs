@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Godot;
 using LordSurvival.Actors;
 using LordSurvival.Vehicles;
+using LordSurvival.UI.Menu;
 
 namespace LordSurvival;
 
@@ -109,6 +110,7 @@ public partial class Main
     private void VehicleFrame(float dt)
     {
         if (_starterBike && _player.IsOnFloor()) { _starterBike = false; SpawnStarterBike(_player.GlobalPosition); }
+        _fahrzeugHud?.Setze(_player?.Riding, GameSettings.Current.FahrzeugHud && _playing && !_paused && _window == null, GameSettings.Current.FahrzeugHudGroesse);   // Tacho (Lord 17.12.)
         if (_vehHold != null)
         {
             if (!GodotObject.IsInstanceValid(_vehHold) || _player.Riding != null) _vehHold = null;
