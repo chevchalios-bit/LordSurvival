@@ -269,7 +269,7 @@
     "art": "kahl",
     "farben": []
    },
-   "haut": "blass",
+   "haut": "normal",
    "zerfall": 0.9,
    "oberteil_aus": true,
    "notiz": "Riese (Größe 1,2 aus den Artdaten), nackter Oberkörper, kahl"
@@ -432,14 +432,13 @@
    "oben": {
     "muster": "uni",
     "farben": [
-     "#8fa6b4",
-     "#a0b4c0"
+     "#5a6a76"
     ]
    },
    "unten": {
     "muster": "uni",
     "farben": [
-     "#6a7e8c"
+     "#4a5a66"
     ]
    },
    "kopf": {
@@ -968,14 +967,14 @@
    "oben": {
     "muster": "uni",
     "farben": [
-     "#3a4a6a"
+     "#2a2e38"
     ]
    },
    "unten": {
     "muster": "uni",
     "farben": [
-     "#3a4a6a",
-     "#6a5a3a"
+     "#2a2e38",
+     "#4a3a28"
     ]
    },
    "kopf": {

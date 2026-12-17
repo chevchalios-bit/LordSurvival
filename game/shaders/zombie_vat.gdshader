@@ -46,7 +46,7 @@ float za_noise(vec3 x) {
 		mix(mix(za_hash(i + vec3(0, 0, 1)), za_hash(i + vec3(1, 0, 1)), f.x), mix(za_hash(i + vec3(0, 1, 1)), za_hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }
 // Haut der Zombies (linear), Mittel des gemalten Hautatlas
-const vec3 ZA_HAUT = vec3(0.30, 0.34, 0.25);
+const vec3 ZA_HAUT = vec3(0.21, 0.24, 0.17);
 
 // Stoff je Muster: c = Grundfarbe, det = Faltenhelligkeit aus der Albedo (Mittel 1), p = Ruhehaltung in m
 vec3 za_stoff(vec4 c, vec3 alb, float det, vec3 p, inout float rough) {
@@ -61,13 +61,17 @@ vec3 za_stoff(vec4 c, vec3 alb, float det, vec3 p, inout float rough) {
 		float fein = step(0.88, fract(p.y * 44.0)) + step(0.88, fract((p.x + p.z * 0.5) * 44.0));
 		col = c.rgb * (a * b > 0.5 ? 0.18 : a + b > 0.5 ? 0.6 : 1.0) + vec3(0.06) * clamp(fein, 0.0, 1.0);
 	} else if (m == 4) {                                                  // Hawaii/Blümchen: Blüten aus Rauschen
-		float n = za_noise(p * 22.0), n2 = za_noise(p * 22.0 + 7.3);
-		col = n > 0.68 ? vec3(0.62, 0.56, 0.42) : n2 > 0.72 ? c.rgb.gbr * 1.2 + 0.03 : c.rgb;
+		float n = za_noise(p * 38.0), n2 = za_noise(p * 38.0 + 7.3);
+		col = n > 0.74 ? vec3(0.42, 0.38, 0.28) : n2 > 0.76 ? c.rgb.gbr * 1.1 + 0.02 : c.rgb;
 	} else if (m == 5) { rough *= 0.55; col = c.rgb * (0.85 + 0.3 * za_noise(p * 60.0)); }           // Leder
 	else if (m == 6) { col = c.rgb * (0.82 + 0.3 * za_noise(p * vec3(200.0, 40.0, 200.0))); }       // Jeans
-	else if (m == 7) { rough = 0.42; return c.rgb * mix(0.8, 1.05, clamp(det, 0.0, 1.2)); }       // Schutzanzug (Gummi)
+	else if (m == 7) { rough = 0.42; col = c.rgb * 0.8; }                                           // Schutzanzug (Gummi)
 	else if (m == 8) { col = abs(p.x) < 0.065 ? vec3(0.55, 0.50, 0.40) : c.rgb; }                   // Bowling zweifarbig
 	else if (m == 9) { col = vec3(0.02, 0.016, 0.012) * (0.6 + 0.8 * za_noise(p * 40.0)); }         // verkohlt
+	// getragen und verdreckt (Lord: nicht fabrikneu): Farbe ausgeblichen, Schmutz von unten und in Flecken
+	float grau = dot(col, vec3(0.333));
+	float dreck = 0.22 + 0.25 * smoothstep(0.35, 0.0, p.y / 1.7) + 0.2 * smoothstep(0.55, 0.8, za_noise(p * 6.0));
+	col = mix(mix(col, vec3(grau), 0.42), vec3(0.055, 0.045, 0.035), clamp(dreck, 0.0, 0.7));
 	return col * det;
 }
 
@@ -121,7 +125,8 @@ void fragment() {
 		vec4 hA = art_haut[v_art];
 		int fl = int(art_flag[v_art].x + 0.5);
 		int haut = int(hA.x + 0.5), kopf = int(art_kopf[s3].w + 0.5), str = int(hA.w + 0.5);
-		float lum = dot(a.rgb, vec3(0.299, 0.587, 0.114));
+		// Faltenhelligkeit ohne feines Stoffmuster (Streifen/Karo der alten Kleidung sollen nicht durchscheinen): mittlere Mip-Stufe
+		float lum = dot(textureLod(albedo_tex, UV, 3.5).rgb, vec3(0.299, 0.587, 0.114));
 		float mittel = dot(textureLod(albedo_tex, UV, 4.0).rgb, vec3(0.299, 0.587, 0.114));
 		float det = clamp(lum / max(mittel, 0.03), 0.45, 1.6) * mix(0.85, 1.08, vtint);
 		float blut = smoothstep(0.05, 0.16, a.r - max(a.g, a.b) * 1.25);
@@ -137,7 +142,8 @@ void fragment() {
 		if (cls == 2 && kopf == 1) cls = 15;                                       // kahl: Haarkappe wird Kopfhaut
 		if (cls == 2 && kopf == 4) cls = 14;
 		vec3 haut_col = col;
-		if (cls == 11 || cls == 15) haut_col = ZA_HAUT * clamp(det, 0.6, 1.3) * mix(0.85, 1.1, vtint);
+		// Haut an Stellen ohne gemalte Haut (kurze Ärmel/Hose, kahl): fleckig wie der Hautatlas, nicht glatt
+		if (cls == 11 || cls == 15) haut_col = ZA_HAUT * mix(0.85, 1.08, vtint) * (0.75 + 0.45 * za_noise(p * 23.0 + vtint * 5.0)) * mix(vec3(1.0), vec3(1.08, 0.95, 0.92), za_noise(p * 7.0));
 		if (cls == 3) col = mix(za_stoff(art_oben[s3], a.rgb, det, p, rough), a.rgb, blut);
 		else if (cls == 7) col = mix(za_stoff(art_unten[s3], a.rgb, det, p, rough), a.rgb, blut);
 		else if (cls == 12) { col = vec3(0.025, 0.024, 0.022) * det; rough = 0.5; }
@@ -170,17 +176,17 @@ void fragment() {
 		if (istHaut || haut == 1 || haut == 3) {
 			float n = za_noise(p * 9.0 + vtint * 31.0), n2 = za_noise(p * 31.0 + vtint * 7.0);
 			if (haut == 1) {                                                   // verbrannt: Kruste mit Glutrissen
-				float riss = 1.0 - smoothstep(0.0, 0.06, abs(n2 - 0.5));
+				float riss = (1.0 - smoothstep(0.0, 0.022, abs(n2 - 0.5))) * smoothstep(0.45, 0.7, n);
 				col = mix(vec3(0.015, 0.011, 0.009), vec3(0.09, 0.03, 0.015), n) * (0.6 + 0.6 * det);
-				emis += vec3(1.6, 0.35, 0.05) * riss * (0.5 + 0.5 * sin(TIME * 2.0 + n * 9.0)) * 0.6;
+				emis += vec3(1.6, 0.35, 0.05) * riss * (0.6 + 0.4 * sin(TIME * 2.0 + n * 9.0)) * 0.35;
 				rough = mix(0.9, 0.35, n2);
 			} else if (haut == 2 && istHaut) {                                // mutiert: gelbgrün, Geschwüre
 				col = mix(col, col * vec3(1.15, 1.1, 0.55), 0.6);
 				float beule = smoothstep(0.7, 0.85, n2);
 				col = mix(col, vec3(0.32, 0.12, 0.08), beule * 0.8); rough = mix(rough, 0.3, beule);
 			} else if (haut == 3) {                                            // Frost: Reif
-				col = mix(col, vec3(0.55, 0.65, 0.75) * (0.7 + 0.4 * n2), istHaut ? 0.75 : 0.5); rough = mix(rough, 0.25, 0.6);
-			} else if (haut == 4 && istHaut) col = mix(col, vec3(dot(col, vec3(0.33))) * vec3(1.0, 1.02, 1.08), 0.55);
+				col = mix(col, vec3(0.30, 0.37, 0.45) * (0.7 + 0.5 * n2), (istHaut ? 0.55 : 0.3) * smoothstep(0.25, 0.6, n)); rough = mix(rough, 0.3, 0.5);
+			} else if (haut == 4 && istHaut) col = mix(col, vec3(dot(col, vec3(0.33))) * vec3(0.85, 0.88, 0.95), 0.4);
 			if (istHaut && haut != 1) {
 				float fleck = smoothstep(0.55, 0.85, n) * zer;
 				col = mix(col, col * vec3(0.45, 0.38, 0.42), fleck * 0.8);
