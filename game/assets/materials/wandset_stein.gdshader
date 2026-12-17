@@ -34,13 +34,12 @@ uniform float alter_stark = 1.0;
 instance uniform float schalung_art = -1.0;   // -1 = Region (Hash ueber 8 x 8 m Weltzellen), 0 = Bretter, 1 = Grossflaechenschalung (Planer/POI setzbar)
 instance uniform float sockel_y = 0.0;
 // Klinker-Rueckseite als echter Innenputz (cc0-Scan, p51_innenputz.py), in Weltkoordinaten. Abplatzer werden je Weltposition gestreut.
-// Dose und Leitungsschlitz sind Standard AUS; WandsetStein.Elektrik setzt dose_y nur an Wandsaeulen ohne Fenster/Tuer/Sturz daneben.
+// Nur Scan-Grundputz, Abplatzer mit Tiefe (Parallaxe + Kantennormale, darunter Putzgrund bzw. Mauerwerk) und Schmutz/Feuchte: keine gemalten Details ohne Tiefe.
 uniform bool ip_scan = false;
 uniform sampler2D ip_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ip_nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ip_rgh : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 ip_mittel = vec3(0.4394, 0.4206, 0.3685);
-instance uniform float dose_y = -1000.0;   // Geschossboden (Welt-y) einer Wandsaeule mit Dose und Schlitz; -1000 = keine
 instance uniform float oben_y = -1000.0;   // Wandoberkante (Lader, WandsetStein.Oberkanten); -1000 = unbekannt
 #include "res://assets/materials/verwitterung.gdshaderinc"
 #include "res://assets/materials/beton_merkmale.gdshaderinc"
@@ -74,14 +73,15 @@ uniform sampler2D b_nrmv : hint_normal, filter_linear_mipmap_anisotropic, repeat
 uniform sampler2D b_armv : filter_linear_mipmap_anisotropic, repeat_enable;
 
 // Abplatzer: gestreutes Gitter (gedreht, je Zelle Zufallslage, -groesse, -streckung), Umriss durch Rauschen verzogen.
-// x = Abdeckung, y = Kantenrichtung (+1 oben, -1 unten) im Randstreifen, z = Abstand zur Mitte (0..1), w = Saum aussen
-vec4 ip_platz(vec2 p, float zelle, float anteil, float rmin, float rmax, float salz) {
+// x = Abdeckung, yz = Richtung von der Mitte nach aussen (Wandebene), w = Abstand zur Mitte (0..1, Rand = 1); saum = Ring aussen am Rand
+vec4 ip_platz(vec2 p, float zelle, float anteil, float rmin, float rmax, float salz, out float saum) {
 	vec2 pw = p + (vec2(vn(vec3(p * 2.6 / rmax, salz)), vn(vec3(p * 2.6 / rmax, salz + 9.0))) - 0.5) * rmax * 0.8
 		+ (vec2(vn(vec3(p * 9.0 / rmax, salz + 4.0)), vn(vec3(p * 9.0 / rmax, salz + 7.0))) - 0.5) * rmax * 0.22;
 	mat2 dreh = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8));
 	vec2 pr = dreh * pw;
 	vec2 i0 = floor(pr / zelle);
-	vec4 aus = vec4(0.0, 0.0, 1.0, 0.0);
+	vec4 aus = vec4(0.0, 0.0, 0.0, 9.0);
+	saum = 0.0;
 	for (int j = -1; j <= 1; j++) {
 		for (int i = -1; i <= 1; i++) {
 			vec2 c = i0 + vec2(float(i), float(j));
@@ -94,9 +94,9 @@ vec4 ip_platz(vec2 p, float zelle, float anteil, float rmin, float rmax, float s
 			vec2 e = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a))) * d;
 			e.y *= 1.0 + 1.3 * h31(vec3(c, salz + 6.0));
 			float q = length(e) / r;
-			float cov = 1.0 - smoothstep(0.93, 1.03, q);
-			aus.w = max(aus.w, smoothstep(1.28, 1.05, q) * (1.0 - cov));
-			if (cov > aus.x) aus = vec4(cov, clamp(d.y / max(length(d), 1e-4), -1.0, 1.0) * smoothstep(0.55, 0.95, q), q, aus.w);
+			float cov = 1.0 - smoothstep(0.96, 1.02, q);
+			saum = max(saum, smoothstep(1.22, 1.03, q) * (1.0 - cov));
+			if (q < aus.w) aus = vec4(cov, d / max(length(d), 1e-4), q);
 		}
 	}
 	return aus;
@@ -294,21 +294,64 @@ void fragment() {
 				}
 			}
 			col_ = vec3(0.70, 0.64, 0.53) * max(t / ip_mittel, vec3(0.2)) * (1.0 + (nr - 0.5) * 0.12) * (1.0 - 0.12 * smoothstep(0.55, 0.85, fl));
-			// Abplatzer: wenige grosse (bis zum Ziegel), mehr kleine; Lage nach Weltposition, je Wandebene anders
+			// Abplatzer: wenige grosse (16 mm tief, bis aufs Mauerwerk), mehr kleine (4 mm, bis auf den Putzgrund); Lage nach Weltposition, je Wandebene anders
 			vec2 pa = vec2(u_ip, wpos.y) + vec2(37.3, 11.7) * floor((an_ip.x > an_ip.z ? wpos.x : wpos.z) * 2.0 + 0.5);
 			float haeuf = smoothstep(0.30, 0.70, vn(vec3(pa * 0.6, 29.0)));
-			vec4 gr = ip_platz(pa, 1.5, 0.28 + 0.45 * haeuf, 0.08, 0.28, 101.0);
-			vec4 kl = ip_platz(pa, 0.27, 0.20 + 0.42 * haeuf, 0.006, 0.030, 131.0);
-			vec4 ab = gr.x > kl.x ? gr : kl;
-			col_ *= 1.0 + 0.09 * max(gr.w, kl.w);                                  // abstehender Farbrand
-			vec3 innen = vec3(0.46, 0.39, 0.30) * (0.72 + 0.55 * vn(vec3(pa * 55.0, 3.0))) * (0.90 + 0.20 * vn(vec3(pa * 8.0, 5.0)));
-			float ziegel = gr.x * (1.0 - smoothstep(0.35, 0.60, gr.z + (vn(vec3(pa * 19.0, 6.0)) - 0.5) * 0.5)) * step(0.55, vn(vec3(pa * 0.9, 41.0)));
-			innen = mix(innen, vec3(0.38, 0.21, 0.15) * (0.8 + 0.4 * vn(vec3(pa * 40.0, 8.0))), ziegel);
-			col_ = mix(col_, innen, ab.x);
-			col_ *= 1.0 - ab.x * max(ab.y, 0.0) * 0.45;                            // oberer Rand wirft Schatten
-			col_ = mix(col_, vec3(0.80, 0.74, 0.62), ab.x * max(-ab.y, 0.0) * 0.45);   // unterer Rand faengt Licht
-			ip_rau = mix(ip_rau, 0.97, ab.x);
-			ip_nxy = mix(ip_nxy, vec2(0.5 + (vn(vec3(pa * 45.0, 1.0)) - 0.5) * 0.5, 0.5 + (vn(vec3(pa * 45.0, 2.0)) - 0.5) * 0.5 - ab.y * 0.25), ab.x);
+			float sg, sk_;
+			vec4 gr = ip_platz(pa, 1.5, 0.28 + 0.45 * haeuf, 0.08, 0.28, 101.0, sg);
+			vec4 kl = ip_platz(pa, 0.27, 0.20 + 0.42 * haeuf, 0.006, 0.030, 131.0, sk_);
+			bool gross = gr.x >= kl.x;
+			vec4 ab = gross ? gr : kl;
+			// ueberstehende Kante der Deckschicht rings um den Ausbruch: nur als Relief, nicht als Farbe
+			vec4 rand_ = sg > sk_ ? gr : kl;
+			ip_nxy += rand_.yz * max(sg, sk_) * 0.16;
+			if (ab.x > 0.001 && an_ip.y < 0.5) {
+				// Tiefe: Sichtstrahl bis auf den Grund des Ausbruchs verfolgen
+				vec3 vw = normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz);
+				float along = an_ip.x > an_ip.z ? vw.z : vw.x;
+				vec2 off = vec2(along, vw.y) / max(dot(vw, normalize(wnrm)), 0.35);
+				float tief = gross ? 0.016 : 0.004;
+				float s2;
+				vec4 bo = gross ? ip_platz(pa - off * tief, 1.5, 0.28 + 0.45 * haeuf, 0.08, 0.28, 101.0, s2)
+					: ip_platz(pa - off * tief, 0.27, 0.20 + 0.42 * haeuf, 0.006, 0.030, 131.0, s2);
+				float korn = vn(vec3(pa * 180.0, 3.0));
+				vec3 innen;
+				vec2 nk;
+				if (bo.x < 0.5) {
+					// Bruchflanke der Putzschicht (nur schraeg sichtbar): zum Betrachter gewandt
+					innen = vec3(0.56, 0.50, 0.40) * (0.75 + 0.45 * korn);
+					nk = normalize(off + vec2(1e-5)) * 0.95;
+				} else if (gross) {
+					// Mauerwerk im Verband (Lagen 1/12 m, Steine 25 cm), Fugen zurueckliegend, Moertelreste am Rand
+					vec2 w2 = vec2(u_ip, wpos.y) - off * tief;
+					float lage = floor(w2.y * 12.0);
+					float xs = w2.x * 4.0 + 0.5 * mod(lage, 2.0);
+					vec2 im = vec2(fract(xs) * 0.25, fract(w2.y * 12.0) / 12.0);
+					vec2 gr_ = vec2(0.25, 1.0 / 12.0);
+					vec2 rd = min(im, gr_ - im);              // Abstand zur Fugenmitte
+					float aa = max(fwidth(u_ip), 0.0008);
+					float fuge = 1.0 - smoothstep(0.006 - aa, 0.006 + aa, min(rd.x, rd.y));
+					float hs = h31(vec3(floor(xs), lage, 57.0));
+					vec3 stein = mix(vec3(0.34, 0.15, 0.10), vec3(0.50, 0.25, 0.15), hs) * (0.80 + 0.40 * vn(vec3(w2 * 70.0, 8.0))) * (0.90 + 0.20 * korn);
+					vec3 moertel = vec3(0.45, 0.41, 0.34) * (0.70 + 0.55 * korn);
+					float rest = smoothstep(0.52, 0.66, vn(vec3(w2 * 22.0, 61.0)) + 0.45 * smoothstep(0.55, 1.0, bo.w) - 0.12);
+					innen = mix(mix(stein, moertel * 1.08, rest), moertel * 0.80, fuge);
+					// Steinkante faellt zur Fuge ab
+					vec2 zur = vec2(im.x < 0.125 ? -1.0 : 1.0, im.y < 1.0 / 24.0 ? -1.0 : 1.0);
+					nk = zur * (1.0 - smoothstep(0.006, 0.013, rd)) * step(0.004, rd) * 0.55 * (1.0 - rest);
+					nk += (vec2(vn(vec3(w2 * 90.0, 1.0)), vn(vec3(w2 * 90.0, 2.0))) - 0.5) * 0.55;
+				} else {
+					innen = vec3(0.47, 0.42, 0.33) * (0.70 + 0.55 * korn) * (0.90 + 0.20 * vn(vec3(pa * 40.0, 5.0)));
+					nk = (vec2(vn(vec3(pa * 110.0, 1.0)), vn(vec3(pa * 110.0, 2.0))) - 0.5) * 0.6;
+				}
+				// Abrisskante: Flaeche faellt am Rand zur Mitte hin ab; unter der Oberkante Schatten
+				float lippe = smoothstep(0.78, 0.97, ab.w);
+				nk -= ab.yz * lippe * 0.75;
+				innen *= 1.0 - 0.35 * smoothstep(0.55, 1.0, bo.w) * max(bo.z, 0.0) * (gross ? 1.0 : 0.5) - (gross ? 0.08 : 0.0);
+				col_ = mix(col_, innen, ab.x);
+				ip_rau = mix(ip_rau, 0.97, ab.x);
+				ip_nxy = mix(ip_nxy, nk * 0.5 + 0.5, ab.x);
+			}
 		}
 		float ur = (abs(wnrm.z) > 0.5) ? wpos.x : wpos.z;
 		float hy = wpos.y - sockel_y;
@@ -320,47 +363,6 @@ void fragment() {
 		col_ = mix(col_, col_ * vec3(0.86, 0.80, 0.66), flaeche * 0.35 + ring * 0.35);
 		float abr = smoothstep(0.78, 0.9, vn(wpos * vec3(12.0, 3.0, 12.0))) * smoothstep(1.6, 0.4, hy);   // Abrieb in Hand-/Schulterhoehe
 		col_ = mix(col_, col_ * 0.82, abr * 0.5);
-		// Spuren der Elektrik (nur wo dose_y gesetzt ist): Schlitz mit unruhigen Raendern und Spachtelresten, Dose mit Rand und Einsatz
-		if (ip && dose_y > -999.0 && an_ip.y < 0.5) {
-			float h_ = wpos.y - dose_y;
-			vec3 sa = floor(vec3(skey.x, dose_y, skey.z) * 2.0 + 0.5);
-			float du = u_ip - ((an_ip.x > an_ip.z ? skey.z : skey.x) + (h31(sa + 3.0) - 0.5) * 0.36);
-			float aa = max(fwidth(u_ip), 0.001);
-			float schief = (h31(sa + 5.0) - 0.5) * 0.05;
-			float weg = (vn(vec3(h_ * 2.3, sa.x, sa.z)) - 0.5) * 0.045 + (vn(vec3(h_ * 11.0, sa.z, 7.0)) - 0.5) * 0.012 + (h_ - 0.30) * schief;
-			float x = du - weg;
-			float bl = 0.010 + 0.022 * vn(vec3(h_ * 5.3, sa.x, 11.0)) + 0.008 * vn(vec3(h_ * 27.0, sa.z, 12.0));
-			float br = 0.010 + 0.022 * vn(vec3(h_ * 4.1, sa.z, 13.0)) + 0.008 * vn(vec3(h_ * 31.0, sa.x, 14.0));
-			float hoch = 2.25 + (vn(vec3(x * 60.0, sa.x, 2.0)) - 0.5) * 0.14;
-			float in_h = step(0.31, h_) * step(h_, hoch);
-			float schlitz = smoothstep(-bl - aa, -bl + aa, x) * (1.0 - smoothstep(br - aa, br + aa, x)) * in_h;
-			vec3 flick = mix(vec3(0.34, 0.32, 0.28), vec3(0.56, 0.51, 0.42), smoothstep(0.35, 0.65, vn(vec3(x * 30.0, h_ * 4.0, sa.z))))
-				* (0.82 + 0.36 * vn(vec3(x * 90.0, h_ * 90.0, 4.0)));
-			col_ = mix(col_, flick, schlitz);
-			col_ *= 1.0 - 0.28 * schlitz * smoothstep(0.52, 0.62, vn(vec3(h_ * 3.7, sa.x + sa.z, 41.0)));     // Abschnitte offen und tiefer, andere zugespachtelt
-			col_ *= 1.0 - 0.35 * schlitz * (1.0 - smoothstep(0.0, 0.007, br - x));       // Schlitzflanke im Schatten
-			col_ = mix(col_, vec3(0.80, 0.75, 0.64), schlitz * (1.0 - smoothstep(0.0, 0.005, x + bl)) * 0.5);
-			float rest = smoothstep(0.64, 0.78, 0.6 * vn(vec3(x * 38.0, h_ * 17.0, sa.x + 21.0)) + 0.4 * vn(vec3(x * 11.0, h_ * 3.1, sa.z + 23.0))) * (1.0 - smoothstep(0.03, 0.085, abs(x))) * step(0.25, h_) * step(h_, hoch + 0.05);
-			col_ = mix(col_, vec3(0.82, 0.78, 0.68) * (0.9 + 0.2 * vn(vec3(x * 70.0, h_ * 70.0, 9.0))), rest * 0.55);     // Spachtelreste
-			if (h31(sa + 7.0) < 0.35) {
-				float kabel = (1.0 - smoothstep(0.004 - aa * 0.5, 0.004 + aa * 0.5, abs(x - 0.007 * sin(h_ * 8.0)))) * step(0.31, h_) * step(h_, 1.15);
-				col_ = mix(col_, vec3(0.025, 0.025, 0.03), kabel);
-			}
-			vec2 p = vec2(du, h_ - 0.30);
-			float rad = length(p);
-			float hof = 0.052 + 0.022 * vn(vec3(p / max(rad, 1e-4) * 2.5 + sa.x, 31.0));      // ausgebrochener Putz um die Dose
-			col_ = mix(col_, flick * 0.85, 1.0 - smoothstep(hof - aa, hof + aa, rad));
-			float oben_ = p.y / max(rad, 1e-4);
-			// schlichter Schalterdoseneinsatz (ein Bild fuer alle Dosen): Kunststoffrand, Tragring, grauer Einsatz, zwei Schrauben, zwei Stiftloecher
-			col_ = mix(col_, vec3(0.50, 0.49, 0.46) * (1.0 - 0.22 * oben_), 1.0 - smoothstep(0.043 - aa, 0.043 + aa, rad));    // Dosenrand
-			col_ = mix(col_, vec3(0.64, 0.65, 0.66) * (1.0 - 0.12 * oben_), 1.0 - smoothstep(0.0395 - aa, 0.0395 + aa, rad));   // Tragring (Blech)
-			col_ = mix(col_, vec3(0.17, 0.165, 0.155), 1.0 - smoothstep(0.0285 - aa, 0.0285 + aa, rad));                        // Schattenfuge
-			col_ = mix(col_, vec3(0.42, 0.42, 0.41) * (1.0 + 0.10 * oben_), 1.0 - smoothstep(0.0265 - aa, 0.0265 + aa, rad));   // Einsatz
-			vec2 sr = vec2(abs(p.x) - 0.034, p.y);
-			col_ = mix(col_, vec3(0.30, 0.30, 0.30), 1.0 - smoothstep(0.0048 - aa, 0.0048 + aa, length(sr)));                   // Schraubenkopf
-			col_ = mix(col_, vec3(0.08), (1.0 - smoothstep(0.0009 - aa * 0.5, 0.0009 + aa * 0.5, abs(sr.y - sr.x * sign(p.x) * 0.6))) * step(length(sr), 0.0042));   // Schlitz
-			col_ = mix(col_, vec3(0.025), 1.0 - smoothstep(0.0048 - aa, 0.0048 + aa, length(vec2(abs(p.x) - 0.0095, p.y))));    // Stiftloecher
-		}
 	}
 	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum
 	float rgh_add = 0.0;

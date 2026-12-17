@@ -752,3 +752,9 @@ Merkmale neu gegen das Original:
 - `halb_unten` ohne Abdeckung: als Brüstung dann `krone_halb_unten` setzen. **Das ändert das Aussehen vorhandener Bauten, falls die alte ID dafür benutzt wird; vor dem Ausrollen prüfen.**
 - Offen: nur heil und verwittert (beschädigt, zerstört, Varianten v2 bis v4 fehlen); Giebel und `krone_ecke` unverändert; an Schnittflächen, die ein Nachbarblock verdeckt, werden die Steine trotzdem gezeichnet; nichts in Godot geprüft (Steinwahl-Shader auf den Stirn- und Lagersteinen).
 - Leistung: höchstens rund 2,2k Dreiecke (heutige `voll_1x1` 3,1k, `halb_links` alt 2,2k, neu 2,2k; `halb_unten` alt 1,6k, neu 1,1k). `vorab_pruefung.py` 0 Fehler, `spalt_pruefung.py` (mit eingebetteten Texturen) 0 Spalten.
+
+## Innenputz: gemalte Elektrik entfernt, Abplatzer mit Tiefe (17.12., Master v19 Kap. 04d/13d)
+
+Lords Urteil: gemalte Dose und Putzspur je Note 2. Beides ist aus Shader, `WandsetStein` und Test vollstaendig entfernt (ersetzt die Abschnitte oben zu Dose/Schlitz). Steckdosen und Schalter kommen als eigene Bauteile.
+- Wand = Scan-Grundputz, gestreute Abplatzer, Schmutz/Feuchte. Grosse Abplatzer 16 mm tief mit Mauerwerk und Fugen (Parallaxe, Putzflanke, Kantennormale), kleine 4 mm bis auf den Putzgrund. Gemalte Farbraender durch Relief ersetzt.
+- Bild `bilder_prio_a/innenputz.jpg` (Blender, Shaderlogik in numpy nachgerechnet, **kein Spielbild**). `dotnet build -c Debug` 0 Fehler. **Nicht geprueft:** Shader nie von Godot uebersetzt, Tests nicht gelaufen, GPU-Zeit (bis zu 9 Gitterzellen zusaetzlich je Pixel im Ausbruch).
