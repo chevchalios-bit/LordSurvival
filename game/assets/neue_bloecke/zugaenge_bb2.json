@@ -135967,6 +135967,1554 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_hinten.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_hinten_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_mitte.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_mitte_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_vorn.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_vorn_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_alu_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_alu_3x2_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_alu",
+   "bauart": "garagentor_sektional_glas_alu",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_hinten.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_hinten_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_mitte.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_mitte_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_vorn.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_vorn_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_milch_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_milch_3x2_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_milch",
+   "bauart": "garagentor_sektional_glas_milch",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_hinten.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_hinten_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_mitte.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_mitte_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_vorn.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_vorn_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_glas_schwarz_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_glas_schwarz_3x2_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sektional_glas_schwarz",
+   "bauart": "garagentor_sektional_glas_schwarz",
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+   "vorbild": "Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
   }
  }
 }

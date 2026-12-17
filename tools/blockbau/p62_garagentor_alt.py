@@ -41,11 +41,11 @@ def _jpg(im, q=90):
     b = io.BytesIO(); im.save(b, "JPEG", quality=q); return b.getvalue()
 
 
-def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
+def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None, alu=False):
     """Aussenbild des Torblatts ueber die ganze Blockflaeche (3 x 2 m, u = x/3, v = -y/2, Bild um W/2 gerollt -> Torkoordinaten).
     Grundlack altweiss mit CC0-Korn, Rostsprenkel in Nestern (unten/Raender dichter), graue Laeufer, Schmutz in Rillen und am Fuss;
     verwittert/beschaedigt mehr Rost + Rostlaeufer + Kratzer; zerstoert grosse Rostflaechen mit abgeplatztem Lack."""
-    key = ("tb", zust, art, tuple(rillen), dichte, laeufer, tint)
+    key = ("tb", zust, art, tuple(rillen), dichte, laeufer, tint, alu)
     if key in _CACHE: return _CACHE[key]
     st = ST[zust]; rng = np.random.default_rng(zlib.crc32(("gt" + art + zust).encode()))
     W, Hh = 2048, 1366; ppm = W / 3.0
@@ -61,6 +61,8 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
     zi = ["heil", "verwittert", "beschaedigt", "zerstoert"].index(zust)
     tint = np.array(tint[zi] if tint else [(180, 177, 169), (172, 167, 155), (170, 164, 151), (162, 155, 141)][zi], np.float32)
     col = tint * (lum * mott)[..., None]
+    dunkel_ = float(tint.mean()) < 90                                                    # dunkler Lack: Laeufer/Staub heller als der Grund
+    c_lauf = (150, 147, 140) if dunkel_ else (98, 100, 100)
     rau = np.full((Hh, W), 0.42 + 0.07 * st, np.float32); hgt = np.zeros((Hh, W), np.float32)
     def leg(a, c, r=None):
         nonlocal col, rau
@@ -82,13 +84,13 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
         n = 8
         for k in range(n):
             ya, yb = y0 + L * k / n, y0 + L * (k + 1) / n; xo = x + rng.normal(0, 0.9)
-            d.line((x, ya, xo, yb), fill=(98, 100, 100, min(255, int(a0 * 0.8 * (1 - 0.75 * k / n)))), width=max(1, w - (k * 2) // n)); x = xo
+            d.line((x, ya, xo, yb), fill=c_lauf + (min(255, int(a0 * 0.8 * (1 - 0.75 * k / n))),), width=max(1, w - (k * 2) // n)); x = xo
     for yr in rillen:                                                                    # Schmutzlaeufer unter jeder Rippe/Fuge
         yp = Hh * (1 - yr / 2.0)
         for _ in range(int((26 + 10 * st) * laeufer)):
             x = rng.uniform(4, W - 4); L = rng.uniform(0.02, 0.11) * ppm; a0 = rng.uniform(70, 150)
             for k in range(5):
-                d.line((x, yp + L * k / 5, x + rng.normal(0, 0.5), yp + L * (k + 1) / 5), fill=(84, 84, 82, int(a0 * (1 - k / 5))), width=int(rng.integers(1, 3)))
+                d.line((x, yp + L * k / 5, x + rng.normal(0, 0.5), yp + L * (k + 1) / 5), fill=((132, 130, 124) if dunkel_ else (84, 84, 82)) + (int(a0 * (1 - k / 5)),), width=int(rng.integers(1, 3)))
     col = _ueber(col, lay.filter(ImageFilter.GaussianBlur(1.4)))
     # Rostsprenkel in Nestern: Hof hell-orange, Kern dunkel rotbraun, leicht erhaben und rau
     lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -126,19 +128,20 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
             for _ in range(int(rng.integers(5, 16))):
                 px, py = (cx + rng.normal(0, 0.06)) * ppm, (2.0 - (yk + abs(rng.normal(0, 0.025)))) / 2.0 * Hh; r = rng.uniform(1.5, 6) * (0.8 + 0.3 * st)
                 pg = [(px + math.cos(t_) * r * rng.uniform(0.5, 1.2), py + math.sin(t_) * r * rng.uniform(0.4, 0.9)) for t_ in np.linspace(0, 2 * math.pi, 8)[:-1]]
-                d.polygon([(x_ + (x_ - px) * 0.3, y_ + (y_ - py) * 0.3) for x_, y_ in pg], fill=(70, 50, 38, 200))
-                d.polygon(pg, fill=(138, 136, 130, 235) if rng.random() < 0.6 else (98, 64, 44, 235))
+                d.polygon([(x_ + (x_ - px) * 0.3, y_ + (y_ - py) * 0.3) for x_, y_ in pg], fill=(92, 92, 94, 170) if alu else (70, 50, 38, 200))
+                d.polygon(pg, fill=(172, 174, 176, 235) if alu else ((138, 136, 130, 235) if rng.random() < 0.6 else (98, 64, 44, 235)))
         col = _ueber(col, lay.filter(ImageFilter.GaussianBlur(0.5)))
     if st >= 1.3:                                                                        # Kratzer bis aufs Blech, Rostsaum
         lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         for _ in range(int(25 * st)):
             x, y = rng.uniform(0, W), rng.uniform(0.55, 0.98) * Hh; a = rng.normal(0, 0.25) + (math.pi if rng.random() < 0.5 else 0); L = rng.uniform(0.05, 0.4) * ppm
-            d.line((x, y, x + math.cos(a) * L, y + math.sin(a) * L), fill=(150, 98, 64, 150), width=3)
+            d.line((x, y, x + math.cos(a) * L, y + math.sin(a) * L), fill=(70, 70, 72, 120) if alu else (150, 98, 64, 150), width=3)
             d.line((x, y, x + math.cos(a) * L, y + math.sin(a) * L), fill=(168, 168, 164, 200), width=1)
         col = _ueber(col, lay)
     if st >= 2.0:                                                                        # zerstoert: grosse Rostflaechen mit Lackrand
         ra, _, _ = PH.lade("rust_coarse_01"); r = np.asarray(ra.resize((683, 683)), np.float32)
         r = np.tile(r, (2, 3, 1))[:Hh, :W] * np.array((0.72, 0.6, 0.52), np.float32)
+        if alu: r = np.full_like(r, 1.0) * np.array((176, 176, 170), np.float32) * (0.85 + 0.3 * rausch((200, 300)))[..., None]   # Alu: weisse Oxidblueten statt Rost
         # Wachstum: von der Unterkante, unter Rippen/Fugen bzw. in den Sicken, wenige Herde; fraktal ausgefranst
         lf = np.clip((rausch((6, 9)) - 0.42) * 3.0, 0, 1)
         g = np.exp(-Ym / (0.05 + 0.22 * rausch((14, 4)))) * 1.1
@@ -150,7 +153,7 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
             cx, cy, rr = rng.uniform(0, 3), (rng.uniform(0, 1) ** 1.5) * 1.8, rng.uniform(0.03, 0.09)
             g += 0.7 * np.exp(-(((Xm - cx) / rr) ** 2 + ((Ym - cy) / (rr * rng.uniform(0.6, 1.4))) ** 2))
         f = g * (0.55 + 0.9 * rausch((22, 33))) + 0.5 * (rausch((90, 135)) - 0.5) + 0.35 * (rausch((330, 500)) - 0.5)
-        thr = np.quantile(f, 0.80)
+        thr = np.quantile(f, 0.93 if alu else 0.80)
         mk = np.clip((f - thr) / 0.05, 0, 1)
         # Laeufer nach unten aus den Rostflaechen (duenne Streifen, verblassend)
         spalte = (rng.random(W) < 0.22).astype(np.float32) * rng.uniform(0.5, 1.0, W).astype(np.float32)
@@ -159,9 +162,9 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
         run = np.asarray(Image.fromarray((np.clip(run * spalte * (1 - mk), 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)), np.float32) / 255
         rand = np.clip((f - (thr - 0.06)) / 0.06, 0, 1) * (1 - mk)                       # Blasen-/Abplatzrand zum Weiss hin
         blasen = rand * (rausch((500, 750)) > 0.62)
-        leg(rand * 0.55, (205, 200, 190), 0.5)                                           # aufgehellter, aufgeworfener Lack
-        leg(blasen * 0.7, (150, 140, 128), 0.7)
-        leg(run * 0.55, (112, 74, 52), 0.85)
+        leg(rand * 0.38, (198, 193, 183), 0.5)                                           # aufgehellter, aufgeworfener Lack
+        leg(blasen * 0.45, (150, 140, 128), 0.7)
+        leg(run * 0.55, (150, 148, 140) if alu else (112, 74, 52), 0.85)
         col = col * (1 - mk[..., None]) + r * mk[..., None]; rau[:] = rau * (1 - mk) + 0.93 * mk; hgt += mk * 0.4 + rand * 0.35 + blasen * 0.3
     # Normal aus Hoehe + Korn des Scans
     korn = np.tile(np.asarray(al.convert("L").resize((683, 683)), np.float32) / 255, (2, 3))[:Hh, :W]
@@ -194,10 +197,10 @@ def mats(zust):
         anthr=PH.mat("metal_plate_02", 0.8, name="ls_gt_anthrazit" + sfx, n=512, metal=0.35, tint=(56, 58, 60), flach=0.5, rough_add=0.15 + 0.08 * s,
                      rost_von="rust_coarse_01" if s else None, rost=0.3 * s, rost_flecken=0.06 * s, saat=65),
         gummi=PH.farbe("ls_gt_gummi", (24, 24, 24), rough=0.85),
-        alu_alu=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_silber" + sfx, n=512, metal=0.75, tint=(196, 198, 200), flach=0.4, rough_add=0.06 + 0.1 * s),
+        alu_alu=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_silber" + sfx, n=512, metal=0.8, tint=(198, 200, 202), flach=0.78, rough_add=0.06 + 0.1 * s),
         alu_schwarz=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_schwarz" + sfx, n=512, metal=0.3, tint=(36, 37, 39), flach=0.3, rough_add=0.05 + 0.12 * s),
         alu_milch=None,
-        alu_panel=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_paneel" + sfx, n=512, metal=0.6, tint=(204, 205, 206), flach=0.6, rough_add=0.08 + 0.1 * s),
+        alu_panel=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_paneel" + sfx, n=512, metal=0.65, tint=(204, 205, 206), flach=0.8, rough_add=0.08 + 0.1 * s),
         griff=PH.farbe("ls_gt_griff", (30, 30, 32), rough=0.45),
         rolle=PH.farbe("ls_gt_rolle", (46, 46, 46), rough=0.6),
         chrom=PH.mat("metal_plate_02", 0.3, name="ls_gt_schloss", n=256, metal=0.95, tint=(184, 184, 180), flach=0.8, rough_add=0.0),
@@ -421,6 +424,14 @@ def rot_z(a): return np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), mat
 def baue_sektional(lage, zust, nm, out, extras, var=None):
     zc = LAGEN[lage]; rng = np.random.default_rng(zlib.crc32(repr(("sek", lage, zust)).encode())); st = ST[zust]
     m = mats(zust); M = Mesh(); zl = zc - 0.035; zm = zl - DS / 2
+    if var:                                                                          # Pulverlack-Profile als Torbild (Schmutz/Laeufer in Torkoordinaten, kein Rost)
+        fug = tuple(round(YA + i * HS, 3) for i in range(1, NS))
+        hell = ((200, 202, 204), (192, 193, 192), (188, 188, 186), (178, 177, 172))
+        dunk = ((38, 39, 41), (44, 45, 46), (47, 47, 47), (52, 51, 50))
+        m["alu_alu"] = torbild(zust, "alu_silber", fug, dichte=0.0, laeufer=0.55, tint=hell, alu=True)
+        m["alu_panel"] = m["alu_alu"]
+        m["alu_schwarz"] = torbild(zust, "alu_schwarz", fug, dichte=0.0, laeufer=0.6, tint=dunk, alu=True)
+        m["zarge"] = m["alu_alu"] if var == "alu" else m["alu_schwarz"]               # Zarge im Torton (Vorbild: Alu-Glastore)
     rillen = [YA + i * HS + HS * b / 4 for i in range(NS) for b in range(1, 4 if i < NS - 1 else 2)] + [YA + i * HS for i in range(1, NS)]
     tb = torbild(zust, "sektional", tuple(round(r, 3) for r in rillen))
     zarge(M, m, zc)
@@ -441,8 +452,8 @@ def baue_sektional(lage, zust, nm, out, extras, var=None):
     dl = []
     if st >= 1.0: dl += [(rng.uniform(-1.2, 1.2), rng.uniform(0.15, 1.0), rng.uniform(0.05, 0.1), rng.uniform(0.05, 0.08), rng.uniform(0.003, 0.006)) for _ in range(3)]
     if st >= 1.3:
-        dl += [(rng.uniform(-0.5, 0.5), 0.62, 0.42, 0.09, 0.013 * min(st, 1.6) / 1.3), (rng.uniform(-0.5, 0.5) + 0.7, 0.58, 0.12, 0.06, 0.008)]
-        dl += [(rng.uniform(-1.3, 1.3), rng.uniform(0.1, 1.2), rng.uniform(0.04, 0.08), rng.uniform(0.04, 0.07), rng.uniform(0.004, 0.009)) for _ in range(int(3 * st))]
+        dl += [(rng.uniform(-0.5, 0.5), 0.62, 0.42, 0.09, 0.019 * min(st, 1.6) / 1.3), (rng.uniform(-0.5, 0.5) + 0.7, 0.58, 0.12, 0.06, 0.012)]
+        dl += [(rng.uniform(-1.3, 1.3), rng.uniform(0.1, 1.2), rng.uniform(0.04, 0.08), rng.uniform(0.04, 0.07), rng.uniform(0.006, 0.012)) for _ in range(int(3 * st))]
     if var:
         m["alu_milch"] = m["alu_schwarz"]
         glas = {"heil": ["heil"] * 16, "verwittert": ["verwittert"] * 16}.get(zust) or [
