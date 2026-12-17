@@ -37,7 +37,7 @@ def modellmass(path):
     lo = np.full(3, 1e9); hi = -lo.copy()
     def lauf(i, M, wurzel):
         nd = g["nodes"][i]; M = M @ (np.eye(4) if wurzel else _trs(nd))      # Wurzel-Transformation (Lage-Verschiebung) zaehlt nicht: Test misst in Wurzel-Koordinaten
-        if "mesh" in nd:
+        if "mesh" in nd and not nd.get("name", "").endswith(("-col", "-colonly")):     # Kollisionshuellen zaehlen nicht (BB1 17.12.: Gelaender zerstoert T 1,0 statt 0,26)
             for pr in g["meshes"][nd["mesh"]]["primitives"]:
                 a = g["accessors"][pr["attributes"]["POSITION"]]
                 if "min" not in a: continue
