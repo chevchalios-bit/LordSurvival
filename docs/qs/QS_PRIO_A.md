@@ -595,3 +595,18 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. `p47_wandset_duenn_muste
 - Beide Teile tragen die Sockel-Klasse (AO 0,7), damit `wandduenn.gdshader` ihr Bild nimmt und nicht durch das Weltmuster ersetzt. In Godot nicht geprüft.
 - Ende und Giebel rechts teilen den Atlas und wurden mitgeschrieben (Geometrie gleich). `vorab_pruefung.py`: 0 Fehler, 31 Hinweise (vorher 30, die zusätzliche nicht einzeln geprüft).
 - Offen: die Brettkante liest sich noch als aufgesetzter Streifen; `voll` direkt auf dem Boden hat weiter keinen Fussabschluss. Alte, nicht mehr benutzte Texturen liegen noch in `wandset_muster_glb/tex`.
+
+## Jobliste Variantenausrollung Prio A (17.12., Master v19 Kap. 04d/13d) – nur vorbereitet, NICHT ausgerollt, nicht im Index
+
+Gilt statt der beiden "Vorbereitung Varianten"-Pläne weiter oben (diese bleiben als Detail zu den Parametern). Start je Job erst, wenn das Muster nach **Spielbild** eine Note hat. Ziel je Familie: 4 bis 5 Varianten, 3 Zustände, alle nötigen Lagen. Liefern über eigene Zugangsliste, nie direkt in `neue_bloecke.json`.
+
+| Job | Familie (Generator) | Zu bauen | Varianten | Zustände / Lagen | Vorher klären |
+|---|---|---|---|---|---|
+| V1 | Fenster PVC und Holz Sprossen 1x1 (`p46`) | v3 Rollo, v4 Folie/Zeitung, v5 Gitterrest; Holz zusätzlich v2 | 5 | vorhandene Fenster-Zustände (Parameter `zust` fehlt noch); Lagen mitte/vorn/hinten/bündig, auch für braun und anthrazit | Flächen und Texturfläche je Variante, gemeinsame Atlanten |
+| V2 | Dünne Wandsets Holz/Wellblech (`p47`) | Zustände und Lagen für die vorhandenen Varianten; Sockel-Varianten v2 bis v4 (Brettkante/Rostfuss anders) | vorhanden (4 ruhig, 3 bis 4 selten) | verwittert/beschädigt/zerstört für v2 bis v4; Lagen nur v1 | ob eigene Zustands-GLBs je Variante im Spiel überhaupt anders aussehen (Weltshader) |
+| V3 | Beton/Stahlbeton (`p49`, `p50`) | `beton_voll` beschädigt v2 bis v4; dazu heil/verwittert unter derselben ID | 4 | 3; keine Lagen | Zufallswahl oder Setzen durch den POI-Bau; ob Stahlbeton beschädigt gebraucht wird |
+| V4 | Sturz Klinker 1x1/2x1 (`p52`) | v2 überbrannte Steine, v3 ausgewaschene Fugen, v4 Ersatzstein, v5 Moos | 5 | 3 (2x1 heute nur heil) | Dreiecke 1630 (1x1) und LOD; keine Auflagerblöcke |
+| V5 | Sturz Beton und Stahlbeton 1x1/2x1 (`p52`) | v2 Abbruch an anderer Stelle, v3 Anfahrschaden, v4 Anstrichrest, v5 Flickmörtel | je 5 | 3 (2x1 heute nur heil) | Lagen passend zum Fenster nötig? |
+| V6 | Massivtreppe Beton: lauf, sockel, kante, massiv (`p53`) | v2 andere Bruchlagen, v3 Laub, v4 Feuchte/Moos, v5 Farbstreifen | 5 | 3 | ob `sockel` neben `massiv` bleibt; Stahlbeton/Stein; Abgrenzung zu `trf_2_*`; Austritt/Podest fehlen noch |
+
+Gemeinsam je Job: Saat bzw. `var` in Name und Zufall aufnehmen (Grundvariante bleibt byte-gleich), Texturen im Familienordner `tex/` teilen, `vorab_pruefung.py` 0 Fehler, Vorschau ALT/NEU, danach Godot-Import und Spielbild.
