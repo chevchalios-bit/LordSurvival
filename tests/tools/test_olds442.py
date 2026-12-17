@@ -11,14 +11,14 @@ class Olds442(unittest.TestCase):
     def test_teile_getrennt(self):
         namen = {n['name'] for n in laden()['nodes']}
         for t in ('Karosserie', 'Haube', 'Kofferraumdeckel', 'Tuer_VL', 'Tuer_VR', 'Stossfaenger_V', 'Stossfaenger_H', 'Scheibe_Front', 'Scheibe_Heck', 'Sitz_V', 'Sitz_H',
-                  'Rad_VL', 'Rad_VR', 'Rad_HL', 'Rad_HR'):
+                  'Rad_VL', 'Rad_VR', 'Rad_HL', 'Rad_HR', 'Lenkrad', 'Griff_L', 'Griff_R'):
             self.assertIn(t, namen)
 
     def test_masse_und_raeder(self):
         j = laden(); n = {x['name']: x for x in j['nodes']}
         mn = [9, 9, 9]; mx = [-9, -9, -9]
         for x in j['nodes']:
-            if 'mesh' in x and not x['name'].startswith('Rad'):
+            if 'mesh' in x and not x['name'].startswith(('Rad','Reifen')):
                 a = j['accessors'][j['meshes'][x['mesh']]['primitives'][0]['attributes']['POSITION']]
                 for i in range(3): mn[i] = min(mn[i], a['min'][i]); mx[i] = max(mx[i], a['max'][i])
         laenge, breite, hoehe = mx[2] - mn[2], mx[0] - mn[0], mx[1] - mn[1]
@@ -32,7 +32,7 @@ class Olds442(unittest.TestCase):
 
     def test_fahrersitz(self):
         n = {x['name']: x for x in laden()['nodes']}
-        h, a = n['Fahrersitz_Huefte']['translation'], n['Fahrersitz_Auge']['translation']
+        h, a = n['Sitz']['translation'], n['Fahrersitz_Auge']['translation']
         self.assertLess(h[0], 0)                                  # Fahrer links (-X)
         self.assertTrue(0.30 < h[1] < 0.50, h)                    # Sitzhöhe ü. Boden (real 0,35-0,45)
         self.assertTrue(1.05 < a[1] < 1.22, a)                    # Augenhöhe sitzend, Kopf bleibt unter dem Dach (1,34 m außen)

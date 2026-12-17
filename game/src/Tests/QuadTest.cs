@@ -159,3 +159,40 @@ public static partial class TestRunner
             $"Einsinken fest {fest * 100f:0.0} / trocken {trocken * 100f:0.0} / nass {nass * 100f:0.0} / graben {graben * 100f:0.0} cm; Rille Mitte {mitte * 100f:0.0} Rand {rand * 100f:0.0} cm, Kacheln {k.Anzahl}; 20 cm nass: Widerstand {r1:0.00}·Fz, Haftung {haftung:0.00}·Fz; Fenster {imBild * 100f:0.0} cm (Karte {karteZelle * 100f:0.0})");
     }
 }
+
+public static partial class TestRunner
+{
+    // Lord 17.12. privates Fundauto Olds 442 (Lizenz ROT, Workshop 3850723710): Werte, Modellknoten, Maße, nur Fundauto (nicht herstellbar/handelbar), nicht im Export
+    private static void Olds442WerteUndModell()
+    {
+        var o = VehicleDef.Olds442;
+        bool werte = o.Raeder == 4 && !o.Allrad && o.Treibstoff && o.SitzX < -0.2f && o.Spur * 0.5f / o.Schwerpunkt > 1.2f && VehicleDef.All.ContainsKey("olds442")
+            && o.Radradius > 0.3f && o.Radstand > 2.7f && o.Radstand < 3.0f;
+        bool privat = Inventory.Defs.ContainsKey("olds442") && Player.Usable.Contains("olds442") && !Craft.All.Any(r => r.Out.id == "olds442") && !LordSurvival.World.Trade.Value.ContainsKey("olds442");
+        var cfg = System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "export_presets.cfg");
+        bool export = System.IO.File.Exists(cfg) && System.IO.File.ReadAllText(cfg).Contains("assets/fahrzeuge/olds442/*");
+        bool rot = System.IO.File.Exists(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "assets/fahrzeuge/olds442/LIZENZ_ROT.txt"));
+        bool modell = true; string info = "Modell nicht im Projekt (Export für andere)";
+        if (ResourceLoader.Exists(o.Modell))
+        {
+            modell = false;
+            var n = GD.Load<PackedScene>(o.Modell).Instantiate<Node3D>();
+            var namen = new[] { "Rad_VL", "Rad_VR", "Rad_HL", "Rad_HR", "Lenkrad", "Griff_L", "Griff_R", "Sitz", "Haube", "Karosserie" };
+            var fehlt = namen.Where(x => n.FindChild(x, true, false) == null).ToList();
+            Vector3 P(string x) { var t0 = (Node3D)n.FindChild(x, true, false); var t = t0.Transform; for (var p = t0.GetParent() as Node3D; p != null && p != n; p = p.GetParent() as Node3D) t = p.Transform * t; return t.Origin; }
+            if (fehlt.Count == 0)
+            {
+                float rs = P("Rad_VL").DistanceTo(P("Rad_HL")), spur = P("Rad_VL").DistanceTo(P("Rad_VR")), rr = P("Rad_VL").Y;
+                bool vorn = P("Rad_VL").Z < P("Rad_HL").Z;
+                bool fahrer = P("Lenkrad").X < -0.2f && P("Sitz").X < -0.2f && P("Lenkrad").Z < P("Sitz").Z;
+                bool drehfrei = new[] { "Rad_VL", "Rad_VR", "Rad_HL", "Rad_HR" }.All(x => ((Node3D)n.FindChild(x, true, false)).Transform.Basis.IsEqualApprox(Basis.Identity));   // Spiel dreht/lenkt den Knoten selbst
+                modell = MathF.Abs(rs - o.Radstand) < 0.03f && MathF.Abs(spur - o.Spur) < 0.03f && MathF.Abs(rr - o.Radradius) < 0.01f && vorn && fahrer && drehfrei && MathF.Abs(P("Sitz").X - o.SitzX) < 0.05f;
+                info = $"Radstand {rs:0.000}, Spur {spur:0.000}, Radmitte-Höhe {rr:0.000} (Reifen berühren y=0), vorn −Z {vorn}, Fahrer links {fahrer}, Knoten ohne Eigendrehung {drehfrei}";
+            }
+            else info = "fehlend: " + string.Join(",", fehlt);
+            n.Free();
+        }
+        Check("Olds 442 (privat, ROT): Werte, nur Fundauto, nicht im Export, Modell (Räder/Sitz/Lenkrad/Maße)", werte && privat && export && rot && modell,
+            $"Werte {werte}, privat (nicht herstellbar/handelbar) {privat}, Exportausschluss {export}, Lizenzvermerk {rot}, Modell {modell} ({info})");
+    }
+}

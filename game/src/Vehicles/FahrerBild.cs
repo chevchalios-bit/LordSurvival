@@ -24,7 +24,7 @@ public partial class FahrerBild : Node3D
         string art = System.Environment.GetEnvironmentVariable("LS_FB_ART") ?? "motorrad";
         string aus = System.Environment.GetEnvironmentVariable("LS_FB_AUS") ?? "/tmp/fahrerbild";
         System.IO.Directory.CreateDirectory(aus);
-        var def = art switch { "fahrrad" => VehicleDef.Fahrrad, "quad" => VehicleDef.Quad, "gelaendewagen" => VehicleDef.Gelaendewagen, _ => VehicleDef.Motorrad };
+        var def = art switch { "fahrrad" => VehicleDef.Fahrrad, "quad" => VehicleDef.Quad, "gelaendewagen" => VehicleDef.Gelaendewagen, "olds442" => VehicleDef.Olds442, _ => VehicleDef.Motorrad };
 
         // Abstimm-Hilfe: Sitz-/Augenwerte und Wurzelversatz der Arme per Umgebung überschreiben (nur dieses Werkzeug)
         static float? F(string n) => float.TryParse(System.Environment.GetEnvironmentVariable(n), NumberStyles.Float, CultureInfo.InvariantCulture, out var x) ? x : null;

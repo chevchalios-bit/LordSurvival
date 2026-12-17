@@ -306,4 +306,12 @@ public partial class Vehicle
         for (int i = 0; i < 4; i++) a[i] = (_raeder[i].Name, _raeder[i].Last, _raeder[i].Kontakt, _raeder[i].Einfederung);
         return a;
     }
+
+    /// <summary>Für Proben/Bilder: Lage der Radknoten in der Welt (Mitte), Einschlag und Drehwinkel – Reifenunterkante = Mitte.Y − Radradius.</summary>
+    public (string name, Vector3 mitte, float einschlag, float drehung, bool vorn)[] RadBild()
+    {
+        var a = new (string, Vector3, float, float, bool)[4];
+        for (int i = 0; i < 4; i++) { var r = _raeder[i]; a[i] = (r.Name, r.Knoten != null ? r.Knoten.GlobalPosition : Vector3.Zero, r.Einschlag, r.Drehung, r.Vorn); }
+        return a;
+    }
 }

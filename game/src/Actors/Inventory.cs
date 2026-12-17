@@ -83,6 +83,7 @@ public sealed class Inventory
         // Motorrad (Master v19 Kap. 11h/11i, Lord 15.12.): Teile wie im Vorbild 7 Days (Rahmen, Lenker, 2 Räder, Motor, Batterie) plus Tank;
         // Gewicht als Gegenstand wie im Vorbild tragbar gehalten (echt ~120 kg), Benzin 1 Stück = 1 Liter
         ["gelaendewagen"] = new("gelaendewagen", "Geländewagen", 120.0f, "aufstellen; E einsteigen (tankt Benzin aus dem Gepäck), E halten aufheben"),
+        ["olds442"] = new("olds442", "Olds 442 (privat, ROT)", 120.0f, "privates Fundauto (Lizenz ROT, nicht für Weitergabe); aufstellen; E einsteigen, E halten aufheben"),
         ["fahrgestell_4x4"] = new("fahrgestell_4x4", "Fahrgestell 4×4", 45.0f, "Fahrzeugteil (Passform Geländewagen): Leiterrahmen, Achsen, Allrad-Verteilergetriebe"),
         ["autozubehoer"] = new("autozubehoer", "Autozubehör", 15.0f, "Fahrzeugteil (Pkw): Sitze, Lenkrad, Scheiben, Lichter"),
         ["autorad"] = new("autorad", "Autorad", 14.0f, "Fahrzeugteil (Pkw): Reifen 16 Zoll auf Stahlfelge"),

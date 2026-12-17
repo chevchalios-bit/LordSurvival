@@ -102,7 +102,7 @@ public partial class Main
     /// <summary>Jedes Bild: Halten von E auswerten, Arme auf den Lenker legen.</summary>
     private void VehicleFrame(float dt)
     {
-        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; SpawnStarterBike(_player.GlobalPosition); }
+        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; SpawnStarterBike(_player.GlobalPosition); SpawnStarterOlds(_player.GlobalPosition); }
         if (_vehHold != null)
         {
             if (!GodotObject.IsInstanceValid(_vehHold) || _player.Riding != null) _vehHold = null;
@@ -268,6 +268,22 @@ public partial class Main
             if (hit.Count == 0) continue;
             p = (Vector3)hit["position"] + Vector3.Up * 0.05f;
             var v = SpawnVehicle(VehicleDef.Fahrrad, p, 0.6f);
+            if (!v.Blockiert()) return;
+            _vehicles.Remove(v); v.QueueFree();
+        }
+    }
+
+    /// <summary>Privates Fundauto (Olds 442, Lizenz ROT): steht am Start, nur wenn die Datei vorhanden ist (im Export für andere ausgeschlossen).</summary>
+    private void SpawnStarterOlds(Vector3 start)
+    {
+        if (!ResourceLoader.Exists(VehicleDef.Olds442.Modell)) return;
+        foreach (var off in new[] { new Vector3(-7.0f, 0, -4.0f), new Vector3(7.0f, 0, -4.0f), new Vector3(-7.0f, 0, 6.0f), new Vector3(7.0f, 0, 6.0f), new Vector3(0, 0, -9.0f) })
+        {
+            var p = start + off;
+            var hit = Ray(p + Vector3.Up * 3f, p + Vector3.Down * 8f);
+            if (hit.Count == 0) continue;
+            p = (Vector3)hit["position"] + Vector3.Up * 0.1f;
+            var v = SpawnVehicle(VehicleDef.Olds442, p, 0.6f);
             if (!v.Blockiert()) return;
             _vehicles.Remove(v); v.QueueFree();
         }

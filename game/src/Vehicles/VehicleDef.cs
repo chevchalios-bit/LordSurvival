@@ -170,5 +170,25 @@ public sealed record VehicleDef
         Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E aussteigen.",
     };
 
-    public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad, [Quad.Id] = Quad, [Gelaendewagen.Id] = Gelaendewagen };
+    /// <summary>Olds 442 (70er Muscle-Car). PRIVATER PLATZHALTER, Lizenz ROT (Workshop 3850723710, Modell KI5, Lizenz unbekannt): nur als Fundauto am Start,
+    /// nicht herstellbar, nicht im Export für andere (export_presets exclude_filter), vor jeder Weitergabe ersetzen. Werte nach Maß/Größe des Modells (5,03 × 1,87 × 1,34 m).</summary>
+    public static readonly VehicleDef Olds442 = new()
+    {
+        Id = "olds442", Name = "Olds 442 (privat, ROT)", Klasse = VehicleClass.Limousine, Passform = "olds442",
+        Modell = "res://assets/fahrzeuge/olds442/olds442.glb",
+        Raeder = 4, MasseKg = 1770f, Radstand = 2.90f, Spur = 1.511f, Radradius = 0.36f, Schwerpunkt = 0.55f,
+        Tempo = 18f, TempoSprint = 32f, TempoRueck = 5f,
+        Beschleunigung = 6f, Bremsen = 9f, Rollen = 0.5f,
+        LenkMax = 33f, LenkRate = 100f, NeigungMax = 0f, LenkradFaktor = 15f,
+        ReifenBreite = 0.24f, Bodenfreiheit = 0.14f, Federweg = 0.12f, Daempfung = 0.38f, Haftung = 1.0f, LeistungKW = 270f, Zugkraft = 9500f, CwA = 0.75f, Stabi = 0.6f, Allrad = false,
+        BoxBreite = 1.80f, BoxHoehe = 0.95f, KastenLaenge = 4.9f, KastenUnten = 0.30f,
+        SitzX = -0.435f, SitzZ = -0.18f, SitzY = 0f, Auge = 1.15f,
+        Oberkoerper = new(0f, 0f, 0f),
+        SprintAusdauer = 0f, Laerm = 45f, LaermSprint = 65f,
+        Stauraum = 30, Haltbarkeit = 3500f, Treibstoff = true, TankLiter = 70f, Verbrauch = 20f,
+        Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
+        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E aussteigen.",
+    };
+
+    public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad, [Quad.Id] = Quad, [Gelaendewagen.Id] = Gelaendewagen, [Olds442.Id] = Olds442 };
 }

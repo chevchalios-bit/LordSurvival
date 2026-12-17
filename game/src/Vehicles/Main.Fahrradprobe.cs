@@ -128,6 +128,15 @@ public partial class Main
             FpLine($"Federung in Ruhe: Summe {v.RadlastSumme:0} N (Soll {soll:0}), Räder am Boden {v.RaederAmBoden}/4 ({je}) {(MathF.Abs(v.RadlastSumme - soll) < soll * 0.1f && v.RaederAmBoden == 4 ? "ok" : "FEHLER")}");
         }
 
+        if (v.Vierrad)
+        {
+            // Reifen im Boden? Unterkante (Radmitte − Radradius) gegen Geländehöhe unter dem Rad (Soll: −2 … +3 cm), in Ruhe
+            float minAbs = 9f, maxAbs = -9f; string rb = "";
+            foreach (var r in v.RadBild()) { float ab = r.mitte.Y - v.Def.Radradius - _w.Height(r.mitte.X, r.mitte.Z); minAbs = MathF.Min(minAbs, ab); maxAbs = MathF.Max(maxAbs, ab); rb += $"{r.name} {ab * 100f:0.0} cm, "; }
+            FpLine($"Reifen am Boden (Ruhe): Unterkante über Gelände {rb}{(minAbs > -0.04f && maxAbs < 0.05f ? "ok" : "FEHLER")}");
+            await FpOutside(v, "01b_seite", 4.2f, 4f, 0.7f); await FpOutside(v, "01c_vorn", 4.0f, 0f, 0.9f); await FpOutside(v, "01d_schraeg", 4.5f, 0.7f, 1.5f);
+        }
+
         // 2) Aufsteigen (kurz E)
         // Blick auf das Fahrzeug, dann E kurz (echter Eingabeweg)
         var eye = _player.Cam.GlobalPosition; var to = v.GlobalPosition + Vector3.Up * 0.8f - eye;
@@ -174,11 +183,24 @@ public partial class Main
         await FpTicks(120 * 2);
         // 5) Kurve links (Tasten), Wendekreis aus Gierrate
         inp.Lenken = -1f; float yaw0 = v.Sim.Yaw; float leanMax = 0;
+        float stMax = 0f, stSim = 0f, drehSumme = 0f, drehAlt = 0f, minUnter = 9f, maxUnter = -9f; int nUnter = 0;
+        if (v.Vierrad) drehAlt = v.RadBild()[2].drehung;
+        float drehMin = 9f;
         for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); if (i == 160) await FpShot("05_kurve_links_ego");
+            if (v.Vierrad) { stSim = MathF.Max(stSim, MathF.Abs(v.Sim.Steer)); var rbs = v.RadBild(); foreach (var r in rbs) { if (r.vorn) stMax = MathF.Max(stMax, MathF.Abs(r.einschlag)); float u = r.mitte.Y - v.Def.Radradius - _w.Height(r.mitte.X, r.mitte.Z); if (v.RaederAmBoden >= 3) { minUnter = MathF.Min(minUnter, u); maxUnter = MathF.Max(maxUnter, u); nUnter++; } } float dd = Mathf.Wrap(rbs[2].drehung - drehAlt, -Mathf.Pi, Mathf.Pi); drehAlt = rbs[2].drehung; drehSumme += dd; drehMin = MathF.Min(drehMin, v.Sim.Speed > 3f ? dd : 9f); }
             if (v.Vierrad && System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 15 == 0) GD.Print($"SPUR t={i / 120f:0.00} v={v.Sim.Speed:0.0} roll={Mathf.RadToDeg(v.Sim.Lean):0} steer={Mathf.RadToDeg(v.Sim.Steer):0.0} up={v.Fahrgestell.GlobalTransform.Basis.Y} pos={v.GlobalPosition} " + string.Join(" ", System.Linq.Enumerable.Select(v.RadWerte(), r => $"{r.last:0}{(r.kontakt ? "" : "!")}"))); }
         float rate = Mathf.Wrap(v.Sim.Yaw - yaw0, -Mathf.Pi, Mathf.Pi) / 2f;
         float radius = MathF.Abs(rate) > 1e-3f ? MathF.Abs(v.Sim.Speed / rate) : 999f;
         FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && (v.Vierrad ? v.RaederAmBoden >= 3 && leanMax < 0.35f : leanMax > 0.05f) ? "ok" : "FEHLER")}");
+        if (v.Vierrad)
+        {
+            // Räder drehen sich mit (Hinterrad: Drehwinkel je Physikschritt wächst, Umfangsweg ≈ gefahrene Strecke), Vorderräder lenken mit, Reifen im Boden?
+            float rWeg = drehSumme * v.Def.Radradius, rSoll = v.Sim.Speed * 2f;
+            bool dreht = drehSumme > 1f && drehMin > -0.001f && MathF.Abs(rWeg - rSoll) < rSoll * 0.35f + 0.5f;
+            bool lenkt = stMax > Mathf.DegToRad(1f) && stMax < Mathf.DegToRad(v.Def.LenkMax * 1.3f) && MathF.Abs(stMax - stSim) < stSim * 0.35f + Mathf.DegToRad(0.5f);   // Rad folgt dem Lenkwinkel der Fahrphysik
+            bool boden = nUnter > 0 && minUnter > -0.08f && maxUnter < 0.30f;
+            FpLine($"Räder in der Kurve: Hinterrad dreht {Mathf.RadToDeg(drehSumme):0}° in 2 s (Umfangsweg {rWeg:0.0} m, gefahren ≈ {rSoll:0.0} m, nie rückwärts {drehMin > -0.001f}), Vorderräder Einschlag bis {Mathf.RadToDeg(stMax):0.0}° (Fahrphysik {Mathf.RadToDeg(stSim):0.0}°, Max {v.Def.LenkMax:0}°), Reifenunterkante über Gelände {minUnter * 100f:0.0} … {maxUnter * 100f:0.0} cm {(dreht && lenkt && boden ? "ok" : "FEHLER")}");
+        }
         await FpOutside(v, "06_kurve_aussen", 4.0f, -1f, 1.4f);
         inp.Lenken = 0f;
         // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts – Vierrad vom freien Platz aus (sonst hängt das Ergebnis am Baum hinter der Kurve)
@@ -228,7 +250,7 @@ public partial class Main
             inp.Gas = 1f; float vMax = 0f;
             for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); vMax = MathF.Max(vMax, v.Sim.Speed); if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 60 == 0) GD.Print($"SCHLAMM i={i} v={v.Sim.Speed:0.00} kraft={v.AntriebKraft:0} tiefe={v.SpurTiefe:0.000} boden={v.RaederAmBoden} gas={inp.Gas} benzin={v.Benzin:0.0} lin={v.Velocity}"); if (i == 120 * 4) await FpShot("05b_schlamm_ego"); }
             float tiefeFahrt = v.SpurTiefe, spur = Vehicle.Spuren.Tiefe(v.GlobalPosition.X - v.GlobalTransform.Basis.Z.X * -2.5f, v.GlobalPosition.Z - v.GlobalTransform.Basis.Z.Z * -2.5f);
-            FpLine($"Schlamm: Höchsttempo {vMax * 3.6f:0} km/h in 5 s (trocken {vTrocken * 3.6f:0} in 4 s), Spur unter den Rädern {tiefeFahrt * 100f:0.0} cm, Kacheln {Vehicle.Spuren.Anzahl} {(vTrocken > 5f && vMax > 1f && vMax < vTrocken * 0.85f && tiefeFahrt > 0.01f && Vehicle.Spuren.Anzahl > 0 ? "ok" : "FEHLER")}");
+            FpLine($"Schlamm: Höchsttempo {vMax * 3.6f:0} km/h in 5 s (trocken {vTrocken * 3.6f:0} in 4 s), Spur unter den Rädern {tiefeFahrt * 100f:0.0} cm, Kacheln {Vehicle.Spuren.Anzahl} {(vTrocken > 5f && vMax > (v.Def.Allrad || v.Def.Raeder < 4 ? 1f : 0.3f) && vMax < vTrocken * 0.85f && tiefeFahrt > 0.01f && Vehicle.Spuren.Anzahl > 0 ? "ok" : "FEHLER")}");
             await FpOutside(v, "05c_spuren_aussen", 5.0f, 1f, 2.2f);
             // Festfahren: anhalten, dann Vollgas auf der Stelle mit angezogener Handbremse vorn nicht möglich → Gas gegen eine Mulde: Räder drehen durch und graben
             inp.Gas = -1f; await FpTicks(240); inp.Gas = 0f; await FpTicks(60);

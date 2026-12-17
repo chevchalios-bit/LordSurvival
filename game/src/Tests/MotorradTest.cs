@@ -119,7 +119,7 @@ public static partial class TestRunner
     // VehicleFrame im _Process, Player.Riding/RideStep, Arme, Absteigen, Speichern/Laden, Aufheben durch Halten). Startet die Motorradprobe
     // als eigenen Godot-Lauf (headless, Testwelt LORD-16, neuer Weltordner, kein bestehender Spielstand wird berührt) und wertet ihr Ergebnis aus.
     // Rot, sobald eine Verdrahtung fehlt. Master v19 Kap. 11: „… mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand …“.
-    private static void FahrzeugVerdrahtung() { FahrzeugVerdrahtung("fahrrad", "Fahrradprobe"); FahrzeugVerdrahtung("motorrad", "Motorradprobe"); FahrzeugVerdrahtung("quad", "Quadprobe"); FahrzeugVerdrahtung("gelaendewagen", "Geländewagenprobe"); }
+    private static void FahrzeugVerdrahtung() { FahrzeugVerdrahtung("fahrrad", "Fahrradprobe"); FahrzeugVerdrahtung("motorrad", "Motorradprobe"); FahrzeugVerdrahtung("quad", "Quadprobe"); FahrzeugVerdrahtung("gelaendewagen", "Geländewagenprobe"); if (ResourceLoader.Exists("res://assets/fahrzeuge/olds442/olds442.glb")) FahrzeugVerdrahtung("olds442", "Olds442probe"); }
 
     private static void FahrzeugVerdrahtung(string id, string probe)
     {

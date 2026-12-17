@@ -16,7 +16,10 @@ RADIUS, BREITE = 0.36, 0.24
 YG, KY = -0.396, 1.18
 SPUR = 0.7556                      # Radmitte seitlich (Skript des Mods)
 RADMITTE_Z_V, RADMITTE_Z_H = -1.65, 1.25   # aus den Radlauföffnungen der Karosserie gemessen (Godot-Z, vorn = -Z)
-HUEFTE = (-0.435, 0.05)            # Fahrersitz: x (links = -X), z der Sitzfläche (Mitte des Schalensitzes, Modellmaß)
+SITZ_DZ = -0.30                    # Vordersitze nach vorn: im Mod sitzt der Fahrer 0,9 m hinter der Armaturenbrett-Kante (zu weit für Lenkrad und Arme)
+HUEFTE = (-0.435, 0.05 + SITZ_DZ)  # Fahrersitz: x (links = -X), z der Sitzfläche (Mitte des Schalensitzes, Modellmaß)
+LENKRAD = (-0.435, 0.30, -0.55)    # Lenkradmitte: x, Höhe über der Sitzfläche, z (0,35 m vor dem Auge wie im Geländewagen, Arme gebeugt)
+LENKRAD_NEIGUNG = 58.0             # Grad, Kranzebene gegen die Waagerechte (Vorbild Geländewagen 55°)
 SITZ_AUGE = 0.74                   # Augenhöhe über der Sitzfläche für 1,80-m-Spieler (Sitzhöhe Auge ca. 0,74 m)
 
 # Teilname im FBX -> (Teil im Spiel, Material)
@@ -96,6 +99,51 @@ def rad_mesh(seg=32):
         I[1].extend([base, base+1+2*i+1, base+1+2*i])
     return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), [np.array(x, np.uint32) for x in I]
 
+
+def torus(R, r, seg=40, rseg=10):
+    P, N, UV, I = [], [], [], []
+    for i in range(seg+1):
+        a = 2*math.pi*i/seg
+        for k in range(rseg+1):
+            b = 2*math.pi*k/rseg
+            cx, cz = math.cos(a), math.sin(a)
+            n = (math.cos(b)*cx, math.sin(b), math.cos(b)*cz)
+            P.append(((R + r*math.cos(b))*cx, r*math.sin(b), (R + r*math.cos(b))*cz)); N.append(n); UV.append((i/seg, k/rseg))
+    for i in range(seg):
+        for k in range(rseg):
+            q = i*(rseg+1)+k; I.extend([q, q+rseg+1, q+1, q+1, q+rseg+1, q+rseg+2])
+    return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), np.array(I, np.uint32)
+
+def zylinder(a, b, r, seg=16):
+    """Zylinder von Punkt a nach b (Mantel + Deckel), Radius r."""
+    a = np.array(a, float); b = np.array(b, float); ax = b - a; ln = np.linalg.norm(ax); ax /= ln
+    h = np.array([1, 0, 0]) if abs(ax[0]) < 0.9 else np.array([0, 1, 0]); u = np.cross(ax, h); u /= np.linalg.norm(u); v = np.cross(ax, u)
+    P, N, UV, I = [], [], [], []
+    for i in range(seg+1):
+        c = math.cos(2*math.pi*i/seg); s = math.sin(2*math.pi*i/seg); d = u*c + v*s
+        P.extend([a + d*r, b + d*r]); N.extend([d, d]); UV.extend([(i/seg, 0), (i/seg, 1)])
+    for i in range(seg): q = 2*i; I.extend([q, q+1, q+2, q+1, q+3, q+2])
+    for end, sg in ((a, -1), (b, 1)):
+        base = len(P); P.append(end); N.append(ax*sg); UV.append((0.5, 0.5))
+        for i in range(seg+1):
+            c = math.cos(2*math.pi*i/seg); s = math.sin(2*math.pi*i/seg); P.append(end + (u*c + v*s)*r); N.append(ax*sg); UV.append((0, 0))
+        for i in range(seg): I.extend([base, base+1+i, base+2+i] if sg > 0 else [base, base+2+i, base+1+i])
+    return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), np.array(I, np.uint32)
+
+def vereine(teile):
+    off = 0; P, N, UV, I = [], [], [], []
+    for p, n, uv, i in teile: P.append(p); N.append(n); UV.append(uv); I.append(i + off); off += len(p)
+    return np.vstack(P), np.vstack(N), np.vstack(UV), np.concatenate(I)
+
+def lenkrad_mesh():
+    """Lenkrad in der XZ-Ebene (Achse = Y), Kranz-Mittellinie Radius 0,175 (dort liegen die Griffmarker), Nabe + 3 Speichen."""
+    R = 0.175
+    t = [torus(R, 0.014)]
+    nabe = zylinder((0, -0.02, 0), (0, 0.03, 0), 0.04); t.append(nabe)
+    for w in (math.radians(90), math.radians(210), math.radians(330)):   # Speichen unten, links oben, rechts oben (von der Nabe zum Kranz)
+        t.append(zylinder((0, 0, 0), (R*0.98*math.cos(w), 0.0, R*0.98*math.sin(w)), 0.009, 8))
+    return vereine(t)
+
 class GLB:
     def __init__(s): s.bin = bytearray(); s.bv = []; s.acc = []; s.nodes = []; s.meshes = []; s.mats = []; s.tex = []; s.img = []
     def buf(s, arr, target=None):
@@ -143,29 +191,55 @@ def main(mod, out):
      {'name': 'glas', 'alphaMode': 'BLEND', 'pbrMetallicRoughness': {'baseColorTexture': {'index': t_lack}, 'baseColorFactor': [1, 1, 1, 0.45], 'metallicFactor': 0.0, 'roughnessFactor': 0.08}},
      {'name': 'innen', 'pbrMetallicRoughness': {'baseColorTexture': {'index': t_innen}, 'metallicFactor': 0.0, 'roughnessFactor': 0.8}},
      {'name': 'reifen', 'pbrMetallicRoughness': {'baseColorFactor': [0.04, 0.04, 0.04, 1], 'metallicFactor': 0.0, 'roughnessFactor': 0.9}},
-     {'name': 'felge', 'pbrMetallicRoughness': {'baseColorFactor': [0.62, 0.62, 0.64, 1], 'metallicFactor': 0.9, 'roughnessFactor': 0.35}}]
+     {'name': 'felge', 'pbrMetallicRoughness': {'baseColorFactor': [0.62, 0.62, 0.64, 1], 'metallicFactor': 0.9, 'roughnessFactor': 0.35}},
+     {'name': 'lenkrad', 'pbrMetallicRoughness': {'baseColorFactor': [0.05, 0.05, 0.055, 1], 'metallicFactor': 0.1, 'roughnessFactor': 0.6}},
+     {'name': 'saeule', 'pbrMetallicRoughness': {'baseColorFactor': [0.12, 0.12, 0.13, 1], 'metallicFactor': 0.5, 'roughnessFactor': 0.5}}]
     mid = {'lack': 0, 'glas': 1, 'innen': 2}
     G.nodes.append({'name': 'Olds442', 'children': []})
     info = {}
-    for fname, tname, mat in TEILE:
-        p, n, uv = geometrie(geo_of[fname]); m = G.mesh(p, n, uv, [(mid[mat], np.arange(len(p), dtype=np.uint32))])
+    def teil(tname, p, n, uv, mat):
+        m = G.mesh(p, n, uv, [(mid[mat], np.arange(len(p), dtype=np.uint32))])
         node = {'name': tname, 'mesh': m}
         if tname in SCHARNIER: node['extras'] = {'scharnier': [round(v, 4) for v in umr(SCHARNIER[tname])]}
         G.nodes.append(node); G.nodes[0]['children'].append(len(G.nodes)-1); info[tname] = len(p)//3
+    def gespiegelt(p, n, uv):   # Beifahrerseite: x spiegeln, Dreiecksfolge umdrehen
+        p2, n2, uv2 = p.copy(), n.copy(), uv.copy(); p2[:, 0] *= -1; n2[:, 0] *= -1
+        k = np.arange(len(p2)).reshape(-1, 3)[:, ::-1].ravel()
+        return p2[k], n2[k], uv2[k]
+    for fname, tname, mat in TEILE:
+        p, n, uv = geometrie(geo_of[fname])
+        if tname == 'Sitz_V': p = p + np.array([0, 0, SITZ_DZ], np.float32)
+        teil(tname, p, n, uv, mat)
+        if tname in ('Sitz_V', 'Sitz_H'): teil(tname + '_R', *gespiegelt(p, n, uv), mat)
     # Räder (eigener Bau, Maße wie im Skript)
     rp, rn, ruv, ri = rad_mesh()
     rm = G.mesh(rp, rn, ruv, [(3, ri[0]), (4, ri[1])])
     # Räder: Reifen stehen auf y=0 (Radmitte = RADIUS), Position aus den Radläufen
     for nm, x, z in (('Rad_VL', -SPUR, RADMITTE_Z_V), ('Rad_VR', SPUR, RADMITTE_Z_V), ('Rad_HL', -SPUR, RADMITTE_Z_H), ('Rad_HR', SPUR, RADMITTE_Z_H)):
-        G.nodes.append({'name': nm, 'mesh': rm, 'translation': [x, RADIUS, z], **({'rotation': [0, 1, 0, 0]} if x > 0 else {})})
+        # Knoten ohne Drehung (das Spiel dreht ihn um X und lenkt um Y); Reifenmodell als Kind, rechts um 180° gedreht (Felge zeigt nach außen)
+        G.nodes.append({'name': nm, 'translation': [x, RADIUS, z], 'children': [len(G.nodes)+1]})
         G.nodes[0]['children'].append(len(G.nodes)-1)
-    # Fahrersitz-Marker (leere Knoten): Hüftpunkt auf der Sitzfläche, Auge darüber (für den Spieler beim Fahren)
+        G.nodes.append({'name': 'Reifen_' + nm[4:], 'mesh': rm, **({'rotation': [0, 1, 0, 0]} if x > 0 else {})})
+    # Fahrersitz-Marker: Hüftpunkt auf der Sitzfläche, Auge darüber (für den Spieler beim Fahren)
     sitzflaeche = (-0.05 - YG)*KY   # Sitzfläche liegt im Mod bei Modell-y -0,05 (aus dem Sitznetz gemessen)
-    G.nodes.append({'name': 'Fahrersitz_Huefte', 'translation': [HUEFTE[0], round(sitzflaeche, 4), HUEFTE[1]]})
+    G.nodes.append({'name': 'Sitz', 'translation': [HUEFTE[0], round(sitzflaeche, 4), HUEFTE[1]]})
     G.nodes.append({'name': 'Fahrersitz_Auge', 'translation': [HUEFTE[0], round(sitzflaeche + SITZ_AUGE, 4), HUEFTE[1] - 0.10]})
     G.nodes[0]['children'] += [len(G.nodes)-2, len(G.nodes)-1]
-    info['_huefte_y'] = round(sitzflaeche, 3); info['_auge_y'] = round(sitzflaeche + SITZ_AUGE, 3)
+    # Lenkrad: Knoten 'Lenkrad' (Drehachse = lokales Y, Kranzebene XZ), Kinder Griff_L/Griff_R (Handmarker) und Kranz, Neigung wie im Geländewagen
+    lm = G.mesh(*lenkrad_mesh()[:3], [(5, lenkrad_mesh()[3])])
+    th = math.radians(LENKRAD_NEIGUNG) / 2
+    lc = [LENKRAD[0], round(sitzflaeche + LENKRAD[1], 4), LENKRAD[2]]
+    base = len(G.nodes)
+    G.nodes.append({'name': 'Lenkrad', 'translation': lc, 'rotation': [math.sin(th), 0, 0, math.cos(th)], 'children': [base+1, base+2, base+3]})
+    G.nodes += [{'name': 'Griff_L', 'translation': [-0.175, 0, 0]}, {'name': 'Griff_R', 'translation': [0.175, 0, 0]}, {'name': 'Lenkrad_Kranz', 'mesh': lm}]
+    G.nodes[0]['children'].append(base)
+    # Lenksäule (dreht nicht mit): von der Nabe in Achsrichtung nach vorn unten bis unters Armaturenbrett
+    ax = np.array([0, math.cos(math.radians(LENKRAD_NEIGUNG)), math.sin(math.radians(LENKRAD_NEIGUNG))])   # Y' des Lenkrads (zum Fahrer)
+    a = np.array(lc) - ax*0.02; b = np.array(lc) - ax*0.50
+    sp, sn, suv, si = zylinder(a, b, 0.032)
+    sm = G.mesh(sp, sn, suv, [(6, si)]); G.nodes.append({'name': 'Lenksaeule', 'mesh': sm}); G.nodes[0]['children'].append(len(G.nodes)-1)
+    info['Lenkrad'] = len(lenkrad_mesh()[3])//3; info['_huefte_y'] = round(sitzflaeche, 3); info['_auge_y'] = round(sitzflaeche + SITZ_AUGE, 3); info['_lenkrad'] = lc
     G.save(out, None)
-    print(json.dumps({'dreiecke': info, 'gesamt': sum(v for k, v in info.items() if not k.startswith('_')), 'datei': out, 'bytes': os.path.getsize(out)}, indent=1))
+    print(json.dumps({'dreiecke': info, 'gesamt': sum(v for k, v in info.items() if not k.startswith('_') and isinstance(v, int)), 'datei': out, 'bytes': os.path.getsize(out)}, indent=1))
 
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2])
