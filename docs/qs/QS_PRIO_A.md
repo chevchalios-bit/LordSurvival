@@ -610,3 +610,15 @@ Gilt statt der beiden "Vorbereitung Varianten"-Pläne weiter oben (diese bleiben
 | V6 | Massivtreppe Beton: lauf, sockel, kante, massiv (`p53`) | v2 andere Bruchlagen, v3 Laub, v4 Feuchte/Moos, v5 Farbstreifen | 5 | 3 | ob `sockel` neben `massiv` bleibt; Stahlbeton/Stein; Abgrenzung zu `trf_2_*`; Austritt/Podest fehlen noch |
 
 Gemeinsam je Job: Saat bzw. `var` in Name und Zufall aufnehmen (Grundvariante bleibt byte-gleich), Texturen im Familienordner `tex/` teilen, `vorab_pruefung.py` 0 Fehler, Vorschau ALT/NEU, danach Godot-Import und Spielbild.
+
+## Nachbesserung Holz-/Blechfuss und Treppenausbrueche (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht ausgerollt**, keine Note, kein Spielbild (Blender-Vorschauen).
+
+| Punkt | Jetzt | Bild |
+|---|---|---|
+| Holz: Striche über der Brettkante | entfernt; unterste Kante 3–5 cm vergraut und dunkler in ungleich langen Faserstücken, unten ausgefranst; Blech-Tropfleiste beim Holz weg | `bilder_prio_a/wandset_sockel.jpg` |
+| Blech: gerader orangener Rostfuß | Umriss 2–15 cm als Geometrie, Läufer in den Wellentälern, einzelne Flecken; Farbe und Flecken aus `rusty_metal_02` (CC0) mit `rost_ton` 0,6 | ebenda |
+| Treppe: große Ausbrüche flach | je Ausbruch eigenes Bild mit heller Matrix, Kies, Mulde in der Normalmap und Schlagschatten; Mitte 0,85 statt 0,62 tief; 446–480 Dreiecke | `bilder_prio_a/treppe_bruch.jpg` |
+
+`vorab_pruefung.py`: 0 Fehler (Wandsets 31, Treppe siehe Lauf). Im Spiel nicht geprüft: Der Wandset-Shader färbt Brett und Blech nach Weltposition, der Fuß behält die Bildfarben; wie das zusammenpasst, ist offen. `treppe_muster.jpg` zeigt noch den Stand davor. Die früheren Bruch- und Atlas-Texturen liegen noch unbenutzt in `tex/`.

@@ -57,6 +57,10 @@ if "--render" in sys.argv:
     def weg(objs):
         for o in objs: bpy.data.objects.remove(o)
 
+    if stand.startswith("BRUCH"):                                   # nur die grossen Ausbrueche, nah
+        objs = laden("_1x1_beschaedigt", (0, 0, 0)); bild("gross", (0.2, -0.12, 0.40), 14, 40, 0.95, 55)
+        bild("zweiter", (-0.28, 0.28, 0.80), -14, 40, 0.75, 55); bild("ganz", (0.0, -0.05, 0.55), 18, 34, 2.0, 55)
+        sys.exit(0)
     objs = lauf(("_sockel", "", ""), ""); bild("heil_lauf", (0, 1.0, 1.45), 48, 12, 8.6, 55); weg(objs)
     for zust in ("verwittert", "beschaedigt"):
         objs = lauf(("_sockel", "", ""), "_" + zust); bild(zust + "_nah", (0.0, -0.05, 0.45), 18, 34, 1.9, 55); weg(objs)
@@ -70,12 +74,15 @@ if "--render" in sys.argv:
 
 from PIL import Image, ImageDraw, ImageFont
 ZIEL, GLB, ARBEIT, ALT = sys.argv[1:5]
+NUR_BRUCH = "--bruch" in sys.argv
 for stand, ordner in (("ALT", ALT), ("NEU", GLB)):
     os.makedirs(ARBEIT + "/" + stand, exist_ok=True)
-    subprocess.run([BLENDER, "--factory-startup", "--disable-autoexec", "-b", "-P", ICH, "--", "--render", os.path.abspath(ordner), os.path.abspath(ARBEIT + "/" + stand), stand], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([BLENDER, "--factory-startup", "--disable-autoexec", "-b", "-P", ICH, "--", "--render", os.path.abspath(ordner), os.path.abspath(ARBEIT + "/" + stand), "BRUCH" if NUR_BRUCH else stand], check=True, stdout=subprocess.DEVNULL)
 BILDER = [("%s, %s" % (t, st), "%s/%s.png" % (st, n)) for n, t in (("heil_lauf", "Lauf heil"), ("verwittert_nah", "verwittert nah"), ("beschaedigt_nah", "beschaedigt nah"), ("kante", "Rutschkante")) for st in ("ALT", "NEU")]
 BILDER += [("NEU massiv heil: Wange mit Schalungsbild", "NEU/massiv_heil.png"), ("NEU massiv verwittert", "NEU/massiv_verwittert.png"),
            ("NEU massiv beschaedigt", "NEU/massiv_beschaedigt.png"), ("NEU massiv als Lauf (grau = Fuellblock darunter)", "NEU/massiv_lauf.png")]
+if NUR_BRUCH:
+    BILDER = [("%s, %s" % (t, st), "%s/%s.png" % (st, n)) for n, t in (("gross", "grosser Ausbruch"), ("zweiter", "zweiter Ausbruch"), ("ganz", "Block beschaedigt")) for st in ("ALT", "NEU")]
 BR, BH_ = 480, 320
 f = ImageFont.truetype("arial.ttf", 15); fett = ImageFont.truetype("arialbd.ttf", 17)
 s = Image.new("RGB", (BR, 32 + len(BILDER) * (BH_ + 24)), (26, 26, 26)); d = ImageDraw.Draw(s)

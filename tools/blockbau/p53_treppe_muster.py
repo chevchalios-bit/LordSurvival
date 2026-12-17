@@ -175,9 +175,71 @@ def brueche(zust):
             "beschaedigt": [(1, 0.20, 0.24, 0.095), (3, -0.30, 0.13, 0.065), (0, -0.40, 0.08, 0.04), (4, 0.42, 0.07, 0.035)]}[zust]
 
 
+S_UNTEN, S_OBEN = 1.15, 1.25          # Bruchflaeche reicht je Spalte von -1,15 d (Setzstufe) bis +1,25 d (Auftritt), Kante = 0
+
+
+def bake_bruch(zust, geo, spalten, kante):
+    """Eigener Bruchgrund je grossem Ausbruch: Mulde und Kieskoerner als Hoehe -> Normalmap, Schlagschatten unter der oberen Bruchkante
+    in der Albedo (Tiefe ohne zusaetzliche Dreiecke). Kacheln untereinander in einem Bild 1024 px breit, Texel in beiden Richtungen gleich gross.
+    Rueckgabe: Material und je Ausbruch (x-Anfang, S-Oben, Meter je Pixel, Zeile, Hoehe)."""
+    kacheln, lagen, zeile = [], [], 0
+    for nr, (s_, cx, hb, t) in enumerate(geo):
+        xs = spalten[s_]; ds = [max(kante[(s_, x)]) for x in xs]
+        x0 = max(-0.5, cx - hb - 0.03); x1 = min(0.5, cx + hb + 0.03)
+        dmax = max(d for x, d in zip(xs, ds) if x0 - 0.2 < x < x1 + 0.2)
+        s0, s1 = S_OBEN * dmax + 0.006, -S_UNTEN * dmax - 0.006
+        px = max((x1 - x0) / 1024.0, 0.00045); w, h = int((x1 - x0) / px), int((s0 - s1) / px)
+        X = (x0 + np.arange(w) * px)[None, :].repeat(h, 0).astype(np.float32)
+        Sm = (s0 - np.arange(h) * px)[:, None].repeat(w, 1).astype(np.float32)
+        d = np.interp(X[0], xs, ds)[None, :]
+        oben, unten = S_OBEN * d - Sm, Sm + S_UNTEN * d                    # Abstand zur oberen / unteren Bruchkante (m, > 0 innen)
+        innen = np.minimum(oben, unten)
+        r = S.rng_("bruchgrund", zust, nr)
+        a = np.ones((h, w, 3), np.float32) * np.array((197, 186, 165), np.float32)                    # heller Zementstein
+        a *= (0.84 + 0.30 * S.rauschen(h, w, 0.003 / px, "bg", nr))[..., None] * (0.90 + 0.20 * S.rauschen(h, w, 0.03 / px, "bg2", nr))[..., None]
+        tief = -np.clip(innen / 0.035, 0, 1) ** 0.6 * t * 0.55             # Mulde
+        tief += (S.rauschen(h, w, 0.022 / px, "bg3", nr) - 0.5) * 0.014 + (S.rauschen(h, w, 0.006 / px, "bg4", nr) - 0.5) * 0.004
+        farben = ((158, 149, 134), (212, 202, 180), (142, 135, 124), (180, 148, 114), (228, 220, 202), (126, 120, 110), (170, 157, 134))
+        n_stein = int((x1 - x0) * (s0 - s1) * 3200)
+        for i in range(n_stein):                                           # Kies: wenige grosse, viele kleine Koerner
+            g = float(r.uniform(0.010, 0.019) if i < n_stein // 12 else r.uniform(0.0028, 0.0085)) / px
+            mx, my = float(r.uniform(0, w)), float(r.uniform(0, h)); eck = int(r.integers(5, 9))
+            R = int(g * 1.6) + 12; bx, by = int(mx) - R, int(my) - R
+            im = Image.new("L", (2 * R, 2 * R), 0)
+            ImageDraw.Draw(im).polygon([(mx - bx + math.cos(q) * g * r.uniform(0.7, 1.25), my - by + math.sin(q) * g * r.uniform(0.55, 1.05)) for q in np.sort(r.uniform(0, 2 * math.pi, eck))], fill=255)
+            ya, yb, xa, xb = max(by, 0), min(by + 2 * R, h), max(bx, 0), min(bx + 2 * R, w)
+            if yb <= ya or xb <= xa: continue
+            m_ = np.asarray(im, np.float32)[ya - by:yb - by, xa - bx:xb - bx] / 255.0
+            v = max(2, int(g * 0.55))
+            sch = np.clip(np.asarray(im, np.float32) / 255.0, 0, 1); sch = np.clip(np.roll(sch, (v, v // 2), (0, 1)) - sch, 0, 1)[ya - by:yb - by, xa - bx:xb - bx]
+            teil = S.mix(a[ya:yb, xa:xb], (104, 94, 76), sch * 0.7)
+            yy, xx = np.mgrid[ya:yb, xa:xb].astype(np.float32)
+            woelb = np.clip(1 - np.hypot(xx - mx, yy - my) / (g * 1.1), 0, 1)
+            licht = 1.0 + 0.10 * np.clip((my - yy) / g, -1, 1)              # Korn oben hell, unten dunkel
+            farbe = np.array(farben[int(r.integers(len(farben)))], np.float32) * r.uniform(0.9, 1.08)
+            a[ya:yb, xa:xb] = teil * (1 - m_[..., None]) + (farbe * licht[..., None]) * m_[..., None]
+            tief[ya:yb, xa:xb] += m_ * np.sqrt(woelb) * g * px * 0.7
+        schatten = np.clip(1 - (oben + 0.012 * (S.rauschen(h, w, 0.012 / px, "bs", nr) - 0.5)) / (0.008 + 0.38 * t), 0, 1) ** 1.2
+        a = S.mix(a, (44, 37, 28), schatten * 0.82)                        # Schlagschatten der oberen Kante
+        a = S.mix(a, (84, 74, 58), np.clip(1 - innen / 0.004, 0, 1) * 0.5)                          # Bruchkante
+        a = S.mix(a, (222, 214, 196), np.clip(1 - np.abs(unten - 0.008) / 0.005, 0, 1) * 0.55)       # untere Kante faengt Licht
+        if nr == 0:                                                        # Schatten des freiliegenden Stabs
+            band = np.exp(-((Sm + 0.36 * t) / 0.007) ** 2) * ((X > cx - hb * 0.85) & (X < cx + hb * 0.9))
+            a = S.mix(a, (40, 30, 20), band * 0.65)
+        kacheln.append((a, tief / px)); lagen.append((x0, s0, px, zeile, h)); zeile += h + 8
+    alb = np.ones((zeile, 1024, 3), np.float32) * np.array((150, 140, 122), np.float32); ho = np.zeros((zeile, 1024), np.float32)
+    for (a, hh), (_x0, _s0, _px, z0, h) in zip(kacheln, lagen):
+        w = a.shape[1]; alb[z0:z0 + h, :w] = a; ho[z0:z0 + h, :w] = hh
+    return S.material("ls_treppe_bruch_" + zust, alb, ho, 0.95, kraft=0.55), lagen
+
+
+def BR_H(lagen):
+    return lagen[-1][3] + lagen[-1][4] + 8
+
+
 def treppe(form, zust):
     voll = form in ("sockel", "massiv")
-    m = Mesh(); ST_M = bild_stufen(zust); SE = schalung(zust) if form == "massiv" else bild_seite(zust); BR = S.beton_bruch(0.83, 2.6, "ls_treppe_bruch")
+    m = Mesh(); ST_M = bild_stufen(zust); SE = schalung(zust) if form == "massiv" else bild_seite(zust)
     r = S.rng_("tr", form, zust)
     # Spalten je Stufe: Grundraster, dazu nur die Punkte der geometrischen Ausbrueche dieser Stufe
     geo = [b_ for b_ in brueche(zust) if b_[3] >= GEO_AB]
@@ -200,7 +262,7 @@ def treppe(form, zust):
                     tief = max(tief, t * min(1.0, d * 1.8) * r.uniform(0.65, 1.25))
             kante[(i, x)] = (c, tief)
     u = lambda x: x + 0.5
-    q = lambda p: (p[0] * 2.4, (p[1] - p[2]) * 1.7)      # entlang der Schraege, nicht y+z (dort konstant: Streifen)
+    BR, lagen = bake_bruch(zust, geo, spalten, kante) if geo else (None, [])
     for i in range(N):
         y0, y1, zv, zh = i * ST, (i + 1) * ST, 0.5 - i * ST, 0.5 - (i + 1) * ST
         vr = lambda y: ((N + i) * TH + (y1 - y) / ST * TH) / (10 * TH)
@@ -211,7 +273,7 @@ def treppe(form, zust):
                 c, t = kante[(i, x)]
                 d = max(c, t)
                 # Punkte: Setzstufe oben, Kantenmitte, Auftritt vorn
-                mitte = (x, y1 - d * (0.62 if t else 0.3), zv - d * (0.62 if t else 0.3))
+                mitte = (x, y1 - d * (0.85 if t else 0.3), zv - d * (0.85 if t else 0.3))
                 prof.append([(x, y0, zv), (x, y1 - d * (1.15 if t else 1.0), zv), mitte, (x, y1, zv - d * (1.25 if t else 1.0)), (x, y1, zh)])
             pa, pb = prof
             offen = kante[(i, a)][1] > 0 or kante[(i, b)][1] > 0
@@ -219,7 +281,11 @@ def treppe(form, zust):
             for k in (1, 2):
                 v = [pa[k], pb[k], pb[k + 1], pa[k + 1]]
                 if offen:
-                    S.platte(m, BR, v, [q(p) for p in v], (0, 1, 1))
+                    j = min((n_ for n_, g_ in enumerate(geo) if g_[0] == i), key=lambda n_: abs(geo[n_][1] - (a + b) / 2))
+                    x0, s0, px, z0, h = lagen[j]; H = BR_H(lagen)
+                    sw = lambda x, k_: (-S_UNTEN, 0.0, S_OBEN)[k_ - 1] * max(kante[(i, x)])
+                    uvs = [((min(max(x, x0), 0.5) - x0) / px / 1024.0, (z0 + min(max((s0 - sw(x, k_)) / px, 0), h - 1)) / H) for x, k_ in ((a, k), (b, k), (b, k + 1), (a, k + 1))]
+                    S.platte(m, BR, v, uvs, (0, 1, 1))
                 else:
                     S.platte(m, ST_M, v, [(u(p[0]), vt(min(p[2] + 0.004, zv))) for p in v], (0, 1, 1))
             S.platte(m, ST_M, [pa[3], pb[3], pb[4], pa[4]], [(u(a), vt(pa[3][2])), (u(b), vt(pb[3][2])), (u(b), vt(zh)), (u(a), vt(zh))], (0, 1, 0))
