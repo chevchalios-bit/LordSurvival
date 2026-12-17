@@ -69,3 +69,16 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Tafel Fichtenrinde: `bilder/TA-endgrafik/stufe5c_fichte/fichte_rinde_tafel.jpg`.
 - Spielnachweis/Liste P offen: PC-Lauf neuer Kopf (erster Lauf nach Import, Wald, Bilder >13,99 ms mit Ursache, VRAM an/aus).
 - Selbstnote unverändert: mittel 8, nah 7 → noch nicht zur Endfreigabe, Optik-Runde folgt.
+
+## Runde 4 (Bild-QS 17.12.: Fichtenrinde GESPERRT 8/10; Lord 12:05: Impostor „wie GTA VI“)
+- **Quellenprüfung Rinde:** Poly Haven Rinden gesichtet (bark_brown_01/02, pine_bark, tree_bark_03, metasequoia, japanese_cedar). Keine echte Fichtenrinde
+  gratis verfügbar; `pine_bark` (CC0, 2 × 2 m) hat als einzige Schuppenplatten mit tiefen Rissen → entsättigt (0,3) ins Grau-Rotbraune, Median sRGB 94/85/78.
+  Risse aus der Höhenkarte zusätzlich in AO, Normalstärke 1,3. Fab-Natur-Downloads auf Lords PC werden ab 00:30 nach Fichtenrinde durchgesehen.
+- **Wurzelanlauf:** Stamm 16 Seiten, dichte Ringe in den unteren 1,2 m, Fuß 2,1 × Stammradius, 5–6 schmale Wurzelrippen (Amplitude 0,9, abklingend 0,55 m),
+  Fuß 0,25 m im Boden, Normalen aus der Fläche. Rinde 2 m je Kachel (echtes Maß). +512 Dreiecke je Baum → Testgrenze 27.000 (fichte_03 26.362).
+- **Impostor-Höhenringe:** BaumImpostorBacken backt 8 Ansichten × 3 Ringe (0°, 25°, 50° von oben), Rahmen 1,2. baum_impostor.gdshader wählt Ring nach
+  Kamerahöhe, blendet 2 Ansichten × 2 Ringe (4 Abfragen statt 2) und kippt das Rechteck zur Kamera. `LS_AUS=impostorringe` = alter Stand.
+  Atlas 1024 × 6336 statt 1024 × 2112 → rechnerisch +11 MB VRAM (BC7 + Mips, Albedo + Normale). GPU: 2 Abfragen mehr je Impostor-Pixel, am PC messen.
+- Tests: BaumScanTest 42/42, neu „Impostor mit 3 Höhenringen …“.
+- Bilder: `stufe5c_fichte/fichte_rinde_r4_tafel.jpg` (0,8 m Streiflicht + Wurzelanlauf), `stufe5c_fichte/impostor_ringe_huegel.jpg` (Hügel vorher/nachher, Cloud).
+- Selbstnote: Rinde nah 8,5 (Relief und Anlauf da, Farbe im Morgenlicht noch etwas rötlich), Impostor vom Hügel 7,5 → 8 (Kronen voller, Fichten fern leicht weicher wegen Rahmen 1,2).

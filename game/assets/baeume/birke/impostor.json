@@ -1,5 +1,12 @@
 {
  "ansichten": 8,
+ "ringe": 3,
+ "ring_grad": [
+  0,
+  25,
+  50
+ ],
+ "rahmen": 1.2,
  "baeume": {
   "birke_01": {
    "zeile": 0,

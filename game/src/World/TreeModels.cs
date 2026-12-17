@@ -237,6 +237,7 @@ public static class TreeModels
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(NadelPfad + k + "_normal.webp"));
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(NadelPfad + k + "_smra.webp"));
         if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", 0.1f); }   // Scan-Farbe der Zweige ist schon fichtengrün
+        else m.SetShaderParameter("normal_staerke", 1.3f);   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;
         return m;
     }
@@ -295,11 +296,14 @@ public static class TreeModels
         if (_impostorMesh != null) return _impostorMesh;
         KaltLadungen++;
         var masse = new Vector2[ImpostorZeilenMax];
-        int zeilen = 1;
+        int zeilen = 1; float ringe = 1f, ringGrad = 25f, rahmen = 1f;
         float maxH = 1f, maxW = 1f;
         using (var f = FileAccess.Open(BirkenPfad + "impostor.json", FileAccess.ModeFlags.Read))
         {
             var d = Json.ParseString(f?.GetAsText() ?? "{}").AsGodotDictionary();
+            if (d.TryGetValue("ringe", out var rg)) ringe = (float)rg;
+            if (d.TryGetValue("rahmen", out var rh)) rahmen = (float)rh;
+            if (d.TryGetValue("ring_grad", out var gr) && gr.AsGodotArray().Count > 1) ringGrad = (float)gr.AsGodotArray()[1];
             if (d.TryGetValue("baeume", out var b))
                 foreach (var (k, v) in b.AsGodotDictionary())
                 {
@@ -317,12 +321,17 @@ public static class TreeModels
             st.AddVertex(p);
         _impostorMesh = st.Commit();
         // Der Shader verschiebt die Ecken: Begrenzungsquader auf das größte Baummaß setzen, sonst falsches Wegschneiden
-        _impostorMesh.CustomAabb = new Aabb(new Vector3(-maxW * 0.5f, 0, -maxW * 0.5f), new Vector3(maxW, maxH, maxW));
+        float ext = MathF.Max(maxW, maxH) * rahmen;   // gekipptes Rechteck um die halbe Höhe: Würfel um die Baummitte
+        _impostorMesh.CustomAabb = new Aabb(new Vector3(-ext * 0.5f, maxH * 0.5f - ext * 0.5f, -ext * 0.5f), new Vector3(ext, ext, ext));
         var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/baum_impostor.gdshader") };
         mat.SetShaderParameter("albedo_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_albedo.webp"));
         mat.SetShaderParameter("normal_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_normal.webp"));
         mat.SetShaderParameter("masse", masse);
         mat.SetShaderParameter("zeilen", (float)zeilen);
+        mat.SetShaderParameter("ringe", ringe);
+        mat.SetShaderParameter("ring_grad", ringGrad);
+        mat.SetShaderParameter("rahmen", rahmen);
+        mat.SetShaderParameter("nur_waagerecht", LordSurvival.Env.EnvController.Aus("impostorringe"));
         _impostorMesh.SurfaceSetMaterial(0, mat);
         return _impostorMesh;
     }

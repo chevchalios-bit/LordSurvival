@@ -282,26 +282,41 @@ def zelle_uv(z, s, t):
 
 
 def stamm(H, r0, rng):
-    """Kegelstumpf mit Wurzelanlauf und leichter Krümmung, 12 Seiten; Rinde u = 1 Kachel rundum, v = 1 Kachel je 1,7 m.
+    """Kegelstumpf mit Wurzelanlauf und leichter Krümmung, 16 Seiten; Rinde u = 1 Kachel rundum, v = 1 Kachel je 2 m.
     Mit Tangenten (ohne sie rechnet Godot die Normalkarte falsch, Rinde wirkt fahl)."""
     P, N, U, I, T = [], [], [], [], []
-    seiten, stufen = 12, 28
+    seiten, stufen = 16, 28
     kx, kz = rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15)
-    for j in range(stufen + 1):
-        h = H * (j / stufen) ** 1.3
-        f = h / H
-        r = r0 * (1 - f) ** 0.9 * (1 + 0.6 * math.exp(-h / 0.6)) + 0.01
+    # Wurzelanlauf (Bild-QS 17.12.): dichte Ringe in den unteren 1,2 m, Fuß 1,9 × Stammradius, 5–6 Wurzelrippen, Fuß 0,25 m im Boden
+    unten = [-0.25, -0.1, 0.0, 0.08, 0.18, 0.3, 0.45, 0.65, 0.9, 1.2]
+    hoehen = unten + [1.2 + (H - 1.2) * (j / stufen) ** 1.3 for j in range(1, stufen + 1)]
+    lappen = 5 + int(abs(kx) * 1000) % 2; ph = kz * 40   # aus kx/kz, damit die Zufallsfolge (Astbild) gleich bleibt
+    for j, h in enumerate(hoehen):
+        f = max(h, 0) / H
+        r = r0 * (1 - f) ** 0.9 * (1 + 1.1 * math.exp(-max(h, 0) / 0.5)) + 0.01
         mx, mz = kx * math.sin(f * math.pi), kz * math.sin(f * math.pi)
         for i in range(seiten + 1):
             a = 2 * math.pi * i / seiten
-            wr = r * (1 + 0.18 * math.exp(-h / 0.5) * math.cos(5 * a + j))   # Wurzelrippen unten
-            P.append([mx + math.cos(a) * wr, h - 0.15, mz + math.sin(a) * wr]); N.append(list(norm(np.array([math.cos(a), 0.15, math.sin(a)]))))
+            rippe = max(0.0, math.cos(lappen * a + ph)) ** 3 - 0.25   # schmale Rippen, flache Mulden dazwischen
+            wr = r * (1 + 0.9 * math.exp(-max(h, 0) / 0.55) * rippe)
+            P.append([mx + math.cos(a) * wr, h, mz + math.sin(a) * wr]); N.append(list(norm(np.array([math.cos(a), 0.15, math.sin(a)]))))
             T.append([-math.sin(a), 0.0, math.cos(a), 1.0])
-            U.append([i / seiten, -h / 1.7])   # Rinde 1,7 m je Kachel
-    for j in range(stufen):
+            U.append([i / seiten, -h / 2.0])   # Rinde 2 m je Kachel (pine_bark 2 × 2 m)
+    for j in range(len(hoehen) - 1):
         for i in range(seiten):
             a = j * (seiten + 1) + i; b = a + seiten + 1
             I += [[a, b, a + 1], [a + 1, b, b + 1]]
+    # Normalen aus der Fläche (Rippen und Anlauf sonst falsch beleuchtet), Naht rundum gemittelt
+    pa, ia = np.array(P), np.array(I)
+    fn = np.cross(pa[ia[:, 1]] - pa[ia[:, 0]], pa[ia[:, 2]] - pa[ia[:, 0]])
+    vn = np.zeros_like(pa)
+    for k in range(3): np.add.at(vn, ia[:, k], fn)
+    vn = vn.reshape(len(hoehen), seiten + 1, 3)
+    vn[:, 0] = vn[:, -1] = vn[:, 0] + vn[:, -1]
+    vn = vn.reshape(-1, 3)
+    vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-9)
+    if np.mean(np.sum(vn * (pa - pa.mean(0) * [1, 0, 1] - [0, 0, 0]) * [1, 0, 1], 1)) < 0: vn = -vn   # nach außen
+    N = [list(v) for v in vn]
     return P, N, U, I, T
 
 
@@ -519,15 +534,21 @@ def schreibe_glb(pfad, teile, materialien):
 
 
 def rinde(quelle, aus):
-    """Rinde aus Poly Haven „knotted_pine_bark“ (CC0, 1,7 × 1,7 m): Farbe leicht ins Rotbraune der Fichtenrinde gezogen,
-    smra = (Spec 0,5, Metall, Rauheit, AO) aus der ARM-Karte. quelle = Ordner mit kpb_Diffuse/_nor_gl/_arm.jpg."""
-    d = np.asarray(Image.open(os.path.join(quelle, "kpb_Diffuse.jpg")).convert("RGB"), np.float32)
-    d = np.clip(d * np.array([1.08, 0.97, 0.9]), 0, 255).astype(np.uint8)
-    Image.fromarray(d).save(os.path.join(aus, "fichte_rinde_albedo.webp"), "WEBP", quality=92)
-    Image.open(os.path.join(quelle, "kpb_nor_gl.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
-    a = np.asarray(Image.open(os.path.join(quelle, "kpb_arm.jpg")).convert("RGB"))
-    smra = np.stack([np.full(a.shape[:2], 128, np.uint8), a[..., 2], a[..., 1], a[..., 0]], -1)
-    Image.fromarray(smra, "RGBA").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_smra.webp"), "WEBP", lossless=True)
+    """Fichtenrinde aus Poly Haven „pine_bark“ (CC0, 2 × 2 m, schuppige Platten mit tiefen Rissen; Bild-QS 17.12.: die
+    vorige knotted_pine_bark war Kiefernrinde ohne Schuppenrelief). Kiefernrot entsättigt ins Grau-Rotbraune der Fichte,
+    Risse aus der Höhenkarte zusätzlich in AO. smra = (Spec 0,5, Metall, Rauheit, AO).
+    quelle = Ordner mit pb_diff/_nor_gl/_arm/_disp.jpg (2k)."""
+    d = np.asarray(Image.open(os.path.join(quelle, "pb_diff.jpg")).convert("RGB"), np.float32) / 255
+    lin = d ** 2.2
+    l = (lin @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
+    lin = (l + (lin - l) * 0.3) * np.array([1.06, 1.0, 0.96]) * 1.0
+    Image.fromarray(np.clip(lin ** (1 / 2.2) * 255, 0, 255).astype(np.uint8)).save(os.path.join(aus, "fichte_rinde_albedo.webp"), "WEBP", quality=92)
+    Image.open(os.path.join(quelle, "pb_nor_gl.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
+    a = np.asarray(Image.open(os.path.join(quelle, "pb_arm.jpg")).convert("RGB"), np.float32)
+    h = np.asarray(Image.open(os.path.join(quelle, "pb_disp.jpg")).convert("L"), np.float32) / 255
+    ao = a[..., 0] * np.clip(0.45 + 0.75 * h, 0, 1)
+    smra = np.stack([np.full(a.shape[:2], 128.0), a[..., 2], a[..., 1], ao], -1)
+    Image.fromarray(np.clip(smra, 0, 255).astype(np.uint8), "RGBA").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_smra.webp"), "WEBP", lossless=True)
 
 
 if __name__ == "__main__":
