@@ -737,3 +737,18 @@ Merkmale gegen das Original (`remaster_w14_vordach_gefaelle`):
 - Zustände: beschädigt mit durchgerosteten Löchern (Maske) und verbogener Ecke; zerstört mit abgeklapptem Feld und einer abgerissenen, geknickten Tafel. Alles in der Zelle.
 - Offen: Rost ab verwittert kräftig (Geschmack); Rinne bleibt recht glatt; die Stöße sind nur Textur, keine zweite Blechkante; nichts in Godot geprüft.
 - Leistung: rund 5,9k Dreiecke (wie p44). `vorab_pruefung.py` 0 Fehler.
+
+## Klinker: Halb-, Viertel- und Kronenformen nach oben/unten/links/rechts (17.12., Master v19 Kap. 04d/13d)
+
+Muster, **nicht ausgerollt**, Index und Spielmodelle unverändert, keine Note. Generator `tools/blockbau/p63_klinker_formen_muster.py`, GLBs `bilder_prio_a/klinker_formen_muster_glb/` (32: 16 Formen, heil und verwittert), Bild `bilder_prio_a/klinker_formen_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).
+
+Befund an den heutigen Spielmodellen `halb_*` und `viertel_*`: Alle tragen die Mauerabdeckung in voller Blockbreite, sie schwebt über der leeren Hälfte; die Schnittflächen sind nur Textur ohne Verband.
+
+Merkmale neu gegen das Original:
+- Gleich: IDs und Maße der acht Formen, Vorderseite mit denselben Steinfarben, Format und Fugen, Rückseite, Materialnamen (Steinwahl-Shader bleibt anwendbar).
+- Senkrechte Schnittkante: gemauerte Stirn im Verband aus Köpfen und Läufern, gegenläufig zur Vorderseite; links ist das Spiegelbild von rechts.
+- Waagrechte Schnittkante (oben und unten): Steinreihen, die vordere Reihe fluchtet mit der Frontlage.
+- Abdeckung nur noch bei `krone_halb_*` und `krone_viertel_*` (**neue IDs**, je oben/unten/links/rechts), nur über der eigenen Hälfte, Überstand am freien Ende in der Zelle.
+- `halb_unten` ohne Abdeckung: als Brüstung dann `krone_halb_unten` setzen. **Das ändert das Aussehen vorhandener Bauten, falls die alte ID dafür benutzt wird; vor dem Ausrollen prüfen.**
+- Offen: nur heil und verwittert (beschädigt, zerstört, Varianten v2 bis v4 fehlen); Giebel und `krone_ecke` unverändert; an Schnittflächen, die ein Nachbarblock verdeckt, werden die Steine trotzdem gezeichnet; nichts in Godot geprüft (Steinwahl-Shader auf den Stirn- und Lagersteinen).
+- Leistung: höchstens rund 2,2k Dreiecke (heutige `voll_1x1` 3,1k, `halb_links` alt 2,2k, neu 2,2k; `halb_unten` alt 1,6k, neu 1,1k). `vorab_pruefung.py` 0 Fehler, `spalt_pruefung.py` (mit eingebetteten Texturen) 0 Spalten.
