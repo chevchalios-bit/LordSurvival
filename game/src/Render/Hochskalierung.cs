@@ -25,6 +25,7 @@ public static class Hochskalierung
             vp.Scaling3DMode = Viewport.Scaling3DModeEnum.Bilinear;
             vp.Scaling3DScale = basisSkala;
             vp.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Fxaa;
+            Melden(vp, stufe);
             return;
         }
         vp.Scaling3DMode = Viewport.Scaling3DModeEnum.Fsr2;
@@ -32,5 +33,15 @@ public static class Hochskalierung
         vp.FsrSharpness = Schaerfe;
         vp.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;   // FSR 2 glättet selbst; FXAA darauf macht nur weich
         vp.UseTaa = false;                                          // FSR 2 ersetzt TAA
+        Melden(vp, stufe);
+    }
+
+    /// <summary>Spielnachweis (Prüfliste W): tatsächliche Viewport-Werte ins Log, nur bei Änderung (kein Text je Bild).</summary>
+    private static int _gemeldet = -1;
+    private static void Melden(Viewport vp, int stufe)
+    {
+        if (stufe == _gemeldet) return;
+        _gemeldet = stufe;
+        GD.Print($"GRAFIK Hochskalierung: Stufe {stufe}, Modus {vp.Scaling3DMode}, Skala {vp.Scaling3DScale:0.00}, AA {vp.ScreenSpaceAA}");
     }
 }
