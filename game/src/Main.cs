@@ -1400,6 +1400,51 @@ public partial class Main : Node3D
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 SmokeLine($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
             }
+        // Spielweg-Proben 17.12. (Code-QS P1): Tab nach Fenster-zu, Ducken-Umschalter, Durchsuchen
+        {
+            async Task Tap(string a) { Input.ActionPress(a); await Frames(3); Input.ActionRelease(a); await Frames(3); }
+            async Task TabKey() { var ev = new InputEventKey { Keycode = Godot.Key.Tab, PhysicalKeycode = Godot.Key.Tab, Pressed = true }; GetViewport().PushInput(ev); await Frames(12); }
+            await Teleport(SmokeFreeSpot()); await Frames(10);
+            if (_dialogOpen) CloseDialog();
+            // Tab: öffnen, mit Tab schließen, wieder öffnen (dreimal). Ohne Fokus-Freigabe verschluckt Godot den zweiten Tab.
+            int tabOk = 0;
+            for (int k = 0; k < 3; k++)
+            {
+                await TabKey(); bool opened = _dialogOpen && _window == _bagWin;
+                await TabKey(); bool closed = !_dialogOpen;
+                GD.Print($"TABPROBE {k}: auf {opened} (Dialog {_dialogOpen}, Fenster {_window?.GetType().Name}, Fokus {GetViewport().GuiGetFocusOwner()?.GetType().Name}) zu {closed}");
+                if (opened && closed) tabOk++;
+            }
+            if (_dialogOpen) CloseDialog();
+            // Ducken: antippen = geduckt bleiben, nochmal antippen = aufstehen (Halten-Verhalten würde nach dem Loslassen aufstehen)
+            await Tap("ducken"); await Frames(20); bool dOn = _player.Crouching;
+            await Tap("ducken"); await Frames(30); bool dOff = !_player.Crouching;
+            // Durchsuchen
+            bool sOpen = false, sBar = false, sLook = false, sDone = false, sAway = false; string sInfo = "keine Kiste";
+            var ci = _containers.FirstOrDefault(c => !c.Table.StartsWith("bunker"));
+            if (ci != null)
+            {
+                await Teleport(ci.Pos + new Vector3(0, 0.1f, 1.0f)); await Frames(5);
+                _looted.Remove(ci.Id);
+                StartSearch(ci.Id); await Frames(6);
+                sOpen = _dialogOpen && _window == _boxWin && _searchId == ci.Id;
+                sBar = _searchT > 0 && _searchT < SearchTime;
+                _player.SetLook(MathF.PI + 0.5f, 0.6f); await Frames(2);   // Kamera weit weg von der Kiste
+                bool lookAway = LookContainer(out _) != ci.Id;             // Gegenprobe: das alte Verhalten hätte hier abgebrochen
+                sLook = lookAway && _searchId == ci.Id;
+                var until = _now + 2.5f;
+                while (_now < until && _searchId >= 0) await Frames(2);
+                sDone = _looted.Contains(ci.Id) && _dialogOpen && _window == _boxWin;
+                CloseDialog();
+                OpenContainerWindow(ci.Id); await Frames(5);
+                await Teleport(ci.Pos + new Vector3(14f, 0.5f, 0)); await Frames(20);
+                sAway = !_dialogOpen;
+                if (_dialogOpen) CloseDialog();
+                sInfo = $"Fenster sofort {sOpen}, Balken läuft {sBar}, Kamera weg (alte Regel hätte abgebrochen) {lookAway}, Suche läuft weiter {sLook}, fertig {sDone}, schließt bei 14 m {sAway}";
+            }
+            bool all = tabOk == 3 && dOn && dOff && sOpen && sBar && sLook && sDone && sAway;
+            SmokeLine($"RAUCHTEST Spielweg 17.12.: Tab 3× auf/zu {tabOk}/3, Ducken an {dOn} aus {dOff}, Durchsuchen: {sInfo}{(all ? "" : " FEHLER")}");
+        }
             if (!done) SmokeLine("RAUCHTEST Bewegung: kein ebener Platz für den Spalt-Test");
         }
     }
@@ -2241,6 +2286,17 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Spielschleife
 
+    /// <summary>
+    /// Tab-Fehler 17.12. (Wurzel): Die vorgebauten, nur ausgeblendeten Fenster (Formenmenü, Rucksack, Kiste) halten den GUI-Fokus
+    /// auch im Spiel ohne Fenster. Godot gibt Tab dann an den Fokuswechsel (und Leertaste/Enter an das fokussierte Feld), bevor
+    /// _UnhandledInput es sieht. Läuft vor der GUI: ohne offenes Fenster, Pause und Todesbild gibt der Hauptknoten den Fokus ab.
+    /// </summary>
+    public override void _Input(InputEvent e)
+    {
+        if (_playing && !_dialogOpen && !_paused && !DeathOpen && e is InputEventKey { Pressed: true, Echo: false })
+            UI.Kit.UiFocus.Release(GetViewport());
+    }
+
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Godot.Key.Enter && k.AltPressed)
@@ -2607,8 +2663,14 @@ public partial class Main : Node3D
         if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
         if (_looted.Contains(id)) { OpenContainerWindow(id); return; }
+        StartSearch(id);
+    }
+
+    /// <summary>Durchsuchen starten (wie 7 Days): Fenster sofort offen, Balken läuft, Inhalt erscheint am Ende.</summary>
+    private void StartSearch(int id)
+    {
         _searchId = id; _searchT = 0;
-        OpenContainerWindow(id, -1, true);   // wie 7 Days: Fenster sofort offen, Balken läuft, Inhalt erscheint am Ende
+        OpenContainerWindow(id, -1, true);
     }
 
     private string UpdateSearch(float dt)
