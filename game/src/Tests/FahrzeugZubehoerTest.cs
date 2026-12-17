@@ -17,7 +17,7 @@ public static partial class TestRunner
         // Zahlen aus 7 Days (vehicles.xml hopForce, Prefab-Scheinwerfer Spot 35 m / 52°)
         bool zahlen = f.SprungKraft == 4f && MathF.Abs(f.SprungPause - 0.05f) < 1e-4f && m.SprungKraft == 1f && MathF.Abs(m.SprungPause - 0.8f) < 1e-4f
             && f.LichtReichweite == 35f && f.LichtKegel == 52f && m.LichtReichweite == 35f && f.LenkMax == 28f && f.LenkRate == 130f && m.LenkRate == 130f;
-        bool klaenge = new[] { "fahrrad_klingel", "motorrad_hupe", "fahrzeug_federung" }.All(k => ResourceLoader.Exists($"res://assets/sounds/fahrzeuge/{k}_01.ogg"))
+        bool klaenge = new[] { "fahrrad_klingel", "motorrad_hupe", "auto_hupe", "fahrzeug_federung" }.All(k => ResourceLoader.Exists($"res://assets/sounds/fahrzeuge/{k}_01.ogg"))
             && f.Signal == "fahrrad_klingel" && m.Signal == "motorrad_hupe" && m.SignalLaerm > f.SignalLaerm && f.SignalLaerm > 0f;
         bool anbau = f.Anbau.Concat(m.Anbau).All(p => ResourceLoader.Exists(p));
         // Gepäck: Masse bremst (UL-Prinzip), über der Traglast weniger Höchsttempo
@@ -43,9 +43,20 @@ public static partial class TestRunner
         var j = System.Text.Json.JsonSerializer.Deserialize<VehicleState>(System.Text.Json.JsonSerializer.Serialize(st, o), o);
         bool save = j != null && j.Licht && j.Gepaeck?["benzin"] == 4;
         v.Free();
-        var q = new Vehicle(); q.Init(VehicleDef.Quad); q._Ready(); bool quadOhne = !q.SetzeLicht(true) && !q.Signal(); q.Free();
+        // Quad und Geländewagen (Lord 17.12. 21:16): zwei Scheinwerfer, zwei Rücklichter, Hupe mit Lärm, Gepäck mit Traglast
+        bool vierrad = true;
+        foreach (var d4 in new[] { VehicleDef.Quad, VehicleDef.Gelaendewagen })
+        {
+            var q = new Vehicle(); q.Init(d4); q._Ready();
+            float r4 = 0f; q.Laerm = (p, r) => r4 = r;
+            vierrad &= q.SetzeLicht(true) && q.FindChild("Scheinwerfer2", true, false) is SpotLight3D sw2 && sw2.Visible && q.FindChild("Ruecklicht2", true, false) is OmniLight3D rl2 && rl2.Visible
+                && q.Signal() && r4 == d4.SignalLaerm && r4 > 0f && q.Gepaeck != null && q.Gepaeck.Capacity == d4.Zuladung && d4.Zuladung > 0f
+                && VierradPhysik.Antrieb(d4, 1f, d4.Tempo * 0.6f, false, Vehicle.TempoFaktor(d4, d4.Zuladung * 1.5f)) == 0f && VierradPhysik.Antrieb(d4, 1f, d4.Tempo * 0.4f, false, 1f) > 0f;
+            q.Free();
+        }
+        bool quadOhne = vierrad;
         Check("Fahrzeuge: Zubehör wie 7-Days-Fahrrad (Klingel/Hupe mit Lärm, Springen, Federklang, Licht, Gepäck mit Gewicht, Speichern)",
             zahlen && klaenge && anbau && last && fahr && gep && licht && signal && save && quadOhne,
-            $"7-Days-Zahlen {zahlen}, Klänge {klaenge}, Anbauteile {anbau}, Lastfaktor voll {voll:0.00}, Anfahrt 0→4 m/s leer {t0:0.00} s / voll {t1:0.00} s, überladen {s2.Speed * 3.6f:0} km/h, Gepäck {gep}, Licht {licht}, Klingel {signal} ({laermR:0} m), Speichern {save}, Quad ohne {quadOhne}");
+            $"7-Days-Zahlen {zahlen}, Klänge {klaenge}, Anbauteile {anbau}, Lastfaktor voll {voll:0.00}, Anfahrt 0→4 m/s leer {t0:0.00} s / voll {t1:0.00} s, überladen {s2.Speed * 3.6f:0} km/h, Gepäck {gep}, Licht {licht}, Klingel {signal} ({laermR:0} m), Speichern {save}, Quad/Geländewagen Licht+Hupe+Gepäck {quadOhne}");
     }
 }

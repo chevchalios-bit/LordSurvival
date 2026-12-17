@@ -110,6 +110,10 @@ public partial class Vehicle
         var t = fg.GlobalTransform; var b = t.Basis;
         var up = b.Y; var fwd = -b.Z;
         var lin = fg.LinearVelocity; var ang = fg.AngularVelocity;
+        // Gepäck wiegt mit (Lord 17.12. 21:16 „Traglast“): Fahrgestell-Masse = Leergewicht + Fahrer + Ladung, Jolt beschleunigt/bremst/sinkt entsprechend
+        float ladung = Gepaeck?.Mass ?? 0f;
+        float sollMasse = d.MasseKg + (Rider != null ? 80f : 0f) + ladung;
+        if (MathF.Abs((float)fg.Mass - sollMasse) > 0.5f) fg.Mass = sollMasse;
         float masse = (float)fg.Mass;
         var com = t * fg.CenterOfMass;
         float vLaengs = lin.Dot(fwd);
@@ -143,7 +147,7 @@ public partial class Vehicle
         if (inp.Gas > 0.05f) { if (vLaengs < -0.5f) bremse = inp.Gas; else gas = inp.Gas; }
         else if (inp.Gas < -0.05f) { if (vLaengs > 0.5f) bremse = -inp.Gas; else gas = inp.Gas; }
         if (!inp.Kraft && gas > 0f) gas = 0f;
-        float antrieb = gas > 0f ? VierradPhysik.Antrieb(d, gas, vLaengs, vollgas)
+        float antrieb = gas > 0f ? VierradPhysik.Antrieb(d, gas, vLaengs, vollgas, TempoFaktor(d, ladung))
                       : gas < 0f && inp.Kraft ? -MathF.Min(d.Zugkraft * 0.5f, d.Zugkraft * Math.Clamp((d.TempoRueck + vLaengs) / 1f, 0f, 1f)) * -gas : 0f;
         int nAntrieb = d.Allrad ? 4 : 2;
         float weich = Untergrund?.Invoke(GlobalPosition) ?? 0.3f;

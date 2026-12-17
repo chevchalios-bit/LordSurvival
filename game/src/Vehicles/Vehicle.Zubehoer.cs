@@ -19,8 +19,8 @@ public partial class Vehicle
     /// <summary>Zähler für Proben/Tests.</summary>
     public int Signale, Spruenge, Federstoesse;
 
-    private SpotLight3D _scheinwerfer;
-    private OmniLight3D _ruecklicht;
+    private SpotLight3D _scheinwerfer, _scheinwerfer2;
+    private OmniLight3D _ruecklicht, _ruecklicht2;
     private MeshInstance3D _linseV, _linseH;
     private StandardMaterial3D _linseVAn, _linseHAn;
     private float _sprungT, _federT, _signalT;
@@ -37,8 +37,8 @@ public partial class Vehicle
         {
             if (n is not MeshInstance3D mi || mi.Mesh == null || mi.Mesh.GetSurfaceCount() == 0) continue;
             string m = mi.Mesh.SurfaceGetMaterial(0)?.ResourceName ?? "";
-            if (m == "Linse_Vorn" || mi.Name == "Linse_Vorn") _linseV = mi;
-            else if (m == "Linse_Hinten" || mi.Name == "Linse_Hinten") _linseH = mi;
+            if (m == "Linse_Vorn" || mi.Name == "Linse_Vorn" || (Def.LinseVorn != "" && ((string)mi.Name).Contains(Def.LinseVorn))) _linseV = mi;
+            else if (m == "Linse_Hinten" || mi.Name == "Linse_Hinten" || (Def.LinseHinten != "" && ((string)mi.Name).Contains(Def.LinseHinten))) _linseH = mi;
         }
         if (_linseV != null) _linseVAn = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.97f, 0.88f), EmissionEnabled = true, Emission = new Color(1f, 0.96f, 0.85f), EmissionEnergyMultiplier = 6f };
         if (_linseH != null) _linseHAn = new StandardMaterial3D { AlbedoColor = new Color(0.8f, 0.05f, 0.03f), EmissionEnabled = true, Emission = new Color(1f, 0.05f, 0.02f), EmissionEnergyMultiplier = 3f };
@@ -48,19 +48,28 @@ public partial class Vehicle
             // Lage im Modellraum → Lenker-Raum (Ruhelage), Licht schaut nach vorn (−Z) und 4° nach unten
             var lokal = an == _model ? lv : _steer0.AffineInverse() * lv;
             var basis = an == _model ? Basis.Identity : _steer0.Basis.Inverse();
-            _scheinwerfer = new SpotLight3D
+            foreach (float sx in Def.LichtAbstand > 0f ? new[] { -Def.LichtAbstand, Def.LichtAbstand } : new[] { 0f })
             {
-                Name = "Scheinwerfer", SpotRange = Def.LichtReichweite, SpotAngle = Def.LichtKegel * 0.5f, SpotAngleAttenuation = 0.9f,
-                LightEnergy = 4f, LightColor = new Color(1f, 0.97f, 0.9f), ShadowEnabled = true, Visible = false,
-                DistanceFadeEnabled = true, DistanceFadeBegin = 60f, DistanceFadeLength = 20f,
-            };
-            _scheinwerfer.Transform = new Transform3D(basis * new Basis(Vector3.Right, Mathf.DegToRad(-4f)), lokal + new Vector3(0, 0, -0.06f));
-            an.AddChild(_scheinwerfer);
+                var sp = new SpotLight3D
+                {
+                    Name = _scheinwerfer == null ? "Scheinwerfer" : "Scheinwerfer2", SpotRange = Def.LichtReichweite, SpotAngle = Def.LichtKegel * 0.5f, SpotAngleAttenuation = 0.9f,
+                    LightEnergy = Def.LichtAbstand > 0f ? 3f : 4f, LightColor = new Color(1f, 0.97f, 0.9f), ShadowEnabled = _scheinwerfer == null, Visible = false,
+                    DistanceFadeEnabled = true, DistanceFadeBegin = 60f, DistanceFadeLength = 20f,
+                };
+                var lp = an == _model ? lv + new Vector3(sx, 0, 0) : _steer0.AffineInverse() * (lv + new Vector3(sx, 0, 0));
+                sp.Transform = new Transform3D(basis * new Basis(Vector3.Right, Mathf.DegToRad(-4f)), lp + new Vector3(0, 0, -0.06f));
+                an.AddChild(sp);
+                if (_scheinwerfer == null) _scheinwerfer = sp; else _scheinwerfer2 = sp;
+            }
         }
         if (Def.LichtHinten is Vector3 lh)
         {
-            _ruecklicht = new OmniLight3D { Name = "Ruecklicht", OmniRange = 1.6f, LightEnergy = 0.6f, LightColor = new Color(1f, 0.08f, 0.04f), ShadowEnabled = false, Visible = false, Position = lh + new Vector3(0, 0, 0.05f) };
-            _model.AddChild(_ruecklicht);
+            foreach (float sx in Def.LichtHintenAbstand > 0f ? new[] { -Def.LichtHintenAbstand, Def.LichtHintenAbstand } : new[] { 0f })
+            {
+                var rl = new OmniLight3D { Name = _ruecklicht == null ? "Ruecklicht" : "Ruecklicht2", OmniRange = 1.6f, LightEnergy = 0.6f, LightColor = new Color(1f, 0.08f, 0.04f), ShadowEnabled = false, Visible = false, Position = lh + new Vector3(sx, 0, 0.05f) };
+                _model.AddChild(rl);
+                if (_ruecklicht == null) _ruecklicht = rl; else _ruecklicht2 = rl;
+            }
         }
     }
 
@@ -71,6 +80,8 @@ public partial class Vehicle
         Licht = an;
         if (_scheinwerfer != null) _scheinwerfer.Visible = an;
         if (_ruecklicht != null) _ruecklicht.Visible = an;
+        if (_scheinwerfer2 != null) _scheinwerfer2.Visible = an;
+        if (_ruecklicht2 != null) _ruecklicht2.Visible = an;
         if (_linseV != null) _linseV.MaterialOverride = an ? _linseVAn : null;
         if (_linseH != null) _linseH.MaterialOverride = an ? _linseHAn : null;
         return true;

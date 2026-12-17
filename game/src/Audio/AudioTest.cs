@@ -283,7 +283,7 @@ public static class AudioTest
             int c = 0; while (ResourceLoader.Exists($"{SoundBank.Root}{ordner}/{key}_{c + 1:00}.ogg")) c++;
             if (c < n) fehlt.Add($"{key} {c}/{n}");
         }
-        foreach (var k in new[] { "motorrad_anlassen", "motorrad_anlassen_leer", "motorrad_stottern", "motorrad_aus", "motorrad_schalten", "fahrzeug_staender", "fahrzeug_aufsteigen", "fahrzeug_absteigen", "fahrrad_klingel", "motorrad_hupe", "fahrzeug_federung" }) Mind("fahrzeuge", k, 8);
+        foreach (var k in new[] { "motorrad_anlassen", "motorrad_anlassen_leer", "motorrad_stottern", "motorrad_aus", "motorrad_schalten", "fahrzeug_staender", "fahrzeug_aufsteigen", "fahrzeug_absteigen", "fahrrad_klingel", "motorrad_hupe", "auto_hupe", "fahrzeug_federung" }) Mind("fahrzeuge", k, 8);
         foreach (var a in new[] { "pistole", "gewehr", "schrot" }) foreach (var f in new[] { "beton", "holz", "metall", "erde", "kies" }) Mind("waffen", AudioHub.CasingKey(a, f), 8);
         foreach (var r in VehicleSoundModel.Stufen) if (!ResourceLoader.Exists($"{SoundBank.Root}fahrzeuge/motorrad_motor_{r}_loop.ogg")) fehlt.Add($"motorrad_motor_{r}_loop");
         foreach (var k in new[] { "fahrzeug_reifen_asphalt_loop", "fahrzeug_reifen_kies_loop", "fahrzeug_reifen_erde_loop", "fahrzeug_reifen_schlamm_loop", "fahrrad_kette_loop", "fahrrad_freilauf_loop", "fahrzeug_bremse_loop" })

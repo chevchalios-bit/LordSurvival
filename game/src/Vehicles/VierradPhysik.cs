@@ -56,10 +56,10 @@ public static class VierradPhysik
     }
 
     /// <summary>Antriebskraft gesamt (N) aus Leistung und Zugkraftgrenze; über der Höchstgeschwindigkeit nimmt das Gas ab (Regler).</summary>
-    public static float Antrieb(VehicleDef d, float gas, float vLaengs, bool vollgas)
+    public static float Antrieb(VehicleDef d, float gas, float vLaengs, bool vollgas, float tempoFaktor = 1f)
     {
         if (gas <= 0f) return 0f;
-        float vmax = vollgas ? d.TempoSprint : d.Tempo;
+        float vmax = (vollgas ? d.TempoSprint : d.Tempo) * tempoFaktor;   // überladen: Höchsttempo sinkt (Vehicle.TempoFaktor)
         float regler = Math.Clamp((vmax - vLaengs) / 1.5f, 0f, 1f);
         return gas * regler * MathF.Min(d.Zugkraft, d.LeistungKW * 1000f / MathF.Max(MathF.Abs(vLaengs), 1f));
     }

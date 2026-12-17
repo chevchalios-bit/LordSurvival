@@ -68,6 +68,13 @@ public partial class Vehicle : CharacterBody3D
         lr.GetParent().AddChild(_handDreh);
         _handDreh.Transform = _handDreh0 = lr.Transform;
         foreach (var g in new[] { GripL, GripR }) { var t = g.Transform; lr.RemoveChild(g); _handDreh.AddChild(g); g.Transform = t; }
+        // Hände am Kranz höher setzen (Lord 17.12. 21:14: Finger ragten in die Speichen/Mittelteil): Griffpunkte um die Lenksäule drehen
+        float hw = Def.LenkradHandHoeher + (float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_RADHOCH"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var rh) ? rh : 0f);
+        if (hw != 0f) foreach (var g in new[] { GripL, GripR })
+        {
+            var r = new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(g == GripR ? hw : -hw)), Vector3.Zero);
+            g.Transform = r * g.Transform;
+        }
         var b = GripR.Transform.Basis.Orthonormalized();   // Lenkrad-Raum = Fahrzeugraum gedreht
         var obenLokal = (_handDreh0.Basis.Inverse() * Vector3.Up);
         LenkradSinn = b.Y.Cross(b.X).Dot(obenLokal) >= 0f ? 1f : -1f;

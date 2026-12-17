@@ -29,6 +29,8 @@ public sealed record VehicleDef
     public const float SprungTempoJeKraft = 1f;   // Annahme: hopForce.x = Tempoänderung nach oben (m/s) – Fahrrad 4 m/s ≈ 0,8 m, ein Block wie im Vorbild
     /// <summary>Licht: Scheinwerfer/Rücklicht im Modellraum (null = keins), lenkt mit dem Lenker; Reichweite/Kegel aus dem 7-Days-Prefab (Spot 35 m, 52°).</summary>
     public Godot.Vector3? LichtVorn, LichtHinten; public bool LichtLenkt; public float LichtReichweite = 35f, LichtKegel = 52f;
+    /// <summary>Zwei Scheinwerfer/Rücklichter: halber Abstand quer (m, 0 = eins in der Mitte). Linsen: Teil des Meshnamens, das beim Licht leuchtet.</summary>
+    public float LichtAbstand, LichtHintenAbstand; public string LinseVorn = "", LinseHinten = "";
     /// <summary>Gepäck: Traglast in kg (Undead-Legacy-Prinzip Masse statt Plätze; Wert GESCHÄTZT bis UL-Config gelesen). Plätze = Stauraum.</summary>
     public float Zuladung;
     public float MasseKg;
@@ -65,6 +67,8 @@ public sealed record VehicleDef
     public Godot.Vector3? GriffRichtung;
     /// <summary>Anteil, um den die Faust auf die Griffachse gedreht wird (1 = ganz); negativ = RiderArms.AchsAnteil.</summary>
     public float GriffAchsAnteil = -1f;
+    /// <summary>Lenkrad: Hände um diesen Winkel am Kranz nach oben (Grad, um die Lenksäule).</summary>
+    public float LenkradHandHoeher;
     /// <summary>Abstand Schultermitte → Griffmitte, auf den sich der Oberkörper des Fahrerkörpers neigt (m).</summary>
     public float Reichweite = 0.56f;
     /// <summary>Fahrerkörper: Hüftmitte über dem Sitzpunkt (m). Fahrrad tiefer, sonst reicht das Bein nicht ans untere Pedal.</summary>
@@ -187,11 +191,15 @@ public sealed record VehicleDef
         BoxBreite = 1.0f, BoxHoehe = 0.75f, KastenLaenge = 2.05f, KastenUnten = 0.34f,
         SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f, AugeVor = 0.08f, BlickAufsteigen = 26f,
         Hand7L = new(new(0.087f, 0f, 0.996f), new(0f, 1f, 0f), new(-0.996f, 0f, 0.087f)),   // 7 Days vehicleMinibike (flacher Lenker wie am Quad)
+        GriffVersatz = new(0f, 0.02f, 0.01f),   // Faust 2 cm höher, 1 cm zurück: Finger über dem Bremshebel statt hindurch (Lord 17.12. 21:12)
         Hand7R = new(new(-0.046f, 0.305f, -0.951f), new(-0.02f, -0.952f, -0.304f), new(-0.999f, 0.005f, 0.05f)),
         SprintAusdauer = 0f, Laerm = 30f, LaermSprint = 45f,
         Stauraum = 12, Haltbarkeit = 2000f, Treibstoff = true, TankLiter = 15f, Verbrauch = 6f,
+        // Zubehör (Lord 17.12. 21:16 „Licht am Quad und Auto? Hupe? Und auch Traglast“): Lampen am Modell gemessen (Mesh Lights), Traglast/Lärm GESCHÄTZT
+        Signal = "motorrad_hupe", SignalLaerm = 50f, Zuladung = 100f,   // Arbeits-ATV: Gepäckträger vorn/hinten ~100 kg
+        LichtVorn = new(0f, 0.70f, -1.01f), LichtAbstand = 0.218f, LichtHinten = new(0f, 0.827f, 1.047f), LichtHintenAbstand = 0.383f,
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
-        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E absteigen.",
+        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, X Hupe, F Licht, Tab Gepäck, E absteigen.",
     };
 
     /// <summary>Geländewagen (Lord 15.12. „erstes Auto“, Plan Fahrzeugphysik Schritt 4). Modell nach einem kleinen sowjetischen Allradler
@@ -210,12 +218,16 @@ public sealed record VehicleDef
         BoxBreite = 1.66f, BoxHoehe = 1.15f, KastenLaenge = 3.55f, KastenUnten = 0.40f,
         SitzX = -0.386f, SitzZ = 0.12f, SitzY = 0f, Auge = 1.42f, AugeVor = -0.12f, BlickAufsteigen = 28f, BlickUnten = 50f,   // Auge der Fahrerfigur (Sitz eingesunken, Lehne 26° zurück, Kopf unter dem Dachhimmel; Fahrerbild 17.12.), 3 cm vor ihrem Auge
         Oberkoerper = new(0f, 0f, 0f),   // aufrecht an der Lehne, Ellbogen leicht gebeugt
+        LenkradHandHoeher = 15f,   // Hände 15° höher am Kranz: Finger nicht mehr im Mittelteil/den Speichen (Lord 17.12. 21:14, Fahrerbild: 20° → Handgelenk 31°)
         // Fahrerkörper im Auto (Lord 17.12. „Innenraum und Hände am Lenkrad im Spiel sehen“): Sitzfläche, Füße auf den Pedalen (Fahrerbild geschätzt)
         Sattel = new(-0.386f, 0.58f, 0.10f), Becken = 0.09f, Reichweite = 0.53f, PedalL = new(-0.49f, 0.50f, -0.62f), PedalR = new(-0.25f, 0.50f, -0.62f),
         SprintAusdauer = 0f, Laerm = 35f, LaermSprint = 55f,
         Stauraum = 40, Haltbarkeit = 4000f, Treibstoff = true, TankLiter = 42f, Verbrauch = 10f,
+        // Zubehör (Lord 17.12. 21:16): Scheinwerfer/Rücklichter am Modell gemessen (headlight_lens, taillight), Zuladung wie die reale Klasse (~400 kg), Hupenlärm GESCHÄTZT
+        Signal = "auto_hupe", SignalLaerm = 70f, Zuladung = 400f,
+        LichtVorn = new(0f, 0.674f, -1.61f), LichtAbstand = 0.56f, LichtHinten = new(0f, 0.685f, 1.80f), LichtHintenAbstand = 0.431f, LinseVorn = "headlight_lens", LinseHinten = "taillight",
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
-        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E aussteigen.",
+        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, X Hupe, F Licht, Tab Gepäck, E aussteigen.",
     };
 
     public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad, [Quad.Id] = Quad, [Gelaendewagen.Id] = Gelaendewagen };

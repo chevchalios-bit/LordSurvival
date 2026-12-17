@@ -5,7 +5,7 @@ Master v19 Kap. 11a („nachvollziehbare Motor-, Reifen- und Federungsgeräusche
 Alles aus Formeln (Lizenz: eigen, CC0), Bausteine aus fahrzeuge_waffen_synth.py. Je Klang 8 Varianten, feste Seeds.
 Freesound ist aus der Cloud nicht erreichbar; der Sound-Designer kann die Dateien später 1:1 (gleiche Namen) ersetzen.
     python3 tools/sound/fahrzeuge_zubehoer_synth.py game/assets/sounds
-Schreibt <Ziel>/fahrzeuge/fahrrad_klingel_NN.ogg, motorrad_hupe_NN.ogg, fahrzeug_federung_NN.ogg.
+Schreibt <Ziel>/fahrzeuge/fahrrad_klingel_NN.ogg, motorrad_hupe_NN.ogg, auto_hupe_NN.ogg, fahrzeug_federung_NN.ogg (Zusatz „auto“: nur auto_hupe).
 """
 import os, sys, tempfile
 import numpy as np
@@ -45,6 +45,20 @@ def hupe(seed, laenge=0.75):
     return x * an * ab + noise(n, rng, 2000, 8000) * 0.015 * an * ab
 
 
+def autohupe(seed, laenge=0.9):
+    """Pkw-Zweiklanghupe (Lord 17.12. 21:16): zwei Schneckenhörner ~350/440 Hz gleichzeitig, weicher als die Motorradhupe, Blechresonanz um 1,6 kHz."""
+    rng = np.random.default_rng(seed)
+    n = int(laenge * SR); t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f0, a in ((352, 1.0), (440, 0.85)):
+        f = f0 * (1 + rng.uniform(-0.03, 0.03)) * (1 + 0.003 * np.sin(2 * np.pi * 6 * t))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x += a * (np.tanh(3.0 * np.sin(ph)) + 0.2 * np.tanh(2 * np.sin(2 * ph + 0.5)))
+    x = x + 0.6 * band(x, 1300, 2200)
+    an = np.clip(t / 0.02, 0, 1); ab = np.clip((laenge - t) / 0.05, 0, 1)
+    return x * an * ab + noise(n, rng, 1500, 6000) * 0.01 * an * ab
+
+
 def federung(seed, laenge=0.5):
     """Stoß in der Federung: dumpfer Schlag (Reifen/Gabel) plus klapperndes Blech (Schutzblech, Ständer, Kette)."""
     rng = np.random.default_rng(seed)
@@ -64,8 +78,11 @@ def federung(seed, laenge=0.5):
 def main():
     ziel = sys.argv[1] if len(sys.argv) > 1 else 'game/assets/sounds'
     fz = os.path.join(ziel, 'fahrzeuge'); os.makedirs(fz, exist_ok=True)
+    nur_auto = len(sys.argv) > 2 and sys.argv[2] == 'auto'
     with tempfile.TemporaryDirectory() as td:
         for i in range(8):
+            write_ogg(normalize(fade(autohupe(1200 + i), 0.001, 0.03)), os.path.join(fz, f'auto_hupe_{i+1:02d}.ogg'), td)
+            if nur_auto: continue
             write_ogg(normalize(fade(klingel(900 + i), 0.001, 0.05)), os.path.join(fz, f'fahrrad_klingel_{i+1:02d}.ogg'), td)
             write_ogg(normalize(fade(hupe(1000 + i), 0.001, 0.02)), os.path.join(fz, f'motorrad_hupe_{i+1:02d}.ogg'), td)
             write_ogg(normalize(fade(federung(1100 + i), 0.001, 0.03), rms_db=-22), os.path.join(fz, f'fahrzeug_federung_{i+1:02d}.ogg'), td)
