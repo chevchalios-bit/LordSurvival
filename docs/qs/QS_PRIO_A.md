@@ -571,3 +571,7 @@ Erst nach Spielbild-Note des Musters; je Familie 4 bis 5 Varianten und 3 Zustän
 ## Klinkersturz ohne Auflagerblöcke (17.12., Master v19 Kap. 04d/13d)
 
 Entscheidung des Koordinators: keine Zusatz- oder Nachbarblöcke fürs Auflager. Die neun `..._auflager_links|rechts|beide_1x1`-GLBs und ihre sieben nur dort benutzten Texturen sind entfernt (erzeugte Dateien, in der Git-Historie bis fcf38ae40 vorhanden). Der Sturz bleibt im Zellraster; die Stirnseiten sind jetzt geschlossen (Mörtel bis zur Hintermauerung, Deckel am Stahlwinkel). Ersetzt die Auflager-Punkte unter "Sturz Klinker, Runde 2". Bild `bilder_prio_a/sturz_klinker.jpg` (Blender, **kein Spielbild**, keine Note). 1x1 1630 Dreiecke. `vorab_pruefung.py` (Sturz-Ordner): 0 Fehler, 6 Hinweise.
+
+## Beton-/Stahlbetonsturz: Untersicht ohne Fleckenbild (17.12., Master v19 Kap. 04d/13d)
+
+`p52_sturz_muster.py`: die Untersicht nimmt denselben Scan wie die Front, Scanflecken um ein Viertel beruhigt, Helligkeit an die Front angeglichen, nur noch leichter Staub und ein schmaler, schwacher Tropfrand; Rost/Salz und Relief zurückgenommen. Die ORM-AO war und bleibt 1 (die frühere Abdunkelung steckte im Albedo). Bild `bilder_prio_a/sturz_beton.jpg` ALT/NEU (Blender, **kein Spielbild**, Untersichten im Bild gleich stark aufgehellt), keine Note. Die Untersicht bleibt durch die Beleuchtung dunkler als die Front. 8 GLBs, 16 neue Texturen; die alten, nicht mehr benutzten Texturen liegen noch in `sturz_muster_glb/tex` (nicht gelöscht). `vorab_pruefung.py`: 0 Fehler, 6 Hinweise.

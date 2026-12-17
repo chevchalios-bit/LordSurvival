@@ -172,14 +172,17 @@ def beton_bild(art, w, zust):
         rm = np.asarray(im, np.float32) / 255.0
         front = mix(front, (34, 31, 27), rm * 0.9); hoehe[:256] -= rm * 2.0
     alb[:256] = front
-    # Unterseite: feucht und fleckig, vorn dunkler Tropfrand
+    # Untersicht: gleicher Scan wie die Front, nur leichter Staub und schmaler Tropfrand (keine gebackene Verschattung)
     u = alb[256:]
-    u = mix(u, SCHMUTZ, np.clip(rauschen(512, W, 70, key, "u") - 0.45, 0, 1) * (0.5 if zust == "heil" else 0.8) + 0.04)
+    u = u + (u.mean((0, 1)) - u) * 0.25                               # Scanflecken etwas ruhiger
+    u = u * np.clip((front.mean() / u.mean()), 1.0, 1.12)
+    u = mix(u, SCHMUTZ, np.clip(rauschen(512, W, 110, key, "u") - 0.55, 0, 1) * (0.2 if zust == "heil" else 0.35))
     v = np.mgrid[0:512, 0:W][0].astype(np.float32)
-    u = mix(u, (44, 40, 30), np.clip(1 - v / 30, 0, 1) * 0.55)
+    u = mix(u, (44, 40, 30), np.clip(1 - v / 18, 0, 1) * 0.3)
     if zust != "heil":
-        u = mix(u, ROST, np.clip((rauschen(512, W, 30, key, "ur") - 0.74) * 4, 0, 1) * 0.35)
-        u = mix(u, SALZ, np.clip((rauschen(512, W, 22, key, "us") - 0.68) * 4, 0, 1) * 0.5)
+        u = mix(u, ROST, np.clip((rauschen(512, W, 30, key, "ur") - 0.8) * 4, 0, 1) * 0.2)
+        u = mix(u, SALZ, np.clip((rauschen(512, W, 22, key, "us") - 0.74) * 4, 0, 1) * 0.25)
+    hoehe[256:] *= 0.6
     alb[256:] = u
     return alb, hoehe
 

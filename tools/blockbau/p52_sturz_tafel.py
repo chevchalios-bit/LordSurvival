@@ -94,15 +94,30 @@ ARTEN = sys.argv[4].split(",") if len(sys.argv) > 4 else ["klinker", "beton", "s
 NAMEN = {"klinker": "Klinker-Grenadiersturz", "beton": "Beton-Fertigteilsturz", "stahlbeton": "Stahlbetonsturz"}
 ANSICHTEN = [("heil / verwittert / beschaedigt, 5 m", "0;5.6;0;2.0;4;55"), ("nah: linkes Ende im Zellraster, heil", "14;1.7;-2.2;2.12;-3;60"),
              ("nah: verwittert", "14;1.7;0.1;2.12;-3;60"), ("von unten: verwittert", "18;1.35;0.15;2.02;-52;50"), ("von unten: beschaedigt", "20;1.6;2.0;2.04;-38;52")]
+ALT = None                                                   # 6. Argument: alter GLB-Ordner -> Untersichten ALT neben NEU
+if len(sys.argv) > 5:
+    ALT = sys.argv[5]
+    ANSICHTEN = [("5 m: heil / verwittert / beschaedigt", "0;5.6;0;2.0;4;55"), ("von unten: heil", "18;1.35;-1.85;2.02;-52;50"),
+                 ("von unten: verwittert", "18;1.35;0.15;2.02;-52;50"), ("von unten: beschaedigt", "20;1.6;2.0;2.04;-38;52")]
 os.makedirs(ARBEIT, exist_ok=True)
 bilder = []
-for art in ARTEN:
+for art in (ARTEN if ALT else []):
+    for stand, ordner in (("ALT", ALT), ("NEU", GLB)):
+        os.makedirs(ARBEIT + "/" + stand, exist_ok=True)
+        subprocess.run([BLENDER, "--factory-startup", "--disable-autoexec", "-b", "-P", ICH, "--", "--render", ordner, ARBEIT + "/" + stand, art] + [a for _, a in ANSICHTEN], check=True, stdout=subprocess.DEVNULL)
+    bilder += [("%s %s, %s" % (NAMEN[art], t, st), "%s/%s/%s_%d.png" % (ARBEIT, st, art, i)) for i, (t, _) in enumerate(ANSICHTEN) for st in ("ALT", "NEU")]
+for art in ([] if ALT else ARTEN):
     subprocess.run([BLENDER, "--factory-startup", "--disable-autoexec", "-b", "-P", ICH, "--", "--render", GLB, ARBEIT, art] + [a for _, a in ANSICHTEN], check=True, stdout=subprocess.DEVNULL)
     bilder += [("%s: %s" % (NAMEN[art], t), "%s/%s_%d.png" % (ARBEIT, art, i)) for i, (t, _) in enumerate(ANSICHTEN)]
 f = ImageFont.truetype("arial.ttf", 17); fett = ImageFont.truetype("arialbd.ttf", 18)
-s = Image.new("RGB", (720, 34 + len(bilder) * 406), (26, 26, 26)); d = ImageDraw.Draw(s)
-d.text((8, 7), "Sturz-MUSTER p52 - Blender-Vorschau, kein Spielbild", font=fett, fill=(255, 210, 60))
+def bild(t, p):                                              # ALT/NEU-Tafel klein, Untersichten gleich stark aufgehellt
+    im = Image.open(p).convert("RGB")
+    if ALT and "von unten" in t: im = im.point(lambda v: int(255 * (v / 255.0) ** 0.6 + 0.5))
+    return im.resize((BR, BR * 380 // 720), Image.LANCZOS) if ALT else im
+BR = 480 if ALT else 720; ZH_ = BR * 380 // 720 + 26
+s = Image.new("RGB", (BR, 34 + len(bilder) * ZH_), (26, 26, 26)); d = ImageDraw.Draw(s)
+d.text((8, 7), "Sturz-MUSTER p52 - Blender-Vorschau, kein Spielbild" if not ALT else "Blender-Vorschau, kein Spielbild", font=fett, fill=(255, 210, 60))
 for i, (t, p) in enumerate(bilder):
-    y = 34 + i * 406
-    d.text((8, y + 4), t, font=f, fill=(235, 235, 235)); s.paste(Image.open(p).convert("RGB"), (0, y + 26))
+    y = 34 + i * ZH_
+    d.text((8, y + 4), t + (" (aufgehellt)" if ALT and "von unten" in t else ""), font=f, fill=(235, 235, 235)); s.paste(bild(t, p), (0, y + 26))
 s.save(ZIEL, quality=82)
