@@ -622,3 +622,15 @@ Nur Muster, **nicht ausgerollt**, keine Note, kein Spielbild (Blender-Vorschauen
 | Treppe: große Ausbrüche flach | je Ausbruch eigenes Bild mit heller Matrix, Kies, Mulde in der Normalmap und Schlagschatten; Mitte 0,85 statt 0,62 tief; 446–480 Dreiecke | `bilder_prio_a/treppe_bruch.jpg` |
 
 `vorab_pruefung.py`: 0 Fehler (Wandsets 31, Treppe siehe Lauf). Im Spiel nicht geprüft: Der Wandset-Shader färbt Brett und Blech nach Weltposition, der Fuß behält die Bildfarben; wie das zusammenpasst, ist offen. `treppe_muster.jpg` zeigt noch den Stand davor. Die früheren Bruch- und Atlas-Texturen liegen noch unbenutzt in `tex/`.
+
+## Wand-Lueftungsgitter 1x1: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `tools/blockbau/p54_gitter_muster.py` (+ `_tafel.py`), GLBs `bilder_prio_a/gitter_muster_glb/`, Bild `bilder_prio_a/gitter_muster.jpg` (Blender, **kein Spielbild**).
+Eigene Geometrie; die royalty_free-Vorlage aus BlenderKit wurde dafuer weder geoeffnet noch nachmodelliert. Texturen: ambientCG Metal009/Metal063/Metal064/Plaster001, Poly Haven rusty_metal_02 (CC0, lokal vorhanden), nichts neu geladen.
+
+- IDs `ls_block_lueftungsgitter_wand_<alu|verzinkt|lackiert>_1x1[_vorn|_mitte|_hinten][_verwittert|_beschaedigt|_zerstoert]` (neu; `ls_block_lueftungsklappe_wand_1x1` bleibt).
+- Aufbau: Rahmen mit Wulst und 8 Kreuzschlitzschrauben, 12 Lamellen (etwa 50 Grad, Tropfnase, ueberlappen: kein gerader Durchblick), Zarge 7 cm, Vogelschutzdraht, Innenfutter wie beim Fensterblock. Rahmen fuellt die Zelle.
+- Lagen (Vorderkante): ohne Suffix 0,50, _vorn 0,42, _mitte 0,02, _hinten -0,40 (wie duenne Wandsets). Lagen nur fuer heil.
+- Zustaende: verwittert (Staub, Laeufer, Rost bzw. Weissoxid, Halme und Laub), beschaedigt (eine Lamelle aus dem Sitz, haengt durch; Delle, eine Schraube fehlt), zerstoert (Rahmenecke eingeschlagen, Draht gerissen, Lamellen haengen bzw. liegen in der Zelle; Kollision nur Rahmen).
+- 21 GLB, 2 Materialien je Block (Gitter-Atlas, Innenputz). Dreiecke heil 1180, verwittert 1404, beschaedigt etwa 2500, zerstoert etwa 4900. `vorab_pruefung.py`: 0 Fehler, 0 Hinweise.
+- Offen: nichts in Godot geprueft (Import, Mipmaps der duennen Draehte, Kollision). Kein Echtfoto, kein 7-Days-Vergleich. Keine Rostfahne in die Zelle darunter (waere ein Decal). Hinter duennen Wandsets staende das Innenfutter als Kasten in den Raum (gleiche Regel wie beim Fenster). Verbogene und haengende Lamellen sind von nahem facettiert.
