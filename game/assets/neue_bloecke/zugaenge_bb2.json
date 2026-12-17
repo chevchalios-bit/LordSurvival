@@ -121830,2162 +121830,1730 @@
    ],
    "unterkante_y": 0.0
   },
-  "ls_block_sperre_betonblock_2x1_hinten": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_hinten.glb",
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten.glb",
    "raster": [
     2,
     1,
     1
    ],
    "masse_m": [
-    1.6,
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.995,
+    0.494
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.382,
+    0.995,
+    0.415
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.995,
+    0.494
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.382,
+    0.995,
+    0.415
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.995,
+    0.409
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_gelbschwarz_2x1_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.382,
+    0.995,
+    0.395
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "klotz_gelbschwarz",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_hinten.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.995,
+    0.494
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_hinten_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.382,
+    0.995,
+    0.415
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_mitte.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.995,
+    0.494
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_mitte_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.382,
+    0.995,
+    0.415
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_vorn.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.995,
+    0.409
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_vorn_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.377,
+    0.978,
+    0.389
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_klotz_grau_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_klotz_grau_2x1_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.382,
+    0.995,
+    0.395
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "klotz_grau",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_hinten.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.911,
+    0.642
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_hinten_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.567,
+    0.844,
+    0.668
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_mitte.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.911,
+    0.739
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_mitte_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.567,
+    0.844,
+    0.668
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_vorn.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.911,
+    0.739
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_vorn_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_rotweiss_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_rotweiss_2x1_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.567,
+    0.844,
+    0.642
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "trapez_rotweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.911,
+    0.642
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.567,
+    0.844,
+    0.668
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.911,
+    0.739
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.567,
+    0.844,
+    0.668
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.911,
+    0.739
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.545,
+    0.832,
+    0.639
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_beton_trapez_schwarzweiss_2x1_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.567,
+    0.844,
+    0.642
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "trapez_schwarzweiss",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_road_barrier (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_road_barrier, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_road_barrier (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_findling_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findling_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.866,
+    0.517,
+    0.851
+   ],
+   "unterkante_y": -0.05,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "findling",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_findling_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findling_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
     0.856,
-    0.8
+    0.515,
+    0.843
    ],
-   "unterkante_y": 0.004,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "heil",
-   "variante": "betonblock",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "findling",
    "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_betonblock_2x1_hinten_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_hinten_beschaedigt.glb",
+  "ls_block_sperre_findling_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findling_1x1_verwittert.glb",
    "raster": [
-    2,
+    1,
     1,
     1
    ],
    "masse_m": [
-    1.6,
+    0.866,
+    0.517,
+    0.851
+   ],
+   "unterkante_y": -0.05,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "findling",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_findling_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findling_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
     0.856,
-    0.8
+    0.517,
+    0.86
    ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "beschaedigt",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_hinten_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_hinten_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "verwittert",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_hinten_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_hinten_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.677,
-    0.866,
-    0.877
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "zerstoert",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_mitte.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_mitte_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_mitte_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_mitte_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_mitte_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_mitte_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_mitte_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.699,
-    0.884,
-    0.899
-   ],
-   "unterkante_y": 0.004,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "betonblock",
+   "variante": "findling",
    "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_betonblock_2x1_vorn": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_vorn.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "heil",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_vorn_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_vorn_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "beschaedigt",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_vorn_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_vorn_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.6,
-    0.856,
-    0.8
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "verwittert",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_betonblock_2x1_vorn_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_betonblock_2x1_vorn_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.677,
-    0.875,
-    0.803
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "zerstoert",
-   "variante": "betonblock",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_gross_a_3x1": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_a_3x1.glb",
+  "ls_block_sperre_findlinge_3x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_3x1.glb",
    "raster": [
     3,
     1,
     1
    ],
    "masse_m": [
-    2.926,
-    0.98,
-    0.921
+    2.969,
+    0.558,
+    0.764
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "heil",
-   "variante": "gross_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_a_3x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_a_3x1_beschaedigt.glb",
+  "ls_block_sperre_findlinge_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_3x1_beschaedigt.glb",
    "raster": [
     3,
     1,
     1
    ],
    "masse_m": [
-    2.927,
-    0.98,
-    0.966
+    2.974,
+    0.558,
+    0.833
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "beschaedigt",
-   "variante": "gross_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_a_3x1_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_a_3x1_verwittert.glb",
+  "ls_block_sperre_findlinge_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_3x1_verwittert.glb",
    "raster": [
     3,
     1,
     1
    ],
    "masse_m": [
-    2.926,
-    0.98,
-    0.921
+    2.969,
+    0.558,
+    0.764
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "verwittert",
-   "variante": "gross_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_a_3x1_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_a_3x1_zerstoert.glb",
+  "ls_block_sperre_findlinge_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_3x1_zerstoert.glb",
    "raster": [
     3,
     1,
     1
    ],
    "masse_m": [
-    2.926,
-    0.98,
-    0.98
+    2.956,
+    0.558,
+    0.764
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "gross_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_b_3x1": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_b_3x1.glb",
+  "ls_block_sperre_findlinge_a_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_a_2x1.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.968,
-    0.944,
-    0.978
+    1.856,
+    0.609,
+    0.904
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "heil",
-   "variante": "gross_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_b_3x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_b_3x1_beschaedigt.glb",
+  "ls_block_sperre_findlinge_a_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_a_2x1_beschaedigt.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.948,
-    0.944,
-    0.956
+    1.859,
+    0.609,
+    0.927
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "beschaedigt",
-   "variante": "gross_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_b_3x1_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_b_3x1_verwittert.glb",
+  "ls_block_sperre_findlinge_a_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_a_2x1_verwittert.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.968,
-    0.944,
-    0.978
+    1.856,
+    0.609,
+    0.904
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "verwittert",
-   "variante": "gross_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_b_3x1_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_b_3x1_zerstoert.glb",
+  "ls_block_sperre_findlinge_a_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_a_2x1_zerstoert.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.948,
-    0.957,
-    0.98
+    1.88,
+    0.609,
+    0.911
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "gross_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_c_3x1": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_c_3x1.glb",
+  "ls_block_sperre_findlinge_b_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_b_2x1.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.98,
-    0.98,
-    0.908
+    1.787,
+    0.59,
+    0.706
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "heil",
-   "variante": "gross_c",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_c_3x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_c_3x1_beschaedigt.glb",
+  "ls_block_sperre_findlinge_b_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_b_2x1_beschaedigt.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.98,
-    0.98,
-    0.941
+    1.802,
+    0.59,
+    0.708
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "beschaedigt",
-   "variante": "gross_c",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_c_3x1_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_c_3x1_verwittert.glb",
+  "ls_block_sperre_findlinge_b_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_b_2x1_verwittert.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.98,
-    0.98,
-    0.908
+    1.787,
+    0.59,
+    0.706
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "verwittert",
-   "variante": "gross_c",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
+   "variante": "findlinge_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
   },
-  "ls_block_sperre_bruchstein_gross_c_3x1_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_gross_c_3x1_zerstoert.glb",
+  "ls_block_sperre_findlinge_b_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_findlinge_b_2x1_zerstoert.glb",
    "raster": [
-    3,
+    2,
     1,
     1
    ],
    "masse_m": [
-    2.98,
-    0.98,
-    0.958
+    1.811,
+    0.59,
+    0.706
    ],
-   "unterkante_y": 0.01,
+   "unterkante_y": -0.05,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "gross_c",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_a_2x1": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_a_2x1.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.869,
-    0.95
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "klein_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_a_2x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_a_2x1_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.922,
-    0.937
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "klein_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_a_2x1_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_a_2x1_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.869,
-    0.95
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "klein_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_a_2x1_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_a_2x1_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.932,
-    0.729,
-    0.97
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "zerstoert",
-   "variante": "klein_a",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_b_2x1": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_b_2x1.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.98,
-    0.93
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "klein_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_b_2x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_b_2x1_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.977,
-    0.896
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "klein_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_b_2x1_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_b_2x1_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.98,
-    0.93
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "klein_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_bruchstein_klein_b_2x1_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_bruchstein_klein_b_2x1_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.98,
-    0.628,
-    0.942
-   ],
-   "unterkante_y": 0.01,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "zerstoert",
-   "variante": "klein_b",
-   "familie": "sperre_bruchstein",
-   "textur_quelle": "cc0:concrete_wall_007 + concrete_wall_006 + concrete_layers_02 (Poly Haven)",
-   "quellen": [
-    "Poly Haven CC0"
-   ],
-   "vorlage": "BlenderKit Nr 15 Broken stone roadblock (cc_zero, nur Anregung, Eigenbau <8k)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_hinten": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_hinten.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.896,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "heil",
-   "variante": "hoecker",
+   "variante": "findlinge_b",
    "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
+   "textur_quelle": "cc0:rock_moss_set_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
    "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
+    "Poly Haven CC0: rock_moss_set_02, concrete_wall_007, rusty_metal_02"
    ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_hinten_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_hinten_beschaedigt.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.944,
-    0.901
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "beschaedigt",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_hinten_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_hinten_verwittert.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.896,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "verwittert",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_hinten_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_hinten_zerstoert.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.946,
-    0.968,
-    0.901
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "zerstoert",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_mitte.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.896,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_mitte_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_mitte_beschaedigt.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.959,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_mitte_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_mitte_verwittert.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.896,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_mitte_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_mitte_zerstoert.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.931,
-    0.976,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "zerstoert",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_vorn": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_vorn.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.896,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "heil",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_vorn_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_vorn_beschaedigt.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.973,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "beschaedigt",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_vorn_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_vorn_verwittert.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.9,
-    0.896,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "verwittert",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_hoecker_1x1_vorn_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_1x1_vorn_zerstoert.glb",
-   "raster": [
-    1,
-    1,
-    1
-   ],
-   "masse_m": [
-    0.946,
-    0.948,
-    0.9
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "zerstoert",
-   "variante": "hoecker",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_hinten": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_hinten.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "heil",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_hinten_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_hinten_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "beschaedigt",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_hinten_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_hinten_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "verwittert",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_hinten_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_hinten_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.896,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "zerstoert",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_mitte.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_mitte_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_mitte_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_mitte_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_mitte_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_mitte_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_mitte_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.914,
-    0.705
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "zerstoert",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_vorn": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_vorn.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "heil",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_vorn_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_vorn_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "beschaedigt",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_vorn_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_vorn_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "verwittert",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_2x1_vorn_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_2x1_vorn_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.896,
-    0.743
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "zerstoert",
-   "variante": "jersey_grau",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_hinten": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_hinten.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "heil",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_hinten_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_hinten_beschaedigt.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "beschaedigt",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_hinten_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_hinten_verwittert.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "verwittert",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_hinten_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_hinten_zerstoert.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.964,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "zerstoert",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_mitte.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_mitte_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_mitte_beschaedigt.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_mitte_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_mitte_verwittert.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_mitte_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_mitte_zerstoert.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.942,
-    0.804
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "zerstoert",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_vorn": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_vorn.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "heil",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_vorn_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_vorn_beschaedigt.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "beschaedigt",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_vorn_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_vorn_verwittert.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "verwittert",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_grau_4m_4x1_vorn_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_grau_4m_4x1_vorn_zerstoert.glb",
-   "raster": [
-    4,
-    1,
-    1
-   ],
-   "masse_m": [
-    3.992,
-    0.97,
-    0.787
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "zerstoert",
-   "variante": "jersey_grau_4m",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_hinten": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_hinten.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "heil",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_hinten_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_hinten_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "beschaedigt",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_hinten_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_hinten_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "verwittert",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_hinten_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_hinten_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.915,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "hinten",
-   "zustand": "zerstoert",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_mitte.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "heil",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_mitte_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_mitte_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "beschaedigt",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_mitte_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_mitte_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.617
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "verwittert",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_mitte_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_mitte_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.891,
-    0.712
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "mitte",
-   "zustand": "zerstoert",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_vorn": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_vorn.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "heil",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_vorn_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_vorn_beschaedigt.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "beschaedigt",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_vorn_verwittert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_vorn_verwittert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.866,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "verwittert",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
-   "braucht_strom": false,
-   "strom_fallback": "keiner",
-   "verbrauch_w": 0
-  },
-  "ls_block_sperre_jersey_rotweiss_2x1_vorn_zerstoert": {
-   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_jersey_rotweiss_2x1_vorn_zerstoert.glb",
-   "raster": [
-    2,
-    1,
-    1
-   ],
-   "masse_m": [
-    1.992,
-    0.903,
-    0.614
-   ],
-   "unterkante_y": 0.004,
-   "funktion": "statisch",
-   "lage": "vorn",
-   "zustand": "zerstoert",
-   "variante": "jersey_rotweiss",
-   "familie": "sperre",
-   "textur_quelle": "cc0:concrete_wall_006 + concrete_wall_007 (Poly Haven), Anstrich/Spuren selbst gezeichnet",
-   "quellen": [
-    "Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"
-   ],
-   "vorlage": "BlenderKit Nr 21 Concrete Blocks (nur Masse/Anregung, Eigenbau)",
+   "vorlage": "Poly Haven rock_moss_set_02 (Scan, CC0)",
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
