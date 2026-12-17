@@ -28,27 +28,44 @@ def speichern(ordner, alb, rough):
     shutil.copy(os.path.join(Q, "nor.jpg"), os.path.join(ordner, "nor.jpg"))
 
 
-# --- Platte: rotes Lackfeld, Abplatzer = vergroeberte Rostflecken; Rand des Abplatzers creme, Kern dunkler Stahl/Rost ---
-ab = weich(rost * 0.35, 6) + weich(rost * 0.35, 18)   # unter 1 halten, sonst saettigt die Maske und das Perzentil greift nicht
-abpl = (ab > np.percentile(ab, 92)).astype(np.float32)      # Abplatzer ~8 % der Flaeche (Pruefung v4: Original ist ueberwiegend Lack)
-kern = (ab > np.percentile(ab, 97.5)).astype(np.float32)   # dunkler Kern nur in der Mitte grosser Abplatzer, Rand bleibt creme
-lack = np.array([0.60, 0.09, 0.07], np.float32)            # Signalrot, leicht gealtert (Original ~ sRGB 160/30/25)
-creme = np.array([0.76, 0.70, 0.56], np.float32)
+# --- Platte (v6, Pruefstelle 17.12.): plattenbezogene Textur (UV 0..1 ueber die ganze Platte, v=0 Vorderkante, p49 plattenuv).
+# Rot dunkler/matter, 2-3 grosse dunkle Wisch-/Oelzonen (hinten rechts fast schwarz), Abplatzer als Cluster an der
+# Vorderkante und an der vorderen rechten Ecke (Arbeitszone), dazwischen grosse ungestoerte Lackflaechen.
+HP, WP = 1490, 2048                                    # Seitenverhaeltnis Platte 0,72 : 0,99
+sc = lambda a: np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((WP, HP), Image.BICUBIC)).astype(np.float32) / 255.0
+ds = sc(rost); hs = sc(hell); dd = np.stack([sc(d[..., i]) for i in range(3)], -1)
+vv, uu = np.mgrid[0:HP, 0:WP].astype(np.float32); u = uu / WP; v = 1 - vv / HP     # Bildzeile 0 = v 1 (hinten)
+ab = weich(ds * 0.35, 6) + weich(ds * 0.35, 18)
+rausch = weich(hs, 25); rausch = (rausch - rausch.min()) / np.ptp(rausch)
+zone = np.clip(np.exp(-v / 0.07) * (0.4 + 1.2 * rausch) + np.exp(-((u - 0.86) ** 2 / 0.010 + (v - 0.12) ** 2 / 0.02)) * 1.1, 0, 1.4)   # Vorderkante (unterbrochen) + Ecke vorn rechts
+wert = ab * (0.15 + zone)
+abpl = (wert > np.percentile(wert, 93)).astype(np.float32)
+kern = (wert > np.percentile(wert, 97.5)).astype(np.float32)
+lack = np.array([0.43, 0.065, 0.05], np.float32)                     # dunkler + matter als v5 (Original-Rot wirkt gealtert)
+creme = np.array([0.70, 0.64, 0.50], np.float32)
 stahl = np.array([0.30, 0.28, 0.27], np.float32)
-glatt = hell - weich(hell, 10); var = glatt[..., None] * 0.45 + (weich(hell, 50) - hell.mean())[..., None] * np.array([0.5, 0.12, 0.1], np.float32)   # Feinstruktur + grosse Tonwolken (Original: Lack ungleichmaessig ausgeblichen)   # nur Feinstruktur des Scans, keine Rostpunkte im Lack
+glatt_p = hs - weich(hs, 10)
+var = glatt_p[..., None] * 0.22 + (weich(hs, 60) - hs.mean())[..., None] * np.array([0.45, 0.10, 0.08], np.float32)
 alb = lack[None, None] + var
-# Wischspuren wie im Original: Lack laengs abgerieben (heller/matter), Maske waagerecht verschmiert
-hh0, ww0 = hell.shape
-wisch = np.asarray(Image.fromarray((weich(rost * 0.4, 3) * 255).astype(np.uint8)).resize((ww0 // 24, hh0), Image.BILINEAR).resize((ww0, hh0), Image.BICUBIC)).astype(np.float32) / 255.0
-wisch = np.clip((wisch - np.percentile(wisch, 70)) / (np.ptp(wisch) * 0.5 + 1e-4), 0, 1)[..., None]
-alb = alb * (1 - 0.45 * wisch) + np.array([0.62, 0.30, 0.24], np.float32)[None, None] * 0.45 * wisch
-alb = alb * (1 - abpl[..., None]) + (creme[None, None] + var * 0.5) * abpl[..., None]
-alb = alb * (1 - kern[..., None]) + (stahl[None, None] * 0.6 + d * 0.4) * kern[..., None]
-schmutz = weich(1 - hell, 30); schmutz = ((schmutz - schmutz.min()) / np.ptp(schmutz))[..., None]   # dunkle Wischspuren, normiert
-alb = alb * (1 - 0.5 * schmutz ** 2)
-rough = 0.55 + 0.25 * abpl + 0.15 * kern
+alb = alb * (1 - abpl[..., None]) + (creme[None, None] + var * 0.4) * abpl[..., None]
+alb = alb * (1 - kern[..., None]) + (stahl[None, None] * 0.6 + dd * 0.4) * kern[..., None]
+# grosse dunkle Zonen: hinten rechts fast schwarz (Oel), Mitte-links Wischschatten, vorn links Oelfleck; Rand fransig aus dem Scan
+fr = weich(hs, 14) - 0.5
+def zone_e(cu, cv, ru, rv): return np.exp(-(((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2))
+fl = weich(hs, 5); fl = (fl - fl.min()) / np.ptp(fl)                     # fransige Raender aus dem Scan statt Airbrush-Blobs
+roh_d = zone_e(0.90, 0.88, 0.22, 0.24) * 1.6 + zone_e(0.40, 0.56, 0.24, 0.15) * 0.9 + zone_e(0.17, 0.24, 0.10, 0.08) * 1.1
+dunkel = np.clip((roh_d * (0.55 + 0.9 * fl) - 0.45) * 1.6, 0, 0.97)
+dunkel = weich(dunkel, 2)[..., None]
+alb = alb * (1 - 0.85 * dunkel) + np.array([0.035, 0.025, 0.02], np.float32)[None, None] * 0.85 * dunkel
+wisch = np.asarray(Image.fromarray((weich(ds * 0.4, 3) * 255).astype(np.uint8)).resize((WP // 24, HP), Image.BILINEAR).resize((WP, HP), Image.BICUBIC)).astype(np.float32) / 255.0
+wisch = np.clip((wisch - np.percentile(wisch, 75)) / (np.ptp(wisch) * 0.5 + 1e-4), 0, 1)[..., None]
+alb = alb * (1 - 0.35 * wisch) + np.array([0.50, 0.24, 0.20], np.float32)[None, None] * 0.35 * wisch * (1 - dunkel)
+rough = 0.68 + 0.2 * abpl + 0.1 * kern - 0.35 * dunkel[..., 0]       # Lack matt, Oel glaenzt
 speichern(os.path.join(TEX, "wb_platte_rot"), alb, rough)
+# Normal der Platte: Scan-Normal auf Plattenformat skaliert
+Image.open(os.path.join(Q, "nor.jpg")).convert("RGB").resize((WP, HP), Image.BICUBIC).save(os.path.join(TEX, "wb_platte_rot", "nor.jpg"), quality=92)
 
+glatt = hell - weich(hell, 10)
 # --- Beine/Zarge: grau verwitterter Stahl, Rostlaeufer (Scan entsaettigt, abgedunkelt, Rost braun) ---
 grau = (0.74 + glatt * 0.5 + (weich(hell, 40) - hell.mean()) * 0.6)[..., None] * np.array([0.50, 0.51, 0.52], np.float32)   # Grau ohne Scan-Rostpunkte
 rostfarbe = np.array([0.30, 0.17, 0.09], np.float32)[None, None] * (0.8 + 0.4 * d)

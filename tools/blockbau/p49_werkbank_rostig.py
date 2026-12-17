@@ -52,7 +52,65 @@ def mat_scan(nm, ordner, metall=0.85):
     return m
 
 
-def bank():
+def plattenuv(o):
+    """Lackflaeche oben bekommt eigene UV 0..1 ueber die ganze Platte (Pruefstelle v5: Abplatzer-Cluster an Vorderkante/Ecke,
+    Oelzonen an festen Stellen -> Textur ist plattenbezogen, nicht gekachelt). v=0 = Vorderkante (-y)."""
+    me = o.data; uv = me.uv_layers[0].data if me.uv_layers else me.uv_layers.new().data
+    for pg in me.polygons:
+        for li in pg.loop_indices:
+            c = o.matrix_world @ me.vertices[me.loops[li].vertex_index].co
+            uv[li].uv = ((c.x + B_ / 2) / B_, (c.y + T_ / 2) / T_)
+
+
+def verformen(B, schaden, seed):
+    """beschaedigt: Delle in der Platte, ein Bein leicht verbogen; zerstoert: Platte durchgebogen, Bein vorn rechts eingeknickt,
+    Bank kippt auf diese Ecke (bleibt in der Zelle). Pruefstelle 17.12. v5."""
+    import random
+    r = random.Random(seed)
+    for o in B.obs:
+        if o.type != "MESH": continue
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=10 if o.data.name.startswith("bein") else 16, use_grid_fill=True)
+        for v in bm.verts:
+            w = o.matrix_world @ v.co
+            if w.z > H_ - 0.04:   # Platte
+                if schaden == 1:
+                    d2 = (w.x - 0.22) ** 2 + (w.y + 0.12) ** 2; w.z -= 0.012 * math.exp(-d2 / 0.006)
+                else:
+                    w.z -= 0.035 * math.exp(-(w.x ** 2) / 0.09 - (w.y ** 2) / 0.12)
+            bx, by = B_ / 2 - 0.035, T_ / 2 - 0.035
+            if w.z < H_ - 0.03 and w.x > 0.2 and w.y < -0.15:   # Bein vorn rechts
+                t = 1 - w.z / (H_ - 0.03)
+                if schaden == 1:
+                    w.x += 0.035 * t * t
+                else:   # eingeknickt bei z ~0,35: unterer Teil nach aussen, Bein kuerzer
+                    k = max(0.0, (0.40 - w.z) / 0.40)
+                    w.x -= 0.05 * k; w.y += 0.02 * k   # Knick nach innen (bleibt in der Zelle)
+            v.co = o.matrix_world.inverted() @ w
+        bm.to_mesh(o.data); bm.free()
+    if schaden == 2:   # Knick: Bein vorn rechts 10 cm kuerzer -> ganze Bank kippt um die Diagonale (vorn links - hinten rechts)
+        for o in B.obs:
+            if o.type != "MESH": continue
+            for v in o.data.vertices:
+                w = o.matrix_world @ v.co
+                if w.x > 0.2 and w.y < -0.15 and w.z < 0.40:
+                    w.z = w.z + 0.06 * (1 - w.z / 0.40)   # Fuss 6 cm hoch (eingeknickt), stetig bis z 0,40
+                v.co = o.matrix_world.inverted() @ w
+        from mathutils import Matrix
+        a = Vector((-(B_ / 2 - 0.035), -(T_ / 2 - 0.035), 0)); b = Vector((B_ / 2 - 0.035, T_ / 2 - 0.035, 0))
+        ach = (b - a).normalized(); fuss = Vector((B_ / 2 - 0.035, -(T_ / 2 - 0.035), 0))
+        abst = (fuss - a - ach * (fuss - a).dot(ach)).length
+        M = Matrix.Translation(a) @ Matrix.Rotation(math.atan(0.06 / abst), 4, ach) @ Matrix.Translation(-a)
+        for o in B.obs:
+            if o.type == "MESH": o.data.transform(o.matrix_world.inverted() @ M @ o.matrix_world)
+        # wieder mittig in die Zelle schieben (Kippen verschiebt die Platte zur kurzen Ecke)
+        ws = [o.matrix_world @ v.co for o in B.obs if o.type == "MESH" for v in o.data.vertices]
+        mx = (min(w.x for w in ws) + max(w.x for w in ws)) / 2; my = (min(w.y for w in ws) + max(w.y for w in ws)) / 2
+        for o in B.obs:
+            if o.type == "MESH": o.data.transform(o.matrix_world.inverted() @ Matrix.Translation((-mx, -my, 0)) @ o.matrix_world)
+
+
+def bank(schaden=0):
     """Merkmale Original (alt_referenz, 16.12. 18:44 abgehakt): dicke Platte mit Ueberstand ringsum, tiefe Zarge,
     vier stark verjuengte Vierkantbeine (oben breit, unten schmal) mit kleinen Fusslaschen, keine Streben/Schublade; Platte rot lackiert,
     abgeplatzt (creme Grundierung), Beine grau verwittert (Original-Nahbild docs/qs/bilder_veredelung/nah/werkbank_rostig_1x1.jpg)."""
@@ -65,7 +123,8 @@ def bank():
     ue = 0.035                                                                                  # Plattenueberstand
     pd = 0.03                                                                                   # Platte 30 mm, liegt direkt auf den Beinen (keine Zarge)
     B.box(st, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - pd, H_ - 0.002, fase=0.005)
-    B.box(pl, -B_ / 2 + 0.004, B_ / 2 - 0.004, -T_ / 2 + 0.004, T_ / 2 - 0.004, H_ - 0.004, H_, fase=0.002)   # Lackflaeche oben
+    o = B.box(pl, -B_ / 2 + 0.004, B_ / 2 - 0.004, -T_ / 2 + 0.004, T_ / 2 - 0.004, H_ - 0.004, H_, fase=0.002)   # Lackflaeche oben
+    plattenuv(o)
     bx, by = B_ / 2 - ue, T_ / 2 - ue
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -76,6 +135,7 @@ def bank():
     for x in (-B_ / 2 + 0.06, -B_ / 2 + 0.16):
         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.007, depth=0.002, location=(x, -T_ / 2 + 0.06, H_ + 0.0005))
         c = bpy.context.object; c.data.materials.append(naht); B.obs.append(c)
+    if schaden: verformen(B, schaden, 7 + schaden)
     root = bpy.data.objects.new(NAME, None); bpy.context.scene.collection.objects.link(root)
     teile = WB.BW.knoten_bilden(B.obs, NAME, root, fest_name=NAME + "_korpus")
     WB.BW.animieren(teile, NAME)
@@ -84,10 +144,11 @@ def bank():
     me = bpy.data.meshes.new("col"); bm.to_mesh(me); bm.free()
     co = bpy.data.objects.new(NAME + "-colonly", me); bpy.context.scene.collection.objects.link(co); co.parent = root
     bpy.ops.object.select_all(action="SELECT")
-    p = os.path.join(WB.AUS, NAME + ".glb"); WB.BW.export_gltf(p, export_image_format="AUTO")
-    print("FERTIG", NAME, [B_, H_, T_])
-    json.dump({NAME: {"pfad": p, "masse_m": [B_, H_, T_], "zustand": "heil"}}, open(os.path.join(WB.AUS, "werkbank_rostig_ergebnis.json"), "w"), indent=1)
+    sfx = {0: "", 1: "_bauschaden1", 2: "_bauschaden2"}[schaden]
+    p = os.path.join(WB.AUS, NAME + sfx + ".glb"); WB.BW.export_gltf(p, export_image_format="AUTO")
+    print("FERTIG", NAME + sfx, [B_, H_, T_])
+    if not schaden: json.dump({NAME: {"pfad": p, "masse_m": [B_, H_, T_], "zustand": "heil"}}, open(os.path.join(WB.AUS, "werkbank_rostig_ergebnis.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":
-    bank()
+    for sch in (0, 1, 2): bank(sch)
