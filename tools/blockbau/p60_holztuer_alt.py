@@ -279,7 +279,7 @@ def glas_mat(zust, riss=None, web=True, ton=None):
     import io
     from glbbau import Mat
     st = {"heil": 0.0, "verwittert": 1.0, "beschaedigt": 1.1, "zerstoert": 1.3}[zust]; rng = np.random.default_rng(zlib.crc32(("glas" + zust).encode()))
-    N = 512; yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
+    N = 1024 if ton else 512; K = N / 512; yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
     def rausch(cells, n=N):
         r = rng.random(cells).astype(np.float32)
         return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255
@@ -301,31 +301,33 @@ def glas_mat(zust, riss=None, web=True, ton=None):
     col = col * (1 - ecke[..., None]) + np.array([58, 48, 36]) * ecke[..., None]; al = np.clip(al + 0.3 * ecke, 0, 1)
     im = Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA"); d = ImageDraw.Draw(im)
     for _ in range(int((40 + 60 * st) * (0.5 if ton else 1.0))):          # Fliegendreck (grosse Scheiben: kleiner, blasser)
-        x, y = rng.uniform(0.05, 0.95) * N, rng.uniform(0.05, 0.95) * N; r = rng.uniform(0.6, 1.6) * (0.5 if ton else 1.0)
+        x, y = rng.uniform(0.05, 0.95) * N, rng.uniform(0.05, 0.95) * N; r = rng.uniform(0.6, 1.6) * (0.5 * K if ton else 1.0)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(30, 26, 20, 150 if ton else 240))
     if web:                                                               # Spinnweb in EINER oberen Ecke: duenn, grau, halb durchsichtig, ein Faden gerissen
         cx, cy = (0.0, 0.0) if rng.random() < 0.5 else (N, 0.0)
-        sx = 1 if cx == 0 else -1; L = N * rng.uniform(0.18, 0.26)
+        sx = 1 if cx == 0 else -1; L = N * (rng.uniform(0.07, 0.11) if ton else rng.uniform(0.18, 0.26))
+        wc = (118, 118, 114, 60, 50) if ton else (150, 150, 146, 85, 70)
         rays = [math.radians(a) for a in np.linspace(8, 82, 6)]
         ends = [(cx + sx * L * math.cos(a) * rng.uniform(0.8, 1.1), cy + L * math.sin(a) * rng.uniform(0.8, 1.1)) for a in rays]
         riss_k = int(rng.integers(1, 5))
         for j, e in enumerate(ends):
             if j == riss_k: e = (cx + (e[0] - cx) * 0.55, cy + (e[1] - cy) * 0.55 + 6)        # gerissener Faden haengt durch
-            d.line((cx, cy, e[0], e[1]), fill=(150, 150, 146, 85), width=1)
+            d.line((cx, cy, e[0], e[1]), fill=wc[:4], width=1)
         for k in range(1, 6):
             f = k / 6.0; pts = [(cx + (e[0] - cx) * f * rng.uniform(0.9, 1.06), cy + (e[1] - cy) * f * rng.uniform(0.9, 1.06)) for e in ends]
             for j in range(len(pts) - 1):
                 if (j == riss_k or j + 1 == riss_k) and k > 2: continue
-                d.line((pts[j], pts[j + 1]), fill=(150, 150, 146, 70), width=1)
+                d.line((pts[j], pts[j + 1]), fill=wc[:3] + (wc[4],), width=1)
     if riss:                                                              # Haarrisse sternfoermig vom Loch aus + 2 Bogensegmente
         rr = np.random.default_rng(zlib.crc32(repr(riss).encode())); ux, vy = riss[0] * N, riss[1] * N
         for k in range(int(rr.integers(11, 16))):
-            a = rr.uniform(0, 2 * math.pi); L = N * rr.uniform(0.25, 1.0); x, y = ux + math.cos(a) * 18, vy + math.sin(a) * 18; pts = [(x, y)]
+            a = rr.uniform(0, 2 * math.pi); L = N * rr.uniform(0.25, 1.0); x, y = ux + math.cos(a) * 18 * K, vy + math.sin(a) * 18 * K; pts = [(x, y)]
             for _ in range(8):
                 a += rr.normal(0, 0.18); x += math.cos(a) * L / 8; y += math.sin(a) * L / 8; pts.append((x, y))
-            d.line(pts, fill=(8, 10, 10, 255), width=2); d.line([(p[0] + 1, p[1] + 1) for p in pts], fill=(150, 160, 155, 170), width=1)
-        for rad in (rr.uniform(40, 60), rr.uniform(75, 110)):
-            a0 = rr.uniform(0, 360); d.arc((ux - rad, vy - rad, ux + rad, vy + rad), a0, a0 + rr.uniform(70, 140), fill=(10, 12, 12, 240), width=2)
+            if ton: d.line(pts, fill=(20, 24, 24, 110), width=1); d.line([(p[0] + 1, p[1] + 1) for p in pts], fill=(185, 195, 190, 150), width=1)
+            else: d.line(pts, fill=(8, 10, 10, 255), width=2); d.line([(p[0] + 1, p[1] + 1) for p in pts], fill=(150, 160, 155, 170), width=1)
+        for rad in (rr.uniform(40, 60) * K, rr.uniform(75, 110) * K):
+            a0 = rr.uniform(0, 360); d.arc((ux - rad, vy - rad, ux + rad, vy + rad), a0, a0 + rr.uniform(70, 140), fill=(180, 190, 186, 130) if ton else (10, 12, 12, 240), width=1 if ton else 2)
     bio = io.BytesIO(); im.save(bio, "PNG")
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG")
     rau = np.clip(55 + 110 * hell[::8, ::8] + 40 * st, 0, 255)                     # Schmutz/Schlieren matter als das blanke Glas
@@ -357,6 +359,8 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
     ecken = [(xa, ya), (xb, ya), (xb, yb), (xa, yb)]
     def ang(p): return math.atan2(p[1] - cy, p[0] - cx) % (2 * math.pi)
     lochr = rng.uniform(0.045, 0.07) if zust == "beschaedigt" else 1.0
+    tn = getattr(mat, "_ton", None)
+    if zust == "zerstoert" and tn: mat = glas_mat("zerstoert", riss=(0.5, 0.45), web=getattr(mat, "_web", True), ton=tn)
     if zust == "beschaedigt": mat = glas_mat("beschaedigt", riss=(round(uv(cx, cy)[0], 3), round(uv(cx, cy)[1], 3)), web=getattr(mat, "_web", True), ton=getattr(mat, "_ton", None))
     rest = -1
     for i in range(nr):
@@ -364,16 +368,29 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
         r0 = lochr * rng.uniform(0.7, 1.5); r1 = lochr * rng.uniform(0.7, 1.5)
         if zust == "zerstoert" or i == rest:                                # nur Reste am Rahmen (beschaedigt: eine Scherbe herausgefallen, Rest im Falz): innere Spitze weit draussen
             p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
-            f0, f1 = rng.uniform(0.55, 0.85), rng.uniform(0.55, 0.85)
+            fr = (0.8, 0.94) if tn else (0.55, 0.85); f0, f1 = rng.uniform(*fr), rng.uniform(*fr)
             i0 = (cx + (p0[0] - cx) * f0, cy + (p0[1] - cy) * f0); i1 = (cx + (p1[0] - cx) * f1, cy + (p1[1] - cy) * f1)
         else:
             i0 = (cx + math.cos(a0) * r0, cy + math.sin(a0) * r0); i1 = (cx + math.cos(a1) * r1, cy + math.sin(a1) * r1)
             p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
+        if zust == "zerstoert" and tn:                                       # grosse Scheibe: Restband im Falz, Innenkante gezackt (Streifen statt Faecher)
+            dz = rng.uniform(-0.0012, 0.0012); A = np.linspace(a0, a1, 10); ff = rng.uniform(0.8, 0.95, 10); ff[rng.random(10) < 0.2] = rng.uniform(0.66, 0.78)
+            ff[0], ff[-1] = f0, f1
+            def T(P_, Q_, R_):
+                B.tri(mat, (P_[0], P_[1], z + dz), (Q_[0], Q_[1], z + dz), (R_[0], R_[1], z + dz), hint=np.array([0, 0, 1.0]), uvs=[uv(*P_), uv(*Q_), uv(*R_)])
+            for k in range(9):
+                q0, q1 = rand_pt(A[k] % (2 * math.pi)), rand_pt(A[k + 1] % (2 * math.pi))
+                j0 = (cx + (q0[0] - cx) * ff[k], cy + (q0[1] - cy) * ff[k]); j1 = (cx + (q1[0] - cx) * ff[k + 1], cy + (q1[1] - cy) * ff[k + 1])
+                T(j0, q0, q1); T(j0, q1, j1)
+                for e in ecken:
+                    ae = ang(e); ae = ae if ae >= A[k] % (2 * math.pi) else ae + 2 * math.pi
+                    if A[k] % (2 * math.pi) < ae < A[k] % (2 * math.pi) + (A[k + 1] - A[k]): T(q0, e, q1)
+            continue
         am = (a0 + a1) / 2; spitze = (cx + math.cos(am) * lochr * rng.uniform(0.3, 0.9), cy + math.sin(am) * lochr * rng.uniform(0.3, 0.9)) if (zust == "beschaedigt" and i != rest) else None
         zw = [e for e in ecken if a0 < (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi) < a1]
         zw.sort(key=lambda e: (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi))
         poly = [i0, p0] + zw + [p1, i1] + ([spitze] if spitze else [])
-        c = np.mean(poly, axis=0); fg = 0.997 if zust == "beschaedigt" else 0.985; poly = [(c[0] + (p[0] - c[0]) * fg, c[1] + (p[1] - c[1]) * fg) for p in poly]        # Rissfuge
+        c = np.mean(poly, axis=0); fg = (1.0 if tn else 0.997) if zust == "beschaedigt" else (0.993 if tn else 0.985); poly = [(c[0] + (p[0] - c[0]) * fg, c[1] + (p[1] - c[1]) * fg) for p in poly]        # Rissfuge
         if zust == "beschaedigt" and rng.random() < 0.5:                    # Sprung ueber die Restflaeche: Scherbe nochmals geteilt
             k = len(poly) // 2; flaeche(poly[:k + 1], dz=rng.uniform(-0.001, 0.001), tilt=rng.uniform(-0.01, 0.01)); flaeche([poly[0]] + poly[k:], dz=rng.uniform(-0.001, 0.001))
         else:
