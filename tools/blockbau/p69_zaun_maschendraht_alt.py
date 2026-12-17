@@ -19,8 +19,36 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 FORMEN = {"gerade": "ls_block_zaun_maschendraht_gerade_1x1", "ende": "ls_block_zaun_maschendraht_ende_1x1", "ecke": "ls_block_zaun_maschendraht_ecke_1x1"}
 LAGEN = {"mitte": 0.0, "vorn": 0.46, "hinten": -0.46}
 ZUSTAENDE = P68.ZUSTAENDE
-A = dict(rp=0.022, hp=0.955, gy=(0.05, 0.965), rohr=False, strebe=False, fuss=(0.065, 0.05), span=(0.06, 0.5, 0.95))
+A = dict(rp=0.022, hp=0.955, gy=(0.06, 0.95), rohr=False, strebe=False, fuss=(0.085, 0.08), span=(0.06, 0.5, 0.95), binde=(0.06, 0.95))   # Geflecht endet glatt am oberen Spanndraht
 _K = {}
+
+
+_M = {}
+def mats(zust):
+    """P68-Saetze, aber eigenes Garten-Geflecht (alt: duenner dunkler schiefergrauer Draht ~60/65/75, verschwindet fast vor dem Hintergrund)
+    und heller Betonklotz; Spanndraehte hell wie alt."""
+    st = P68.ST[zust]
+    if st not in _M:
+        m = dict(P68.mats(zust))
+        T = os.path.join(P68.P58.KIT, "textures"); rng = np.random.default_rng(91 + st)
+        from PIL import Image
+        def lade(n, size=1024):
+            return np.asarray(Image.open(os.path.join(T, n)).convert("RGB").resize((size, size), Image.LANCZOS), np.float32)
+        wd, wn, wa = lade("modular_chainlink_fence_wire_diff_2k.jpg"), lade("modular_chainlink_fence_wire_nor_gl_2k.jpg"), lade("modular_chainlink_fence_wire_arm_2k.jpg", 512)
+        al = np.asarray(Image.open(os.path.join(T, "modular_chainlink_fence_wire_alpha_2k.png")).convert("L").resize((1024, 1024), Image.LANCZOS), np.float32)
+        lum = wd.mean(2, keepdims=True); lum = lum / max(1.0, float(np.median(lum[al > 128])))
+        ton = np.array(((62, 67, 76), (60, 62, 64), (58, 54, 50))[st], np.float32); col = ton * np.clip(lum, 0.5, 1.5) ** 0.6
+        if st:
+            f = P68.P58._rausch(rng, (14, 14), 1024)[..., None]; mk = np.clip((f - 0.55) * 4, 0, 1) * 0.5
+            col = col * (1 - mk) + np.array((58, 44, 36)) * mk
+        wa = wa.copy(); wa[..., 1] = np.clip(wa[..., 1] + 40, 0, 255); wa[..., 2] = np.clip(wa[..., 2] * 0.7, 0, 255)
+        w = P68.Mat("ls_zmd_geflecht_%d" % st, "x", custom=(P68.P58._png(np.dstack([col, al])), P68.P58._jpg(wn, 92), P68.P58._jpg(wa)), metal=1.0, rough=1.0, alpha="mask", double=True)
+        w.noatlas = True; w.cutoff = 0.4; w.extras = {"alpha_ferne": "alpha_to_coverage"}
+        m["wire"] = w
+        m["stahl"] = PH.farbe("ls_zmd_spann_%d" % st, ((178, 182, 184), (150, 150, 146), (130, 124, 116))[st], 0.45 + 0.15 * st, 0.85)
+        m["beton_hell"] = PH.mat("concrete", 1.0, name="ls_zmd_betonklotz" + ["", "_alt", "_kaputt"][st], n=512, metal=0.0, grau=0.85, dunkel=(1.12, 1.0, 0.92)[st])
+        _M[st] = m
+    return _M[st]
 
 
 def kappe_mat(st):
@@ -32,7 +60,7 @@ def pfosten(M, m, x, z, rng):
     st = m["st"]; rp = A["rp"]; hp = A["hp"]
     M.tube(m["zink"], (x, 0.0, z), (x, hp, z), rp, segs=12, caps=False, col=False)
     M.tube(kappe_mat(st), (x, hp, z), (x, hp + 0.022, z), rp + 0.004, r1=rp * 0.7, segs=12, caps=True, col=False)        # Kunststoffkappe
-    fr, fh = A["fuss"]; M.tube(m["beton"], (x, -0.01, z), (x, fh, z), fr, r1=fr * 0.85, segs=14, caps=True, col=False)
+    fr, fh = A["fuss"]; M.box(m["beton_hell"], x - fr, x + fr, -0.01, fh, z - fr, z + fr, ch=0.012, col=False)              # heller Betonklotz wie alt (~17 x 8 cm)
     for y in A["span"]:                                                                                                  # Spanndrahthalter
         M.tube(m["stahl"], (x, y - 0.006, z), (x, y + 0.006, z), rp + 0.003, segs=10, caps=False, col=False)
     if st:
@@ -59,7 +87,7 @@ def baue(form, lage, zust, out, grund=False):
     idb = FORMEN[form]; zf = LAGEN[lage]
     nm = idb if grund else "%s_%s%s" % (idb, lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(repr(("p69", form, lage, zust)).encode()))
-    m = P68.mats(zust); M = Mesh(); rp = A["rp"]
+    m = mats(zust); M = Mesh(); rp = A["rp"]
     zp = zf - (rp + 0.008) * (1 if zf > 0 else 0) + (rp + 0.008) * (1 if zf < 0 else 0)
     F = Mesh()
     if form == "gerade":
