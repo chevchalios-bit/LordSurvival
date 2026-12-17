@@ -2,6 +2,7 @@
 """P49 Geometrie aus dem Muster p48 in die vorhandenen Beton-/Stahlbeton-Wandsets (Master v19 Kap. 04d/13d).
 Gleiche IDs, Dateien, Masse, Kollision und Materialnamen (die Welt-Shader haengen an den Namen). Ersetzt wird nur die Frontschicht:
 Hoehenfeld mit Arbeitsfugen-Fase (Sockel oben), Kantenabplatzern (Sockel unten), flachen Poren (verwittert) und Ausbruechen (beschaedigt).
+Die Ausbruchraender sind nicht an das Raster gebunden: Rasterpunkte werden auf die Randlinie gezogen (keine Treppenstufen, keine zusaetzlichen Punkte).
 Ankertrichter fehlen absichtlich: die Anker zeichnet der Shader in Weltkoordinaten, Trichter im Block laegen daneben.
 Bruchmaterial = vorhandener CC0-Scan concrete_wall_007 (Verweis, keine neue Datei).
 Quelle ist immer der Stand vor P49 (git BASIS), ein zweiter Lauf ergibt dieselben Dateien.
@@ -20,6 +21,7 @@ PLAN = ([("beton", "voll", z, 1) for z in ("verwittert", "beschaedigt")] +
         [("beton", "ende", z, 1) for z in ("verwittert", "beschaedigt")] +
         [("stahlbeton", "sockel", "heil", v) for v in (1, 2, 3, 4)])
 R = 64                       # feinste Zelle 1/64 m
+FLACH = 0.0007               # erlaubte Abweichung in m, bevor eine Zelle geteilt wird
 KANTEN = [(-0.31, 0.0, 0.07, 0.030), (0.18, 0.0, 0.045, 0.022), (0.41, 0.005, 0.03, 0.018)]
 
 
@@ -98,9 +100,9 @@ def material(j, name, faktor):
 
 # ------------------------------------------------------------------ Tiefenfeld
 def felder(art, form, zust, var):
-    """(D = Tiefe hinter der Sichtebene in m, B = Bruchflaeche 0..1, Ausbruchliste)."""
+    """(D = Tiefe hinter der Sichtebene in m, B = Bruchflaeche 0..1, Ausbruchliste, D0 = Tiefe ohne Ausbrueche)."""
     k = (art, form, zust, var)
-    D = np.zeros((N, N), np.float32); B = np.zeros((N, N), np.float32)
+    D = np.zeros((N, N), np.float32); B = np.zeros((N, N), np.float32); D0 = np.zeros((N, N), np.float32)
     spiegel = {"voll": 1, "sockel": -1, "ende": 1}[form]
     liste = [(cx * spiegel, cy - (0.07 if form == "ende" else 0.0), rx, ry, t) for cx, cy, rx, ry, t in M.schadensliste("beton", form, zust, var)] if art == "beton" else []
     rand = M.stufe(np.minimum(np.minimum(0.5 - np.abs(X), Y), (0.93 if form == "ende" else 1.0) - Y), 0.004, 0.035)
@@ -114,28 +116,51 @@ def felder(art, form, zust, var):
         for i, (cx, cy, rx, ry) in enumerate(kanten):
             d, m = M.abplatzer(cx, cy, rx * (1.0 + 0.5 * (not heil)), ry * (1.0 + 0.5 * (not heil)), 0.016 if heil else 0.026, "k%d" % i, *k)
             D = np.maximum(D, d); B = np.maximum(B, m)
-        D = np.where((Y < 0.25) & (D <= 0.0005), -0.002, D)          # 2-mm-Vorsprung der Sockelzone wie bisher
-        D = np.maximum(D, 0.009 * np.clip(1 - (1 - Y) / 0.010, 0, 1))    # Arbeitsfuge: Fase an der Oberkante
-    return D, B, liste
+        fase = 0.009 * np.clip(1 - (1 - Y) / 0.010, 0, 1)                # Arbeitsfuge: Fase an der Oberkante
+        D = np.maximum(np.where((Y < 0.25) & (D <= 0.0005), -0.002, D), fase)          # 2-mm-Vorsprung der Sockelzone wie bisher
+        D0 = np.maximum(np.where(Y < 0.25, -0.002, D0), fase)
+    return D, B, liste, D0
 
 
-def netz(D, B):
-    """Quadtree ueber das Hoehenfeld ohne T-Stoesse. Liefert (Dreiecke [(3 Punkte, bruch)], Randlinie gegen den Uhrzeigersinn)."""
+def netz(D, B, D0):
+    """Quadtree ueber das Hoehenfeld ohne T-Stoesse. Liefert (Dreiecke [(3 Punkte, bruch)], Randlinie gegen den Uhrzeigersinn).
+    Am Ausbruchrand werden Rasterpunkte (hoechstens eine halbe Zelle) auf die Randlinie der Maske gezogen; dort liegt die Flaeche noch
+    ungebrochen (D0), der Ausbruch faellt erst dahinter ab."""
     xs = np.linspace(-0.5, 0.5, R + 1); ys = np.linspace(0.0, 1.0, R + 1)
     for e in ((0.2496, 0.2504, 0.99) if D.min() < -0.001 else (0.99,) if D.max() > 0 else ()):
         frei = [i for i in range(1, R) if ys[i] not in (0.2496, 0.2504, 0.99)]
         ys[min(frei, key=lambda i: abs(ys[i] - e))] = e
     ys.sort()
-    d = np.array([[M.wert(D, x, y) for x in xs] for y in ys])
-    b = np.array([[M.wert(B, (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2) > 0.3 for i in range(R)] for j in range(R)])
+    maske = M.weich(B, 3.0)                                        # Zacken unter Rasterweite gaeben nur Treppen
+    v = np.array([[M.wert(maske, x, y) for x in xs] for y in ys]) - 0.5
+    schieb = {}                                                    # (i, j) -> (dx, dy), kuerzeste Verschiebung auf die Randlinie
+
+    def fest_y(j): return j in (0, R) or ys[j] in (0.2496, 0.2504, 0.99)
+
+    for j in range(R + 1):
+        for i in range(R + 1):
+            for di, dj in ((1, 0), (0, 1)):
+                a, c = i + di, j + dj
+                if a > R or c > R or (v[j, i] >= 0) == (v[c, a] >= 0): continue
+                t = v[j, i] / (v[j, i] - v[c, a])
+                pi, pj, q = (i, j, t) if t <= 0.5 else (a, c, t - 1.0)
+                if (di and pi in (0, R)) or (dj and fest_y(pj)): continue
+                weg = (float(q * (xs[a] - xs[i])), float(q * (ys[c] - ys[j])))
+                if (pi, pj) not in schieb or math.hypot(*weg) < math.hypot(*schieb[pi, pj]): schieb[pi, pj] = weg
+    lage = np.where(v >= 0, 1, -1)
+    px = np.tile(xs, (R + 1, 1)); py = np.tile(ys[:, None], (1, R + 1))
+    for (i, j), (dx, dy) in schieb.items(): px[j, i] += dx; py[j, i] += dy; lage[j, i] = 0
+    d = np.array([[M.wert(D if lage[j, i] > 0 else D0, px[j, i], py[j, i]) for i in range(R + 1)] for j in range(R + 1)])
     blaetter = []
 
     def teile(i, j, s):
-        flach = s <= 16 and (b[j:j + s, i:i + s] == b[j, i]).all()
+        teil = lage[j:j + s + 1, i:i + s + 1]
+        nz = teil[teil != 0]                                        # Randpunkte duerfen auf dem Zellenrand liegen, nie innen
+        flach = s <= 16 and len(nz) > 0 and (nz == nz[0]).all() and (s == 1 or (teil[1:-1, 1:-1] != 0).all())
         if flach and s > 1:
             tx = (xs[i:i + s + 1] - xs[i]) / (xs[i + s] - xs[i]); ty = ((ys[j:j + s + 1] - ys[j]) / (ys[j + s] - ys[j]))[:, None]
             soll = (d[j, i] * (1 - tx) + d[j, i + s] * tx) * (1 - ty) + (d[j + s, i] * (1 - tx) + d[j + s, i + s] * tx) * ty
-            flach = np.abs(soll - d[j:j + s + 1, i:i + s + 1]).max() < 0.0007
+            flach = np.abs(soll - d[j:j + s + 1, i:i + s + 1]).max() < FLACH
         if flach or s == 1: blaetter.append((i, j, s)); return
         h = s // 2
         for dj in (0, h):
@@ -143,16 +168,35 @@ def netz(D, B):
 
     teile(0, 0, R)
     ecken = {(a, c) for i, j, s in blaetter for a in (i, i + s) for c in (j, j + s)}
-    P = lambda i, j: (float(xs[i]), float(ys[j]), float(0.5 - d[j, i]))
+    P = lambda i, j: (float(px[j, i]), float(py[j, i]), float(0.5 - d[j, i]))
     tris = []
+
+    def dazu(punkte, lagen):
+        (ax, ay, _), (bx, by, _), (cx, cy, _) = punkte
+        flaeche = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        assert flaeche > -1e-9, ("umgeklapptes Dreieck", punkte)
+        summe = sum(lagen)
+        bruch = summe > 0 if summe else M.wert(maske, (ax + bx + cx) / 3, (ay + by + cy) / 3) > 0.5
+        tris.append((punkte, bool(bruch)))
+
     for i, j, s in blaetter:
         um = ([(a, j) for a in range(i, i + s)] + [(i + s, c) for c in range(j, j + s)] + [(a, j + s) for a in range(i + s, i, -1)] + [(i, c) for c in range(j + s, j, -1)])
         um = [p for p in um if p in ecken]
-        pts = [P(*p) for p in um]
-        if len(pts) == 4: tris += [((pts[0], pts[1], pts[2]), bool(b[j, i])), ((pts[0], pts[2], pts[3]), bool(b[j, i]))]
+        pts = [P(*p) for p in um]; lg = [int(lage[c, a]) for a, c in um]
+        if len(pts) == 4:
+            # Diagonale laengs der Randlinie: nie von innen nach aussen
+            n = 1 if (lg[0] * lg[2] < 0 or (lg[1] == 0 and lg[3] == 0 and not (lg[0] == 0 and lg[2] == 0))) else 0
+
+            def konvex(k):
+                return all((pts[b][0] - pts[a][0]) * (pts[c][1] - pts[a][1]) - (pts[b][1] - pts[a][1]) * (pts[c][0] - pts[a][0]) > -1e-9
+                           for a, b, c in ((k, k + 1, k + 2), (k, k + 2, (k + 3) % 4)))
+            if not konvex(n): n = 1 - n
+            for a, b, c in ((n, n + 1, n + 2), (n, n + 2, (n + 3) % 4)): dazu((pts[a], pts[b], pts[c]), (lg[a], lg[b], lg[c]))
         else:
-            cx, cy = float((xs[i] + xs[i + s]) / 2), float((ys[j] + ys[j + s]) / 2); c = (cx, cy, 0.5 - M.wert(D, cx, cy))
-            tris += [((c, pts[n], pts[(n + 1) % len(pts)]), bool(b[j, i])) for n in range(len(pts))]
+            cx, cy = float((xs[i] + xs[i + s]) / 2), float((ys[j] + ys[j + s]) / 2)
+            mitte = int(lage[j + s // 2, i + s // 2])
+            c = (cx, cy, 0.5 - M.wert(D if mitte > 0 else D0, cx, cy))
+            for k in range(len(pts)): dazu((c, pts[k], pts[(k + 1) % len(pts)]), (mitte, lg[k], lg[(k + 1) % len(pts)]))
     rand = ([(a, 0) for a in range(R)] + [(R, c) for c in range(R)] + [(a, R) for a in range(R, 0, -1)] + [(0, c) for c in range(R, 0, -1)])
     return tris, [P(*p) for p in rand if p in ecken]
 
@@ -217,8 +261,8 @@ def baue(art, form, zust, var, aus):
     prims = netze[vis]; mname = lambda p: j["materials"][p["mat"]]["name"]
     vorher = sum(len(p["idx"]) // 3 for p in prims)
     lo0 = np.min([p["att"]["POSITION"].min(0) for p in prims], 0); hi0 = np.max([p["att"]["POSITION"].max(0) for p in prims], 0)
-    D, B, liste = felder(art, form, zust, var)
-    tris, rand = netz(D, B)
+    D, B, liste, D0 = felder(art, form, zust, var)
+    tris, rand = netz(D, B, D0)
     S = Sammler(art == "stahlbeton")
 
     if art == "beton":
@@ -260,7 +304,7 @@ def baue(art, form, zust, var, aus):
             while gesetzt < 7:
                 x = float(np.clip(cx + r.uniform(-0.7, 0.7) * rx, -0.47, 0.47)); y = float(np.clip(cy + r.uniform(-0.7, 0.7) * ry, 0.03, 0.9 if form == "ende" else 0.97))
                 gesetzt += 1; d = M.wert(D, x, y)
-                if d < 0.012: continue
+                if d < 0.012 or M.wert(B, x, y) < 0.9: continue        # nur sicher innerhalb des Randes
                 korn(S, kmat if r.uniform() < 0.55 else dmat, (x, y, 0.5 - d), float(r.uniform(0.006, min(0.012, d * 0.6))), r)
 
     # Risse folgen der Flaeche und enden am Ausbruch

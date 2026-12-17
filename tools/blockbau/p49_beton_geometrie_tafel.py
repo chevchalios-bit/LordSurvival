@@ -5,7 +5,7 @@ import json, os, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__)); WURZEL = os.path.dirname(os.path.dirname(HIER))
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
-BASIS = "b0a4575e2"
+BASIS = "c9682a28c"          # Stand vor den kantigen Ausbruchraendern
 STUECKE = [("voll verwittert", "beton_voll_1x1_verwittert"), ("voll beschaedigt", "beton_voll_1x1_beschaedigt"), ("Sockel heil", "beton_sockel_1x1"),
            ("Sockel beschaedigt", "beton_sockel_1x1_beschaedigt"), ("Ende beschaedigt", "beton_ende_1x1_beschaedigt"), ("Stahlbeton-Sockel", "stahlbeton_sockel_1x1")]
 
@@ -61,8 +61,8 @@ def main(ziel, ordner):
     for i, j, png in bilder:
         o.paste(Image.open(png).convert("RGB"), (i * W, 44 + j * W))
     for i, (t, _) in enumerate(STUECKE): d.text((i * W + 10, 24), t, fill=(235, 235, 235))
-    d.text((10, 6), "p49 Geometrie (oben ALT, unten NEU) - Blender-Vorschau mit Einheitsfarben, kein Spielbild", fill=(240, 200, 90))
-    for j, t in enumerate(("ALT", "NEU")): d.text((8, 52 + j * W), t, fill=(240, 200, 90))
+    d.text((10, 6), "p49 Geometrie (oben VORHER, unten JETZT) - Blender-Vorschau mit Einheitsfarben, kein Spielbild", fill=(240, 200, 90))
+    for j, t in enumerate(("VORHER", "JETZT")): d.text((8, 52 + j * W), t, fill=(240, 200, 90))
     o.save(ziel, quality=86); print(ziel)
 
 

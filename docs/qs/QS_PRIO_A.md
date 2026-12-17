@@ -236,5 +236,20 @@ Das Spiel waehlt keine Varianten selbst (jede `_vN` ist eine eigene ID, die gese
 - Roter Anstrichrest aus Grundform, Ecke und Sockel entfernt (lief dort in jedem Meter mit).
 - Heil: weniger Silbergrau, an der Blockgrenze fast keins; Wellblech weichere Helligkeitsflecken und auch oben/unten an die Grundform angeglichen (vorher Stufe zwischen den Reihen).
 - Bild `bilder_prio_a/wandset_muster.jpg`: je Art 8 x 3 m nur ruhig und mit 2 von 24 seltenen (Blender, **kein Spielbild**).
-- 91 GLBs (vorher 84), 72 Texturen; 40 nicht mehr verwendete eigene Texturen entfernt. `vorab_pruefung.py`: 0 Fehler, 29 Hinweise (nur "Zustaende unvollstaendig", +7 durch die neuen Dateien).
+- 91 GLBs (vorher 84), 72 Texturen; nicht mehr verwendete eigene Texturen entfernt. `vorab_pruefung.py`: 0 Fehler, 29 Hinweise (nur "Zustaende unvollstaendig", +7 durch die neuen Dateien).
 - Offen: Nagelspalten und Brettraster bleiben bei grossen Flaechen als gleichmaessiges Muster erkennbar; Zustaende verwittert bis zerstoert nur in der Grundform.
+
+## Nachbesserung 3: Beton-Ausbruchraender ohne Treppen (17.12., Master v19 Kap. 04d/13d)
+
+`p49_beton_geometrie.py`: Rasterpunkte am Ausbruch werden (hoechstens eine halbe Zelle) auf die Randlinie der Maske gezogen, die Zellendiagonale laeuft laengs des Randes; am Rand liegt die Flaeche noch ungebrochen, der Ausbruch faellt dahinter ab. Zuschlagkoerner nur noch sicher innerhalb des Randes. Gleiche 11 IDs/Dateien, Masse, Kollision, Materialnamen, UV-Abbildung; Quelle weiter b0a4575e2. Bild `bilder_prio_a/beton_geometrie.jpg` (oben Stand c9682a28c, unten jetzt; Blender, **kein Spielbild**).
+
+### Leistung (P): Dreiecke je Block, sichtbares Netz
+| Block | c9682a28c | jetzt |
+|---|---|---|
+| beton_voll verwittert / beschaedigt | 474 / 3179 | 432 / 2788 |
+| beton_sockel heil / verwittert / beschaedigt | 1063 / 1612 / 3733 | 989 / 1345 / 3210 |
+| beton_ende verwittert / beschaedigt | 612 / 3755 | 466 / 3174 |
+| stahlbeton_sockel v1 / v2 / v3 / v4 | 1331 / 1258 / 1312 / 1292 | 1229 / 1171 / 1212 / 1180 |
+
+- `vorab_pruefung.py` auf die 11 Dateien: 0 Fehler, 26 Hinweise wie vorher. (Der ganze Ordner `game/assets/neue_bloecke` meldet Fehler aus anderen, hier nicht angefassten Familien.) Frontflaeche ohne umgeklappte Dreiecke (Pruefung im Generator).
+- Offen: Umrisse wirken jetzt teils etwas rundlicher als vorher (weniger koernig). Nichts in Godot geprueft, `spalt_`/`uv_pruefung.py` nicht gelaufen.
