@@ -7,3 +7,7 @@ Quelle: Lords Wunsch 17.12. 07:05–07:11 (Layout nach Referenzbild, Optik unser
 - **P Leistung:** reines UI aus Containern, Slot zeichnet in `_Draw` (ein Textur-Aufruf mehr je belegtem Fach, Glow-Textur einmal gebaut, 0 B je Bild im Spiel). Messung im Release-Build am PC steht aus (Cloud-Sparmodus).
 - **V Vorher/Nachher + Vergleich:** `vergleich_referenz_ls.png` (Lords Referenz links, unser Fenster rechts), `nachher_ausruestung.png`. Vorher-Bild des alten Fensters nicht erzeugt (Fenster war nirgends verdrahtet).
 - **Master-Abgleich / offen:** Kleidung, Rucksack, Taschen, Gewehre, Rüstungs-/Kälte-/Hitzewerte gibt es im Spiel noch nicht (Master 06, R27): Plätze bleiben leer, Werte zeigen „–“. Verdrahtung des Hosts in Main.cs macht der Spiel-Thread. Handschuhe fehlen bewusst (Lord nannte sie nicht).
+
+## Nachtrag 17.12. (Lord: „alles an UI und GUI, aus einem Guss“)
+- HUD: Wertebalken gerade mit Teilstrichen statt Schräge, Glasflächen mit türkisem Streifen links, Kompassband mit türkischer Unterkante. Alle anderen Fenster (Händler, Karte, Menü, Tod, Einstellungen, Kiste, Aufträge, Tagebuch) nutzen dasselbe Kit und zeigen den neuen Look; Übersicht `ui_gesamt_17-12.png` (6 von 56 Vorschaubildern).
+- P: nur `DrawLine`/`DrawRect` in vorhandenem `_Draw`, 0 B je Bild.
