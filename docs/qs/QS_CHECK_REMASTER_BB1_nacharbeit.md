@@ -92,3 +92,25 @@ Bild: `bilder_remaster_bb1/pruefstelle_attika_pfeiler.jpg` (Blender Cycles, **ke
 - [x] Zelle: alle 48 GLB y >= 0 und nicht größer als Zelle bzw. heil; höchstens 14 844 Dreiecke je Block; vorab_pruefung 0 Fehler; `masse_m` nachgeführt
 - [~] Sockel etwas dunkler und gleichmäßiger als das Original; Gesimsrest liegt flach und glatt auf dem Stumpf; Blendenhalter wirken ohne Wand lose
 - [ ] Godot-Import, Test, Spielbilder, 7-Days-Vergleich, FPS
+
+## Nachtrag 17.12.: Kiosk-Zahlteller/Verwitterung und Attika-Kantblech (Master v19 Kap. 04d/13d)
+Nur Blender-Vorschau (`bilder_prio_a/kiosk_alt_neu.jpg`, `attika_alt_neu.jpg`), **nichts in Godot geprüft, keine Note**.
+
+- Kiosk: Mulde mit schrägen Wänden und erhabener Kante, gebürsteter Stahl mit Abrieb; Dichtungswulst, Schrauben; ab verwittert
+  eigene Scheibentextur (Schmutzrand, Läufer, Kratzer, Deckung im Alphakanal), vergilbte Dichtung, Schmutz in Fugen, Rost an Schrauben.
+- Attika: 1,5-mm-Fasen statt 12-mm-Rundung, abgesetzte Tropfkante, 3-mm-Aufkantung außen, Zinkblume und mehr Glanz bei gleichem
+  Anthrazit, Läufer unter der Tropfkante; `gerade_b` ohne Stehfalz (im Wechsel mit `gerade` ein Stoß je 2 m; nur `gerade`
+  hintereinander gesetzt bleibt es bei 1 m). Eckpfeiler unverändert (kein Blech).
+
+**P Leistung** (Dreiecke je GLB, sichtbar, alt > neu; FPS nicht gemessen):
+
+| Block | heil/verwittert | beschädigt | zerstört | Dateigröße |
+|---|---|---|---|---|
+| Kiosk (3 Lagen) | 1352 > 2546 / 2924 | 1676 > 3248 | 1074 > 2462 | heil 121 > 288 KB, verwittert 128 > 962 KB |
+| Attika gerade | 1800 > 1250 | 12680 > 10480 | 14388 > 13268 | etwas kleiner |
+| Attika gerade_b | 1800 > 764 | 12480 > 9794 | 14364 > 13244 | etwas kleiner |
+| Attika Außen-/Innenecke | 1226 > 876 | 11216 > 9266 | 13390 > 12166 | etwas kleiner |
+| Attika Ende links/rechts | 2160 > 1510 | 13072/13210 > 10772/10860 | 14844/14820 > 13624/13600 | etwas kleiner |
+
+Maße: Hüllquader auf 9 mm gleich (gerade_b ohne Falz nun 0,582 m hoch wie das Nennmaß). Offen: Spielbild, Alphakanal-Scheibe
+und Glanz in Godot, FPS.

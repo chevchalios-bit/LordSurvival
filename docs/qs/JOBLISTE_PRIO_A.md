@@ -4,7 +4,14 @@
 `QS_PRIO_A.md` um Mengen; dort stehen je Job die Punkte "Vorher klären". Start je Familie erst, wenn ihr Muster nach
 Spielbild eine Note hat. Ziel je Familie: 4 bis 5 Varianten, mindestens 3 Zustände.
 
-Die Zahlen sind ein Vorschlag für den Vollausbau, keine Entscheidung. "Muster" = GLB, die heute in
+## Entscheid (17.12., Block-Bauer 1; weitergegeben vom Auftraggeber dieser Sitzung)
+- **Alle Varianten werden gebaut**, je Familie aber erst, wenn ihr Muster nach **Spielbild** mindestens **8,5** hat.
+- Reihenfolge: bestandene Muster zuerst; darin **Fenster vor Stahlbeton**.
+- **Farbvarianten über gemeinsame Texturen / Materialtausch**, nicht als eigene eingebettete Texturen je GLB. Die Mengen unten
+  zählen Farben noch als eigene GLB (Obergrenze); ob der Lader den Materialtausch kann, ist vor dem Ausrollen zu klären.
+- **Noch nichts ausgerollt.**
+
+Die Zahlen beschreiben den Vollausbau. "Muster" = GLB, die heute in
 `bilder_prio_a/*_muster_glb/` liegen und im Ziel mitgezählt sind.
 
 ## Übersicht

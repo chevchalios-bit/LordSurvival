@@ -1,7 +1,10 @@
 # Lauf 00:30: Kiosk-Schiebefenster und Attika/Eckpfeiler (Stand 17.12. ca. 16:55, Block-Bauer 1, Master v19 Kap. 04d/13d)
 
 Vorbereitung, keine Note, nichts davon ist in Godot gelaufen. Stand der GLB: Kiosk `de0003b63` (16.12. 19:12),
-Attika/Eckpfeiler `3d7268e66` (16.12. 21:05). Seit den Originalbildern unverändert: die Geometrie im 00:30-Lauf ist dieselbe.
+Attika/Eckpfeiler `3d7268e66` (16.12. 21:05). Das war der Stand der Originalbilder.
+**Seit 17.12. abends neu erzeugt** (gleiche Dateinamen, IDs und Maße): Kiosk (Zahlteller, Verwitterung) und Attika (Kantblech,
+Stoß, Läufer). Der 00:30-Lauf zeigt also neue GLB; vor dem Lauf `--import` (steht im Aufruf). Die Spalte "Stand" unten
+beschreibt die alten Originalbilder, nicht die neuen Dateien.
 
 ## 1. Originalbilder und Unterlagen
 - Spielbilder: `docs/qs/bilder_lauf_1612/bb1/kiosk.jpg`, `docs/qs/bilder_lauf_1612/bb1/attika_pfeiler.jpg`
@@ -66,7 +69,7 @@ Auftragsliste bzw. aus den Originalbildern zurückgerechnet: Kiosk passt auf etw
 | Zusatz Kiosk nah | `k:1.018,1.6,1.933:0.5,1.45,0.001`, FOV 60 |
 
 Zeit 10.5, Wetter klar (Vorgaben von spiel_vorschau), Auflösung 1600x900, `--nur-eigene --gras_frei 4`.
-Zusatzaufträge (nicht in den Originalen): `*_offen` (Clip open bei 1,0 s), `*_nah` (2 m, FOV 60).
+Zusatzaufträge (nicht in den Originalen): `bb1_034_teller`, `bb1_035_teller` (Zahlteller, FOV 45), `*_offen` (Clip open bei 1,0 s), `*_nah` (2 m, FOV 60).
 
 ## 4. Aufruf
 Voraussetzung: kein Blender offen (`tasklist`), mindestens 20 GB frei, Lauf-Branch mit den BB1-Vormerkungen.
