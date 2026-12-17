@@ -247,6 +247,9 @@ public static class WandBruchTest
 
         Try("Wandbruch: Lochnetz-Zwischenspeicher – zweiter Treffer woanders rechnet alte Lochblöcke nicht neu, Netz bitgleich zum Neubau", () =>
         {
+            // prüft den Speicher allein: ohne Mehrkern-Vorrechnen (das füllt den Speicher neuer Lochblöcke vorab, dann zählten sie mit)
+            bool par = Structure.LochParallel; Structure.LochParallel = false;
+            try {
             var st = Wand(BMat.Ziegel, 10, 3);
             st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, 0), vorn, 71));
             Structure.BuildArrays(st.Pieces, null);
@@ -280,6 +283,7 @@ public static class WandBruchTest
             bool neu = !ReferenceEquals(vorher, lp.LochCache);
             return (treffer == alt && hMit == hOhne && tMit < tOhne * 0.6 && neu,
                 $"Lochblöcke nach Rakete {alt}, nach Zombieschlag {gesamt}; aus dem Speicher {treffer}; Netz {tMit:0} ms statt {tOhne:0} ms ohne Speicher; Netz gleich {hMit == hOhne}; Nachbar weg → neu gerechnet {neu}");
+            } finally { Structure.LochParallel = par; }
         });
 
         Try("Wandbruch: dünne Platten (Holz/Blech 4 cm) – heile Ränder bündig an der Blockgrenze, keine Fuge zwischen den Reihen", () =>
@@ -347,6 +351,37 @@ public static class WandBruchTest
             bool ok = !st.Busy && loecher >= 6 && mitUpload >= 3 && gespart >= 1 && leer == 0 && maxB < 64 * 1024;   // Zeit je Bild nur gemeldet (Cloud/Debug, PC-Messung beim Leistungsprüfer)
             return (ok, $"Lochblöcke {loecher}; Poll mit Upload {mitUpload} (Gruppen verteilt), Netze hochgeladen {hoch}, gleich geblieben {gespart}; Neuaufbau ohne Änderung lädt {leer} Netze; " +
                         $"Hauptfaden je Bild max {maxMs:0.0} ms / {maxB / 1024} KB, gesamt {summe:0.0} ms (Cloud, Debug)");
+        });
+
+        Try("Wandbruch Mehrkern C: Lochnetze parallel vorgerechnet – bit-gleich zum Einzelkern-Weg, schneller", () =>
+        {
+            ulong Summe(Dictionary<(int g, int m), MeshBuilder> r)
+            {
+                ulong h = 1469598103934665603UL;
+                foreach (var k in r.Keys.OrderBy(k => k.g).ThenBy(k => k.m)) { var b = r[k]; if (b.Count == 0) continue; b.Vorbereiten(); h = (h ^ b.Pruefsumme ^ (ulong)(k.g * 1000003 + k.m)) * 1099511628211UL; }
+                return h;
+            }
+            var info = new List<string>(); bool ok = true;
+            foreach (var m in new[] { BMat.Ziegel, BMat.Beton, BMat.Holz })
+            {
+                Structure Bau()
+                {
+                    var st = Haus(m, 12, 8, 4);
+                    var rng = new Random(9);
+                    for (int k = 0; k < 4; k++) st.EinschlagSofort(Einschlag.Rakete(new Vector3(-5f + rng.Next(10), 1.5f + rng.Next(2), -4f), vorn, 700 + k));
+                    return st;
+                }
+                var a = Bau(); var b = Bau();
+                Structure.LochParallel = false;
+                var sw = System.Diagnostics.Stopwatch.StartNew(); var ra = Structure.BuildArrays(a.Pieces.ToArray(), null); double ta = sw.Elapsed.TotalMilliseconds;
+                Structure.LochParallel = true;
+                sw.Restart(); var rb = Structure.BuildArrays(b.Pieces.ToArray(), null); double tb = sw.Elapsed.TotalMilliseconds;
+                ulong ha = Summe(ra), hb = Summe(rb);
+                int lb = b.Pieces.Count(p => p.Loecher != null);
+                if (ha != hb || lb < 4) ok = false;
+                info.Add($"{m}: {lb} Lochblöcke, einkernig {ta:0} ms, parallel {tb:0} ms (×{ta / Math.Max(1, tb):0.0}), Netz {ha:X16} / {hb:X16}");
+            }
+            return (ok, string.Join("; ", info) + $"; {System.Environment.ProcessorCount} Kerne (Cloud), Fäden ≤ Kerne − 1");
         });
 
         Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen, Kollision aus dem Fern-Netz", () =>

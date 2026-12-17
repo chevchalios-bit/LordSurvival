@@ -270,7 +270,7 @@ public sealed partial class Structure
                 while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero);
                 fern.V.AddRange(alt.FV); fern.N.AddRange(alt.FN); fern.C.AddRange(alt.FC); fern.U2.AddRange(alt.FU2);
             }
-            LochCacheTreffer++;
+            System.Threading.Interlocked.Increment(ref LochCacheTreffer);
             return;
         }
         int fs = fern?.Count ?? 0;

@@ -342,6 +342,7 @@ public sealed partial class Structure
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
+        LochNetzeVorrechnen(pieces, groups);
         AussenFlaechen aussen = null;   // Stufe 6: außen/innen je Fläche (CUSTOM0.r), erst bei der ersten Hausfläche aufgebaut
         foreach (var p in pieces)
         {
@@ -406,6 +407,48 @@ public sealed partial class Structure
             if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); } else b.Custom0(start, 0, p.Haus, 0, 0); }
         }
         return res;
+    }
+
+    /// <summary>Mehrkern C (Lord 17.12.): Lochnetze aller Lochblöcke vorab parallel rechnen; jedes landet im Zwischenspeicher seines Teils
+    /// (Piece.LochCache), der Hauptdurchlauf unten übernimmt es dann in fester Reihenfolge – Ergebnis bit-gleich zum Einzelkern-Weg.
+    /// Je Teil schreibt nur ein Faden; gelesen werden Teile und Löcher (unveränderlich im Schnappschuss).</summary>
+    public static bool LochParallel = true;
+    private static void LochNetzeVorrechnen(IReadOnlyList<Piece> pieces, HashSet<int> groups)
+    {
+        if (!LochParallel || System.Environment.ProcessorCount < 2) return;
+        var liste = new List<Piece>();
+        foreach (var p in pieces)
+        {
+            if (!p.Alive || p.Loecher == null || p.Detail || (groups != null && !groups.Contains(p.Group))) continue;
+            if (p.LochCache != null && ReferenceEquals(p.LochCache.Loecher, p.Loecher)) continue;   // Nachbarn können sich geändert haben: dann rechnet der Hauptdurchlauf, selten
+            if (p.Kind == PieceKind.Shaped)
+            {
+                if (!Blocks.CraterOk(p.ShapeId)) continue;
+                int tf = Blocks.All[p.ShapeId].TrimFrom;   // Formen mit Beiteilen ohne Schaden: der Hauptdurchlauf baut dort kein Lochnetz
+                if (tf > 0 && DamageStage(p) == 0 && p.Block >= 0 && p.Block != (int)Blocks.TrimMat) continue;
+                liste.Add(p);
+            }
+            else if (p.Kind == PieceKind.Box && p.Mat != Mat.Glass) liste.Add(p);
+        }
+        if (liste.Count < 2) return;
+        var opt = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, System.Environment.ProcessorCount - 1) };
+        System.Threading.Tasks.Parallel.ForEach(liste, opt, p =>
+        {
+            var b = new MeshBuilder(); var fern = new MeshBuilder();
+            if (p.Kind == PieceKind.Shaped)
+            {
+                int stg = DamageStage(p);
+                Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
+                LochNetz(b, 0, p, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), pieces, StageColor(stg), fern);
+            }
+            else
+            {
+                int stg = p.Kind == PieceKind.Rubble || p.Indestructible ? 0 : DamageStage(p);
+                var col = p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : StageColor(stg);
+                b.Box(p.C, p.S, col, p.Rot);
+                LochNetz(b, 0, p, Fracture.ForBox(p.C, p.S, p.Rot), pieces, col, fern);
+            }
+        });
     }
 
     /// <summary>Fern-Netz eines Lochblocks abschließen: ohne eigenes (kein Lochnetz entstanden) das nahe übernehmen; Hauskennung wie nah.</summary>
