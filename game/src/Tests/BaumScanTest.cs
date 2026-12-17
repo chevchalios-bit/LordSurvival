@@ -29,7 +29,7 @@ public static class BaumScanTest
         Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
         Try("Stufe 5 R3: Abschnitt-Laubbäume = Birken, mit LS_AUS=birken alte Laubbäume (MakeLaub-Verdrahtung)", Verdrahtung);
         Try("Stufe 5 R3: Überblendung voll ↔ Impostor um BirkeNahM (Fade Self, Rand > 0)", Ueberblendung);
-        Try("Stufe 5b: Fichten laden (Rinde ohne Alpha-Pfad + Laub, ≤ 27.000 Dreiecke, Höhe 20–27 m), Impostor-Zeile je Fichte hinter den Birken", Fichten);
+        Try("Stufe 5b: Fichten laden (Rinde ohne Alpha-Pfad + Laub, ≤ 33.000 Dreiecke, Höhe 20–27 m), Impostor-Zeile je Fichte hinter den Birken", Fichten);
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
@@ -105,7 +105,7 @@ public static class BaumScanTest
                         && !System.Text.RegularExpressions.Regex.IsMatch(r.Shader.Code, @"\bALPHA\w*\s*=")
                         && m.SurfaceGetMaterial(1) is ShaderMaterial l && (bool)l.GetShaderParameter("is_laub");
             int z = TreeModels.ImpostorZeile(n);
-            if (tri > 27000 || h < 20f || h > 27f || !mats || z < TreeModels.BirkenNamen.Length) fehler.Add($"{n}: {tri} Dreiecke, {h:0.0} m, Material {mats}, Zeile {z}");
+            if (tri > 33000 || h < 20f || h > 27f || !mats || z < TreeModels.BirkenNamen.Length) fehler.Add($"{n}: {tri} Dreiecke, {h:0.0} m, Material {mats}, Zeile {z}");
             info.Add($"{n} {tri}/{h:0.0} m/Z{z}");
         }
         return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));

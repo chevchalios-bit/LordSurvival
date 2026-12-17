@@ -120,3 +120,14 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Leistung: keine neuen Pipelines (nur Uniforms), dFdx/dFdy + 1 smoothstep je Laubpixel nur bei Fichten → in Liste P Nachtlauf (Wald 120 s).
 - Tafel `stufe5c_fichte/krone_unten_r7_tafel.jpg` (oben R6/R7 Blick in die Krone, unten Augenhöhe mit/ohne).
 - Selbstnote: Krone von unten 8 (dunkler, keine Stacheln mehr, aber noch einzelne lange gestreckte Karten der untersten Äste dicht über der Kamera), Augenhöhe 8. Gesamt weiter unter 9.
+
+## Runde 8 (Selbstprüfung: Nadeln an langen Unterästen bis 3× zu groß, Schmierstreifen)
+- **Ursache:** Die Fächerzelle im Atlas zeigt 1 m Zweig. Eine Fächerkarte deckte 0,6 × Astlänge ab, bei Unterästen (L bis ~6 m) also bis 3,5 m → Nadeln 2,5–3,5× zu groß.
+- **Fix (fichte_scan.py):** Fächerkarten höchstens 1,4 m (`MASS_FAECHER`), lange Äste bekommen entsprechend mehr, kürzere Karten (2 Stufen statt 3).
+  Neue Seitenfächer (ganze Fächerzelle in echter Größe, je ein Viereck, schräg vom Ast nach außen) füllen die Breite. Seitentrieb-Karten höchstens ~1 m.
+  Je Ast eigener Zufall. Dadurch sind die drei Bäume neu gewürfelt (gleiche Saaten, andere Form).
+- **Dreiecke:** fichte_01 20.082 → 22.648, fichte_02 15.032 → 15.240, fichte_03 26.362 → 32.896. Testgrenze 27.000 → 33.000. Kosten am PC in Liste P (Nachtlauf).
+- **Impostor neu gebacken** (Formen geändert). Übergang 120/140/160 m bei 25° (imp5_e25): Farbe 60/65/56 → 57/61/57 → 61/66/60, wie R6/R7.
+- Tests: BaumScanTest 43/43.
+- Tafel `stufe5c_fichte/nadelmass_r8_tafel.jpg`.
+- Selbstnote (streng): Krone von unten 8,5 (Nadelmaßstab stimmt, Äste als Etagen lesbar; einzelne nahe Karten unscharf), Augenhöhe 8,5 (Stockwerke und Durchblicke wie bei echten Fichten, etwas lichter als R7). Gesamt etwa 8,5, noch keine 9.

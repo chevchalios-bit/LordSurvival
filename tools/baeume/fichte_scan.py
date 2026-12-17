@@ -222,6 +222,7 @@ def atlas(quelle, aus):
 Z_FAECHER, Z_VORHANG, Z_OBEN, Z_EINZELN = (0, 0, .5, .5), (.5, 0, 1, .5), (0, .5, .5, 1), (.5, .5, 1, 1)
 
 
+MASS_FAECHER = 1.4   # längste Fächerkarte in m (Zelle = 1 m), R8
 UNTEN = 0.72   # Tönung der Kartenrückseite (von unten gesehen), R7
 
 
@@ -433,6 +434,7 @@ def bauen(aus, name, H, saat, form="mittel"):
 def karten_ast(lp, pts, f, L, rmax, rng, H):
     """Fächerkarten längs des Asts (zwei überlappende Abschnitte, je eigene Kippung) + Hängetriebe unter der äußeren
     Asthälfte (Kammfichte, mittlere/untere Krone, nicht an jedem Ast)."""
+    rng = np.random.default_rng(int(rng.integers(1 << 30)))     # eigener Zufall je Ast (Anzahl Karten hängt von L ab)
     up = np.array([0.0, 1.0, 0.0])
     zf = Z_OBEN if f < 0.35 else Z_FAECHER
     def ao(p):          # innen (stammnah) und unten in der Krone dunkler, aber nicht schwarz
@@ -446,10 +448,17 @@ def karten_ast(lp, pts, f, L, rmax, rng, H):
     lr = np.r_[0, np.cumsum(np.linalg.norm(np.diff(roh, axis=0), axis=1))]; lr /= lr[-1]
     def punkt(t):
         return np.array([np.interp(t, lr, roh[:, k]) for k in range(3)])
-    for (t0, t1, hbf, hoch) in ((0.04, 0.62, 0.36, 0.0), (0.38, 1.0, 0.42, 0.05)):
+    # R8: Nadelmaßstab. Die Fächerzelle zeigt 1 m Zweig; eine Karte über 0,6 L zog sie bei langen Unterästen (L ~4,5 m)
+    # auf das Dreifache (Nadeln 3× zu groß, Schmierstreifen). Jetzt höchstens ~1,4 m je Karte, lange Äste bekommen mehr Karten.
+    ab = [(0.04, 0.62, 0.36, 0.0), (0.38, 1.0, 0.42, 0.05)]
+    if L * 0.6 > MASS_FAECHER:
+        lt_k = MASS_FAECHER / L
+        n = int(math.ceil((0.96 - lt_k) / (lt_k * 0.8))) + 1
+        ab = [(t0, t0 + lt_k, 0.0, 0.03 * (i % 2)) for i, t0 in enumerate(np.linspace(0.04, 1.0 - lt_k, n))]
+    for (t0, t1, hbf, hoch) in ab:
         roll = rng.uniform(0.12, 0.38) * (1 if rng.random() < 0.5 else -1)
-        hb = L * hbf * rng.uniform(0.85, 1.1)
-        ts = np.linspace(t0, t1, 4)
+        hb = (L * hbf if hbf > 0 else MASS_FAECHER * 0.6 * (1.15 - 0.4 * t0)) * rng.uniform(0.85, 1.1)
+        ts = np.linspace(t0, t1, 4 if hbf > 0 else 3)      # kurze Karten: 2 Stufen reichen
         # Karte längs der Achse geknickt (Dachform, Ränder tiefer): bricht die flache Scheibe, Licht oben/Schatten an den Flanken
         knick = rng.uniform(0.18, 0.32)
         for seite in (-1, 1):
@@ -472,16 +481,34 @@ def karten_ast(lp, pts, f, L, rmax, rng, H):
                 n = norm(nk * 0.6 + norm(np.array([p[0], 0.35, p[2]])) * 0.4)
                 nor.append(n); fa.append(ao(p)); re.append(reach(p))
             lp.quad_streifen(np.array(punkte), np.array(quer), uvs, np.array(nor), fa, re)
+    # R8: Seitenfächer an langen Ästen: ganze Fächerzelle in echter Größe schräg vom Ast nach außen (je 1 Viereck),
+    # ersetzen die Breite, die die früher dreifach vergrößerte Fächerkarte hatte.
+    for k in range(int(max(0.0, L - 2.2) * 3.0)):
+        tt = rng.uniform(0.12, 0.88)
+        p = punkt(tt); d = norm(punkt(min(tt + 0.03, 1)) - punkt(max(tt - 0.03, 0)))
+        seite = 1 if k % 2 == 0 else -1
+        q0 = norm(np.cross(up, d)) * seite
+        w = rng.uniform(0.55, 1.0)
+        richt = norm(d * math.cos(w) + q0 * math.sin(w) - up * rng.uniform(0.05, 0.25))
+        laenge = rng.uniform(0.8, 1.2); breite = laenge * 0.42
+        quer = norm(np.cross(up, richt)); roll = rng.uniform(-0.35, 0.35)
+        quer = norm(quer * math.cos(roll) + np.cross(richt, quer) * math.sin(roll))
+        n0 = np.cross(richt, quer); n0 = norm(n0 if n0[1] > 0 else -n0)
+        basis = p + up * rng.uniform(-0.04, 0.03)
+        punkte = [[basis - quer * breite, basis + quer * breite], [basis + richt * laenge - quer * breite, basis + richt * laenge + quer * breite]]
+        uvs = [[zelle_uv(zf, 0, 0), zelle_uv(zf, 1, 0)], [zelle_uv(zf, 0, 0.95), zelle_uv(zf, 1, 0.95)]]
+        n = norm(n0 * 0.6 + norm(np.array([p[0], 0.35, p[2]])) * 0.4)
+        lp.quad_streifen(np.array(punkte), np.array([quer, quer]), uvs, np.array([n, n]), [ao(p), ao(p + richt * laenge)], [reach(p), reach(p + richt * laenge)])
     # Seitentriebe: einzelne Scan-Zweige (Zelle 3) schräg aus dem Ast, in verschiedene Richtungen gekippt.
     # Brechen die flache Fächerscheibe auf: von unten und von der Seite sieht man einzelne Triebe mit Luft dazwischen.
-    for k in range(rng.integers(2, 5) if f > 0.12 else 1):
+    for k in range((rng.integers(2, 5) + int(max(0.0, L - 2.0) * 0.8)) if f > 0.12 else 1):     # lange Äste: mehr Seitentriebe füllen die Breite
         tt = rng.uniform(0.3, 0.95)
         p = punkt(tt); d = norm(punkt(min(tt + 0.03, 1)) - punkt(max(tt - 0.03, 0)))
         seite = 1 if k % 2 == 0 else -1
         q0 = norm(np.cross(up, d)) * seite
         winkel = rng.uniform(0.6, 1.1)                                    # vom Ast weg
         richt = norm(d * math.cos(winkel) + q0 * math.sin(winkel) - up * rng.uniform(0.0, 0.45) * min(1, f + 0.3))
-        laenge = L * rng.uniform(0.28, 0.42) * (1.1 - 0.4 * tt)
+        laenge = min(L * rng.uniform(0.28, 0.42) * (1.1 - 0.4 * tt), 1.0 * rng.uniform(0.8, 1.1))   # Zelle zeigt ~0,5 m Trieb: höchstens 2×
         breite = laenge * 0.33
         quer = norm(np.cross(up, richt)); roll = rng.uniform(-0.7, 0.7)
         quer = norm(quer * math.cos(roll) + np.cross(richt, quer) * math.sin(roll))
