@@ -10,7 +10,7 @@ Ankertrichter fehlen absichtlich: die Anker zeichnet der Shader in Weltkoordinat
 Bruchmaterial = vorhandener CC0-Scan concrete_wall_007 (Verweis, keine neue Datei).
 Quelle ist immer der Stand vor P49 (git BASIS), ein zweiter Lauf ergibt dieselben Dateien.
 Aufruf: python p49_beton_geometrie.py [--aus <ordner>]   (ohne --aus: game/assets/neue_bloecke wird ersetzt)"""
-import json, math, os, struct, subprocess, sys
+import json, math, os, struct, subprocess, sys, zlib
 import numpy as np
 import glbbau
 import p48_beton_muster as M
@@ -236,6 +236,42 @@ def ohren(aussen, loecher=()):
     tris.append(tuple(ring)); return tris
 
 
+# Bruchprofile: je Ausbruch per Saat (crc32 aus Block und Nummer) eines von vier; gleiche Eckenzahl, also gleiche Dreieckszahl
+PROFILE = ("zackig", "schraeg", "doppelt", "kantig")
+STUFEN = {"zackig": (0.88, 0.66), "schraeg": (0.84, 0.50), "doppelt": (0.87, 0.58), "kantig": (0.80, 0.44)}      # Schulter, Sohlenring
+
+
+def profil_von(*k):
+    return PROFILE[zlib.crc32("|".join(map(str, ("profil",) + k)).encode()) % len(PROFILE)]
+
+
+def profil_form(name, winkel, r):
+    """Faktor je Strahl auf den Masken-Radius (<= 1,12, damit der Rand in der Silhouette bleibt)."""
+    n = len(winkel)
+    if name == "zackig":                                          # wenige tiefe Kerben
+        f = [1.08] * n
+        for _ in range(3):
+            j = int(r.integers(0, n)); f[j] = 0.52; f[(j + 1) % n] = 0.82
+        return f
+    if name == "schraeg":                                         # eine lange gerade Abrisskante, Gegenseite ausgezogen
+        a = float(r.uniform(0, math.tau))
+        return [min(1.1, 0.5 / max(math.cos(w - a), 0.45)) if math.cos(w - a) > 0.45 else 0.95 + 0.15 * max(0.0, -math.cos(w - a)) for w in winkel]
+    if name == "doppelt":                                         # zwei Lappen mit Einschnuerung
+        a = float(r.uniform(0, math.pi))
+        return [0.58 + 0.52 * abs(math.cos(w - a)) ** 0.7 for w in winkel]
+    fuss = sorted(int(v) for v in r.choice(n, 5, replace=False))  # kantig: fuenf lange Bruchgeraden
+    wert = [float(r.uniform(0.7, 1.1)) for _ in fuss]
+    pts = {j: (wert[m] * math.cos(winkel[j]), wert[m] * math.sin(winkel[j])) for m, j in enumerate(fuss)}
+    f = []
+    for j, w in enumerate(winkel):
+        a = max([v for v in fuss if v <= j], default=fuss[-1]); b = min([v for v in fuss if v > j], default=fuss[0])
+        (x0, y0), (x1, y1) = pts[a], pts[b]; dx, dy = x1 - x0, y1 - y0
+        nenner = math.cos(w) * dy - math.sin(w) * dx
+        t = (x0 * dy - y0 * dx) / nenner if abs(nenner) > 1e-6 else wert[0]
+        f.append(min(1.1, max(0.55, t)))
+    return f
+
+
 def umriss(i, eintrag, k, ecken=20):
     """Umriss eines Ausbruchs als Vieleck: entlang von Strahlen bis zum Rand derselben Maske wie im Hoehenfeld (gleiche Silhouette)."""
     cx, cy, rx, ry, tief = eintrag
@@ -246,8 +282,10 @@ def umriss(i, eintrag, k, ecken=20):
         while f < 1.6 and M.wert(m, cx + rx * math.cos(w) * (f + 0.02), cy + ry * math.sin(w) * (f + 0.02)) >= 0.5: f += 0.02
         weit.append(f)
     pts = []; zufall = M.rng_("p49rand", i, cx, cy, *k)
+    name = profil_von(i, *k); faktor = profil_form(name, winkel, M.rng_("p49profil", i, cx, cy, *k))
     for n, w in enumerate(winkel):
-        f = min(weit[n], 0.6 * (weit[n - 1] + weit[(n + 1) % ecken])) * float(zufall.uniform(0.86, 1.12))   # keine Spitzen, aber gebrochener Rand
+        streu = (0.95, 1.05) if name == "kantig" else (0.86, 1.12)
+        f = min(weit[n], 0.6 * (weit[n - 1] + weit[(n + 1) % ecken])) * float(zufall.uniform(*streu)) * faktor[n]   # Profil je Ausbruch
         pts.append((float(np.clip(cx + rx * math.cos(w) * f, -0.49, 0.49)), float(np.clip(cy + ry * math.sin(w) * f, 0.012, 0.985))))
     return pts                                                     # gegen den Uhrzeigersinn
 
@@ -268,7 +306,7 @@ def weiche_normalen(tris, rand=()):
     return {k: n / max(np.linalg.norm(n), 1e-12) for k, n in summe.items()}
 
 
-def mulde(ring, mitte, D):
+def mulde(ring, mitte, D, profil="doppelt"):
     """Ausbruch: Rand (Vorderebene) -> Schulter (86 % Radius) -> Sohlenring (60 %) -> Mitte. Liefert (Dreiecke, Sohlenring, Sohlenmitte)."""
     cx, cy, tief = mitte; tris = []
 
@@ -279,7 +317,8 @@ def mulde(ring, mitte, D):
             aus.append((xi, yi, z - float(np.clip(M.wert(D, xi, yi), tief * lo, tief * hi))))
         return aus
 
-    schulter, innen = stufe(0.86, 0.35, 0.7), stufe(0.60, 0.75, 1.15)
+    s1, s2 = STUFEN[profil]
+    schulter, innen = stufe(s1, 0.35, 0.7), stufe(s2, 0.75, 1.15)
     xm = cx + 0.18 * (innen[0][0] - cx); ym = cy + 0.18 * (innen[0][1] - cy)        # Sohlenmitte ausser der Mitte: kein Stern
     c = (xm, ym, 0.5 - float(np.clip(M.wert(D, cx, cy), tief * 0.8, tief * 1.2)))
     for i in range(len(ring)):
@@ -297,10 +336,16 @@ def netz_beschaedigt(form, zust, var, D, liste):
     tris = []; loecher = []; sohlen = []; weich = {}
     for i, e in enumerate(liste):
         ring = [(x, y, 0.5) for x, y in umriss(i, e, ("beton", form, zust, var))]
-        t, innen, c = mulde(ring, (e[0], e[1], e[4]), D)
+        t, innen, c = mulde(ring, (e[0], e[1], e[4]), D, profil_von(i, "beton", form, zust, var))
         tris += t; loecher.append(ring[::-1]); sohlen.append((innen, c)); weich.update(weiche_normalen(t, ring))
     tris += [(t, False) for t in ohren(eck, loecher)]
     return tris, eck, sohlen, weich
+
+
+SOCKEL_KANTE = (((-0.82, 0.55), (-0.40, 0.72), (-0.12, 1.05), (0.30, 0.78), (0.72, 0.66)),     # gebrochen
+                ((-0.78, 0.95), (-0.45, 1.10), (0.05, 0.62), (0.45, 0.34), (0.80, 0.16)),      # schraeg auslaufend
+                ((-0.70, 0.88), (-0.28, 0.30), (0.02, 0.24), (0.40, 1.08), (0.74, 0.60)),      # zwei Lappen
+                ((-0.86, 0.80), (-0.60, 0.86), (0.20, 0.92), (0.52, 0.90), (0.84, 0.30)))      # flach abgeplatzt
 
 
 def netz_sockel(art, zust, var, D=None, liste=()):
@@ -315,7 +360,7 @@ def netz_sockel(art, zust, var, D=None, liste=()):
         cx = float(np.clip(cx, -0.495 + rx * 1.1, 0.495 - rx * 1.1))
         links, rechts = (cx - rx, 0.0, vorn), (cx + rx, 0.0, vorn)
         um = [links]                                               # Bruchkante: ungleich lange, gebrochene Stuecke
-        for u, h in ((-0.82, 0.55), (-0.40, 0.72), (-0.12, 1.05), (0.30, 0.78), (0.72, 0.66)):
+        for u, h in SOCKEL_KANTE[zlib.crc32(("kante|%s|%s|%d|%d" % (art, zust, var, i)).encode()) % len(SOCKEL_KANTE)]:
             um.append((cx + rx * (u + float(r.uniform(-0.08, 0.08))), ry * h * float(r.uniform(0.8, 1.2)), vorn))
         um.append(rechts); n0 = len(tris)
         innen = [links, (cx - rx * 0.48, ry * 0.34, hinten), (cx + rx * 0.34, ry * 0.46, hinten + 0.003), rechts]
@@ -356,7 +401,7 @@ def netz_sockel(art, zust, var, D=None, liste=()):
             else:
                 ring = [drei(p) for p in um]
                 (unten if tief_y else oben).append(ring[::-1])
-            t, innen, c = mulde(ring, (e[0], e[1], e[4]), D)
+            t, innen, c = mulde(ring, (e[0], e[1], e[4]), D, profil_von(i, "beton", "sockel", zust, var))
             tris += t; sohlen.append((innen, c)); weich.update(weiche_normalen(t, ring))
     kette = kette[:-2] + oben_kante
     for i, (cx, cy, rx, ry, tief) in enumerate(M.schadensliste("beton", "sockel", zust, var) if art == "beton" and zust == "verwittert" else []):

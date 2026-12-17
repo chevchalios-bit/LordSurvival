@@ -21,13 +21,21 @@ VORN = {("ecke", 1): [(-0.20, 0.66, 0.15, 0.11, 0.045), (0.18, 0.22, 0.12, 0.14,
 SEITE = {1: (0.06, 0.40, 0.11, 0.09, 0.035), 2: (-0.10, 0.72, 0.09, 0.10, 0.035), 3: (0.12, 0.62, 0.10, 0.08, 0.03), 4: (-0.04, 0.22, 0.12, 0.09, 0.035)}
 
 
+# Kantenprofile (u -1..1 laengs, h 0..1 Tiefe): je Ausbruch per Saat eines; hoechstens 7 Punkte (Dreiecksbudget)
+KANTEN = (((-1.0, 0.0), (-0.82, 0.78), (-0.38, 0.42), (-0.05, 1.0), (0.3, 0.5), (0.52, 0.72), (1.0, 0.0)),      # zackig
+          ((-1.0, 0.0), (-0.86, 0.92), (-0.30, 0.66), (0.45, 0.30), (1.0, 0.0)),                                 # schraeg auslaufend
+          ((-1.0, 0.0), (-0.66, 0.70), (-0.22, 0.14), (0.02, 0.10), (0.44, 1.0), (0.86, 0.55), (1.0, 0.0)),      # zwei Kerben
+          ((-1.0, 0.0), (-0.74, 0.60), (0.40, 0.68), (0.62, 0.95), (1.0, 0.0)))                                  # flach mit Zacke
+
+
 def kante(seed, zahl):
     """Gebrochene Kante: Stuetzpunkte (t 0..1, Schnittbreite). An den Blockgrenzen immer die glatte Fase."""
-    r = random.Random(seed); pts = [(0.0, FASE)]
+    r = random.Random(seed); pts = [(0.0, FASE)]; erst = r.randrange(len(KANTEN))
     for k in range(zahl):
         halb = r.uniform(0.05, 0.11); m = (k + r.uniform(0.3, 0.7)) / zahl
         m = min(max(m, halb + 0.02), 0.98 - halb); tief = r.uniform(0.030, 0.055)
-        for u, h in ((-1.0, 0.0), (-0.82, 0.78), (-0.38, 0.42), (-0.05, 1.0), (0.3, 0.5), (0.52, 0.72), (1.0, 0.0)):
+        form = KANTEN[(erst + k) % len(KANTEN)]; spiegel = -1.0 if r.random() < 0.5 else 1.0      # zwei Ausbrueche: nie dasselbe Profil
+        for u, h in sorted((u * spiegel, h) for u, h in form):
             t = m + u * halb
             if t > pts[-1][0] + 0.005: pts.append((t, FASE + tief * h * r.uniform(0.8, 1.15)))
     pts.append((1.0, FASE)); return pts
