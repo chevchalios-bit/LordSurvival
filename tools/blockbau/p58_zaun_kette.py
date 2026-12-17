@@ -10,7 +10,7 @@ IDs: ls_block_zaun_draht_kette_<form>_<w>x<h>_<lage>[_zustand]
 Aufruf: python3 tools/blockbau/p58_zaun_kette.py <ausgabe> [formen] [hoehen] [lagen] [zustaende]"""
 import os, sys, io, json, math, zlib
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 os.environ.setdefault("LS_COLNAME", "-colonly")
 from glbbau import Mesh, Mat, write_glb
@@ -84,12 +84,13 @@ def mats(zust):
         rr = np.asarray(Image.fromarray(rost.astype(np.uint8)).resize((2048, 2048)), np.float32)
         pd = pd * (1 - 0.12 * st) * (1 - m) + rr * m
         pa[..., 1] = np.clip(pa[..., 1] + 30 * st, 0, 255)
-        mw = np.clip((_rausch(rng, (8, 8), 1024) - (0.55 - 0.1 * st)) * 3, 0, 1)[..., None] * (0.4 + 0.2 * st)
+        mw = np.clip((_rausch(rng, (8, 8), 1024) - (0.5 - 0.15 * st)) * 3, 0, 1)[..., None] * (0.5 + 0.25 * st)
         wd = wd * (1 - 0.15 * st) * (1 - mw) + rost * mw * 0.8
         wa[..., 1] = np.clip(wa[..., 1] + 30 * st, 0, 255)
     pf = Mat("ls_kette_pfosten_%s" % zust, "x", custom=(_jpg(pd), _jpg(pn, 92), _jpg(pa)), metal=1.0, rough=1.0); pf.noatlas = True
+    al = np.asarray(Image.fromarray(al.astype(np.uint8)).filter(ImageFilter.MaxFilter(3)), np.float32)   # Draht etwas dicker: Deckung bleibt in kleinen Mips (BB1: 20 m fast unsichtbar)
     dr = Mat("ls_kette_geflecht_%s" % zust, "x", custom=(_png(np.dstack([wd, al])), _jpg(wn, 92), _jpg(wa)), metal=1.0, rough=1.0, alpha="mask", double=True)
-    dr.noatlas = True
+    dr.noatlas = True; dr.cutoff = 0.3; dr.extras = {"alpha_ferne": "alpha_to_coverage"}
     _MC[zust] = {"posts": pf, "wire": dr}
     return _MC[zust]
 
@@ -143,16 +144,22 @@ def feld(M, m, x0, x1, ys, zust, rng, R=np.eye(3), t=np.zeros(3), quelle="modula
             X, Y = np.meshgrid(np.linspace(wx0, wx1, nx + 1), np.linspace(wy0, wy1, ny + 1))
             Z = np.full_like(X, zw)
             loch = np.zeros((ny, nx), bool)
+            if zust == "verwittert":                                             # Geflecht leicht durchgehangen/ausgebeult (alt, gespannt nachgelassen)
+                Z -= 0.035 * np.sin(np.pi * np.clip((X - wx0) / (wx1 - wx0), 0, 1)) * np.sin(np.pi * np.clip((Y - wy0) / (wy1 - wy0), 0, 1))
             if zust in ("beschaedigt", "zerstoert"):
                 st = 1.0 if zust == "beschaedigt" else 1.8
                 cx, cy = rng.uniform(wx0 + 0.25, wx1 - 0.25) if wx1 - wx0 > 0.6 else (wx0 + wx1) / 2, rng.uniform(0.6, 1.3) * ys
-                Z -= 0.09 * st * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (0.35 * st) ** 2)) * float(rng.choice([-1, 1]) if zust == "beschaedigt" else 1)
+                sg_ = float(rng.choice([-1, 1]) if zust == "beschaedigt" else 1)
+                Z -= 0.17 * st * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (0.4 * st) ** 2)) * sg_          # deutliche Delle (angefahren/eingetreten)
+                bx_ = rng.uniform(wx0 + 0.2, wx1 - 0.2) if wx1 - wx0 > 0.5 else (wx0 + wx1) / 2           # unten aufgebogen (durchgekrochen)
+                f_ = np.exp(-((X - bx_) / 0.28) ** 2) * np.clip(1 - (Y - wy0) / 0.45, 0, 1) ** 2
+                Z += 0.2 * f_ * -sg_; Y = Y + 0.08 * f_
                 if zust == "zerstoert":                                         # oben durchgesackt, vom oberen Rahmen geloest
                     Y = Y - 0.35 * ys * np.clip((Y - wy0) / (wy1 - wy0), 0, 1) ** 2 * np.sin(np.pi * np.clip((X - wx0) / (wx1 - wx0), 0, 1))
                     Z -= 0.12 * np.clip((Y - wy0) / (wy1 - wy0), 0, 1) ** 2
                 hx, hy = rng.uniform(wx0 + 0.15, wx1 - 0.15) if wx1 - wx0 > 0.4 else (wx0 + wx1) / 2, rng.uniform(0.1, 0.5) * ys
                 xc, yc = (X[:-1, :-1] + X[1:, 1:]) / 2, (Y[:-1, :-1] + Y[1:, 1:]) / 2
-                rad = (0.14 if zust == "beschaedigt" else 0.32)
+                rad = (0.22 if zust == "beschaedigt" else 0.34)
                 loch = ((xc - hx) / rad) ** 2 + ((yc - hy) / (rad * 1.3)) ** 2 < 1 + 0.3 * rng.random(loch.shape)
             Pg = np.c_[X.ravel(), Y.ravel(), Z.ravel()]
             Ug = np.c_[X.ravel(), Y.ravel(), np.ones(X.size)] @ cu
