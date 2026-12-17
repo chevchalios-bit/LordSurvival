@@ -34,6 +34,8 @@ public partial class Vehicle : CharacterBody3D
     public Func<Vector3, float> Untergrund;
     /// <summary>Regenstärke 0–1, von Main gesetzt.</summary>
     public Func<float> Regen;
+    /// <summary>Bodennässe 0–1 (Welt, von Main gesetzt); ohne = Nässe des Fahrzeugs.</summary>
+    public Func<float> BodenNass;
     /// <summary>Für Tests ohne Tastatur: ersetzt die Eingabe des Fahrers.</summary>
     public Func<DriveInput> InputOverride;
     /// <summary>Eingabe des letzten Takts (nach Benzin-/Zustandsprüfung), für Klang und Anzeigen.</summary>
@@ -52,6 +54,32 @@ public partial class Vehicle : CharacterBody3D
     private Transform3D _wheelF0, _wheelR0, _steer0, _crank0, _pedL0, _pedR0, _stand0;
     public Node3D GripL { get; private set; }
     public Node3D GripR { get; private set; }
+    /// <summary>Auto: Hände am Lenkradkranz (Griffmarker als Kinder eines Hilfsknotens, der bis Def.HandMitdrehen mit dem Rad dreht).</summary>
+    public bool HatLenkrad { get; private set; }
+    /// <summary>Vorzeichen, mit dem Lenksäule × Speiche in Ruhelage nach oben zeigt (Daumen auf dem Kranz).</summary>
+    public float LenkradSinn { get; private set; } = 1f;
+    private Node3D _handDreh;
+    private Transform3D _handDreh0;
+
+    private void LenkradHaende(Node3D lr)
+    {
+        HatLenkrad = true;
+        _handDreh = new Node3D { Name = "LenkradHaende" };
+        lr.GetParent().AddChild(_handDreh);
+        _handDreh.Transform = _handDreh0 = lr.Transform;
+        foreach (var g in new[] { GripL, GripR }) { var t = g.Transform; lr.RemoveChild(g); _handDreh.AddChild(g); g.Transform = t; }
+        var b = GripR.Transform.Basis.Orthonormalized();   // Lenkrad-Raum = Fahrzeugraum gedreht
+        var obenLokal = (_handDreh0.Basis.Inverse() * Vector3.Up);
+        LenkradSinn = b.Y.Cross(b.X).Dot(obenLokal) >= 0f ? 1f : -1f;
+    }
+
+    /// <summary>Hände drehen mit dem Lenkrad bis Def.HandMitdrehen, darüber gleitet der Kranz durch die Hände.</summary>
+    private void LenkradHaendeSync(float radWinkel)
+    {
+        if (_handDreh == null) return;
+        float max = Mathf.DegToRad(Def.HandMitdrehen);
+        _handDreh.Transform = _handDreh0 * new Transform3D(new Basis(Vector3.Up, Math.Clamp(radWinkel, -max, max)), Vector3.Zero);
+    }
     private float _pitch, _standT = 1f, _air, _bump;
     private float _parkLean;
 
@@ -100,9 +128,10 @@ public partial class Vehicle : CharacterBody3D
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
         _lean.AddChild(_model);
-        _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung"); _crank = Find("Kurbel");
+        _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung") ?? Find("Lenkrad"); _crank = Find("Kurbel");
         _pedL = Find("Pedal_L"); _pedR = Find("Pedal_R"); _stand = Find("Staender");
         GripL = Find("Griff_L"); GripR = Find("Griff_R");
+        if (Find("Lenkrad") is Node3D lr && GripL != null && GripR != null && GripL.GetParent() == lr) LenkradHaende(lr);
         if (_wheelF != null) _wheelF0 = _wheelF.Transform; if (_wheelR != null) _wheelR0 = _wheelR.Transform;
         if (_steer != null) _steer0 = _steer.Transform; if (_crank != null) _crank0 = _crank.Transform;
         if (_pedL != null) _pedL0 = _pedL.Transform; if (_pedR != null) _pedR0 = _pedR.Transform;
@@ -224,7 +253,7 @@ public partial class Vehicle : CharacterBody3D
     }
 
     /// <summary>Fußpunkt der Figur auf dem Sattel (Welt).</summary>
-    public Vector3 SeatFoot => GlobalTransform * new Vector3(0, Def.SitzY, Def.SitzZ);
+    public Vector3 SeatFoot => GlobalTransform * new Vector3(Def.SitzX, Def.SitzY, Def.SitzZ);
 
     // ------------------------------------------------------------------ Takt
 
@@ -332,6 +361,30 @@ public partial class Vehicle : CharacterBody3D
         if (AmBoden && v > 0.5f) Schmutz += v * dt * (0.0008f + weich * (0.002f + Naesse * 0.006f));
         Schmutz -= regen * 0.0015f * dt;
         Schmutz = Math.Clamp(Schmutz, 0f, 1f);
+    }
+
+    /// <summary>Handlage nach 7 Days (VehicleDef.Hand7L/R, Fahrzeugrahmen bei Lenkung 0) in Weltlage: mit Neigung und Lenkeinschlag gedreht.</summary>
+    public Basis Hand7Welt(Basis hand7)
+    {
+        var b = (_lean ?? (Node3D)this).GlobalTransform.Basis.Orthonormalized() * hand7;
+        if (_steer != null && _steer.GetParent() is Node3D p)
+        {
+            var pb = p.GlobalTransform.Basis.Orthonormalized();
+            var delta = pb * (_steer.Transform.Basis.Orthonormalized() * _steer0.Basis.Orthonormalized().Inverse()) * pb.Inverse();
+            b = delta * b;
+        }
+        return b;
+    }
+
+    /// <summary>Nur Fahrerbild-Werkzeug: Fahrzeug ohne Physik aufrecht hinstellen und Lenker/Lenkrad auf den Einschlag (Radwinkel, rad) drehen.</summary>
+    public void BildLenkung(float steer)
+    {
+        Sim.Steer = steer;
+        if (_lean != null) _lean.Transform = Transform3D.Identity;
+        if (_stand != null) _stand.Transform = _stand0 * new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(Def.StaenderKlapp)), Vector3.Zero);
+        float f = Vierrad ? Def.LenkradFaktor : 1f;
+        if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, steer * f), Vector3.Zero);
+        if (Vierrad) LenkradHaendeSync(steer * f);
     }
 
     /// <summary>Teile bewegen: Räder, Lenker, Kurbel, Pedale, Ständer, Neigung.</summary>

@@ -59,3 +59,13 @@ Branch `claude/fahrrad` (gleicher Fahrzeug-Code wie das Fahrrad). Auftrag Lord 1
 - Test MotorradAufkleber bestanden; Gruppen Motorrad/Fahrrad/Fahrzeug/Waffen/Seating 47/47; Motorradprobe Cloud: „Aufkleber anbringen: ok“, „Aufkleber nach Laden: ok“, sonst unverändert alles ok.
 - Leistung: keine Laufzeitkosten außer einer zusätzlichen 2K-Textur je benutztem Aufkleber (≈ 2,7 MB VRAM komprimiert).
 - Offen: Spielbild auf Lords PC (Release).
+
+
+## Ehrliche Bewertung (Lord-Regel 15.12. 12:09: Mindestmaß 9–10 von 10)
+
+**8/10** – Fahrmodell, Benzin/Tanken, Teile-Animation, Logos entfernt, zwei herstellbare Tank-Aufkleber. Fehlt für 9: Bildprüfung im Release-Spiel auf Lords PC, Motorklang (Sound-Thread), Schmutz-Shader, Untergrund bei Zweirädern.
+Abgabe gilt deshalb als Zwischenstand, nicht als 9–10-Abgabe.
+
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+Weg: Test `FahrzeugVerdrahtung` startet das echte Spiel mit `-- --motorradprobe` (Gürtel, E auf/ab/halten, Fahren, Kurve, Bremsen, Arme am Griff, Benzin, Speichern, Aufheben). Gegenprobe: PC-Release-Lauf mit Fenster, Ego-Bilder (Nachtlauf b84fda3). Hände und Lenkerbild erst damit nachgewiesen.

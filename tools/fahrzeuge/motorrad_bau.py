@@ -108,7 +108,13 @@ print('Lenkachse Neigung', round(math.degrees(math.atan2(axis.y, axis.z)), 1), '
 def behind(o): return min((v.co - A0).dot(fwd_n) for v in o.data.vertices)
 zbar = max(bounds([o])[1].z for o in parts)
 # vor der Achse ODER oben am Lenker (Hebel, Spiegel, Griffe ragen nach hinten)
-steer_parts = [o for o in parts if bounds([o])[0].z > 0.15 and (behind(o) > -0.06 or (bounds([o])[0].z > zbar - 0.16 and behind(o) > -0.25))]
+# Lenkerrohr: breites Teil oben (> 40 cm quer) gehört zur Lenkung, auch wenn es weit nach hinten gekröpft ist
+# (PC-Bild 15.12.: sonst bleibt das Rohr beim Einlenken stehen und die Griffe lösen sich davon)
+def breit(o):
+    mn, mx = bounds([o]); return mx.x - mn.x > 0.40 and mn.z > zbar - 0.40
+steer_parts = [o for o in parts if bounds([o])[0].z > 0.15 and (behind(o) > -0.06 or (bounds([o])[0].z > zbar - 0.16 and behind(o) > -0.25) or breit(o))]
+for o in steer_parts:
+    if breit(o): print('Lenkerrohr', o.name, [round(x, 2) for x in bounds([o])[0]], [round(x, 2) for x in bounds([o])[1]])
 rest = [o for o in parts if o not in steer_parts]
 print('Lenkteile', len(steer_parts), 'Rumpfteile', len(rest))
 def join(objs, name):
