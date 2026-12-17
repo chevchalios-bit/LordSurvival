@@ -270,10 +270,10 @@ def zarge_haus(M, m, b, zc):
 _GLAS = {}
 
 
-def glas_mat(zust, riss=None, web=True):
+def glas_mat(zust, riss=None, web=True, ton=None):
     """Fensterglas als Aufleger-Textur (UV 0..1 je Scheibe): dunkel spiegelnd, gruenlicher Rand, Staub-/Regenschlieren, Schmutz in den
     Kittfalz-Ecken, Fliegendreck und ein Spinnweb in einer Ecke. Eigen (prozedural), Alpha-Blend."""
-    key = (zust, riss, web)
+    key = (zust, riss, web, ton)
     if key in _GLAS: return _GLAS[key]
     from PIL import Image, ImageDraw, ImageFilter
     import io
@@ -284,7 +284,7 @@ def glas_mat(zust, riss=None, web=True):
         r = rng.random(cells).astype(np.float32)
         return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255
     rand = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))
-    col = np.zeros((N, N, 3), np.float32) + np.array([12, 16, 17]); al = np.full((N, N), 0.93, np.float32)
+    col = np.zeros((N, N, 3), np.float32) + np.array(ton[0] if ton else (12, 16, 17)); al = np.full((N, N), ton[1] if ton else 0.93, np.float32)
     gr = np.clip(1 - rand / 0.03, 0, 1); col = col * (1 - gr[..., None]) + np.array([40, 62, 52]) * gr[..., None]; al = np.maximum(al, 0.8 * gr)
     # Staubschleier + Regenschlieren (senkrecht, von oben nach unten auslaufend)
     staub = np.clip(rausch((6, 6)) * 0.6 + rausch((24, 24)) * 0.4 - 0.35, 0, 1) * (0.24 + 0.26 * st)
@@ -300,9 +300,9 @@ def glas_mat(zust, riss=None, web=True):
     ecke = np.clip(ecke * (0.6 + 0.6 * rausch((30, 30))) - 0.15, 0, 1) * (0.7 + 0.3 * st)
     col = col * (1 - ecke[..., None]) + np.array([58, 48, 36]) * ecke[..., None]; al = np.clip(al + 0.3 * ecke, 0, 1)
     im = Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA"); d = ImageDraw.Draw(im)
-    for _ in range(int(40 + 60 * st)):                                    # Fliegendreck
-        x, y = rng.uniform(0.05, 0.95) * N, rng.uniform(0.05, 0.95) * N; r = rng.uniform(0.6, 1.6)
-        d.ellipse((x - r, y - r, x + r, y + r), fill=(30, 26, 20, 240))
+    for _ in range(int((40 + 60 * st) * (0.5 if ton else 1.0))):          # Fliegendreck (grosse Scheiben: kleiner, blasser)
+        x, y = rng.uniform(0.05, 0.95) * N, rng.uniform(0.05, 0.95) * N; r = rng.uniform(0.6, 1.6) * (0.5 if ton else 1.0)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(30, 26, 20, 150 if ton else 240))
     if web:                                                               # Spinnweb in EINER oberen Ecke: duenn, grau, halb durchsichtig, ein Faden gerissen
         cx, cy = (0.0, 0.0) if rng.random() < 0.5 else (N, 0.0)
         sx = 1 if cx == 0 else -1; L = N * rng.uniform(0.18, 0.26)
@@ -330,8 +330,8 @@ def glas_mat(zust, riss=None, web=True):
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG")
     rau = np.clip(55 + 110 * hell[::8, ::8] + 40 * st, 0, 255)                     # Schmutz/Schlieren matter als das blanke Glas
     b1 = io.BytesIO(); Image.fromarray(np.dstack([np.full_like(rau, 255), rau, np.zeros_like(rau)]).astype(np.uint8)).save(b1, "JPEG")
-    g = Mat("ls_ht_glas_%s%s%s" % (zust, "_riss" if riss else "", "" if web else "_ow"), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
-    g._web = web
+    g = Mat("ls_ht_glas_%s%s%s%s" % (zust, "_riss" if riss else "", "" if web else "_ow", "_t%02x%02x%02x" % tuple(ton[0]) if ton else ""), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
+    g._web = web; g._ton = ton
     _GLAS[key] = g
     return g
 
@@ -357,7 +357,7 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
     ecken = [(xa, ya), (xb, ya), (xb, yb), (xa, yb)]
     def ang(p): return math.atan2(p[1] - cy, p[0] - cx) % (2 * math.pi)
     lochr = rng.uniform(0.045, 0.07) if zust == "beschaedigt" else 1.0
-    if zust == "beschaedigt": mat = glas_mat("beschaedigt", riss=(round(uv(cx, cy)[0], 3), round(uv(cx, cy)[1], 3)), web=getattr(mat, "_web", True))
+    if zust == "beschaedigt": mat = glas_mat("beschaedigt", riss=(round(uv(cx, cy)[0], 3), round(uv(cx, cy)[1], 3)), web=getattr(mat, "_web", True), ton=getattr(mat, "_ton", None))
     rest = -1
     for i in range(nr):
         a0, a1 = angs[i], angs[(i + 1) % nr] + (2 * math.pi if i == nr - 1 else 0)

@@ -133592,6 +133592,1140 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_balkontuer_doppel_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_hinten.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_hinten_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.98,
+    1.98,
+    0.496
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
+  },
+  "ls_block_balkontuer_doppel_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_mitte.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_mitte_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.98,
+    1.98,
+    0.504
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
+  },
+  "ls_block_balkontuer_doppel_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_vorn.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_vorn_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.931
+  },
+  "ls_block_balkontuer_doppel_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_doppel_2x2_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.98,
+    1.98,
+    0.523
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "doppel_2x2",
+   "bauart": "balkontuer_doppel_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    1.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
+  },
+  "ls_block_balkontuer_glas_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.479
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
+  },
+  "ls_block_balkontuer_glas_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.221
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.508
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
+  },
+  "ls_block_balkontuer_glas_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_balkontuer_glas_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/balkontuer_alt/ls_block_balkontuer_glas_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.527
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "glas_1x2",
+   "bauart": "balkontuer_glas_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ],
+   "oeffnung_licht": [
+    0.834,
+    1.907
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: weathered_pvc_tank (-> pvc_profil_eben), metal_plate_02"
+   ],
+   "textur_quelle": "fab-angeglichen:pvc_profil_eben (aus cc0 weathered_pvc_tank, Original ls_r3_kunststoff_weiss Fab); Schwelle/Griff fab-angeglichen:metal_plate_02 (Original ls_r3_alu/stahl/lack_anthrazit Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
   }
  }
 }
