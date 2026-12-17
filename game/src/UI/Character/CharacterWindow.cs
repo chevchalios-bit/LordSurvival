@@ -95,6 +95,7 @@ public partial class CharacterWindow : UiWindow
     }
 
     public override void _Ready() { base._Ready(); Refresh(); }
+    protected override void OnReopenStep(int step) => Refresh();   // wiederverwendet: Inhalt neu lesen
 
     private void Refresh()
     {

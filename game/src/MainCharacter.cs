@@ -15,7 +15,12 @@ namespace LordSurvival;
 /// </summary>
 public partial class Main
 {
-    private void OpenCharacterWindow() => OpenWindow(new CharacterWindow(this, new CharHost(this)));
+    private CharacterWindow _charWin;
+    private void OpenCharacterWindow()
+    {
+        _charWin ??= new CharacterWindow(this, new CharHost(this));   // sonst im Ladeablauf vorgewärmt
+        OpenWindow(_charWin);
+    }
 
     bool IUiHost.HasTab(string tab) => tab == "Charakter";
     void IUiHost.OpenTab(string tab) { if (tab == "Charakter") { CloseDialog(); OpenCharacterWindow(); } }
