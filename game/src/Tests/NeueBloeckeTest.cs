@@ -382,6 +382,15 @@ public static class NeueBloeckeTest
                 bool gut = n >= 1 && sm != null && sm.Shader.Code.Contains("ist_laib") && (sm.ResourceName ?? "").Contains("atlas");
                 var f2 = fps.Instantiate<Godot.Node3D>(); int n2 = WandsetStein.LaibungBelegen(f2, art); bool gut2 = n2 >= 1 && Holen(f2).M != null; f2.Free();
                 ok &= gut && gut2; detail += $"{art}: {n} Flaechen belegt (Nachbar), {n2} (Wandart); ";
+                if (art == "klinker")     // Schmutzfahnen auf Klinker nur mit Marker ls_fahnen (p46, Master v19 04d)
+                {
+                    var mr = new Godot.Node3D(); var mw = Godot.GD.Load<Godot.PackedScene>(wp).Instantiate<Godot.Node3D>(); var mf = fps.Instantiate<Godot.Node3D>();
+                    mf.AddChild(new Godot.Node3D { Name = "ls_fahnen" }); mr.AddChild(mw); mr.AddChild(mf); mf.Position = new Godot.Vector3(1, 0, 0);
+                    WandsetStein.Anwenden(mr); WandsetStein.LaibungNachbarn(mr);
+                    bool ohne = !f.HasNode("Fahne0"), mit = mf.HasNode("Fahne0") && mf.HasNode("Fahne1");
+                    ok &= ohne && mit; detail += $"Klinker-Fahnen ohne Marker keine: {ohne}, mit Marker: {mit}; ";
+                    mr.Free();
+                }
                 root.Free();
             }
             var f3 = fps.Instantiate<Godot.Node3D>(); ok &= WandsetStein.LaibungBelegen(f3, "putz") == 0 && Holen(f3).M == null; f3.Free();

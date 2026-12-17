@@ -28,7 +28,7 @@ def png(a):
 
 def klinker():
     m = copy.copy(C.mat("Bricks097", 1.0, "heil"))
-    m.custom = (F._f(bild(m.custom[0]) * (0.56, 0.45, 0.43)), m.custom[1], m.custom[2]); m.name = "v_klinker"; return m
+    m.custom = (F._f(bild(m.custom[0]) * (0.46, 0.37, 0.35)), m.custom[1], m.custom[2]); m.name = "v_klinker"; return m
 
 
 def glas_spiel(m):
@@ -72,15 +72,15 @@ def fahne():
     m.fit = True; return m
 
 
-def szene(name, fenster, fahnen):
+def szene(name, fenster, fahnen, xs=XS):
     wand = klinker(); m = Mesh()
     for x in range(-4, 5):
         for y in range(0, 3):
-            if not (y == 1 and x in XS): m.box(wand, x - 0.5, x + 0.5, y, y + 1, -0.5, 0.5, ch=0.0, col=False)
+            if not (y == 1 and x in xs): m.box(wand, x - 0.5, x + 0.5, y, y + 1, -0.5, 0.5, ch=0.0, col=False)
     m.box(C.flach((74, 92, 52), "v_boden", 0.95), -30, 30, -0.05, 0.0, -30, 30, ch=0.0, col=False)
-    m.box(C.flach((62, 56, 48), "v_raum", 0.95), -4.5, 4.5, 0.0, 3.0, -2.3, -2.2, ch=0.0, col=False)       # Zimmer dahinter
+    m.box(C.flach((34, 30, 26), "v_raum", 0.95), -4.5, 4.5, 0.0, 3.0, -2.3, -2.2, ch=0.0, col=False)       # Zimmer dahinter
     cache = {}
-    for x, (nm, fm, blatts, part_t, anims, extras) in zip(XS, fenster):
+    for x, (nm, fm, blatts, part_t, anims, extras) in zip(xs, fenster):
         dazu(m, fm, (x, 1, 0), wand, cache)
         for k, bm in blatts.items(): dazu(m, bm, np.add(part_t[k], (x, 1, 0)), wand, cache)
         if fahnen:
@@ -97,37 +97,45 @@ def main():
     alt = [B.bauen(mat, stil, 1, "heil", "mitte", 1) for mat, stil, var in N.MUSTER]          # vor den Ersetzungen durch p46 bauen
     alt[1] = alt[0]
     a = szene("alt", alt, False)
-    n = szene("neu", [N.bauen(*muster) for muster in N.MUSTER], True)
-    spalten = (("nah: PVC einflügelig (A)", "-2,1.38,0.2,22,14,2.0,42"), ("nah: PVC _v2, Gardinenrest + Aufkleber (ALT = gleiches Fenster wie A)", "0,1.38,0.2,-16,13,2.0,42"),
-               ("nah: Holz Sprossen", "2,1.38,0.2,20,14,2.0,42"), ("5 m, Spielsicht FOV 80", "0,1.5,0.5,12,3,5,80"), ("20 m, FOV 80, Ausschnitt 3x", "0,1.5,0.5,0,1,20,80"))
+    neu = [N.bauen(*muster) for muster in N.MUSTER]
+    n = szene("neu", neu, True)
+    p1 = szene("pvc", [neu[0]], True, (0,)); h1 = szene("holz", [neu[2]], True, (0,))
+    farbe = {f: szene(f, [N.bauen("pvc", "einfluegel", 1, "mitte", f), N.bauen("holz", "sprossen", 1, "mitte", f)], True, (-1, 1)) for f in ("braun", "anthrazit")}
+    AN = ("ALT", "NEU"); FA = ("BRAUN (links PVC, rechts Holz)", "ANTHRAZIT (links PVC, rechts Holz)")
+    reihen = (("nah: PVC einflügelig (A)", a, n, AN, "-2,1.38,0.2,22,14,2.0,42"),
+              ("nah: PVC _v2, Gardinenrest + Aufkleber (ALT = gleiches Fenster wie A)", a, n, AN, "0,1.42,0.1,-12,9,1.7,42"),
+              ("nah: Holz Sprossen", a, n, AN, "2,1.38,0.2,20,14,2.0,42"),
+              ("Detail untere Ecke", p1, h1, ("PVC", "HOLZ"), "-0.30,1.20,0.05,24,20,0.85,40"),
+              ("Farbvarianten, 3 m", farbe["braun"], farbe["anthrazit"], FA, "0,1.45,0.2,8,6,3.0,50"),
+              ("5 m, Spielsicht FOV 80", a, n, AN, "0,1.5,0.5,12,3,5,80"),
+              ("20 m, FOV 80, Ausschnitt 3x", a, n, AN, "0,1.5,0.5,0,1,20,80"),
+              ("20 m Farbvarianten, Ausschnitt 3x", farbe["braun"], farbe["anthrazit"], FA, "0,1.5,0.5,0,1,20,80"))
     roh = os.path.join(ARBEIT, "roh.png")
     arg = [sys.executable, PBR, roh, "--breite", str(W_), "--hoehe", str(H_), "--samples", "96"]
-    for titel, kam in spalten: arg += ["--szene", "|".join((str(len(arg)), a, n, kam))]
+    for i, (titel, g1, g2, marken, kam) in enumerate(reihen): arg += ["--szene", "|".join((str(i), g1, g2, kam))]
     subprocess.run(arg, check=True)
-    R = Image.open(roh).convert("RGB"); teile = [R.crop((0, 50 + i * (H_ + 44) + 44, W_, 50 + (i + 1) * (H_ + 44))) for i in range(10)]
+    R = Image.open(roh).convert("RGB"); teile = [R.crop((0, 50 + i * (H_ + 44) + 44, W_, 50 + (i + 1) * (H_ + 44))) for i in range(2 * len(reihen))]
     for i, t in enumerate(teile): t.save(os.path.join(ARBEIT, "teil%d.png" % i))
-    for i, seite in ((8, "ALT"), (9, "NEU")):       # 20 m: Helligkeit Fensterzellen gegen Klinker
-        g = np.asarray(teile[i].convert("L"), np.float32); f = W_ / 2 / math.tan(math.radians(40)) / 19.5
-        px = lambda x, y: (int(round(W_ / 2 + x * f)), int(round(H_ / 2 - (y - 1.5) * f)))
-        zellen, rahmen, wand = [], [], []
-        for x in XS:
+    f = W_ / 2 / math.tan(math.radians(40)) / 19.5
+    px = lambda x, y: (int(round(W_ / 2 + x * f)), int(round(H_ / 2 - (y - 1.5) * f)))
+    for i, seite, xs in ((12, "ALT", XS), (13, "NEU", XS), (14, "braun", (-1, 1)), (15, "anthrazit", (-1, 1))):       # Helligkeit Fensterzellen gegen Klinker
+        g = np.asarray(teile[i].convert("L"), np.float32); zellen, rahmen, wand = [], [], []
+        for x in xs:
             (x0, y0), (x1, y1) = px(x - 0.5, 2), px(x + 0.5, 1); z = g[y0 + 1:y1 - 1, x0 + 1:x1 - 1]; zellen.append(z.mean()); rahmen.append(np.percentile(z, 90))
             (x0, y0), (x1, y1) = px(x - 0.5, 3), px(x + 0.5, 2.1); w = g[y0:y1, x0:x1]; wand.append((w.mean(), np.percentile(w, 90)))
-        print("20 m %s: Fensterzelle Mittel %.0f, helle Teile (P90) %.0f; Klinker Mittel %.0f, P90 %.0f" % (seite, np.mean(zellen), np.mean(rahmen), np.mean([w[0] for w in wand]), np.mean([w[1] for w in wand])))
-    s = 800 / W_; fett = ImageFont.truetype("arialbd.ttf", 22); normal = ImageFont.truetype("arial.ttf", 19)
-    stuecke = []
-    for i, t in enumerate(teile):
-        if i >= 8: t = t.crop((W_ // 3, H_ // 3 + 10, 2 * W_ // 3, 2 * H_ // 3 - 25)).resize((W_, int((H_ // 3 - 35) * 3)), Image.BICUBIC)
-        stuecke.append(t.resize((800, int(t.height * s)), Image.LANCZOS))
-    C_ = Image.new("RGB", (800, 76 + sum(t.height + 30 for t in stuecke) + 34 * len(spalten)), (20, 20, 20)); d = ImageDraw.Draw(C_)
-    d.text((12, 8), "Fenster-MUSTER heil, 1x1 Block, Lage _mitte, 17.12. (p46)", font=fett, fill=(255, 255, 255))
+        print("20 m %s: Fensterzelle Mittel %.0f, P90 %.0f; Klinker Mittel %.0f, P90 %.0f" % (seite, np.mean(zellen), np.mean(rahmen), np.mean([w[0] for w in wand]), np.mean([w[1] for w in wand])))
+    fett = ImageFont.truetype("arialbd.ttf", 22); normal = ImageFont.truetype("arial.ttf", 19)
+    C_ = Image.new("RGB", (800, 76 + len(teile) * 640 + 34 * len(reihen)), (20, 20, 20)); d = ImageDraw.Draw(C_)
+    d.text((12, 8), "Fenster-MUSTER heil, 1x1 Block, Lage _mitte, Runde 2, 17.12. (p46)", font=fett, fill=(255, 255, 255))
     d.text((12, 40), "Vorschau Blender Cycles mit nachgestellten Spiel-Materialien, KEIN Spielbild", font=normal, fill=(255, 220, 80))
     y = 76
-    for i, t in enumerate(stuecke):
-        if i % 2 == 0: d.text((12, y + 5), spalten[i // 2][0], font=fett, fill=(150, 200, 255)); y += 34
-        d.text((12, y + 4), "ALT" if i % 2 == 0 else "NEU", font=fett, fill=(255, 255, 255)); y += 30
+    for i, t in enumerate(teile):
+        if i // 2 >= 6: t = t.crop((W_ // 3, H_ // 3 + 10, 2 * W_ // 3, 2 * H_ // 3 - 25)).resize((W_, (H_ // 3 - 35) * 3), Image.BICUBIC)
+        t = t.resize((800, int(t.height * 800 / W_)), Image.LANCZOS)
+        if i % 2 == 0: d.text((12, y + 5), reihen[i // 2][0], font=fett, fill=(150, 200, 255)); y += 34
+        d.text((12, y + 4), reihen[i // 2][3][i % 2], font=fett, fill=(255, 255, 255)); y += 30
         C_.paste(t, (0, y)); y += t.height
-    C_.crop((0, 0, 800, y)).save(ZIEL, quality=90)
+    C_.crop((0, 0, 800, y)).save(ZIEL, quality=88)
 
 
 if __name__ == "__main__":

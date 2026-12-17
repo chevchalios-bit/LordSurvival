@@ -1,7 +1,9 @@
 """P46 MUSTER Fensterfamilie heil = gebraucht (Lord: zu wenig Charakter; Master v19 Kap. 04d/13d). Noch KEIN Ausrollen.
 Baut auf p22/p25 auf (gleiche Geometrie, IDs, Masse, Lagen) und ergaenzt nur beim Erzeugen:
-- Rahmen/Lack nachgedunkelt und vergilbt, Dreck in den unteren Ecken, Sohlbank mit Schmutzkante
-- sichtbare vergilbte Dichtung rund um jede Scheibe, Spinnwebe in einer oberen Laibungsecke (Maske/Scissor)
+- Standard vergilbt-weiss, dazu Farbvarianten braun und anthrazit; Dreck in den unteren Ecken, Sohlbank mit Schmutzkante
+- PVC: glatte Kammerprofile mit Glasleiste und grauer Dichtung
+- Holz: Maserung durch den Lack, profilierte Kanten, Wetterschenkel, Kittfase am Glas, abgeplatzter Lack
+- Spinnwebe in einer oberen Laibungsecke (Maske/Scissor), in allen Lagen innerhalb der Zelle
 - Variante _v2: Gardinenrest an der Stange am Fluegel und verblasster Aufkleber
 - Glas-UV je Scheibe 0..1 (vorher planar in Metern: der Spiel-Shader hat das Scheibenbild nur am Rand geklemmt gelesen)
 - Leerknoten ls_fahnen: das Spiel haengt dann die Schmutzfahnen (Decal) auch auf Klinker unter die Sohlbank
@@ -15,7 +17,11 @@ import cc0mat as C
 from glbbau import Mat, Mesh, write_glb
 
 MUSTER = (("pvc", "einfluegel", 1), ("pvc", "einfluegel", 2), ("holz", "sprossen", 1))
-V = {"var": 1, "mat": "pvc"}
+FARB_MUSTER = (("pvc", "einfluegel", "braun"), ("pvc", "einfluegel", "anthrazit"), ("holz", "sprossen", "braun"), ("holz", "sprossen", "anthrazit"))
+# Texturfarbe; das Spiel daempft Profil/Lack noch mit 0,74 (WandsetStein.PvcProfil)
+FARBEN = {"pvc": {"weiss": (172, 166, 140), "braun": (94, 66, 50), "anthrazit": (72, 77, 84)},
+          "holz": {"weiss": (168, 150, 112), "braun": (120, 78, 46), "anthrazit": (74, 78, 80)}}
+V = {"var": 1, "mat": "pvc", "farbe": "weiss"}
 _mats0, _fluegel0 = F.mats, F.fluegel
 _cache = {}
 
@@ -37,31 +43,70 @@ def tmat(name, albedo, rough=0.8, maske=False, double=False):
     return m
 
 
-def gebraucht(basis, name, ton):
-    """Profiltextur aus p22 nachdunkeln, vergilben, feine Flecken und Laufspuren."""
-    key = ("geb", name)
-    if key not in _cache:
-        a, n, o = (np.asarray(Image.open(io.BytesIO(b)).convert("RGB"), np.float32) for b in basis.custom)
-        h = a.shape[0]; rng = np.random.default_rng(sum(map(ord, name)))
-        fleck = F._noise(rng, h, 110); wolke = F._noise(rng, h, 7); lauf = F._streif(rng, h, 3, 40)
-        if name.endswith("_v"): lauf = lauf.T
-        schmutz = np.clip((fleck - 0.66) * 2.0, 0, 1) * 0.30 + np.clip(wolke - 0.40, 0, 1) * 0.55 + np.clip(lauf - 0.6, 0, 1) * 0.5
-        a = a * np.array(ton, np.float32)
-        a = a * (1 - schmutz[..., None]) + np.array((84, 74, 56), np.float32) * schmutz[..., None]
-        if "lack" in name:                                                                             # Holz: abgeplatzter Lack, graues Holz
-            chip = np.clip((F._noise(rng, h, 22) * 0.6 + F._noise(rng, h, 90) * 0.4 - 0.66) * 9, 0, 1)[..., None]
-            a = a * (1 - chip) + np.array((112, 90, 66), np.float32) * chip
-        o = o.copy(); o[..., 1] = np.clip(o[..., 1] + 90 * schmutz, 0, 255)
-        m = Mat(name, name, custom=(F._f(a), F._f(n), F._f(o)), metal=1.0, rough=1.0); m.noatlas = True
-        _cache[key] = m
-    return _cache[key]
+def profilmat(name, a, hoehe, rauh, staerke):
+    """a/rauh in Laengsrichtung u; Namen auf _v werden gedreht (stehende Profile)."""
+    dx = np.gradient(hoehe, axis=1); dy = np.gradient(hoehe, axis=0)
+    n = np.stack([128 - dx * staerke, 128 + dy * staerke, np.full(hoehe.shape, 255.0)], -1)
+    o = np.stack([np.full(hoehe.shape, 255.0), rauh, np.zeros(hoehe.shape)], -1)
+    arrs = (a, n, o)
+    if name.endswith("_v"): arrs = tuple(np.transpose(x, (1, 0, 2)) for x in arrs)
+    m = Mat(name, name, custom=tuple(F._f(x) for x in arrs), metal=1.0, rough=1.0); m.noatlas = True
+    return m
+
+
+def pvc(farbe, richtung):
+    """Glattes Kammerprofil aus p22 (Rillen, Rundung), getoent; nur weiche Vergrauung und wenige Laeufer, keine Sprenkel."""
+    name = "ls_pvcprofil_geb_%s_%s" % (farbe, richtung)
+    if name not in _cache:
+        basis = F.pvcprofil(False, False)
+        a, nm = (np.asarray(Image.open(io.BytesIO(b)).convert("RGB"), np.float32) for b in basis.custom[:2])
+        h = a.shape[0]; rng = np.random.default_rng(61)
+        hell = a.mean(2, keepdims=True) / 215.0                                                    # Kammern/Rillen der Vorlage
+        a = np.array(FARBEN["pvc"][farbe], np.float32) * np.clip(hell, 0.5, 1.08)
+        s = np.clip(F._noise(rng, h, 5) - 0.45, 0, 1) * 0.55 + np.clip(F._streif(rng, h, 3, 34) - 0.66, 0, 1) * 0.7
+        staub = np.array((88, 80, 62) if farbe == "weiss" else (128, 118, 96), np.float32)
+        a = a * (1 - s[..., None]) + staub * s[..., None]
+        arrs = [a, nm, np.stack([np.full((h, h), 255.0), 110 + 110 * s, np.zeros((h, h))], -1)]
+        if richtung == "v": arrs = [np.transpose(x, (1, 0, 2)) for x in arrs]
+        m = Mat(name, name, custom=tuple(F._f(x) for x in arrs), metal=1.0, rough=1.0); m.noatlas = True
+        _cache[name] = m
+    return _cache[name]
+
+
+def holz(farbe, richtung):
+    """Deckend gestrichenes Holz: Jahresringe druecken durch den Lack (Farbe und Relief), Lack platzt ab (graues Holz)."""
+    name = "ls_fensterlack_geb_%s_%s" % (farbe, richtung)
+    if name not in _cache:
+        n = 512; rng = np.random.default_rng(73)
+        yy = np.mgrid[0:n, 0:n][0].astype(np.float32)
+        phase = yy * 2 * math.pi / 7.0 + 7.0 * F._streif(rng, n, 40, 3) + 5.0 * F._streif(rng, n, 9, 5)      # Ringabstand ca. 14 mm, geschwungen
+        ring = np.clip(np.sin(phase), 0, 1) ** 2
+        faser = F._streif(rng, n, 180, 6)
+        a = np.array(FARBEN["holz"][farbe], np.float32) * (1.03 - 0.17 * ring - 0.13 * (faser - 0.5) - 0.18 * np.clip(F._noise(rng, n, 7) - 0.45, 0, 1))[..., None]
+        chip = np.clip((F._streif(rng, n, 90, 14) * 0.6 + F._noise(rng, n, 110) * 0.4 - 0.71) * 9, 0, 1)
+        blank = np.array((134, 118, 96), np.float32) * (1.0 - 0.30 * ring)[..., None]
+        a = a * (1 - chip[..., None]) + blank * chip[..., None]
+        hoehe = -ring * 0.35 - (faser - 0.5) * 0.2 - chip * 0.8
+        _cache[name] = profilmat(name, a, hoehe, 140 + 80 * chip, 150)
+    return _cache[name]
 
 
 def dichtung():
+    """PVC: graues Gummi."""
     rng = np.random.default_rng(12); n = 64
-    a = np.ones((n, n, 3), np.float32) * np.array((122, 114, 84), np.float32)         # vergilbtes, stumpfes Gummi
-    a *= (0.6 + 0.6 * F._noise(rng, n, 9))[..., None]
-    m = tmat("ls_fensterdichtung_geb", a, 0.9); m.fit = False; m.uv = 3.0
+    a = np.ones((n, n, 3), np.float32) * np.array((112, 115, 114), np.float32)
+    a *= (0.8 + 0.3 * F._noise(rng, n, 9))[..., None]
+    m = tmat("ls_fensterdichtung_grau", a, 0.8); m.fit = False; m.uv = 3.0
+    return m
+
+
+def kitt(farbe):
+    """Holz: alter Leinoelkitt, stumpf, mit wenigen Rissen; bei braun/anthrazit mitgestrichen."""
+    rng = np.random.default_rng(19); n = 256
+    a = np.ones((n, n, 3), np.float32) * np.array((136, 124, 96) if farbe == "weiss" else FARBEN["holz"][farbe], np.float32)
+    a *= (0.80 + 0.3 * F._noise(rng, n, 40) + 0.1 * F._noise(rng, n, 120))[..., None]
+    a *= np.where((np.abs(F._noise(rng, n, 30) - 0.5) < 0.006)[..., None], 0.6, 1.0)
+    m = tmat("ls_fensterkitt_" + farbe, a, 0.95); m.fit = False; m.uv = 3.0
     return m
 
 
@@ -73,10 +118,11 @@ def merke(name, fn):
 def mats(material, zust, seed=0):
     M = _mats0(material, zust, seed)
     if zust != "heil": return M
-    praefix, ton = ("ls_pvcprofil_geb", (0.74, 0.71, 0.62)) if material == "pvc" else ("ls_fensterlack_geb", (0.72, 0.68, 0.58))
-    M["RAHMEN"] = gebraucht(M["RAHMEN"], praefix + "_h", ton); M["RAHMEN_V"] = gebraucht(M["RAHMEN_V"], praefix + "_v", ton)
-    M["DICHT"] = M["FUGE"] = merke("dicht", dichtung)                 # ein Gummi-Material statt zwei schwarzer plus Zusatz
-    g = copy.copy(F.glas(0.26, seed=seed)); g.fit = True; g.noatlas = True; M["GLAS"] = g
+    profil, farbe = (pvc, V["farbe"]) if material == "pvc" else (holz, V["farbe"])
+    M["RAHMEN"] = profil(farbe, "h"); M["RAHMEN_V"] = profil(farbe, "v")
+    if material == "pvc": M["DICHT"] = M["FUGE"] = merke("dicht", dichtung)
+    else: M["DICHT"] = merke("kitt_" + farbe, lambda: kitt(farbe))                             # Gehrungsfugen bleiben dunkel
+    g = copy.copy(F.glas(0.12 if V["var"] == 2 else 0.26, seed=seed)); g.fit = True; g.noatlas = True; M["GLAS"] = g
     return M
 
 
@@ -106,33 +152,35 @@ def ecke(m, x, y, z, sx, w, h):
 
 
 def gardine_tex():
-    """Links eine noch haengende Bahn mit Falten und Bordure, rechts nur noch Fetzen an der Stange."""
+    """Helles Gewebe mit kleinen Luecken (Licht scheint durch, Scissor): links eine lange Bahn, rechts eine kuerzere."""
     if "gardine" not in _cache:
         n = 256; rng = np.random.default_rng(41)
-        yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / (n - 1)
-        falte = 0.5 + 0.5 * np.sin(xx * 46 + 2 * np.sin(xx * 9))
-        a = np.array((226, 216, 188), np.float32) * (0.56 + 0.46 * falte)[..., None]
-        a *= (1.0 - 0.30 * np.clip(yy - 0.45, 0, 1) - 0.45 * np.clip(F._noise(rng, n, 8) - 0.55, 0, 1))[..., None]       # unten vergraut, Stockflecken
-        zz = (F._noise(rng, n, 40) - 0.5) * 0.09 + (F._noise(rng, n, 13) - 0.5) * 0.10                                   # ausgefranst
-        links = (xx < 0.44 - 0.10 * np.clip((yy - 0.25) * 1.6, 0, 1) + zz * 0.5) & (yy < 0.86 - 0.25 * xx + zz)
-        fetzen = (xx > 0.91 + zz * 0.35) & (xx < 0.985) & (yy < 0.30 + zz * 1.6)                                          # rechts nur ein schmaler Rest
-        bordure = links & (np.abs(yy - (0.73 - 0.25 * xx)) < 0.035) & ((xx * n + yy * n) % 6 < 2.6) & ((xx * n - yy * n) % 6 < 2.6)
-        a = np.where((np.abs(yy - (0.66 - 0.25 * xx)) < 0.008)[..., None], a * 0.72, a)                                     # Saumnaht
-        alpha = ((links | fetzen) & ~bordure) * 255.0
+        iy, ix = np.mgrid[0:n, 0:n]; yy, xx = iy.astype(np.float32) / (n - 1), ix.astype(np.float32) / (n - 1)
+        falte = 0.5 + 0.5 * np.sin(xx * 52 + 2 * np.sin(xx * 9))
+        a = np.array((255, 250, 232), np.float32) * (0.74 + 0.26 * falte)[..., None]
+        a *= (1.0 - 0.16 * np.clip(yy - 0.55, 0, 1) - 0.30 * np.clip(F._noise(rng, n, 8) - 0.6, 0, 1))[..., None]          # unten leicht vergraut, Stockflecken
+        zz = (F._noise(rng, n, 40) - 0.5) * 0.07 + (F._noise(rng, n, 13) - 0.5) * 0.08                                   # ausgefranst
+        links = (xx < 0.50 - 0.20 * np.sin(np.clip(yy * 1.5, 0, 1) * math.pi / 2) ** 2 + 0.12 * np.clip(yy - 0.62, 0, 1) * 3 + zz * 0.4) & (yy < 0.90 - 0.14 * xx + zz)
+        rechts = (xx > 0.70 + 0.16 * np.sin(np.clip(yy * 2.0, 0, 1) * math.pi / 2) ** 2 + zz * 0.4) & (yy < 0.55 + 0.20 * (xx - 0.85) + zz * 1.5)
+        schiene = yy < 0.07
+        luecke = ((ix % 6) < 2) & ((iy % 6) < 2)
+        bordure = links & (np.abs(yy - (0.80 - 0.14 * xx)) < 0.035) & (((ix + iy) % 12) < 6) & (((ix - iy) % 12) < 6)
+        a = np.where((np.abs(yy - (0.73 - 0.14 * xx)) < 0.009)[..., None], a * 0.78, a)                                     # Saumnaht
+        alpha = ((links | rechts | schiene) & ~bordure & ~(luecke & ~schiene)) * 255.0
         _cache["gardine"] = tmat("ls_gardine_rest", np.dstack([a, alpha]), 0.92, maske=True, double=True)
     return _cache["gardine"]
 
 
 def gardine(m, stange, x0, x1, y0, y1):
     """Scheibengardine am Fluegel (hinter dem Glas, oeffnet mit): Stange sichtbar unter dem oberen Fluegelholz, Stoff in Falten."""
-    nu, nv = 41, 6; u = np.linspace(0, 1, nu); v = np.linspace(0, 1, nv)
-    top = y1 - 0.045; hoehe = (y1 - y0) * 0.90
+    nu, nv = 49, 6; u = np.linspace(0, 1, nu); v = np.linspace(0, 1, nv)
+    top = y1 - 0.045; hoehe = (y1 - y0) * 0.92
     P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2))
     for j, t in enumerate(v):
         for i, s in enumerate(u):
-            P[j, i] = (x0 + 0.004 + (x1 - x0 - 0.008) * s, top - hoehe * t - 0.012 * t * math.sin(s * 46), -0.016 + 0.009 * math.sin(s * 46 + 2 * math.sin(s * 9)) * (0.4 + 0.6 * t)); UV[j, i] = (s, t)
+            P[j, i] = (x0 + 0.004 + (x1 - x0 - 0.008) * s, top - hoehe * t - 0.012 * t * math.sin(s * 52), -0.015 + 0.012 * math.sin(s * 52 + 2 * math.sin(s * 9)) * (0.45 + 0.55 * t)); UV[j, i] = (s, t)
     m.gitter(gardine_tex(), P, UV, hint=(0, 0, 1))
-    m.tube(stange, (x0, top - 0.004, -0.004), (x1, top - 0.004, -0.004), 0.006, segs=8, caps=False, col=False)
+    m.tube(stange, (x0, top - 0.004, -0.001), (x1, top - 0.004, -0.001), 0.007, segs=8, caps=False, col=False)
 
 
 def aufkleber_tex():
@@ -150,19 +198,50 @@ def aufkleber_tex():
     return _cache["aufkleber"]
 
 
+def schraege(m, waag, senk, x0, x1, y0, y1, br, za, zi):
+    """Auf Gehrung geschnittene schraege Leiste: aussen am Rand auf Tiefe za, um br nach innen auf zi."""
+    a, b, c, d = x0 + br, x1 - br, y0 + br, y1 - br
+    m.quad(waag, (x0, y0, za), (x1, y0, za), (b, c, zi), (a, c, zi), hint=(0, 0, 1))
+    m.quad(waag, (a, d, zi), (b, d, zi), (x1, y1, za), (x0, y1, za), hint=(0, 0, 1))
+    m.quad(senk, (x0, y0, za), (a, c, zi), (a, d, zi), (x0, y1, za), hint=(0, 0, 1))
+    m.quad(senk, (b, c, zi), (x1, y0, za), (x1, y1, za), (b, d, zi), hint=(0, 0, 1))
+
+
+def rundstab(m, waag, senk, x0, x1, y0, y1, z, r):
+    """Profilierte Holzkante: Rundstab entlang der Innenkante."""
+    for p, q in (((x0, y0, z), (x1, y0, z)), ((x0, y1, z), (x1, y1, z)), ((x0, y0, z), (x0, y1, z)), ((x1, y0, z), (x1, y1, z))):
+        m.tube(senk, p, q, r, segs=8, caps=False, col=False)
+
+
+def wetterschenkel(m, mat, x0, x1, y, z):
+    """Schraege Tropfleiste auf dem unteren Fluegelholz (nur Holz)."""
+    o, u, v = y + 0.040, y + 0.012, z + 0.022
+    m.quad(mat, (x0, u, v), (x1, u, v), (x1, o, z), (x0, o, z), hint=(0, 1, 1))
+    m.quad(mat, (x0, u, z), (x1, u, z), (x1, u, v), (x0, u, v), hint=(0, -1, 0))
+    for x, h in ((x0, -1), (x1, 1)): m.tri(mat, (x, u, z), (x, u, v), (x, o, z), hint=(h, 0, 0))
+
+
 def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=True, kol=True):
     _fluegel0(m, M, x0, x1, y0, y1, spr, griff, z0=z0, z1=z1, glas_ok=glas_ok, kol=kol)
-    D = M["DICHT"]; sw = F.SW
+    D = M["DICHT"]; R = M["RAHMEN"]; RV = M["RAHMEN_V"]; sw = F.SW
     a, b, c, d = x0 + sw, x1 - sw, y0 + sw, y1 - sw                   # lichte Glasflaeche
-    br = 0.009
-    m.box(D, a - 0.001, a + br, c, d, 0.009, 0.013, ch=0.0, col=False); m.box(D, b - br, b + 0.001, c, d, 0.009, 0.013, ch=0.0, col=False)
-    m.box(D, a + br, b - br, c - 0.001, c + br, 0.009, 0.013, ch=0.0, col=False); m.box(D, a + br, b - br, d - br, d + 0.001, 0.009, 0.013, ch=0.0, col=False)
-    ecke(m, a, c, 0.0137, 1, 0.20, 0.12); ecke(m, b, c, 0.0137, -1, 0.13, 0.08)                      # Glasecken unten
-    ecke(m, x0, y0, z1 + 0.0011, 1, 0.17, 0.075); ecke(m, x1, y0, z1 + 0.0011, -1, 0.11, 0.06)         # Fluegelecken
+    if V["mat"] == "holz":
+        schraege(m, D, D, a, b, c, d, 0.016, 0.031, 0.0095)            # Kittfase direkt am Glas
+        rundstab(m, R, RV, a, b, c, d, z1 - 0.003, 0.0065)
+        wetterschenkel(m, R, x0 + 0.006, x1 - 0.006, y0, z1)
+        rand = 0.016
+    else:
+        schraege(m, R, RV, a, b, c, d, 0.013, z1, 0.0135)               # glatte Glasleiste
+        schraege(m, D, D, a + 0.013, b - 0.013, c + 0.013, d - 0.013, 0.006, 0.0135, 0.0095)
+        rand = 0.019
+    a, b, c, d = a + rand, b - rand, c + rand, d - rand
+    ecke(m, a, c, 0.0105, 1, 0.18, 0.11); ecke(m, b, c, 0.0105, -1, 0.12, 0.07)                      # Glasecken unten
+    yf = y0 + 0.040 if V["mat"] == "holz" else y0
+    ecke(m, x0, yf, z1 + 0.0011, 1, 0.15, 0.065); ecke(m, x1, yf, z1 + 0.0011, -1, 0.10, 0.05)         # Fluegelecken
     if V["var"] == 2:
-        gardine(m, M["BESCHLAG_D"], a, b, c, d)
-        aw, ah = 0.16, 0.11; ax, ay = b - br - aw - 0.018, c + 0.055
-        viereck(m, aufkleber_tex(), (ax, ay, 0.0112), (ax + aw, ay - 0.008, 0.0112), (ax + aw + 0.008, ay + ah - 0.008, 0.0112), (ax + 0.008, ay + ah, 0.0112))
+        gardine(m, M["BESCHLAG_D"], a - 0.01, b + 0.01, c - 0.01, d + 0.01)
+        aw, ah = 0.16, 0.11; ax, ay = b - aw - 0.012, c + 0.04
+        viereck(m, aufkleber_tex(), (ax, ay, 0.0102), (ax + aw, ay - 0.008, 0.0102), (ax + aw + 0.008, ay + ah - 0.008, 0.0102), (ax + 0.008, ay + ah, 0.0102))
 
 
 def baenke(m, w, zoff, stein):
@@ -215,28 +294,32 @@ def netz_tex(seed):
 
 
 def spinnwebe(m, zoff, links):
-    """Ecke aus Blendrahmen, Laibung (Zellenkante) und Sturz; bleibt in der Zelle."""
+    """Ecke aus Blendrahmen, Laibung (Zellenkante) und Sturz; Tiefe auf die Zelle begrenzt (Lage vorn: fast flach auf der Rahmenecke)."""
     s = -1 if links else 1
-    zr = zoff + 0.068; xe = 0.497 * s; L = 0.26
-    viereck(m, netz_tex(5 if links else 6), (xe, 0.997 - L, zr + 0.05) if links else (xe - s * L, 0.997 - L, zr), (xe - s * L, 0.997 - L, zr) if links else (xe, 0.997 - L, zr + 0.05),
-            (xe - s * L, 0.997, zr + 0.12) if links else (xe, 0.997, zr + 0.16), (xe, 0.997, zr + 0.16) if links else (xe - s * L, 0.997, zr + 0.12))
+    zr = zoff + 0.068; xe = 0.497 * s; L = 0.26; zt = lambda dz: min(zr + dz, 0.499)
+    viereck(m, netz_tex(5 if links else 6), (xe, 0.997 - L, zt(0.05)) if links else (xe - s * L, 0.997 - L, zr), (xe - s * L, 0.997 - L, zr) if links else (xe, 0.997 - L, zt(0.05)),
+            (xe - s * L, 0.997, zt(0.12)) if links else (xe, 0.997, zt(0.16)), (xe, 0.997, zt(0.16)) if links else (xe - s * L, 0.997, zt(0.12)))
 
 
-def bauen(material, stil, variante=1, lage="mitte"):
-    """lage "alt" = Name ohne Suffix."""
+def bauen(material, stil, variante=1, lage="mitte", farbe="weiss"):
+    """lage "alt" = Name ohne Suffix. farbe weiss = bisherige ID, sonst Suffix _braun / _anthrazit."""
     F.mats, F.fluegel, B.baenke = mats, fluegel, baenke
-    V.update(var=variante, mat=material)
+    V.update(var=variante, mat=material, farbe=farbe)
     name, m, blatts, part_t, anims, extras = B.bauen(material, stil, 1, "heil", lage, 1)
     zoff = B.LAGEN[lage]
-    if zoff < 0.3:                                     # Lage vorn: keine Laibung vor dem Rahmen, also keine Netzecke
-        spinnwebe(m, zoff, variante == 1 and material == "pvc")
-    if variante != 1: name = name.replace("_1x1", "_1x1_v%d" % variante)
-    extras = dict(extras, textur_quelle="eigene (prozedural), cc0:Concrete034, cc0:Plaster001", muster="p46")
+    M = F.mats(material, "heil")
+    x, y0, y1 = 0.5 - F.FW, B.YB + F.FW, 1.0 - F.FW; z1 = zoff + 0.065                        # Innenkante Blendrahmen
+    if material == "holz": rundstab(m, M["RAHMEN"], M["RAHMEN_V"], -x, x, y0, y1, z1 - 0.002, 0.008)
+    else: schraege(m, M["RAHMEN"], M["RAHMEN_V"], -x - 0.012, x + 0.012, y0 - 0.012, y1 + 0.012, 0.014, z1 + 0.0004, z1 - 0.014)
+    spinnwebe(m, zoff, variante == 1 and material == "pvc")
+    zusatz = ("_v%d" % variante if variante != 1 else "") + ("_" + farbe if farbe != "weiss" else "")
+    name = name.replace("_1x1", "_1x1" + zusatz)
+    extras = dict(extras, textur_quelle="eigene (prozedural), cc0:Concrete034, cc0:Plaster001", muster="p46", farbe=farbe)
     return name, m, blatts, part_t, anims, extras
 
 
-def schreiben(out, material, stil, variante, lage="mitte"):
-    name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage)
+def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss"):
+    name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage, farbe)
     os.environ["LS_COLNAME"] = "-col" if blatts else "-colonly"
     write_glb(os.path.join(out, name + ".glb"), name, m, parts=blatts or None, part_t=part_t or None, anims=anims or None, extras=extras,
               empties=[dict(name="ls_fahnen", parent=name, t=(0, 0, 0))])
@@ -252,3 +335,5 @@ if __name__ == "__main__":
     for muster in MUSTER:
         for lage in ("mitte", "vorn", "hinten", "alt"):
             schreiben(sys.argv[1], *muster, lage=lage)
+    for material, stil, farbe in FARB_MUSTER:                  # Farbmuster nur in der Grundlage; alle Lagen beim Ausrollen
+        schreiben(sys.argv[1], material, stil, 1, "alt", farbe)
