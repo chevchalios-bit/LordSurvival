@@ -15,3 +15,4 @@ Echtmaß (Kachel-Kantenlänge laut Poly Haven „dimensions“):
 | rusty_painted_metal, green_metal_rust, metal_plate, container_side, rust_coarse_01 | siehe Poly Haven | Türen/Tore Stahl, Zaunbleche |
 - weathered_planks (2,0 m Kachel), metal_grate_rusty (0,5 m) – Poly Haven CC0, 2K diff/nor_gl/arm/disp, geladen 16.12. für Luken p36 (Holzluke, Gitterrost-Farbe).
 - oak_veneer_02, white_maple_veneer, weathered_pvc_tank (Poly Haven CC0, 2K diff/nor_gl/arm/disp), geladen 17.12. für Innentüren p56 (Holztürblatt, weißes HPL/Kunststoff mit Gebrauchsspuren).
+- 17.12.: old_planks_02, medieval_wood, oak_veneer_01 (2K diff/nor_gl/arm/disp, CC0) fuer Remaster Holztueren (Originalsets laut BB1 HERKUNFT.md)

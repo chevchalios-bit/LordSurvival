@@ -131891,6 +131891,573 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_kellertuer_holz_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.267
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_kellertuer_holz_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.4
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_kellertuer_holz_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.862
+  },
+  "ls_block_kellertuer_holz_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_kellertuer_holz_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.284
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kellertuer",
+   "bauart": "kellertuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.814,
+    1.88
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ],
+   "quellen": [
+    "Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
   }
  }
 }
