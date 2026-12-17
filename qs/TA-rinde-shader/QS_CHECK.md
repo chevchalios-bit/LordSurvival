@@ -35,10 +35,11 @@ Erwartung neutral bis leicht besser (Rinde ohne Alpha-Kante). Beleg im nächsten
 ## Runde 2 (Ober-QS 17.12. 10:49: Bildsicht FREI 8/10, P2 Birke 01 Stamm fast schwarzbraun)
 - Befund: Rinde 1 (Birke 01/03) ist schon im Fab-Scan oliv-braun. Albedo-Median sRGB Scan 106/98/74 (linear 0,15/0,13/0,07), Rinde 2 133/126/113 (linear 0,23/0,20/0,16).
   Im Spiel wirkte das neben der weißen Birke 02 schwarzbraun (Ober-QS-Median 68/69/59).
-- Änderung: baum_rinde.gdshader Uniforms `rinde_saett` / `rinde_hell` (Standard 1 = unverändert). Rinde 1 bekommt Sättigung 0,45 und Helligkeit 1,75 (linear),
+- Änderung: baum_rinde.gdshader Uniforms `rinde_saett` / `rinde_hell` (Standard 1 = unverändert). Rinde 1 bekommt Sättigung 0,6 und Helligkeit 1,72 (linear; R2: 0,45/1,75 war laut Bild-QS etwas zu kühl),
   damit ihr Median auf dem von Rinde 2 liegt. `LS_AUS=birkenton` = Scan unverändert (Gegenprobe).
 - Test neu „Rinde 1 … angeglichen (Median linear ±12 %), Rinde 2 unverändert“: bestanden (Rinde 1 roh 0,130/0,109/0,060 → Spiel 0,209/0,192/0,153, Rinde 2 0,220/0,191/0,147), BaumScanTest 39/39.
   Gegenprobe `LS_AUS=birkenton`: ROT (Sättigung/Helligkeit 0).
 - Bild: `bilder/TA-rinde-shader/birke01_angleich.jpg`, gleiche Kamera, Cloud-Vorschau. Stamm-Median Birke 01 im Bild 85/86/73 → 110/113/109 (Birke 02 daneben 94/95/85).
 - Fichtenrinde-Tafel: `bilder/TA-endgrafik/stufe5c_fichte/fichte_rinde_tafel.jpg` (Branch endgrafik-fichte, nutzt denselben Shader).
 - Offen weiter: PC-Release-Bild `LS_BILD==wald` normal vs. `LS_AUS=rindeshader` (beim Leistungsprüfer angemeldet).
+- R2b (Bild-QS 9/10, P2 kühler Stich): Sättigung 0,6, Helligkeit 1,72 → Spiel-Median linear 0,209/0,189/0,138 (B/R 0,66, Rinde 2 0,67), Test grün.

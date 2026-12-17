@@ -204,7 +204,7 @@ public static class TreeModels
 
     /// <summary>Rindenatlas je Modell laut Fab-Materialliste (manifest.json): 01 und 03 nutzen Rinde 1, sonst Rinde 2.</summary>
     /// <summary>Farbangleich Rinde 1 an Rinde 2 (Sättigung, Helligkeit linear); LS_AUS=birkenton = Scan unverändert.</summary>
-    public const float RindeSaett1 = 0.45f, RindeHell1 = 1.75f;
+    public const float RindeSaett1 = 0.6f, RindeHell1 = 1.72f;
     public static int RindeVon(string name) => name is "birke_01" or "birke_03" ? 1 : 2;
 
     private static ShaderMaterial ScanMat(bool laub, int rinde)
