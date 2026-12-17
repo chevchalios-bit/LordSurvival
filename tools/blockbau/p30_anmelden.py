@@ -15,6 +15,11 @@ REGELN = [
     ("spind", "container", 12, "spind"),                    # P53 Spinde (Tuer = tuer_n)
     ("werkstattschrank", "container", 24, "werkstatt_lager"),
     ("blechschrank", "container", 10, "werkstatt_lager"),
+    ("stahlkiste", "container", 16, "werkstatt_lager"),
+    ("transportkiste_militaer", "container", 12, "militaer"),
+    ("transportkiste", "container", 12, "einsatz"),
+    ("aktenschrank", "container", 16, "buero"),
+    ("schubladenschrank", "container", 20, "werkstatt_kleinteile"),
     ("oelfass_rack", "container", 8, "werkstatt_oel"),  # liegende Faesser im Regal (Lord 18:47: alles, was Container sein kann)
     ("kassentheke_klappe", "statisch", 0, None),      # Durchgang (Klappe + Pendeltuer), kein Stauraum
     ("kassentheke", "container", 16, "laden_kasse"),
