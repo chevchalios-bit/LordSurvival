@@ -13,9 +13,16 @@ public static class UiItems
         ["verband"] = "verband", ["schiene"] = "schiene", ["stoff"] = "stoff", ["schrott"] = "schrott", ["holz"] = "holz", ["rohr"] = "nagel",
         ["vorschlaghammer"] = "hammer", ["spitzhacke"] = "spitzhacke", ["axt"] = "axt", ["schaufel"] = "schaufel", ["sicherung"] = "sicherung",
         ["schatzkarte"] = "karte", ["antibiotika"] = "pille", ["forschungsakte"] = "akte", ["laborbesteck"] = "kolben", ["auftragsgut"] = "paket",
-        ["makarov_pm"] = "pistole", ["munition_9x18"] = "muni", ["marken"] = "muenze", ["keule"] = "keule", ["machete"] = "messer", ["naegel"] = "nagel", ["brett"] = "brett", ["blech"] = "blech",
+        ["makarov_pm"] = "pistole", ["munition_9x18"] = "huelse", ["marken"] = "muenze", ["keule"] = "keule", ["machete"] = "messer", ["naegel"] = "nagel", ["brett"] = "brett", ["blech"] = "blech",
         ["holzkohle"] = "kohle", ["eintopf"] = "eintopf", ["lagerfeuer"] = "feuer", ["werkbank"] = "werkbank", ["schmiede"] = "amboss",
         ["chemiestation"] = "kolben", ["betonmischer"] = "mischer", ["schlafsack"] = "schlafsack", ["kochtopf"] = "topf", ["stein"] = "stein",
+        ["geschossspitze"] = "geschoss", ["patronenhuelse"] = "huelse", ["schiesspulver"] = "pulver", ["bleischrott"] = "schrott", ["messingschrott"] = "schrott",
+        ["salpeter"] = "kristall", ["schwefel"] = "kristall", ["teil_pistole_rahmen"] = "pistole", ["teil_pistole_schlitten"] = "pistole", ["teil_pistole_lauf"] = "lauf",
+        ["teil_pistole_magazin"] = "magazin", ["teil_federsatz"] = "feder", ["ballistiktisch"] = "werkbank",
+        ["batterie"] = "batterie", ["benzin"] = "kanister", ["fahrrad"] = "fahrzeug", ["motorrad"] = "fahrzeug", ["quad"] = "fahrzeug",
+        ["fahrradrahmen"] = "fahrzeug", ["motorradrahmen"] = "fahrzeug", ["quadrahmen"] = "fahrzeug", ["fahrradlenker"] = "fahrzeug", ["motorradlenker"] = "fahrzeug",
+        ["fahrradrad"] = "rad", ["motorradrad"] = "rad", ["quadrad"] = "rad", ["fahrradkette"] = "seil", ["motorradmotor"] = "mischer",
+        ["kamin"] = "feuer", ["aufkleber_rabe"] = "stern", ["aufkleber_rabenmark"] = "stern",
         ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",
     };
 
@@ -34,6 +41,8 @@ public static class UiItems
             "konserve" or "eintopf" or "wasser" or "brunnenwasser" or "teichwasser" => "Nahrung",
             "holz" or "stoff" or "schrott" or "stein" or "lehm" or "brett" or "blech" or "naegel" or "zement" or "betonmischung" or "moertel" or "ziegel" or "holzkohle" or "laborbesteck" => "Rohstoff",
             "kochtopf" => "Zubehör",
+            "fahrrad" or "fahrradrahmen" or "fahrradlenker" or "fahrradrad" or "fahrradkette"
+                or "motorrad" or "motorradrahmen" or "motorradlenker" or "motorradrad" or "motorradmotor" or "batterie" or "benzin" or "aufkleber_rabe" or "aufkleber_rabenmark" or "quad" or "quadrahmen" or "quadrad" => "Fahrzeug",
             _ => "Sonstiges",
         };
     }

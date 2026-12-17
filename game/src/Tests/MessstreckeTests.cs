@@ -31,6 +31,18 @@ public static partial class TestRunner
         Check("Messstrecke: Wege je Szene fest (gleicher Seed), Mindestlänge, Punktabstand ≤ 2 m", ok, string.Join("; ", parts));
     }
 
+    /// <summary>Shader-Ruckeln (Leistungsprüfer 15.12.): Pipeline-Zeile, Erst-Ereignisse einmalig, Hook im Normalbetrieb null.</summary>
+    private static void MessstreckeShaderEreignis()
+    {
+        string t = Main.PipelineText(1, 2, 3, 4, 5);
+        int m = 0;
+        bool a = Main.EreignisNeu(ref m, "erster_treffer"), b = Main.EreignisNeu(ref m, "erster_treffer");
+        bool c = Main.EreignisNeu(ref m, "erste_explosion"), d = Main.EreignisNeu(ref m, "erster_zombie_tod"), e = Main.EreignisNeu(ref m, "unbekannt");
+        bool ok = t == "Canvas 1, Mesh 2, Surface 3, Draw 4, Specialization 5" && a && !b && c && d && !e && Main.MessEreignis == null;
+        Check("Messstrecke: Pipeline-Compilation-Zeile vor/nach erstem Treffer, Explosion, Zombie-Tod (nur unter Messschalter, Hook sonst null)", ok,
+            $"{t}; neu {a}/{b}/{c}/{d}/{e}; Hook {(Main.MessEreignis == null ? "null" : "gesetzt")}");
+    }
+
     private static void MessstreckeFahrt()
     {
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });

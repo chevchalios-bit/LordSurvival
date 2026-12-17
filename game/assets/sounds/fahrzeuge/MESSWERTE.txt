@@ -1,0 +1,14 @@
+Messwerte der Eigensynthese (Nahtsprung muss unter dem 99,9-%-Normalschritt liegen)
+
+motorrad_motor_1400_loop: 1.971 s, Naht 0.0008 vs Schritt99,9 0.0140, RMS -22.3 dB OK
+motorrad_motor_2600_loop: 1.985 s, Naht 0.0178 vs Schritt99,9 0.0193, RMS -20.9 dB OK
+motorrad_motor_4200_loop: 2.000 s, Naht 0.0101 vs Schritt99,9 0.0295, RMS -19.0 dB OK
+motorrad_motor_6200_loop: 1.994 s, Naht 0.0016 vs Schritt99,9 0.0745, RMS -16.6 dB OK
+motorrad_motor_8500_loop: 2.005 s, Naht 0.0207 vs Schritt99,9 0.0933, RMS -14.1 dB OK
+fahrzeug_reifen_asphalt_loop: Naht 0.0184 vs 0.0853, RMS -26.0 dB OK
+fahrzeug_reifen_kies_loop: Naht 0.0046 vs 0.2592, RMS -26.0 dB OK
+fahrzeug_reifen_erde_loop: Naht 0.0020 vs 0.0271, RMS -26.0 dB OK
+fahrzeug_reifen_schlamm_loop: Naht 0.0029 vs 0.0126, RMS -26.0 dB OK
+fahrrad_kette_loop: Naht 0.0223 vs 0.2586, RMS -32.0 dB OK
+fahrrad_freilauf_loop: Naht 0.0406 vs 0.2786, RMS -30.3 dB OK
+fahrzeug_bremse_loop: Naht 0.0127 vs 0.0776, RMS -27.0 dB OK

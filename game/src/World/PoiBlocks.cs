@@ -144,6 +144,8 @@ public static partial class PoiBlocks
     public static float? PreviewPlinth;
     /// <summary>Nur Vorschau: Schnitthöhe (Weltzelle) für Grundrissbilder, darüber wird nichts gebaut.</summary>
     public static float? SchnittY;
+    /// <summary>Nur Tests: zusätzliche Deko-Anker, die Build vor dem Zeichnen anhängt (glb:-Zweig prüfen).</summary>
+    public static List<(Vector3 pos, Vector2 outDir, string set)> TestDeko;
 
     public static Vector3 CellCenter((int x, int y, int z) c) => new(c.x + 0.5f, c.y + 0.5f, c.z + 0.5f);
 
@@ -1192,6 +1194,7 @@ public static partial class PoiBlocks
             p.Deko.RemoveAll(e => e.pos.Y >= cut); p.Leaves.RemoveAll(e => e.y >= cut);
             p.ExtraCrates.RemoveAll(e => e.Item1.Y >= cut); p.Sleepers.RemoveAll(e => e.Item1.Y >= cut);
         }
+        if (TestDeko != null) p.Deko.AddRange(TestDeko);
         st.HausTag = Structure.HausHash(new Vector3(b.Center.X, 0, b.Center.Y));   // Haus-Kennung je Gebäude für den Shader (CUSTOM0.g, TA Lackfarbe), nur Optik
         var ids = new Dictionary<(int, int, int), int>();
         foreach (var c in p.Cells.Keys.OrderBy(k => p.Dist[k]).ThenBy(k => k.y).ThenBy(k => k.x).ThenBy(k => k.z))
@@ -1294,6 +1297,12 @@ public static partial class PoiBlocks
                         Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file.StartsWith("tischlampe") ? 0.4f : 0.9f) : 0f,
                         OmniRange = file.StartsWith("tischlampe") ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
                     });
+                continue;
+            }
+            if (set.StartsWith(PoiGlb.Vorsilbe, StringComparison.Ordinal))
+            {
+                // Eigener GLB-Block aus dem ls-poi-Format (Lord 15.12., Q15–Q17): "glb:<name>[:<grad>[:<zustand>]]", Modell aus PoiGlb.Dirs
+                PoiGlb.Setzen(st.Root, set, pos, dir, p.State);
                 continue;
             }
             if (set.StartsWith("dm:"))

@@ -13,17 +13,14 @@ public partial class NewGameWindow : DesignScreen
 {
     private readonly NewGameOptions _o = new();
     private int _preset;
-    private int _density;
     private LineEdit _seed, _name;
-    private Label _pSeed, _pDensity, _pMode;
+    private Label _pSeed, _pMode;
     private VBoxContainer _presets;
     private Button _start;
-    private Action<int> _setDensity;
 
-    private static readonly string[] Densities = { "100 %", "50 %", "25 %" };
     private static readonly (string name, string sub)[] Presets =
     {
-        ("Standard", "Wie im Masterdokument vorgesehen"), ("Entspannt", "Halbe Zombiedichte"),
+        ("Standard", "Wie im Masterdokument vorgesehen"),
         ("Pflichttest", "600 Zombies in der Innenstadt, fester Seed"), ("Eigene", "Alles selbst einstellen"),
     };
 
@@ -66,7 +63,6 @@ public partial class NewGameWindow : DesignScreen
         welt.AddChild(Cycler("Startort", new[] { "Einzelhof" }, 0, null, true));
 
         var z = Group(grid, "Zombies und Horden");
-        z.AddChild(Cycler("Zombiedichte", Densities, 0, k => { _density = k; MarkCustom(); Refresh(); }, false, null, set => _setDensity = set));
         z.AddChild(Cycler("Tempo am Tag", new[] { "gehen" }, 0, null, true));
         z.AddChild(Cycler("Tempo bei Nacht", new[] { "rennen" }, 0, null, true));
         z.AddChild(Cycler("Wanderhorden", new[] { "alle 6–24 h" }, 0, null, true));
@@ -89,7 +85,6 @@ public partial class NewGameWindow : DesignScreen
         var rv = new VBoxContainer(); rv.AddThemeConstantOverride("separation", 10); rp.AddChild(rv);
         rv.AddChild(UiStyle.Head("Vorschau", 18, UiStyle.Gold));
         _pSeed = UiStyle.Text("", 16, UiStyle.Ink, UiStyle.BodyBold); rv.AddChild(_pSeed);
-        _pDensity = UiStyle.Text("", 15, UiStyle.Dim); rv.AddChild(_pDensity);
         _pMode = UiStyle.Text("", 15, UiStyle.Dim); _pMode.AutowrapMode = TextServer.AutowrapMode.WordSmart; _pMode.CustomMinimumSize = new Vector2(340, 0); rv.AddChild(_pMode);
         var note = UiStyle.Text("Gleicher Seed ergibt die gleiche Welt. Siedlungen, Bunker und Straßen entstehen beim Erzeugen; das dauert einige Sekunden.", 14, UiStyle.Faint);
         note.AutowrapMode = TextServer.AutowrapMode.WordSmart; note.CustomMinimumSize = new Vector2(340, 0);
@@ -133,16 +128,12 @@ public partial class NewGameWindow : DesignScreen
         return $"{abc[r.Next(abc.Length)]}{abc[r.Next(abc.Length)]}{abc[r.Next(abc.Length)]}{abc[r.Next(abc.Length)]}-{r.Next(10, 99)}";
     }
 
-    private void OnSeed(string s) { if (_preset == 2) SetPreset(3); Refresh(); }
-    private void MarkCustom() { if (_preset != 3 && !(_preset == 1 && _density == 1) && !(_preset == 0 && _density == 0)) SetPresetVisual(3); }
+    private void OnSeed(string s) { if (_preset == 1) SetPreset(2); Refresh(); }
 
     private void SetPreset(int k)
     {
         _preset = k;
-        if (k == 0) _density = 0;
-        if (k == 1) _density = 1;
-        if (k == 2) { _density = 0; _seed.Text = "LORD-16"; }
-        _setDensity?.Invoke(_density);
+        if (k == 1) _seed.Text = "LORD-16";
         SetPresetVisual(k);
         Refresh();
     }
@@ -164,16 +155,14 @@ public partial class NewGameWindow : DesignScreen
     private void Refresh()
     {
         _pSeed.Text = $"Seed {_seed.Text.Trim()} · 3 × 3 km";
-        _pDensity.Text = $"Zombiedichte {Densities[_density]}";
-        _pMode.Text = _preset == 2 ? "Pflichttest: 600 Zombies in der Innenstadt, danach Messung nach Kapitel 10d." : $"Vorlage {Presets[_preset].name}";
+        _pMode.Text = _preset == 1 ? "Pflichttest: 600 Zombies in der Innenstadt, danach Messung nach Kapitel 10d." : $"Vorlage {Presets[_preset].name}";
     }
 
     private void Start()
     {
         _o.Seed = string.IsNullOrWhiteSpace(_seed.Text) ? "LORD-16" : _seed.Text.Trim();
         _o.Name = string.IsNullOrWhiteSpace(_name.Text) ? _o.Seed : _name.Text.Trim();
-        _o.ZombieDensity = _density switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
-        _o.StressTest = _preset == 2;
+        _o.StressTest = _preset == 1;
         Host.NewWorld(_o);
     }
 

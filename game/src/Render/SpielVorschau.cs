@@ -23,6 +23,7 @@ namespace LordSurvival.Render;
 /// </summary>
 public partial class SpielVorschau : Node3D
 {
+    private static Mesh[] _fichtenNetze;   // --wald: Fichten wie im Spiel
     private readonly Dictionary<string, List<string>> _a = new();
     private EnvController _env;
     private WorldClock _clock;
@@ -35,6 +36,10 @@ public partial class SpielVorschau : Node3D
 
     private string A(string k, string d) => _a.TryGetValue(k, out var v) && v.Count > 0 ? v[^1] : d;
     private float F(string k, float d) => float.TryParse(A(k, ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : d;
+
+    /// <summary>Inhalt, der selbst eine Bildfolge aufnimmt (z. B. LeichenVorschau), hält das Beenden auf, solange dies true liefert.</summary>
+    public static Func<bool> Halten;
+    private bool _halt, _ende;
 
     public override void _Ready()
     {
@@ -163,6 +168,66 @@ public partial class SpielVorschau : Node3D
                     n.Position = new Vector3(c[0], 0f, c[1]);
                     AddChild(n);
                 }
+        // --baum name,x,z[,mass[,drehung°]]: Scan-Baum (TreeModels.Birke, Stufe 5) mit Spielmaß 0,7 × mass, wie im Wald
+        if (_a.TryGetValue("baum", out var bm5))
+            foreach (var e in bm5)
+            {
+                var c = e.Split(',');
+                float P(int i, float d) => c.Length > i ? float.Parse(c[i], System.Globalization.CultureInfo.InvariantCulture) : d;
+                var mesh = TreeModels.Birke(c[0]);
+                if (mesh == null) { GD.PrintErr($"VORSCHAU: Baum {c[0]} fehlt"); continue; }
+                float s5 = 0.7f * P(3, 1f);
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh, InstanceCount = 1 };
+                mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), -0.15f, P(2, 0f))));
+                mm.SetInstanceColor(0, Colors.White);
+                AddChild(new MultiMeshInstance3D { Multimesh = mm, Name = "Baum_" + c[0] });
+            }
+        // --wald x0,z0,x1,z1[,abstand[,nahM]]: Birkenwald wie im Spiel (TreeModels.BirkenHalter je 64-m-Feld, nah voll, fern Impostor)
+        if (_a.TryGetValue("wald", out var wd))
+            foreach (var e in wd)
+            {
+                var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
+                float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM;
+                var rw = new Rng(4711);
+                bool alt = LordSurvival.Env.EnvController.Aus("birken");   // Vorher-Bild: alte Laubbäume wie im Spiel
+                var altNetze = alt ? new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) } : null;
+                for (float cx = c[0]; cx < c[2]; cx += 64f)
+                    for (float cz = c[1]; cz < c[3]; cz += 64f)
+                    {
+                        // Zufallsstreuung wie PlaceTrees im Spiel (keine Reihen): Anzahl = Fläche / Abstand²
+                        float bx = Math.Min(64f, c[2] - cx), bz = Math.Min(64f, c[3] - cz);
+                        int anz = (int)(bx * bz / (ab * ab));
+                        var liste = new List<Transform3D>();
+                        for (int k = 0; k < anz; k++)
+                        {
+                            float s = rw.Range(0.75f, 1.35f);
+                            var b = new Basis(Vector3.Up, rw.Range(0, MathF.Tau)).Scaled(new Vector3(s, s * rw.Range(0.9f, 1.15f), s));
+                            liste.Add(new Transform3D(b, new Vector3(cx + rw.Range(0, bx), -0.15f, cz + rw.Range(0, bz))));
+                        }
+                        var mitte = new Vector3(cx + 32f, 0, cz + 32f);
+                        // wie PlaceTrees unter 95 m Höhe: 45 % Fichten (eigene Modelle, Maß 0,7), Rest Laubbäume
+                        var fichten = liste.Where((t, i) => (i * 7919 + 13) % 100 < 45).ToList();
+                        liste = liste.Where((t, i) => (i * 7919 + 13) % 100 >= 45).ToList();
+                        _fichtenNetze ??= new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
+                        for (int g = 0; g < 3; g++)
+                        {
+                            var teil = fichten.Where((t, i) => i % 3 == g).ToList();
+                            if (teil.Count == 0) continue;
+                            var mf = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = _fichtenNetze[g], InstanceCount = teil.Count };
+                            for (int k = 0; k < teil.Count; k++) { mf.SetInstanceTransform(k, new Transform3D(teil[k].Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), teil[k].Origin)); mf.SetInstanceColor(k, Colors.White); }
+                            AddChild(new MultiMeshInstance3D { Multimesh = mf });
+                        }
+                        if (!alt) { AddChild(TreeModels.BirkenHalter(liste, 0, mitte, nahM)); continue; }
+                        for (int g = 0; g < 3; g++)
+                        {
+                            var teil = liste.Where((t, i) => i % 3 == g).ToList();
+                            if (teil.Count == 0) continue;
+                            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = altNetze[g], InstanceCount = teil.Count };
+                            for (int k = 0; k < teil.Count; k++) { mm.SetInstanceTransform(k, new Transform3D(teil[k].Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), teil[k].Origin)); mm.SetInstanceColor(k, Colors.White); }
+                            AddChild(new MultiMeshInstance3D { Multimesh = mm });
+                        }
+                    }
+            }
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)
             {
@@ -171,6 +236,7 @@ public partial class SpielVorschau : Node3D
                 int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
                 float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Clamp((int)F("stufe", 0), 0, 4)];
                 var st = new Structure(9, "Vorschau", 11);
+                if (_a.ContainsKey("aussen")) st.HausTag = Structure.HausHash(new Vector3(0.5f, 0, 0.5f));   // Stufe 6: Wand als Hausfläche (Wetterspuren außen)
                 for (int x = 0; x < bw; x++) for (int y = 0; y < bh; y++)
                 {
                     int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)bm, C = new Vector3(x - bw / 2f + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
@@ -210,9 +276,11 @@ public partial class SpielVorschau : Node3D
         if (_a.TryGetValue("raum", out var rl) && Enum.TryParse<BMat>(rl[^1], true, out var rm))
         {
             var st = new Structure(9, "Raum", 11);
+            if (_a.ContainsKey("aussen")) st.HausTag = Structure.HausHash(new Vector3(0.5f, 0, 0.5f));   // Stufe 6: als Haus markieren → Außenflächen/Wetterspuren
             // --sockel <Baustoff>: unterste Wandreihe aus einem zweiten Baustoff (z. B. Vertäfelung unter Tapete)
             sbyte sockel = _a.TryGetValue("sockel", out var sk) && Enum.TryParse<BMat>(sk[^1], true, out var skm) ? (sbyte)skm : (sbyte)rm;
-            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = y == 0 ? sockel : (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
+            float kel = F("keller", 0f);   // Stufe 6: --keller 1 = alles 1 Block tiefer (Sockel im Hang/Keller), Gelände bleibt bei 0
+            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = y == 0 ? sockel : (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f - kel, z + 0.5f), S = Vector3.One, FloorY = MathF.Min(0f, y + 0.1f - kel), MaxHp = 1000f });   // 10 cm über dem Gelände; FloorY wie PoiBlocks min(Zelle, Gelände)
             for (int x = -4; x <= 3; x++) for (int z = -3; z <= 3; z++)
             {
                 B(x, -1, z); B(x, 3, z);                                   // Boden und Decke
@@ -386,6 +454,7 @@ public partial class SpielVorschau : Node3D
     {
         var camPos = _cam.GlobalPosition;
         _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
+        if (_halt) { if (!_ende && !Halten()) { _ende = true; Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); } return; }
         if (--_wait > 0) return;
         if (_shot >= 0)
         {
@@ -395,6 +464,7 @@ public partial class SpielVorschau : Node3D
         }
         else Kameras();
         _shot++;
+        if (_shot >= _shots.Count && Halten != null && Halten()) { _halt = true; return; }   // Bildfolge eines Inhalts läuft noch
         if (_shot >= _shots.Count) { Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); return; }
         var s = _shots[_shot];
         _cam.LookAtFromPosition(s.pos, s.ziel, Vector3.Up);

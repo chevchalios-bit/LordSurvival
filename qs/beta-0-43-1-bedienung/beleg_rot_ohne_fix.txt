@@ -1,0 +1,5 @@
+TABPROBE 0: auf False (Dialog False, Fenster , Fokus ShapeCell) zu True
+TABPROBE 1: auf False (Dialog False, Fenster , Fokus ShapeCell) zu True
+TABPROBE 2: auf False (Dialog False, Fenster , Fokus ShapeCell) zu True
+RAUCHTEST Spielweg 17.12.: Tab 3× auf/zu 0/3, Ducken an False aus True, Durchsuchen: Fenster sofort False, Balken läuft False, Kamera weg (alte Regel hätte abgebrochen) True, Suche läuft weiter False, fertig False, schließt bei 14 m True FEHLER
+  RAUCHTEST Spielweg 17.12.: Tab 3× auf/zu 0/3, Ducken an False aus True, Durchsuchen: Fenster sofort False, Balken läuft False, Kamera weg (alte Regel hätte abgebrochen) True, Suche läuft weiter False, fertig False, schließt bei 14 m True FEHLER

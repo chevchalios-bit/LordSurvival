@@ -22,6 +22,8 @@ public sealed class ZombieRec
     public int Bm;         // 1 = Blutmondgegner
     public int Mm;         // Gliedverlust (10f): Bit 0 kriecht, Bit 1 einhändig
     public int Rs;         // Ruhemodus Blutmond (10g): 1 ruht, 2 in dieser Nacht wach
+    public int Sv;         // Zombie-Variante (Index in zombie_arten.json, 0 = keine)
+    public int Sa;         // Zombie-Art (Index in zombie_arten.json, 0 = Schlurfer)
     public int Gm;         // Gore-Maske (abgetrennte Bereiche, VfxGore-Bits)
     public long Tile;
 }
@@ -69,6 +71,7 @@ public sealed class SaveData
     public int Kills;
     public PlayerXp Xp;              // R-X1 Erfahrung/Stufe (fehlt in alten Ständen → aus Kills nachgerechnet)
     public BloodMoonState BloodMoon;
+    public LordSurvival.Power.PowerWorld.State Power;   // Strom, Fallen, Geschütze (Kap. 11 Netz, 10g; fehlt in alten Ständen = leeres Netz)
     public List<BackpackRec> Backpacks = new();
     public string WeatherTarget;
     public string WarningText;
@@ -95,12 +98,16 @@ public sealed class SaveData
     public StationState Hand;
     public List<BuildRec> Builds = new();
     public List<StationState> Stations = new();
+    /// <summary>Fahrzeuge in der Welt (Master v19 Kap. 11, ab Fahrrad 15.12.); fehlt in alten Ständen = keine.</summary>
+    public List<VehicleState> Vehicles = new();
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;
     public string Equipped;   // 0.41: Waffe/Werkzeug in der Hand (Rechtsklick „Ausrüsten“)
     public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof
     public int MapSerial;
+    /// <summary>Ab 0.43.1 bleibt die gelesene Schatzkarte als Gegenstand im Rucksack; ältere Stände füllen sie beim Laden auf.</summary>
+    public bool MapItems;
     public List<string> ChallengesDone = new();
     public List<int> Discovered = new();
     public List<WaypointRec> Waypoints = new();

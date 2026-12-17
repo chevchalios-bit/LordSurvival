@@ -94,6 +94,14 @@ public sealed class PlayerXp
         return p;
     }
 
+    /// <summary>Erfahrungsverlust beim Tod (Master 02 Tod): nimmt Prozent der Erfahrung der laufenden Stufe, nie eine Stufe. Gibt den verlorenen Betrag zurück.</summary>
+    public long DeathPenalty(float percent)
+    {
+        if (percent <= 0f || Xp <= 0) return 0;
+        long lost = (long)(Xp * Math.Clamp(percent, 0f, 100f) / 100f);
+        Xp -= lost; return lost;
+    }
+
     /// <summary>Fügt Erfahrung hinzu und gibt die Zahl der Stufenaufstiege zurück.</summary>
     public int Add(int xp)
     {

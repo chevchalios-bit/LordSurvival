@@ -11,3 +11,5 @@ Weitere Rollen- und Archivdateien (alle ebenfalls unverändert kopiert, Stand 11
 **Nicht kopiert:** nur `discord-vorschaubilder.md` (enthält den Discord-Sendeweg; Geheimnisse gehören nie ins Repo, `_geheim\` nie lesen oder einchecken). Die Dateien sind Arbeitsnotizen: bei Zweifel nachprüfen, ältere Einträge können überholt sein (neuester Eintrag und Lords aktuelle Aussage gelten).
 
 Thread-IDs (cmsg_…) und Session-IDs gelten nur in der Claude-Projektumgebung, nicht am PC. Bei Widerspruch gilt: Lords aktuelle Aussage > diese Dateien > `docs/LordSurvival_Master_v19.txt`-Nachträge nach Datum.
+
+**Nachtrag 16.12.:** `gebaeude-regeln-16-12.md` = aktuelle Block-/Gebäuderegeln (neuer als der Rest dieser Kopie).

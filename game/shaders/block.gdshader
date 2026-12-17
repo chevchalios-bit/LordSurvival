@@ -57,6 +57,10 @@ uniform float schindel = 0.0;              // > 0: Bitumenschindeln (Reihen waag
 varying vec3 wpos;
 varying vec3 wnrm;
 varying flat float haus_id;   // CUSTOM0.g vom Mesher (Block-Designer): Haus-Hash 1–255 je POI-Gruppe, 0 = keine Gruppe (eigene Bauten)
+varying float sockel_h;   // Stufe 6: CUSTOM0.b × 25,5 = Höhe über dem Gelände am Haus in m (FloorY)
+varying float kante_d;   // Stufe 6: CUSTOM0.a × 25,5 = Abstand unter der nächsten Abtropfkante in m (≥ 25,4 = keine)
+varying flat float aussen;   // Stufe 6: CUSTOM0.r = 1 Außenfläche (AussenFlaechen.cs), 0 innen/unbekannt
+uniform float verwitterung : hint_range(0.0, 1.0) = 1.0;   // Stufe 6 Wetterspuren außen (Grafikmenü/LS_AUS=verwitterung)
 varying vec2 bruch;   // UV2 vom Netz: x = 1 frische Bruchfläche (Fracture.cs), y = Tiefe im Krater
 
 void vertex() {
@@ -64,6 +68,9 @@ void vertex() {
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	bruch = UV2;
 	haus_id = haus_fest > 0.5 ? haus_fest : floor(CUSTOM0.g * 255.0 + 0.5);   // Netze ohne CUSTOM0 (Box) liefern keinen verlässlichen Wert
+	aussen = haus_fest > 0.5 ? 0.0 : step(0.5, CUSTOM0.r);
+	sockel_h = CUSTOM0.b * 25.5;
+	kante_d = CUSTOM0.a * 25.5;
 }
 
 vec2 hash2(vec2 p) {
@@ -387,7 +394,8 @@ void fragment() {
 		float ferne = smoothstep(0.006, 0.02, fw);
 		col = mix(col, mix(vec3(0.032), mfarbe, moos) , ferne * 0.6);
 	}
-	if (wall && schmutz > 0.0) {
+	float rost_w = 0.0;   // Stufe 6: Rostanteil außen an Stahl/Blech (senkt Metall, raut auf)
+	if (wall && (schmutz > 0.0 || aussen * verwitterung > 0.0)) {
 		float along = abs(n.x) > abs(n.z) ? wpos.z : wpos.x;
 		// Regenläufer wie in echt: schmale, leicht wandernde Spuren, die unter der Geschosskante (alle 3 m) beginnen und nach unten
 		// unterschiedlich weit auslaufen. Keine breiten senkrechten Bänder (die lasen sich wie Nähte, QS 6.12.). In der Ferne Mittelwert.
@@ -395,12 +403,36 @@ void fragment() {
 		float lauf = smoothstep(0.6, 0.82, vnoise(vec2(a * 7.0, 1.3))) * (0.6 + 0.4 * vnoise(vec2(a * 23.0, wpos.y * 1.5)));
 		float laenge = 0.25 + 0.75 * vnoise(vec2(a * 7.0, 9.1));                 // wie weit die Spur nach unten reicht (Anteil Geschoss)
 		float yg = fract(wpos.y / 3.0);                                          // 0 Geschossfuß, 1 Geschosskante
-		lauf *= smoothstep(1.0 - laenge, 1.0, yg) * (1.0 - smoothstep(0.985, 1.0, yg) * 0.5);
+		// außen: Läufer setzen unter der echten Abtropfkante an (Fensterbank, Traufe, Gesims; AussenFlaechen.KanteOben) und
+		// laufen 0,5–2,7 m aus; ohne Kante (innen/unbekannt) wie bisher unter der Geschosskante
+		float laufK = (1.0 - smoothstep(0.3, 0.5 + laenge * 2.2, kante_d)) * smoothstep(0.0, 0.04, kante_d);
+		float laufG = smoothstep(1.0 - laenge, 1.0, yg) * (1.0 - smoothstep(0.985, 1.0, yg) * 0.5);
+		lauf *= kante_d < 25.0 ? laufK : laufG;
 		float streak = mix(lauf, 0.06, smoothstep(0.08, 0.25, fwidth(a * 7.0)));
-		// Vorerst AUS (Faktor 0): Der Shader weiß nicht, ob eine Wand außen liegt; innen lasen sich die Läufer als Vorhang
-		// (Lords PC-Fund 0.40). Wieder an, sobald Außenflächen markiert sind (z. B. UV2.y < 0 an Außenseiten).
+		// Läufer nur auf Außenflächen (Stufe 6, AussenFlaechen.cs → CUSTOM0.r); innen lasen sie sich als Vorhang (Lords PC-Fund 0.40)
 		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)
-		col *= 1.0 - schmutz * (0.0 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
+		float aw = aussen * verwitterung;
+		// Außen wirkt das Wetter auch auf Baustoffe ohne Innenschmutz (Putz hat schmutz 0 wegen der Innenräume)
+		// R2b (Bild-QS P1: auf Ziegel/Stahl unsichtbar): Läufer nicht nur multiplizieren, sondern zur Schmutzfarbe mischen –
+		// dunkle, kräftig gemusterte Baustoffe (Ziegel) und Metall verschluckten den reinen Faktor. Stahl/Blech: Rostfahnen.
+		float rostig = smoothstep(0.2, 0.6, metall);
+		// zusätzlich breite Schmutzfahne unter der Abtropfkante (0–1,4 m, wolkig), damit es auch zwischen den Läufern alt wirkt
+		float fahne = kante_d < 25.0 ? (1.0 - smoothstep(0.0, 0.6 + 0.8 * vnoise(vec2(along * 0.8, 5.0)), kante_d)) * (0.5 + 0.5 * vnoise(vec2(along * 3.1, wpos.y * 2.0))) : 0.0;
+		float st = clamp(max(schmutz, 0.5) * aw * (streak * 1.6 * (1.0 + 0.6 * rostig) + fahne * 1.4 * (1.0 - 0.65 * rostig)), 0.0, 0.9);
+		float lum = dot(col, vec3(0.3, 0.59, 0.11));
+		// Schmutz ist grau-braun: entsättigt und dunkel, so hebt er sich auch von rotem Ziegel ab
+		vec3 grau = mix(vec3(lum), col, 0.35) * 0.38 + vec3(0.02, 0.018, 0.014);
+		vec3 laufFarbe = mix(grau, vec3(0.19, 0.075, 0.03) * (0.7 + 0.6 * vnoise(vec2(a * 31.0, wpos.y * 4.0))), rostig);
+		col = mix(col, laufFarbe, st);
+		col *= 1.0 - 0.25 * schmutz * foot * vnoise(vec2(along * 1.7, 3.0));
+		// Spritzwasser/Feuchte am Außensockel (Q4 Wasser: 30–60 cm über dem Hausfuß), unregelmäßige Oberkante;
+		// feucht = dunkler und erdig (Erde spritzt mit), an Stahl Rost am Fuß
+		float spritz = (1.0 - smoothstep(0.2, 0.7 + 0.25 * vnoise(vec2(along * 2.3, 7.0)), sockel_h)) * aw;
+		float sp = spritz * (0.75 + 0.25 * vnoise(vec2(along * 6.0, wpos.y * 9.0)));
+		float lumS = dot(col, vec3(0.3, 0.59, 0.11));
+		vec3 nass = mix(mix(vec3(lumS), col, 0.5) * 0.45 + vec3(0.035, 0.028, 0.018), vec3(0.15, 0.07, 0.03), rostig * 0.7);
+		col = mix(col, nass, sp);
+		rost_w = rostig * max(st, sp * 0.7);
 	}
 	if (beton_schalung > 0.0) {
 		// Poren (Lunker): kleine dunkle Punkte, an Wänden mehr als am Boden
@@ -462,6 +494,8 @@ void fragment() {
 	float rough = orm.g * glanz;
 	float ao = orm.r;
 	float met = max(orm.b, metall);
+	met *= 1.0 - rost_w;
+	rough = mix(rough, 0.85, rost_w);
 	if (bruch.x > 0.5) {
 		// Bruchfläche (QS Runde 7): Fracture-Facetten liegen schräg, die Achsprojektion streckte das Innenmaterial zu Streifen.
 		// Jetzt eigene Flächenkoordinaten aus der Facettennormale: v läuft entlang der Holzfaser (senkrechte Bretter: Y,

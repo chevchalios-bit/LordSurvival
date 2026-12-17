@@ -16,6 +16,7 @@ public static class AudioBuses
     {
         ("Hall_Aussen_Wald",  0.55f, 0.70f, 0.10f, 30f),
         ("Hall_Aussen_Stadt", 0.60f, 0.35f, 0.14f, 45f),
+        ("Hall_Aussen_Offen", 0.82f, 0.55f, 0.07f, 70f),   // freies Feld/Ödland/Gebirge: lange, dünne Rückwürfe (Sound-Designer 15.12.)
         ("Hall_Raum_Klein",   0.25f, 0.55f, 0.16f,  8f),
         ("Hall_Raum_Gross",   0.65f, 0.40f, 0.22f, 25f),
         ("Hall_Keller_Hoehle",0.85f, 0.30f, 0.30f, 20f),
