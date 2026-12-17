@@ -73,6 +73,12 @@ def bewegung(ob, block_id):
         return "schub", mitte, Vector((0.42 if n.endswith("_1") else -0.0, 0, 0)), 0.6
     if n.startswith("tuer_") and any(k in block_id for k in KLAPPE_UNTEN):   # Backofen: um die Unterkante nach vorn, 88 Grad
         return "dreh", Vector((mitte.x, hi.y, lo.z)), ("X", math.radians(88)), 0.7
+    if n.startswith("tuer_") and "karton" in block_id and d.z < 0.25 * max(d.x, d.y):   # Kartonklappe: an der Aussenkante, nach aussen umlegen
+        if abs(mitte.x) >= abs(mitte.y):
+            s = 1 if mitte.x > 0 else -1
+            return "dreh", Vector((hi.x if s > 0 else lo.x, mitte.y, hi.z)), ("Y", math.radians(200 * s)), 0.6
+        s = 1 if mitte.y > 0 else -1
+        return "dreh", Vector((mitte.x, hi.y if s > 0 else lo.y, hi.z)), ("X", math.radians(-200 * s)), 0.6
     if d.z < 0.25 * max(d.x, d.y):   # liegende Klappe: hinten anschlagen, hochklappen
         return "dreh", Vector((mitte.x, hi.y, hi.z)), ("X", math.radians(-95)), 0.8
     # stehende Tuer: Griff = am weitesten vorstehende Geometrie (kleinstes y)

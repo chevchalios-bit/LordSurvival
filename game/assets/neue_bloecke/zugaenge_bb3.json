@@ -12319,8 +12319,8 @@
   "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
    "masse_m": [
-    0.969,
-    0.606,
+    0.931,
+    0.918,
     0.166
    ],
    "zustand": "abgehaengt",
@@ -12349,7 +12349,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
    "masse_m": [
     0.981,
-    0.454,
+    0.44,
     0.169
    ],
    "zustand": "zerbrochen",
@@ -12406,7 +12406,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_beschaedigt.glb",
    "masse_m": [
     0.981,
-    0.471,
+    0.423,
     0.167
    ],
    "zustand": "beschaedigt",
@@ -13133,7 +13133,7 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert.glb",
    "masse_m": [
-    0.977,
+    0.988,
     1.744,
     0.916
    ],
@@ -14168,6 +14168,226 @@
     "reichweite_m": 9,
     "hoehe_rel": 0.1
    }
+  },
+  "ls_block_leitkegel_50_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_50_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.3,
+    0.506,
+    0.3
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_50_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_50_1x1.glb",
+   "masse_m": [
+    0.3,
+    0.506,
+    0.3
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_50_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_50_1x1_verwittert.glb",
+   "masse_m": [
+    0.3,
+    0.506,
+    0.3
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_50_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_50_1x1_zerstoert.glb",
+   "masse_m": [
+    0.3,
+    0.487,
+    0.325
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_75_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_75_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.4,
+    0.756,
+    0.4
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_75_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_75_1x1.glb",
+   "masse_m": [
+    0.4,
+    0.756,
+    0.4
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_75_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_75_1x1_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.756,
+    0.4
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_75_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_75_1x1_zerstoert.glb",
+   "masse_m": [
+    0.426,
+    0.69,
+    0.4
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_geflickt_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_geflickt_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.38,
+    0.706,
+    0.38
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_geflickt_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_geflickt_1x1.glb",
+   "masse_m": [
+    0.38,
+    0.706,
+    0.38
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_geflickt_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_geflickt_1x1_verwittert.glb",
+   "masse_m": [
+    0.38,
+    0.706,
+    0.38
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_geflickt_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_geflickt_1x1_zerstoert.glb",
+   "masse_m": [
+    0.406,
+    0.644,
+    0.38
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_stapel_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.4,
+    0.896,
+    0.4
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_stapel_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1.glb",
+   "masse_m": [
+    0.4,
+    0.896,
+    0.4
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_stapel_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.896,
+    0.4
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitkegel_stapel_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_zerstoert.glb",
+   "masse_m": [
+    0.403,
+    0.86,
+    0.434
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitbake_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.4,
+    1.7,
+    0.4
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitbake_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2.glb",
+   "masse_m": [
+    0.4,
+    1.7,
+    0.4
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitbake_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_verwittert.glb",
+   "masse_m": [
+    0.4,
+    1.7,
+    0.4
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_leitbake_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_zerstoert.glb",
+   "masse_m": [
+    0.555,
+    1.568,
+    0.4
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
   }
  }
 }

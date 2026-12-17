@@ -13,6 +13,9 @@ import struct
 # (Schluessel, Funktion, Slots, Beutegruppe) - erster Treffer gilt, Reihenfolge spezifisch -> allgemein.
 REGELN = [
     ("spind", "container", 12, "spind"),                    # P53 Spinde (Tuer = tuer_n)
+    ("karton_stapel", "container", 10, "lager_karton"),     # P57 Kartons (Klappen = tuer_1..4)
+    ("karton", "container", 6, "lager_karton"),
+    ("leitkegel", "statisch", 0, None), ("leitbake", "statisch", 0, None),
     ("werkstattschrank", "container", 24, "werkstatt_lager"),
     ("blechschrank", "container", 10, "werkstatt_lager"),
     ("stahlkiste", "container", 16, "werkstatt_lager"),

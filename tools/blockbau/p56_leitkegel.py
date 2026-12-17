@@ -84,12 +84,12 @@ def bake_mat(name):
     return m
 
 
-def kegel_bauen(B, r, H, fb, nm, z=0.0, manschetten=2, flicken=False):
+def kegel_bauen(B, r, H, fb, nm, z=0.0, manschetten=2, flicken=False, dr=0.0):
     pvc, weiss, gummi, tape = r["pvc"], r["weiss"], r["gummi"], r["tape"]
     # Gummifuss: quadratische Platte mit Wulst
     B.box(gummi, -fb / 2, fb / 2, -fb / 2, fb / 2, z, z + 0.025, fase=0.012)
-    rf = fb * 0.36; kegelstumpf(B, gummi, rf + 0.02, rf, z + 0.025, z + 0.045)
-    ru, ro = rf - 0.004, 0.022
+    rf = fb * 0.36 + dr; kegelstumpf(B, gummi, rf + 0.02, rf, z + 0.025, z + 0.045)
+    ru, ro = rf - 0.004, 0.022 + dr
     kegelstumpf(B, pvc, ru, ro, z + 0.045, z + H)
     kegelstumpf(B, pvc, ro, ro * 0.8, z + H, z + H + 0.006)                         # Spitze abgerundet
     def rad(zz): return ru + (ro - ru) * (zz - z - 0.045) / (H - 0.045)
@@ -106,10 +106,49 @@ def kegel_bauen(B, r, H, fb, nm, z=0.0, manschetten=2, flicken=False):
             kegelstumpf(B, tape, rad(za) + 0.0035, rad(za + 0.05) + 0.0035, za, za + 0.05, a0, a0 + 1.1, dicke=0.001)
 
 
-def leitkegel(name, H, fb, nman, art, seed):
+def zerstoeren(B, art, H, fb, Ht, W, D):
+    """Bauschaden (Quelle fuer _zerstoert, Pruefstelle 17.12.): Kegel plattgefahren, Spitze ab, umgekippt liegend in der Zelle;
+    Stapel: oberster Kegel liegt daneben; Bake: Brett gebrochen und schief, Fuss verrutscht."""
+    from mathutils import Matrix
+    def zmax(o): return max(v.co.z for v in o.data.vertices)
+    def zmin(o): return min(v.co.z for v in o.data.vertices)
+    if art == "bake":
+        brett = [o for o in B.obs if zmax(o) > 0.2]
+        for o in brett:   # Brett oberhalb 0,75 m abgebrochen, Rest schief im Fuss
+            bm = bmesh.new(); bm.from_mesh(o.data)
+            weg = [v for v in bm.verts if v.co.z > 0.80 and v.co.x > -0.02]
+            for v in weg: v.co.z = 0.80 - 0.10 * (v.co.x + 0.02)   # gezackte Bruchkante
+            bm.to_mesh(o.data); bm.free()
+            o.data.transform(Matrix.Translation((0, 0, 0.12)) @ Matrix.Rotation(math.radians(-13), 4, "Y") @ Matrix.Translation((0, 0, -0.12)))
+        for o in B.obs: o.data.transform(Matrix.Translation((0.05, 0.04, 0)))
+        return max(zmax(o) for o in B.obs), W, D
+    teile = [o for o in B.obs if zmin(o) > 0.02 and not (art == "stapel" and zmin(o) < 0.20 + 0.04)]
+    if art == "stapel": teile = [o for o in B.obs if zmin(o) >= 0.20 + 0.025]
+    for o in list(teile):
+        if zmin(o) > (0.20 if art == "stapel" else 0.0) + H * 0.80:   # Spitze abgerissen
+            B.obs.remove(o); bpy.data.objects.remove(o); teile.remove(o)
+    for o in teile:   # plattgefahren (Reifenspur): in y gestaucht, mittig eingeknickt; umgekippt liegend auf der Seite
+        for v in o.data.vertices:
+            v.co.y *= 0.55; v.co.z -= 0.0
+        o.data.transform(Matrix.Translation((0.0, 0.0, 0.0)))
+    z_unten = min(zmin(o) for o in teile)
+    m = Matrix.Translation((-0.08 if art != "stapel" else 0.05, 0.10 if art != "stapel" else -0.31, 0.0)) @ Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Translation((0, 0, -z_unten))
+    for o in teile: o.data.transform(m)
+    lo = min(min(v.co.x for v in o.data.vertices) for o in teile); hi = max(max(v.co.x for v in o.data.vertices) for o in teile)
+    dz = -min(zmin(o) for o in teile) + 0.0
+    sx = 0.0
+    if hi > 0.48: sx = 0.48 - hi
+    if lo + sx < -0.48: sx = -0.48 - lo
+    for o in teile: o.data.transform(Matrix.Translation((sx, 0, dz)))
+    vs = [v.co for o in B.obs for v in o.data.vertices]
+    W2 = max(v.x for v in vs) - min(v.x for v in vs); D2 = max(v.y for v in vs) - min(v.y for v in vs)
+    return max(v.z for v in vs), W2, D2
+
+
+def leitkegel(name, H, fb, nman, art, seed, schaden=False):
     WB.reset(); B = WB.Bau(name); rnd = random.Random(seed)
-    bleich = 0.80 if art == "geflickt" else 1.0
-    r = {"pvc": WB.mat_einfach("pvc_leitkegel_orange" + ("_bleich" if bleich < 1 else ""), (0.70 * bleich, 0.085 * bleich + 0.02 * (1 - bleich), 0.012 + 0.01 * (1 - bleich)), 0.55, 0.0),
+    bleich = 0.80 if art == "geflickt" else 1.0   # PVC-Ton nach Foto 17.12. gemessen sRGB ~(207-215, 50-70, 30)
+    r = {"pvc": WB.mat_einfach("pvc_leitkegel_orange" + ("_bleich" if bleich < 1 else ""), (0.72 * bleich + 0.10 * (1 - bleich), 0.068 * bleich + 0.06 * (1 - bleich), 0.013 + 0.03 * (1 - bleich)), 0.55, 0.0),
          "weiss": WB.mat_einfach("folie_reflex_weiss", (0.62, 0.62, 0.60), 0.35, 0.0),
          "gummi": WB.mat_einfach("gummi_recycling_schwarz", (0.011, 0.011, 0.010), 0.85, 0.0),
          "tape": WB.mat_einfach("gewebeband_grau", (0.22, 0.22, 0.21), 0.7, 0.0)}
@@ -118,23 +157,21 @@ def leitkegel(name, H, fb, nman, art, seed):
         gummi = r["gummi"]; stahl = WB.mat_einfach("stahl_verzinkt_beschlag", (0.48, 0.49, 0.50), 0.4, 1.0)
         B.box(gummi, -F / 2, F / 2, -T / 2, T / 2, 0.0, 0.06, fase=0.015)                                # Fussplatte
         B.box(gummi, -0.05, 0.05, -0.05, 0.05, 0.06, 0.11, fase=0.01)
-        B.rohr(stahl, (0, 0, 0.08), (0, 0, 1.70), s=0.034)
-        tm = bake_mat(name[9:]); o = B.box(tm, -0.125, 0.125, -0.024, -0.017, 0.62, 0.62 + Hb, fase=0.0); K.flaeche_uv(o, 0, 2)
-        o2 = B.box(tm, -0.125, 0.125, 0.017, 0.024, 0.62, 0.62 + Hb, fase=0.0); K.flaeche_uv(o2, 0, 2)
+        z0 = 0.07; Hb = 1.0
+        tm = bake_mat(name[9:]); o = B.box(tm, -0.125, 0.125, -0.026, -0.0255, z0 + 0.04, z0 + Hb, fase=0.0); K.flaeche_uv(o, 0, 2)
+        o2 = B.box(tm, -0.125, 0.125, 0.0255, 0.026, z0 + 0.04, z0 + Hb, fase=0.0); K.flaeche_uv(o2, 0, 2)
         tr = WB.mat_einfach("kunststoff_bake_rahmen", (0.55, 0.53, 0.50), 0.5, 0.0)
-        for (a, b, c, d) in ((-0.135, -0.125, 0.62, 0.62 + Hb), (0.125, 0.135, 0.62, 0.62 + Hb), (-0.135, 0.135, 0.61, 0.62), (-0.135, 0.135, 0.62 + Hb, 0.63 + Hb)):
-            B.box(tr, a, b, -0.024, 0.024, c, d, fase=0.002)
-        B.box(tr, -0.125, 0.125, -0.017, 0.017, 0.62, 0.62 + Hb, fase=0.0)
-        for zz in (0.70, 1.52):   # Schellen
-            B.box(stahl, -0.03, 0.03, 0.024, 0.05, zz, zz + 0.03, fase=0.003)
-        Ht, W, D = 1.73, F, T
+        B.box(tr, -0.13, 0.13, -0.025, 0.025, z0, z0 + Hb + 0.01, fase=0.008)                       # Hohlkammer-Brett 5 cm
+        B.box(gummi, -0.15, 0.15, -0.06, 0.06, 0.06, 0.14, fase=0.01)                               # Steckaufnahme im Fuss
+        Ht, W, D = z0 + Hb + 0.01, F, T
     elif art == "stapel":
-        for k in range(3):
-            kegel_bauen(B, r, H, fb, name, z=k * 0.07, manschetten=nman)
-        Ht, W, D = H + 0.14 + 0.006, fb, fb
+        for k in range(3):   # unten groesser: Fussplatten und Kegelkragen stufen sich sichtbar ab (Pruefstelle 17.12.)
+            kegel_bauen(B, r, H, fb, name, z=k * 0.10, manschetten=nman, dr=0.008 * (2 - k))
+        Ht, W, D = H + 0.20 + 0.006, fb, fb
     else:
         kegel_bauen(B, r, H, fb, name, manschetten=nman, flicken=(art == "geflickt"))
         Ht, W, D = H + 0.006, fb, fb
+    if schaden: Ht, W, D = zerstoeren(B, art, H, fb, Ht, W, D)
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     for o in B.obs: o.parent = root
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
@@ -154,4 +191,5 @@ if __name__ == "__main__":
     for i, v in enumerate(VARIANTEN):
         if opt.get("nur") and opt["nur"] != v[0]: continue
         erg.update(leitkegel(*v, seed=560 + i))
+        leitkegel(v[0] + "_bauschaden", *v[1:], seed=560 + i, schaden=True)   # Quelle fuer _zerstoert, nicht selbst registriert
     json.dump(erg, open(os.path.join(WB.AUS, "leitkegel_ergebnis.json"), "w"), indent=1)
