@@ -12791,8 +12791,8 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_beschaedigt.glb",
    "masse_m": [
     1.0,
-    0.838,
-    0.758
+    0.831,
+    0.72
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -12840,8 +12840,8 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    0.878,
-    0.861
+    0.842,
+    0.76
    ],
    "zustand": "zerstoert",
    "funktion": "station",
