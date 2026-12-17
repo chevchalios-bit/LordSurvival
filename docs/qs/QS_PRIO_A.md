@@ -550,3 +550,20 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/wand
 - Sockel und Abschluss: feuchter Rand, Erdspritzer und Kruste am Fuss (in der Textur, eigene Rechnung).
 - Geändert sind nur die Sockel-GLBs; Ende und Giebel rechts teilen den Atlas und wurden mitgeschrieben (gleiche Geometrie). `vorab_pruefung.py`: 0 Fehler, 30 Hinweise (vorher 29, neu: eine Texeldichte 197).
 - Offen: Der Abschluss sitzt am Sockelblock; `voll` direkt auf dem Boden (ohne Sockelblock) hat weiter keine Schwelle. Spritzer reichen nicht auf Bretter/Blech darüber. Nichts in Godot geprüft.
+
+## Massivtreppe Beton: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `tools/blockbau/p53_treppe_muster.py` (+ `_tafel.py`), GLBs `bilder_prio_a/treppe_muster_glb/`, Bild `bilder_prio_a/treppe_muster.jpg` (Blender, **kein Spielbild**).
+- Mass: 1 Block hoch auf 1 Block Länge (MASSSTAB), **5 Stufen 20/20** je Block (Regel 3 bis 6; Schrittmass 60 cm).
+- Formen: `ls_block_treppe_massiv_beton_1x1` (schräge Untersicht wie die cc_zero-Vorlage, nur Form), `_sockel` (bis zum Boden massiv, für den untersten Block), `_kante` (mit Rutschkante). Je heil, verwittert, beschädigt.
+- Gebraucht: Kantenfase in der Gehspur grösser, blanke Kante, Schmutz in den Ecken; verwittert: Moos, Splitt, Risse; beschädigt: ausgebrochene Stufenkanten mit hellem Bruch und rostigem Stab.
+- Kollision: 5 Stufenkästen. Texturen: Poly Haven concrete_wall_006 (CC0), Rest selbst gerechnet.
+- Dreiecke: heil 771 (Rutschkante 1191), beschädigt 2295 bis 2715. Richtwert 500 aus dem Vorschlag nicht erreicht. `vorab_pruefung.py`: 0 Fehler, 3 Hinweise (Zustände).
+- Offen: An jedem Blockstoss der freien Untersicht bleibt eine kleine Stufe (20 cm flach, damit nichts aus der Zelle ragt). Keine Wange, kein Geländer. Ob der unterste Block immer die Sockelform bekommt, müsste der Generator regeln. Abgrenzung zu `trf_2_*` offen. Nichts in Godot geprüft.
+
+## Vorbereitung Varianten: Sturz und Massivtreppe (17.12.) – nur Plan, nichts gebaut
+
+Erst nach Spielbild-Note des Musters; je Familie 4 bis 5 Varianten und 3 Zustände.
+- **Sturz Klinker:** v2 überbrannte Steine in der Mitte, v3 Fugen ausgewaschen, v4 ein ersetzter heller Stein, v5 Moos auf der Oberkante. Parameter: Saat in `klinker_atlas`/`stein` um `var` erweitern. Auflagerblöcke je Variante nicht nötig.
+- **Sturz Beton/Stahlbeton:** v2 Kantenabbruch an anderer Stelle, v3 Anfahrschaden unten, v4 alter Anstrichrest, v5 Flickmörtel (`ausbrueche`/`beton_bild` mit `var`).
+- **Treppe:** v2 andere Bruchlagen, v3 Laub in den Ecken, v4 Feuchte mit Moos, v5 Reste eines Farbstreifens auf der Kante. Vorher klären: Material Stahlbeton/Stein und Dreieckszahl.
