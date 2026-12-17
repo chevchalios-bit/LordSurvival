@@ -68,35 +68,32 @@ def geometrie(g):
     uv = np.stack([U_[:, 0], 1.0 - U_[:, 1]], 1)
     return p2.astype(np.float32), n2.astype(np.float32), uv.astype(np.float32)
 
-def rad_mesh(seg=32):
-    """Reifen + Felge, Achse = X, Mitte im Ursprung (Meter)."""
-    P, N, UV, I = [], [], [], []
-    def ring(r, x):  # Punkte eines Kreises
-        return [(x, r*math.cos(2*math.pi*i/seg), r*math.sin(2*math.pi*i/seg)) for i in range(seg+1)]
-    def band(a, b, na, nb, mat):
+def rad_mesh(seg=40):
+    """Reifen + Felge als Drehkörper (Profil um die X-Achse), Mitte im Ursprung (Meter). Geschlossen, Reifen mit Flanke/Schulter/Lauffläche, Felge als Schüssel."""
+    R, h = RADIUS, BREITE/2
+    # Profil (x, r) von der Nabe außen über die Lauffläche zur Nabe innen: Felge (Material 1) und Reifen (Material 0)
+    felge_au = [(0.50*h, 0.0), (0.50*h, 0.40*R), (0.70*h, 0.55*R), (0.92*h, 0.60*R)]
+    reifen = [(0.92*h, 0.60*R), (0.97*h, 0.66*R), (h, 0.78*R), (0.97*h, 0.90*R), (0.82*h, 0.985*R), (0.60*h, R), (-0.60*h, R), (-0.82*h, 0.985*R), (-0.97*h, 0.90*R), (-h, 0.78*R), (-0.97*h, 0.66*R), (-0.92*h, 0.60*R)]
+    felge_in = [(-0.92*h, 0.60*R), (-0.70*h, 0.55*R), (-0.50*h, 0.40*R), (-0.50*h, 0.0)]
+    P, N, UV = [], [], []; I = [[], []]
+    def drehen(prof, mat):
+        k = len(prof)
+        # Normale je Profilpunkt aus der Tangente (nach außen)
+        nr = []
+        for a in range(k):
+            p0, p1 = prof[max(a-1, 0)], prof[min(a+1, k-1)]
+            tx, tr = p1[0]-p0[0], p1[1]-p0[1]; l = math.hypot(tx, tr) or 1
+            nr.append((tr/l, -tx/l))   # (x-Anteil, r-Anteil)
         base = len(P)
         for i in range(seg+1):
-            P.extend([a[i], b[i]]); N.extend([na(a[i]), nb(b[i])]); UV.extend([(i/seg, 0), (i/seg, 1)])
+            w = 2*math.pi*i/seg; c, sn = math.cos(w), math.sin(w)
+            for a, (x, r) in enumerate(prof):
+                P.append((x, r*c, r*sn)); nx, nrr = nr[a]; N.append((nx, nrr*c, nrr*sn)); UV.append((i/seg, a/(k-1)))
         for i in range(seg):
-            q = base + 2*i
-            I[mat].extend([q, q+2, q+1, q+1, q+2, q+3])
-    I.extend([[], []])
-    h = BREITE/2; rr = RADIUS*0.62; rf = RADIUS*0.8
-    # Reifen (Material 0): Lauffläche + beide Flanken
-    def nrm(p): l = math.hypot(p[1], p[2]) or 1; return (0, p[1]/l, p[2]/l)
-    band(ring(RADIUS, -h*0.8), ring(RADIUS, h*0.8), nrm, nrm, 0)
-    band(ring(RADIUS, h*0.8), ring(RADIUS*0.9, h), nrm, lambda p: (1, 0, 0), 0)
-    band(ring(RADIUS*0.9, h), ring(rf, h), lambda p: (1, 0, 0), lambda p: (1, 0, 0), 0)
-    band(ring(RADIUS*0.9, -h), ring(RADIUS, -h*0.8), lambda p: (-1, 0, 0), nrm, 0)
-    band(ring(rf, -h), ring(RADIUS*0.9, -h), lambda p: (-1, 0, 0), lambda p: (-1, 0, 0), 0)
-    # Felge (Material 1): Scheibe außen, Tiefbett
-    band(ring(rf, h), ring(rr, h*0.7), lambda p: (1, 0, 0), lambda p: (1, 0, 0), 1)
-    base = len(P); P.append((h*0.7, 0, 0)); N.append((1, 0, 0)); UV.append((0.5, 0.5))
-    for i in range(seg):
-        a = ring(rr, h*0.7)
-        P.extend([a[i], a[i+1]]); N.extend([(1, 0, 0)]*2); UV.extend([(0, 0), (0, 0)])
-    for i in range(seg):
-        I[1].extend([base, base+1+2*i+1, base+1+2*i])
+            for a in range(k-1):
+                q = base + i*k + a
+                I[mat].extend([q, q+k, q+1, q+1, q+k, q+k+1])
+    drehen(felge_au, 1); drehen(reifen, 0); drehen(felge_in, 1)
     return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), [np.array(x, np.uint32) for x in I]
 
 

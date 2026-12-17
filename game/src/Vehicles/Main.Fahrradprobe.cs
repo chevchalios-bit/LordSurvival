@@ -68,10 +68,10 @@ public partial class Main
         cam.MakeCurrent();
         // Ego-Arme gehören nur zur Ich-Sicht (ohne Körpermodell schweben sie von außen gesehen)
         bool arme = _riderArms != null && _riderArms.Visible; if (arme) _riderArms.Visible = false;
-        // Alles an der Ich-Kamera (Waffen-/Handmodell, Rohr) gehört nur zur Ich-Sicht
-        var ich = new List<Node3D>(); foreach (var c in _player.Cam.GetChildren()) if (c is Node3D n3 && n3.Visible) { ich.Add(n3); n3.Visible = false; }
+        // Alles an der Ich-Kamera (Arme, Waffen-/Handmodell) gehört nur zur Ich-Sicht; Arme setzen ihre Sichtbarkeit selbst jedes Bild neu → ganze Kamera ausblenden
+        bool camSicht = _player.Cam.Visible; _player.Cam.Visible = false;
         await FpShot(name);
-        foreach (var n3 in ich) if (IsInstanceValid(n3)) n3.Visible = true;
+        _player.Cam.Visible = camSicht;
         if (arme) _riderArms.Visible = true;
         cam.QueueFree();
         _player.Cam.MakeCurrent();
