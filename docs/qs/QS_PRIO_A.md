@@ -679,3 +679,15 @@ Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. `p46_fenster_
 - `_beschaedigt`: wie verwittert, dazu Sprünge in jeder Scheibe (bei 2x2 je zwei Einschläge), Außenbank rechts 5 cm hochgehebelt, Fensterbrett innen links abgesackt. Alles innerhalb der Zellenbreite; Überstand nach außen wie bei heil (Sohlbank 5 cm).
 - 1162 bis 4096 Dreiecke. `vorab_pruefung.py` (Fenster-Ordner): 0 Fehler, 106 Hinweise (58 schwenkraum_m, 36 Sohlbank-Überstand, 11 Zustände, 1 Texturquellen-Protokoll).
 - Offen: nichts in Godot geprüft. Die Spielzustände heißen bisher `verschmutzt` / `gesprungen`; ob diese Namen statt `verwittert` / `beschaedigt` gelten sollen, ist vor dem Ausrollen zu entscheiden. Die Flügel bleiben auch beschädigt beweglich (das Spiel-`gesprungen` ist heute starr). Die Sprünge wirken hell und gezeichnet. Das Fensterbrett innen ist in der Vorschau nicht zu sehen.
+
+## Fensterfarben per Materialtausch: TEST (17.12., Master v19 Kap. 04d/13d)
+
+Nur Test, **nicht im Spielindex, nicht ausgerollt**, am Lader nichts geändert. `tools/blockbau/p59_fenster_farbtausch_test.py`; GLBs `bilder_prio_a/fenster_farbtausch_glb/` (PVC einflügelig 1x1: weiß, braun, anthrazit), Bild `bilder_prio_a/fenster_farbtausch.jpg` (Blender, **kein Spielbild**, Dämpfung 0,74 nachgestellt). Getauscht sieht dort praktisch gleich aus wie bisher gebacken.
+
+Weg: Profil als eigenes Material außerhalb des Atlas (liegend und stehend zusammen), Farbe = `baseColorFactor` im glTF. Alle drei GLBs verweisen auf dieselben 15 Texturen; je Farbe wird nur der JSON-Teil geändert, nichts neu gebacken.
+
+Spiel-Lader (nur im Code gelesen, nicht in Godot gelaufen):
+- **Farbe je GLB** sollte ohne Änderung gehen: `WandsetStein.PvcProfil` dupliziert das Material und multipliziert dessen `AlbedoColor` mit 0,74, der Faktor bleibt also erhalten. **Bedingung:** je Farbe ein eigener Materialname (`ls_pvcprofil_..._braun`), denn der Zwischenspeicher `_profil` geht nach Namen; sonst gewinnt die zuerst geladene Farbe.
+- **Ein echter Tausch beim Setzen** (eine GLB, Farbe per ID) geht heute **nicht**: `DekoModelle` liest aus `neue_bloecke.json` nur `pfad` und `masse_m`, `Anwenden` kennt keine Farbe. Nötig wären ein Feld `farbe` je ID, die Weitergabe in `Place`/`PlaceId` und eine Funktion, die das Profilmaterial mit `AlbedoColor` dupliziert (Zwischenspeicher nach Name und Farbe). Nur nach Rücksprache.
+
+Grenzen: Der Faktor kann nur abdunkeln (Grundtextur = hellste Farbe) und färbt Schmutz im Profil mit. Beim Holzfenster ist auch der Kitt farbig und müsste ebenso aus dem Atlas. Das eigene Material kostet je Knoten eine Fläche mehr (hier 6 auf 8); dafür 83 statt 369 KB je GLB, die Texturen (etwa 0,3 MB) liegen einmal in `tex/`.

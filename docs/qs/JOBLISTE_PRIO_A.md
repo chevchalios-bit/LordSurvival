@@ -8,7 +8,7 @@ Spielbild eine Note hat. Ziel je Familie: 4 bis 5 Varianten, mindestens 3 Zustä
 - **Alle Varianten werden gebaut**, je Familie aber erst, wenn ihr Muster nach **Spielbild** mindestens **8,5** hat.
 - Reihenfolge: bestandene Muster zuerst; darin **Fenster vor Stahlbeton**.
 - **Farbvarianten über gemeinsame Texturen / Materialtausch**, nicht als eigene eingebettete Texturen je GLB. Die Mengen unten
-  zählen Farben noch als eigene GLB (Obergrenze); ob der Lader den Materialtausch kann, ist vor dem Ausrollen zu klären.
+  zählen Farben noch als eigene GLB (Obergrenze); Test dazu in `QS_PRIO_A.md` ("Fensterfarben per Materialtausch"): Farbe je GLB über `baseColorFactor` mit gemeinsamen Texturen sollte ohne Lader-Änderung gehen (in Godot ungeprüft), ein Tausch beim Setzen geht nicht.
 - **Noch nichts ausgerollt.**
 
 Die Zahlen beschreiben den Vollausbau. "Muster" = GLB, die heute in
