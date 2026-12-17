@@ -142558,7 +142558,7 @@
    "masse_m": [
     0.689,
     1.995,
-    0.668
+    0.669
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -142821,7 +142821,7 @@
    "masse_m": [
     1.005,
     1.995,
-    0.444
+    0.443
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -142938,7 +142938,7 @@
    "masse_m": [
     1.005,
     1.995,
-    0.429
+    0.428
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -143278,7 +143278,7 @@
    "masse_m": [
     1.001,
     1.995,
-    0.477
+    0.478
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -143327,7 +143327,7 @@
    "masse_m": [
     1.0,
     2.005,
-    0.265
+    0.266
    ],
    "unterkante_y": -0.01,
    "funktion": "statisch",
@@ -144464,6 +144464,1107 @@
     0.45
    ],
    "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen, Stacheldraht durchhaengend/gerissen"
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.563,
+    0.987,
+    0.565
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.192,
+    0.987,
+    0.135
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.187,
+    0.987,
+    0.266
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.207,
+    0.987,
+    0.135
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.217,
+    0.987,
+    0.222
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.563,
+    0.987,
+    0.565
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.655,
+    0.987,
+    0.68
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.632,
+    0.987,
+    0.565
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.613,
+    0.987,
+    0.587
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.998,
+    0.987,
+    0.995
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    0.987,
+    1.005
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    0.987,
+    0.995
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ecke_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.005,
+    0.987,
+    1.005
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.585,
+    0.98,
+    0.585
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_ende_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.16
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.273
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.157
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.989,
+    0.304
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.16
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.282
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.985,
+    0.415
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.997,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.987,
+    0.229
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.999,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_ende_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.993,
+    0.978,
+    0.45
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.136
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.133
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.263
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.132
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.994,
+    0.297
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.133
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.287
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.982,
+    0.367
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.145
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.235
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.987,
+    0.13
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_maschendraht_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_maschendraht_alt/ls_block_zaun_maschendraht_gerade_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.985,
+    0.37
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.98,
+    0.17
+   ],
+   "textur_quelle": "cc0:modular_chainlink_fence (Geflecht), fab-angeglichen:stahl_verzinkt_rostadern (Zink wie mat_verzinkt, Ton aus altem Spielbild), cc0:concrete",
+   "quellen": [
+    "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
   }
  }
 }

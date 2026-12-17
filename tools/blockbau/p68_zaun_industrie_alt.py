@@ -66,8 +66,8 @@ def wire_mat(st):
     ton = np.array(((166, 170, 172), (146, 147, 145), (128, 124, 118))[st], np.float32)
     col = ton * np.clip(lum, 0.4, 1.6) ** 0.8
     if st:
-        f = P58._rausch(rng, (14, 14), 1024)[..., None]; mk = np.clip((f - (0.62 - 0.1 * st)) * 4, 0, 1) * (0.5 + 0.2 * st)
-        col = col * (1 - mk) + np.array((86, 62, 46)) * np.clip(lum, 0.4, 1.6) * mk
+        f = P58._rausch(rng, (14, 14), 1024)[..., None]; mk = np.clip((f - (0.62 - 0.08 * st)) * 4, 0, 1) * (0.5, 0.55)[st - 1]
+        col = col * (1 - mk) + np.array((62, 46, 36)) * np.clip(lum, 0.4, 1.6) * mk          # dunkelbraun, Zinkgrau bleibt dazwischen
     wa = wa.copy(); wa[..., 1] = np.clip(wa[..., 1] + 25 * st, 0, 255); wa[..., 2] = np.clip(wa[..., 2] * (1 - 0.2 * st), 0, 255)
     al = np.asarray(Image.fromarray(al.astype(np.uint8)).filter(ImageFilter.MaxFilter(3)), np.float32)
     m = Mat("ls_zi_geflecht_%d" % st, "x", custom=(P58._png(np.dstack([col, al])), P58._jpg(wn, 92), P58._jpg(wa)), metal=1.0, rough=1.0, alpha="mask", double=True)
@@ -120,13 +120,13 @@ def geflecht(M, m, x0, x1, y0, y1, z, zust, rng, R=np.eye(3), t=np.zeros(3), sic
     if zust == "verwittert": Z -= 0.03 * np.sin(np.pi * fx) * np.sin(np.pi * fy)
     if zust in ("beschaedigt", "zerstoert") and sicht:
         st = 1.0 if zust == "beschaedigt" else 1.6; sg = -1.0
-        cx = rng.uniform(x0 + 0.25, x1 - 0.25) if x1 - x0 > 0.6 else (x0 + x1) / 2; cy = rng.uniform(0.6, 1.1)
-        Z += sg * 0.13 * st * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (0.3 * st) ** 2))
+        hs = (y1 - y0) / 1.68; cx = rng.uniform(x0 + 0.25, x1 - 0.25) if x1 - x0 > 0.6 else (x0 + x1) / 2; cy = y0 + (y1 - y0) * rng.uniform(0.33, 0.63)   # hs: 1-m-Zaun (p69) maßstäblich
+        Z += sg * 0.13 * st * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (0.3 * st * max(hs, 0.6)) ** 2))
         bx = rng.uniform(x0 + 0.15, x1 - 0.15) if x1 - x0 > 0.4 else (x0 + x1) / 2
         f_ = np.exp(-((X - bx) / 0.22) ** 2) * np.clip(1 - (Y - y0) / 0.4, 0, 1) ** 2
         Z -= sg * 0.16 * f_; Y = Y + 0.07 * f_
         if zust == "zerstoert":
-            Y = Y - 0.3 * fy ** 2 * np.sin(np.pi * fx); Z += sg * 0.1 * fy ** 2
+            Y = Y - 0.3 * hs * fy ** 2 * np.sin(np.pi * fx); Z += sg * 0.1 * fy ** 2
         xc, yc = (X[:-1, :-1] + X[1:, 1:]) / 2, (Y[:-1, :-1] + Y[1:, 1:]) / 2
         hx = rng.uniform(x0 + 0.12, x1 - 0.12) if x1 - x0 > 0.3 else (x0 + x1) / 2; hy = rng.uniform(0.15, 0.45); rad = 0.17 if zust == "beschaedigt" else 0.28
         loch = ((xc - hx) / rad) ** 2 + ((yc - hy) / (rad * 1.3)) ** 2 < 1 + 0.35 * rng.random(loch.shape)
