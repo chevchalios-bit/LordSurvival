@@ -19,7 +19,7 @@ public static class UiStyle
     public static readonly Color PanelHead = new(0.16f, 0.21f, 0.24f, 0.97f);
     public static readonly Color PanelBorder = new("435866");
     public static readonly Color SlotBg = new("27333b");
-    public static readonly Color SlotBorder = new(0.36f, 0.44f, 0.49f, 0.45f);
+    public static readonly Color SlotBorder = new("78909d");   // Bild-QS 17.12.: Slotrand mind. 3:1 zur Fläche
     public static readonly Color Well = new("1b252c");
     public static readonly Color Button = new("2e3c45");
     public static readonly Color ButtonBorder = new("51666f");

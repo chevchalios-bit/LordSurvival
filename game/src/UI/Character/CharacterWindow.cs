@@ -46,7 +46,7 @@ public interface ICharacterHost
 /// <summary>
 /// Ausrüstung im Muster Lords vom 17.12. (Layout nach seinem Referenzbild, Optik unser Schiefer-UI): schmale Mitteltafel mit
 /// Haupt- und Zweitwaffe als hohe Seitenplätze, Kopf, Maske, Brust, Gürtel, Hose, Schuhe in der Mitte, Waffen 3–5, Schnellzugriff 6–0,
-/// Magazinleiste und Wertebalken; links Rucksack und Taschen; rechts der Rucksackinhalt. Ziehen legt an, Rechtsklick nimmt ab. Taste C.
+/// Magazinleiste und Wertebalken; links Rucksack und Taschen; rechts der Rucksackinhalt. Ziehen legt an, Rechtsklick nimmt ab. Taste P.
 /// </summary>
 public partial class CharacterWindow : UiWindow
 {
@@ -72,8 +72,9 @@ public partial class CharacterWindow : UiWindow
     public CharacterWindow(IUiHost host, ICharacterHost ch) : base(host.Close)
     {
         _host = host; _ch = ch;
-        CloseKeys = new[] { Key.C, Key.Tab };
-        BuildFrame("person", "Ausrüstung", "Esc / C schließen");
+        CloseKeys = new[] { Key.P, Key.Tab };
+        BuildFrame("person", "Ausrüstung", "Esc / P schließen");
+        Body.Alignment = BoxContainer.AlignmentMode.Center;   // Bild-QS 17.12.: Inhalt mittig, nicht links angeschlagen
         _bags = new VBoxContainer { CustomMinimumSize = new Vector2(150, 0) };
         _bags.AddThemeConstantOverride("separation", 8);
         Body.AddChild(_bags);
@@ -94,8 +95,13 @@ public partial class CharacterWindow : UiWindow
     }
 
     public override void _Ready() { base._Ready(); Refresh(); }
+    // wiederverwendet: Inhalt neu lesen, auf 2 Bilder verteilt (Release-Messung 17.12.: erstes Öffnen 14,1 ms, Grenze 13,99)
+    protected override int ReopenSteps => 2;
+    protected override void OnReopenStep(int step) { if (step == 0) RefreshSlots(); else _inv.Refresh(); }
 
-    private void Refresh()
+    private void Refresh() { RefreshSlots(); _inv.Refresh(); }
+
+    private void RefreshSlots()
     {
         ClearChildren(_bags);
         _bags.AddChild(Section("Rucksack"));
@@ -136,9 +142,8 @@ public partial class CharacterWindow : UiWindow
         m.AddThemeConstantOverride("separation", 6);
         foreach (var mag in _ch.Mags)
         {
-            var s = new Slot(52) { CustomMinimumSize = new Vector2(52, 66), CanDrag = false, MouseFilter = MouseFilterEnum.Pass, CountText = mag.Id == null ? null : $"{mag.Cur}/{mag.Max}", CountColor = mag.Cur == 0 ? UiStyle.Bad : UiStyle.Bright, Ghost = UiStyle.Icon("muni") };
-            s.Set(mag.Id, 1, 0);
-            s.CountText = mag.Id == null ? null : $"{mag.Cur}/{mag.Max}";
+            var s = new Slot(52) { CustomMinimumSize = new Vector2(52, 66), CanDrag = false, MouseFilter = MouseFilterEnum.Pass, Ghost = UiStyle.Icon("magazin"), GhostScale = 0.62f };
+            if (mag.Id != null) { s.CountText = $"{mag.Cur}/{mag.Max}"; s.CountColor = mag.Cur == 0 ? UiStyle.Bad : UiStyle.Bright; s.GhostColor = new Color(0.86f, 0.92f, 0.95f, 0.95f); s.Quality = 0; s.Dim = mag.Cur == 0; }
             s.TooltipText = mag.Id == null ? "Magazinplatz frei" : $"{UiItems.Name(mag.Id)}: {mag.Cur} von {mag.Max}";
             m.AddChild(s);
         }
@@ -163,7 +168,6 @@ public partial class CharacterWindow : UiWindow
             }
             _mid.AddChild(flow);
         }
-        _inv.Refresh();
     }
 
     private static Control Section(string text, Color? c = null)

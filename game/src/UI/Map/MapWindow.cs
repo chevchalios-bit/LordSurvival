@@ -145,6 +145,7 @@ public partial class MapWindow : Control
         rv.AddChild(note);
 
         Resized += Fit;
+        Refresh();
     }
 
     private static void Restyle(Button on, Button off)
@@ -220,6 +221,12 @@ public partial class MapWindow : Control
         _tick += (float)delta;
         if (_tick < 0.1f) return;
         _tick = 0;
+        Refresh();
+    }
+
+    /// <summary>Füllt die Werte-Spalte (auch einmal beim Bau, damit sie nie leer erscheint).</summary>
+    private void Refresh()
+    {
         var w = _host.World;
         var cur = _view.Cursor;
         _vals["Zeiger"].Text = cur is { } c ? Coord(c) : "–";

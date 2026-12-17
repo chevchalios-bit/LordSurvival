@@ -34,6 +34,7 @@ public partial class UiPreview
         ("tod", () => FakeDeath()),
         ("formen", () => new ShapeMenu(new FakeShapes { Owner = this })),
         ("charakter", () => new CharacterWindow(_host, new FakeChar())),
+        ("charakter_voll", () => new CharacterWindow(_host, new FakeChar { Full = true })),   // Platzhalter-Gegenstände auf allen Plätzen (Kleidung gibt es erst mit Kapitel 06)
         ("fertigkeiten", () => new SkillsWindow(FakeSkills(true))),
         ("fertigkeiten_heute", () => new SkillsWindow(FakeSkills(false))),
     };
@@ -60,24 +61,40 @@ public partial class UiPreview
 
     private sealed class FakeChar : ICharacterHost
     {
+        public bool Full;
         public string Name => "Lord";
         public int Level => 0;
         public float XpFrac => 0;
         public string XpText => "";
-        public IReadOnlyList<EquipSlotView> Clothes { get; } = new EquipSlotView[]
+        public IReadOnlyList<EquipSlotView> Clothes => Full ? FullClothes : EmptyClothes;
+        private static readonly EquipSlotView[] FullClothes =
+        {
+            new("Kopf", "hut", "blech", 3, 0.9f), new("Maske", "brille", "stoff", 2, 0.8f), new("Brust", "weste", "stoff", 4, 0.88f), new("Gürtel", "sack", "seil", 2, 0.7f), new("Hose", "hose", "stoff", 3, 0.95f), new("Schuhe", "schuh", "brett", 2, 0.5f),
+        };
+        private static readonly EquipSlotView[] EmptyClothes = 
         {
             new("Kopf", "hut", Hint: "Kleidung kommt mit Kapitel 06"), new("Maske", "brille"), new("Brust", "weste"), new("Gürtel", "sack"), new("Hose", "hose"), new("Schuhe", "schuh"),
         };
-        public IReadOnlyList<EquipSlotView> Weapons { get; } = new EquipSlotView[]
+        public IReadOnlyList<EquipSlotView> Weapons => Full ? FullWeapons : EmptyWeapons;
+        private static readonly EquipSlotView[] FullWeapons =
         {
-            new("Hauptwaffe", "gewehr"), new("Zweitwaffe", "gewehr"), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
+            new("Hauptwaffe", "sturmgewehr", "vorschlaghammer", 4, 0.7f), new("Zweitwaffe", "flinte", "rohr", 3, 0.8f), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
+        };
+        private static readonly EquipSlotView[] EmptyWeapons = 
+        {
+            new("Hauptwaffe", "sturmgewehr"), new("Zweitwaffe", "flinte"), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
         };
         public IReadOnlyList<EquipSlotView> Quick { get; } = new EquipSlotView[]
         {
             new("Platz 6", "stern"), new("Platz 7", "tropfen", "wasser", 0, -1), new("Platz 8", "dose", "konserve"), new("Platz 9", "verband", "verband"), new("Platz 0", "stern"),
         };
         public IReadOnlyList<MagView> Mags { get; } = new MagView[] { new("munition_9x18", 8, 8), new("munition_9x18", 5, 8), new("munition_9x18", 0, 8), new(null, 0, 8) };
-        public IReadOnlyList<EquipSlotView> Bags { get; } = new EquipSlotView[]
+        public IReadOnlyList<EquipSlotView> Bags => Full ? FullBags : EmptyBags;
+        private static readonly EquipSlotView[] FullBags =
+        {
+            new("Rucksack", "rucksack", "schlafsack", 2, 0.9f), new("Weste", "weste", "stoff", 3, 0.88f), new("Gürteltasche", "sack", "seil", 3, 0.9f), new("Schulter", "sack"), new("Medizin", "verband", "verband", 2, 1f),
+        };
+        private static readonly EquipSlotView[] EmptyBags = 
         {
             new("Rucksack", "rucksack"), new("Weste", "weste"), new("Gürteltasche", "sack"), new("Schulter", "sack"), new("Medizin", "verband"),
         };

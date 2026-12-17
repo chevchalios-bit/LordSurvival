@@ -86,6 +86,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_window != null && _window == _boxWin) _boxWin.HideKeep();   // wiederverwendbar: ausblenden, nicht freigeben
         else if (_window != null && _window == _bagWin) _bagWin.HideKeep();
         else if (_window != null && _window == _shapeWin) _shapeWin.HideKeep();
+        else if (_window != null && _window == _charWin) _charWin.HideKeep();
         else _window?.QueueFree();
         _window = null;
         // Tab-Fehler 17.12.: Der Rucksack wird nur aus dem Bild geschoben (bleibt sichtbar), sein Platz behielt den Fokus. Godot
@@ -111,6 +112,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         _boxWin?.QueueFree(); _boxWin = null;
         if (_window != null && _window == _shapeWin) { _window = null; _dialogOpen = false; }
         _shapeWin?.QueueFree(); _shapeWin = null;
+        if (_window != null && _window == _charWin) { _window = null; _dialogOpen = false; }
+        _charWin?.QueueFree(); _charWin = null;
     }
 
     /// <summary>
@@ -173,6 +176,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_bagWin == null) { _bagWin = new CraftWindow(this, -1); _bagWin.WarmUp(_uiLayer); }
         // Ober-QS/Leistungsprüfer 10.12. P1: Formenmenü ebenso vorbauen und zwei Bilder fast durchsichtig zeichnen (Glyphen, Symbole, Shader)
         if (_shapeWin == null) { _shapeWin = new UI.Build.ShapeMenu(this); _shapeWin.WarmUp(_uiLayer); }
+        // Ausrüstungsfenster ebenso: ein Fenster, vorgewärmt, beim Öffnen nur neu gefüllt (PC-Release 17.12.: erstes Öffnen 22 ms)
+        if (_charWin == null) { _charWin = new UI.Character.CharacterWindow(this, new CharHost(this)); _charWin.WarmUp(_uiLayer); }
     }
 
     private void OpenMap()

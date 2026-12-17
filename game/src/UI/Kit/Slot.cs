@@ -34,6 +34,7 @@ public partial class Slot : Control
     public Color? Background;
     public Texture2D Ghost;      // Schattenbild für leere Plätze (Kopf, Maske, Schuhe …)
     public float GhostScale = 0.5f;
+    public Color GhostColor = new(0.66f, 0.76f, 0.82f, 0.78f);   // Bild-QS 17.12.: Schattenbild mind. 3:1
 
     public bool CanDrag = true;
     public Func<SlotDrag, bool> Accepts;
@@ -120,13 +121,19 @@ public partial class Slot : Control
                 }
             }
         }
-        else if (Ghost != null)
+        else
         {
-            float gs = MathF.Min(Size.X, Size.Y) * GhostScale;
-            DrawTextureRect(Ghost, new Rect2((Size.X - gs) / 2, (Size.Y - gs) / 2 - 4, gs, gs), false, new Color(0.55f, 0.67f, 0.73f, 0.22f));
+            if (Ghost != null)
+            {
+                float gs = MathF.Min(Size.X, Size.Y) * GhostScale;
+                DrawTextureRect(Ghost, new Rect2((Size.X - gs) / 2, (Size.Y - gs) / 2 - 4, gs, gs), false, GhostColor);
+            }
+            if (CountText != null)
+            {
+                DrawStringOutline(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, 3, new Color(0, 0, 0, 0.85f));
+                DrawString(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, CountColor ?? UiStyle.Ink);
+            }
         }
-        else if (CountText != null)
-            DrawString(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, CountColor ?? UiStyle.Ink);
         if (Badge != null && Id != null && UiStyle.Icon(Badge) is { } bt)
         {
             // wie im Vorbild: helles Zeichen ohne Kasten, mit dunklem Schatten
@@ -140,7 +147,7 @@ public partial class Slot : Control
             DrawString(UiStyle.CondBold, new Vector2(2, 13), Caption, HorizontalAlignment.Right, Size.X - 5, 12, CaptionColor);
         }
         else if (Caption != null)
-            DrawString(UiStyle.Body, new Vector2(3, Id == null ? (Ghost != null ? Size.Y - 6 : Size.Y / 2 + 5) : Size.Y - 3), Caption, Id == null ? HorizontalAlignment.Center : HorizontalAlignment.Left, Id == null ? Size.X - 6 : -1, 11, Id == null ? UiStyle.Faint : CaptionColor);
+            DrawString(UiStyle.Body, new Vector2(3, Id == null ? (Ghost != null ? Size.Y - 6 : Size.Y / 2 + 5) : Size.Y - 3), Caption, Id == null ? HorizontalAlignment.Center : HorizontalAlignment.Left, Id == null ? Size.X - 6 : -1, 12, Id == null ? UiStyle.Dim : CaptionColor);
         if (Progress >= 0)
         {
             DrawRect(new Rect2(2, 2, Size.X - 4, 3), new Color(0, 0, 0, 0.5f));
