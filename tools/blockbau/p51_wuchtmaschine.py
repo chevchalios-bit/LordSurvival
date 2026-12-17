@@ -48,7 +48,7 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     WB.reset(); B = WB.Bau(name)
     lack = WB.mat_lack(farbe); dunkel = WB.mat_lack("anthrazit")
     stahl = WB.mat_einfach("stahl_blank_geoelt", (0.50, 0.50, 0.52), 0.32, 1.0)
-    chrom = WB.mat_einfach("stahl_verchromt_welle", (0.36, 0.36, 0.38), 0.42, 1.0)   # dunkles, leicht mattes Chrom (Pruefstelle v5: Welle wirkte weiss gestrichelt)
+    chrom = WB.mat_einfach("stahl_verchromt_welle", (0.34, 0.34, 0.36), 0.52, 1.0)   # dunkles, leicht mattes Chrom (Pruefstelle v5: Welle wirkte weiss gestrichelt)
     gewinde = WB.mat_einfach("stahl_gewinde_dunkel", (0.22, 0.22, 0.23), 0.45, 1.0)
     gummi = WB.mat_einfach("gummi_schwarz", (0.025, 0.025, 0.025), 0.75, 0.0)
     haube_m = WB.mat_einfach("kunststoff_haube_grau", (0.20, 0.21, 0.22), 0.72, 0.0)   # matter, damit Staub/Abrieb sichtbar werden
@@ -212,10 +212,12 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     stab(B, dunkel, (x0 - 0.04, wy + 0.40, wz), (x0 - 0.075, wy + 0.12, wz + 0.30), 0.026)   # Klapparm Gelenk -> Wange
     hk = K.aufkleber_mat("haube_hinweis", "HAUBE\nSCHLIESSEN", (170, 150, 60), (25, 22, 18))   # vergilbter Warnaufkleber
     o = B.box(hk, x0 - 0.0795, x0 - 0.0785, wy + 0.18, wy + 0.27, wz + 0.16, wz + 0.21, fase=0.0); K.flaeche_uv(o, 1, 2)
-    for q in range(4):   # Abrieb-/Gummispuren als dunkle matte Flecken innen und aussen auf der Schale
-        th = 0.4 + q * 0.45 + r.uniform(-0.1, 0.1); rr = 0.405 if q % 2 else 0.392
-        o = B.box(gummi, -0.05, 0.05, -0.0006, 0.0006, -0.018, 0.018, fase=0.0)
-        o.data.transform(Matrix.Translation((x0 - 0.24 + r.uniform(-0.08, 0.08), wy + rr * math.cos(th), wz + rr * math.sin(th))) @ Matrix.Rotation(th - math.pi / 2, 4, "X"))
+    for q in range(5):   # Gummi-Schleifspuren innen in Drehrichtung: unregelmaessige Boegen aus kurzen Stuecken (Pruefstelle v7)
+        th0 = r.uniform(0.3, 1.9); n_ = r.randint(3, 9); xx = x0 - 0.24 + r.uniform(-0.11, 0.11); bb = r.uniform(0.006, 0.02)
+        for k in range(n_):
+            th = th0 + k * 0.055; rr = 0.391 - r.uniform(0, 0.0008); xx += r.uniform(-0.004, 0.004)
+            o = B.box(gummi, -bb / 2, bb / 2, -0.0005, 0.0005, -0.012, 0.012, fase=0.0)
+            o.data.transform(Matrix.Translation((xx, wy + rr * math.cos(th), wz + rr * math.sin(th))) @ Matrix.Rotation(th - math.pi / 2, 4, "X"))
     zyl(B, dunkel, (x0 - 0.24, wy + 0.40, wz), 0.014, 0.34, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
     o = B.box(dunkel, x0 - 0.10, x0 - 0.02, wy + 0.30, wy + 0.43, wz - 0.025, wz + 0.035, fase=0.008)   # Haubenhebel bis ins Gelenk (dreht mit)
     if schaden == 2:   # Haube abgerissen: liegt schraeg vor der Maschine am Boden (in der Zelle)
