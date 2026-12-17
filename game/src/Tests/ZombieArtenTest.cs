@@ -30,7 +30,7 @@ public static class ZombieArtenTest
         if (!v.Select(x => x.Id).SequenceEqual(new[] { "keine", "feral", "radiated", "charged", "infernal" })) bad.Add("Varianten");
         if (a[0].Id != "zombieBoe" || ZombieSpecies.VariantOf(0).Id != "keine") bad.Add("Index 0 muss Boe ohne Variante sein (Spielstände, alte Aufrufe)");
         ref readonly var n = ref ZombieSpecies.StatOf(0, 0);
-        if (MathF.Abs(n.Hp - 100f) > 0.01f || MathF.Abs(n.Speed - 1f) > 1e-4f || MathF.Abs(n.Damage - 1f) > 1e-4f || MathF.Abs(n.Size - 1f) > 1e-4f || MathF.Abs(n.Block - 1f) > 1e-4f) bad.Add($"Boe nicht neutral (Leben {n.Hp})");
+        if (MathF.Abs(n.Hp - 200f) > 0.01f || MathF.Abs(n.Speed - 1f) > 1e-4f || MathF.Abs(n.Damage - 1f) > 1e-4f || MathF.Abs(n.Size - 1f) > 1e-4f || MathF.Abs(n.Block - 1f) > 1e-4f) bad.Add($"Boe nicht neutral (Leben {n.Hp})");
         if (a.Select(x => x.Id).Distinct().Count() != a.Length) bad.Add("doppelte Kennung");
         // echte Vorbildwerte (entityclasses.xml): Arlene 125, Boe 200, Biker 600; Radiated Boe 900; Rüstung Soldat 50 %, Utility/Biker 20 %, Feuerwehr 50 %
         float L(string id, int var) => ZombieSpecies.StatOf((byte)Idx(id), (byte)var).Hp / ZombieSpecies.D.LifeScale;
@@ -79,9 +79,9 @@ public static class ZombieArtenTest
         int isl = sim.Spawn(20, 20, rnd, ZState.Idle, -1, long.MinValue, 0);
         int sol = Idx("zombieSoldier");
         int isd = sim.Spawn(30, 30, rnd, ZState.Idle, -1, long.MinValue, (byte)sol, 0);
-        bool stats = iw >= 0 && MathF.Abs(sim.Hp[iw] - 450f) < 1f && sim.HpMax[iw] == sim.Hp[iw] && sim.Variant[iw] == 2 && sim.Hp[isl] == 100f && sim.Variant[isl] == 0;
+        bool stats = iw >= 0 && MathF.Abs(sim.Hp[iw] - 900f) < 1f && sim.HpMax[iw] == sim.Hp[iw] && sim.Variant[iw] == 2 && sim.Hp[isl] == 200f && sim.Variant[isl] == 0;
         float hs0 = sim.Hp[isd]; sim.Damage(isd, 40f, new Godot.Vector3(30, 0, 30)); bool armor = MathF.Abs((hs0 - sim.Hp[isd]) - 20f) < 0.01f;   // Soldat 50 %
-        sim.Hp[iw] = 100f; for (int k = 0; k < 40; k++) sim.Update(0.5f, new ZombieSim.PlayerSense { Pos = new Godot.Vector3(5000, 0, 5000), Valid = false }, rnd); bool regen = sim.Hp[iw] > 100f && sim.Hp[iw] <= 450f * 0.8f;   // Radiated regeneriert
+        sim.Hp[iw] = 100f; for (int k = 0; k < 40; k++) sim.Update(0.5f, new ZombieSim.PlayerSense { Pos = new Godot.Vector3(5000, 0, 5000), Valid = false }, rnd); bool regen = sim.Hp[iw] > 100f && sim.Hp[iw] <= 900f * 0.8f;   // Radiated regeneriert
         GameRules.Set("zombie_wahrnehmung", 2);
         bool ws = GameRules.WildSense == 2f;
         GameRules.Set("wanderhorden", 0);

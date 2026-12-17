@@ -134,8 +134,8 @@ for a in arten:
     a['biom'] = {b: t[a['id']] for b, t in tbiom.items() if a['id'] in t}
 doc = {
  '_info': 'Zombie-Arten aus den Vorbild-Dateien gelesen (7 Days to Die Data/Config entityclasses, items, entitygroups; Undead Legacy Config), erzeugt von tools/zombie_arten_aus_vorbild.py. Zahlen in Vorbild-Einheiten: leben (Normal 200), tempo (MoveSpeedAggro, Normal 1,25), schaden/block (Handwaffe des Zombies, Normal 10/8), ruestung 0..1, regen_hp_s. Gewichte in Prozent der Gruppen (Ort = Tag+Nacht-Gruppe, Horde = Mittel aller Blutmond-Stufengruppen), biom = Gruppen je Biom (noch ohne Anbindung). sonder offen = Sonderangriff noch nicht gebaut, Art spawnt dann nicht. Kein Spinnenzombie (Lord). Rancher/Spitter/Chuck/Frostclaw ohne Wurf-/Spuckattacke (Lord).',
- 'massstab_leben': 0.5,
- 'massstab_hinweis': 'Spiel-Lebenspunkte = Vorbild-Leben x massstab_leben, damit der Normal-Zombie wie bisher 100 hat (Spieler 100, Waffen-Schaden im 7D-Maßstab). Entscheidung Lord/Spiel-Thread: 1,0 = echte Werte, Trefferzahl pro Zombie verdoppelt sich.',
+ 'massstab_leben': 1.0,
+ 'massstab_hinweis': 'Spiel-Lebenspunkte = Vorbild-Leben x massstab_leben, = echte Vorbildwerte (Lord 17.12.: Faktor 1,0, Boe 200).',
  'referenz': REF,
  'varianten': [
   {'id': 'keine', 'name': 'ohne Variante', 'wahrnehmung': 1.0, 'tag_wie_nacht': False},

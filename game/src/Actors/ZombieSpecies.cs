@@ -58,7 +58,7 @@ public static class ZombieSpecies
     public sealed class Ref { [JsonPropertyName("leben")] public float Hp { get; set; } = 200f; [JsonPropertyName("tempo")] public float Speed { get; set; } = 1.25f; [JsonPropertyName("schaden")] public float Damage { get; set; } = 10f; [JsonPropertyName("block")] public float Block { get; set; } = 8f; }
     public sealed class Doc
     {
-        [JsonPropertyName("massstab_leben")] public float LifeScale { get; set; } = 0.5f;
+        [JsonPropertyName("massstab_leben")] public float LifeScale { get; set; } = 1.0f;
         [JsonPropertyName("referenz")] public Ref Ref { get; set; } = new();
         [JsonPropertyName("arten")] public Art[] Arten { get; set; } = Array.Empty<Art>();
         [JsonPropertyName("varianten")] public Variant[] Varianten { get; set; } = Array.Empty<Variant>();
