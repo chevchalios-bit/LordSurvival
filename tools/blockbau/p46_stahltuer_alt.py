@@ -58,8 +58,9 @@ def zarge(M, m, zf, art):
     M.box(m["gummi"], -0.5 + ZB, 0.5 - ZB, H - ZB - 0.008, H - ZB, zf - 0.01, zf + 0.01, ch=0.0, col=False)
     for x in (-0.5 + ZB, 0.5 - ZB - 0.008): M.box(m["gummi"], x, x + 0.008, 0.02, H - ZB, zf - 0.01, zf + 0.01, ch=0.0, col=False)
     if art == "lager":           # Betonstufe vor der Tuer (in der Zelle) + Schwelle
-        M.box(m["beton"], -0.5, 0.5, 0.0, 0.16, zv, min(0.5, zv + 0.3), ch=0.012)
-        M.box(m["dreck"], -0.5 + ZB, 0.5 - ZB, 0.16, 0.1605, zv, min(0.5, zv + 0.06), ch=0.0, col=False)        # Schmutz an der Kante zur Tuer
+        # flache Stahlschwelle statt heller Betonstufe (BB1 17.12.: Stufe ragte vor, auch in der Wandoeffnung)
+        M.box(m["dunkel"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.025, zv, min(0.5, zv + 0.06), ch=0.004)
+        M.box(m["dreck"], -0.5 + ZB, 0.5 - ZB, 0.025, 0.0255, zv, min(0.5, zv + 0.05), ch=0.0, col=False)        # Schmutz/Abrieb auf der Schwelle
         M.box(m["dunkel"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.02, zh, zv, ch=0.003)
     else:
         M.box(m["stahl"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.012, zh, zv, ch=0.002)
@@ -111,7 +112,8 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
     d = scharf[..., 0] - scharf[..., 2]
     d = np.asarray(Image.fromarray(np.clip(d * 3 + 128, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32)
     zack = np.asarray(Image.fromarray((rng.random((H // 12, W // 12)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
-    rm = np.clip((d - 128 - 3 * 10 + 60 * (zack - 0.5)) / 8, 0, 1)                    # scharfe, gezackte Rostflecken (Original-Lage)
+    hz = 55 if zust == "heil" else 0                                                  # heil: nur kleine Restflecken (BB1 17.12. "grosse orange Flecken schon heil")
+    rm = np.clip((d - 128 - 3 * 10 - hz + 60 * (zack - 0.5)) / 8, 0, 1)               # scharfe, gezackte Rostflecken (Original-Lage)
     rost = np.asarray(Image.open(os.path.join(PH.ROOT, "rusty_metal_02_diff_2k.jpg")).convert("RGB").crop((0, 0, 1024, 1024)).resize((W, W)), np.float32)
     rost = np.concatenate([rost, rost[::-1]], 0)[:H]
     rl = rost.mean(2, keepdims=True); rl = rl / max(float(rl.mean()), 1)
@@ -159,6 +161,21 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
 
 
 H_ = 2.0
+
+
+def knick(B, bw, tief, rng):
+    """Verformt alle Netze des Blatts: freie untere Ecke (Schlossseite) eingedrueckt, Knickfalte schraeg nach oben; Normalen grob mitgedreht."""
+    kx, ky = bw * rng.uniform(0.55, 0.7), rng.uniform(0.7, 1.0)
+    for d in B.prims.values():
+        P = np.array(d["P"], np.float64)
+        if not len(P): continue
+        u = np.clip((P[:, 0] - kx) / (bw - kx + 1e-6), 0, 1); v = np.clip(1 - P[:, 1] / ky, 0, 1)
+        f = (u * v) ** 1.3; f = f + 0.25 * np.exp(-(((P[:, 0] - kx) * 0.7 + (P[:, 1] - ky * 0.6) * 0.7) / 0.05) ** 2) * (P[:, 1] < ky)
+        dz = -tief * f
+        g = -tief * 1.3 * (u * v) ** 0.3 / max(bw - kx, 0.1)          # Neigung fuer die Normalen
+        P[:, 2] += dz; d["P"] = [tuple(p) for p in P]
+        N = np.array(d["N"], np.float64); N[:, 0] -= g * np.abs(N[:, 2]) * 0.5; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
+        d["N"] = [tuple(n) for n in N]
 
 
 def blatt(m, art, zust, rng):
@@ -209,10 +226,8 @@ def blatt(m, art, zust, rng):
             B.tube(m["gummi"], (bw - 0.089, 1.0, sz * (zf_ + 0.006)), (bw - 0.089, 1.0, sz * (zf_ + 0.008)), 0.007, segs=8, col=False)   # Schliesszylinder
     for y in (0.25, H - 0.35):       # Baender
         B.tube(m["stahl"], (-0.006, y, 0.0), (-0.006, y + 0.13, 0.0), 0.014, segs=10, col=False)
-    if zust in ("beschaedigt", "zerstoert") and art == "industrie":
-        for _ in range(2 if zust == "beschaedigt" else 5):
-            cx, cy = rng.uniform(0.15, bw - 0.15), rng.uniform(0.3, 1.8); r = rng.uniform(0.04, 0.08)
-            B.tube(m["dunkel"], (cx, cy, zf_ - 0.002), (cx, cy, zf_ + 0.004), r, segs=12, col=False)
+    if zust in ("beschaedigt", "zerstoert"):     # statt runder Lochscheiben (BB1 17.12. "kuenstlich"): Blatt verbogen, freie Ecke unten eingetreten
+        knick(B, bw, 0.035 if zust == "beschaedigt" else 0.075, rng)
     B.cols.append(("box", (0.0, bw, y0, y1, -FT / 2, FT / 2)))
     return B, bw
 

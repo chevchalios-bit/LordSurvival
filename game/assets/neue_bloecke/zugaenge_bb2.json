@@ -107845,7 +107845,7 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872,
+   "schwenkraum_m": 0.874,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02",
    "raster": [
     1,
@@ -107899,7 +107899,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.261
+    0.268
    ],
    "lage": "hinten",
    "zustand": "zerstoert",
@@ -107999,7 +107999,7 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872,
+   "schwenkraum_m": 0.874,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02",
    "raster": [
     1,
@@ -108053,7 +108053,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.442
+    0.372
    ],
    "lage": "mitte",
    "zustand": "zerstoert",
@@ -108153,7 +108153,7 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872,
+   "schwenkraum_m": 0.874,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02",
    "raster": [
     1,
@@ -108207,7 +108207,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.291
+    0.279
    ],
    "lage": "vorn",
    "zustand": "zerstoert",
@@ -108241,7 +108241,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.447
+    0.207
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108286,7 +108286,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.427
+    0.187
    ],
    "lage": "hinten",
    "zustand": "heil",
@@ -108331,7 +108331,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.427
+    0.187
    ],
    "lage": "hinten",
    "zustand": "beschaedigt",
@@ -108362,7 +108362,7 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872,
+   "schwenkraum_m": 0.874,
    "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02",
    "raster": [
     1,
@@ -108376,7 +108376,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.5
+    0.396
    ],
    "lage": "hinten",
    "zustand": "heil",
@@ -108416,7 +108416,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.427
+    0.187
    ],
    "lage": "hinten",
    "zustand": "verwittert",
@@ -108461,7 +108461,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.49
+    0.323
    ],
    "lage": "hinten",
    "zustand": "zerstoert",
@@ -108500,7 +108500,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.447
+    0.207
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108545,7 +108545,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.447
+    0.207
    ],
    "lage": "mitte",
    "zustand": "beschaedigt",
@@ -108576,7 +108576,7 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872,
+   "schwenkraum_m": 0.874,
    "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02",
    "raster": [
     1,
@@ -108590,7 +108590,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.848
+    0.608
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108630,7 +108630,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.447
+    0.207
    ],
    "lage": "mitte",
    "zustand": "verwittert",
@@ -108675,7 +108675,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.699
+    0.484
    ],
    "lage": "mitte",
    "zustand": "zerstoert",
@@ -108714,7 +108714,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.848
+    0.608
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108754,7 +108754,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.247
+    0.227
    ],
    "lage": "vorn",
    "zustand": "heil",
@@ -108799,7 +108799,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.247
+    0.227
    ],
    "lage": "vorn",
    "zustand": "beschaedigt",
@@ -108830,7 +108830,7 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872,
+   "schwenkraum_m": 0.874,
    "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02",
    "raster": [
     1,
@@ -108884,7 +108884,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.247
+    0.227
    ],
    "lage": "vorn",
    "zustand": "verwittert",
@@ -108929,7 +108929,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.257
+    0.268
    ],
    "lage": "vorn",
    "zustand": "zerstoert",
