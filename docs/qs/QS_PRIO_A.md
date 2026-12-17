@@ -650,3 +650,15 @@ Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `to
 - Verwittert: schmale Abplatzung längs eines rostenden Stabs und eine kleine zweite. Beschädigt: grosser Ausbruch mit Matte aus gerippten Stäben, ein Stab gerissen und herausgebogen, zweiter kleiner Ausbruch, Körner, Haarrisse.
 - 308 -> 1396 / 3655 Dreiecke, 9 Flächen je Block. `vorab_pruefung.py`: 0 Fehler, 4 Hinweise.
 - Offen: nichts in Godot geprüft (insbesondere ob der Stahlbeton-Shader die neuen Flächen mit UV2 wie erwartet zeichnet). Die Flächenalterung fehlt in der Vorschau, die heile Wand sieht darum zu sauber aus. Bruchwände wirken gestreift und facettiert, die Rostfahnen sind blass. Keine Rückseiten- oder Kantenschäden, kein `zerstoert`.
+
+## Dachrinnen-System: Fallrohr-Bogen, Rohrschelle, Standrohr: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `tools/blockbau/p57_fallrohr_system_muster.py` (+ `p57_texturen_verweisen.py`, `p57_tafel.py`), GLBs `bilder_prio_a/rinne_muster_glb/`, Bild `bilder_prio_a/rinne_system.jpg` (Blender, **kein Spielbild**). Zink, Rohrmass und Anschlusslagen aus `p41`; 46 gleiche Texturen werden aus dem Spielordner verwiesen.
+| ID (ls_block_..._1x1, je 4 Zustände) | Inhalt | Dreiecke heil bis zerstört |
+|---|---|---|
+| fallrohr_bogen_versatz_vollwand | Etagenbogen: unten x 0,35, oben x -0,05 | 10606 bis 7762 |
+| fallrohr_bogen_seitlich_vollwand | 90-Grad-Bogen zur rechten Zellenseite | 4682 bis 2616 |
+| fallrohr_schelle_vollwand | zweiteilige Schelle mit Laschen, Stockschraube, Rosette | 6526 bis 4158 |
+| fallrohr_standrohr_vollwand | Guss-Standrohr mit Reinigungsdeckel, Übergangskappe, Betonkragen, Kies | 6578 bis 5598 |
+- `vorab_pruefung.py`: 0 Fehler, 0 Hinweise.
+- Offen: nur Vollwand-Lage (Dünnwand und Vorderzelle fehlen). Der Versatzbogen liegt mit 10606 Dreiecken über dem Richtwert 8000. Der Versatzbogen oben (x -0,05) und der seitliche Austritt haben noch keinen Gegenblock (gerades Rohr an dieser Lage, waagrechtes Rohr). Kragen und Kies sind klein und hell; Standrohr aus der Ferne fast einfarbig. Nichts in Godot geprüft.
