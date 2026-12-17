@@ -662,3 +662,11 @@ Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `to
 | fallrohr_standrohr_vollwand | Guss-Standrohr mit Reinigungsdeckel, Übergangskappe, Betonkragen, Kies | 6578 bis 5598 |
 - `vorab_pruefung.py`: 0 Fehler, 0 Hinweise.
 - Offen: nur Vollwand-Lage (Dünnwand und Vorderzelle fehlen). Der Versatzbogen liegt mit 10606 Dreiecken über dem Richtwert 8000. Der Versatzbogen oben (x -0,05) und der seitliche Austritt haben noch keinen Gegenblock (gerades Rohr an dieser Lage, waagrechtes Rohr). Kragen und Kies sind klein und hell; Standrohr aus der Ferne fast einfarbig. Nichts in Godot geprüft.
+
+## Dünne Wandsets Holz / Wellblech: Halb- und Giebelformen: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `tools/blockbau/p58_wandset_formen_muster.py` (+ `p58_tafel.py`), GLBs `bilder_prio_a/wandset_formen_glb/` (eigener Texturordner; `p47` und seine Muster unverändert), Bild `bilder_prio_a/wandset_formen.jpg` (Blender ohne Spiel-Shader, **kein Spielbild**).
+- Neu je Holz und Wellblech: `halb_oben`, `halb_links`, `halb_rechts`, `giebel_links_oben` (y >= x+0,5), `giebel_rechts_oben` (y >= 0,5-x); heil, bündig. Mit `halb_unten`, `giebel_links`, `giebel_rechts` aus `p47` sind oben/unten/links/rechts vollständig.
+- Paare zum vollen Block: halb oben+unten, halb links+rechts, `giebel_links`+`giebel_rechts_oben`, `giebel_rechts`+`giebel_links_oben`.
+- 168 bis 1252 Dreiecke. `vorab_pruefung.py`: 0 Fehler, 11 Hinweise (10 nur heil, 1 Texeldichte 158 auf einer Stirnseite).
+- Offen: Namen der oberen Giebel bitte bestätigen (benannt nach der vollen Seite). Zusammengesetzte Giebelpaare haben an der Schräge eine doppelt breite Leiste. Keine Zustände, keine Lagen. Ob `wandduenn.gdshader` die Zuschnitte richtig zeichnet, ist nicht geprüft.
