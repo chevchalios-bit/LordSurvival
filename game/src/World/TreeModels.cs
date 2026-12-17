@@ -203,6 +203,8 @@ public static class TreeModels
     private static readonly ShaderMaterial[] _rinde = new ShaderMaterial[3];
 
     /// <summary>Rindenatlas je Modell laut Fab-Materialliste (manifest.json): 01 und 03 nutzen Rinde 1, sonst Rinde 2.</summary>
+    /// <summary>Farbangleich Rinde 1 an Rinde 2 (Sättigung, Helligkeit linear); LS_AUS=birkenton = Scan unverändert.</summary>
+    public const float RindeSaett1 = 0.45f, RindeHell1 = 1.75f;
     public static int RindeVon(string name) => name is "birke_01" or "birke_03" ? 1 : 2;
 
     private static ShaderMaterial ScanMat(bool laub, int rinde)
@@ -215,6 +217,13 @@ public static class TreeModels
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(BirkenPfad + k + "_normal.webp"));
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(BirkenPfad + k + "_smra.webp"));
         if (laub) m.SetShaderParameter("normal_staerke", 0.5f);
+        else if (rinde == 1 && !LordSurvival.Env.EnvController.Aus("birkenton"))
+        {
+            // Rinde 1 (Birke 01/03) ist im Scan oliv-braun (Median linear 0,15/0,13/0,07), Rinde 2 grau-weiß (0,23/0,20/0,16):
+            // entsättigt und aufgehellt auf den Median von Rinde 2, damit beide Birken nebeneinander birkentypisch wirken (Ober-QS P2 17.12.)
+            m.SetShaderParameter("rinde_saett", RindeSaett1);
+            m.SetShaderParameter("rinde_hell", RindeHell1);
+        }
         return m;
     }
 

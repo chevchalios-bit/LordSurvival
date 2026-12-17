@@ -25,6 +25,7 @@ public static class BaumScanTest
         }
         Try("Stufe 5: alle Birken laden mit Rinde + Laub, ≤ 12.000 Dreiecke, Höhe 12–32 m", Birken);
         Try("Stufe 5: Rinde mit eigenem Shader ohne ALPHA-Ausgabe (Stamm sonst teils durchsichtig), Laub mit Alpha-Kante", RindeOhneAlpha);
+        Try("Stufe 5: Rinde 1 (Birke 01/03) auf Helligkeit/Farbe von Rinde 2 angeglichen (Median linear ±12 %), Rinde 2 unverändert", RindeAngleich);
         Try("Stufe 5: Impostor-Atlas kennt jede große Birke, Maße > 0", Impostor);
         Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz nur nah, fern = nur Impostor", Halter);
         Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
@@ -132,6 +133,36 @@ public static class BaumScanTest
         }
         var r0 = (ShaderMaterial)TreeModels.Birke(TreeModels.BirkenNamen[0])?.SurfaceGetMaterial(0);
         return (fehler.Count == 0, fehler.Count == 0 ? $"Rinde {r0?.Shader.ResourcePath}, Laub baum_scan" : string.Join("; ", fehler));
+    }
+
+    private static Vector3 Median(string pfad, float saett, float hell)
+    {
+        var img = GD.Load<Texture2D>(pfad).GetImage();
+        if (img.IsCompressed()) img.Decompress();
+        var r = new List<float>(); var g = new List<float>(); var b = new List<float>();
+        for (int y = 0; y < img.GetHeight(); y += 16)
+            for (int x = 0; x < img.GetWidth(); x += 16)
+            {
+                var c = img.GetPixel(x, y).SrgbToLinear();
+                float l = 0.2126f * c.R + 0.7152f * c.G + 0.0722f * c.B;
+                r.Add((l + (c.R - l) * saett) * hell); g.Add((l + (c.G - l) * saett) * hell); b.Add((l + (c.B - l) * saett) * hell);
+            }
+        r.Sort(); g.Sort(); b.Sort();
+        return new Vector3(r[r.Count / 2], g[g.Count / 2], b[b.Count / 2]);
+    }
+
+    private static (bool, string) RindeAngleich()
+    {
+        var m1 = (ShaderMaterial)TreeModels.Birke("birke_01")?.SurfaceGetMaterial(0);
+        var m2 = (ShaderMaterial)TreeModels.Birke("birke_02")?.SurfaceGetMaterial(0);
+        if (m1 == null || m2 == null) return (false, "Birke fehlt");
+        float s1 = m1.GetShaderParameter("rinde_saett").AsSingle(), h1 = m1.GetShaderParameter("rinde_hell").AsSingle();
+        float s2 = m2.GetShaderParameter("rinde_saett").VariantType == Variant.Type.Nil ? 1f : m2.GetShaderParameter("rinde_saett").AsSingle();
+        var a = Median("res://assets/baeume/birke/rinde1_albedo.webp", s1, h1);
+        var roh = Median("res://assets/baeume/birke/rinde1_albedo.webp", 1f, 1f);
+        var z = Median("res://assets/baeume/birke/rinde2_albedo.webp", 1f, 1f);
+        bool ok = s2 == 1f && s1 < 1f && Mathf.Abs(a.X / z.X - 1) < 0.12f && Mathf.Abs(a.Y / z.Y - 1) < 0.12f && Mathf.Abs(a.Z / z.Z - 1) < 0.12f;
+        return (ok, $"Rinde 1 roh {roh:F3} → Spiel {a:F3}, Rinde 2 {z:F3} (Sättigung {s1}, Helligkeit {h1})");
     }
 
     private static (bool, string) Impostor()
