@@ -20,7 +20,7 @@ ZUST = ("heil", "verwittert", "beschaedigt", "zerstoert")
 STUFE = {"heil": 0.25, "verwittert": 0.95, "beschaedigt": 0.95, "zerstoert": 1.0}
 FORMEN = ("voll", "halb_unten", "viertel_ul", "ecke", "ende", "sockel", "giebel_links", "giebel_rechts", "sturz")
 BEREICH = {"voll": (-0.5, 0.5, 0.0, 1.0), "halb_unten": (-0.5, 0.5, 0.0, 0.5), "viertel_ul": (-0.5, 0.0, 0.0, 0.5), "ecke": (-0.5, 0.5, 0.0, 1.0),
-           "ende": (-0.5, 0.5, 0.0, 0.945), "sockel": (-0.5, 0.5, 0.235, 1.0), "giebel_links": (-0.5, 0.5, 0.0, 1.0), "giebel_rechts": (-0.5, 0.5, 0.0, 1.0), "sturz": (-0.5, 0.5, 0.765, 1.0)}
+           "ende": (-0.5, 0.5, 0.0, 0.945), "sockel": (-0.5, 0.5, 0.29, 1.0), "giebel_links": (-0.5, 0.5, 0.0, 1.0), "giebel_rechts": (-0.5, 0.5, 0.0, 1.0), "sturz": (-0.5, 0.5, 0.765, 1.0)}
 NPF = 8; BH = 1.0 / NPF                   # Bretter je Meter
 # Texturvariante je Form (voll: eigene Bloecke _v2.._v4). Alle Varianten sind an der Blockgrenze gleich (u = 0,5), damit sie beliebig nebeneinander passen.
 TEXVAR = {"voll": 1, "sockel": 2, "halb_unten": 3, "sturz": 4, "ende": 2, "ecke": 3, "viertel_ul": 4, "giebel_links": 4, "giebel_rechts": 2}
@@ -221,6 +221,44 @@ def stahl(): return C.flach((92, 90, 88), "ls_riegel_stahl", 0.55, 0.85)
 def zink(): return C.flach((96, 104, 108), "ls_zink_kante", 0.45, 0.8)
 def schraube(): return C.flach((138, 132, 122), "ls_schraube", 0.4, 0.9)
 _BC = {}
+def spritzer(rng, a, staerke):
+    """Spritzwasser am Fuss: feuchter dunkler Rand mit unruhiger Oberkante, Erdspritzer nach oben duenner werdend, Erdkruste ganz unten."""
+    h, w = a.shape[:2]
+    Y = np.mgrid[0:h, 0:w][0].astype(np.float32) / h                   # 0 oben, 1 unten
+    kante = Y + 0.30 * (rauschen(rng, h, w, 40, h * 0.3) - 0.5) + 0.16 * (rauschen(rng, h, w, 9, 9) - 0.5)
+    nass = stufe(kante, 0.52, 0.66); a = mix(a, (44, 38, 28), nass * 0.45 * min(1.0, staerke + 0.2))
+    punkte = stufe(rauschen(rng, h, w, 3.0, 4.0), 0.70, 0.80) * stufe(Y + 0.2 * (rauschen(rng, h, w, 30, 30) - 0.5), 0.18, 0.85)
+    grob = stufe(rauschen(rng, h, w, 7.0, 9.0), 0.76, 0.84) * stufe(Y, 0.40, 0.90)
+    erde = np.clip(punkte + grob, 0, 1) * staerke
+    a = mix(a, (92, 80, 60), erde * 0.8)
+    kruste = stufe(kante + 0.10 * (rauschen(rng, h, w, 5, 5) - 0.5), 0.84, 0.92)
+    a = mix(a, (74, 62, 45), kruste * 0.9)
+    return a, np.clip(erde + kruste * 0.6, 0, 1)
+
+
+def schwelle(art, zust):
+    """Fussabschluss 1 x 0,07 m (1024 x 96 px): Holz = Schwellbalken, Blech = verzinktes Fussprofil; beides nass, mit Spritzern."""
+    key = ("schwelle", art, zust)
+    if key in _BC: return _BC[key]
+    w, h = 1024, 96; rng = np.random.default_rng(zlib.crc32(("schwelle%s%s" % (art, zust)).encode())); alt = zust != "heil"
+    if art == "holz":
+        faser = rauschen(rng, h, w, 120, 2.2); fein = rauschen(rng, h, w, 10, 2.0)
+        a = np.ones((h, w, 3), np.float32) * np.array((66, 52, 40), np.float32)
+        a *= (1 + 0.55 * (faser - 0.5) + 0.2 * (fein - 0.5) + 0.3 * (rauschen(rng, h, w, 200, 80) - 0.5))[..., None]
+        riss = stufe(rauschen(rng, h, w, 90, 1.3), 0.74 if alt else 0.80, 0.86); a = mix(a, (24, 18, 12), riss * 0.85)
+        a = mix(a, (118, 114, 104), stufe(rauschen(rng, h, w, 150, 14), 0.66, 0.9) * (0.5 if alt else 0.25))
+        hoehe = faser * 1.2 - riss * 2.5; rough = 0.8 + 0.1 * fein; metal = np.zeros((h, w))
+    else:
+        blume = rauschen(rng, h, w, 20, 20)
+        a = np.ones((h, w, 3), np.float32) * np.array((78, 86, 88), np.float32) * (1 + 0.3 * (blume - 0.5))[..., None]
+        rost = stufe(rauschen(rng, h, w, 60, 26) * 0.7 + rauschen(rng, h, w, 7, 7) * 0.3, 0.56 if alt else 0.70, 0.70 if alt else 0.82)
+        a = mix(a, (92, 52, 32), rost * 0.9)
+        hoehe = blume * 0.3 + rost; rough = 0.45 + 0.4 * rost; metal = 0.6 * (1 - rost)
+    a, erde = spritzer(rng, a, 1.0 if alt else 0.7)
+    m = mat_aus("ls_schwelle_%s_%s" % (art, zust), a, hoehe + erde * 1.5, np.clip(rough + 0.15 * erde, 0, 1), metal * (1 - erde), 0.8, np.full((h, w), AO_SOCKEL))
+    _BC[key] = m; return m
+
+
 def beton(zust):
     """Sockelbeton 1 x 0,25 m (1024 x 256 px) aus Concrete031 (CC0): Poren, zwei Ankerloecher je Meter, Spritzschmutz und Moos am Fuss."""
     if zust in _BC: return _BC[zust]
@@ -234,6 +272,8 @@ def beton(zust):
     nass = stufe(Y / h + 0.25 * (rauschen(rng, h, w, 180, 60) - 0.5), 0.55, 1.0); a = mix(a, (64, 56, 42), nass * 0.5)
     moos = nass * stufe(rauschen(rng, h, w, 90, 40), 0.58, 0.76); a = mix(a, (62, 70, 40), moos * 0.45)
     hoehe = rauschen(rng, h, w, 6, 6) * 0.8 - poren * 1.6
+    a, erde = spritzer(rng, a, 0.62 if zust == "heil" else 1.0)
+    hoehe = hoehe + erde * 1.4; nass = np.maximum(nass, erde * 0.6)
     m = mat_aus("ls_sockelbeton_" + zust, a, hoehe, np.clip(0.86 + 0.1 * nass, 0, 1), np.zeros((h, w)), 0.9, np.full((h, w), AO_SOCKEL))
     _BC[zust] = m; return m
 
@@ -312,7 +352,7 @@ def kasten(m, mat, x0, x1, y0, y1, z0, z1, ch=0.002, col=False):
 
 def holz_unterbau(m, form, zust, rng):
     x0, x1, y0, y1 = BEREICH[form]
-    if form == "sockel": y0 = 0.235
+    if form == "sockel": y0 = 0.288
     if form == "ecke": x1 = 0.478
     top = lambda x: min(y1, top_x(form, x))
     for px in (-0.5, -0.03, 0.44):
@@ -510,7 +550,17 @@ def abschluss(m, art, form, zust, rng):
         if zust == "zerstoert":
             brett(m, beton(zust), [0.0, 0.09, 0.22], [-0.5] * 3, [0.5, 0.24, 0.12], [0.497] * 3, [Z0] * 3)
         else: kasten(m, beton(zust), -0.5, 0.5, 0.0, 0.222, Z0, 0.497, ch=0.004)
-        kasten(m, zink(), -0.5, 0.5, 0.222, 0.236, Z0, ZF, ch=0.003)
+        if art == "holz":                                             # Schwellbalken auf Sperrbahn, oben Tropfleiste
+            if zust == "zerstoert": brett(m, schwelle(art, zust), [0.222, 0.29], [-0.5, -0.5], [0.19, 0.04], [ZF] * 2, [Z0] * 2)
+            else:
+                kasten(m, schwelle(art, zust), -0.5, 0.5, 0.228, 0.284, Z0, ZF, ch=0.007)
+                kasten(m, zink(), -0.5, 0.5, 0.284, 0.292, Z0, ZF, ch=0.002)
+            kasten(m, stahl(), -0.5, 0.5, 0.222, 0.228, Z0, 0.492, ch=0.0)
+        else:                                                         # Fussblech: Schenkel mit Tropfkante ueber dem Sockel
+            x1_ = 0.14 if zust == "zerstoert" else 0.5
+            kasten(m, schwelle(art, zust), -0.5, x1_, 0.214, 0.29, 0.4945, 0.498, ch=0.0)
+            kasten(m, schwelle(art, zust), -0.5, x1_, 0.214, 0.224, 0.498, ZF, ch=0.001)
+            kasten(m, schwelle(art, zust), -0.5, x1_, 0.29, 0.296, Z0, 0.498, ch=0.0)
     if form == "ende":                                                # oberer Abschluss: Abdeckblech mit Tropfkante
         if zust != "zerstoert": kasten(m, zink(), -0.5, 0.5, 0.945, 1.0, Z0, 0.478, ch=0.0)
         kasten(m, zink(), -0.5, 0.5, 0.988, 1.0, 0.478, ZF, ch=0.003); kasten(m, zink(), -0.5, 0.5, 0.945, 0.99, 0.4975, ZF, ch=0.0)
@@ -666,8 +716,8 @@ def atlas(name, meshes):
     for m in meshes:
         for mt in m.prims: mats[mt.name] = mt
     art_von = lambda n: ("brett" if n.startswith("ls_brett_") else "flick" if n.startswith("ls_wellblech_flick") else "blech" if n.startswith("ls_wellblech_")
-                         else "beton" if n.startswith("ls_sockelbeton") else "flach")
-    hoehe = {"brett": 144, "blech": 1024, "flick": 460, "beton": 256}
+                         else "beton" if n.startswith("ls_sockelbeton") else "schwelle" if n.startswith("ls_schwelle") else "flach")
+    hoehe = {"brett": 144, "blech": 1024, "flick": 460, "beton": 256, "schwelle": 96}
     lage = {}; y = 0; flach_n = 0; reihen = []
     for n in sorted(mats):
         a = art_von(n)
@@ -699,7 +749,8 @@ def atlas(name, meshes):
             for (u, v), P in zip(d["T"], d["P"]):
                 if a == "flach":          # einfarbiger Streifen ueber die ganze Breite: u laeuft mit (keine Nullflaechen in der UV)
                     T.append((P[0] + P[1] + P[2], (e[1] + 32 + 24 * math.sin(7.0 * (P[1] - P[2] + P[0]))) / H)); continue
-                if a == "beton": u, v = P[0] + P[2], 1.0 - P[1] / 0.236          # 1 Bild je Meter, ganze Sockelhoehe
+                if a == "schwelle": u, v = P[0] + P[2], (0.296 - P[1]) / 0.082
+                elif a == "beton": u, v = P[0] + P[2], 1.0 - P[1] / 0.236          # 1 Bild je Meter, ganze Sockelhoehe
                 else:
                     if v < 0 or (a != "brett" and v <= 0): v += 1.0
                     if a == "flick": v = (v - 0.55) / 0.45

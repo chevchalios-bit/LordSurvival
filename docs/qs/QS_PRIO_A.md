@@ -541,3 +541,12 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/stur
 - Untersicht heller und ruhiger (weniger Fleckenmuster). Regenläufer unverändert.
 - Dreiecke: Beton 205 bis 642, Stahlbeton 210 bis 1138 (vorher 170 bis 532). `vorab_pruefung.py`: 0 Fehler.
 - Offen: Die Untersicht wirkt in der Vorschau weiter dunkel und fleckig; Ausbrüche aus 5 m nur beim beschädigten Zustand deutlich. Nichts in Godot geprüft.
+
+## Dünne Wandsets Holz/Wellblech: Fußabschluss am Sockelblock (17.12., Master v19 Kap. 04d/13d)
+
+Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/wandset_sockel.jpg` (alt neben neu, Blender ohne Spiel-Shader, **kein Spielbild**).
+- Holz: dunkler Schwellbalken mit Tropfleiste über dem Betonsockel, Bretter beginnen darüber.
+- Wellblech: Fussblech mit vorstehender Tropfkante.
+- Sockel und Abschluss: feuchter Rand, Erdspritzer und Kruste am Fuss (in der Textur, eigene Rechnung).
+- Geändert sind nur die Sockel-GLBs; Ende und Giebel rechts teilen den Atlas und wurden mitgeschrieben (gleiche Geometrie). `vorab_pruefung.py`: 0 Fehler, 30 Hinweise (vorher 29, neu: eine Texeldichte 197).
+- Offen: Der Abschluss sitzt am Sockelblock; `voll` direkt auf dem Boden (ohne Sockelblock) hat weiter keine Schwelle. Spritzer reichen nicht auf Bretter/Blech darüber. Nichts in Godot geprüft.
