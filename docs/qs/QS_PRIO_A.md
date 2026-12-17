@@ -532,3 +532,12 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/stur
 
 Lord zum Nahbild: unklar, was im Loch steckt. Die Aderenden-Striche und die leere Dose sind entfernt; jede Dose zeigt jetzt denselben schlichten Einsatz (Kunststoffrand, Tragring, grauer Einsatz, zwei Schlitzschrauben, zwei Stiftlöcher). Der gerade Einschnitt links im Putzhof (Naht der Winkelberechnung) ist behoben. Kleine Abplatzer: mehr und kleiner (Zelle 40 -> 27 cm, Radius 1 bis 5,5 cm -> 0,6 bis 3 cm).
 Bild `bilder_prio_a/innenputz.jpg` (numpy-Nachbau und Blender, unten sehr nah nur Farbe; **kein Spielbild**, keine Note). Shader nie von Godot übersetzt; C# unverändert.
+
+## Beton-/Stahlbetonsturz, Runde 2: heller Bruch mit Kies und Bewehrung (17.12., Master v19 Kap. 04d/13d)
+
+Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/sturz_beton.jpg` (Blender, **kein Spielbild**).
+- Abplatzer: statt dunkler Klumpen eine kurze Abrisslippe und ein nach vorn gewandter, heller Bruchgrund (eigene Textur mit Kieskörnern und Poren) plus kleine vorstehende Körner.
+- Stahlbeton beschädigt: zwei gerippte, durchgehend rostige Stäbe und Bügel im grossen, ein Stab im zweiten Ausbruch. Beton-Fertigteil: ein dünner rostiger Draht.
+- Untersicht heller und ruhiger (weniger Fleckenmuster). Regenläufer unverändert.
+- Dreiecke: Beton 205 bis 642, Stahlbeton 210 bis 1138 (vorher 170 bis 532). `vorab_pruefung.py`: 0 Fehler.
+- Offen: Die Untersicht wirkt in der Vorschau weiter dunkel und fleckig; Ausbrüche aus 5 m nur beim beschädigten Zustand deutlich. Nichts in Godot geprüft.

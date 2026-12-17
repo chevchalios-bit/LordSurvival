@@ -174,22 +174,70 @@ def beton_bild(art, w, zust):
     alb[:256] = front
     # Unterseite: feucht und fleckig, vorn dunkler Tropfrand
     u = alb[256:]
-    u = mix(u, SCHMUTZ, np.clip(rauschen(512, W, 70, key, "u") - 0.35, 0, 1) * (0.9 if zust == "heil" else 1.4) + 0.12)
+    u = mix(u, SCHMUTZ, np.clip(rauschen(512, W, 70, key, "u") - 0.45, 0, 1) * (0.5 if zust == "heil" else 0.8) + 0.04)
     v = np.mgrid[0:512, 0:W][0].astype(np.float32)
     u = mix(u, (44, 40, 30), np.clip(1 - v / 30, 0, 1) * 0.55)
     if zust != "heil":
-        u = mix(u, ROST, np.clip((rauschen(512, W, 30, key, "ur") - 0.66) * 4, 0, 1) * 0.7)
+        u = mix(u, ROST, np.clip((rauschen(512, W, 30, key, "ur") - 0.74) * 4, 0, 1) * 0.35)
         u = mix(u, SALZ, np.clip((rauschen(512, W, 22, key, "us") - 0.68) * 4, 0, 1) * 0.5)
     alb[256:] = u
     return alb, hoehe
 
 
 def beton_bruch():
-    a = scan("beton", 512, 512, 900, 100)
-    korn = rauschen(512, 512, 9, "bruch") * 0.6 + rauschen(512, 512, 23, "bruch2") * 0.4
-    a = mix(a * 0.88, (176, 164, 144), np.clip((korn - 0.56) * 5, 0, 1))
-    a = mix(a, (74, 66, 56), np.clip((0.44 - korn) * 5, 0, 1))
-    return material("ls_sturz_bruch", a, korn * 6, 0.95)
+    """Frischer Bruch: heller Zementstein mit Kieskoernern (rund bis kantig) und Poren."""
+    N = 512
+    a = np.ones((N, N, 3), np.float32) * np.array((188, 178, 160), np.float32)
+    a *= (0.86 + 0.26 * rauschen(N, N, 6, "br1"))[..., None] * (0.93 + 0.14 * rauschen(N, N, 60, "br2"))[..., None]
+    h = rauschen(N, N, 14, "br3") * 3.0
+    r = rng_("kies")
+    farben = ((150, 140, 124), (206, 194, 170), (128, 122, 114), (172, 136, 104), (226, 218, 202), (112, 108, 104))
+    for i in range(430):
+        x, y = r.uniform(0, N, 2); g = r.uniform(3, 8) if i > 60 else r.uniform(9, 19)
+        eck = int(r.integers(5, 9)); w = np.sort(r.uniform(0, 2 * math.pi, eck))
+        pts = [(x + math.cos(t) * g * r.uniform(0.7, 1.25), y + math.sin(t) * g * r.uniform(0.6, 1.1)) for t in w]
+        bx0, by0 = int(x - 26), int(y - 26)
+        im = Image.new("L", (52, 52), 0); ImageDraw.Draw(im).polygon([(px - bx0, py - by0) for px, py in pts], fill=255)
+        m = np.asarray(im, np.float32) / 255.0
+        ys, xs = (np.arange(52) + by0) % N, (np.arange(52) + bx0) % N
+        ix = np.ix_(ys, xs)
+        schatten = np.clip(np.roll(m, (3, 2), (0, 1)) - m, 0, 1)
+        a[ix] = mix(mix(a[ix], (96, 88, 76), schatten * 0.55), np.array(farben[int(r.integers(len(farben)))], np.float32) * r.uniform(0.92, 1.08), m)
+        h[ix] += m * min(g, 8) * 0.35
+    poren = np.clip((rauschen(N, N, 4, "br4") - 0.76) * 6, 0, 1)
+    a = mix(a, (110, 100, 86), poren * 0.8); h -= poren * 2.0
+    return material("ls_sturz_bruch", a, h, 0.95, kraft=1.2)
+
+
+def kieskorn(m, mat, mitte, g, r):
+    """Kleines vorstehendes Korn: unregelmaessiger Doppelkegel, Spitze nach vorn."""
+    c = np.array(mitte, float)
+    ring = [c + np.array((math.cos(t) * g * r.uniform(0.7, 1.3), math.sin(t) * g * r.uniform(0.6, 1.1), 0.0)) for t in np.linspace(0, 2 * math.pi, 6)[:-1]]
+    spitze = c + np.array((r.uniform(-g, g) * 0.3, r.uniform(-g, g) * 0.3, g * 0.55))
+    u0, v0 = r.uniform(0, 1, 2)
+    for k in range(5):
+        a, b = ring[k], ring[(k + 1) % 5]
+        m.tri(mat, a, b, spitze, hint=(a + b) / 2 - c + np.array((0, 0, g)), uvs=[(u0, v0), (u0 + 0.03, v0), (u0 + 0.015, v0 + 0.03)])
+
+
+def rostfrei():
+    """Freiliegender Stab: durchgehend Flugrost, orange bis dunkelbraun."""
+    a = np.ones((128, 512, 3), np.float32) * np.array((138, 74, 36), np.float32)
+    a = mix(a, ROST_D, np.clip((rauschen(128, 512, 18, "rf1") - 0.45) * 3, 0, 1))
+    a = mix(a, (182, 104, 46), np.clip((rauschen(128, 512, 7, "rf2") - 0.55) * 4, 0, 1))
+    k = rauschen(128, 512, 3, "rf3"); a *= (0.82 + 0.36 * k)[..., None]
+    return material("ls_sturz_bewehrung_rost", a, k * 2.5, 0.8, 0.15)
+
+
+def bewehrung(m, S, x0, x1, y, z, rad, r):
+    """Gerippter Stab: Kern plus Rippen alle 22 mm, leicht durchgebogen."""
+    n = max(3, int((x1 - x0) / 0.022))
+    pt = [np.array((x0 + (x1 - x0) * i / n, y - 0.004 * math.sin(math.pi * i / n) + float(r.uniform(-0.0006, 0.0006)), z)) for i in range(n + 1)]
+    for i in range(n):
+        m.tube(S, pt[i], pt[i + 1], rad, segs=6, caps=False, col=False)
+        if i % 1 == 0 and 0 < i:
+            d = (pt[i + 1] - pt[i]) / np.linalg.norm(pt[i + 1] - pt[i])
+            m.tube(S, pt[i] - d * 0.0022 + 0, pt[i] + d * 0.0022, rad * 1.32, segs=6, caps=False, col=False)
 
 
 def rostmat():
@@ -221,6 +269,7 @@ def beton_sturz(art, w, zust):
     xs = sorted(set(round(float(x), 4) for x in xs if x0 <= x <= x1))
     r = rng_(art, w, zust, "rand")
     zahn = {x: float(r.uniform(0.6, 1.35)) for x in xs}
+    tiefe = {x: float(r.uniform(0.78, 1.12)) for x in xs}
 
     def biss(x):
         hh = tt = 0.0
@@ -242,12 +291,16 @@ def beton_sturz(art, w, zust):
         # Front: oberhalb des Ausbruchs
         ya, yb = ha + ch, hb_ + ch
         platte(m, M, [(a, ya, 0.5), (b, yb, 0.5), (b, H, 0.5), (a, H, 0.5)], [uf(a, ya), uf(b, yb), uf(b, H), uf(a, H)], (0, 0, 1))
-        za, zb = 0.5 - ch - ta, 0.5 - ch - tb
-        if offen:                                     # Bruchflaeche: Frontkante -> Mitte -> Unterseite
-            ma, mb = (a, ha * 0.55, 0.5 - ta * 1.05 - 0.002), (b, hb_ * 0.55, 0.5 - tb * 1.05 - 0.002)
+        za, zb = 0.5 - ch - ta * 0.8, 0.5 - ch - tb * 0.8
+        if offen:                                     # Bruch: kurze Abrisslippe, dann fast senkrechter, nach vorn gewandter Grund
             q = lambda p: (p[0] * 2.4, (p[1] + p[2]) * 2.4)
-            for p in (([(a, ya, 0.5), (b, yb, 0.5), mb, ma], (0, -0.3, 1)), ([ma, mb, (b, 0.0, zb), (a, 0.0, za)], (0, -1, 0.5))):
-                platte(m, bruch, p[0], [q(v) for v in p[0]], p[1])
+            def profil_(x, hh, tt, yv):
+                j = tiefe[x]
+                return [(x, yv, 0.5), (x, yv - min(0.009, hh * 0.2), 0.5 - tt * 0.6 * j), (x, hh * 0.42, 0.5 - tt * j), (x, 0.0, 0.5 - ch - tt * 0.8)]
+            pa_, pb_ = profil_(a, ha, ta, ya), profil_(b, hb_, tb, yb)
+            for k, hint in enumerate(((0, -0.6, 1), (0, -0.2, 1), (0, -0.5, 1))):
+                viereck = [pa_[k], pb_[k], pb_[k + 1], pa_[k + 1]]
+                platte(m, bruch, viereck, [q(v) for v in viereck], hint)
         else:
             platte(m, M, [(a, 0.0, za), (b, 0.0, zb), (b, yb, 0.5), (a, ya, 0.5)], [uu(a, 0.5), uu(b, 0.5), uf(b, yb), uf(a, ya)], (0, -1, 1))
         # Unterseite, beim Stahlbeton mit Tropfnut
@@ -258,16 +311,23 @@ def beton_sturz(art, w, zust):
     for x, h_ in ((x0, -1), (x1, 1)):                 # Stirnseiten
         platte(m, M, [(x, 0, 0.2), (x, 0, 0.5 - ch), (x, ch, 0.5), (x, H, 0.2)], [(0, 0.3), (0.3, 0.3), (0.3, 0.29), (0, 0.0)], (h_, 0, 0))
         m.tri(M, (x, ch, 0.5), (x, H, 0.5), (x, H, 0.2), hint=(h_, 0, 0), uvs=[(0.3, 0.29), (0.3, 0.0), (0, 0.0)])
-    if zust == "beschaedigt":                        # freigelegte Bewehrung im grossen Ausbruch, Buegel dazu
-        S = rostmat()
+    for cx, hb, hh, tt in weg:                        # Kieskoerner im Bruchgrund
+        for _ in range(int(3 + hb * 90)):
+            x = cx + float(r.uniform(-0.65, 0.65)) * hb; y = float(r.uniform(0.12, 0.6)) * hh * (1 - abs(x - cx) / hb * 0.5)
+            kieskorn(m, bruch, (x, y, 0.5 - tt * float(r.uniform(0.82, 0.98))), float(r.uniform(0.004, 0.011)) * min(1.0, hh * 25), r)
+    if zust == "beschaedigt" and art == "stahlbeton":  # freiliegende, rostige Bewehrung: zwei Staebe und Buegel im grossen, einer im zweiten Ausbruch
+        S = rostfrei()
+        for k, (cx, hb, hh, tt) in enumerate(weg[:2]):
+            xa_, xb_ = max(x0 + 0.01, cx - hb * 0.96), min(x1 - 0.01, cx + hb * 0.96)
+            z = 0.5 - tt * 0.42
+            bewehrung(m, S, xa_, xb_, min(0.030, hh * 0.45), z, 0.0075 if k == 0 else 0.006, r)
+            if k == 0:
+                bewehrung(m, S, cx - hb * 0.55, cx + hb * 0.62, hh * 0.68, z - 0.006, 0.0055, r)
+                for dx in (-0.042, 0.038):
+                    m.tube(S, (cx + dx, 0.004, z - 0.012), (cx + dx + 0.007, hh * 0.9, z - 0.008), 0.0042, segs=6, caps=False, col=False)
+    elif zust == "beschaedigt":                        # Fertigteil: ein duenner Transportdraht
         cx, hb, hh, tt = weg[0]
-        stab = lambda p0, p1, rad: m.tube(S, p0, p1, rad, segs=6, caps=False, col=False)
-        if art == "stahlbeton":
-            stab((cx - hb * 0.95, 0.030, 0.462), (cx, 0.024, 0.470), 0.007); stab((cx, 0.024, 0.470), (cx + hb * 0.95, 0.031, 0.462), 0.007)
-            for dx in (-0.045, 0.05):
-                stab((cx + dx, 0.012, 0.452), (cx + dx + 0.008, hh * 0.92, 0.474), 0.004)
-        else:
-            stab((cx - hb * 0.9, 0.034, 0.458), (cx + hb * 0.9, 0.028, 0.460), 0.005)
+        bewehrung(m, rostfrei(), cx - hb * 0.8, cx + hb * 0.85, 0.034, 0.5 - tt * 0.5, 0.004, r)
     return m
 
 
