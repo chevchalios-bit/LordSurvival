@@ -19,6 +19,12 @@ Kein Eigenbau der Modelle: fertige Poly-Haven-Scans (fern_02, dry_branches_mediu
 - Vorwärmen im Ladebild (`Bodenstueck` für alle 7 Netze), `LS_AUS=waldboden` = alter Stand.
 - Assets `game/assets/baeume/boden/` (5,7 MB): farn_01–04 (784–2.384 Dreiecke), aeste_01–03 (je ~2.500), Texturen 2k webp mit committeten .import (Normal = normal_map 1).
 
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+- Befund R1 (PC 15.12., e056a98/3e8931e): wald_boden_mittag an/aus pixelgleich → im Release KEINE Farne. Code-Weg ging still über fehlende Netze hinweg (Bodenstueck null → continue).
+- R2 (a14264e): Ladebild meldet „WALD Boden: n/7 Netze geladen“, fehlende glb als Fehler; Zähler `TreeModels.FarneGesetzt`; Bildmodus schreibt „BILD Waldboden: N Farne gesetzt seit Start“.
+- Test über den echten Spielweg „Stufe 5b Spielweg“ (Weltstandorte LORD-16 → TerrainManager.MakeLaub): bestanden – „Abschnitt 6,15: 11 Laubbäume, 22 Farne, 3 Totäste, Zähler 22; LS_AUS=waldboden: 0“.
+- Offen: Release-Spielbild am PC (Nachtlauf), Logzeilen „WALD Boden 7/7“ und „BILD Waldboden > 0“ als Beleg, Gegenprobe LS_AUS=waldboden. Ohne dieses Bild keine Endfreigabe.
+
 ## G Tests
 BaumScanTest 6/6 auf diesem Branch, „Halter“ erweitert: „nah 8 Formen/40 Bäume + 47 Jungbirken + 80 Farne/14 Totäste + 1 Impostor“, Waldboden ohne Schatten, nur nah, fern keiner. Vorwärmen: nach Init 0 Kaltladungen. Volle Suite bitte Code-QS.
 
