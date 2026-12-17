@@ -39,10 +39,10 @@ def drehen(B, ab, M):
 
 
 def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
-    WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))
+    WB.RAL["werkstattrot"] = (0.52, 0.137, 0.118)
     # gleiche gealterte Toene wie p50 (Pruefstelle 16./17.12.: Normfarben zu satt/frisch)
-    WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43)); WB.RAL.setdefault("werkstattgelb", (0.53, 0.39, 0.12))
-    WB.RAL.setdefault("maschinengrau", (0.45, 0.47, 0.46)); WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))
+    WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43)); WB.RAL["werkstattgelb"] = (0.66, 0.50, 0.137)
+    WB.RAL["maschinengrau"] = (0.40, 0.40, 0.385); WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)

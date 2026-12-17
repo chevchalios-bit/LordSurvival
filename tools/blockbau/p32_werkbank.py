@@ -43,7 +43,7 @@ def mat_holz():
 def lack_bilder(farbe, name):
     """Albedo = RAL-Farbton x leichte Helligkeitsschwankung aus Scan (+-6 %), ARM aus Scan-Rauheit (0,32..0,55)."""
     from PIL import Image
-    pa = f"/tmp/lack_{name}_alb.png"; pr = f"/tmp/lack_arm.png"
+    pa = f"/tmp/lack_{name}_" + "".join("%02x" % int(c * 255) for c in farbe) + "_alb.png"; pr = f"/tmp/lack_arm.png"   # Farbe im Namen: kein veralteter Cache
     if not os.path.exists(pa):
         g = np.asarray(Image.open(f"{TEX}/rusty_metal_02/rough.jpg").convert("L").resize((1024, 1024)), np.float32) / 255
         g = (g - g.mean()) / (g.std() + 1e-6)

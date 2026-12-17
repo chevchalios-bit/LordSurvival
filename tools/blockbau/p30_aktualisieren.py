@@ -40,6 +40,7 @@ def main(repo, dateien):
             if "uri" in im: ref.add(os.path.normpath(os.path.join(os.path.dirname(p), im["uri"])))
     weg = [f for f in glob.glob(os.path.join(tex, "*")) if os.path.normpath(f) not in ref]
     for f in weg: os.remove(f)
+    import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "p30_metadaten_weg.py"), os.path.dirname(tex)])   # BB1 17.12.: keine Bild-Metadaten
     print(f"aktualisiert {n}, verwaiste Texturen entfernt {len(weg)}, Texturordner {len(os.listdir(tex))}")
 
 

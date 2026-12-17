@@ -98,11 +98,11 @@ def fleck(B, mat, c, rad, z, seed, streck=(1.0, 1.0), n=22):
 
 
 def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
-    WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))
+    WB.RAL["werkstattrot"] = (0.52, 0.137, 0.118)
     WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43))      # Pruefstelle 16.12.: Enzianblau zu satt
     WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))   # Resedagruen wirkte mintfrisch (Pruefstelle v1)
-    WB.RAL.setdefault("werkstattgelb", (0.53, 0.39, 0.12))   # verblasstes Gelb Richtung Ocker (Pruefstelle v1: noch zu satt -> dunkler)
-    WB.RAL["maschinengrau"] = (0.28, 0.285, 0.265)   # Pruefstelle v3: 0,45 wirkte fast weiss -> Ziel sRGB ~150/150/145
+    WB.RAL["werkstattgelb"] = (0.66, 0.50, 0.137)   # verblasstes Gelb Richtung Ocker (Pruefstelle v1: noch zu satt -> dunkler)
+    WB.RAL["maschinengrau"] = (0.40, 0.40, 0.385)   # sRGB-Albedo; Cache hatte 0,58 = im Bild fast weiss (Pruefstelle v3: Ziel ~150/150/145 im Bild)
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
