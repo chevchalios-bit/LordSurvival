@@ -32,11 +32,12 @@ def mats(v, zust):
         lack = PH.mat("blue_metal_plate", 2.5, name="ls_gelaender_lack_%s%s" % (v, "_alt" if verw else ""), tint=tint, ruhig=0.6 if not verw else 0.2, n=512, metal=0.0,
                       rough_add=0.2, rost_von="rusty_metal_02" if verw else None, rost=r, rost_fein=4, rost_ton=0.6)
     else:
-        lack = PH.mat("metal_plate_02", 2.0, name="ls_gelaender_zink%s" % ("_alt" if verw else ""), n=512, grau=0.85, ruhig=0.4 if not verw else 0.0, dunkel=1.0 if not verw else 0.85,
-                      rost_von="rusty_metal_02" if verw else None, rost=r * 0.6, rost_fein=4, rost_ton=0.6)
+        # Feuerverzinkt: Originalset der alten Stahlbloecke (CC0 stahl_verzinkt_rostadern), heil mit beruhigten Rostadern
+        lack = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_gelaender_zink%s" % ("_alt" if verw else ""), n=512, tint=(150, 152, 150), ruhig=0.55 if not verw else 0.15, metal=1.0,
+                      dunkel=1.0 if not verw else 0.9, rough_add=0.05)
     return dict(lack=lack, art=art,
-                blech=PH.mat("metal_plate_02", 2.0, name="ls_gelaender_blech%s" % ("_alt" if verw else ""), n=512, grau=0.8, dunkel=1.0 if not verw else 0.85,
-                             rost_von="rusty_metal_02" if verw else None, rost=r * 0.5, rost_fein=4, rost_ton=0.6),
+                blech=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_gelaender_blech%s" % ("_alt" if verw else ""), n=1024, tint=(146, 148, 146), ruhig=0.45 if not verw else 0.1, metal=1.0,
+                             dunkel=0.97 if not verw else 0.88, rough_add=0.05),
                 duebel=PH.farbe("ls_duebel_zink", (150, 150, 146), rough=0.4, metal=1.0))
 
 
@@ -123,7 +124,7 @@ def baue(v, form, lage, zust, out):
     for (a, c, z0, z1) in cols:
         M.cols.append(("box", (a, c, 0.0, 1.0, z0, z1)))
     extras = dict(funktion="statisch", form=form, lage=lage, zustand=zust, variante=v, block_masse=[w, 1, 1], hoehe_m=1.0,
-                  quellen=["Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"])
+                  textur_quelle="cc0:stahl_verzinkt_rostadern+blue_metal_plate", quellen=["CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"])
     if zust == "zerstoert":          # angefahren: Pfosten am Fuss umgebogen, steht schief zur Zellmitte (bleibt in der Zelle, Lord 16.12. 14:07)
         s = 1 if zf < -0.01 else (-1 if zf > 0.01 else (1 if rng.random() < 0.5 else -1)); a = 0.0 if form.startswith("ecke") else min(math.radians(rng.uniform(10, 16)), math.asin(min(0.95, (0.47 + abs(zf)) / 1.05))); roll = math.radians(rng.uniform(6, 12)) * (1 if rng.random() < 0.5 else -1)
         Rx = np.array([[1, 0, 0], [0, math.cos(a), -s * math.sin(a)], [0, s * math.sin(a), math.cos(a)]])

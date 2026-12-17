@@ -1,0 +1,362 @@
+[
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_mitte",
+  "dreiecke": 168,
+  "bytes": 181896
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_mitte_verwittert",
+  "dreiecke": 168,
+  "bytes": 181968
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_mitte_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 287768
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_mitte_zerstoert",
+  "dreiecke": 10260,
+  "bytes": 285320
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_vorn",
+  "dreiecke": 168,
+  "bytes": 181880
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_vorn_verwittert",
+  "dreiecke": 168,
+  "bytes": 181952
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_vorn_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 287752
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_vorn_zerstoert",
+  "dreiecke": 10260,
+  "bytes": 285308
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_hinten",
+  "dreiecke": 168,
+  "bytes": 181896
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_hinten_verwittert",
+  "dreiecke": 168,
+  "bytes": 181972
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_hinten_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 287772
+ },
+ {
+  "name": "ls_block_tuer_stahl_lager_1x2_hinten_zerstoert",
+  "dreiecke": 10260,
+  "bytes": 285324
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_mitte",
+  "dreiecke": 260,
+  "bytes": 182040
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_mitte_verwittert",
+  "dreiecke": 260,
+  "bytes": 182120
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_mitte_beschaedigt",
+  "dreiecke": 260,
+  "bytes": 287920
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_mitte_zerstoert",
+  "dreiecke": 10288,
+  "bytes": 285476
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_vorn",
+  "dreiecke": 260,
+  "bytes": 182020
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_vorn_verwittert",
+  "dreiecke": 260,
+  "bytes": 182100
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_vorn_beschaedigt",
+  "dreiecke": 260,
+  "bytes": 287904
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_vorn_zerstoert",
+  "dreiecke": 10288,
+  "bytes": 285444
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_hinten",
+  "dreiecke": 260,
+  "bytes": 182044
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_hinten_verwittert",
+  "dreiecke": 260,
+  "bytes": 182124
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_hinten_beschaedigt",
+  "dreiecke": 260,
+  "bytes": 287924
+ },
+ {
+  "name": "ls_block_tuer_stahl_lieferant_1x2_hinten_zerstoert",
+  "dreiecke": 10288,
+  "bytes": 285476
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_mitte",
+  "dreiecke": 168,
+  "bytes": 188552
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_mitte_verwittert",
+  "dreiecke": 168,
+  "bytes": 188632
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_mitte_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 294440
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_mitte_zerstoert",
+  "dreiecke": 10432,
+  "bytes": 291992
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_vorn",
+  "dreiecke": 168,
+  "bytes": 188536
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_vorn_verwittert",
+  "dreiecke": 168,
+  "bytes": 188616
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_vorn_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 294428
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_vorn_zerstoert",
+  "dreiecke": 10432,
+  "bytes": 291976
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_hinten",
+  "dreiecke": 168,
+  "bytes": 188556
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_hinten_verwittert",
+  "dreiecke": 168,
+  "bytes": 188636
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_hinten_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 294444
+ },
+ {
+  "name": "ls_block_tuer_stahl_wc_1x2_hinten_zerstoert",
+  "dreiecke": 10432,
+  "bytes": 291996
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_mitte",
+  "dreiecke": 168,
+  "bytes": 178172
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_mitte_verwittert",
+  "dreiecke": 168,
+  "bytes": 178244
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_mitte_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 70856
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_mitte_zerstoert",
+  "dreiecke": 978,
+  "bytes": 68444
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_vorn",
+  "dreiecke": 168,
+  "bytes": 178156
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_vorn_verwittert",
+  "dreiecke": 168,
+  "bytes": 178228
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_vorn_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 70840
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_vorn_zerstoert",
+  "dreiecke": 978,
+  "bytes": 68424
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_hinten",
+  "dreiecke": 168,
+  "bytes": 178172
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_hinten_verwittert",
+  "dreiecke": 168,
+  "bytes": 178248
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_hinten_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 70860
+ },
+ {
+  "name": "ls_block_tuer_stahl_glas_1x2_hinten_zerstoert",
+  "dreiecke": 978,
+  "bytes": 68452
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_mitte",
+  "dreiecke": 168,
+  "bytes": 161824
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_mitte_verwittert",
+  "dreiecke": 168,
+  "bytes": 161900
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_mitte_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 267696
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_mitte_zerstoert",
+  "dreiecke": 10000,
+  "bytes": 266008
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_vorn",
+  "dreiecke": 168,
+  "bytes": 161808
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_vorn_verwittert",
+  "dreiecke": 168,
+  "bytes": 161884
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_vorn_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 267676
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_vorn_zerstoert",
+  "dreiecke": 10000,
+  "bytes": 265980
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_hinten",
+  "dreiecke": 168,
+  "bytes": 161824
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_hinten_verwittert",
+  "dreiecke": 168,
+  "bytes": 161900
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_hinten_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 267696
+ },
+ {
+  "name": "ls_block_tuer_stahl_werkstatt_1x2_hinten_zerstoert",
+  "dreiecke": 10000,
+  "bytes": 265992
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte",
+  "dreiecke": 168,
+  "bytes": 559856
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte_verwittert",
+  "dreiecke": 168,
+  "bytes": 559936
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 665716
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte_zerstoert",
+  "dreiecke": 20352,
+  "bytes": 663264
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn",
+  "dreiecke": 168,
+  "bytes": 559840
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn_verwittert",
+  "dreiecke": 168,
+  "bytes": 559920
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 665704
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn_zerstoert",
+  "dreiecke": 20352,
+  "bytes": 663248
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten",
+  "dreiecke": 168,
+  "bytes": 559856
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten_verwittert",
+  "dreiecke": 168,
+  "bytes": 559940
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 665720
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten_zerstoert",
+  "dreiecke": 20352,
+  "bytes": 663272
+ }
+]

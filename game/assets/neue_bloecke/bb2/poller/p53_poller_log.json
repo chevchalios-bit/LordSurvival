@@ -1,0 +1,22 @@
+[
+ {
+  "name": "ls_block_poller_stahl_gelb_1x1",
+  "dreiecke": 1920,
+  "bytes": 47120
+ },
+ {
+  "name": "ls_block_poller_stahl_gelb_1x1_verwittert",
+  "dreiecke": 1920,
+  "bytes": 47188
+ },
+ {
+  "name": "ls_block_poller_stahl_gelb_1x1_beschaedigt",
+  "dreiecke": 1920,
+  "bytes": 47192
+ },
+ {
+  "name": "ls_block_poller_stahl_gelb_1x1_zerstoert",
+  "dreiecke": 1920,
+  "bytes": 47208
+ }
+]

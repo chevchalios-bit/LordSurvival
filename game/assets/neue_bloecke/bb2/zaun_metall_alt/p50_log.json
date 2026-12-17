@@ -1,0 +1,327 @@
+[
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_mitte",
+  "dreiecke": 2560,
+  "bytes": 124928
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_mitte_verwittert",
+  "dreiecke": 2560,
+  "bytes": 124996
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_mitte_beschaedigt",
+  "dreiecke": 2560,
+  "bytes": 125004
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_mitte_zerstoert",
+  "dreiecke": 2560,
+  "bytes": 124620
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_vorn",
+  "dreiecke": 2560,
+  "bytes": 124916
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_vorn_verwittert",
+  "dreiecke": 2560,
+  "bytes": 124980
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_vorn_beschaedigt",
+  "dreiecke": 2560,
+  "bytes": 124972
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_vorn_zerstoert",
+  "dreiecke": 2560,
+  "bytes": 124608
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_hinten",
+  "dreiecke": 2560,
+  "bytes": 124932
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_hinten_verwittert",
+  "dreiecke": 2560,
+  "bytes": 125000
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_hinten_beschaedigt",
+  "dreiecke": 2184,
+  "bytes": 108016
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1_hinten_zerstoert",
+  "dreiecke": 2472,
+  "bytes": 120132
+ },
+ {
+  "name": "ls_block_zaun_metall_gerade_1x1",
+  "dreiecke": 2560,
+  "bytes": 124900
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_mitte",
+  "dreiecke": 2824,
+  "bytes": 135504
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_mitte_verwittert",
+  "dreiecke": 2824,
+  "bytes": 135572
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_mitte_beschaedigt",
+  "dreiecke": 2824,
+  "bytes": 135564
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_mitte_zerstoert",
+  "dreiecke": 2824,
+  "bytes": 135408
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_vorn",
+  "dreiecke": 2824,
+  "bytes": 135488
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_vorn_verwittert",
+  "dreiecke": 2824,
+  "bytes": 135556
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_vorn_beschaedigt",
+  "dreiecke": 2448,
+  "bytes": 118556
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_vorn_zerstoert",
+  "dreiecke": 2824,
+  "bytes": 135396
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_hinten",
+  "dreiecke": 2824,
+  "bytes": 135508
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_hinten_verwittert",
+  "dreiecke": 2824,
+  "bytes": 135576
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_hinten_beschaedigt",
+  "dreiecke": 2448,
+  "bytes": 118576
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1_hinten_zerstoert",
+  "dreiecke": 2824,
+  "bytes": 135412
+ },
+ {
+  "name": "ls_block_zaun_metall_ende_1x1",
+  "dreiecke": 2824,
+  "bytes": 135472
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_mitte",
+  "dreiecke": 2560,
+  "bytes": 124916
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_mitte_verwittert",
+  "dreiecke": 2560,
+  "bytes": 124984
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_mitte_beschaedigt",
+  "dreiecke": 2184,
+  "bytes": 108016
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_mitte_zerstoert",
+  "dreiecke": 2560,
+  "bytes": 125108
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_vorn",
+  "dreiecke": 5568,
+  "bytes": 260712
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_vorn_verwittert",
+  "dreiecke": 5568,
+  "bytes": 260776
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_vorn_beschaedigt",
+  "dreiecke": 5568,
+  "bytes": 260756
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_vorn_zerstoert",
+  "dreiecke": 5192,
+  "bytes": 243928
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_hinten",
+  "dreiecke": 1056,
+  "bytes": 57040
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_hinten_verwittert",
+  "dreiecke": 1056,
+  "bytes": 57108
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_hinten_beschaedigt",
+  "dreiecke": 968,
+  "bytes": 52588
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1_hinten_zerstoert",
+  "dreiecke": 1056,
+  "bytes": 57204
+ },
+ {
+  "name": "ls_block_zaun_metall_ecke_1x1",
+  "dreiecke": 2560,
+  "bytes": 124888
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_mitte",
+  "dreiecke": 160,
+  "bytes": 133236
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_mitte_verwittert",
+  "dreiecke": 160,
+  "bytes": 133304
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_mitte_beschaedigt",
+  "dreiecke": 160,
+  "bytes": 116332
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_mitte_zerstoert",
+  "dreiecke": 2628,
+  "bytes": 130196
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_vorn",
+  "dreiecke": 160,
+  "bytes": 133224
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_vorn_verwittert",
+  "dreiecke": 160,
+  "bytes": 133288
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_vorn_beschaedigt",
+  "dreiecke": 160,
+  "bytes": 116320
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_vorn_zerstoert",
+  "dreiecke": 1876,
+  "bytes": 96224
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_hinten",
+  "dreiecke": 160,
+  "bytes": 133244
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_hinten_verwittert",
+  "dreiecke": 160,
+  "bytes": 133308
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_hinten_beschaedigt",
+  "dreiecke": 160,
+  "bytes": 133316
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1_hinten_zerstoert",
+  "dreiecke": 2540,
+  "bytes": 125708
+ },
+ {
+  "name": "ls_block_zauntor_metall_1x1",
+  "dreiecke": 160,
+  "bytes": 133204
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_mitte",
+  "dreiecke": 160,
+  "bytes": 282552
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_mitte_verwittert",
+  "dreiecke": 160,
+  "bytes": 282620
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_mitte_beschaedigt",
+  "dreiecke": 160,
+  "bytes": 231700
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_mitte_zerstoert",
+  "dreiecke": 5836,
+  "bytes": 276780
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_vorn",
+  "dreiecke": 160,
+  "bytes": 282544
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_vorn_verwittert",
+  "dreiecke": 160,
+  "bytes": 282608
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_vorn_beschaedigt",
+  "dreiecke": 160,
+  "bytes": 261144
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_vorn_zerstoert",
+  "dreiecke": 5460,
+  "bytes": 259796
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_hinten",
+  "dreiecke": 160,
+  "bytes": 282564
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_hinten_verwittert",
+  "dreiecke": 160,
+  "bytes": 282632
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_hinten_beschaedigt",
+  "dreiecke": 160,
+  "bytes": 282636
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1_hinten_zerstoert",
+  "dreiecke": 5460,
+  "bytes": 259816
+ },
+ {
+  "name": "ls_block_zauntor_metall_2x1",
+  "dreiecke": 160,
+  "bytes": 282524
+ }
+]
