@@ -360,7 +360,7 @@ def bauen(aus, name, H, saat, form="mittel"):
                     kurz = pts[: rng.integers(2, 4)]
                     ast_holz(*rinde, kurz, 0.025)
                 continue
-            ast_holz(*rinde, pts[:4], 0.02 + 0.03 * f * (L / breite))   # äußeres Holz verdeckt das Laub
+            ast_holz(*rinde, pts[:3], 0.02 + 0.03 * f * (L / breite))   # äußeres Holz verdeckt das Laub
             karten_ast(lp, pts, f, L, rmax, rng, H)
         quirl += 1
         abstand = 0.25 + 0.5 * f + rng.uniform(-0.05, 0.08)    # Jahrestriebe oben kurz
@@ -448,7 +448,7 @@ def karten_ast(lp, pts, f, L, rmax, rng, H):
             lp.quad_streifen(np.array(punkte), np.array(quer), uvs, np.array(nor), fa, re)
     # Seitentriebe: einzelne Scan-Zweige (Zelle 3) schräg aus dem Ast, in verschiedene Richtungen gekippt.
     # Brechen die flache Fächerscheibe auf: von unten und von der Seite sieht man einzelne Triebe mit Luft dazwischen.
-    for k in range(rng.integers(3, 6) if f > 0.12 else 1):
+    for k in range(rng.integers(2, 5) if f > 0.12 else 1):
         tt = rng.uniform(0.3, 0.95)
         p = punkt(tt); d = norm(punkt(min(tt + 0.03, 1)) - punkt(max(tt - 0.03, 0)))
         seite = 1 if k % 2 == 0 else -1

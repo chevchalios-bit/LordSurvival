@@ -51,5 +51,5 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - PC-Lauf b4d2713 (Leistungsprüfer): GPU Ø +0,04 ms (Streuung 0,05–0,12) → P frei; VRAM +178 MB (1994 → 2173). Gegenprobe LS_AUS=nadel greift
   (Bilder `bilder/TA-endgrafik/stufe5c_fichte/pc/wald_aus_an.jpg`). Ruckler nur im ersten Lauf nach frischem Import (main ebenso 20,8/25,6 ms).
 - Neu: Seitentriebe als eigene Scan-Zweigkarten (3–5 je Ast, gekippt) gegen die flache Fächerscheibe; Zweige heller (laub_ton 1,02/1,1/1,04);
-  Laub-Normale und smra 2k statt 4k (≈ −30 MB VRAM). Dreiecke 13–23 Tsd. + Rinde 3,6–5,7 Tsd.
+  Laub-Normale und smra 2k statt 4k (≈ −30 MB VRAM). Gesamt 14,5–25,9 Tsd. Dreiecke (Test ≤ 26.000 grün; R2-Kopf 852108e war mit 28,7 Tsd. kurz rot, hier behoben). Impostor neu gebacken.
 - Selbstnote streng: mittel/fern 8, nah 7. Noch nicht 9 → keine Endfreigabe beantragt.
