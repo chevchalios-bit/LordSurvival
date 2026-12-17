@@ -450,6 +450,27 @@ public static class NeueBloeckeTest
             bool alt = System.Environment.GetEnvironmentVariable("LS_PUTZ_ALT") == "1";
             return (atlas > 0 && mit == (alt ? 0 : atlas), $"{mit}/{atlas} Atlasflaechen mit Innenputz-Scan");
         });
+        Try("Innenputz-Dosen: nur an glatter Wandsäule, nie neben Sturz/Fenster; einzelner Block ohne Dose", () =>
+        {
+            const string wp = "res://assets/neue_bloecke/ls_block_wandset_klinker_voll_1x1.glb", sp = "res://assets/neue_bloecke/ls_block_sturz_1x1.glb";
+            if (!Godot.ResourceLoader.Exists(wp) || !Godot.ResourceLoader.Exists(sp)) return (true, "GLB fehlt in diesem Stand");
+            var wand = Godot.GD.Load<Godot.PackedScene>(wp); var sturz = Godot.GD.Load<Godot.PackedScene>(sp);
+            int Zahl(bool mitSturz)
+            {
+                var root = new Godot.Node3D();
+                for (int x = 0; x < 3; x++)
+                    for (int y = 0; y < 3; y++)
+                    {
+                        var b = (mitSturz && x == 2 && y == 2 ? sturz : wand).Instantiate<Godot.Node3D>(); root.AddChild(b); b.Position = new Godot.Vector3(x, y, 0);
+                    }
+                WandsetStein.Anwenden(root);
+                int n = WandsetStein.Elektrik(root, 1.01f); root.Free(); return n;
+            }
+            var allein = new Godot.Node3D(); allein.AddChild(wand.Instantiate<Godot.Node3D>()); WandsetStein.Anwenden(allein);
+            int einzeln = WandsetStein.Elektrik(allein, 1.01f); allein.Free();
+            int glatt = Zahl(false), neben = Zahl(true);
+            return (glatt == 1 && neben == 0 && einzeln == 0, $"glatte Wand {glatt}, mit Sturz daneben {neben}, Einzelblock {einzeln}");
+        });
         Try("Beton-Merkmale: beide Welt-Shader übersetzen mit beton_merkmale (Gegenprobe: Shader mit Fehler liefert keine Uniforms)", () =>
         {
             int Zahl(Godot.Shader sh) => sh.GetShaderUniformList().Count;

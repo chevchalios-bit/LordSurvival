@@ -469,3 +469,15 @@ Elektrik-Spuren (`ip_spur` = 0,3): je 3 m und Geschoss teils ein Dosenloch 30 cm
 Bild `bilder_prio_a/innenputz.jpg` (Shaderlogik in numpy nachgerechnet und in Blender gerendert, ALT ebenfalls Nachbau; **kein Spielbild**, keine Note).
 Geprüft: `dotnet build -c Debug` 0 Fehler. **Nicht geprüft:** Shader noch nie von Godot übersetzt, neuer Test in `NeueBloeckeTest` nicht gelaufen. Ohne Godot-Import der drei JPG bleibt der alte Putz; `.import` (Mipmaps, VRAM) danach einchecken.
 Offen: Abplatzer wiederholen sich bei großen Flächen noch erkennbar; Dosen können vor Fenstern/Türen liegen (Schlitz endet an der Öffnung, ohne Bezug zu ihr); bei Geschossen nicht auf `sockel_y` + 4 m die Dosenhöhe falsch; GPU-Zeit nicht gemessen.
+
+## Beton-Bruchkanten: vier Profile (17.12., Master v19 Kap. 04d/13d)
+
+Je Ausbruch per Saat (crc32 aus Block und Nummer) eines von vier Profilen: zackig, schraege Abrisskante, zwei Lappen, lange Bruchgeraden; dazu je Profil andere Schultertiefe. Kantenprofil der Ecken/Krone (`p50`) und der Sockel-Abplatzer (`p49`) ebenso vierfach. Gleiche IDs, Dateien, Masse, Kollision; 14 GLB neu. Dreiecke beschaedigt 578 bis 794 (<= 800); voll/ende/sockel wie vorher. Bild `bilder_prio_a/beton_bruchprofile.jpg` (Blender, **kein Spielbild**, keine Note). `vorab_pruefung.py` auf die geaenderten GLBs: 0 Fehler, 29 Hinweise. Offen: Unterschied ist aus 3 m eher fein; nichts in Godot geprueft.
+
+## Innenputz: Abplatzer gestreut, Dose nur an glatter Wand (17.12., Master v19 Kap. 04d/13d)
+
+- Kachelreihen: vom Scan wird nur noch der schadensfreie Teil als Grundputz benutzt (3 Proben mit Zufallsversatz je Dreieckszelle). Abplatzer rechnet der Shader selbst, je Weltposition: wenige grosse (bis 28 cm, teils bis zum Ziegel), mehr kleine (1 bis 5 cm).
+- Dose und Schlitz sind **Standard aus** (`instance uniform dose_y`). `WandsetStein.Elektrik` setzt sie nur, wenn die Wandsaeule und beide Nachbarsaeulen in Hoehe 0..2 glatte Wandbloecke sind. Damit nie in oder neben Fenster, Tuer oder Sturz; leere Zellen und Wandenden zaehlen wie Oeffnungen. Einzeln platzierte Bloecke bekommen keine Dose.
+- Schlitz mit schiefen, unterschiedlich breiten Raendern, offenen und zugespachtelten Abschnitten; Dose mit Kunststoffrand, Einsatz bzw. Tragsteg mit Aderenden.
+- Bild `bilder_prio_a/innenputz.jpg` (Shaderlogik in numpy nachgerechnet, in Blender gerendert, **kein Spielbild**).
+- Geprueft: `dotnet build -c Debug` 0 Fehler. **Nicht geprueft:** Shader nie von Godot uebersetzt, neuer Test "Innenputz-Dosen" nicht gelaufen. GPU-Zeit nicht gemessen (bis 18 Gitterzellen je Pixel auf Rueckseiten).

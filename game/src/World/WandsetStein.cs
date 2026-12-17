@@ -104,15 +104,6 @@ public static class WandsetStein
         int n = 0;
         var kinder = new List<Node3D>();
         foreach (var k in root.GetChildren()) if (k is Node3D n3) kinder.Add(n3);
-        static bool HatLaibung(Node3D k)
-        {
-            foreach (var c in k.FindChildren("*", "MeshInstance3D", true, false))
-            {
-                var mesh = ((MeshInstance3D)c).Mesh; if (mesh == null) continue;
-                for (int s = 0; s < mesh.GetSurfaceCount(); s++) if ((mesh.SurfaceGetMaterial(s)?.ResourceName ?? "").StartsWith("ls_laibung")) return true;
-            }
-            return false;
-        }
         foreach (var f in kinder)
         {
             if (!HatLaibung(f)) continue;
@@ -129,7 +120,70 @@ public static class WandsetStein
                 if (m > 0 && (IstBeton(best) || f.FindChild("ls_fahnen*", true, false) != null)) Schmutzfahnen(f);      // Marker ls_fahnen (p46): auch auf Klinker
             }
         }
+        Elektrik(root);
         return n;
+    }
+
+    static bool HatLaibung(Node3D k)
+    {
+        foreach (var c in k.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mesh = ((MeshInstance3D)c).Mesh; if (mesh == null) continue;
+            for (int s = 0; s < mesh.GetSurfaceCount(); s++) if ((mesh.SurfaceGetMaterial(s)?.ResourceName ?? "").StartsWith("ls_laibung")) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Glatter Klinker-Wandblock (Innenputz), ohne Laibung: nur solche duerfen Dose/Schlitz tragen oder daneben stehen.</summary>
+    static bool IstPutzwand(Node3D k)
+    {
+        if (HatLaibung(k)) return false;
+        foreach (var c in k.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0); s++)
+                if (mi.GetSurfaceOverrideMaterial(s) is ShaderMaterial m && (m.ResourceName ?? "").StartsWith("ls_wandset_atlas")) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Dose und Leitungsschlitz im Innenputz (Standard aus): je Geschoss (4 Bloecke) an ausgewaehlten Wandsaeulen. Nur wenn die Saeule und
+    /// beide Nachbarsaeulen laengs der Wand in Hoehe 0..2 glatte Wandbloecke sind - also nie in oder neben Fenster, Tuer oder Sturz;
+    /// leere Zellen und Wandenden zaehlen wie Oeffnungen. Einzeln platzierte Bloecke (ohne Nachbarn) bekommen nie eine Dose.
+    /// Liefert die Anzahl der Saeulen.
+    /// </summary>
+    public static int Elektrik(Node root, float anteil = 0.3f)
+    {
+        if (Aus || root == null) return 0;
+        static Vector3I Zellschluessel(Vector3 p) => new(Mathf.RoundToInt(p.X * 2f), Mathf.RoundToInt(p.Y * 2f), Mathf.RoundToInt(p.Z * 2f));
+        var wand = new Dictionary<Vector3I, Node3D>();
+        foreach (var k in root.GetChildren())
+            if (k is Node3D n && IstPutzwand(n)) wand[Zellschluessel(n.Position)] = n;
+        float basis = root is Node3D r ? (r.IsInsideTree() ? r.GlobalPosition.Y : r.Position.Y) : 0f;
+        var gewaehlt = new List<Vector3>();
+        foreach (var k in root.GetChildren())
+        {
+            if (k is not Node3D n || Mathf.PosMod(Mathf.RoundToInt(n.Position.Y), 4) != 0 || !wand.ContainsKey(Zellschluessel(n.Position))) continue;
+            var p = n.Position;
+            if (H31(Mathf.Round(p.X * 2f) + 71f, Mathf.Round(p.Y) + 5f, Mathf.Round(p.Z * 2f) + 29f) >= anteil) continue;
+            if (gewaehlt.Exists(g => Mathf.Abs(g.Y - p.Y) < 0.5f && g.DistanceTo(p) < 2.5f)) continue;
+            var laengs = n.Basis.X.Normalized();
+            var saeule = new List<Node3D>();
+            bool frei = true;
+            for (int h = 0; h < 3 && frei; h++)
+                for (int seite = -1; seite <= 1 && frei; seite++)
+                {
+                    frei = wand.TryGetValue(Zellschluessel(p + laengs * seite + Vector3.Up * h), out var b);
+                    if (frei && seite == 0) saeule.Add(b);
+                }
+            if (!frei) continue;
+            gewaehlt.Add(p);
+            foreach (var b in saeule)
+                foreach (var c in b.FindChildren("*", "MeshInstance3D", true, false))
+                    ((MeshInstance3D)c).SetInstanceShaderParameter("dose_y", basis + p.Y);
+        }
+        return gewaehlt.Count;
     }
 
     /// <summary>Zusammengesetzte Wand (direkte Kinder = 1-m-Bloecke): jede Saeule (x, z) bekommt ihre Oberkante als oben_y, damit Regenlaeufer

@@ -33,14 +33,14 @@ uniform float warp_stark = 0.10;
 uniform float alter_stark = 1.0;
 instance uniform float schalung_art = -1.0;   // -1 = Region (Hash ueber 8 x 8 m Weltzellen), 0 = Bretter, 1 = Grossflaechenschalung (Planer/POI setzbar)
 instance uniform float sockel_y = 0.0;
-// Klinker-Rueckseite als echter Innenputz (cc0-Scan, p51_innenputz.py), in Weltkoordinaten; ip_spur = Anteil der 3-m-Felder je Geschoss mit Dose und Leitungsschlitz
+// Klinker-Rueckseite als echter Innenputz (cc0-Scan, p51_innenputz.py), in Weltkoordinaten. Abplatzer werden je Weltposition gestreut.
+// Dose und Leitungsschlitz sind Standard AUS; WandsetStein.Elektrik setzt dose_y nur an Wandsaeulen ohne Fenster/Tuer/Sturz daneben.
 uniform bool ip_scan = false;
 uniform sampler2D ip_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ip_nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ip_rgh : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 ip_mittel = vec3(0.4394, 0.4206, 0.3685);
-uniform vec2 ip_mass = vec2(1.48, 0.71);
-uniform float ip_spur : hint_range(0.0, 1.0) = 0.3;
+instance uniform float dose_y = -1000.0;   // Geschossboden (Welt-y) einer Wandsaeule mit Dose und Schlitz; -1000 = keine
 instance uniform float oben_y = -1000.0;   // Wandoberkante (Lader, WandsetStein.Oberkanten); -1000 = unbekannt
 #include "res://assets/materials/verwitterung.gdshaderinc"
 #include "res://assets/materials/beton_merkmale.gdshaderinc"
@@ -72,6 +72,35 @@ uniform sampler2D b_arm1 : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D b_albv : source_color, filter_linear_mipmap_anisotropic, repeat_enable;    // verwittert/abgeplatzt, 2,16 m
 uniform sampler2D b_nrmv : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D b_armv : filter_linear_mipmap_anisotropic, repeat_enable;
+
+// Abplatzer: gestreutes Gitter (gedreht, je Zelle Zufallslage, -groesse, -streckung), Umriss durch Rauschen verzogen.
+// x = Abdeckung, y = Kantenrichtung (+1 oben, -1 unten) im Randstreifen, z = Abstand zur Mitte (0..1), w = Saum aussen
+vec4 ip_platz(vec2 p, float zelle, float anteil, float rmin, float rmax, float salz) {
+	vec2 pw = p + (vec2(vn(vec3(p * 2.6 / rmax, salz)), vn(vec3(p * 2.6 / rmax, salz + 9.0))) - 0.5) * rmax * 0.8
+		+ (vec2(vn(vec3(p * 9.0 / rmax, salz + 4.0)), vn(vec3(p * 9.0 / rmax, salz + 7.0))) - 0.5) * rmax * 0.22;
+	mat2 dreh = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8));
+	vec2 pr = dreh * pw;
+	vec2 i0 = floor(pr / zelle);
+	vec4 aus = vec4(0.0, 0.0, 1.0, 0.0);
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 c = i0 + vec2(float(i), float(j));
+			if (h31(vec3(c, salz)) > anteil) continue;
+			vec2 m = (c + vec2(h31(vec3(c, salz + 1.0)), h31(vec3(c, salz + 2.0)))) * zelle;
+			float rr = h31(vec3(c, salz + 3.0));
+			float r = mix(rmin, rmax, rr * rr);
+			vec2 d = (pr - m) * dreh;                 // zurueck in Wandrichtung (Zeilenvektor = transponiert)
+			float a = h31(vec3(c, salz + 5.0)) * 6.2832;
+			vec2 e = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a))) * d;
+			e.y *= 1.0 + 1.3 * h31(vec3(c, salz + 6.0));
+			float q = length(e) / r;
+			float cov = 1.0 - smoothstep(0.93, 1.03, q);
+			aus.w = max(aus.w, smoothstep(1.28, 1.05, q) * (1.0 - cov));
+			if (cov > aus.x) aus = vec4(cov, clamp(d.y / max(length(d), 1e-4), -1.0, 1.0) * smoothstep(0.55, 0.95, q), q, aus.w);
+		}
+	}
+	return aus;
+}
 
 void vertex() {
 	bool laib = UV2.y < -3.5;
@@ -198,9 +227,8 @@ void fragment() {
 	bool ip = ip_scan && ist_rueck > 0.5;
 	vec3 an_ip = abs(wnrm);
 	float u_ip = an_ip.x > an_ip.z ? wpos.z : wpos.x;
-	vec2 ip_uv = (an_ip.y > 0.7 ? wpos.xz : vec2(u_ip, -wpos.y)) / ip_mass;
-	vec2 ip_dx = dFdx(ip_uv), ip_dy = dFdy(ip_uv);
-	float ip_misch = 0.0;      // zweite, versetzte Probe in grossen Flecken: keine Wiederholung im Kachelraster
+	vec2 ip_nxy = vec2(0.5);   // Normalkarte der staerksten Scan-Probe (Vorzeichen der Spiegelung beruecksichtigt)
+	float ip_rau = 0.9;
 	if (ist_rueck > 0.5 && !ip_scan) {
 		// Rueckseite (Innenputz/Hintermauerwerk): Kachel in Weltkoordinaten abgebildet -> laeuft ueber Blockgrenzen, Periode ~3 m statt 1 m
 		vec3 anr = abs(wnrm);
@@ -240,11 +268,47 @@ void fragment() {
 		float fl = vn(wpos * 0.4 + 9.0);
 		col_ = vec3(0.74, 0.67, 0.55) * rueck_ton * (1.0 + (nr - 0.5) * 0.30) * (1.0 - 0.20 * smoothstep(0.55, 0.85, fl));
 		if (ip) {
-			ip_misch = smoothstep(0.44, 0.56, vn(vec3(u_ip * 1.1, wpos.y * 1.9, 17.0)));
-			vec3 t = mix(textureGrad(ip_alb, ip_uv, ip_dx, ip_dy).rgb, textureGrad(ip_alb, ip_uv * vec2(-1.0, 1.0) + vec2(0.37, 0.5), ip_dx * vec2(-1.0, 1.0), ip_dy * vec2(-1.0, 1.0)).rgb, ip_misch);
-			// Risse/Abplatzer nur stellenweise kraeftig: bricht das Kachelraster auf
-			float kr = 0.25 + 1.05 * smoothstep(0.42, 0.70, vn(vec3(u_ip * 0.9 + 3.0, wpos.y * 1.3, 29.0)));
-			col_ = vec3(0.70, 0.64, 0.53) * max(mix(vec3(1.0), t / ip_mittel, kr), vec3(0.2)) * (1.0 + (nr - 0.5) * 0.12) * (1.0 - 0.12 * smoothstep(0.55, 0.85, fl));
+			// Grundputz: nur der schadensfreie Teil des Scans (rechts), stochastisch (3 Proben mit Zufallsversatz je Dreieckszelle): keine Reihen
+			vec2 tk = vec2(u_ip / 0.78, -wpos.y / 0.71);
+			vec2 sk = vec2(u_ip, wpos.y) * 2.3;
+			sk = vec2(sk.x, sk.y * 1.1547 - sk.x * 0.57735);
+			vec2 bs = floor(sk); vec2 fr = fract(sk); float bz = 1.0 - fr.x - fr.y;
+			vec2 v1, v2, v3; vec3 wt;
+			if (bz > 0.0) { wt = vec3(bz, fr.y, fr.x); v1 = bs; v2 = bs + vec2(0.0, 1.0); v3 = bs + vec2(1.0, 0.0); }
+			else { wt = vec3(-bz, 1.0 - fr.y, 1.0 - fr.x); v1 = bs + vec2(1.0, 1.0); v2 = bs + vec2(1.0, 0.0); v3 = bs + vec2(0.0, 1.0); }
+			wt = wt * wt * wt; wt /= wt.x + wt.y + wt.z;
+			vec3 t = vec3(0.0);
+			float best = -1.0;
+			vec2 dx_t = dFdx(tk) * vec2(0.53, 1.0), dy_t = dFdy(tk) * vec2(0.53, 1.0);
+			for (int i = 0; i < 3; i++) {
+				vec2 v = i == 0 ? v1 : (i == 1 ? v2 : v3);
+				float g = i == 0 ? wt.x : (i == 1 ? wt.y : wt.z);
+				vec2 w = tk + vec2(h31(vec3(v, 1.0)), h31(vec3(v, 2.0))) * 7.0;
+				vec2 uvp = vec2(0.45 + mirr(vec2(w.x)).x * 0.53, mirr(vec2(w.y)).x);
+				vec2 vz = vec2(fract(w.x * 0.5) < 0.5 ? 1.0 : -1.0, fract(w.y * 0.5) < 0.5 ? 1.0 : -1.0);
+				t += g * textureGrad(ip_alb, uvp, dx_t * vz, dy_t * vz).rgb;
+				if (g > best) {
+					best = g;
+					ip_nxy = (textureGrad(ip_nrm, uvp, dx_t * vz, dy_t * vz).xy - 0.5) * vz + 0.5;
+					ip_rau = textureGrad(ip_rgh, uvp, dx_t * vz, dy_t * vz).r;
+				}
+			}
+			col_ = vec3(0.70, 0.64, 0.53) * max(t / ip_mittel, vec3(0.2)) * (1.0 + (nr - 0.5) * 0.12) * (1.0 - 0.12 * smoothstep(0.55, 0.85, fl));
+			// Abplatzer: wenige grosse (bis zum Ziegel), mehr kleine; Lage nach Weltposition, je Wandebene anders
+			vec2 pa = vec2(u_ip, wpos.y) + vec2(37.3, 11.7) * floor((an_ip.x > an_ip.z ? wpos.x : wpos.z) * 2.0 + 0.5);
+			float haeuf = smoothstep(0.30, 0.70, vn(vec3(pa * 0.6, 29.0)));
+			vec4 gr = ip_platz(pa, 1.5, 0.28 + 0.45 * haeuf, 0.08, 0.28, 101.0);
+			vec4 kl = ip_platz(pa, 0.40, 0.14 + 0.38 * haeuf, 0.010, 0.055, 131.0);
+			vec4 ab = gr.x > kl.x ? gr : kl;
+			col_ *= 1.0 + 0.09 * max(gr.w, kl.w);                                  // abstehender Farbrand
+			vec3 innen = vec3(0.46, 0.39, 0.30) * (0.72 + 0.55 * vn(vec3(pa * 55.0, 3.0))) * (0.90 + 0.20 * vn(vec3(pa * 8.0, 5.0)));
+			float ziegel = gr.x * (1.0 - smoothstep(0.35, 0.60, gr.z + (vn(vec3(pa * 19.0, 6.0)) - 0.5) * 0.5)) * step(0.55, vn(vec3(pa * 0.9, 41.0)));
+			innen = mix(innen, vec3(0.38, 0.21, 0.15) * (0.8 + 0.4 * vn(vec3(pa * 40.0, 8.0))), ziegel);
+			col_ = mix(col_, innen, ab.x);
+			col_ *= 1.0 - ab.x * max(ab.y, 0.0) * 0.45;                            // oberer Rand wirft Schatten
+			col_ = mix(col_, vec3(0.80, 0.74, 0.62), ab.x * max(-ab.y, 0.0) * 0.45);   // unterer Rand faengt Licht
+			ip_rau = mix(ip_rau, 0.97, ab.x);
+			ip_nxy = mix(ip_nxy, vec2(0.5 + (vn(vec3(pa * 45.0, 1.0)) - 0.5) * 0.5, 0.5 + (vn(vec3(pa * 45.0, 2.0)) - 0.5) * 0.5 - ab.y * 0.25), ab.x);
 		}
 		float ur = (abs(wnrm.z) > 0.5) ? wpos.x : wpos.z;
 		float hy = wpos.y - sockel_y;
@@ -256,25 +320,53 @@ void fragment() {
 		col_ = mix(col_, col_ * vec3(0.86, 0.80, 0.66), flaeche * 0.35 + ring * 0.35);
 		float abr = smoothstep(0.78, 0.9, vn(wpos * vec3(12.0, 3.0, 12.0))) * smoothstep(1.6, 0.4, hy);   // Abrieb in Hand-/Schulterhoehe
 		col_ = mix(col_, col_ * 0.82, abr * 0.5);
-		// Spuren der Elektrik: Dosenloch 30 cm ueber dem Geschossboden (4 Bloecke), Schlitz mit Flickmoertel nach oben, teils offenes Kabel
-		if (ip && an_ip.y < 0.5) {
-			float et = floor(hy / 4.0), h_ = hy - et * 4.0, z = floor(u_ip / 3.0);
-			if (h31(vec3(z, et, 71.0)) < ip_spur) {
-				float du = u_ip - (z * 3.0 + 0.6 + h31(vec3(z, et, 72.0)) * 1.8);
-				float aa = max(fwidth(u_ip), 0.001);
-				float rand_ = (vn(vec3(h_ * 14.0, z, 3.0)) - 0.5) * 0.018;
-				float oben = step(0.30, h_) * step(h_, 2.45);
-				float schlitz = (1.0 - smoothstep(0.022 - aa, 0.022 + aa, abs(du + rand_))) * oben;
-				col_ = mix(col_, col_ * vec3(0.60, 0.59, 0.58) * (0.85 + 0.3 * vn(wpos * 55.0)), schlitz);
-				if (h31(vec3(z, et, 73.0)) < 0.4) {
-					float kabel = (1.0 - smoothstep(0.004 - aa * 0.5, 0.004 + aa * 0.5, abs(du - 0.006 * sin(h_ * 9.0)))) * step(0.30, h_) * step(h_, 1.15);
-					col_ = mix(col_, vec3(0.025, 0.025, 0.03), kabel);
-				}
-				float d = length(vec2(du, h_ - 0.30));
-				col_ = mix(col_, col_ * 0.62, 1.0 - smoothstep(0.048 - aa, 0.048 + aa, d));
-				col_ = mix(col_, vec3(0.03, 0.025, 0.02), 1.0 - smoothstep(0.034 - aa, 0.034 + aa, d));
-				float schraube = 1.0 - smoothstep(0.006 - aa * 0.5, 0.006 + aa * 0.5, length(vec2(abs(du) - 0.041, h_ - 0.30)));
-				col_ = mix(col_, vec3(0.20, 0.09, 0.04), schraube);
+		// Spuren der Elektrik (nur wo dose_y gesetzt ist): Schlitz mit unruhigen Raendern und Spachtelresten, Dose mit Rand und Einsatz
+		if (ip && dose_y > -999.0 && an_ip.y < 0.5) {
+			float h_ = wpos.y - dose_y;
+			vec3 sa = floor(vec3(skey.x, dose_y, skey.z) * 2.0 + 0.5);
+			float du = u_ip - ((an_ip.x > an_ip.z ? skey.z : skey.x) + (h31(sa + 3.0) - 0.5) * 0.36);
+			float aa = max(fwidth(u_ip), 0.001);
+			float schief = (h31(sa + 5.0) - 0.5) * 0.05;
+			float weg = (vn(vec3(h_ * 2.3, sa.x, sa.z)) - 0.5) * 0.045 + (vn(vec3(h_ * 11.0, sa.z, 7.0)) - 0.5) * 0.012 + (h_ - 0.30) * schief;
+			float x = du - weg;
+			float bl = 0.010 + 0.022 * vn(vec3(h_ * 5.3, sa.x, 11.0)) + 0.008 * vn(vec3(h_ * 27.0, sa.z, 12.0));
+			float br = 0.010 + 0.022 * vn(vec3(h_ * 4.1, sa.z, 13.0)) + 0.008 * vn(vec3(h_ * 31.0, sa.x, 14.0));
+			float hoch = 2.25 + (vn(vec3(x * 60.0, sa.x, 2.0)) - 0.5) * 0.14;
+			float in_h = step(0.31, h_) * step(h_, hoch);
+			float schlitz = smoothstep(-bl - aa, -bl + aa, x) * (1.0 - smoothstep(br - aa, br + aa, x)) * in_h;
+			vec3 flick = mix(vec3(0.34, 0.32, 0.28), vec3(0.56, 0.51, 0.42), smoothstep(0.35, 0.65, vn(vec3(x * 30.0, h_ * 4.0, sa.z))))
+				* (0.82 + 0.36 * vn(vec3(x * 90.0, h_ * 90.0, 4.0)));
+			col_ = mix(col_, flick, schlitz);
+			col_ *= 1.0 - 0.28 * schlitz * smoothstep(0.52, 0.62, vn(vec3(h_ * 3.7, sa.x + sa.z, 41.0)));     // Abschnitte offen und tiefer, andere zugespachtelt
+			col_ *= 1.0 - 0.35 * schlitz * (1.0 - smoothstep(0.0, 0.007, br - x));       // Schlitzflanke im Schatten
+			col_ = mix(col_, vec3(0.80, 0.75, 0.64), schlitz * (1.0 - smoothstep(0.0, 0.005, x + bl)) * 0.5);
+			float rest = smoothstep(0.64, 0.78, 0.6 * vn(vec3(x * 38.0, h_ * 17.0, sa.x + 21.0)) + 0.4 * vn(vec3(x * 11.0, h_ * 3.1, sa.z + 23.0))) * (1.0 - smoothstep(0.03, 0.085, abs(x))) * step(0.25, h_) * step(h_, hoch + 0.05);
+			col_ = mix(col_, vec3(0.82, 0.78, 0.68) * (0.9 + 0.2 * vn(vec3(x * 70.0, h_ * 70.0, 9.0))), rest * 0.55);     // Spachtelreste
+			if (h31(sa + 7.0) < 0.35) {
+				float kabel = (1.0 - smoothstep(0.004 - aa * 0.5, 0.004 + aa * 0.5, abs(x - 0.007 * sin(h_ * 8.0)))) * step(0.31, h_) * step(h_, 1.15);
+				col_ = mix(col_, vec3(0.025, 0.025, 0.03), kabel);
+			}
+			vec2 p = vec2(du, h_ - 0.30);
+			float rad = length(p);
+			float hof = 0.052 + 0.022 * vn(vec3(atan(p.y, p.x) * 2.5, sa.x, 31.0));      // ausgebrochener Putz um die Dose
+			col_ = mix(col_, flick * 0.85, 1.0 - smoothstep(hof - aa, hof + aa, rad));
+			float oben_ = p.y / max(rad, 1e-4);
+			col_ = mix(col_, vec3(0.72, 0.69, 0.60) * (1.0 - 0.28 * oben_), 1.0 - smoothstep(0.040 - aa, 0.040 + aa, rad));      // Dosenrand (Kunststoff)
+			col_ = mix(col_, vec3(0.060, 0.048, 0.038) * (1.0 - 0.6 * oben_), 1.0 - smoothstep(0.032 - aa, 0.032 + aa, rad));   // Dosenraum
+			if (h31(sa + 9.0) < 0.5) {
+				// Einsatz: helle Platte mit zwei Stiftloechern
+				float platte = 1.0 - smoothstep(0.021 - aa, 0.021 + aa, max(abs(p.x), abs(p.y)));
+				col_ = mix(col_, vec3(0.66, 0.63, 0.54) * (0.9 + 0.2 * vn(vec3(p * 300.0, 5.0))), platte);
+				col_ = mix(col_, vec3(0.03), platte * (1.0 - smoothstep(0.005 - aa, 0.005 + aa, length(vec2(abs(p.x) - 0.0095, p.y)))));
+			} else {
+				// leere Dose mit Tragring-Steg, zwei Schrauben und Aderenden
+				float steg = (1.0 - step(0.005, abs(p.y + 0.008))) * (1.0 - step(0.031, abs(p.x)));
+				col_ = mix(col_, vec3(0.34, 0.33, 0.31), steg);
+				col_ = mix(col_, vec3(0.55, 0.53, 0.50), 1.0 - smoothstep(0.0045 - aa * 0.5, 0.0045 + aa * 0.5, length(vec2(abs(p.x) - 0.023, p.y + 0.008))));
+				float ader = (1.0 - smoothstep(0.0025 - aa * 0.5, 0.0025 + aa * 0.5, abs(p.x + 0.008 - 0.35 * (p.y - 0.01)))) * step(0.0, p.y) * step(p.y, 0.026);
+				col_ = mix(col_, vec3(0.05, 0.09, 0.22), ader);
+				float ader2 = (1.0 - smoothstep(0.0025 - aa * 0.5, 0.0025 + aa * 0.5, abs(p.x - 0.008 + 0.5 * (p.y - 0.008)))) * step(-0.002, p.y) * step(p.y, 0.022);
+				col_ = mix(col_, vec3(0.28, 0.12, 0.05), ader2);
 			}
 		}
 	}
@@ -406,15 +498,13 @@ void fragment() {
 	SPECULAR = ist_rueck > 0.5 ? 0.25 : 0.5;
 	if (ip) {
 		// Relief in Weltrichtungen (die UV der Rueckseiten sind nicht einheitlich ausgerichtet)
-		vec2 n1 = textureGrad(ip_nrm, ip_uv, ip_dx, ip_dy).xy, n2 = textureGrad(ip_nrm, ip_uv * vec2(-1.0, 1.0) + vec2(0.37, 0.5), ip_dx * vec2(-1.0, 1.0), ip_dy * vec2(-1.0, 1.0)).xy;
-		n2.x = 1.0 - n2.x;
-		vec2 n = mix(n1, n2, ip_misch) * 2.0 - 1.0;
+		vec2 n = ip_nxy * 2.0 - 1.0;
 		vec3 tw = an_ip.x > an_ip.z ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
 		vec3 bw_ = an_ip.y > 0.7 ? vec3(0.0, 0.0, -1.0) : vec3(0.0, 1.0, 0.0);
 		NORMAL_MAP = vec3(0.5, 0.5, 1.0);
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(tw, 0.0)).xyz * n.x + (VIEW_MATRIX * vec4(bw_, 0.0)).xyz * n.y);
 		AO = 1.0;
-		ROUGHNESS = clamp(mix(textureGrad(ip_rgh, ip_uv, ip_dx, ip_dy).r, textureGrad(ip_rgh, ip_uv * vec2(-1.0, 1.0) + vec2(0.37, 0.5), ip_dx * vec2(-1.0, 1.0), ip_dy * vec2(-1.0, 1.0)).r, ip_misch), 0.82, 0.97);
+		ROUGHNESS = clamp(ip_rau, 0.82, 0.97);
 	}
 	if ((n_norm + n_dark) > 0 && ist_rueck < 0.5) {
 		// Fernansicht (Lord 16.12. 12:46 "das muss besser"): Fugenrelief und Steinfoto erzeugen Baender/Moire, sobald eine Lage nur wenige Pixel hoch ist.
