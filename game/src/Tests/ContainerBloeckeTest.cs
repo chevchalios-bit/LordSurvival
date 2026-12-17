@@ -7,7 +7,7 @@ namespace LordSurvival.Tests;
 /// <summary>
 /// Block-Bauer 3 (Master v19 S21/S23, Lord 16.12.: alle Behälter sind Container zum Lagern und für Beute; bewegliche Fächer, Türen,
 /// Schubladen nach der Knotenregel der Türen). Prüft die Einträge mit "container"/"animiert" in zugaenge_bb3.json und neue_bloecke.json:
-/// Slots 1–64 mit Beutegruppe (nur Station ohne "container" ist erlaubt, z. B. werkbank_rostig ohne
+/// Slots 1–64 mit Beutegruppe (Behälter und alles mit Tür/Klappe/Schublade braucht "container"; eine Werkbank mit nur "station" ist ohne Fach erlaubt, z. B. werkbank_rostig ohne
 /// Schublade); animierte GLB haben einen AnimationPlayer mit Clips open/close, alle genannten Knoten tuer_n/schublade_n
 /// existieren, Ruhelage = zu (Clip open bewegt mindestens einen Knoten weg von der Ruhelage, close bringt ihn zurück).
 /// Einbindung im TestRunner: ContainerBloeckeTest.Run().
@@ -46,8 +46,11 @@ public static class ContainerBloeckeTest
             {
                 foreach (var (id, e) in Eintraege(docs))
                 {
-                    bool behaelter = new[] { "werkbank", "kassentheke_gerade", "kuehlschrank", "eistruhe", "ladenregal", "werkzeugwagen", "werkzeugkasten" }.Any(id.Contains);
-                    if (!e.TryGetProperty("container", out var c)) { if (behaelter && !e.TryGetProperty("station", out _) && e.TryGetProperty("quelle", out var q) && (q.GetString() ?? "").Contains("Block-Bauer 3") && !id.Contains("klappe")) errs.Add("kein Container: " + id); continue; }
+                    // Behälterwort oder bewegliches Fach -> "container" Pflicht (Lord: Behälter = Container); nur Station reicht allein ohne Tür/Klappe/Schublade.
+                    bool behaelter = new[] { "kassentheke_gerade", "kuehlschrank", "eistruhe", "ladenregal", "werkzeugwagen", "werkzeugkasten", "schrank", "kiste", "truhe", "herd", "spind", "tresor" }.Any(id.Contains)
+                        || (e.TryGetProperty("animiert", out var an) && an.TryGetProperty("knoten", out var kn) && kn.EnumerateArray().Any(k => { var s = k.GetString() ?? ""; return s.StartsWith("tuer_") || s.StartsWith("klappe_") || s.StartsWith("schublade_"); }))
+                        || (id.Contains("werkbank") && !e.TryGetProperty("station", out _));
+                    if (!e.TryGetProperty("container", out var c)) { if (behaelter && e.TryGetProperty("quelle", out var q) && (q.GetString() ?? "").Contains("Block-Bauer 3") && !id.Contains("klappe")) errs.Add("kein Container: " + id); continue; }
                     n++;
                     int slots = c.GetProperty("slots").GetInt32();
                     if (slots < 1 || slots > 64) errs.Add($"{id}: {slots} Slots");
