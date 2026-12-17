@@ -74,3 +74,10 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - B f032989d: Godot-Arrays im Hintergrund gebaut, Upload Netz für Netz über Bilder (Budget 2 ms, mindestens ein Netz je Bild), eine Gruppe wird erst getauscht, wenn alle ihre Netze fertig sind. Hauptfaden je Bild: vorher bis 63 ms / 76 MB (10 Raketen, ganze Gruppe), jetzt max 12–16 ms / 9 KB (Cloud, Debug, Dummy-Renderer; Rest = Engine-Kopie AddSurfaceFromArrays eines großen Netzes).
 - C 9c3fd2be: Lochnetze aller neuen Lochblöcke vorab mit Parallel.ForEach (Kerne − 1); Ergebnis über den Zwischenspeicher, Hauptdurchlauf in fester Reihenfolge → bit-gleich (Test: Prüfsummen einkernig = parallel für Ziegel/Beton/Holz). Cloud 4 Kerne: ×2,2–2,8.
 - Feld „Mehrkern“: ja (A/B/C). Offen: PC-Messung Release (Leistungsprüfer), größtes Einzelnetz (Grundnetz 96-m-Gruppe) noch ein Stück → ggf. D (kleinere Gruppen).
+
+## Leistungsprüfer-P1 Rakete (PC a56d3784: Bild max 55–57 ms, Physik max 140 ms, bis 574 MB in einem Bild) – Abhilfe 98d8cdcc
+- Ursache 1 (Speicher): je Rakete ~200 MB Belegung im Netz-Task (Ausdünnen ~55 MB, Vernetzen ~16 MB, Felder je Gitterzelle ~37 MB, Neubau unveränderter Netze). Abhilfe: Felder je Zelle weg (bit-gleich), Nachbarlisten aus Vorrat je Faden, unveränderte Netzschlüssel als Platzhalter (Signatur je Schlüssel, Prüfsumme wie Vollbau). Cloud-Test: 140–187 MB statt 156–279 MB je Rakete (wächst mit der Zahl schon gelochter Zellen), GC-Pause je Rakete 0–4 ms (SustainedLowLatency).
+- Ursache 2 (Physik, Code-Befund, nicht gemessen): Lochform als Form-Eigner am großen StaticBody3D → jeder Treffer baut dessen Sammelform (alle Formen des Baus) neu. Abhilfe: Lochkollision je Teil und Block-Abschnitte (16 m) auf eigenen kleinen Körpern; PieceFromHit/Gehoert erkennen sie.
+- Mehrkern: Ausdünnen-Vorrat ist [ThreadStatic], Wiederverwendungstabelle gehört dem einen laufenden Neuaufbau-Task.
+- Cloud-Messlauf mit Raketen nicht möglich (Software-Render: 1 Rakete in 10 min) → Messung nur am PC (LS_MESS_LOCH=1, Vergleich LS_NETZ_VOLL=1).
+- Tests: WandBruchTest 49/49, Hash-Proben 98216E4B / F397F858 / 262E9099 unverändert.
