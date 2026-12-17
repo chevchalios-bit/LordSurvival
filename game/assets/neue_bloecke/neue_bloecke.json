@@ -382,7 +382,7 @@
    ]
   },
   "ls_block_attika_aussenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_attika_aussenecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1.glb",
    "masse_m": [
     0.738,
     0.587,
@@ -390,7 +390,7 @@
    ]
   },
   "ls_block_attika_ende_links_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_attika_ende_links_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1.glb",
    "masse_m": [
     0.69,
     0.635,
@@ -398,7 +398,7 @@
    ]
   },
   "ls_block_attika_ende_rechts_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_attika_ende_rechts_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1.glb",
    "masse_m": [
     0.69,
     0.635,
@@ -406,7 +406,7 @@
    ]
   },
   "ls_block_attika_gerade_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_attika_gerade_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1.glb",
    "masse_m": [
     1.0,
     0.587,
@@ -414,7 +414,7 @@
    ]
   },
   "ls_block_attika_gerade_b_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_attika_gerade_b_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1.glb",
    "masse_m": [
     1.0,
     0.587,
@@ -422,7 +422,7 @@
    ]
   },
   "ls_block_attika_innenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_attika_innenecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1.glb",
    "masse_m": [
     0.738,
     0.587,
@@ -854,7 +854,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_aussenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_aussenecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1.glb",
    "masse_m": [
     0.687,
     0.524,
@@ -862,7 +862,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_bestand_ablauf_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_bestand_ablauf_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1.glb",
    "masse_m": [
     1.0,
     0.524,
@@ -870,7 +870,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1.glb",
    "masse_m": [
     0.52,
     0.524,
@@ -878,7 +878,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1.glb",
    "masse_m": [
     1.0,
     0.524,
@@ -886,7 +886,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1.glb",
    "masse_m": [
     0.5,
     0.524,
@@ -894,7 +894,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1.glb",
    "masse_m": [
     0.52,
     0.524,
@@ -902,7 +902,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1.glb",
    "masse_m": [
     1.0,
     0.524,
@@ -910,7 +910,7 @@
    ]
   },
   "ls_block_dachrinne_halbrund_innenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_halbrund_innenecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1.glb",
    "masse_m": [
     0.52,
     0.524,
@@ -918,7 +918,7 @@
    ]
   },
   "ls_block_dachrinne_kasten_bestand_ecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_kasten_bestand_ecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1.glb",
    "masse_m": [
     1.0,
     0.125,
@@ -926,7 +926,7 @@
    ]
   },
   "ls_block_dachrinne_kasten_bestand_ende_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_kasten_bestand_ende_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1.glb",
    "masse_m": [
     1.0,
     0.125,
@@ -934,7 +934,7 @@
    ]
   },
   "ls_block_dachrinne_kasten_bestand_gerade_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_kasten_bestand_gerade_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1.glb",
    "masse_m": [
     1.0,
     0.125,
@@ -942,7 +942,7 @@
    ]
   },
   "ls_block_dachrinne_kasten_bestand_traufe_1_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_kasten_bestand_traufe_1_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1.glb",
    "masse_m": [
     1.0,
     0.145,
@@ -950,7 +950,7 @@
    ]
   },
   "ls_block_dachrinne_kasten_bestand_traufe_2_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_kasten_bestand_traufe_2_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1.glb",
    "masse_m": [
     1.0,
     0.145,
@@ -958,7 +958,7 @@
    ]
   },
   "ls_block_dachrinne_rund_bestand_gross_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_rund_bestand_gross_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1.glb",
    "masse_m": [
     1.0,
     0.502,
@@ -966,7 +966,7 @@
    ]
   },
   "ls_block_dachrinne_rund_bestand_klein_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_dachrinne_rund_bestand_klein_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1.glb",
    "masse_m": [
     1.0,
     0.252,
@@ -1038,7 +1038,7 @@
    ]
   },
   "ls_block_eckpfeiler_ziegel_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_eckpfeiler_ziegel_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1.glb",
    "masse_m": [
     0.76,
     1.086,
@@ -1118,7 +1118,7 @@
    ]
   },
   "ls_block_fallrohr_auslauf_duennwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_auslauf_duennwand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1.glb",
    "masse_m": [
     0.42,
     1.029,
@@ -1126,7 +1126,7 @@
    ]
   },
   "ls_block_fallrohr_auslauf_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_auslauf_vollwand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1.glb",
    "masse_m": [
     0.42,
     1.029,
@@ -1134,7 +1134,7 @@
    ]
   },
   "ls_block_fallrohr_bodeneinlauf_dn110_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_bodeneinlauf_dn110_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1.glb",
    "masse_m": [
     0.122,
     1.0,
@@ -1142,7 +1142,7 @@
    ]
   },
   "ls_block_fallrohr_frei_dn100_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_frei_dn100_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1.glb",
    "masse_m": [
     0.106,
     1.0,
@@ -1150,7 +1150,7 @@
    ]
   },
   "ls_block_fallrohr_gerade_duennwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_gerade_duennwand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1.glb",
    "masse_m": [
     0.42,
     1.029,
@@ -1158,7 +1158,7 @@
    ]
   },
   "ls_block_fallrohr_gerade_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_gerade_vollwand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1.glb",
    "masse_m": [
     0.42,
     1.029,
@@ -1166,7 +1166,7 @@
    ]
   },
   "ls_block_fallrohr_kastenrinne_ablauf_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_kastenrinne_ablauf_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1.glb",
    "masse_m": [
     1.0,
     0.996,
@@ -1174,7 +1174,7 @@
    ]
   },
   "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1.glb",
    "masse_m": [
     0.098,
     0.698,
@@ -1182,7 +1182,7 @@
    ]
   },
   "ls_block_fallrohr_knie_duennwand_wandzelle_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_knie_duennwand_wandzelle_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1.glb",
    "masse_m": [
     0.09,
     0.436,
@@ -1190,7 +1190,7 @@
    ]
   },
   "ls_block_fallrohr_knie_kastenrinne_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_knie_kastenrinne_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1.glb",
    "masse_m": [
     0.098,
     1.015,
@@ -1198,7 +1198,7 @@
    ]
   },
   "ls_block_fallrohr_knie_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_knie_vollwand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1.glb",
    "masse_m": [
     0.098,
     1.015,
@@ -1206,7 +1206,7 @@
    ]
   },
   "ls_block_fallrohr_revision_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_fallrohr_revision_vollwand_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1.glb",
    "masse_m": [
     0.432,
     1.095,
@@ -3191,7 +3191,7 @@
    ]
   },
   "ls_block_markise_ecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_markise_ecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ecke_1x1.glb",
    "masse_m": [
     1.0,
     1.004,
@@ -3199,7 +3199,7 @@
    ]
   },
   "ls_block_markise_ende_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_markise_ende_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ende_1x1.glb",
    "masse_m": [
     1.04,
     0.944,
@@ -3207,7 +3207,7 @@
    ]
   },
   "ls_block_markise_gerade_2x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_markise_gerade_2x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_gerade_2x1.glb",
    "masse_m": [
     2.04,
     1.035,
@@ -4893,7 +4893,7 @@
    "licht_zustand": "zerbrochen"
   },
   "ls_block_vordach_glas_ecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_glas_ecke_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1.glb",
    "masse_m": [
     1.1,
     1.076,
@@ -4901,7 +4901,7 @@
    ]
   },
   "ls_block_vordach_glas_gerade_3x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_glas_gerade_3x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1.glb",
    "masse_m": [
     3.0,
     1.076,
@@ -5117,7 +5117,7 @@
    ]
   },
   "ls_block_vordach_wellblech_gerade_3x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_3x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_wellblech_gerade_3x1.glb",
    "masse_m": [
     3.0,
     1.076,
