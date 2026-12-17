@@ -347,3 +347,14 @@ Weiter nur Muster (Index unveraendert). **Kein Spielbild, keine Note**, Shader n
 - **5 B Speicher je Bild: Ursache nicht belegt, nichts geaendert.** Im Fensterpfad (`DekoModelle`, `WandsetStein`) gibt es keinen Code je Bild.
 
 **Pruefpunkte Tageslauf:** Zeichenaufrufe derselben Szene gegen 190 (alt) und 435 (vorher); Profile/Holz gleich hell wie vorher (nicht doppelt gedaempft); keine Farbsaeume an Atlasraendern aus 5/20/50 m; Spinnweben noch erkennbar, nicht weiss; Speicher je Bild erneut messen, einmal mit und einmal ohne Fenster in derselben Szene.
+
+## QS-Lauf 17.12. Nacharbeit 6: Dachrinnen, Stahlblende (Master v19 Kap. 04d/13d)
+
+Geaendert: `p41_dachrinne.py`, `p43_pfeiler_blende.py`. Nur Textur- und Geometriekontrolle ohne Godot/Blender (Godot lief, PBR-Vorschau gesperrt). **Kein Spielbild, keine Note.** vorab_pruefung: Rinnen 108 GLB, Pfeiler/Blende 24 GLB, je 0 Fehler.
+- **Rund gross, Proportion:** Aussenmasse (1 x 1 m, 0,5 m tief) stammen vom alten Modell und bleiben. Gegen die Fass-Wirkung zwei Traegerbaender mit Spreize, Randwulst 14 statt 7 mm, eigene Flaechentextur (Ablauffahnen, Sohlenschmutz). Kleiner Durchmesser waere eine Masszahl-Aenderung: Entscheidung Lord.
+- **Schaeden 5 m:** Dellen ab beschaedigt tiefer und breiter (alle Rinnen), ab verwittert grosse dunkle, weissliche und rostbraune Flecken.
+- **Stahlblende:** Kantfalz oben und unten (10 mm vorstehend), Deckfalz heller; ab verwittert ausgeblichene Felder, Rostsaum, laengere Rostfahnen. Pfeiler unveraendert (bytegleich).
+- Dreiecke: Rund gross heil 3924 -> 4564, zerstoert 7512 -> 7976; Flaechen 2 -> 5 (heil), 5 -> 8 (zerstoert). Blende 3x1 heil 1376 -> 1472, zerstoert 15950 -> 20532 (Profil hat mehr Kanten). Halbrund unveraendert.
+- Neue Rinnentexturen brauchen noch den Godot-Import (`.import` danach einchecken).
+
+**Pruefpunkte Tageslauf:** Rund gross aus 2/5 m: liest als Rinne? Baender ohne Flimmern, unten kein Z-Kampf mit dem Untergrund (5 mm Ueberstand); heil neben verwittert aus 5 m unterscheidbar (Rinne und Blende); Flecken nicht zu blockig oder zu bunt; Blendenfalz aus 5 m sichtbar, Stoss bei 2x1/3x1 und Ecken sauber; Dellen ohne Durchstossen von Laub/Haltern; Zeichenaufrufe Rinne rund messen.

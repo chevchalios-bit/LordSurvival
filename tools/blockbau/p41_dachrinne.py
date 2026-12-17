@@ -216,6 +216,7 @@ FLAECHEN = {   # Art: (Bild W, H, Breite m, Hoehe m, Ausgabe W, H)
     "aussen": (2048, 512, 1.0, 0.232, 2048, 512), "innen": (2048, 512, 1.0, 0.225, 2048, 512),
     "wulst": (2048, 128, 1.0, 0.040, 2048, 128), "rohr": (512, 2048, 0.283, 1.0, 512, 2048),
     "kasten": (2048, 512, 1.0, 0.370, 2048, 512),
+    "rund": (1024, 1024, 1.0, 1.570, 1024, 1024),
 }
 
 
@@ -276,6 +277,13 @@ def flaeche(art, st):
             patina(0.38 * laeufer(((v - v0) % 1.0) * 1.0, 0.24, np.clip(seite, 0, 1)) * (np.abs(seite - 0.5) < 0.5))
         patina(np.clip((n(0.03) * 0.7 + fein * 0.3 - 0.6) * 2.6, 0, 1) * 0.33)                                     # Ausbluehungen (wolkig)
         schmutz(np.clip((n(0.05) * 0.6 + n(0.012) * 0.4 - 0.58) * 3, 0, 1) * 0.32, (78, 80, 58))                  # gruengraue Flecken
+    elif art == "rund":                                          # grosse Rundrinne: v 0/1 = beide Oberkanten, 0,5 = Sohle
+        rand_v = np.minimum(v, 1 - v)
+        for i, s in enumerate((0.11, 0.36, 0.63, 0.9)):
+            seite = (u - s) / 0.13 + 0.5
+            schmutz(laeufer(rand_v * 1.57, 0.5, np.clip(seite, 0, 1)) * (np.abs(seite - 0.5) < 0.5) * 0.7, (66, 60, 46))     # Ablauffahnen
+        schmutz(np.clip(1 - np.abs(v - 0.5 - (mittel - 0.5) * 0.1) / 0.14, 0, 1) * (0.3 + grob) * (0.5 + fein) * 0.8, (84, 74, 50))
+        schmutz(np.clip(1 - rand_v / 0.025, 0, 1) * (0.3 + grob) * 0.7)
     else:                                                        # Kasten: v entlang des Profils, 0 hinten oben .. 1 vorn oben
         for s in (0.22, 0.78):
             seite = (u - s - 0.02) / 0.09 + 0.5
@@ -298,6 +306,13 @@ def flaeche(art, st):
         if st:
             dunkel = np.clip((_wert(rng, W, H, bm, hm, 0.09) * 0.65 + mittel * 0.35 - (0.66, 0.60, 0.56)[st - 1]) * 5, 0, 1)
             a = _misch(a, dunkel * 0.7, (62, 58, 48)); rau = rau + 60 * dunkel; metall = metall * (1 - 0.6 * dunkel)
+    if st and art != "rohr":                                     # aus 5 m lesbar: wenige grosse Flecken (dunkel, weisslich, rostbraun)
+        gf = lambda z: _wert(rng, W, H, bm, hm, z) * 0.75 + mittel * 0.25
+        g1 = np.clip((gf(0.16) - (0.60, 0.56, 0.52)[st - 1]) * 6, 0, 1); a = _misch(a, g1 * 0.72, (50, 47, 40))
+        rau = rau + 60 * g1; metall = metall * (1 - 0.6 * g1)
+        patina(np.clip((gf(0.22) - 0.62) * 6, 0, 1) * (0.6 + 0.4 * fein) * 0.8)
+        g2 = np.clip((gf(0.11) - (0.70, 0.62, 0.57)[st - 1]) * 7, 0, 1) * (0.55 + 0.6 * fein)
+        a = _misch(a, np.clip(g2, 0, 0.92), (118, 64, 32)); rau = rau * (1 - g2 * 0.8) + 215 * g2 * 0.8; metall = metall * (1 - g2)
     hoehe = 0.35 * wolke + 0.25 * blume
     gx = np.roll(hoehe, -1, 1) - np.roll(hoehe, 1, 1); gy = np.roll(hoehe, -1, 0) - np.roll(hoehe, 1, 0)
     nrm = np.dstack([128 - gx * 14, 128 + gy * 14, np.full((H, W), 255.0)])
@@ -755,8 +770,8 @@ def rinnenform(k, R, st, tief, ydn, halb, anz=2, knick=None, stufe=None):
     for i in range(anz if st == 3 else 1):
         s = R.L * ((0.27 + 0.48 * i) if anz > 1 else 0.3) + k.rng.uniform(-0.04, 0.04) * R.L
         c = R.ort(s, halb, ydn); n = R.ort(s, 1.0, 0) - R.ort(s, 0.0, 0); n = n / np.linalg.norm(n)
-        orte.append((c, -(n * 0.75 + UP * 0.75), tief * (3.0 if st == 2 else 4.2)))
-    dl = dellen(k.rng, st, orte, min(0.15, R.L * 0.3))
+        orte.append((c, -(n * 0.75 + UP * 0.75), tief * (4.0 if st == 2 else 5.2)))
+    dl = dellen(k.rng, st, orte, min(max(0.18, halb * 0.6), R.L * 0.35))
     kt, kb = knick or (0.04, 0.15)
     kt *= 1.0 if st == 2 else 1.6
     erster = R.lang[0]
@@ -1119,22 +1134,48 @@ def baue_kasten(k, m, name):
 
 
 # ------------------------------------------------------------------ grosse Rundrinnen
+def traegerband(m, R, st, s, rad, kaputt=False, breit=0.035):
+    """Flachstahlband aussen um die grosse Rinne (folgt Dellen und Knick) mit Spreize zwischen den Raendern; kaputt = Band halb, ohne Spreize."""
+    th = np.linspace(0, math.pi * (0.55 if kaputt else 1.0), 25)
+    ra = rad + 0.005
+    def pkt(q, r, a): return R.p(s + q, -r * math.cos(a), rad - r * math.sin(a))
+    def radial(a): return np.array(VORN) * -math.cos(a) - UP * math.sin(a)
+    am = np.array([[radial(a) for a in th]] * 2)
+    netz(m, halterblech(st), np.array([[pkt(q, ra, a) for a in th] for q in (-breit, breit)]), [[(a / math.pi, v_) for a in th] for v_ in (0.0, 1.0)], am, N=am)
+    for q in (-breit, breit):
+        seit = np.tile(np.array((1.0 if q > 0 else -1.0, 0, 0)), (2, len(th), 1))
+        netz(m, halterblech(st), np.array([[pkt(q, r, a) for a in th] for r in (rad - 0.001, ra)]), [[(a * 0.5, r) for a in th] for r in (0.0, 0.05)], seit, N=seit)
+    if not kaputt:
+        d = rad - 0.012
+        for y, n in ((rad - 0.004, UP), (rad - 0.016, -UP)):
+            P = np.array([[R.p(s + q, x, y) for x in (-d, 0.0, d)] for q in (-breit * 0.6, breit * 0.6)])
+            netz(m, halterblech(st), P, [[(x, v_) for x in (0, 2, 4)] for v_ in (0.0, 0.3)], np.tile(n, (2, 3, 1)), N=np.tile(n, (2, 3, 1)))
+        for q, n in ((-breit * 0.6, -1.0), (breit * 0.6, 1.0)):
+            P = np.array([[R.p(s + q, x, y) for x in (-d, 0.0, d)] for y in (rad - 0.016, rad - 0.004)])
+            nn = np.tile(np.array((n, 0, 0)), (2, 3, 1))
+            netz(m, halterblech(st), P, [[(x, v_) for x in (0, 2, 4)] for v_ in (0.0, 0.1)], nn, N=nn)
+        for x in (-d + 0.02, d - 0.02): niet(m, st, R.p(s, x, rad - 0.004), UP, 0.008)
+
+
 def baue_rund(k, m, name):
     st = STUFE[k.zust]; zm = zink(st)
-    rad, t, rw = (0.5, 0.006, 0.007) if name == "gross" else (0.25, 0.0045, 0.005)
+    rad, t, rw = (0.5, 0.006, 0.014) if name == "gross" else (0.25, 0.0045, 0.005)
     R = Rinne([(-0.5, 0, 0), (0.5, 0, 0)], [VORN], t)
     rinnenform(k, R, st, 0.022 * rad / 0.5 + 0.006, rad - 0.01, rad - t, anz=2, knick=(0.17 * rad, 0.24), stufe=(rad * 0.12, rad * 0.9))
     rm = rad - t / 2
     profil = [(-rm * math.cos(a), rad - rm * math.sin(a)) for a in np.linspace(0, math.pi, 41)]
     fein = schadensstellen(R, st, rad, rad * 0.25, 0.05 * rad / 0.5 + 0.012)
     loch = lochfunktion(k, R, st, rad * 0.62, rad * 0.28)
-    R.schale(m, zm, profil, schritt=0.07, extra=fein + R.lochstellen, loch=loch)
+    R.schale(m, zm, profil, schritt=0.07, extra=fein + R.lochstellen, loch=loch, flaechen=(flaeche("rund", st), flaeche("rund", st), 0.0))
     R.schale(KOL, kmat(), profil[::4], schritt=0.34)
-    for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (0.005 if rad > 0.3 else 0.003), rw, extra=R.wulststellen if d > 0 else fein, loch=bruch_wulst(R) if d > 0 else None)
+    for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (rw - 0.002 if rad > 0.3 else 0.003), rw, extra=R.wulststellen if d > 0 else fein, loch=bruch_wulst(R) if d > 0 else None)
     risskarten(m, R, profil, t)
     rostplacken(k, m, R, st, profil, t, 0.12 * rad / 0.5 + 0.02)
     for s in (0.012, 0.988):                                      # Stosssicken an den Anschluessen
         schlauch(m, zm, [R.p(s, a[0] * (1 - t / rad), a[1] + t * 0.5) for a in profil[::2]], 0.0028, segs=6)
+    if rad > 0.3:                                                 # zwei Traegerbaender mit Spreize: liest als Rinne, nicht als Fass
+        for i, s in enumerate((0.2, 0.8)):
+            traegerband(m, R, st, s, rad, kaputt=st == 3 and i == 1)
     ri = rad - t
     boden = lambda d: rad - math.sqrt(max(ri * ri - d * d, 0.0))
     fuellung(m, k.rng, R, st, boden, ri * 0.8, gr=0.035 if rad > 0.3 else 0.028, menge=2.2 if rad > 0.3 else 1.4)

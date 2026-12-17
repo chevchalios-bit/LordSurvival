@@ -726,7 +726,7 @@ def baue_pfeiler(k):
 # ====================================================================== Blende
 TW, TH = 1024, 384
 # Querschnitt (s = nach aussen ab Blechrueckseite, y): gekantetes Blech mit oberer und unterer Abkantung
-PROFIL = runden([(-0.02, 0.600), (0.022, 0.600), (0.022, 0.990), (-0.010, 0.990),
+PROFIL = runden([(-0.02, 0.600), (0.022, 0.600), (0.022, 0.636), (0.012, 0.646), (0.012, 0.946), (0.022, 0.956), (0.022, 0.990), (-0.010, 0.990),
                  (-0.010, 0.976), (0.0, 0.962), (0.0, 0.630), (-0.02, 0.612)], 0.008, 5)
 BOGEN = [0.0]
 for _i in range(len(PROFIL)): BOGEN.append(BOGEN[-1] + math.dist(PROFIL[_i], PROFIL[(_i + 1) % len(PROFIL)]))
@@ -757,7 +757,7 @@ def blech(zust, falz=False):
     a = _misch(a, (100, 93, 78), np.clip(staub * 0.8 + oben * 0.25 + unten * (0.28 + 0.04 * st), 0, 0.55))
     # Abplatzer und Rost: heil nur vereinzelt an der Unterkante, ab verwittert zunehmend (v waechst mit y, nach unten = kleinere Zeile)
     feld = _noise(103, TH, TW, 56, 24) + 0.55 * _noise(104, TH, TW, 170, 70) + 0.25 * np.clip(1 - (y_v - 0.6) / 0.05, 0, 1)
-    schwelle = (1.50, 1.36, 1.24, 1.16)[st]
+    schwelle = (1.50, 1.22, 1.14, 1.08)[st]
     saum = np.clip((feld - schwelle + 0.035) * 14, 0, 1); kern = np.clip((feld - schwelle) * 14, 0, 1)
     fahne = np.zeros((TH, TW), np.float32)
     for n_ in range(2, 62, 3): fahne = np.maximum(fahne, np.roll(kern, -n_, 0) * (1 - n_ / 62))
@@ -767,11 +767,18 @@ def blech(zust, falz=False):
     a = _misch(a, (90, 56, 38), kern)
     a = _misch(a, (52, 32, 22), kern * np.clip((fein - 0.55) * 4, 0, 1))
     a *= 1 - 0.035 * st
+    if st:                                                       # verwittert klar anders: ausgeblichener, kreidiger Lack in grossen Feldern, Rostsaum unten
+        kreide = np.clip((_noise(110, TH, TW, 7, 3) * 0.7 + _noise(111, TH, TW, 30, 11) * 0.3 - 0.40) * 3.2, 0, 1)
+        a = _misch(a, (112, 122, 138), kreide * 0.62)
+        zahn = _noise(112, TH, TW, 44, 9) * 0.7 + _noise(113, TH, TW, 190, 60) * 0.3
+        saumrost = np.clip((0.655 + 0.11 * (zahn - 0.5) - y_v) / 0.02, 0, 1) * np.clip((zahn - 0.36) * 5, 0, 1)
+        a = _misch(a, (116, 66, 36), saumrost * 0.9)
     ro = 134 + 60 * np.clip(hell + unten, 0, 1) + 90 * kern + 70 * staub + 8 * st
     me = 30 * np.ones((TH, TW), np.float32) + 40 * kern
     hoehe = fein * 0.35 + _noise(107, TH, TW, 460, 190) * 0.3 + saum * 0.9 - kern * 1.3
     nm = _normal(hoehe, 0.8)
-    if falz: a = a * 1.12; ro = ro - 6
+    if st: ro = ro + 45 * kreide + 60 * saumrost; me = me * (1 - saumrost)
+    if falz: a = a * 1.35; ro = ro - 6
     _M[key] = _mat(_name("ls_stahl_falz_lack" if falz else "ls_stahl_lack", zust), a, nm, np.clip(ro, 0, 250) * np.ones((TH, TW)), me, qa=82, qn=68)
     return _M[key]
 
@@ -964,13 +971,13 @@ def baue_blende(k):
 
     def zier(xa, xb):
         """Deckfalz je Meter und Schrauben auf der Frontflaeche zwischen xa und xb."""
-        z = ZF + 0.022
+        z = ZF + 0.012                                              # vertiefte Sichtflaeche zwischen den Kantfalzen
         for m in range(1, w):                                       # Stosse nur zwischen zwei Metern, sonst glatt wie alt
             x = x0 + m - 0.012
             if xa - 1e-6 <= x and x + 0.024 <= xb: falzleiste(R, MF, x, z)
         for i, x in enumerate(np.linspace(x0 + 0.12, x1 - 0.12, max(2, int(round(w * 2.0))))):
             if xa <= x <= xb and not (st >= 2 and i == 1):
-                rostfleck(R, MR, x, 0.80, z, rng, 0.35 * st); schraube(R, MZ, MD, (x, 0.80, z), (0, 0, 1))
+                rostfleck(R, MR, x, 0.80, z, rng, min(0.7 * st, 1.4)); schraube(R, MZ, MD, (x, 0.80, z), (0, 0, 1))
 
     def seite(fehlt=False):
         sg = 1 if ecke == "rechts" else -1; x = (x1 if sg > 0 else x0)
