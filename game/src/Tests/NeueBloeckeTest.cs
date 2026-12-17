@@ -281,18 +281,20 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (errs.Count == 0, errs.Count == 0 ? $"{n} animierte Tore/Türen, davon {fluegel2} mit zweitem Flügel: alle Flügel mit Kanal und Kollision" : string.Join(" | ", errs.Take(6)));
         });
-        Try("Maschendraht: Material mit extras alpha_ferne bzw. Scissor „draht“ wird auf AlphaHash gestellt, fremdes Scissor-Material bleibt (UNGETESTET, A2 BB2)", () =>
+        Try("Maschendraht: AlphaHash nur bei extras alpha_ferne oder Alpha-Material mit „draht“/„geflecht“; deckendes „draht“-Material und Laub bleiben (UNGETESTET, A2 BB2)", () =>
         {
-            var a = new Godot.StandardMaterial3D { ResourceName = "ls_maschendraht_zink", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };
-            var b = new Godot.StandardMaterial3D { ResourceName = "laub", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };
-            var c = new Godot.StandardMaterial3D { ResourceName = "x", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };
-            var ex = new Godot.Collections.Dictionary { ["alpha_ferne"] = "alpha_to_coverage" }; c.SetMeta("extras", ex);
-            var root = new Godot.Node3D(); var m = new Godot.BoxMesh();
-            foreach (var mat in new[] { a, b, c }) { var mi = new Godot.MeshInstance3D { Mesh = new Godot.BoxMesh() }; mi.Mesh.SurfaceSetMaterial(0, mat); root.AddChild(mi); }
+            var a = new Godot.StandardMaterial3D { ResourceName = "ls_maschendraht_zink", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };      // Scissor mit Alpha + Name
+            var b = new Godot.StandardMaterial3D { ResourceName = "laub", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };                      // Laub: bleibt Scissor
+            var c = new Godot.StandardMaterial3D { ResourceName = "x", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };                          // Scissor + extras alpha_ferne
+            c.SetMeta("extras", new Godot.Collections.Dictionary { ["alpha_ferne"] = "alpha_to_coverage" });
+            var d = new Godot.StandardMaterial3D { ResourceName = "ls_zhm_draht", Transparency = Godot.BaseMaterial3D.TransparencyEnum.Disabled };                   // deckender Hof-Metallzaun: Gegenfall
+            var root = new Godot.Node3D();
+            foreach (var mat in new[] { a, b, c, d }) { var mi = new Godot.MeshInstance3D { Mesh = new Godot.BoxMesh() }; mi.Mesh.SurfaceSetMaterial(0, mat); root.AddChild(mi); }
             DekoModelle.DrahtAlphaFerne(root);
-            bool ok = a.Transparency == Godot.BaseMaterial3D.TransparencyEnum.AlphaHash && c.Transparency == Godot.BaseMaterial3D.TransparencyEnum.AlphaHash && b.Transparency == Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor;
+            var H = Godot.BaseMaterial3D.TransparencyEnum.AlphaHash; var S = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor; var X = Godot.BaseMaterial3D.TransparencyEnum.Disabled;
+            bool ok = a.Transparency == H && c.Transparency == H && b.Transparency == S && d.Transparency == X;
             root.Free();
-            return (ok, ok ? "Draht per Name und per extras auf AlphaHash, Laub unverändert" : $"a {a.Transparency}, b {b.Transparency}, c {c.Transparency}");
+            return (ok, ok ? "Scissor+Name und extras auf AlphaHash, Laub Scissor, deckendes ls_zhm_draht unverändert" : $"a {a.Transparency}, b {b.Transparency}, c {c.Transparency}, d {d.Transparency}");
         });
         Try("Variantenmuster: Wahl deterministisch, bei 4 Varianten über 32×32 Zellen jede ≥ 15 %, ohne „varianten“ bleibt der Hauptpfad (UNGETESTET, Master v19 Kap. 13d)", () =>
         {

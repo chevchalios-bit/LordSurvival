@@ -161,12 +161,16 @@ public static class DekoModelle
                 { bm.Transparency = BaseMaterial3D.TransparencyEnum.AlphaHash; bm.AlphaHashScale = 1.0f; bm.AlphaAntialiasingMode = BaseMaterial3D.AlphaAntiAliasing.Off; }
         }
     }
-    /// <summary>Alpha-Maske mit Ferne-Hinweis (extras) oder, bei alten GLB ohne extras, Scissor-Material mit „draht“/„geflecht“ im Namen.</summary>
+    /// <summary>
+    /// Draht-Material fuer AlphaHash: (1) extras alpha_ferne gesetzt (ausdruecklicher Hinweis des Bauers), oder (2) das Material hat wirklich Alpha
+    /// (glTF alphaMode MASK/BLEND = Transparenz aktiv, nicht Disabled) UND „draht“/„geflecht“ im Namen. Der Name allein reicht NICHT:
+    /// deckende Metallzaeune (z. B. ls_zhm_draht, BB2 Hof-Metallzaun) bleiben unveraendert. Laub (Scissor ohne Hinweis/Namen) bleibt Scissor.
+    /// </summary>
     internal static bool IstDrahtMaterial(BaseMaterial3D bm)
     {
-        if (bm.Transparency != BaseMaterial3D.TransparencyEnum.AlphaScissor && bm.Transparency != BaseMaterial3D.TransparencyEnum.AlphaHash) return false;
         if (bm.HasMeta("extras") && bm.GetMeta("extras").VariantType == Variant.Type.Dictionary)
         { var d = bm.GetMeta("extras").AsGodotDictionary(); if (d.ContainsKey("alpha_ferne")) return true; }
+        if (bm.Transparency == BaseMaterial3D.TransparencyEnum.Disabled) return false;      // deckend: Name zaehlt nicht
         string n = bm.ResourceName?.ToLowerInvariant() ?? "";
         return n.Contains("draht") || n.Contains("geflecht");
     }
