@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4080
+Requested V-Sync mode: Disabled
+
+Klang: 1385 Dateien zum Laden im Hintergrund angestellt in 28,9 ms
+Klang: Hintergrundladen fertig nach 825 ms
+Project FPS: 4539 (0.22 mspf)
+Generator ls-gen-3.0 · Seed "LORD-16" · Größe 3072 m · Hash 82C9E2B4F454E6B5
+Landschaft: Höhe 21–526 m, Gebirgszüge 2, Talausgänge 2, Flüsse 1, Bäche 14, Gewässerlänge 8,2 km, Seen 1 (12,3 ha)
+Stimmigkeitsprüfung Landschaft: stimmig
+Stimmigkeitsprüfung Biome: stimmig
+Straßennetz: 43 Abschnitte · Autobahn 1 (2,7 km), Bundesstrasse 5 (6,7 km), Rampe 4 (0,4 km), Landstrasse 6 (4,4 km), Kreisstrasse 10 (4,2 km), Umgehung 2 (1,2 km), Feldweg 12 (3,4 km), Pfad 3 (0,8 km)
+Brücken der Autobahn über andere Straßen: 2
+Straßenabschnitte für Verschleiß: 1817
+Gewässer: 9 Teiche, 3 Weiher, 4 Löschteiche
+Händler: Handelsposten Hoffmeister (Ruinenstadt Grüntal, Stufe 2, Preis ×1,09), Handelsposten Wagner (Eichendorf, Stufe 1, Preis ×0,98), Handelsposten Seidel (Krähenbrunn, Stufe 1, Preis ×0,94), Handelsposten Ostermann (Raststätte, Stufe 1, Preis ×0,97)
+  Wegweiser bei -373,-475 (3 Äste, aus B 38): S Weiler Rabenstal 0,6 km; S Ruinenstadt Grüntal 0,9 km; R Autobahn 0,6 km
+  Wegweiser bei -373,-475 (3 Äste, aus B 38): S Eichendorf 0,2 km; L Autobahn 0,6 km
+  Wegweiser bei -373,-475 (3 Äste, aus Umgehung Eichendorf): L Eichendorf 0,2 km; R Weiler Rabenstal 0,6 km; R Ruinenstadt Grüntal 0,9 km
+  Wegweiser bei 8,-560 (3 Äste, aus B 38): S Ruinenstadt Grüntal 0,5 km; R Weiler Rabenstal 0,2 km
+  Wegweiser bei 8,-560 (3 Äste, aus B 38): S Eichendorf 0,6 km; S Autobahn 1 km; L Weiler Rabenstal 0,2 km
+  Wegweiser bei 8,-560 (3 Äste, aus K 31): L Eichendorf 0,6 km; L Autobahn 1 km; R Ruinenstadt Grüntal 0,5 km
+  Wegweiser bei 455,-85 (4 Äste, aus B 39): S Ruinenstadt Grüntal 0,5 km; R Autobahn 0,3 km
+  Wegweiser bei 455,-85 (4 Äste, aus B 39): S Krähenbrunn 1 km; L Autobahn 0,3 km
+  Wegweiser bei 455,-85 (4 Äste, aus Umgehung Ruinenstadt Grüntal): S Autobahn 0,3 km; L Ruinenstadt Grüntal 0,5 km; R Krähenbrunn 1 km
+  Wegweiser bei 455,-85 (4 Äste, aus Umgehung Ruinenstadt Grüntal): L Krähenbrunn 1 km; R Ruinenstadt Grüntal 0,5 km
+  Wegweiser bei 705,90 (3 Äste, aus A 60 Zubringer): R Autobahn 0,1 km
+  Wegweiser bei 705,90 (3 Äste, aus A 60 Anschluss): L Ruinenstadt Grüntal 0,7 km
+  Wegweiser bei 705,90 (3 Äste, aus A 60 Anschluss): L Autobahn 0,1 km; R Ruinenstadt Grüntal 0,7 km
+  Wegweiser bei 608,-78 (3 Äste, aus A 60 Zubringer): S Ruinenstadt Grüntal 0,6 km
+  Wegweiser bei 608,-78 (3 Äste, aus A 60 Zubringer): S Autobahn 0,2 km
+  Wegweiser bei 608,-78 (3 Äste, aus Umgehung Ruinenstadt Grüntal): L Ruinenstadt Grüntal 0,6 km; R Autobahn 0,2 km
+  Wegweiser bei -527,46 (4 Äste, aus A 60 Zubringer): S Autobahn 0,1 km; R Weiler Mühlgrund 0,1 km
+  Wegweiser bei -527,46 (4 Äste, aus A 60 Anschluss): S Eichendorf 0,4 km; L Weiler Mühlgrund 0,1 km
+  Wegweiser bei -527,46 (4 Äste, aus K 27): L Eichendorf 0,4 km; R Autobahn 0,1 km
+  Wegweiser bei -507,-185 (3 Äste, aus A 60 Zubringer): S Eichendorf 0,2 km
+  Wegweiser bei -507,-185 (3 Äste, aus A 60 Zubringer): S Weiler Mühlgrund 0,3 km; S Autobahn 0,3 km
+  Wegweiser bei -507,-185 (3 Äste, aus Umgehung Eichendorf): L Weiler Mühlgrund 0,3 km; L Autobahn 0,3 km; R Eichendorf 0,2 km
+Wegweiser: 7 Kreuzungen außerorts, 22 Tafeln
+Straßenausstattung: Mittelwand 428, Leitplanke 720, Betonsperre 12, Wrack 9, Ausfahrtschild 4, Ortsschild 31, Wegweiser 22
+Siedlungsbericht (Kapitel 01a):
+  City: 1 Orte, 409 Gebäude, kleinster Abstand zum nächsten Ort 162 m
+  Town: 2 Orte, 138 Gebäude, kleinster Abstand zum nächsten Ort 179 m
+  Village: 5 Orte, 83 Gebäude, kleinster Abstand zum nächsten Ort 148 m
+  Hamlet: 8 Orte, 27 Gebäude, kleinster Abstand zum nächsten Ort 146 m
+  Farm: 8 Orte, 21 Gebäude, kleinster Abstand zum nächsten Ort 146 m
+  Hut: 4 Orte, 2 Gebäude, kleinster Abstand zum nächsten Ort 171 m
+  ForestHouse: 3 Orte, 3 Gebäude, kleinster Abstand zum nächsten Ort 180 m
+  RestStop: 2 Orte, 2 Gebäude, kleinster Abstand zum nächsten Ort 205 m
+Bunkerbericht (Kapitel 01b/01c):
+  Stufe 0: 27 Anlagen, 27 Teile, 27 Räume, Geheimräume 0 · Zugänge: Cellar 27
+  Stufe 1: 19 Anlagen, 19 Teile, 29 Räume, Geheimräume 0 · Zugänge: Shelf 7, Carpet 12
+  Stufe 2: 21 Anlagen, 21 Teile, 87 Räume, Geheimräume 0 · Zugänge: Shelf 6, Boards 10, Well 3, Portal 2
+  Stufe 3: 4 Anlagen, 4 Teile, 47 Räume, Geheimräume 0 · Zugänge: Boards 2, Well 2
+  Stufe 4: 2 Anlagen, 4 Teile, 42 Räume, Geheimräume 0 · Zugänge: Well 2
+  Stufe 5: 1 Anlagen, 4 Teile, 48 Räume, Geheimräume 1 · Zugänge: Boards 1
+Aufträge (Kapitel 09): 15 Aushänge, 132 Aufträge · Suche 8, Raeumen 38, Bergen 36, Liefern 15, Verteidigen 10, Reparieren 10, Erkunden 9, Strom 6
+
+Weltgenerierung 2531 ms
+Gebäude und Bunker: 282848 Bauteile, 655 bewegliche Objekte, 79 Bunker, 8163 ms
+[Zombies] voll bis 15 m, Zwischenstufe bis 45 m (ohne LOD0b-Modell, voll bis zur Fernstufe), Schatten für die nächsten 50 (LS_ZOMBIE_LOD0, LS_ZOMBIE_LOD1, LS_ZOMBIE_SCHATTEN_N, LS_AUS=zombieschatten)
+WAFFEN Arme res://assets/waffen/arme/spieler_arme.glb: Skelett 53 Knochen, Hauttextur 2048 px
+WAFFEN Arme7 res://assets/animation/ego7/ego_7d_1zu1_v21.glb: Clips 34, Anker Waffe7R, Hauttextur 2048 px res://assets/animation/ego7/ego_7d_1zu1_v21_1.png
+WAFFEN Clip ego_schwung_beidhaendig: geladen (38 Spuren, 0,95 s)
+WAFFEN SetWeapon rohr: 2,4 ms
+WAFFEN Ego7 rohr: Ruhe FP_Club_Hold, Schlag FP_Club_Fire, Versatz 0,00
+Project FPS: 490 (2.04 mspf)
+Project FPS: 1 (1000.00 mspf)
+Project FPS: 147 (6.80 mspf)
+Ladebild: Gelände vorgeladen in 3710 ms (882 Abschnitte, Warteschlange 0), Effekte vorgewärmt in 69 ms (Bäume 5000 ms, 68 Bluttexturen im Atlas), Speicherbereinigung 30 ms
+LADEZEIT: Start bis Menü 2,6 s (Ziel ≤ 5 s) · Welt spielbar 137,9 s (Ziel ≤ 20 s) · Gelände fertig 137,9 s (Ziel ≤ 30 s)
+FEHLERBERICHT ladezeit: Ladezeit über dem Ziel → I:\LordSurvival\_ui_bild_pr99\fehlerberichte\20261217_134228_ladezeit
+Project FPS: 17 (58.82 mspf)
+AUSRUESTUNGSPROBE Welt bereit
+AUSRUESTUNGSPROBE Gegenstandsbilder: jeder Gegenstand hat Bild oder eigenes Symbol: ok
+Project FPS: 34 (29.41 mspf)
+AUSRUESTUNGSPROBE Öffnen mit Taste P: ok
+AUSRUESTUNGSPROBE Pistole belegt: ok
+AUSRUESTUNGSPROBE Nahkampf belegt: ok
+AUSRUESTUNGSPROBE Werkzeug belegt: ok
+AUSRUESTUNGSPROBE Schnellzugriff 6–0 aus dem Gürtel: ok
+AUSRUESTUNGSPROBE Magazine: ok (5/8, Reserve 8/8)
+AUSRUESTUNGSPROBE Plätze vollständig: ok
+AUSRUESTUNGSPROBE Werte aus dem Spiel: ok
+AUSRUESTUNGSPROBE Anlegen auf Schnellzugriff 0: ok
+AUSRUESTUNGSPROBE Spielbild gespeichert
+Project FPS: 10 (100.00 mspf)
+AUSRUESTUNGSPROBE Schließen mit Taste P: ok
+AUSRUESTUNGSPROBE Gegenprobe (ungebundene Taste öffnet nichts): ok
+FEHLERWACHE Kosten: Wache Ø 0,3 µs/Bild, RucklerFlags Ø 13,7 µs/Bild über 9725 Bilder
