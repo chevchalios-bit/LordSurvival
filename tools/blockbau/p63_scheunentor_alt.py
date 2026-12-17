@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from glbbau import Mesh, write_glb, Mat
 import phmat as PH
 import p39_fluegeltor_holz as P
+import p60_holztuer_alt as P60
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p63"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
@@ -41,7 +42,7 @@ def holzbild(zust):
     rng = np.random.default_rng(zlib.crc32(("scheune" + zust).encode()))
     def rausch(c):
         return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
-    fade = min(1.0, 0.38 * st)                                                       # verwittert: Beize ausgeblichen, grauer Schleier
+    fade = min(0.9, 0.6 * st)                                                         # verwittert: Beize ausgeblichen, grauer Schleier
     beize = np.array((116, 60, 47), np.float32) * (1 - fade) + np.array((122, 106, 94), np.float32) * fade
     col = beize * np.clip(lum, 0.25, 1.9)[..., None] ** 0.9
     hell = np.clip((lum - np.quantile(lum, 0.86 - 0.04 * st)) / 0.25, 0, 1) * (0.55 + 0.45 * rausch((6, 14)))
@@ -74,21 +75,73 @@ def mats(zust):
     return dict(holz=holz, riegel=holz, eisen=zink, zarge=holz, beton=beton)
 
 
+def brett_bruch(B, m, xa, xb, y0, y1, zb0, zb1, slot, rng, teile):
+    """Brett aus Stuecken (teile = [(a, b, splitter_unten, splitter_oben)]): Bruchenden laengs gesplittert (p60.splitter), volle Brettstaerke."""
+    u0 = (P.FUGE_U + (slot % 9) / 9.0) * P.KACHEL + 0.004; dx = u0 - xa; mk = B.mark()
+    for (a, b, su, so) in teile:
+        if b - a < 0.04: continue
+        B.box(m["holz"], xa + dx, xb + dx, a, b, zb0, zb1, ch=0.002, col=False)
+        for yb, s_, on in ((a, -1, su), (b, 1, so)):
+            if not on: continue
+            k = B.mark(); P60.splitter(B, m["holz"], xa + dx, xb + dx, yb, s_, zb1 - zb0, rng, n=int(rng.integers(3, 6)), innen=True)
+            B.xform(k, None, (0.0, 0.0, (zb0 + zb1) / 2))
+    B.xform(mk, None, (-dx, 0.0, 0.0))
+
+
+def bruchstuecke(R_, m, n, zc, rng, w):
+    """abgebrochene Brettstuecke am Boden in der Zelle (Seite mit mehr Platz), flach liegend, Enden gesplittert."""
+    seite = 1 if zc <= 0 else -1; za, zb = (zc + 0.12, 0.44) if seite > 0 else (-0.44, zc - 0.12)
+    if zb - za < 0.12: za, zb = sorted((zc - 0.3 * seite, zc - 0.12 * seite))
+    for _ in range(n):
+        L = rng.uniform(0.25, 0.7); F = Mesh(); mk = F.mark()
+        brett_bruch(F, m, -0.055, 0.055, -L / 2, L / 2, -BD / 2, BD / 2, int(rng.integers(0, 9)), rng, [(-L / 2, L / 2, rng.random() < 0.7, True)])
+        a = rng.uniform(0, math.pi); Rx = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)
+        Ry = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+        x = rng.uniform(-w / 2 + 0.4, w / 2 - 0.4); z = rng.uniform(za, zb)
+        F.xform(mk, Ry @ Rx, (x, BD / 2 + 0.002 + rng.uniform(0, 0.01), z))
+        Q = np.array([p for d in F.prims.values() for p in d["P"]])               # ganz in der Zelle halten
+        F.xform(mk, None, (min(0.0, w / 2 - 0.02 - Q[:, 0].max()) + max(0.0, -w / 2 + 0.02 - Q[:, 0].min()), 0.0,
+                           min(0.0, 0.48 - Q[:, 2].max()) + max(0.0, -0.48 - Q[:, 2].min())))
+        for k, d in F.prims.items():
+            if k in R_.prims:
+                o = len(R_.prims[k]["P"])
+                for key in ("P", "N", "T", "C", "S"): R_.prims[k].setdefault(key, []).extend(d.get(key, []))
+                R_.prims[k]["I"].extend([i + o for i in d["I"]])
+            else: R_.prims[k] = d
+
+
 def fluegel(B, m, bw, H, sg, zust, rng):
     """wie p39.fluegel, aber Riegel/Baender auf alter Hoehe (0,35 / Mitte / H-0,3) und lange verzinkte Baender mit Kloben."""
     y0, y1 = 0.02, H
     nb = max(2, int(round(bw / P.BB))); w_ = bw / nb
     zb0, zb1 = 0.0, BD
-    fehlt = set()
+    schad = {}                                               # Brett k -> "bruch" (Loch mit Splittern) | "weg" (fehlt ganz) | "haengt" (unten ab, haengt am oberen Nagel)
     if zust in ("beschaedigt", "zerstoert"):
-        for _ in range(2 if zust == "beschaedigt" else 4): fehlt.add(int(rng.integers(1, nb - 1)))
+        ks = list(rng.permutation(np.arange(1, nb - 1)))
+        plan = ["bruch", "unten_ab"] if zust == "beschaedigt" else (["bruch", "bruch", "weg", "haengt"] if sg > 0 else ["bruch", "bruch", "unten_ab"])
+        for art_, k in zip(plan, ks): schad[int(k)] = art_
+    unten = []                                               # (xa, xb, ya, yb): vorhandene Brettflaeche im Fussbereich (fuer den Feuchtrand)
     for k in range(nb):
         xa, xb = k * w_ - 0.0005, (k + 1) * w_ + 0.0005
         if sg < 0: xa, xb = -xb, -xa
-        br = None
-        if k in fehlt:
-            lo = rng.uniform(0.1, 0.5); br = (lo, min(y1 - 0.25, lo + rng.uniform(0.35, 0.9)))
-        P.brett(B, m, xa, xb, y0, y1, zb0, zb1, int(rng.integers(0, 9)), rng, bruch=br)
+        slot = int(rng.integers(0, 9)); a_ = schad.get(k)
+        if a_ is None: P.brett(B, m, xa, xb, y0, y1, zb0, zb1, slot, rng); unten.append((xa, xb, y0, y0 + 0.45)); continue
+        if a_ == "weg": continue
+        if a_ == "bruch":
+            lo = rng.uniform(0.12, 0.55); hi = min(y1 - 0.3, lo + rng.uniform(0.35, 0.85))
+            brett_bruch(B, m, xa, xb, y0, y1, zb0, zb1, slot, rng, [(y0, lo, False, True), (hi, y1, True, False)])
+            unten.append((xa, xb, y0, min(lo - 0.03, y0 + 0.45))); unten.append((xa, xb, hi + 0.03, y0 + 0.45))
+        elif a_ == "unten_ab":
+            lo = rng.uniform(0.25, 0.6)
+            brett_bruch(B, m, xa, xb, y0, y1, zb0, zb1, slot, rng, [(lo, y1, True, False)])
+            unten.append((xa, xb, lo + 0.03, y0 + 0.45))
+        elif a_ == "haengt":                                  # unteres Teil weg, oberes Stueck nur noch am oberen Riegelnagel, ausgeschwenkt
+            lo = rng.uniform(0.7, 1.1); yp = H - 0.3; mk = B.mark()
+            brett_bruch(B, m, xa, xb, y0, y1, zb0 + 0.006, zb1 + 0.006, slot, rng, [(lo, yp + 0.12, True, False)])
+            a = math.radians(rng.uniform(9, 15)) * (1 if rng.random() < 0.5 else -1); xc = (xa + xb) / 2
+            Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+            B.xform(mk, None, (-xc, -yp, 0.0)); B.xform(mk, Rz, (xc, yp, 0.0))
+            B.tube(m["eisen"], (xc, yp, zb1 + 0.006), (xc, yp, zb1 + 0.016), 0.005, segs=6, col=False)      # der eine Nagel
     zr0, zr1 = zb0 - 0.035, zb0
     rys = [0.35, round(H / 2, 3), round(H - 0.3, 3)]
     xl, xr = (0.04, bw - 0.04) if sg > 0 else (-bw + 0.04, -0.04)
@@ -99,6 +152,18 @@ def fluegel(B, m, bw, H, sg, zust, rng):
         L = math.hypot(xb - xa, yb - ya) - 0.06; a = math.atan2(yb - ya, xb - xa)
         P.balken(B, m["riegel"], (xa + xb) / 2, (ya + yb) / 2, L, 0.12, zr0, zr1, a, int(rng.integers(0, 9)))
     za = zb1 + 0.0015
+    if zust != "heil":                                        # Feucht-/Moosrand unten, Rostlaeufer unter Baendern und Schrauben (Aufleger)
+        fuss, lauf = P60.decal_mats("scheune", zust, fugen=nb, hell=True)
+        x0_, x1_ = (0.0, bw) if sg > 0 else (-bw, 0.0)
+        for (xa, xb, ya, yb) in unten:                       # nur auf vorhandenen Brettern (kein Aufleger ueber Loechern), UV durchgehend ueber den Fluegel
+            if yb - ya < 0.02: continue
+            u = lambda x: (x - x0_) / (x1_ - x0_); v = lambda y: (y0 + 0.45 - y) / 0.45; z_ = zb1 + 0.0008
+            B.tri(fuss, (xa, ya, z_), (xb, ya, z_), (xb, yb, z_), hint=np.array([0, 0, 1.0]), uvs=[(u(xa), v(ya)), (u(xb), v(ya)), (u(xb), v(yb))])
+            B.tri(fuss, (xa, ya, z_), (xb, yb, z_), (xa, yb, z_), hint=np.array([0, 0, 1.0]), uvs=[(u(xa), v(ya)), (u(xb), v(yb)), (u(xa), v(yb))])
+        for y in (rys[0], rys[-1]):
+            for t in list(np.linspace(0.09, bw * 0.72 - 0.08, 6))[::2] + [0.0]:
+                xl_ = sg * t; L = rng.uniform(0.12, 0.3)
+                P60.aufleger(B, lauf, xl_ - 0.025, xl_ + 0.025, y - 0.026 - L, y - 0.02, zb1 + 0.0011)
     for y in (rys[0], rys[-1]):                                                           # Langband 50x5 verzinkt, ~0,72 Fluegelbreite, Spitze leicht verjuengt
         x_end = sg * bw * 0.72
         B.box(m["eisen"], min(0.0, x_end - sg * 0.05), max(0.0, x_end - sg * 0.05), y - 0.026, y + 0.026, za, za + 0.005, ch=0.0012, col=False)
@@ -144,6 +209,7 @@ def baue(lage, zust, out, grund=False):
     pts = [rc + np.array([0.028 * math.sin(2 * math.pi * k / n), -0.028 * (1 - math.cos(2 * math.pi * k / n)), 0.0]) for k in range(n + 1)]
     for q0, q1 in zip(pts, pts[1:]): B1.tube(m["eisen"], tuple(q0), tuple(q1), 0.0045, segs=6, caps=False, col=False)
     B1.box(m["eisen"], bw - 0.185, bw - 0.155, yr - 0.06, yr - 0.03, za, za + 0.006, ch=0.001, col=False)
+    if zust in ("beschaedigt", "zerstoert"): bruchstuecke(R, m, 2 if zust == "beschaedigt" else 4, zc, rng, w)
     fl = [("blatt", B1, hl, +1), ("blatt2", B2, hr, -1)]
     extras = dict(block_masse=[w, h, 1], lage=lage, zustand=zust, variante="rotbraun_gebeizt", aufschlag="aussen" if auf > 0 else "innen",
                   oeffnung_licht=[round(w - 2 * PF - 0.14, 3), round(H, 3)], remaster_von_alt=True, alt_masse_m=[3.0, 3.0, 0.277],
