@@ -157,10 +157,11 @@ def keil(M, mat, x0, x1, z0, z1, yb, s, L, xt, zt):
 def splitter(M, m, xa, xb, yb, s, zb0, zb1, rng):
     """Laengs zur Faser gebrochene Kante (wie Scheunentor p63): Keile verschiedener Breite/Laenge, duenne Fasern, Hirnholz frisch."""
     w = xb - xa; cuts = np.sort(rng.uniform(0, 1, int(rng.integers(2, 4)))); gr = [0.0] + list(cuts) + [1.0]
-    for g0, g1 in zip(gr, gr[1:]):
+    hoch = rng.permutation([0.006, 0.02, 0.045, 0.09, 0.13]); erst = True
+    for i, (g0, g1) in enumerate(zip(gr, gr[1:])):
         if g1 - g0 < 0.12: continue
-        x0, x1 = xa + w * g0, xa + w * g1; L = 0.012 + 0.08 * rng.random() ** 2.0 + (0.07 if rng.random() < 0.2 else 0.0)
-        keil(M, m["holz"] if rng.random() < 0.4 else m["frisch"], x0, x1, zb0 + 0.001, zb1 - 0.001, yb, s, L, rng.uniform(x0, x1), rng.uniform(zb0, zb1) + rng.uniform(-0.008, 0.003))
+        x0, x1 = xa + w * g0, xa + w * g1; L = hoch[i % 5] * rng.uniform(0.7, 1.3)              # ungleich hoch, keine Krone
+        keil(M, m["holz"] if (erst or rng.random() < 0.35) else m["frisch"], x0, x1, zb0 + 0.001, zb1 - 0.001, yb, s, L, rng.uniform(x0, x1), rng.uniform(zb0, zb1) + rng.uniform(-0.008, 0.003)); erst = False
     for _ in range(int(rng.integers(2, 4))):
         xf = rng.uniform(xa + 0.004, xb - 0.004); zf = rng.uniform(zb0 + 0.004, zb1 - 0.004)
         keil(M, m["frisch"], xf - 0.0025, xf + 0.0025, zf - 0.0015, zf + 0.0015, yb, s, rng.uniform(0.04, 0.14), xf + rng.normal(0, 0.005), zf + rng.uniform(-0.012, 0.004))
