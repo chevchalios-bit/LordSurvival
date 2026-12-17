@@ -406,3 +406,29 @@ Offen: Sohlen wirken facettierter und glatter als vorher (weniger koernig). `bet
 Offen: Bruchgrund glatter als vorher (Korn nur noch ueber die Normalmap des Scans und 4 Zuschlagkoerner je Ausbruch), kleine Nebensplitter am Ausbruch fehlen jetzt. `ecke`/`krone` beschaedigt (1163 bis 2021, aus p21/p29) sind nicht angefasst.
 
 **Pruefpunkte Tageslauf:** 1,4 m und 5 m, `voll`, `ende`, `sockel` beschaedigt: Schaden aus 5 m lesbar, liest sich als Bruch (nicht als glatte Mulde oder Stern); Rand ohne dunklen Saum oder Schattierungsflecken auf der Wandflaeche; keine helle Linie in 1 m Hoehe; Risse und Bewehrung schweben nicht.
+
+## Vorbereitung Varianten BB1 Prio A (17.12., Master v19 Kap. 04d/13d) – nur Plan, nichts gebaut
+
+Erst ausfuehren, wenn das jeweilige Muster nach **Spielbild** eine Note hat. Ziel je Familie: 4 bis 5 Varianten und 3 Zustaende. Kein Index-Eintrag vorher.
+
+### Fenster (`p46_fenster_muster.py`, `bauen(material, stil, variante, lage, farbe)`)
+| variante | Inhalt | Stand |
+|---|---|---|
+| 1 | gebraucht | Muster |
+| 2 | Gardinenrest und Aufkleber | Muster (nur PVC) |
+| 3 | Rollo innen halb herunter, schief | neu |
+| 4 | Sichtfolie bzw. Zeitung innen an einem Teil der Scheibe | neu |
+| 5 | Fliegengitterrest, eingerissen | neu |
+- Je `material` pvc/holz, Farben weiss/braun/anthrazit, alle vier Lagen (`mitte`, `vorn`, `hinten`, `alt`); Farbvarianten brauchen noch die drei Lagen neben `alt`.
+- Zustaende: die vorhandenen (verschmutzt, gesprungen, zerbrochen, zugenagelt, ausgerissen) auf das neue Muster uebertragen; Parameter `zust` fehlt in `bauen` noch.
+- Vorher klaeren: Flaechen je Block (6 bis 7) und Texturflaeche je zusaetzlicher Variante; Varianten sollen die zwei Atlanten von Variante 1 teilen.
+
+### Duenne Wandsets (`p47_wandset_duenn_muster.py`, `bau(art, form, zust, var, lage)`)
+- Varianten sind vorhanden: ruhig 1 bis 4, seltene Merkmale Holz 5 bis 8, Wellblech 5 bis 7. Zustaende nur `var` 1.
+- Ausrollen: `verwittert/beschaedigt/zerstoert` fuer `var` 2 bis 4 (Maserung, Rost, Loecher kommen nach Welt aus `wandduenn.gdshader`, also zuerst pruefen, ob eigene Zustands-GLBs je Variante ueberhaupt sichtbar anders sind). Lagen `vorn/mitte/hinten` nur fuer `var` 1; weitere Lagen erst bei Bedarf der POIs.
+
+### Beton / Stahlbeton (`p49_beton_geometrie.py`, `PLAN` mit `(art, form, zust, var)`)
+- Heil und verwittert: Vielfalt kommt aus dem Welt-Shader, keine neuen GLBs.
+- Beschaedigt: `var` 2 bis 4 fuer `beton_voll` (andere Lage der Ausbrueche ueber `M.schadensliste(..., var)`), je rund 760 Dreiecke. Noetig dafuer: `baue()` liest die Quelle heute unter dem Namen der Variante aus BASIS; fuer neue `_vN` die Grundvariante als Quelle nehmen. `netz_beschaedigt` nimmt `var` schon.
+- Neue IDs `ls_block_wandset_beton_voll_v2..v4_1x1_beschaedigt` brauchen auch heil und verwittert unter derselben ID (Kopie der Grundform) und Zufallswahl bzw. Setzen durch die POI-Bauer.
+- Stahlbeton hat keine beschaedigten Zustaende; erst entscheiden, ob sie gebraucht werden.
