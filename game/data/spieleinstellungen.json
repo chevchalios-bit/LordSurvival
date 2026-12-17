@@ -224,21 +224,6 @@
    "eingebaut": false
   },
   {
-   "schluessel": "zombie_dichte",
-   "name": "Zombiedichte (Orte, 10a)",
-   "kategorie": "Zombies",
-   "typ": "prozent",
-   "standard": 100,
-   "bereich": [
-    0,
-    300
-   ],
-   "einheit": "%",
-   "vorbild": "7DtD MaxSpawnedZombies",
-   "eingebaut": true,
-   "wirkt_auf": "Population.TargetFor (Zielzahl je Kachel)"
-  },
-  {
    "schluessel": "wanderhorden",
    "name": "Wanderhorden (10b)",
    "kategorie": "Zombies",

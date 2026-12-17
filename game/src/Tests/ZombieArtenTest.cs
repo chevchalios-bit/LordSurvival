@@ -59,16 +59,16 @@ public static class ZombieArtenTest
         bool stats = iw >= 0 && sim.Hp[iw] == wp.Hp && sim.HpMax[iw] == wp.Hp && sim.Species[iw] != 0 && sim.Hp[isl] == 100f && sim.Species[isl] == 0;
         GameRules.Set("zombie_wahrnehmung", 2);
         bool ws = GameRules.WildSense == 2f;
-        GameRules.Set("zombie_dichte", 200); GameRules.Set("wanderhorden", 0);
-        bool sw = GameRules.ZombieDensity == 2f && !GameRules.Wanderhorden;
+        GameRules.Set("wanderhorden", 0);
+        bool sw = !GameRules.Wanderhorden;
         GameRules.ResetAll();
-        bool def = GameRules.ZombieDensity == 1f && GameRules.WildSense == 0f && GameRules.Wanderhorden;
+        bool def = GameRules.WildSense == 0f && GameRules.Wanderhorden;
         // Horden-Ereignis bei ausgeschalteten Wanderhorden: keine neue Horde
         var hd = new HordeDirector(w, w.SeedHash, 0);
         GameRules.Set("wanderhorden", 0);
         var h = hd.Update(1000, new Godot.Vector3(0, 0, 0), sim, rnd);
         GameRules.ResetAll();
         bool noH = h == null;
-        return (stats && ws && sw && def && noH, $"Werte der Art im Sim {stats}, Wahrnehmung-Schalter {ws}, Dichte/Wanderhorden {sw}, Standard unverändert {def}, keine Horde bei aus {noH}");
+        return (stats && ws && sw && def && noH, $"Werte der Art im Sim {stats}, Wahrnehmung-Schalter {ws}, Wanderhorden {sw}, Standard unverändert {def}, keine Horde bei aus {noH}");
     }
 }

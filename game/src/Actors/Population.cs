@@ -73,7 +73,7 @@ public sealed class Population
             }
         dominant = ZoneType.Wild; int best = -1;
         foreach (var (k, v) in counts) if (v > best) { best = v; dominant = k; }
-        return (int)MathF.Round(sum / 25f * Density * LordSurvival.Core.GameRules.ZombieDensity);
+        return (int)MathF.Round(sum / 25f * Density);
     }
 
     private static float ZoneMean(ZoneType z) { var (a, b) = Targets[z]; return (a + b) * 0.5f; }
