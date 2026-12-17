@@ -138060,6 +138060,551 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Bretter fehlen"
+  },
+  "ls_block_schiebetor_werkstatt_3x3": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_hinten.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.185
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.185
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_hinten_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.185
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.97
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Laufwagen aus der Schiene, Blatt haengt schief, Blech aufgerissen, Bretter fehlen"
+  },
+  "ls_block_schiebetor_werkstatt_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_mitte.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_mitte_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.886
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Laufwagen aus der Schiene, Blatt haengt schief, Blech aufgerissen, Bretter fehlen"
+  },
+  "ls_block_schiebetor_werkstatt_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_vorn.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_vorn_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.6,
+   "oeffnet": "schieben",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_schiebetor_werkstatt_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schiebetor_werkstatt_alt/ls_block_schiebetor_werkstatt_3x3_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    6.285,
+    2.98,
+    0.97
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    3,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "fahrweg_x": 3.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x unter der Schiene in die Nachbarzellen (Schiene/Endpfosten dort)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Blech, Poly Haven CC0, Ton blaugrau + Ockerrostfilm wie mat_torblat); cc0:stahl_verzinkt_rostadern (Rahmen/Schiene); cc0:weathered_planks (Bretter)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern (alte Stahlbloecke), Poly Haven CC0 weathered_planks, rust_coarse_01"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Laufwagen aus der Schiene, Blatt haengt schief, Blech aufgerissen, Bretter fehlen"
   }
  }
 }
