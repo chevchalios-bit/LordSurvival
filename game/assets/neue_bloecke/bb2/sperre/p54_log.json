@@ -251,13 +251,13 @@
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_mitte_beschaedigt",
-  "dreiecke": 278,
-  "bytes": 12604
+  "dreiecke": 1526,
+  "bytes": 46372
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_mitte_zerstoert",
-  "dreiecke": 278,
-  "bytes": 12592
+  "dreiecke": 3974,
+  "bytes": 109320
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_vorn",
@@ -271,13 +271,13 @@
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_vorn_beschaedigt",
-  "dreiecke": 278,
-  "bytes": 12596
+  "dreiecke": 1526,
+  "bytes": 46364
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_vorn_zerstoert",
-  "dreiecke": 278,
-  "bytes": 12580
+  "dreiecke": 3974,
+  "bytes": 109312
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_hinten",
@@ -291,13 +291,13 @@
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_hinten_beschaedigt",
-  "dreiecke": 278,
-  "bytes": 12608
+  "dreiecke": 1526,
+  "bytes": 46376
  },
  {
   "name": "ls_block_sperre_hoecker_1x1_hinten_zerstoert",
-  "dreiecke": 278,
-  "bytes": 12592
+  "dreiecke": 3974,
+  "bytes": 109324
  },
  {
   "name": "ls_block_sperre_bruchstein_klein_a_2x1",

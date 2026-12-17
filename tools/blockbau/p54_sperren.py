@@ -175,7 +175,7 @@ def baue_sperre(var, lage, zust, out):
     rng = np.random.default_rng(zlib.crc32(nm.encode()))
     D = 2 * profil(var)[0][0]; zc = {"mitte": 0.0, "vorn": 0.5 - D / 2 - 0.005, "hinten": -0.5 + D / 2 + 0.005}[lage]
     if var == "hoecker": zc = 0.0 if lage == "mitte" else zc
-    mat = beton_textur(var, zust, int(rng.integers(0, 4))); bm = bruchmat(zust); st_ = stahl()
+    mat = beton_textur(var, zust, int(rng.integers(0, 4)), pid="concrete_layers_02" if var == "hoecker" else "concrete_wall_006"); bm = bruchmat(zust); st_ = stahl()
     M = Mesh()
     x0, x1 = -L / 2, L / 2
     # Abplatzer (beschaedigt/zerstoert): Mulden an Kanten der Krone und Fusskanten
@@ -228,6 +228,14 @@ def baue_sperre(var, lage, zust, out):
             Rz = np.array([[math.cos(-roll), -math.sin(-roll), 0], [math.sin(-roll), math.cos(-roll), 0], [0, 0, 1]])
             R = Ry @ Rz; piv = np.array((x1, 0.0, zc)); M.xform(mk, R, piv - R @ piv)
         M.cols.append(("box", (a, b, 0.0, profil(var)[-1][1], zc - D / 2, zc + D / 2)))
+    if var == "hoecker" and zust in ("beschaedigt", "zerstoert"):                # Hoecker: Spitze abgeschlagen -> Bewehrungsstummel + Brocken am Fuss (in der Zelle)
+        for (dx, dz) in ((-0.07, -0.06), (0.07, 0.05), (0.0, 0.0), (0.06, -0.07))[: (2 if zust == "beschaedigt" else 4)]:
+            M.tube(st_, (dx, 0.86, zc + dz), (dx + rng.uniform(-0.04, 0.04), 0.9 + rng.uniform(0.0, 0.08), zc + dz + rng.uniform(-0.03, 0.03)), 0.008, segs=6, col=False)
+        for k in range(1 if zust == "beschaedigt" else 3):
+            ang = rng.uniform(0, 2 * math.pi); r_ = 0.43
+            c = np.array((math.cos(ang) * r_, 0.07, zc + math.sin(ang) * r_ * 0.9)); s_ = np.array((0.09, 0.06, 0.08)) * rng.uniform(0.8, 1.3)
+            yaw = rng.uniform(0, 3); R = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
+            brocken(M, mat, c, s_, rng, R)
     M.einpassen((-w / 2, 0.0, -0.5), (w / 2, 1.0, 0.5), rand=0.004)
     extras = dict(funktion="statisch", block_masse=[w, 1, 1], lage=lage, zustand=zust, variante=var, familie="sperre",
                   textur_quelle=QUELLE, quellen=["Poly Haven CC0: concrete_wall_006, concrete_wall_007, rusty_metal_02"],
