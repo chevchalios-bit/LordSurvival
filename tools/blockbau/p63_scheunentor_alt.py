@@ -66,13 +66,70 @@ def holzbild(zust):
     return m
 
 
+def moosrand(zust, nb):
+    """Feuchtrand unten (schwarzgruen) + Moos dunkel oliv, weich, in den Brettfugen und an der Unterkante hochgewachsen. Eigen (prozedural)."""
+    key = ("moos", zust, nb)
+    if key in _C: return _C[key]
+    st = {"verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32(("moos" + zust).encode()))
+    Wd, Hd = 1024, 320
+    def rausch(c):
+        return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((Wd, Hd), Image.BICUBIC), np.float32) / 255
+    yy = np.linspace(0, 1, Hd)[:, None] * np.ones((1, Wd)); hoch = 1 - yy                 # v 0 oben (0,45 m), 1 = Unterkante
+    xx = np.ones((Hd, 1)) * np.linspace(0, 1, Wd)[None, :]
+    fr = (xx * nb) % 1.0; fuge = np.exp(-(np.minimum(fr, 1 - fr) / 0.05) ** 2)
+    n1, n2, n3 = rausch((4, 20)), rausch((10, 60)), rausch((30, 160))
+    reich = np.clip(hoch ** 0.5 * 0 + (1 - hoch), 0, 1)                                   # 1 unten
+    feucht = np.clip(reich ** 2.2 * (0.8 + 0.5 * n1) * 1.2 - 0.05, 0, 1) * min(1.0, 0.8 * st)
+    wuchs = reich ** 1.6 * (0.55 + 0.6 * n1) + fuge * reich ** 0.8 * 0.7 * (0.5 + n2)
+    moos = np.clip((wuchs * (0.6 + 0.5 * n2) - 0.24) * 2.2, 0, 1) * min(1.0, 0.85 * st)
+    moos = np.asarray(Image.fromarray((moos * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2)), np.float32) / 255
+    col = np.zeros((Hd, Wd, 3), np.float32) + np.array((20, 24, 16))
+    mc = np.array((48, 56, 26)) * (0.75 + 0.45 * n3[..., None])
+    col = col * (1 - moos[..., None]) + mc * moos[..., None]
+    al = np.clip(np.maximum(feucht * 0.7, moos * 0.92), 0, 1)
+    bio = io.BytesIO(); Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA").save(bio, "PNG")
+    nb_ = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(nb_, "JPEG"); ob = io.BytesIO(); Image.new("RGB", (8, 8), (255, 240, 0)).save(ob, "JPEG")
+    m = Mat("ls_scheunentor_moos_%s" % zust, "x", custom=(bio.getvalue(), nb_.getvalue(), ob.getvalue()), metal=0.0, rough=1.0, alpha=1.0); m.noatlas = True
+    _C[key] = m
+    return m
+
+
 def mats(zust):
     verw = zust != "heil"
-    holz = holzbild(zust)
+    holz = holzbild(zust); _C["holz_akt"] = holz
     zink = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_scheunentor_zink%s" % ("_alt" if verw else ""), n=512, tint=(184, 187, 185), metal=0.65,
                   ruhig=0.6 if not verw else 0.15, dunkel=1.0 if not verw else 0.85, rost_von="rust_coarse_01" if verw else None, rost=0.25, rost_fein=3, rost_ton=0.7)
     beton = PH.mat("concrete", 4.0, name="ls_scheunentor_schwelle%s" % ("_alt" if verw else ""), n=512, metal=0.0, dunkel=0.95 if not verw else 0.8)
     return dict(holz=holz, riegel=holz, eisen=zink, zarge=holz, beton=beton)
+
+
+def frischholz():
+    if "frisch" not in _C:   # frische Bruchflaeche: helles Holz (Scan aufgehellt, warm)
+        _C["frisch"] = PH.mat("weathered_planks", 0.6, name="ls_scheunentor_bruch", n=512, metal=0.0, tint=(166, 122, 84), flach=0.3)
+    return _C["frisch"]
+
+
+def splitter(B, xa, xb, yb, s, zb0, zb1, rng):
+    """Laengs zur Faser gebrochene Kante: verschieden breite, spitz zulaufende Splitter (Keile), dazu duenne Fasern; frische helle Bruchfarbe."""
+    frisch = frischholz(); alt = _C.get("holz_akt", frisch); w = xb - xa
+    cuts = np.sort(rng.uniform(0, 1, int(rng.integers(3, 6)))); grenzen = [0.0] + list(cuts) + [1.0]
+    def keil(x0, x1, z0, z1, L, xt, zt, kn, mat=None):
+        mat = mat or frisch
+        a = (x0, yb, z0); b = (x1, yb, z0); c = (x1, yb, z1); d = (x0, yb, z1)
+        t = (xt, yb + s * L, zt + kn)
+        hint_y = np.array([0, s, 0.0])
+        for (p, q) in ((a, b), (b, c), (c, d), (d, a)):
+            mid = (np.array(p) + np.array(q)) / 2; out = mid - np.array([(x0 + x1) / 2, yb, (z0 + z1) / 2])
+            B.tri(mat, p, q, t, hint=out + hint_y * 0.3)
+    for g0, g1 in zip(grenzen, grenzen[1:]):
+        if g1 - g0 < 0.06: continue
+        x0, x1 = xa + w * g0, xa + w * g1
+        L = 0.015 + 0.12 * rng.random() ** 2.2 + (0.12 if rng.random() < 0.15 else 0.0)
+        keil(x0, x1, zb0 + 0.001, zb1 - 0.001, L, rng.uniform(x0, x1), rng.uniform(zb0, zb1), rng.uniform(-0.012, 0.004), mat=alt if rng.random() < 0.45 else frisch)
+    for _ in range(int(rng.integers(2, 5))):                                  # duenne Fasern
+        xf = rng.uniform(xa + 0.005, xb - 0.005); zf = rng.uniform(zb0 + 0.004, zb1 - 0.004); L = rng.uniform(0.08, 0.26)
+        keil(xf - 0.003, xf + 0.003, zf - 0.002, zf + 0.002, L * 0.7, xf + rng.normal(0, 0.006), zf, rng.uniform(-0.02, 0.006))
+    B.box(frisch, xa + 0.001, xb - 0.001, yb - s * 0.004 if s < 0 else yb, yb if s < 0 else yb + 0.004, zb0 + 0.0015, zb1 - 0.0015, ch=0.0, col=False)   # Hirnholz frisch
 
 
 def brett_bruch(B, m, xa, xb, y0, y1, zb0, zb1, slot, rng, teile):
@@ -83,8 +140,7 @@ def brett_bruch(B, m, xa, xb, y0, y1, zb0, zb1, slot, rng, teile):
         B.box(m["holz"], xa + dx, xb + dx, a, b, zb0, zb1, ch=0.002, col=False)
         for yb, s_, on in ((a, -1, su), (b, 1, so)):
             if not on: continue
-            k = B.mark(); P60.splitter(B, m["holz"], xa + dx, xb + dx, yb, s_, zb1 - zb0, rng, n=int(rng.integers(3, 6)), innen=True)
-            B.xform(k, None, (0.0, 0.0, (zb0 + zb1) / 2))
+            splitter(B, xa + dx, xb + dx, yb, s_, zb0, zb1, rng)
     B.xform(mk, None, (-dx, 0.0, 0.0))
 
 
@@ -153,7 +209,7 @@ def fluegel(B, m, bw, H, sg, zust, rng):
         P.balken(B, m["riegel"], (xa + xb) / 2, (ya + yb) / 2, L, 0.12, zr0, zr1, a, int(rng.integers(0, 9)))
     za = zb1 + 0.0015
     if zust != "heil":                                        # Feucht-/Moosrand unten, Rostlaeufer unter Baendern und Schrauben (Aufleger)
-        fuss, lauf = P60.decal_mats("scheune", zust, fugen=nb, hell=True)
+        _, lauf = P60.decal_mats("scheune", zust, fugen=nb, hell=True); fuss = moosrand(zust, nb)
         x0_, x1_ = (0.0, bw) if sg > 0 else (-bw, 0.0)
         for (xa, xb, ya, yb) in unten:                       # nur auf vorhandenen Brettern (kein Aufleger ueber Loechern), UV durchgehend ueber den Fluegel
             if yb - ya < 0.02: continue
