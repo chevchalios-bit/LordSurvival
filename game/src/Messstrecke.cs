@@ -34,6 +34,12 @@ public partial class Main
     private double _messKampfNext, _messBruchNext, _messKampfLog;
     private int _messKampfTote, _messKampfBrueche, _messBruchIdx;
     private readonly List<(Structure st, int id)> _messBruch = new();
+    /// <summary>LS_MESS_LOCH=1 (Wandbruch-Thread 17.12., Mehrkern-Messung): im Blutmond-Lauf jede Sekunde eine echte Rakete
+    /// (Structure.Einschlag: Loch, Schutt, Netz-Neuaufbau, Upload) auf ein Wandteil 6–25 m vom Spieler. Bildzeit/alloc_kb wie immer in der CSV.</summary>
+    private bool _messLoch;
+    private double _messLochNext, _messLochLog;
+    private int _messLochN, _messLochIdx;
+    private readonly List<(Structure st, int id)> _messLochWand = new();
 
     private void MessstreckeStart(string[] args)
     {
@@ -42,6 +48,7 @@ public partial class Main
         if (Array.IndexOf(MessSzenen, szene) < 0) { GD.PushError($"--messlauf: unbekannte Szene \"{szene}\" (erlaubt: {string.Join(", ", MessSzenen)})"); GetTree().Quit(2); return; }
         _messSzene = szene;
         _messKampf = szene == "blutmond" && OS.GetEnvironment("LS_MESS_KAMPF") == "1";
+        _messLoch = szene == "blutmond" && OS.GetEnvironment("LS_MESS_LOCH") == "1";
         MessVergleich = szene == "blutmond" && string.Equals(OS.GetEnvironment("LS_MESSBILD"), "vergleich", StringComparison.OrdinalIgnoreCase);
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
@@ -119,6 +126,18 @@ public partial class Main
                             _messBruch.Add((st, pc.Id));
             GD.Print($"KAMPF Messung: an, {_messBruch.Count} zerbrechliche Bauteile an der Strecke");
         }
+        if (_messLoch)
+        {
+            // Wandteile (Vollblöcke und Wandkästen) im Umkreis von 30 m um die Strecke, einmal vorab
+            var schon = new HashSet<(Structure, int)>();
+            for (int wi = 0; wi < weg.Count; wi += 4)
+                foreach (var st in _structs)
+                    foreach (var pc in st.Pieces)
+                        if (pc.Alive && !pc.Indestructible && !pc.Detail && (pc.Kind == PieceKind.Shaped || pc.Kind == PieceKind.Box && pc.S.Y > 1.2f && MathF.Min(pc.S.X, pc.S.Z) < 0.5f)
+                            && new Vector2(pc.C.X, pc.C.Z).DistanceSquaredTo(weg[wi]) < 900f && schon.Add((st, pc.Id)))
+                            _messLochWand.Add((st, pc.Id));
+            GD.Print($"LOCH Messung: an, {_messLochWand.Count} Wandteile an der Strecke");
+        }
         // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
         _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
 
@@ -145,6 +164,36 @@ public partial class Main
         _player.Surv.Health = _player.Surv.HealthMax;
         if (MessVergleich) _player.Surv.Effects.Clear();   // kein Blutungshinweis/Rotfilter im Vergleichsbild
         if (_messKampf) MessKampfTick(p);
+        if (_messLoch) MessLochTick(p);
+    }
+
+    private void MessLochTick(Vector2 p)
+    {
+        if (_now >= _messLochNext && _messLochWand.Count > 0)
+        {
+            _messLochNext = _now + 1.0;
+            for (int k = 0; k < 256; k++)
+            {
+                var (st, id) = _messLochWand[_messLochIdx]; _messLochIdx = (_messLochIdx + 1) % _messLochWand.Count;
+                var pc = st.Pieces[id];
+                if (!pc.Alive) continue;
+                float d2 = new Vector2(pc.C.X, pc.C.Z).DistanceSquaredTo(p);
+                if (d2 < 36f || d2 > 625f) continue;
+                var dir = new Vector3(pc.C.X - p.X, 0, pc.C.Z - p.Y).Normalized();
+                // Treffpunkt auf der dem Spieler zugewandten Seite (Achse mit größtem Richtungsanteil)
+                var h = pc.S * 0.5f;
+                var off = MathF.Abs(dir.X) > MathF.Abs(dir.Z) ? new Vector3(-MathF.Sign(dir.X) * h.X, 0, 0) : new Vector3(0, 0, -MathF.Sign(dir.Z) * h.Z);
+                var axis = MathF.Abs(dir.X) > MathF.Abs(dir.Z) ? new Vector3(MathF.Sign(dir.X), 0, 0) : new Vector3(0, 0, MathF.Sign(dir.Z));
+                st.Einschlag(LordSurvival.World.Einschlag.Rakete(pc.C + off, axis, 9000 + _messLochN));
+                _messLochN++;
+                break;
+            }
+        }
+        if (_now >= _messLochLog)
+        {
+            _messLochLog = _now + 10;
+            GD.Print($"LOCH Messung: {_messLochN} Raketen, Netze hochgeladen {Structure.UploadNetze}, unverändert übersprungen {Structure.UploadGespart}, Lochnetze aus Speicher {Structure.LochCacheTreffer}");
+        }
     }
 
     private void MessKampfTick(Vector2 p)
