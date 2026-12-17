@@ -69,10 +69,10 @@ def klemmen_mat():
     return m
 
 
-def grasbuesche(b, m, x, rng, n=3):
+def grasbuesche(b, m, x, rng, n=3, r=(0.06, 0.1)):
     """ein paar Grashalme / Unkraut an der Fussplatte (doppelseitig)."""
     for _ in range(n):
-        cx, cz = x + rng.choice([-1, 1]) * rng.uniform(0.06, 0.1), rng.uniform(-0.08, 0.08)
+        cx, cz = x + rng.choice([-1, 1]) * rng.uniform(*r), rng.uniform(-0.08, 0.08)
         cx = float(np.clip(cx, -0.41, 0.41)); cz = float(np.clip(cz, -0.41 - b.t[2], 0.41 - b.t[2]))         # in der Zelle bleiben
         for k in range(int(rng.integers(4, 8))):
             a = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.07, 0.2); w = 0.006

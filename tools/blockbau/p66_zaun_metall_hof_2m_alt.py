@@ -20,7 +20,7 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 
 FORMEN = {"gerade": "ls_block_zaun_metall_hof_2m_gerade_1x2", "ende": "ls_block_zaun_metall_hof_2m_ende_1x2",
           "ecke": "ls_block_zaun_metall_hof_2m_ecke_1x2", "uebergang": "ls_block_zaun_uebergang_1m_2m_1x2"}
-LAGEN = {"mitte": 0.0, "vorn": 0.42, "hinten": -0.42}
+LAGEN = {"mitte": 0.0, "vorn": 0.385, "hinten": -0.385}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 PF = 0.12                                      # Pfosten 120 mm
 HOCH = dict(yu=0.10, ym=1.00, yo=1.76, ys=1.86, tip=0.07)      # 2-m-Feld
@@ -66,9 +66,7 @@ def feld(M, m, x0, x1, f, zust, rng, d, riss=None, fehlt=()):
         q = d((x, f["ys"], 0)); spitze(M, m["draht"], q[0], q[1], q[2], 0.008, f["tip"])
         if st:
             for y in holme:                                              # Lack an Knoten abgeplatzt: dunkler Rostfleck + kurzer Laeufer
-                if rng.random() < 0.18 * st:
-                    stab(M, m["rost"], (x, y - 0.012, 0), (x, y + 0.014, 0), 0.0085, d)
-                    stab(M, m["rost"], (x, y - 0.012, 0.007), (x, y - rng.uniform(0.05, 0.12), 0.007), 0.0025, d)
+                if rng.random() < 0.18 * st: knotenrost(M, m, x, y, rng, d)
             if rng.random() < 0.3 * st: spitze(M, m["rost"], q[0], q[1] + 0.001, q[2], 0.0083, f["tip"] * 0.6)
     for y in holme:                                                       # Flachholme 40x8
         if riss is not None and abs(y - riss[1]) < riss[3] * 0.85:
@@ -90,23 +88,53 @@ def pfosten(M, m, x, z, h, rng, zust):
     st = m["st"]
     M.box(m["lack"], x - PF / 2, x + PF / 2, 0.0, h - 0.012, z - PF / 2, z + PF / 2, ch=0.004)
     M.box(m["lack"], x - PF / 2 - 0.006, x + PF / 2 + 0.006, h - 0.012, h, z - PF / 2 - 0.006, z + PF / 2 + 0.006, ch=0.003, col=False)    # Kappe
-    if st: M.box(m["rost"], x - PF / 2 - 0.0008, x + PF / 2 + 0.0008, 0.008, rng.uniform(0.06, 0.12), z - PF / 2 - 0.0008, z + PF / 2 + 0.0008, ch=0.002, col=False)
-    M.box(m["fuss"], x - 0.08, x + 0.08, 0.0, 0.01, z - 0.08, z + 0.08, ch=0.002, col=False)
-    for (dx, dz) in ((-0.062, -0.062), (0.062, -0.062), (-0.062, 0.062), (0.062, 0.062)):
-        M.tube(m["rost"] if st else m["stahl"], (x + dx, 0.01, z + dz), (x + dx, 0.019, z + dz), 0.008, segs=6, col=False)
-    for y in (0.3, 1.0, h - 0.3):                                         # Schrauben der Feldhalter auf der Front
-        if y > h - 0.1: continue
-        for sx in (-0.03, 0.03):
-            M.tube(m["stahl"], (x + sx, y, z + PF / 2), (x + sx, y, z + PF / 2 + 0.004), 0.006, segs=6, col=False)
+    if st: M.box(m["rost"], x - PF / 2 - 0.0008, x + PF / 2 + 0.0008, 0.068, rng.uniform(0.11, 0.17), z - PF / 2 - 0.0008, z + PF / 2 + 0.0008, ch=0.002, col=False)
+    yb = 0.06                                                                 # Betonfuss (hellgrau, 200x200, 6 cm ueber Boden, Fase), Fussplatte darauf
+    M.box(m["beton"], x - 0.1, x + 0.1, 0.0, yb, z - 0.1, z + 0.1, ch=0.012, col=False)
+    M.box(m["fuss"], x - 0.075, x + 0.075, yb, yb + 0.008, z - 0.075, z + 0.075, ch=0.002, col=False)
+    for (dx, dz) in ((-0.058, -0.058), (0.058, -0.058), (-0.058, 0.058), (0.058, 0.058)):
+        M.tube(m["rost"] if st else m["stahl"], (x + dx, yb + 0.008, z + dz), (x + dx, yb + 0.017, z + dz), 0.008, segs=6, col=False)
+    for y in (0.32, 1.0, h - 0.3):                                            # Schraubenpaare der Feldhalter vorn und hinten (Sechskant)
+        for sx in (-0.032, 0.032):
+            for sz in (1, -1):
+                M.tube(m["stahl"], (x + sx, y, z + sz * PF / 2), (x + sx, y, z + sz * (PF / 2 + 0.006)), 0.0095, segs=6, col=False)
+    for y in np.arange(0.2, h - 0.1, 0.36):                                   # Nietreihe auf den Seitenflaechen
+        for sx in (1, -1):
+            M.tube(m["stahl"], (x + sx * PF / 2, y, z), (x + sx * (PF / 2 + 0.004), y, z), 0.0065, segs=6, col=False)
     b = type("B", (), {})(); b.M = M; b.t = np.array([0.0, 0.0, z]); b.p = lambda q: np.asarray(q, float) + np.array([0, 0, z])
-    P65.grasbuesche(b, m, x, rng, n=2 + st)
+    P65.grasbuesche(b, m, x, rng, n=2 + st, r=(0.115, 0.15))
+
+
+_M66 = {}
+def mats66(zust):
+    """P65-Saetze + eigener Eisenglimmer-Lack (blaeulich, leichter Glanz; Pixelmittel Pfosten alt 51/55/66 gegen neu angeglichen),
+    dunkler Knotenrost, Betonfuss."""
+    m = dict(P65.mats(zust)); st = m["st"]
+    if st not in _M66:
+        k = (0, 6, 10)[st]
+        lack = P65.PH.mat("blue_metal_plate", 2.5, name="ls_zmh2_eisenglimmer" + ["", "_alt", "_kaputt"][st], tint=(82 + k, 91 + k, 114 + k - 4), ruhig=0.55 if st == 0 else 0.3,
+                          n=512, metal=0.45, rough=0.55 + 0.1 * st, dunkel=0.8, flach=0.25)
+        rostd = P65.PH.mat("rusty_metal_02", 0.4, name="ls_zmh2_rost_dunkel", n=256, tint=(54, 38, 29), metal=0.15, rough_add=0.35, ruhig=0.15)
+        beton = P65.PH.mat("concrete", 2.0, name="ls_zmh2_betonfuss" + ["", "_alt", "_kaputt"][st], n=512, metal=0.0, grau=0.75, dunkel=0.92 - 0.08 * st)
+        staub = P65.PH.mat("blue_metal_plate", 1.0, name="ls_zmh2_staub" + ["", "_alt", "_kaputt"][st], tint=(98 + k, 102 + k, 108 + k), ruhig=0.6, n=256,
+                           metal=0.2, rough=0.8, dunkel=0.8, flach=0.3)
+        _M66[st] = dict(lack=lack, draht=lack, rost=rostd, beton=beton, staub=staub)
+    m.update(_M66[st]); return m
+
+
+def knotenrost(M, m, x, y, rng, d):
+    """unregelmaessig aus dem Knoten wachsender dunkelbrauner Rost (kleine Ausbluehungen) + kurzer Laeufer nach unten."""
+    for _ in range(int(rng.integers(2, 5))):
+        a = rng.uniform(0, 2 * math.pi); L = rng.uniform(0.006, 0.016); ox, oy = rng.normal(0, 0.004), rng.normal(0, 0.006)
+        stab(M, m["rost"], (x + ox, y + oy, 0.0), (x + ox + math.cos(a) * L, y + oy + math.sin(a) * L, rng.uniform(-0.003, 0.003)), rng.uniform(0.0074, 0.0088), d)
+    stab(M, m["rost"], (x + rng.normal(0, 0.002), y - 0.008, 0.0068), (x + rng.normal(0, 0.003), y - rng.uniform(0.04, 0.1), 0.0068), rng.uniform(0.0014, 0.0022), d)
 
 
 def baue(form, lage, zust, out, grund=False):
     idb = FORMEN[form]; zf = LAGEN[lage]
     nm = idb if grund else "%s_%s%s" % (idb, lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(repr(("p66", form, lage, zust)).encode()))
-    m = P65.mats(zust); M = Mesh(); d = Def(); riss = None; fehlt = ()
+    m = mats66(zust); M = Mesh(); d = Def(); riss = None; fehlt = ()
     if zust == "beschaedigt":
         cx = rng.uniform(-0.3, 0.1); cy = rng.uniform(0.6, 1.1); amp = rng.uniform(0.09, 0.13) * (1 if zf <= 0 else -1)
         d = Def(lambda q: np.array([0.0, 0.0, amp * max(0.0, 1 - math.hypot((q[0] - cx) / 0.28, (q[1] - cy) / 0.45)) ** 0.85]))
@@ -117,7 +145,7 @@ def baue(form, lage, zust, out, grund=False):
     if form == "gerade":
         pfosten(M, m, 0.0, zf, 1.99, rng, zust); feld(P, m, -0.5, -PF / 2, HOCH, zust, rng, d, riss, fehlt); feld(P, m, PF / 2, 0.5, HOCH, zust, rng, d)
     elif form == "ende":
-        xp = 0.5 - 0.085; pfosten(M, m, xp, zf, 1.99, rng, zust); feld(P, m, -0.5, xp - PF / 2, HOCH, zust, rng, d, riss, fehlt)
+        xp = 0.5 - 0.105; pfosten(M, m, xp, zf, 1.99, rng, zust); feld(P, m, -0.5, xp - PF / 2, HOCH, zust, rng, d, riss, fehlt)
     elif form == "uebergang":
         pfosten(M, m, 0.0, zf, 1.99, rng, zust); feld(P, m, -0.5, -PF / 2, NIED, zust, rng, Def()); feld(P, m, PF / 2, 0.5, HOCH, zust, rng, d, riss, fehlt)
     else:
