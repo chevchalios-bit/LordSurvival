@@ -28,3 +28,6 @@ Cloud-Vorschau ohne Welt: /mnt/project-files/fahrzeuge/bilder/fahrerkoerper_0431
 
 ## Ehrliche Note: 7/10
 Offen: Motorrad von hinten wirkt der linke Arm angehoben (hohe, breite Griffe); Fahrrad bei vollem Einschlag Handgelenk bis 35°; rechter Fuß unten 5 cm vom Pedal (Bein gestreckt); Figur ohne Tret-Animation am Hüftgelenk außer IK; Ich-Sicht nach unten auf 75° begrenzt (Halsansatz). Echtes Spielbild vom PC fehlt noch.
+
+## Suite 17.12. abends
+Volle Suite 334/337; rot: 2 Asset-Tests (PNG-Chunks cICP/eXIf/oFFs in der neuen Spielerfigur, mit tools/fahrzeuge/glb_jpeg_strip.py entfernt) und Waffen 7DtD-Ego Rig-Zeit 5,2 ms (Cloud-Rauschen). Nachlauf der Waffen-Gruppe (61 Tests, enthält alle drei): 61/61 grün.
