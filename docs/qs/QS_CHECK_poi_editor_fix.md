@@ -3,6 +3,8 @@
 - Änderung: nur `PoiKatalog.cs` – `JsonSerializerOptions` mit `TypeInfoResolver = DefaultJsonTypeInfoResolver` (eine statische Instanz statt zwei Ad-hoc-Optionen). Basis: poi-editor-nachsicherung f0d26b26b, unverändert.
 - Ursache: `JsonNode.ToJsonString` mit Optionen ohne TypeInfoResolver wirft im Projekt („must specify a TypeInfoResolver“); betraf `--poi-katalog` und `--poi-pruefen`/Katalog-Test.
 - Gegenprobe rot: Nachsicherung ohne Fix, `LS_TEST=PoiPrefabTest`: POI-Katalog und POI-Kommandozeile FEHLER „TypeInfoResolver“. Mit Fix beide grün (2357 Formen, 78 Pläne). Alle 4 Editor-Tests grün (Katalog, Kommandozeile, Export aus 78 Plänen, Editor im Spiel).
+- Spielbild: docs/qs/bilder_editor/poi_editor_1080p.png (1920×1080, Forward+ aus `--poi-editor`, Rauchlauf `LS_POI_EDITOR_SMOKE=1` OK: 48 Blöcke, 2357 Formen, 78 Pläne): Werkzeugleiste, Formenliste, Meta-Panel, 3D-Ansicht lesbar.
+- Merge: main (af0713ca/c7d77c45) eingemergt, TestRunner-Konflikt gelöst (beide Zeilen), Mojibake-Kommentar korrigiert; Editor-Tests nach Merge grün.
 - Spielnachweis: Test „POI-Editor: fest im Spiel“ prüft Hauptmenü-Szene, Editor-Szene, Menüeintrag Editoren → POI-Editor, Hauptmenü-Knopf + Esc, Rückkehr sperrt Neustart. Kein Spielbild der Oberfläche in dieser Abgabe (nur Serialisierungsfix, keine Optik).
 - Quellenprüfung: Eigenbau nur die Optionsinstanz; vorhandene Systemklasse `DefaultJsonTypeInfoResolver`, keine neue Quelle nötig.
 - Release-Export-Beleg: NICHT erbracht, hier keine Export-Vorlagen. Offen für den PC-Lauf (Release-Build, `--poi-katalog`); Reflection-Serialisierung ist durch den Resolver ausdrücklich gesetzt.
