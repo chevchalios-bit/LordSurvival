@@ -95,12 +95,13 @@ public sealed class Survival
 
     /// <summary>Schutzzeit nach dem Wiedereinstieg in Sekunden (Code-QS 0.42 P1, Betatest: im Blutmond sofort wieder tot). Kein Schaden, solange &gt; 0.</summary>
     public float Protect;
-    public const float RespawnProtect = 8f;
+    public static float RespawnProtect => GameRules.DeathLikeModel ? 6.5f : 8f;
+    public static float RespawnMin => GameRules.DeathLikeModel ? 90f : 40f;
 
     /// <summary>Werte beim Wiedereinstieg (Kapitel 02 Tod): 60 HP und Ausdauer, Essen/Wasser mindestens 40, Zustände leer, Schutzzeit.</summary>
     public void ApplyRespawn()
     {
-        Health = MathF.Min(HealthMax, GameRules.RespawnHealth); Stamina = 60; Food = MathF.Max(Food, 40); Water = MathF.Max(Water, 40);
+        Health = MathF.Min(HealthMax, GameRules.RespawnHealth); Stamina = 60; Food = MathF.Max(Food, RespawnMin); Water = MathF.Max(Water, RespawnMin);
         Effects.Clear();
         Protect = RespawnProtect;
     }
@@ -119,9 +120,9 @@ public sealed class Survival
         Food = MathF.Max(0, Food - foodRate * (float)gameMinutes);
         Water = MathF.Max(0, Water - waterRate * (float)gameMinutes);
 
-        if (sprinting) { Stamina -= 13f * dt; _staminaDelay = 0.8f; }
+        if (sprinting) { Stamina -= (GameRules.StaminaLikeModel ? 3.5f : 13f) * dt; _staminaDelay = 0.8f; }
         else if (_staminaDelay > 0) _staminaDelay -= dt;
-        else Stamina += (Has(EffectType.Exhaustion) ? 9f : 17f) * dt;
+        else Stamina += (Has(EffectType.Exhaustion) ? 9f : GameRules.StaminaLikeModel ? 10f : 17f) * dt;
         Stamina = Math.Clamp(Stamina, 0, StaminaMax);
         if (Stamina <= 0.5f && sprinting) Add(EffectType.Exhaustion, 45f, "Überanstrengung", 1);
 

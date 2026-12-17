@@ -292,7 +292,7 @@ public partial class Player : CharacterBody3D
         if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("springen")))
         {
             if (TryLedge(onFloor ? 1.3f : 2.35f)) return;
-            if (onFloor && Surv.UseStamina(6f)) { vel.Y = 5.4f * (1f - 0.25f * enc); Noise(6f, 0.3f); }
+            if (onFloor && Surv.UseStamina(GameRules.StaminaLikeModel ? 20f : 6f)) { vel.Y = 5.4f * (1f - 0.25f * enc); Noise(6f, 0.3f); }
         }
         else if (!onFloor && AutoGrab && input.Y < -0.3f && vel.Y < 1.5f && (Input.IsActionPressed(LordSurvival.Core.SN.S("springen")) || vel.Y > -6f))
         {
@@ -621,12 +621,19 @@ public partial class Player : CharacterBody3D
     internal void AttackForTest(bool zielen = false) { _attackCd = 0f; _reloadLeft = -1f; if (zielen) Aim = 1f; Attack(); }
     internal void SwingHitForTest() => SwingHit(Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust"));
 
+    /// <summary>Ausdauer je Schlag nach Vorbild (UL vor 7DtD, WERTE_7DTD_SPIELER.md); Waffen ohne Vorbildwert behalten ihren Datenwert.</summary>
+    public static float MeleeStamina(Weapons.WeaponDef def)
+    {
+        if (!GameRules.StaminaLikeModel) return def.Ausdauer;
+        return def.Id switch { "keule" => 17f, "rohr" => 16f, "machete" => 12f, "axt" => 18f, "vorschlaghammer" => 30f, "spitzhacke" => 18f, "schaufel" => 16f, _ => def.Ausdauer };
+    }
+
     private void Attack()
     {
         if (_attackCd > 0 || BuildMode) return;
         var def = Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust");
         if (def.Fern) { Shoot(def); return; }
-        if (!Surv.UseStamina(def.Ausdauer)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
+        if (!Surv.UseStamina(MeleeStamina(def))) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)

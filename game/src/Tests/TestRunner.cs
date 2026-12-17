@@ -1707,7 +1707,7 @@ public static partial class TestRunner
             var r = new Survival { Health = 0, Stamina = 3, Food = 10, Water = 70 };
             r.Add(EffectType.Bleeding, 30f, "Test"); r.Infect("Test");
             r.ApplyRespawn();
-            bool resp = r.Health == 60 && r.Stamina == 60 && r.Food == 40 && r.Water == 70 && r.Effects.Count == 0 && r.Protect == Survival.RespawnProtect && !r.Dead;
+            bool resp = r.Health == 60 && r.Stamina == 60 && r.Food == Survival.RespawnMin && r.Water == MathF.Max(70f, Survival.RespawnMin) && r.Effects.Count == 0 && r.Protect == Survival.RespawnProtect && !r.Dead;
             Check("Überleben: Hunger/Durst-Raten, Verhungern, Wiedereinstieg", day && starve && resp,
                 $"1 Tag: Essen {s.Food:0.0} (50), Wasser {s.Water:0.0} (33,3); 60 s ohne Essen {st.Health:0.0} HP (85), ohne Wasser {dr.Health:0.0} HP (73); Wiedereinstieg {r.Health}/{r.Stamina}/{r.Food}/{r.Water}, Zustände {r.Effects.Count}, Schutz {r.Protect} s");
         }

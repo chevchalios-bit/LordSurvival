@@ -418,6 +418,26 @@
    "wirkt_auf": "Player Sprinttempo (Player.MomentumFactor)"
   },
   {
+   "schluessel": "ausdauer_wie_vorbild",
+   "name": "Ausdauer wie im Vorbild (Sprint netto −3,5/s, Sprung 20, Nahkampf je Waffe)",
+   "kategorie": "Spieler",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "UL/7DtD StaminaChangeOT, StaminaLoss (docs: WERTE_7DTD_SPIELER.md)",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Tick, Player Sprung, Player.MeleeStamina"
+  },
+  {
+   "schluessel": "tod_wie_vorbild",
+   "name": "Wiedereinstieg wie im Vorbild (Schutz 6,5 s, Essen/Wasser mindestens 90)",
+   "kategorie": "Überleben",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "7DtD Respawn (UL überschreibt nicht)",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.ApplyRespawn, Survival.RespawnProtect"
+  },
+  {
    "schluessel": "tod_erfahrungsmalus",
    "name": "Erfahrungsverlust beim Tod",
    "kategorie": "Überleben",

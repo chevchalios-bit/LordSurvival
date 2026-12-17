@@ -187,7 +187,12 @@ public static class GameDesignTest
             GameRules.Set("spielerschaden_erhalten", 100); GameRules.Set("schwierigkeit", 6); var d6 = new Survival(); d6.Damage(10f); GameRules.Set("schwierigkeit", 1); var d1 = new Survival(); d1.Damage(10f); GameRules.Set("schwierigkeit", 3);
             bool diff = MathF.Abs(d6.Health - 80f) < 0.01f && MathF.Abs(d1.Health - 95f) < 0.01f;
             bool mom = MathF.Abs(Player.MomentumFactor(0f) - 1f) < 1e-4f && MathF.Abs(Player.MomentumFactor(0.75f) - 1.06f) < 1e-4f && MathF.Abs(Player.MomentumFactor(9f) - 1.12f) < 1e-4f && GameRules.Get("sprint_momentum") == 0f && Player.SprintSpeed == 7.2f;
-            bool loss0 = diff && mom && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
+            var sp = new Survival(); sp.Tick(1f, true, 0); float spendNew = 100f - sp.Stamina;
+            GameRules.Set("ausdauer_wie_vorbild", 0); var sp0 = new Survival(); sp0.Tick(1f, true, 0); float spendOld = 100f - sp0.Stamina; var wOld = Weapons.WeaponDefs.Get("axt"); float axOld = Player.MeleeStamina(wOld);
+            GameRules.Set("ausdauer_wie_vorbild", 1); float axNew = Player.MeleeStamina(wOld);
+            float pNew = Survival.RespawnProtect; GameRules.Set("tod_wie_vorbild", 0); float pOld = Survival.RespawnProtect; GameRules.Set("tod_wie_vorbild", 1);
+            bool vorbild = MathF.Abs(spendNew - 3.5f) < 0.01f && MathF.Abs(spendOld - 13f) < 0.01f && axNew == 18f && axOld == wOld.Ausdauer && pNew == 6.5f && pOld == 8f && Survival.RespawnMin == 90f;
+            bool loss0 = diff && mom && vorbild && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
             GameRules.Set("spielerschaden_gegeben", 300); bool given = loss0 && loss1 && loss2 && MathF.Abs(GameRules.DamageGiven - 3f) < 0.001f;
             return (defaults && wired && given, $"Standard: 10 Schaden → {base10:0}, Verlust {lost0}, Wiedereinstieg {r0.Health:0}; 200 % Schaden → {s1.Health:0}, Infektion ×3 {i1.InfectionLevel:0.00} statt {inf0:0.00}, Wiedereinstieg {r1.Health:0}, 10 % Malus −{lost1}, Stufe bleibt {x2.Level}/{steps}, Schaden gegeben ×{GameRules.DamageGiven:0.0}");
         }
@@ -415,7 +420,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "schwierigkeit", "sprint_momentum" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "schwierigkeit", "sprint_momentum", "ausdauer_wie_vorbild", "tod_wie_vorbild" };
 
     private static (bool, string) SettingsValid()
     {
