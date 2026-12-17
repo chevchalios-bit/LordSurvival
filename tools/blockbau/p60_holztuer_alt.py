@@ -76,8 +76,8 @@ def mats_haus(st):
 
 def mats_innen(st):
     """Innentuer: Eiche furniert (alt holz_innen = oak_veneer_01, Mittel 121,90,60), Baender/Druecker schwarz, Dichtung schwarz."""
-    t = [(127, 92, 55), (134, 99, 56), (128, 100, 70)][st]; sfx = ["", "_alt", "_kaputt"][st]          # Lack leicht vergilbt, verwittert staerker
-    holz = PH.mat("oak_veneer_01", INNEN_K, name="ls_it_holz" + sfx, n=1024, metal=0.0, tint=t, rough_add=0.05 * st)
+    t = [(127, 92, 55), (140, 102, 50), (128, 100, 70)][st]; sfx = ["", "_alt", "_kaputt"][st]          # Lack leicht vergilbt, verwittert staerker
+    holz = PH.mat("oak_veneer_01", INNEN_K, name="ls_it_holz" + sfx, n=1024, metal=0.0, tint=t, rough_add=0.12 * st)
     return dict(holz=holz, zarge=holz,
                 eisen=PH.mat("metal_plate_02", 0.5, name="ls_it_beschlag" + sfx, n=256, metal=0.85, tint=(38, 38, 38), flach=0.4, rough_add=0.1 + 0.08 * st),
                 schwelle=PH.farbe("ls_it_dichtung", (48, 46, 43), rough=0.85),
@@ -270,10 +270,10 @@ def zarge_haus(M, m, b, zc):
 _GLAS = {}
 
 
-def glas_mat(zust, riss=None):
+def glas_mat(zust, riss=None, web=True):
     """Fensterglas als Aufleger-Textur (UV 0..1 je Scheibe): dunkel spiegelnd, gruenlicher Rand, Staub-/Regenschlieren, Schmutz in den
     Kittfalz-Ecken, Fliegendreck und ein Spinnweb in einer Ecke. Eigen (prozedural), Alpha-Blend."""
-    key = (zust, riss)
+    key = (zust, riss, web)
     if key in _GLAS: return _GLAS[key]
     from PIL import Image, ImageDraw, ImageFilter
     import io
@@ -303,14 +303,20 @@ def glas_mat(zust, riss=None):
     for _ in range(int(40 + 60 * st)):                                    # Fliegendreck
         x, y = rng.uniform(0.05, 0.95) * N, rng.uniform(0.05, 0.95) * N; r = rng.uniform(0.6, 1.6)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(30, 26, 20, 240))
-    cx, cy = (0.0, 0.0) if rng.random() < 0.5 else (N, 0.0)              # Spinnweb in einer oberen Ecke
-    sx = 1 if cx == 0 else -1; L = N * rng.uniform(0.22, 0.32)
-    rays = [math.radians(a) for a in np.linspace(5, 85, 7)]
-    ends = [(cx + sx * L * math.cos(a), cy + L * math.sin(a)) for a in rays]
-    for e in ends: d.line((cx, cy, e[0], e[1]), fill=(205, 205, 198, 130), width=2)
-    for k in range(1, 7):
-        f = k / 7.0; pts = [(cx + (e[0] - cx) * f * rng.uniform(0.92, 1.05), cy + (e[1] - cy) * f * rng.uniform(0.92, 1.05)) for e in ends]
-        d.line(pts, fill=(205, 205, 198, 105), width=2)
+    if web:                                                               # Spinnweb in EINER oberen Ecke: duenn, grau, halb durchsichtig, ein Faden gerissen
+        cx, cy = (0.0, 0.0) if rng.random() < 0.5 else (N, 0.0)
+        sx = 1 if cx == 0 else -1; L = N * rng.uniform(0.18, 0.26)
+        rays = [math.radians(a) for a in np.linspace(8, 82, 6)]
+        ends = [(cx + sx * L * math.cos(a) * rng.uniform(0.8, 1.1), cy + L * math.sin(a) * rng.uniform(0.8, 1.1)) for a in rays]
+        riss_k = int(rng.integers(1, 5))
+        for j, e in enumerate(ends):
+            if j == riss_k: e = (cx + (e[0] - cx) * 0.55, cy + (e[1] - cy) * 0.55 + 6)        # gerissener Faden haengt durch
+            d.line((cx, cy, e[0], e[1]), fill=(150, 150, 146, 85), width=1)
+        for k in range(1, 6):
+            f = k / 6.0; pts = [(cx + (e[0] - cx) * f * rng.uniform(0.9, 1.06), cy + (e[1] - cy) * f * rng.uniform(0.9, 1.06)) for e in ends]
+            for j in range(len(pts) - 1):
+                if (j == riss_k or j + 1 == riss_k) and k > 2: continue
+                d.line((pts[j], pts[j + 1]), fill=(150, 150, 146, 70), width=1)
     if riss:                                                              # Haarrisse sternfoermig vom Loch aus + 2 Bogensegmente
         rr = np.random.default_rng(zlib.crc32(repr(riss).encode())); ux, vy = riss[0] * N, riss[1] * N
         for k in range(int(rr.integers(11, 16))):
@@ -324,7 +330,8 @@ def glas_mat(zust, riss=None):
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG")
     rau = np.clip(55 + 110 * hell[::8, ::8] + 40 * st, 0, 255)                     # Schmutz/Schlieren matter als das blanke Glas
     b1 = io.BytesIO(); Image.fromarray(np.dstack([np.full_like(rau, 255), rau, np.zeros_like(rau)]).astype(np.uint8)).save(b1, "JPEG")
-    g = Mat("ls_ht_glas_%s%s" % (zust, "_riss" if riss else ""), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
+    g = Mat("ls_ht_glas_%s%s%s" % (zust, "_riss" if riss else "", "" if web else "_ow"), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
+    g._web = web
     _GLAS[key] = g
     return g
 
@@ -350,7 +357,7 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
     ecken = [(xa, ya), (xb, ya), (xb, yb), (xa, yb)]
     def ang(p): return math.atan2(p[1] - cy, p[0] - cx) % (2 * math.pi)
     lochr = rng.uniform(0.045, 0.07) if zust == "beschaedigt" else 1.0
-    if zust == "beschaedigt": mat = glas_mat("beschaedigt", riss=(round(uv(cx, cy)[0], 3), round(uv(cx, cy)[1], 3)))
+    if zust == "beschaedigt": mat = glas_mat("beschaedigt", riss=(round(uv(cx, cy)[0], 3), round(uv(cx, cy)[1], 3)), web=getattr(mat, "_web", True))
     rest = -1
     for i in range(nr):
         a0, a1 = angs[i], angs[(i + 1) % nr] + (2 * math.pi if i == nr - 1 else 0)
@@ -406,7 +413,7 @@ def blatt_haus(m, b, zust, rng):
     for i, (xa, xb) in enumerate(((F, xm - 0.018), (xm + 0.018, bw - F))):
         for (ax0, ax1, ay0, ay1) in ((xa, xb, gy0, gy0 + 0.02), (xa, xb, gy1 - 0.02, gy1), (xa, xa + 0.02, gy0, gy1), (xb - 0.02, xb, gy0, gy1)):
             B.box(h, ax0, ax1, ay0, ay1, 0.006, z1 - 0.008, ch=0.002, col=False)
-        scheibe(B, glas_mat(zust), xa + 0.012, xb - 0.012, gy0 + 0.012, gy1 - 0.012, 0.0, zust if i in kaputt else ("verwittert" if zust != "heil" else "heil"), rng)
+        scheibe(B, glas_mat(zust, web=(i == 0)), xa + 0.012, xb - 0.012, gy0 + 0.012, gy1 - 0.012, 0.0, zust if i in kaputt else ("verwittert" if zust != "heil" else "heil"), rng)
     # Fuellung: schmale senkrechte Bretter, zurueckgesetzt
     nb = 9; px0, px1 = F, bw - F; w_ = (px1 - px0) / nb; fy0, fy1 = y0 + 0.12, 1.10
     loch = {}
@@ -465,65 +472,89 @@ def zarge_innen(M, m, b, zc):
 
 
 def kern_mat():
-    """Roehrenspan-Kern der Innentuer (sichtbar an Bruchkanten): beige Spanplatte mit runden Roehren, eigen (prozedural)."""
+    """Spanplatten-Kern der Innentuer (sichtbar an Bruchkanten): grobes helles Spankorn, unregelmaessig, eigen (prozedural)."""
     if "kern" in _GLAS: return _GLAS["kern"]
     from PIL import Image, ImageDraw, ImageFilter
     import io
     from glbbau import Mat
     rng = np.random.default_rng(7); N = 256
-    base = rng.normal(0, 1, (N, N)).astype(np.float32); img = np.zeros((N, N, 3), np.float32) + np.array([168, 142, 100])
-    img += base[..., None] * 14; sp = rng.random((N, N)) < 0.08; img[sp] *= 0.7
-    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-    for k in range(6):                                                     # Roehren (Querschnitt, je 1/6 der Kachel)
-        cx = (k + 0.5) * N / 6; d.ellipse((cx - 14, N * 0.25, cx + 14, N * 0.75), fill=(60, 48, 34))
-    im = im.filter(ImageFilter.GaussianBlur(0.6)); bio = io.BytesIO(); im.save(bio, "JPEG")
-    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG"); b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 235, 0)).save(b1, "JPEG")
+    im = Image.new("RGB", (N, N), (120, 98, 66)); d = ImageDraw.Draw(im)
+    for _ in range(2600):                                                   # Spaene: kleine gedrehte Plaettchen in Beigetoenen
+        x, y = rng.uniform(0, N), rng.uniform(0, N); l, w = rng.uniform(2, 9), rng.uniform(1, 3.5); a = rng.uniform(0, math.pi)
+        c = rng.uniform(150, 222); col = (int(c), int(c * 0.86), int(c * 0.62))
+        pts = [(x + math.cos(a) * l - math.sin(a) * w, y + math.sin(a) * l + math.cos(a) * w), (x - math.cos(a) * l - math.sin(a) * w, y - math.sin(a) * l + math.cos(a) * w),
+               (x - math.cos(a) * l + math.sin(a) * w, y - math.sin(a) * l - math.cos(a) * w), (x + math.cos(a) * l + math.sin(a) * w, y + math.sin(a) * l - math.cos(a) * w)]
+        d.polygon(pts, fill=col)
+    for _ in range(40):                                                     # dunkle Poren/Luecken
+        x, y = rng.uniform(0, N), rng.uniform(0, N); r = rng.uniform(1, 2.5); d.ellipse((x - r, y - r, x + r, y + r), fill=(70, 55, 38))
+    bio = io.BytesIO(); im.save(bio, "JPEG")
+    g_ = np.asarray(im.convert("L"), np.float32); gx = np.roll(g_, -1, 1) - g_; gy = np.roll(g_, -1, 0) - g_
+    nrm = np.dstack([128 - gx * 1.2, 128 + gy * 1.2, np.full_like(g_, 235)]); b0 = io.BytesIO(); Image.fromarray(np.clip(nrm, 0, 255).astype(np.uint8)).save(b0, "JPEG")
+    b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 240, 0)).save(b1, "JPEG")
     g = Mat("ls_it_kern", "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0); g.noatlas = True
     _GLAS["kern"] = g
     return g
 
 
 def spuren_mat(zust, bw, y0, y1, xd):
-    """Gebrauchsspuren der Innentuer als Alpha-Bild ueber das ganze Blatt (u = x/bw, v = 0 oben): Griffschmutz um Druecker und an der
-    Schlosskante, Stoss-/Schuhspuren unten, Staub auf den Friesoberkanten, Kratzer; ab beschaedigt Dellen, verwittert Wasserrand."""
+    """Gebrauchsspuren der Innentuer als Alpha-Bild ueber das ganze Blatt (u = x/bw, v = 0 oben): speckiger Griffschmutz um Druecker und
+    Schlosskante (glaenzender: eigene Rauheit), weiche Schuhabrieb-Spuren unten, Staub auf Friesoberkanten, Kratzer; verwittert Vergilbung
+    + weicher Wasserrand; ab beschaedigt Druckstellen mit gequetschten Fasern (Normalmap)."""
     key = ("spur", zust)
     if key in _GLAS: return _GLAS[key]
     from PIL import Image, ImageDraw, ImageFilter
     import io
     from glbbau import Mat
-    st = {"heil": 0.45, "verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32(("spur" + zust).encode()))
+    st = {"heil": 0.6, "verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32(("spur" + zust).encode()))
     W, Hh = 512, 1024; sx = W / bw; sy = Hh / (y1 - y0); P = lambda x, y: (x * sx, (y1 - y) * sy)
-    col = np.zeros((Hh, W, 3), np.float32); al = np.zeros((Hh, W), np.float32)
+    col = np.zeros((Hh, W, 3), np.float32); al = np.zeros((Hh, W), np.float32); rau = np.full((Hh, W), 0.9, np.float32)
+    hoehe = np.zeros((Hh, W), np.float32)
     yy, xx = np.mgrid[0:Hh, 0:W].astype(np.float32); X = xx / sx; Y = y1 - yy / sy
     def rausch(cells):
         r = rng.random(cells).astype(np.float32)
         return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32) / 255
-    def leg(a, c):
-        nonlocal col, al
-        a = np.clip(a, 0, 1); na = al + a * (1 - al); col = (col * al[..., None] * (1 - a[..., None]) + np.array(c) * a[..., None]) / np.maximum(na[..., None], 1e-4); al = na
-    n1, n2 = rausch((8, 16)), rausch((40, 80))
-    leg(np.exp(-(((X - xd) / 0.085) ** 2 + ((Y - 1.06) / 0.13) ** 2)) * (0.30 + 0.22 * st) * (0.6 + 0.6 * n2), (52, 40, 28))     # Griffschmutz
-    leg(np.clip(1 - (bw - X) / 0.035, 0, 1) * np.exp(-((Y - 1.05) / 0.3) ** 2) * (0.35 + 0.2 * st) * (0.5 + 0.7 * n2), (48, 38, 28))   # Schlosskante
-    leg(np.clip(1 - (Y - y0) / 0.22, 0, 1) ** 1.5 * (0.12 + 0.15 * st) * (0.4 + 0.9 * n1), (60, 50, 40))                         # Fussschmutz
+    def leg(a, c, r=None):
+        nonlocal col, al, rau
+        a = np.clip(a, 0, 1); na = al + a * (1 - al); col = (col * al[..., None] * (1 - a[..., None]) + np.array(c, np.float32) * a[..., None]) / np.maximum(na[..., None], 1e-4)
+        if r is not None: rau = rau * (1 - a) + r * a
+        al = na
+    n1, n2, n3 = rausch((8, 16)), rausch((40, 80)), rausch((90, 180))
+    if zust != "heil":                                                                                                                 # Vergilbung/Staub, matt
+        leg((0.10 + 0.08 * st) * (0.6 + 0.5 * n1), (168, 128, 52), 0.95)
+    speck = np.exp(-(((X - xd) / 0.09) ** 2 + ((Y - 1.04) / 0.15) ** 2)) * (0.72 + 0.15 * st) * (0.6 + 0.6 * n3)                      # Griffzone
+    kante = np.clip(1 - (bw - X) / 0.05, 0, 1) ** 0.7 * np.exp(-((Y - 1.05) / 0.32) ** 2) * (0.5 + 0.2 * st) * (0.45 + 0.7 * n3)
+    leg(speck, (38, 28, 18), 0.38); leg(kante, (40, 30, 20), 0.42)
+    leg(np.clip(1 - (Y - y0) / 0.22, 0, 1) ** 1.5 * (0.14 + 0.15 * st) * (0.4 + 0.9 * n1), (70, 60, 48), 0.95)                       # Fussschmutz
     for ry in (y0 + 0.2, 0.98, 1.22, y1 - 0.12):                                                                                       # Staub auf Friesoberkanten
-        leg(np.clip(1 - np.abs(Y - ry + 0.007) / 0.008, 0, 1) * ((X > 0.12) & (X < bw - 0.12)) * (0.16 + 0.16 * st) * (0.5 + 0.7 * n2), (176, 168, 150))
-    if zust != "heil":
-        leg((0.06 + 0.06 * st) * n1, (150, 140, 118))                                                                                  # Staubschleier
-        leg(np.exp(-((Y - y0 - 0.09 - 0.03 * n1) / 0.008) ** 2) * 0.45 * st, (58, 44, 30))                                             # Wasserrand
+        leg(np.clip(1 - np.abs(Y - ry + 0.007) / 0.008, 0, 1) * ((X > 0.12) & (X < bw - 0.12)) * (0.16 + 0.16 * st) * (0.5 + 0.7 * n2), (176, 168, 150), 1.0)
+    if zust != "heil":                                                                                                                 # weicher Wasserrand unten
+        rand = y0 + 0.1 + 0.035 * (n1 - 0.5)
+        leg(np.clip((rand - Y) / 0.06, 0, 1) * 0.22 * st * (0.7 + 0.4 * n2), (120, 92, 56), 0.95)
+        leg(np.exp(-((Y - rand) / 0.012) ** 2) * 0.18 * st, (92, 68, 40), 0.95)
+    schuh = Image.new("L", (W, Hh), 0); ds = ImageDraw.Draw(schuh)                                                                  # Schuhabrieb, weich
+    for _ in range(int(10 + 14 * st)):
+        x, y = rng.uniform(0.05, bw - 0.05), rng.uniform(y0 + 0.02, y0 + 0.24); L_ = rng.uniform(0.02, 0.07)
+        ds.line((P(x, y), P(x + L_, y + rng.uniform(-0.008, 0.008))), fill=int(rng.uniform(60, 130)), width=int(rng.integers(3, 7)))
+    sch = np.asarray(schuh.filter(ImageFilter.GaussianBlur(2.2)), np.float32) / 255 * (0.6 + 0.6 * n3)
+    leg(sch, (36, 32, 30), 0.8)
     im = Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA"); d = ImageDraw.Draw(im)
-    for _ in range(int(14 + 22 * st)):                                                                                                 # Schuh-/Stossspuren
-        x, y = rng.uniform(0.05, bw - 0.05), rng.uniform(y0 + 0.02, y0 + 0.28); L = rng.uniform(0.02, 0.09)
-        d.line((P(x, y), P(x + L, y + rng.uniform(-0.01, 0.01))), fill=(30, 26, 22, int(rng.uniform(90, 190))), width=int(rng.integers(2, 5)))
-    for _ in range(int(30 + 70 * st)):                                                                                                 # Kratzer hell
-        x, y = rng.uniform(0.02, bw - 0.02), rng.uniform(y0 + 0.05, y1 - 0.05); a = rng.uniform(0, math.pi); L = rng.uniform(0.015, 0.12)
-        d.line((P(x, y), P(x + math.cos(a) * L, y + math.sin(a) * L)), fill=(205, 182, 145, int(rng.uniform(70, 150))), width=1)
-    if st >= 1.1:                                                                                                                      # Dellen: dunkler Kern, heller Rand
-        for _ in range(int(8 + 8 * st)):
-            x, y = rng.uniform(0.05, bw - 0.05), rng.uniform(y0 + 0.1, y1 - 0.2); r = rng.uniform(0.006, 0.016)
-            (a0, b0_), (a1, b1_) = P(x - r, y + r), P(x + r, y - r)
-            d.ellipse((a0 - 2, b0_ - 1, a1 + 2, b1_ + 1), fill=(196, 170, 128, 90)); d.ellipse((a0, b0_, a1, b1_), fill=(78, 56, 36, 95))
+    for _ in range(int(30 + 70 * st)):                                                                                                 # Kratzer hell, fein
+        x, y = rng.uniform(0.02, bw - 0.02), rng.uniform(y0 + 0.05, y1 - 0.05); a = rng.uniform(0, math.pi); L_ = rng.uniform(0.015, 0.1)
+        d.line((P(x, y), P(x + math.cos(a) * L_, y + math.sin(a) * L_)), fill=(200, 176, 138, int(rng.uniform(50, 120))), width=1)
+    if st >= 1.1:                                                                                                                      # Druckstellen: Mulde in der Hoehenkarte + gequetschte Fasern
+        for _ in range(int(7 + 6 * st)):
+            x, y = rng.uniform(0.06, bw - 0.06), rng.uniform(y0 + 0.1, y1 - 0.2); rx_, ry_ = rng.uniform(0.008, 0.02), rng.uniform(0.012, 0.035)
+            hoehe -= np.exp(-(((X - x) / rx_) ** 2 + ((Y - y) / ry_) ** 2)) * 1.0
+            for k in range(int(rng.integers(3, 7))):                                                                                    # Fasern laengs (y) im Druck
+                fx = x + rng.uniform(-rx_, rx_) * 0.7; d.line((P(fx, y - ry_ * 0.8), P(fx + rng.uniform(-0.002, 0.002), y + ry_ * 0.8)), fill=(96, 70, 44, int(rng.uniform(40, 80))), width=1)
+    # Alpha an Druckstellen leicht anheben, damit die Normalmap wirkt (Farbe = Holzton dunkel, kaum sichtbar)
+    dm = np.clip(-hoehe, 0, 1); arr = np.asarray(im, np.float32).copy()
+    arr[..., :3] = arr[..., :3] * (1 - dm[..., None] * (arr[..., 3:] < 40)) + np.array([110, 80, 50]) * dm[..., None] * (arr[..., 3:] < 40)
+    arr[..., 3] = np.maximum(arr[..., 3], dm * 150); im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
     bio = io.BytesIO(); im.save(bio, "PNG")
-    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG"); b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 225, 0)).save(b1, "JPEG")
+    gx = np.roll(hoehe, -1, 1) - np.roll(hoehe, 1, 1); gy = np.roll(hoehe, -1, 0) - np.roll(hoehe, 1, 0)
+    nrm = np.dstack([128 - gx * 90, 128 + gy * 90, np.full_like(hoehe, 230)]); b0 = io.BytesIO(); Image.fromarray(np.clip(nrm, 0, 255).astype(np.uint8)).save(b0, "JPEG")
+    orm = np.dstack([np.full_like(rau, 255), rau * 255, np.zeros_like(rau)]); b1 = io.BytesIO(); Image.fromarray(orm[::2, ::2].astype(np.uint8)).save(b1, "JPEG")
     g = Mat("ls_it_spuren_%s" % zust, "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0); g.noatlas = True
     _GLAS[key] = g
     return g
@@ -648,14 +679,31 @@ def blatt_innen(m, b, zust, rng):
 
 
 def truemmer_boden(M, m, x0, x1, z0, z1, rng):
-    """Herausgetretene Fuellungsstuecke flach am Boden (in der Zelle): Furnierplatten mit Kern."""
+    """Herausgetretene Fuellungsstuecke am Boden (in der Zelle): gezackte Platten (Furnier oben/unten, Spankern als Rand), verschieden
+    gross, dazu lange duenne Furnierspaene."""
+    h, k = m["holz"], m["kern"]
     for _ in range(int(rng.integers(4, 7))):
-        w, l = rng.uniform(0.05, 0.12), rng.uniform(0.08, 0.22); x, z = rng.uniform(x0 + 0.1, x1 - 0.1), rng.uniform(z0 + 0.06, z1 - 0.06)
-        a = rng.uniform(0, math.pi); mk = M.mark(); o = float(rng.uniform(0.2, 1.5))
-        M.box(m["holz"], -w / 2 + o, w / 2 + o, 0.0 + o, 0.016 + o, -l / 2 + o, l / 2 + o, ch=0.0, col=False); M.xform(mk, None, (-o, -o, -o))
-        R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); t = rng.uniform(-0.12, 0.12)
-        Rx = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
-        M.xform(mk, R @ Rx, (x, 0.012, z))
+        rx, rz = rng.uniform(0.03, 0.13), rng.uniform(0.04, 0.16)
+        umr = loch_umriss(0.0, 0.0, rx, rz, rng, n=11, zacken=int(rng.integers(1, 3)))
+        o = float(rng.uniform(0.2, 1.5)); mk = M.mark(); T = 0.016; s_ = 0.0
+        for (yv, sg) in ((T, 1.0), (0.0, -1.0)):
+            for i in range(len(umr)):
+                p0, p1 = umr[i], umr[(i + 1) % len(umr)]
+                M.tri(h, (o, yv + o, o), (p0[0] + o, yv + o, p0[1] + o), (p1[0] + o, yv + o, p1[1] + o), hint=np.array([0, sg, 0]))
+        for i in range(len(umr)):
+            p0, p1 = umr[i], umr[(i + 1) % len(umr)]; L_ = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); u0, u1 = s_ / 0.08, (s_ + L_) / 0.08; s_ += L_
+            hn = np.array([(p0[0] + p1[0]) / 2, 0.0, (p0[1] + p1[1]) / 2])
+            M.tri(k, (p0[0] + o, o, p0[1] + o), (p1[0] + o, o, p1[1] + o), (p1[0] + o, T + o, p1[1] + o), hint=hn, uvs=[(u0, 0.4), (u1, 0.4), (u1, 0.6)])
+            M.tri(k, (p0[0] + o, o, p0[1] + o), (p1[0] + o, T + o, p1[1] + o), (p0[0] + o, T + o, p0[1] + o), hint=hn, uvs=[(u0, 0.4), (u1, 0.6), (u0, 0.6)])
+        M.xform(mk, None, (-o, -o, -o))
+        a = rng.uniform(0, math.pi); t = rng.uniform(-0.15, 0.15); x, z = rng.uniform(x0 + 0.12, x1 - 0.12), rng.uniform(z0 + 0.05, z1 - 0.05)
+        R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); Rx = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
+        M.xform(mk, R @ Rx, (x, 0.004 + abs(t) * 0.06, z))
+    for _ in range(int(rng.integers(3, 6))):                                    # Furnierspaene
+        L_, w = rng.uniform(0.07, 0.2), rng.uniform(0.006, 0.014); a = rng.uniform(0, math.pi); x, z = rng.uniform(x0 + 0.1, x1 - 0.1), rng.uniform(z0 + 0.03, z1 - 0.03)
+        ca, sa = math.cos(a), math.sin(a); yb = rng.uniform(0.003, 0.03)
+        A = (x - ca * L_ / 2, 0.003, z - sa * L_ / 2); Bp = (x + ca * L_ / 2 - sa * w, yb, z + sa * L_ / 2 + ca * w); C = (x + ca * L_ / 2 + sa * w, yb, z + sa * L_ / 2 - ca * w)
+        for sg in (1.0, -1.0): M.tri(h, A, Bp, C, hint=np.array([0, sg, 0]))
 
 def name(art, lage, zust, grund=False):
     base = "ls_block_%s_holz_1x2" % art
