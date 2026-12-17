@@ -16,6 +16,14 @@ Lieferanten tragen ihre Punkte unter „## Nächste Version“ ein.
 - Nachts kann ein Bot die Testwelt drei Spieltage lang durchspielen und morgens einen Bericht ablegen.
 - Ladezeiten werden gemessen (Ziel: Welt in unter 20 Sekunden spielbar).
 
+## M2-0.43.0-beta · 17.12.2026
+
+- Neue Zombie-Arten wie im Vorbild: 35 Arten mit echten Werten (Boe hat jetzt 200 statt 100 Leben, also doppelt so viele Treffer), dazu Varianten, Rüstung und Regeneration. Es gibt keinen Spinnenzombie. Rancher und Schneezombie greifen nicht aus der Ferne an.
+- Die Einstellung „Zombie-Dichte“ ist entfernt.
+- Überlebensregler wirken jetzt wirklich: Schaden den du austeilst und einsteckst, Infektionsstärke und Gesundheit beim Wiedereinstieg.
+- Neu in den Einstellungen: Erfahrungsmalus beim Tod (Standard aus) und was beim Tod fallen gelassen wird (nichts, alles, alles löschen).
+- Nahkampf ruckelt nicht mehr bei Schwung und Treffer (kein Speicherverbrauch pro Schlag).
+
 ## M2-0.42.0-cp · 8.12.2026
 
 - Zombies laufen in der Hordennacht als dichter Pulk und drängeln sich nicht mehr ineinander.
