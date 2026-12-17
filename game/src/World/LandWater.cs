@@ -25,7 +25,7 @@ public sealed partial class WorldGen
     private void InitLandscape()
     {
         if (!Cfg.AtLeast("ls-gen-2.5")) return;
-        Land = new Landscape(SeedHash, Cfg.Size, Cfg.AtLeast("ls-gen-3.2"));
+        Land = new Landscape(SeedHash, Cfg.Size, Cfg.AtLeast("ls-gen-3.2"), Cfg.AtLeast("ls-gen-3.3"));
         Log.AppendLine(Land.Report());
         var bad = Land.Check();
         Log.AppendLine(bad.Count == 0 ? "Stimmigkeitsprüfung Landschaft: stimmig" : "Stimmigkeitsprüfung Landschaft: " + string.Join("; ", bad));
@@ -115,7 +115,7 @@ public sealed partial class WorldGen
         if (m > 0.05f)
         {
             float rid = 1f - MathF.Abs(_n3.Get(x * 0.011f, z * 0.011f));
-            h += m * m * (rid * rid * 7f - 2.5f);
+            h += m * m * (rid * rid * 7f - 2.5f) * (Cfg.AtLeast("ls-gen-3.3") ? 0.5f : 1f);   // ab 3.3 halbe Gratform: sonst steilt sie die begrenzten Hänge wieder auf
         }
         return h;
     }

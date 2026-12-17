@@ -147,6 +147,7 @@ public static partial class TestRunner
         Run(LyingPoseTest);
         Run(SkirtTest);
         Run(RimSteepTest);
+        Run(HangbegrenzungTest);
         Run(RimInnerTest);
         Run(FarRingTest);
         Run(RoadKindTest);
@@ -1267,6 +1268,40 @@ public static partial class TestRunner
             }
         v.Sort();
         return (v[^1], v[(int)(v.Count * 0.99f)]);
+    }
+
+    /// <summary>ls-gen-3.3 (Lord 17.12.: Geländewände mit 60–80° darf es in keiner Welt geben): im 8-m-Raster der ganzen Großlandschaft (Rand, Täler, Schluchten) kein Hang über 40°,
+    /// 3.2 bleibt unverändert (Vorher-Wert zum Vergleich). Flüsse und Seen weiter stimmig.</summary>
+    private static void HangbegrenzungTest()
+    {
+        string[] seeds = { "LORD-16", "C3", "E5", "F6", "H8", "N11", "S15", "W19" };
+        float worst = 0, old = 0; string worstSeed = ""; var bad = new List<string>(); var rows = new List<string>();
+        foreach (var seed in seeds)
+        {
+            ulong h = Rng.Hash(seed + "|ls-gen-1.9|3072");
+            var n = new Landscape(h, 3072f, true, true);
+            float mx = MaxSlopeDeg(n);
+            rows.Add($"{seed} {mx:0.0}°");
+            foreach (var b in n.Check()) bad.Add($"{seed}: {b}");
+            if (mx > worst) { worst = mx; worstSeed = seed; }
+        }
+        old = MaxSlopeDeg(new Landscape(Rng.Hash("LORD-16|ls-gen-1.9|3072"), 3072f, true, false));
+        GD.Print("Hangneigung 3.3 (max je Seed): " + string.Join(", ", rows));
+        Check("Hangbegrenzung ab ls-gen-3.3 (8-m-Raster, ganze Welt ≤ 40°, 8 Seeds; Flüsse/Seen stimmig)", worst <= 40f && bad.Count == 0 && old > 55f,
+            $"schlimmster {worstSeed} {worst:0.0}°; vorher 3.2 LORD-16 {old:0.0}°" + (bad.Count > 0 ? "; " + string.Join("; ", bad.Take(5)) : ""));
+    }
+
+    static float MaxSlopeDeg(Landscape L)
+    {
+        float mx = 0; int M = L.M;
+        for (int j = 0; j < M - 1; j++)
+            for (int i = 0; i < M - 1; i++)
+            {
+                int c = j * M + i;
+                float d = MathF.Max(MathF.Abs(L.H[c + 1] - L.H[c]), MathF.Abs(L.H[c + M] - L.H[c]));
+                mx = MathF.Max(mx, MathF.Atan(d / Landscape.C) * 57.29578f);
+            }
+        return mx;
     }
 
     private static void RimSteepTest()
