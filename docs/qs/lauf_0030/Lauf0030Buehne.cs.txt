@@ -1,0 +1,131 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text.Json;
+using Godot;
+using LordSurvival.Render;
+using LordSurvival.World;
+
+namespace LordSurvival.Tools;
+
+/// <summary>
+/// NUR Lauf-Branch, nicht nach main: Buehne fuer spiel_vorschau (Lauf 00:30, Kiosk + Attika/Eckpfeiler).
+/// Nach game/src/Tools/Lauf0030Buehne.cs kopieren. Liest LS_JOBS (jobs_0030.json), speichert je Auftrag ein PNG nach LS_ZIEL.
+/// Auftrag mit "clip"/"t" stellt die Animation auf den Zeitpunkt (Kiosk offen).
+/// </summary>
+public partial class Lauf0030Buehne : Node3D
+{
+    private List<JsonElement> _jobs;
+    private int _i, _wait = 45;
+    private Node3D _root;
+    private bool _fertig, _kamera;
+    private Vector3 _pos, _ziel;
+    private float _fov = 60;
+    private Camera3D _cam;
+    private DirectionalLight3D _sonne;
+
+    private static float Z(JsonElement e, string k, float d) => e.TryGetProperty(k, out var v) ? (float)v.GetDouble() : d;
+    private static Vector3 V(JsonElement e) => new((float)e[0].GetDouble(), (float)e[1].GetDouble(), (float)e[2].GetDouble());
+
+    public override void _Ready()
+    {
+        _jobs = JsonDocument.Parse(System.IO.File.ReadAllText(OS.GetEnvironment("LS_JOBS"))).RootElement.EnumerateArray().ToList();
+        var mess = OS.GetEnvironment("LS_MESS");
+        if (mess.Length > 0) { Bauen(_jobs[int.Parse(mess)]); _fertig = true; SetProcess(false); return; }
+        SpielVorschau.Halten = () => !_fertig;
+    }
+
+    private void Bauen(JsonElement job)
+    {
+        _root = new Node3D();
+        AddChild(_root);
+        float boden = Z(job, "boden", 0f);
+        WandsetStein.BodenHoehe = boden != 0 ? (x, z) => boden : null;
+        foreach (var it in job.GetProperty("items").EnumerateArray())
+        {
+            var p = it.GetProperty("p").GetString();
+            var ps = GD.Load<PackedScene>(p);
+            if (ps == null) { GD.PrintErr($"BUEHNE: {p} nicht ladbar"); continue; }
+            var n = ps.Instantiate<Node3D>();
+            n.Position = new Vector3(Z(it, "x", 0), Z(it, "y", 0), Z(it, "z", 0));
+            n.RotationDegrees = new Vector3(0, Z(it, "r", 0), 0);
+            _root.AddChild(n);
+        }
+        DekoModelle.KollisionsnetzeAusblenden(_root);
+        if (job.TryGetProperty("clip", out var clip))
+            foreach (var c in _root.FindChildren("*", "AnimationPlayer", true, false))
+            {
+                var ap = (AnimationPlayer)c;
+                if (!ap.HasAnimation(clip.GetString())) continue;
+                ap.Play(clip.GetString()); ap.Seek(Z(job, "t", 1f), true); ap.Pause();
+            }
+        if (boden > 0)
+            _root.AddChild(new MeshInstance3D { Position = new Vector3(0, boden / 2f, 0), Mesh = new BoxMesh { Size = new Vector3(Z(job, "sockel_b", 9f), boden, 1.02f) },
+                MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.25f, 0.22f, 0.18f), Roughness = 1f } });
+        if (job.TryGetProperty("info", out _)) Info(_root, job.GetProperty("label").GetString());
+    }
+
+    private static void Info(Node root, string label)
+    {
+        foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0); s++)
+                if (mi.Mesh.SurfaceGetMaterial(s) is BaseMaterial3D m)
+                    GD.Print($"[Info] {label} | {mi.Name} {m.ResourceName} tex={(m.AlbedoTexture == null ? "keine" : m.AlbedoTexture.GetSize().ToString())} farbe={m.AlbedoColor}");
+        }
+    }
+
+    private Aabb Huelle()
+    {
+        Aabb? box = null;
+        foreach (var c in _root.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            if (!mi.IsVisibleInTree() || mi.Mesh == null) continue;
+            var b = mi.GlobalTransform * mi.GetAabb();
+            box = box is Aabb a ? a.Merge(b) : b;
+        }
+        return box ?? new Aabb(Vector3.Zero, Vector3.One);
+    }
+
+    private void Kamera(JsonElement job)
+    {
+        _fov = Z(job, "fov", 55);
+        if (job.TryGetProperty("pos", out var p)) { _pos = V(p); _ziel = V(job.GetProperty("ziel")); return; }
+        if (_kamera && job.TryGetProperty("halten", out _)) return;
+        var bx = Huelle();
+        var c = bx.GetCenter();
+        float az = Mathf.DegToRad(Z(job, "az", 25));
+        var dir = new Vector3(MathF.Sin(az), 0, MathF.Cos(az));
+        float t = MathF.Tan(Mathf.DegToRad(_fov) / 2f);
+        float fit = MathF.Max(bx.Size.Y / 2f / t, MathF.Sqrt(bx.Size.X * bx.Size.X + bx.Size.Z * bx.Size.Z) / 2f / (t * 1.78f)) * 1.25f + bx.Size.Z / 2f;
+        float d = Z(job, "dist", MathF.Max(fit, 0.9f));
+        float y = Z(job, "auge", c.Y + Z(job, "hoch", 0.25f));
+        _ziel = c;
+        _pos = new Vector3(c.X, y, c.Z) + dir * d;
+        _kamera = true;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_fertig) return;
+        _cam ??= GetViewport().GetCamera3D();
+        if (_cam == null) return;
+        if (_root == null)
+        {
+            if (_i >= _jobs.Count) { _fertig = true; GD.Print("BUEHNE fertig"); return; }
+            Bauen(_jobs[_i]);
+            Kamera(_jobs[_i]);
+            _wait = _i == 0 ? 60 : 16;
+        }
+        _cam.Fov = _fov;
+        _cam.LookAtFromPosition(_pos, _ziel, Vector3.Up);
+        if (--_wait > 0) return;
+        var pfad = System.IO.Path.Combine(OS.GetEnvironment("LS_ZIEL"), _jobs[_i].GetProperty("n").GetString() + ".png");
+        GetViewport().GetTexture().GetImage().SavePng(pfad);
+        _root.QueueFree(); RemoveChild(_root); _root = null;
+        _i++;
+    }
+}
