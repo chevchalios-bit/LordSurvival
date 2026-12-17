@@ -598,6 +598,8 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. `p47_wandset_duenn_muste
 
 ## Jobliste Variantenausrollung Prio A (17.12., Master v19 Kap. 04d/13d) – nur vorbereitet, NICHT ausgerollt, nicht im Index
 
+Mengen je Familie und Summe (GLB): `JOBLISTE_PRIO_A.md` (17.12.).
+
 Gilt statt der beiden "Vorbereitung Varianten"-Pläne weiter oben (diese bleiben als Detail zu den Parametern). Start je Job erst, wenn das Muster nach **Spielbild** eine Note hat. Ziel je Familie: 4 bis 5 Varianten, 3 Zustände, alle nötigen Lagen. Liefern über eigene Zugangsliste, nie direkt in `neue_bloecke.json`.
 
 | Job | Familie (Generator) | Zu bauen | Varianten | Zustände / Lagen | Vorher klären |
