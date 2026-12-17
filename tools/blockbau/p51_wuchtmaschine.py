@@ -28,6 +28,42 @@ VARIANTEN = [
 ]
 
 
+def zifferblatt_mat(k, r):
+    """Vergilbtes Zifferblatt mit Skala, Ziffern, Zeiger, Staub und Glasreflex (eigene Grafik, nicht heller als Typenschild-Weiss)."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    nm = f"zifferblatt_{k}"; m = bpy.data.materials.get(nm)
+    if m: return m
+    S = 512; im = Image.new("RGB", (S, S), (30, 30, 30)); d = ImageDraw.Draw(im); c = S / 2
+    d.ellipse((6, 6, S - 6, S - 6), fill=(188, 178, 142))
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34); fk = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 26)
+    a0, a1 = math.radians(225), math.radians(-45)
+    for i in range(51):
+        a = a0 + (a1 - a0) * i / 50; lg = 34 if i % 10 == 0 else (22 if i % 5 == 0 else 12)
+        r0, r1 = 200, 200 - lg
+        d.line((c + r0 * math.cos(a), c - r0 * math.sin(a), c + r1 * math.cos(a), c - r1 * math.sin(a)), fill=(28, 26, 22), width=5 if i % 10 == 0 else 3)
+        if i % 10 == 0:
+            t = str(i * 2); tw = d.textlength(t, font=f)
+            d.text((c + 135 * math.cos(a) - tw / 2, c - 135 * math.sin(a) - 18), t, fill=(30, 28, 24), font=f)
+    d.arc((c - 186, c - 186, c + 186, c + 186), 4, 45, fill=(150, 40, 30), width=10)   # roter Bereich 85-100 (PIL: Grad im Uhrzeigersinn ab 3 Uhr)
+    t = "g" if k == 0 else "UNWUCHT"; tw = d.textlength(t, font=fk); d.text((c - tw / 2, c + 70), t, fill=(40, 38, 32), font=fk)
+    az = a0 + (a1 - a0) * (0.18 + 0.5 * r.random())
+    d.line((c - 30 * math.cos(az), c + 30 * math.sin(az), c + 175 * math.cos(az), c - 175 * math.sin(az)), fill=(20, 18, 16), width=7)
+    d.ellipse((c - 16, c - 16, c + 16, c + 16), fill=(25, 23, 20))
+    st = Image.new("L", (S, S), 0); sd = ImageDraw.Draw(st)
+    for _ in range(26):   # Staub am Rand / Glas
+        x, y = r.randrange(S), r.randrange(S); rr = r.randint(20, 70); sd.ellipse((x - rr, y - rr, x + rr, y + rr), fill=r.randint(20, 55))
+    st = st.filter(ImageFilter.GaussianBlur(18)); im = Image.composite(Image.new("RGB", (S, S), (120, 108, 82)), im, st)
+    gl = Image.new("L", (S, S), 0); gd = ImageDraw.Draw(gl); gd.ellipse((90, 60, 330, 190), fill=38); gl = gl.filter(ImageFilter.GaussianBlur(25))
+    im = Image.composite(Image.new("RGB", (S, S), (205, 200, 185)), im, gl)   # Glasreflex, gedaempft
+    rand = Image.new("L", (S, S), 0); ImageDraw.Draw(rand).ellipse((6, 6, S - 6, S - 6), outline=170, width=26); rand = rand.filter(ImageFilter.GaussianBlur(10))
+    im = Image.composite(Image.new("RGB", (S, S), (70, 62, 46)), im, rand)   # Schmutzrand innen am Ring
+    p = os.path.join(WB.AUS, nm + ".png"); im.save(p)
+    m = bpy.data.materials.new(nm); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p); m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.22
+    return m
+
+
 def drehen(B, ab, M):
     """Teile ab Index ab mit Matrix M (Welt) bewegen und Transformation anwenden."""
     neu = B.obs[ab:]
@@ -41,7 +77,7 @@ def drehen(B, ab, M):
 def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     WB.RAL["werkstattrot"] = (0.52, 0.137, 0.118)
     # gleiche gealterte Toene wie p50 (Pruefstelle 16./17.12.: Normfarben zu satt/frisch)
-    WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43)); WB.RAL["werkstattgelb"] = (0.66, 0.50, 0.137)
+    WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43)); WB.RAL["werkstattgelb"] = (0.58, 0.45, 0.16)   # Pruefstelle 17.12.: Richtung Ocker gedaempft
     WB.RAL["maschinengrau"] = (0.40, 0.40, 0.385); WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))
     import random
     r = random.Random(seed)
@@ -143,8 +179,8 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
             B.box(gummi if k % 3 else lack, xx - 0.015, xx + 0.015, y1 - 0.212, y1 - 0.205, pz0 + 0.07, pz0 + 0.10, fase=0.003)
     else:   # alt: zwei Zeigerinstrumente, Drehknoepfe
         for k, xx in enumerate((x0 + 0.13, x1 - 0.13)):
-            zyl(B, stahl, (xx, y1 - 0.21, pz0 + 0.22), 0.075, 0.02, "Y", 28)
-            sk = K.aufkleber_mat(f"skala_{k}", "g  0-100", (235, 232, 220), (20, 20, 20), rund=True)
+            zyl(B, chrom, (xx, y1 - 0.21, pz0 + 0.22), 0.075, 0.02, "Y", 28)   # Chromring
+            sk = zifferblatt_mat(k, r)   # Pruefstelle 17.12.: echte Zifferblaetter statt weisser Scheiben
             o = zyl(B, sk, (xx, y1 - 0.2215, pz0 + 0.22), 0.066, 0.002, "Y", 28); K.flaeche_uv(o, 0, 2)
             zyl(B, gummi, (xx, y1 - 0.22, pz0 + 0.08), 0.025, 0.03, "Y", 16)
     # Kabel vom Pult zur Rueckwand
@@ -190,7 +226,7 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
 
     # --- Radschutzhaube (Halbschale ueber der Welle, Gelenk hinten) ---
     ab = len(B.obs)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.40, depth=0.32, end_fill_type="NOTHING", location=(x0 - 0.24, wy, wz), rotation=(0, math.pi / 2, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.40, depth=0.29, end_fill_type="NOTHING", location=(x0 - 0.225, wy, wz), rotation=(0, math.pi / 2, 0))
     o = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
     bm = bmesh.new(); bm.from_mesh(o.data)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
@@ -199,14 +235,15 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     uvl = o.data.uv_layers[0].data if o.data.uv_layers else None
     o.data.materials.append(haube_m); B.obs.append(o)
     for pg in o.data.polygons: pg.use_smooth = True   # sonst Stufen im gebackenen Staub (Normal-Z je Facette)
-    for xx in (x0 - 0.39, x0 - 0.09):                                                          # Versteifungsrippen
+    for xx in (x0 - 0.36, x0 - 0.09):                                                          # Versteifungsrippen
         bpy.ops.mesh.primitive_torus_add(major_radius=0.40, minor_radius=0.008, major_segments=40, minor_segments=6, location=(xx, wy, wz), rotation=(0, math.pi / 2, 0))
         t = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
         bm = bmesh.new(); bm.from_mesh(t.data)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
         bm.to_mesh(t.data); bm.free(); t.data.materials.append(haube_m); B.obs.append(t)
         for pg in t.data.polygons: pg.use_smooth = True
-    for xx in (x0 - 0.40, x0 - 0.084):   # Pruefstelle v4: Halbschale mit Seitenwangen (Ringsegment)
+    for xx in (x0 - 0.37, x0 - 0.084):   # Vorab 17.12.: Haube 3 cm schmaler, Maschine passt in 1 Zelle (vorher 1,064 m)
+    #   # Pruefstelle v4: Halbschale mit Seitenwangen (Ringsegment)
         bm = bmesh.new(); vs = []
         for i in range(25):
             th = 2.42 * i / 24
@@ -224,15 +261,15 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     hk = K.aufkleber_mat("haube_hinweis", "HAUBE\nSCHLIESSEN", (170, 150, 60), (25, 22, 18))   # vergilbter Warnaufkleber
     o = B.box(hk, x0 - 0.0795, x0 - 0.0785, wy + 0.18, wy + 0.27, wz + 0.16, wz + 0.21, fase=0.0); K.flaeche_uv(o, 1, 2)
     for q in range(5):   # Gummi-Schleifspuren innen in Drehrichtung: unregelmaessige Boegen aus kurzen Stuecken (Pruefstelle v7)
-        th0 = r.uniform(0.3, 1.9); n_ = r.randint(3, 9); xx = x0 - 0.24 + r.uniform(-0.11, 0.11); bb = r.uniform(0.006, 0.02)
+        th0 = r.uniform(0.3, 1.9); n_ = r.randint(3, 9); xx = x0 - 0.225 + r.uniform(-0.10, 0.10); bb = r.uniform(0.006, 0.02)
         for k in range(n_):
             th = th0 + k * 0.055; rr = 0.391 - r.uniform(0, 0.0008); xx += r.uniform(-0.004, 0.004)
             o = B.box(gummi, -bb / 2, bb / 2, -0.0005, 0.0005, -0.012, 0.012, fase=0.0)
             o.data.transform(Matrix.Translation((xx, wy + rr * math.cos(th), wz + rr * math.sin(th))) @ Matrix.Rotation(th - math.pi / 2, 4, "X"))
-    zyl(B, dunkel, (x0 - 0.24, wy + 0.40, wz), 0.014, 0.34, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
+    zyl(B, dunkel, (x0 - 0.225, wy + 0.40, wz), 0.014, 0.31, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
     o = B.box(dunkel, x0 - 0.10, x0 - 0.02, wy + 0.30, wy + 0.43, wz - 0.025, wz + 0.035, fase=0.008)   # Haubenhebel bis ins Gelenk (dreht mit)
     if schaden == 2:   # Haube abgerissen: liegt schraeg vor der Maschine am Boden (in der Zelle)
-        piv = Vector((x0 - 0.24, wy, wz))
+        piv = Vector((x0 - 0.225, wy, wz))
         drehen(B, ab, Matrix.Translation((0.10, -0.02, -0.30)) @ Matrix.Translation(piv) @ Matrix.Rotation(1.35, 4, "X") @ Matrix.Rotation(0.3, 4, "Z") @ Matrix.Translation(-piv))
     elif schaden == 1:   # verbogen: halb heruntergeklappt und verdreht (Pruefstelle v4)
         piv = Vector((0, wy + 0.40, wz))

@@ -51,16 +51,18 @@ def streuscheibe_mat(alt=False):
             a_ = int(60 * (1 - k / 22)); d.rectangle((0, v - k, 1023, v + k), fill=(255, 250, 236, 0) if False else None)
             d.line((0, v - k, 1023, v - k), fill=(min(255, grund[0] + a_), min(255, grund[1] + a_), min(255, grund[2] + a_), grund[3]))
             d.line((0, v + k, 1023, v + k), fill=(min(255, grund[0] + a_), min(255, grund[1] + a_), min(255, grund[2] + a_), grund[3]))
-    for _ in range(8):   # Staubwolken: schwach, weich (Pruefstelle: keine dunklen Schlieren)
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); do = ImageDraw.Draw(ov)   # Overlay: PIL ersetzt sonst Alpha statt zu mischen (Loecher in der Scheibe!)
+    for _ in range(8):   # Staubwolken: schwach, weich
         x, y = r.randrange(1024), r.randint(30, 226); rr = r.randint(60, 140)
-        d.ellipse((x - rr, y - rr * 0.3, x + rr, y + rr * 0.3), fill=(150, 135, 105, 22 if alt else 12))
-    for _ in range(55 if alt else 18):   # tote Fliegen innen, gesammelt an den Enden (dort liegt die Waerme), klein
+        do.ellipse((x - rr, y - rr * 0.3, x + rr, y + rr * 0.3), fill=(150, 135, 105, 22 if alt else 12))
+    for _ in range(55 if alt else 18):   # tote Fliegen innen, gesammelt an den Enden, klein
         x = int(abs(r.gauss(0, 150))); x = x if r.random() < 0.5 else 1023 - x
         y = r.randint(40, 216); s_ = r.randint(3, 6)
-        d.ellipse((x + 1, y + 1, x + 1 + s_ * 1.3, y + 1 + s_), fill=(90, 80, 60, 70))
-        d.ellipse((x, y, x + s_, y + s_ * 0.7), fill=(34, 30, 22, 220))
+        do.ellipse((x + 1, y + 1, x + 1 + s_ * 1.3, y + 1 + s_), fill=(90, 80, 60, 70))
+        do.ellipse((x, y, x + s_, y + s_ * 0.7), fill=(34, 30, 22, 220))
     for x in range(0, 1024, 4):   # Staubrand an den Laengsraendern
-        d.line((x, 0, x, 10), fill=(140, 125, 95, 120)); d.line((x, 246, x, 255), fill=(140, 125, 95, 120))
+        do.line((x, 0, x, 10), fill=(140, 125, 95, 120)); do.line((x, 246, x, 255), fill=(140, 125, 95, 120))
+    im = Image.alpha_composite(im, ov)
     im = im.filter(ImageFilter.GaussianBlur(1.0)); im.save(p)
     m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p)

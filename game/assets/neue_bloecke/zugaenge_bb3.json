@@ -12319,8 +12319,8 @@
   "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
    "masse_m": [
-    0.931,
-    0.918,
+    0.884,
+    0.982,
     0.166
    ],
    "zustand": "abgehaengt",
@@ -12349,7 +12349,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
    "masse_m": [
     0.981,
-    0.44,
+    0.466,
     0.169
    ],
    "zustand": "zerbrochen",
@@ -13133,9 +13133,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert.glb",
    "masse_m": [
-    0.988,
-    1.744,
-    0.916
+    1.0,
+    1.745,
+    0.898
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -14205,9 +14205,9 @@
   "ls_block_leitkegel_50_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_50_1x1_zerstoert.glb",
    "masse_m": [
-    0.3,
-    0.487,
-    0.325
+    0.542,
+    0.229,
+    0.335
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -14249,8 +14249,8 @@
   "ls_block_leitkegel_75_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_75_1x1_zerstoert.glb",
    "masse_m": [
-    0.426,
-    0.69,
+    0.721,
+    0.341,
     0.4
    ],
    "zustand": "zerstoert",
@@ -14293,8 +14293,8 @@
   "ls_block_leitkegel_geflickt_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_geflickt_1x1_zerstoert.glb",
    "masse_m": [
-    0.406,
-    0.644,
+    0.707,
+    0.342,
     0.38
    ],
    "zustand": "zerstoert",
@@ -14305,7 +14305,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_beschaedigt.glb",
    "masse_m": [
     0.4,
-    0.896,
+    0.956,
     0.4
    ],
    "zustand": "beschaedigt",
@@ -14316,7 +14316,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1.glb",
    "masse_m": [
     0.4,
-    0.896,
+    0.956,
     0.4
    ],
    "zustand": "heil",
@@ -14327,7 +14327,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_verwittert.glb",
    "masse_m": [
     0.4,
-    0.896,
+    0.956,
     0.4
    ],
    "zustand": "verwittert",
@@ -14337,9 +14337,9 @@
   "ls_block_leitkegel_stapel_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_zerstoert.glb",
    "masse_m": [
-    0.403,
-    0.86,
-    0.434
+    0.709,
+    0.793,
+    0.616
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -14349,7 +14349,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_beschaedigt.glb",
    "masse_m": [
     0.4,
-    1.7,
+    1.08,
     0.4
    ],
    "zustand": "beschaedigt",
@@ -14360,7 +14360,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2.glb",
    "masse_m": [
     0.4,
-    1.7,
+    1.08,
     0.4
    ],
    "zustand": "heil",
@@ -14371,7 +14371,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_verwittert.glb",
    "masse_m": [
     0.4,
-    1.7,
+    1.08,
     0.4
    ],
    "zustand": "verwittert",
@@ -14381,13 +14381,463 @@
   "ls_block_leitbake_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_zerstoert.glb",
    "masse_m": [
-    0.555,
-    1.568,
+    0.632,
+    0.912,
     0.4
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_spind_einzel_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_einzel_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.506,
+    1.8,
+    0.566
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_spind_einzel_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_einzel_1x2.glb",
+   "masse_m": [
+    0.506,
+    1.8,
+    0.566
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_spind_einzel_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_einzel_1x2_verwittert.glb",
+   "masse_m": [
+    0.506,
+    1.8,
+    0.566
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_spind_einzel_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_einzel_1x2_zerstoert.glb",
+   "masse_m": [
+    0.672,
+    1.774,
+    0.566
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "spind"
+   }
+  },
+  "ls_block_spind_doppel_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_doppel_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.832,
+    1.8,
+    0.566
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_spind_doppel_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_doppel_1x2.glb",
+   "masse_m": [
+    0.832,
+    1.8,
+    0.566
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_spind_doppel_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_doppel_1x2_verwittert.glb",
+   "masse_m": [
+    0.832,
+    1.8,
+    0.566
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_spind_doppel_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_doppel_1x2_zerstoert.glb",
+   "masse_m": [
+    0.946,
+    1.74,
+    0.58
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "spind"
+   }
+  },
+  "ls_block_spind_dreifach_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_dreifach_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.936,
+    1.8,
+    0.566
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_spind_dreifach_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_dreifach_1x2.glb",
+   "masse_m": [
+    0.936,
+    1.8,
+    0.566
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_spind_dreifach_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_dreifach_1x2_verwittert.glb",
+   "masse_m": [
+    0.936,
+    1.8,
+    0.566
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "spind"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_spind_dreifach_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_spind_dreifach_1x2_zerstoert.glb",
+   "masse_m": [
+    0.936,
+    1.847,
+    0.697
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "spind"
+   }
+  },
+  "ls_block_werkstattschrank_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_werkstattschrank_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.962,
+    1.9,
+    0.566
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_werkstattschrank_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_werkstattschrank_1x2.glb",
+   "masse_m": [
+    0.962,
+    1.9,
+    0.566
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_werkstattschrank_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_werkstattschrank_1x2_verwittert.glb",
+   "masse_m": [
+    0.962,
+    1.9,
+    0.566
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_werkstattschrank_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_werkstattschrank_1x2_zerstoert.glb",
+   "masse_m": [
+    0.988,
+    1.838,
+    0.658
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_blechschrank_niedrig_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_blechschrank_niedrig_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.812,
+    0.72,
+    0.466
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 10,
+    "beute": "werkstatt_lager"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_blechschrank_niedrig_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_blechschrank_niedrig_1x1.glb",
+   "masse_m": [
+    0.812,
+    0.72,
+    0.466
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 10,
+    "beute": "werkstatt_lager"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_blechschrank_niedrig_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_blechschrank_niedrig_1x1_verwittert.glb",
+   "masse_m": [
+    0.812,
+    0.72,
+    0.466
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 10,
+    "beute": "werkstatt_lager"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_blechschrank_niedrig_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/lager/ls_block_blechschrank_niedrig_1x1_zerstoert.glb",
+   "masse_m": [
+    0.834,
+    0.732,
+    0.479
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 5,
+    "beute": "werkstatt_lager"
+   }
   }
  }
 }

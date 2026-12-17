@@ -80,14 +80,15 @@ def verformen(B, schaden, seed):
             w = o.matrix_world @ v.co
             if w.z > H_ - 0.04:   # Platte
                 if schaden == 1:
-                    d2 = (w.x - 0.22) ** 2 + (w.y + 0.12) ** 2; w.z -= 0.012 * math.exp(-d2 / 0.006)
+                    d2 = (w.x - 0.20) ** 2 + (w.y + 0.10) ** 2; w.z -= 0.028 * math.exp(-d2 / 0.012)   # BB1-Spielbild 17.12.: Schaden deutlicher
+                    w.z -= 0.035 * max(0.0, (w.x - 0.18) / 0.32) * max(0.0, (-w.y - 0.08) / 0.28)   # Ecke vorn rechts heruntergebogen
                 else:
                     w.z -= 0.035 * math.exp(-(w.x ** 2) / 0.09 - (w.y ** 2) / 0.12)
             bx, by = B_ / 2 - 0.035, T_ / 2 - 0.035
             if w.z < H_ - 0.03 and w.x > 0.2 and w.y < -0.15:   # Bein vorn rechts
                 t = 1 - w.z / (H_ - 0.03)
                 if schaden == 1:
-                    w.x += 0.035 * t * t
+                    w.x += 0.07 * t * t
                 else:   # eingeknickt bei z ~0,35: unterer Teil nach aussen, Bein kuerzer
                     k = max(0.0, (0.40 - w.z) / 0.40)
                     w.x -= 0.05 * k; w.y += 0.02 * k   # Knick nach innen (bleibt in der Zelle)

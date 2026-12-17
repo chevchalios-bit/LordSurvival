@@ -57,6 +57,58 @@ def kegelstumpf(B, mat, r0, r1, z0, z1, a0=0.0, a1=2 * math.pi, seg=32, dicke=0.
     return ob
 
 
+def bild_mat(nm, grund, rau, art, seed, bleich=1.0):
+    """Gebrauchte Oberflaeche als Bild (UV in Metern, Kachel 1 m): grauer Strassenschmutz unten, Reifenabrieb, Kratzer (Pruefstelle 17.12. v3)."""
+    m = bpy.data.materials.get(nm)
+    if m: return m
+    from PIL import ImageFilter
+    r = random.Random(seed); S = 1024
+    im = Image.new("RGB", (S, S), grund); d = ImageDraw.Draw(im)
+    for _ in range(260):   # leichte Fleckigkeit / UV-Ausbleichen
+        x, y, rr = r.randrange(S), r.randrange(S), r.randint(20, 90); k = r.uniform(-0.05, 0.05)
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=tuple(max(0, min(255, int(c * (1 + k)))) for c in grund))
+    im = im.filter(ImageFilter.GaussianBlur(30)); d = ImageDraw.Draw(im)
+    schmutz = (112, 104, 92)
+    if art == "pvc":
+        for _ in range(22):   # Reifenabrieb: dunkle schraege Striche
+            x, y = r.randrange(S), r.randint(300, 980); l = r.randint(60, 220); a = r.uniform(-0.5, 0.5)
+            d.line((x, y, x + l * math.cos(a), y + l * math.sin(a)), fill=(46, 40, 36), width=r.randint(3, 9))
+    for _ in range(420 if art != "gummi" else 120):   # Kratzer hell
+        x, y = r.randrange(S), r.randrange(S); l = r.randint(8, 70); a = r.uniform(0, 3.14)
+        d.line((x, y, x + l * math.cos(a), y + l * math.sin(a)), fill=tuple(min(255, int(c * 0.82 + 60)) for c in grund), width=1)
+    px = im.load(); h0 = 330 if art != "gummi" else S   # Strassenschmutz von unten (v = 0 unten = Bildzeile S)
+    for y in range(S - h0, S):
+        t = (y - (S - h0)) / h0
+        for x in range(0, S):
+            a = min(0.85, t ** 1.6 * (0.55 + 0.6 * r.random())) if art != "gummi" else 0.18 + 0.35 * r.random() ** 3
+            c = px[x, y]; px[x, y] = tuple(int(c[i] * (1 - a) + schmutz[i] * a) for i in range(3))
+    for _ in range(300 if art != "gummi" else 600):   # Spritzer
+        x, y = r.randrange(S), S - int(abs(r.gauss(0, 160))) - 1; s_ = r.randint(2, 7)
+        d.ellipse((x, y, x + s_, y + s_ * 0.7), fill=(98, 90, 78))
+    im = im.filter(ImageFilter.GaussianBlur(0.8))
+    pth = os.path.join(WB.AUS, nm + ".png"); im.save(pth)
+    m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(pth); nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rau
+    return m
+
+
+def bild_reifenspur():
+    """Reifenspur quer ueber den plattgefahrenen Kegel: dunkler Gummiabrieb mit Profilquerrillen."""
+    nm = "pvc_reifenspur"; m = bpy.data.materials.get(nm)
+    if m: return m
+    S = 512; im = Image.new("RGB", (S, S), (70, 52, 40)); d = ImageDraw.Draw(im); r = random.Random(7)
+    for y in range(0, S, 24):
+        d.rectangle((0, y, S, y + 11), fill=(30, 27, 25))
+    for _ in range(400):
+        x, y = r.randrange(S), r.randrange(S); d.point((x, y), fill=(110, 98, 84))
+    pth = os.path.join(WB.AUS, nm + ".png"); im.save(pth)
+    m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(pth); nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.85
+    return m
+
+
 def bake_mat(name):
     """Leitbake-Tafel: rot-weiss schraeg gestreift (45 Grad, nach unten zur Fahrbahn), Folie bestossen, Rand schwarz verschmutzt."""
     p = os.path.join(WB.AUS, name + "_tafel.png"); w, h = 256, 1024
@@ -106,7 +158,7 @@ def kegel_bauen(B, r, H, fb, nm, z=0.0, manschetten=2, flicken=False, dr=0.0):
             kegelstumpf(B, tape, rad(za) + 0.0035, rad(za + 0.05) + 0.0035, za, za + 0.05, a0, a0 + 1.1, dicke=0.001)
 
 
-def zerstoeren(B, art, H, fb, Ht, W, D):
+def zerstoeren(B, art, H, fb, Ht, W, D, r=None):
     """Bauschaden (Quelle fuer _zerstoert, Pruefstelle 17.12.): Kegel plattgefahren, Spitze ab, umgekippt liegend in der Zelle;
     Stapel: oberster Kegel liegt daneben; Bake: Brett gebrochen und schief, Fuss verrutscht."""
     from mathutils import Matrix
@@ -122,24 +174,63 @@ def zerstoeren(B, art, H, fb, Ht, W, D):
             o.data.transform(Matrix.Translation((0, 0, 0.12)) @ Matrix.Rotation(math.radians(-13), 4, "Y") @ Matrix.Translation((0, 0, -0.12)))
         for o in B.obs: o.data.transform(Matrix.Translation((0.05, 0.04, 0)))
         return max(zmax(o) for o in B.obs), W, D
-    teile = [o for o in B.obs if zmin(o) > 0.02 and not (art == "stapel" and zmin(o) < 0.20 + 0.04)]
-    if art == "stapel": teile = [o for o in B.obs if zmin(o) >= 0.20 + 0.025]
+    # Pruefstelle v3: deutlich plattgefahren (oval, Knickfalten), Spitze abgerissen daneben, Reifenspur quer darueber
+    zb = 0.20 if art == "stapel" else 0.0
+    teile = [o for o in B.obs if zmin(o) >= zb + 0.024]
+    zc = zb + 0.74 * H
+    def jag(a): return 0.014 * math.sin(5 * a) + 0.008 * math.sin(11 * a + 1.0)
+    spitzen = []
     for o in list(teile):
-        if zmin(o) > (0.20 if art == "stapel" else 0.0) + H * 0.80:   # Spitze abgerissen
-            B.obs.remove(o); bpy.data.objects.remove(o); teile.remove(o)
-    for o in teile:   # plattgefahren (Reifenspur): in y gestaucht, mittig eingeknickt; umgekippt liegend auf der Seite
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        for k in range(1, 22):   # Ringe einziehen, damit sich der Mantel falten laesst
+            zz = zb + 0.024 + (H + 0.01) * k / 22
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, zz), plane_no=(0, 0, 1))
+        bm.to_mesh(o.data); bm.free()
+        if zmax(o) > zc:
+            t = o.copy(); t.data = o.data.copy(); bpy.context.scene.collection.objects.link(t)
+            for ob, aussen in ((o, True), (t, False)):
+                bm = bmesh.new(); bm.from_mesh(ob.data)
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, zc), plane_no=(0, 0, 1), clear_outer=aussen, clear_inner=not aussen)
+                for v in bm.verts:   # ausgefranste Rissante
+                    if abs(v.co.z - zc) < 1e-4: v.co.z += jag(math.atan2(v.co.y, v.co.x))
+                bm.to_mesh(ob.data); bm.free()
+            if len(t.data.vertices): spitzen.append(t); B.obs.append(t)
+            else: bpy.data.objects.remove(t)
+        if not len(o.data.vertices): B.obs.remove(o); bpy.data.objects.remove(o); teile.remove(o)
+    R = fb * 0.36 + 0.02
+    xt = 0.42 * H   # Reifenspur quer ueber den liegenden Kegel
+    for o in teile:
+        if r["spur"].name not in o.data.materials: o.data.materials.append(r["spur"])
+        si = list(o.data.materials).index(r["spur"].name) if False else len(o.data.materials) - 1
         for v in o.data.vertices:
-            v.co.y *= 0.55; v.co.z -= 0.0
-        o.data.transform(Matrix.Translation((0.0, 0.0, 0.0)))
-    z_unten = min(zmin(o) for o in teile)
-    m = Matrix.Translation((-0.08 if art != "stapel" else 0.05, 0.10 if art != "stapel" else -0.31, 0.0)) @ Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Translation((0, 0, -z_unten))
-    for o in teile: o.data.transform(m)
-    lo = min(min(v.co.x for v in o.data.vertices) for o in teile); hi = max(max(v.co.x for v in o.data.vertices) for o in teile)
-    dz = -min(zmin(o) for o in teile) + 0.0
-    sx = 0.0
-    if hi > 0.48: sx = 0.48 - hi
-    if lo + sx < -0.48: sx = -0.48 - lo
-    for o in teile: o.data.transform(Matrix.Translation((sx, 0, dz)))
+            x, y, z = v.co.x, v.co.y, v.co.z - zb
+            x, z = z, -x                                  # liegend: Kegelachse entlang x
+            z = (z + R) * 0.34                            # plattgedrueckt
+            fal = math.exp(-((x - xt) / 0.07) ** 2)
+            z *= 1.0 - 0.45 * fal                          # Reifen drueckt tiefer ein
+            z += 0.006 * math.sin(x * 52 + 0.7) * min(1.0, z / 0.03) + 0.004 * math.sin(y * 70)   # Knickfalten
+            y *= 1.32 + 0.1 * fal                          # zur Seite gequetscht
+            v.co = Vector((x, y, z))
+        for pg in o.data.polygons:
+            c = pg.center
+            if abs(c.x - xt) < 0.075 and pg.normal.z > 0.3: pg.material_index = si
+    for t in spitzen:   # Spitze liegt daneben, leicht gedreht
+        for v in t.data.vertices:
+            x, y, z = v.co.x, v.co.y, v.co.z - zc
+            v.co = Vector((z, y, -x + 0.03))
+        t.data.transform(Matrix.Rotation(math.radians(35), 4, "Z"))
+    def lage(obs, ziel_x, ziel_y):
+        vs = [v.co for o in obs for v in o.data.vertices]
+        lo_x, hi_x = min(v.x for v in vs), max(v.x for v in vs); lo_y, hi_y = min(v.y for v in vs), max(v.y for v in vs)
+        dz = -min(v.z for v in vs)
+        dx = ziel_x - (lo_x + hi_x) / 2; dy = ziel_y - (lo_y + hi_y) / 2
+        dx = min(dx, 0.47 - hi_x); dx = max(dx, -0.47 - lo_x); dy = min(dy, 0.47 - hi_y); dy = max(dy, -0.47 - lo_y)
+        for o in obs: o.data.transform(Matrix.Translation((dx, dy, dz)))
+    if art != "stapel":   # Fuss weggerutscht in die Ecke, leicht verdreht
+        fuss = [o for o in B.obs if o not in teile and o not in spitzen]
+        for o in fuss: o.data.transform(Matrix.Translation((-0.22, -0.26, 0)) @ Matrix.Rotation(math.radians(17), 4, "Z"))
+    lage(teile, 0.0, 0.22 if art != "stapel" else -0.25)
+    if spitzen: lage(spitzen, 0.30, -0.27 if art != "stapel" else 0.30)
     vs = [v.co for o in B.obs for v in o.data.vertices]
     W2 = max(v.x for v in vs) - min(v.x for v in vs); D2 = max(v.y for v in vs) - min(v.y for v in vs)
     return max(v.z for v in vs), W2, D2
@@ -148,10 +239,13 @@ def zerstoeren(B, art, H, fb, Ht, W, D):
 def leitkegel(name, H, fb, nman, art, seed, schaden=False):
     WB.reset(); B = WB.Bau(name); rnd = random.Random(seed)
     bleich = 0.80 if art == "geflickt" else 1.0   # PVC-Ton nach Foto 17.12. gemessen sRGB ~(207-215, 50-70, 30)
-    r = {"pvc": WB.mat_einfach("pvc_leitkegel_orange" + ("_bleich" if bleich < 1 else ""), (0.72 * bleich + 0.10 * (1 - bleich), 0.068 * bleich + 0.06 * (1 - bleich), 0.013 + 0.03 * (1 - bleich)), 0.55, 0.0),
-         "weiss": WB.mat_einfach("folie_reflex_weiss", (0.62, 0.62, 0.60), 0.35, 0.0),
-         "gummi": WB.mat_einfach("gummi_recycling_schwarz", (0.011, 0.011, 0.010), 0.85, 0.0),
-         "tape": WB.mat_einfach("gewebeband_grau", (0.22, 0.22, 0.21), 0.7, 0.0)}
+    # Pruefstelle v3: Heil auf Fotowert (207,50,31) im Bild gemessen -> Albedo sRGB (194,44,22), matt, gebraucht
+    pvc_c = (194, 44, 22) if bleich == 1.0 else (196, 70, 44)
+    r = {"pvc": bild_mat("pvc_leitkegel_orange" + ("_bleich" if bleich < 1 else ""), pvc_c, 0.78, "pvc", seed),
+         "weiss": bild_mat("folie_reflex_weiss", (176, 176, 170), 0.55, "folie", seed + 1),
+         "gummi": bild_mat("gummi_recycling_schwarz", (24, 24, 23), 0.92, "gummi", seed + 2),
+         "tape": WB.mat_einfach("gewebeband_grau", (0.22, 0.22, 0.21), 0.7, 0.0),
+         "spur": bild_reifenspur()}
     if art == "bake":
         F = 0.40; T = 0.40; Hb = 1.0
         gummi = r["gummi"]; stahl = WB.mat_einfach("stahl_verzinkt_beschlag", (0.48, 0.49, 0.50), 0.4, 1.0)
@@ -171,7 +265,7 @@ def leitkegel(name, H, fb, nman, art, seed, schaden=False):
     else:
         kegel_bauen(B, r, H, fb, name, manschetten=nman, flicken=(art == "geflickt"))
         Ht, W, D = H + 0.006, fb, fb
-    if schaden: Ht, W, D = zerstoeren(B, art, H, fb, Ht, W, D)
+    if schaden: Ht, W, D = zerstoeren(B, art, H, fb, Ht, W, D, r)
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     for o in B.obs: o.parent = root
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)

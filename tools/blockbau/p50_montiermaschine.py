@@ -184,32 +184,27 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         B.box(staub, sx, sx + 0.0012, y0 + 0.13, y1, 0.03, 0.075, fase=0.0)
     B.box(staub, x0, x1, y1, y1 + 0.0012, 0.03, 0.075, fase=0.0)
     if schaden >= 1:   # sichtbare Delle in der Kastenfront mit Lackabplatzer im Zentrum
-        # Tasche in die Front schneiden, sonst verdeckt die Gehaeusefront die nach innen gedrueckte Delle
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.14, y0 + 0.02, 0.41))
-        cut = bpy.context.active_object; cut.scale = (0.236, 0.09, 0.216)
-        md = korpus.modifiers.new("delle_tasche", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = cut; md.solver = "EXACT"
-        bpy.context.view_layer.objects.active = korpus; bpy.ops.object.modifier_apply(modifier=md.name)
-        bpy.data.objects.remove(cut, do_unlink=True)
-        bm = bmesh.new(); n = 16; uvl = bm.loops.layers.uv.new("UVMap"); vs = {}
-        for i in range(n + 1):
-            for j in range(n + 1):
-                xx = 0.02 + 0.24 * i / n; zz = 0.30 + 0.22 * j / n
-                yy = y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0006
-                dd = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2)) * (math.sin(math.pi * i / n) * math.sin(math.pi * j / n)) ** 0.5
-                vs[i, j] = bm.verts.new((xx, yy + 0.048 * dd, zz))
-        for i in range(n):
-            for j in range(n):
-                f = bm.faces.new((vs[i, j], vs[i + 1, j], vs[i + 1, j + 1], vs[i, j + 1]))
-                for l in f.loops: l[uvl].uv = (l.vert.co.x, l.vert.co.z)
-        for f in bm.faces: f.smooth = True   # Reihenfolge x,z ergibt Normale -y (aussen); glatt gegen Rastermuster
-        me = bpy.data.meshes.new("delle"); bm.to_mesh(me); bm.free(); me.materials.append(lack)
-        o = bpy.data.objects.new("delle", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
+        # Delle direkt in die Gehaeusefront druecken (v6b: aufgesetzte Flaeche bekam beim Backen einen Rostrahmen an ihrer Kante)
+        bm = bmesh.new(); bm.from_mesh(korpus.data); n = 18
+        for i in range(1, n):
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0.02 + 0.24 * i / n, 0, 0), plane_no=(1, 0, 0))
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0.30 + 0.22 * i / n), plane_no=(0, 0, 1))
+        for v in bm.verts:
+            xx, zz = v.co.x, v.co.z
+            if not (0.02 <= xx <= 0.26 and 0.30 <= zz <= 0.52): continue
+            yf = y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40
+            if abs(v.co.y - yf) > 0.002: continue          # nur Punkte auf der Frontflaeche
+            g = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2))
+            v.co.y += 0.048 * max(0.0, g - 0.02) / 0.98
+        for f in bm.faces: f.smooth = True
+        bm.to_mesh(korpus.data); bm.free()
+        for pg in korpus.data.polygons: pg.use_smooth = abs(pg.normal.y) > 0.3 and pg.center.y < y0 + 0.03 and 0.29 < pg.center.z < 0.53
         bm = bmesh.new(); pts = []
         for k in range(14):   # Abplatzer: blankes Blech, unregelmaessig, in der Dellenmitte
             a = k / 14 * 2 * math.pi; rr = 0.028 * (1 + r.uniform(-0.4, 0.4))
             xx = 0.14 + rr * math.cos(a) * 1.3; zz = 0.41 + rr * math.sin(a)
             dd = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2)) * 0.97
-            pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0014 + 0.048 * dd, zz)))
+            pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0014 + 0.048 * max(0.0, dd - 0.02) / 0.98, zz)))
         bm.faces.new(pts); uvl = bm.loops.layers.uv.new("UVMap")
         for f in bm.faces:
             for l in f.loops: l[uvl].uv = (l.vert.co.x * 3, l.vert.co.z * 3)

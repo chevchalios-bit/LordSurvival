@@ -52,12 +52,23 @@ def licht_marker(pfad, licht, bid=""):
     glb_schreiben(pfad, g, rest); return True
 
 
+def licht_einhaengen(pfad):
+    """BB1-Lauf 17.12.: ls_light lag in einigen GLB verwaist (in keiner Szene) -> Godot sieht ihn nicht. An die Blockwurzel haengen."""
+    g, rest = glb_lesen(pfad); N = g["nodes"]; sc = g["scenes"][g.get("scene", 0)]["nodes"]
+    kinder = {c for n in N for c in n.get("children", [])}
+    li = [i for i, n in enumerate(N) if n.get("name") == "ls_light" and i not in kinder and i not in sc]
+    if not li: return False
+    w = N[sc[0]]
+    for i in li: w.setdefault("children", []).append(i)
+    glb_schreiben(pfad, g, rest); return True
+
+
 def main(repo):
     nb = os.path.join(repo, "game/assets/neue_bloecke"); ip = os.path.join(nb, "zugaenge_bb3.json")
     idx = json.load(open(ip, encoding="utf-8")); n = 0
     for bid, t in idx["teile"].items():
         p = os.path.join(repo, "game", t["pfad"][len("res://"):])
-        if "licht" in t: licht_marker(p, t["licht"], bid)
+        if "licht" in t: licht_marker(p, t["licht"], bid); licht_einhaengen(p)
         if not t.get("braucht_strom"): continue
         if setzen(p, bid): n += 1
         t["strom_knoten"] = "strom_in"
