@@ -8,7 +8,7 @@ Varianten: matte_gruen / matte_anthrazit / matte_verzinkt (Doppelstabmatte 6/5/6
 blech_trapez (dichte Trapezblechfuellung, Scan). Groessen 3x2, 4x2, 5x2, 6x2. Lagen mitte/vorn/hinten (Pfostenachse z).
 IDs: ls_block_hoftor_schiebe_<variante>_<w>x2_<lage>[_zustand]
 Aufruf: python p33_hoftor_schiebe.py <ausgabe> [varianten] [groessen] [lagen] [zustaende]"""
-import os, sys, math, json
+import os, sys, math, json, copy
 import numpy as np
 os.environ.setdefault("LS_COLNAME", "-col")
 from glbbau import Mesh, write_glb
@@ -182,12 +182,18 @@ def baue(v, w, lage, zust, out):
             P = np.array(d["P"]); P[:, 2] += k * (P[:, 0] / L) ** 2 * np.sin(np.pi * np.clip((P[:, 1] - Y0) / (H - Y0), 0, 1)); d["P"] = [tuple(p) for p in P]
     if zust == "zerstoert":
         # angefahren: Fluegel aus Fangtasche und Rollenbock gedrueckt, Schliessende abgesackt und liegt auf, nach innen verdreht und angelehnt
-        sack = math.radians(rng.uniform(4.5, 7.0)); yaw = math.radians(rng.uniform(8, 14)); lean = math.radians(rng.uniform(5, 9))
-        Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])
-        Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])     # Schliessende nach innen (-z)
-        Rx = np.array([[1, 0, 0], [0, math.cos(-lean), -math.sin(-lean)], [0, math.sin(-lean), math.cos(-lean)]])
-        mk = ({}, 0); B.xform(mk, Rx @ Ry @ Rz, (x0b + 0.15, 0.0, zc))
-        lo = min(p[1] for d in B.prims.values() for p in d["P"]); B.xform(mk, None, (0, -lo, 0))
+        sack = math.radians(rng.uniform(4.5, 7.0)); yaw0 = math.radians(rng.uniform(8, 14)); lean0 = math.radians(rng.uniform(5, 9))
+        sg = 1.0 if zc >= 0 else -1.0                                       # zur Zellmitte hin verdrehen/anlehnen
+        B0 = copy.deepcopy(B)
+        for f in (1.0, 0.8, 0.65, 0.5, 0.4, 0.3, 0.22, 0.15, 0.1, 0.05):      # Neigung so weit zuruecknehmen, dass alles in der Zelle bleibt (Lord 14:07)
+            B = copy.deepcopy(B0); yaw, lean = sg * yaw0 * f, sg * lean0 * f
+            Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])
+            Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])     # Schliessende nach innen
+            Rx = np.array([[1, 0, 0], [0, math.cos(-lean), -math.sin(-lean)], [0, math.sin(-lean), math.cos(-lean)]])
+            mk = ({}, 0); B.xform(mk, Rx @ Ry @ Rz, (x0b + 0.15, 0.0, zc))
+            lo = min(p[1] for d in B.prims.values() for p in d["P"]); B.xform(mk, None, (0, -lo, 0))
+            zs_ = [p[2] for d in B.prims.values() for p in d["P"]]
+            if min(zs_) >= -0.5 + 0.012 and max(zs_) <= 0.5 - 0.012: break
         for k_, d in B.prims.items():
             if k_ in R.prims:
                 o = len(R.prims[k_]["P"])

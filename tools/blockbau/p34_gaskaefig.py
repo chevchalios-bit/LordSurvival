@@ -319,6 +319,7 @@ def baue(v, w, fuell, zust, out):
                     for key in ("P", "N", "T", "C", "S"): R.prims[k_].setdefault(key, []).extend(d.get(key, []))
                     R.prims[k_]["I"].extend([i + o for i in d["I"]])
                 else: R.prims[k_] = d
+        R.einpassen((-w / 2, -0.02, -0.5), (w / 2, 2.05, 0.5), rand=-0.012)                 # Beule/Fluegel bleiben in der Zelle (Vorabpruefung)
         parts = {k: B for k, B in teile.items() if k != "blatt"}
         pt = {k: part_t[k] for k in parts}
         return write_glb(os.path.join(out, nm + ".glb"), nm, R, parts=parts or None, part_t=pt, empties=empties, extras=dict(extras, funktion="statisch", clips=[]))

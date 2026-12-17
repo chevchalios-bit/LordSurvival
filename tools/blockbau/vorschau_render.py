@@ -39,6 +39,11 @@ def cube(x0, x1, y0, y1, z0, z1, mat):
     bpy.ops.object.transform_apply(scale=True); o.data.materials.append(mat); return o
 if not os.environ.get("NOWALL"): cube(-w/2-2, -w/2, 0, h+1, -0.5, 0.5, wand); cube(w/2, w/2+2, 0, h+1, -0.5, 0.5, wand); cube(-w/2, w/2, h, h+1, -0.5, 0.5, wand)
 else: cube(-w/2-3, -w/2-2.6, 0, h+0.6, -3, 3, wand)
+if os.environ.get("INNEN"):  # dunkler Innenraum hinter der Oeffnung (Garage), damit Durchblicke nicht hell wirken
+    dk = bpy.data.materials.new("innen"); dk.use_nodes = True; dk.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.03, 0.03, 0.03, 1)
+    D = float(os.environ.get("INNEN")) if os.environ.get("INNEN") not in ("1", "") else 5.0
+    cube(-w/2-0.2, w/2+0.2, 0, h+0.2, -D-0.1, -D, dk); cube(-w/2-0.2, w/2+0.2, h, h+0.2, -D, -0.6, dk)
+    cube(-w/2-0.2, -w/2-0.1, 0, h, -D, -0.6, dk); cube(w/2+0.1, w/2+0.2, 0, h, -D, -0.6, dk)
 if os.environ.get("GRAS"):   # dunkler Gras-/Erdboden (Vergleich mit Original-Spielbild)
     boden = bpy.data.materials.new("gras"); boden.use_nodes = True; gt = boden.node_tree; gb = gt.nodes["Principled BSDF"]
     nz = gt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 14; nz.inputs["Detail"].default_value = 8
