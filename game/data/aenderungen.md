@@ -7,6 +7,10 @@ Lieferanten tragen ihre Punkte unter „## Nächste Version“ ein.
 
 ## Nächste Version
 
+## M2-0.43.1-cp · 17.12.2026
+
+- Neues Ausrüstungsfenster (Taste P): Kleidung (Kopf, Maske, Brust, Gürtel, Hose, Schuhe), Waffen, Schnellzugriff, Magazine und Zustandswerte auf einen Blick. Alle Fenster, Anzeigen und Menüs haben jetzt dasselbe Aussehen.
+- Die Karte zeigt Zeiger-Koordinate, Höhe, Zeit und Wetter sofort.
 - Weniger Ruckler direkt nach dem Spielstart: Das Gelände in Sichtweite wird jetzt noch im Ladebild fertig aufgebaut. Das Laden dauert dadurch rund 3 Sekunden länger.
 - Weltrand wie in 7 Days: In den letzten rund 130 Metern vor dem Rand liegt eine Strahlungszone. Sie macht immer stärker Schaden und schiebt dich langsam zurück. Das gilt auch in alten Spielständen, eine Basis direkt am Rand nimmt dort also Schaden.
 - Feste Testwelt: Im Menü startet „Testwelt“ immer dieselbe Welt zwischen einem Dorf und einem Hof. Nach 5 Minuten beginnt eine Hordennacht.

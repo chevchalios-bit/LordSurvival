@@ -13,6 +13,9 @@ namespace LordSurvival.UI.Menu;
 /// </summary>
 public partial class MainMenu : DesignScreen
 {
+    /// <summary>Versionszeile im Fuß des Hauptmenüs.</summary>
+    public static string VersionText(string version) => $"Version {version} · Godot 4";
+
     public const string Background = "res://assets/ui/menu/hintergrund.jpg";
     private Control _sub;
     private Button _first;
@@ -119,7 +122,7 @@ public partial class MainMenu : DesignScreen
         }
 
         var foot = Place(Root, new HBoxContainer(), 80, 858, 1440, 24);
-        var v = UiStyle.Text($"Version {Host.Version} · Godot 4", 13, UiStyle.Faint); v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var v = UiStyle.Text(VersionText(Host.Version), 13, UiStyle.Faint); v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         foot.AddChild(v);
         foot.AddChild(UiStyle.Text("↑ ↓ wählen · Enter bestätigen · Esc zurück · Controller: A / B", 13, UiStyle.Faint));
     }

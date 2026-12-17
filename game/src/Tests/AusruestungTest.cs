@@ -33,6 +33,9 @@ public static class AusruestungTest
         yield return ("Ausrüstung: Muster vollständig", CharacterWindow.Validate(ok) == null, CharacterWindow.Validate(ok) ?? "6 Kleidung, 5 Waffen, 5 Gürtel, 5 Taschen");
         yield return ("Ausrüstung: fehlender Waffenplatz wird erkannt", CharacterWindow.Validate(new H { Weap = 4 }) != null, "");
         yield return Verdrahtung();
+        // Hauptmenü zeigt die echte Version: das Änderungsprotokoll hat für sie einen Abschnitt, und die Menüzeile trägt sie (Ober-QS 17.12. P1)
+        string vz = LordSurvival.UI.Menu.MainMenu.VersionText(Main.Version);
+        yield return ("Ausrüstung: Hauptmenü zeigt die laufende Version mit Protokollabschnitt", vz.Contains(Main.Version) && Main.Aenderungen(Main.Version) != null, vz);
         yield return ("Ausrüstung: Magazin über Größe wird erkannt", CharacterWindow.Validate(new H { Mags = new[] { new MagView("munition_9x18", 9, 8) } }) != null, "");
     }
 
