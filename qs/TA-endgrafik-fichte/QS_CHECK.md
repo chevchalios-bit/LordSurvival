@@ -145,3 +145,6 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
   Vorschau nimmt denselben Wert. Übergang 100/110/120 m bei 25°: Farbe 55/61/54 → 56/61/55 → 57/61/56, Deckung folgt dem Abstand (−4 % gegen die Rechnung), kein Sprung (`stufe5c_fichte/impostor_110m_r9.png`).
 - Test „Fichten wechseln bei NadelNahM 110 m …“ mit Gegenprobe im Test (Schalter an/aus). BaumScanTest 44/44.
 - Nachmessung im nächsten gebündelten Lauf: Wald 120 s GPU Ø/p99 gegen main und gegen LS_AUS=nadelnah.
+- **Nachmessung R9 ef0412c (Leistungsprüfer 18.12., je 2× im Wechsel gegen main c7d77c45):** GPU Ø +0,03 ms (vorher +0,14) → innerhalb +0,05; gegen LS_AUS=nadelnah −0,10 ms.
+  p99 +0,57 ms (3,71 vs 3,14) bleibt, auch mit 140 m gleich → nicht die Entfernung; Verdacht Schattenpass der Laubkarten (offen). VRAM +~55 MB, Draw-Calls −90.
+  Regel R: alle 6 Läufe 0 echte Bilder >13,99 ms (nur Aufnahme-Artefakte) → **grün**.
