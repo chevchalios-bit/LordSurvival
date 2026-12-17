@@ -135582,7 +135582,7 @@
    "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
   },
   "ls_block_garagentor_sektional_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_mitte.glb",
@@ -135774,7 +135774,7 @@
    "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
   },
   "ls_block_garagentor_sektional_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_vorn.glb",
@@ -135966,7 +135966,7 @@
    "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"
+   "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
   }
  }
 }

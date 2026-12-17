@@ -59,7 +59,7 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
         return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32) / 255
     mott = 1 + (rausch((5, 7)) - 0.5) * 0.07
     zi = ["heil", "verwittert", "beschaedigt", "zerstoert"].index(zust)
-    tint = np.array(tint[zi] if tint else [(206, 202, 192), (200, 194, 179), (197, 190, 175), (186, 179, 163)][zi], np.float32)
+    tint = np.array(tint[zi] if tint else [(180, 177, 169), (172, 167, 155), (170, 164, 151), (162, 155, 141)][zi], np.float32)
     col = tint * (lum * mott)[..., None]
     rau = np.full((Hh, W), 0.42 + 0.07 * st, np.float32); hgt = np.zeros((Hh, W), np.float32)
     def leg(a, c, r=None):
@@ -76,42 +76,59 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
         leg(m * (0.28 + 0.12 * st) * (0.6 + 0.6 * n1), (112, 108, 100), 0.7)
     # Laeufer (grau, fein, von oben/aus Rillen), auf eigener Ebene gezeichnet
     lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for _ in range(int((95 + 70 * st) * laeufer)):
+    for _ in range(int((150 + 60 * st) * laeufer)):
         x = rng.uniform(4, W - 4); y0 = rng.uniform(0.02, 0.4) * Hh if rng.random() < 0.5 else (Hh * (1 - (rillen[int(rng.integers(len(rillen)))] if rillen else rng.uniform(0.3, 1.9)) / 2.0))
-        L = rng.uniform(0.08, 0.6) * ppm; w = int(rng.integers(1, 4)); a0 = rng.uniform(60, 140) * (1 + 0.25 * st)
+        L = rng.uniform(0.05, 0.4) * ppm; w = int(rng.integers(2, 5)); a0 = rng.uniform(90, 175) * (1 + 0.15 * st)
         n = 8
         for k in range(n):
             ya, yb = y0 + L * k / n, y0 + L * (k + 1) / n; xo = x + rng.normal(0, 0.9)
-            d.line((x, ya, xo, yb), fill=(92, 95, 97, int(a0 * (1 - 0.8 * k / n))), width=max(1, w - (k * 2) // n)); x = xo
-    col = _ueber(col, lay.filter(ImageFilter.GaussianBlur(0.9)))
+            d.line((x, ya, xo, yb), fill=(98, 100, 100, min(255, int(a0 * 0.8 * (1 - 0.75 * k / n)))), width=max(1, w - (k * 2) // n)); x = xo
+    for yr in rillen:                                                                    # Schmutzlaeufer unter jeder Rippe/Fuge
+        yp = Hh * (1 - yr / 2.0)
+        for _ in range(int((26 + 10 * st) * laeufer)):
+            x = rng.uniform(4, W - 4); L = rng.uniform(0.02, 0.11) * ppm; a0 = rng.uniform(70, 150)
+            for k in range(5):
+                d.line((x, yp + L * k / 5, x + rng.normal(0, 0.5), yp + L * (k + 1) / 5), fill=(84, 84, 82, int(a0 * (1 - k / 5))), width=int(rng.integers(1, 3)))
+    col = _ueber(col, lay.filter(ImageFilter.GaussianBlur(1.4)))
     # Rostsprenkel in Nestern: Hof hell-orange, Kern dunkel rotbraun, leicht erhaben und rau
     lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     layh = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); dhalo = ImageDraw.Draw(layh)
     hm = Image.new("L", (W, Hh), 0); dh = ImageDraw.Draw(hm)
-    nn = int((210 + 120 * st) * dichte * (1.1 if art == "schwingtor" else 1.0))
+    nn = int((230 + 40 * min(st, 1.3)) * dichte * (1.1 if art == "schwingtor" else 1.0))
     for _ in range(nn):
         cy = (rng.uniform(0, 1) ** 1.7) * 1.95 if rng.random() < 0.6 else rng.uniform(0.05, 1.95)       # unten dichter
         cx = rng.uniform(0.02, 2.98) if rng.random() < 0.75 else (rng.uniform(0.02, 0.3) if rng.random() < 0.5 else rng.uniform(2.7, 2.98))
-        rc = rng.uniform(0.03, 0.12) * (1 + 0.25 * st); k = int(rng.integers(10, 38) * (1 + 0.45 * st))
+        rc = rng.uniform(0.03, 0.12) * (1 + 0.25 * st); k = int(rng.integers(25, 80) * (1 + 0.15 * st))
         for _ in range(k):
             px, py = (cx + rng.normal(0, rc / 2)) * ppm, (2.0 - (cy + rng.normal(0, rc / 2.2))) / 2.0 * Hh
-            r = rng.uniform(1.0, 4.2) * (1 + 0.3 * st) if rng.random() < 0.8 else rng.uniform(0.6, 1.2)      # Fleck (Klecks) oder Punkt
-            if r > 1.3:
-                hr = r * rng.uniform(1.6, 2.2); ha = rng.uniform(0.6, 1.0)
-                dhalo.ellipse((px - hr, py - hr * ha, px + hr, py + hr * ha), fill=(168, 100, 64, int(rng.uniform(40, 80)))); dh.ellipse((px - hr, py - hr * ha, px + hr, py + hr * ha), fill=70)
+            r = rng.uniform(0.45, 1.5) if rng.random() < 0.85 else rng.uniform(1.5, 2.3)      # Fleck (Klecks) oder Punkt
+            if r > 0.9:
+                hr = r * rng.uniform(1.8, 2.6); ha = rng.uniform(0.6, 1.0)
+                dhalo.ellipse((px - hr, py - hr * ha, px + hr, py + hr * ha), fill=(140, 118, 98, int(rng.uniform(25, 55)))); dh.ellipse((px - hr, py - hr * ha, px + hr, py + hr * ha), fill=70)
             c_ = rng.normal(0, 9)
             for _ in range(int(rng.integers(1, 4))):
                 ox, oy = rng.normal(0, r * 0.6), rng.normal(0, r * 0.5); rx, ry = r * rng.uniform(0.6, 1.3), r * rng.uniform(0.4, 1.0)
-                if rng.random() < 0.55: rx *= rng.uniform(1.4, 2.6)                                       # laenglich, schraeg
+                if rng.random() < 0.4: rx *= rng.uniform(1.3, 2.0)                                       # laenglich, schraeg
                 th = rng.uniform(0, math.pi); ct, sn = math.cos(th), math.sin(th)
                 pg = [(px + ox + rx * math.cos(t_) * rng.uniform(0.75, 1.15) * ct - ry * math.sin(t_) * sn, py + oy + rx * math.cos(t_) * rng.uniform(0.75, 1.15) * sn + ry * math.sin(t_) * ct)
                       for t_ in np.linspace(0, 2 * math.pi, 9)[:-1]]
-                d.polygon(pg, fill=(int(132 + c_), int(54 + c_ * 0.5), int(30 + c_ * 0.3), int(rng.uniform(205, 250)))); dh.polygon(pg, fill=255)
+                d.polygon(pg, fill=(int(108 + c_), int(62 + c_ * 0.6), int(42 + c_ * 0.4), int(rng.uniform(150, 230)))); dh.polygon(pg, fill=255)
             if st >= 1.0 and rng.random() < 0.05 * st:                                  # Rostlaeufer unter dem Sprenkel
                 Lr = rng.uniform(0.05, 0.22) * ppm
                 d.line((px, py, px + rng.normal(0, 1.5), py + Lr), fill=(150, 92, 56, int(rng.uniform(50, 110))), width=int(rng.integers(2, 4)))
-    col = _ueber(_ueber(col, layh), lay); hm = np.asarray(hm.filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+    col = _ueber(_ueber(col, layh.filter(ImageFilter.GaussianBlur(1.2))), lay.filter(ImageFilter.GaussianBlur(0.6))); hm = np.asarray(hm.filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
     hgt += hm * 0.7; rau[:] = rau * (1 - hm) + 0.9 * hm
+    if st >= 1.0:                                                                        # Lackabplatzer im Cluster an Unterkanten
+        lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        kanten = [0.02] + [r_ for r_ in rillen if abs((r_ - YA) / HS - round((r_ - YA) / HS)) < 0.02]
+        for _ in range(int(14 * st)):
+            yk = kanten[int(rng.integers(len(kanten)))] + rng.uniform(0.0, 0.05); cx = rng.uniform(0.05, 2.95)
+            for _ in range(int(rng.integers(5, 16))):
+                px, py = (cx + rng.normal(0, 0.06)) * ppm, (2.0 - (yk + abs(rng.normal(0, 0.025)))) / 2.0 * Hh; r = rng.uniform(1.5, 6) * (0.8 + 0.3 * st)
+                pg = [(px + math.cos(t_) * r * rng.uniform(0.5, 1.2), py + math.sin(t_) * r * rng.uniform(0.4, 0.9)) for t_ in np.linspace(0, 2 * math.pi, 8)[:-1]]
+                d.polygon([(x_ + (x_ - px) * 0.3, y_ + (y_ - py) * 0.3) for x_, y_ in pg], fill=(70, 50, 38, 200))
+                d.polygon(pg, fill=(138, 136, 130, 235) if rng.random() < 0.6 else (98, 64, 44, 235))
+        col = _ueber(col, lay.filter(ImageFilter.GaussianBlur(0.5)))
     if st >= 1.3:                                                                        # Kratzer bis aufs Blech, Rostsaum
         lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         for _ in range(int(25 * st)):
@@ -121,7 +138,7 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
         col = _ueber(col, lay)
     if st >= 2.0:                                                                        # zerstoert: grosse Rostflaechen mit Lackrand
         ra, _, _ = PH.lade("rust_coarse_01"); r = np.asarray(ra.resize((683, 683)), np.float32)
-        r = np.tile(r, (2, 3, 1))[:Hh, :W] * np.array((1.0, 0.92, 0.85), np.float32)
+        r = np.tile(r, (2, 3, 1))[:Hh, :W] * np.array((0.72, 0.6, 0.52), np.float32)
         f = np.zeros((Hh, W), np.float32)
         for _ in range(int(26 * dichte)):
             cx, cy, rr = rng.uniform(0, 3), (rng.uniform(0, 1) ** 1.5) * 2, rng.uniform(0.04, 0.16)
@@ -365,31 +382,34 @@ def baue_sektional(lage, zust, nm, out, extras):
         feder(M, m["zink"], (s * (XR + 0.0), HB - 0.012, zm - 0.35), (s * XR, HB - 0.012, ze + 0.25), r=0.011, windungen=30, rd=0.0022)
     ze = P(send)[1]; bx(M, m["zink"], -XR, XR, P(send)[0] - 0.02, P(send)[0] + 0.02, ze - 0.03, ze - 0.005, ch=0.002)   # hinteres Querprofil
     # Dellen und Glas je Zustand
-    glas = {"heil": ["heil"] * 4, "verwittert": ["verwittert"] * 4, "beschaedigt": ["verwittert", "beschaedigt", "verwittert", "verwittert"],
+    glas = {"heil": ["heil"] * 4, "verwittert": ["verwittert"] * 4, "beschaedigt": ["verwittert", "beschaedigt", "verwittert", "beschaedigt"],
             "zerstoert": ["zerstoert", "beschaedigt", "zerstoert", "verwittert"]}[zust]
     dl = []
+    if st >= 1.0: dl += [(rng.uniform(-1.2, 1.2), rng.uniform(0.15, 1.0), rng.uniform(0.05, 0.1), rng.uniform(0.05, 0.08), rng.uniform(0.003, 0.006)) for _ in range(3)]
     if st >= 1.3:
-        dl += [(rng.uniform(-0.6, 0.6), rng.uniform(0.3, 0.55), rng.uniform(0.18, 0.3), 0.12, 0.011 * st / 1.3)]
+        dl += [(rng.uniform(-0.5, 0.5), 0.62, 0.42, 0.09, 0.013 * min(st, 1.6) / 1.3), (rng.uniform(-0.5, 0.5) + 0.7, 0.58, 0.12, 0.06, 0.008)]
         dl += [(rng.uniform(-1.3, 1.3), rng.uniform(0.1, 1.2), rng.uniform(0.04, 0.08), rng.uniform(0.04, 0.07), rng.uniform(0.004, 0.009)) for _ in range(int(3 * st))]
     secs = [sektion(m, i, zust, zl, tb, glas, rng, [x for x in dl if abs(x[1] - (YA + i * HS + HS / 2)) < HS]) for i in range(NS)]
     namen = ["blatt"] + ["sektion_%d" % (i + 1) for i in range(1, NS)]
     if zust == "zerstoert":
-        d0 = 0.45
+        d0 = 0.30
         verformen(secs[0], lambda Q: np.stack([np.zeros(len(Q)), np.zeros(len(Q)),
                   -0.07 * np.exp(-(((Q[:, 0] - 0.25) / 0.42) ** 2 + ((Q[:, 1] - 0.27) / 0.16) ** 2))
                   - 0.035 * np.exp(-((Q[:, 0] + 0.35 * (Q[:, 1] - YA) / HS + 0.9) / 0.06) ** 2) * (Q[:, 1] < YA + HS)], axis=1))     # Aufprall + Knick
+        verformen(secs[0], lambda Q: np.stack([np.zeros(len(Q)), 0.03 * np.exp(-((Q[:, 1] - YA) / 0.06) ** 2) * (0.5 + 0.5 * np.sin(Q[:, 0] * 2.7 + 1)),
+                  -0.05 * np.exp(-((Q[:, 1] - YA) / 0.07) ** 2) * (0.6 + 0.4 * np.sin(Q[:, 0] * 4.1))], axis=1))                        # Unterkante verbogen/aufgerollt
         verformen(secs[1], lambda Q: np.stack([np.zeros(len(Q)), np.zeros(len(Q)), -0.03 * np.exp(-(((Q[:, 0] - 0.3) / 0.5) ** 2 + ((Q[:, 1] - YA - HS) / 0.12) ** 2))], axis=1))
         for i, B in enumerate(secs):
             y0 = YA + i * HS; pb, a = sek_pose(P, i, d0)
             B.xform(({}, 0), None, (0, -y0, -zm))                                                     # lokal: Unterkante, Mittelebene
             R0 = rot_x(a); R = R0; t = np.array([0, pb[0], pb[1]])
-            if i == 0:                                                                                 # linke Rolle ausgerissen: haengt am rechten Scharnier schief
-                R = rot_y(math.radians(-4)) @ R0 @ rot_z(math.radians(10.3)); p_ = np.array([1.0, HS, 0.0]); t = t + R0 @ p_ - R @ p_
+            if i == 0:                                                                                 # eingedrueckt, unten aus der Schiene gesprungen, schief
+                R = R0 @ rot_z(math.radians(3.5)) @ rot_x(math.radians(24)); p_ = np.array([0.0, HS, 0.0]); t = t + R0 @ p_ - R @ p_
             B.xform(({}, 0), R, t); P60.merge(M, B)
         M.einpassen((-BW / 2, 0.0, -9.0), (BW / 2, HB, 0.5), rand=0.005)
         os.environ["LS_COLNAME"] = "-colonly"
         return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(extras, funktion="statisch", clips=[],
-                         zustand_info="verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"))
+                         zustand_info="verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"))
     os.environ["LS_COLNAME"] = "-col"
     T = 3.2; ks = list(np.linspace(0, 1, 15)); ko, kc, parts, pt = [], [], {}, {}
     for i, B in enumerate(secs):
@@ -493,8 +513,9 @@ def baue_schwingtor(lage, zust, nm, out, extras):
         M.tube(m["anthr"], (xp, F[0] + 0.06, F[1]), (xp, YT - 0.03, zend + 0.02), 0.01, segs=8, col=False)              # Strebe zur Schiene
         M.tube(m["zink"], (s * 1.415, F[0], F[1]), (s * 1.45, F[0], F[1]), 0.01, segs=10, col=False)                     # Lagerbolzen
     dl = []
+    if st >= 1.0: dl += [(rng.uniform(-1.1, 1.1), rng.uniform(0.15, 1.2), rng.uniform(0.05, 0.1), rng.uniform(0.05, 0.1), rng.uniform(0.003, 0.007)) for _ in range(3)]
     if st >= 1.3:
-        dl += [(rng.uniform(-0.8, 0.8), rng.uniform(0.25, 0.5), rng.uniform(0.2, 0.35), 0.16, min(0.02, 0.014 * st / 1.3))]
+        dl += [(rng.uniform(-0.6, 0.6), 0.62, 0.45, 0.11, min(0.02, 0.016 * st / 1.3)), (rng.uniform(-1.0, 1.0), 0.6, 0.12, 0.07, 0.01)]
         dl += [(rng.uniform(-1.2, 1.2), rng.uniform(0.1, 1.6), rng.uniform(0.04, 0.09), rng.uniform(0.04, 0.09), rng.uniform(0.004, 0.01)) for _ in range(int(3 * st))]
     Bl = blatt_schwing(m, zust, zl, zm, tb, rng, dl)
     Hs = {"hebel_l": hebel(m), "hebel_r": hebel(m)}
