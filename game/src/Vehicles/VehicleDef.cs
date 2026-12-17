@@ -19,6 +19,8 @@ public sealed record VehicleDef
     /// <summary>Passform der Teile (11h): ein Teil passt nur in Fahrzeuge seiner Passform.</summary>
     public string Passform = "";
     public string Modell = "";
+    /// <summary>Zusatzteile, die das Modell nicht hat (z. B. Fußrasten am Motorrad), im selben Modellraum; leer = keine.</summary>
+    public string Anbau = "";
     public float MasseKg;
     public float Radstand;
     public float Radradius;
@@ -41,6 +43,8 @@ public sealed record VehicleDef
     public Godot.Vector3? Sattel, Rast;
     /// <summary>Abstand Schultermitte → Griffmitte, auf den sich der Oberkörper des Fahrerkörpers neigt (m).</summary>
     public float Reichweite = 0.56f;
+    /// <summary>Fahrerkörper: Hüftmitte über dem Sitzpunkt (m). Fahrrad tiefer, sonst reicht das Bein nicht ans untere Pedal.</summary>
+    public float Becken = 0.09f;
     /// <summary>Sitz seitlich (m, negativ = links; Pkw: Fahrer links).</summary>
     public float SitzX;
     /// <summary>Lenker/Lenkrad dreht sich um Radeinschlag × Faktor (Quad 1,4; Pkw-Lenkrad mehr, aber begrenzt, damit die Hände am Kranz bleiben).</summary>
@@ -89,11 +93,11 @@ public sealed record VehicleDef
         MasseKg = 17f, Radstand = 1.135f, Radradius = 0.355f, Schwerpunkt = 0.95f,
         Tempo = 6.0f, TempoSprint = 8.5f, TempoRueck = 1.2f,
         Beschleunigung = 3.2f, Bremsen = 6.5f, Rollen = 0.35f,
-        LenkMax = 32f, LenkRate = 140f, NeigungMax = 28f,
+        LenkMax = 28f, LenkRate = 130f, NeigungMax = 28f,   // Lenkwinkel und -tempo aus 7 Days vehicles.xml (steerAngleMax 28, steerRate 130; ROT nur Zahlen); Neigung bleibt Fahrphysik (7 Days tiltAngleMax 20 ist nur Optik)
         Kurbel = 0.45f,
         // Fahrerkörper (Lord 17.12.): Auge und Schultern aus der sitzenden Spielerfigur gemessen (Fahrerbild, Reichweite 0,58 m → Oberkörper 43° vor)
         SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.76f, AugeVor = 0.20f, Oberkoerper = new(0f, -0.083f, 0.244f), Reichweite = 0.58f,   // Auge 8 cm vor dem Kopf der Figur: Halsansatz bleibt beim Blick nach unten außer Sicht
-        Sattel = new(0f, 1.06f, 0.36f),   // am Modell gemessen: Sattel-Oberkante 1,05–1,07 m bei z 0,2–0,5
+        Sattel = new(0f, 1.06f, 0.36f), Becken = 0.06f,   // Becken 6 cm: unteres Pedal mit leicht gestreckter Fußspitze erreichbar (Fahrerbild 17.12.)   // am Modell gemessen: Sattel-Oberkante 1,05–1,07 m bei z 0,2–0,5
         Hand7L = new(new(-0.034f, 0.075f, 0.997f), new(0.005f, 0.997f, -0.075f), new(-0.999f, 0.003f, -0.034f)),   // 7 Days vehicleBicycle
         Hand7R = new(new(-0.073f, -0.115f, -0.991f), new(0.018f, -0.993f, 0.114f), new(-0.997f, -0.01f, 0.074f)),   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
         SprintAusdauer = 4f,
@@ -111,10 +115,11 @@ public sealed record VehicleDef
     {
         Id = "motorrad", Name = "Motorrad", Klasse = VehicleClass.Motorrad, Passform = "motorrad",
         Modell = "res://assets/fahrzeuge/motorrad/motorrad.glb",
+        Anbau = "res://assets/fahrzeuge/motorrad/fussrasten.glb",   // Fab-Modell hat keine Fahrer-Rasten (tools/fahrzeuge/fussrasten_bau.py, an Rast)
         MasseKg = 120f, Radstand = 1.48f, Radradius = 0.354f, Schwerpunkt = 0.62f,
         Tempo = 9.0f, TempoSprint = 14.0f, TempoRueck = 1.0f,
         Beschleunigung = 5.5f, Bremsen = 8.0f, Rollen = 0.6f,
-        LenkMax = 30f, LenkRate = 120f, NeigungMax = 42f,
+        LenkMax = 30f, LenkRate = 130f, NeigungMax = 42f,   // wie 7 Days (handlebars 30°, steerRate 130)
         Kurbel = 0f,
         // Fahrerkörper (Lord 17.12.): Auge/Schultern aus der sitzenden Spielerfigur (Fahrerbild, Reichweite 0,47 m → Oberkörper 12° vor), Auge 8 cm vor dem Kopf
         SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.824f, AugeVor = 0.16f, Oberkoerper = new(0f, -0.124f, 0.170f), Reichweite = 0.47f,

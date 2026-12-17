@@ -149,7 +149,7 @@ public partial class Main
         // Körper mit Beinen auf Zweirädern (Lord 17.12.), hängt am Modell und neigt sich mit
         if (v.Def.Sattel != null)
         {
-            _riderBody = new RiderBody { Name = "Fahrerkoerper", Reichweite = v.Def.Reichweite };
+            _riderBody = new RiderBody { Name = "Fahrerkoerper", Reichweite = v.Def.Reichweite, Becken = v.Def.Becken };
             v.ModellWurzel.AddChild(_riderBody);
             _riderArms.MitKoerper = true;
         }

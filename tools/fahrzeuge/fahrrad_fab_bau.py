@@ -91,7 +91,8 @@ for k, p in (('rahmen', root), ('kette', root), ('lenkung', lenk), ('hebel_l', l
 tmp = tempfile.mkdtemp(prefix='rad_')
 T = lambda n: Image.open(os.path.join(TEXDIR, f'Bicycle_Roadster_{n}.png'))
 rs = lambda im, m: im.convert(m).resize((TEX, TEX), Image.LANCZOS)
-rs(T('BaseColor'), 'RGB').save(f'{tmp}/fahrrad_basecolor.png')
+from fahrrad_schrift_weg import fill as schrift_weg   # Markenschrift/Wappen vom Rahmen (Logo-Regel, Lord)
+rs(schrift_weg(T('BaseColor'))[0], 'RGB').save(f'{tmp}/fahrrad_basecolor.png')
 rs(T('Normal'), 'RGB').save(f'{tmp}/fahrrad_normal.png')
 Image.merge('RGB', (Image.new('L', (TEX, TEX), 255), rs(T('Roughness'), 'L'), rs(T('Metallic'), 'L'))).save(f'{tmp}/fahrrad_orm.png')
 m = bpy.data.materials.new('fahrrad_roadster'); m.use_nodes = True

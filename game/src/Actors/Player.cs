@@ -117,7 +117,9 @@ public partial class Player : CharacterBody3D
         }
     }
 
-    private Vector3 AugeHoch => Riding is Vehicles.Vehicle v && v.Vierrad ? v.GlobalTransform.Basis.Y.Normalized() : Vector3.Up;
+    // Zweirad mit Fahrerkörper: Kopf neigt mit dem Fahrzeug in die Kurve (Körper sitzt im geneigten Modell, sonst hängt das Auge
+    // bei 28° Schräglage 0,8 m neben dem Kopf und Körper/Arme laufen auseinander – Probe „Körper in Fahrt/Kurve“, 17.12.)
+    private Vector3 AugeHoch => Riding is Vehicles.Vehicle v ? (v.Vierrad ? v.GlobalTransform.Basis.Y.Normalized() : v.Def.Sattel != null ? v.ModellBasisBild.Y : Vector3.Up) : Vector3.Up;
 
     public override void _Process(double delta) => UpdateCam();
 

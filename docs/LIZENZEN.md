@@ -115,3 +115,5 @@ Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.
 
 **Fahrerkörper (17.12., 0.43.1):** `game/assets/spieler/spieler_v21.glb` = Spielerfigur v2.1 (MakeHuman/MPFB-Grundkörper und -Kleidung CC0, Quaternius Universal Animation Library CC0, eigene Nachbearbeitung lordsurvival/assets/spieler/v2_1/) – frei. **ROT (nur privat):** Fußlage am Pedal (Fußgelenk 10 cm über, 5–8 cm hinter, 6 cm außen am Pedal) sind Zahlenwerte aus 7 Days to Die (vehicles.xml, vehicleBicycle IKFootL/RPosition); keine Modelle/Animationen übernommen.
 
+**Nachprüfung 17.12. abends:** `game/assets/fahrzeuge/motorrad/fussrasten.glb` = eigene Fußrasten (tools/fahrzeuge/fussrasten_bau.py, Blender-Skript, ohne Fremdquelle) – frei. Fahrrad-Basisfarbe: Markenschrift und Wappenschilder des Fab-Modells entfernt (tools/fahrzeuge/fahrrad_schrift_weg.py, in fahrrad_fab_bau.py). **ROT (nur privat):** Lenkwinkel 28° und Lenktempo 130 °/s (Fahrrad), Lenktempo 130 °/s (Motorrad) und Ausstiegsreihenfolge links/rechts/hinten/vorn/oben aus 7 Days vehicles.xml (nur Zahlen).
+

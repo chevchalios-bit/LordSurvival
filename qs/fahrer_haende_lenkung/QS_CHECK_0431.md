@@ -31,3 +31,15 @@ Offen: Motorrad von hinten wirkt der linke Arm angehoben (hohe, breite Griffe); 
 
 ## Suite 17.12. abends
 Volle Suite 334/337; rot: 2 Asset-Tests (PNG-Chunks cICP/eXIf/oFFs in der neuen Spielerfigur, mit tools/fahrzeuge/glb_jpeg_strip.py entfernt) und Waffen 7DtD-Ego Rig-Zeit 5,2 ms (Cloud-Rauschen). Nachlauf der Waffen-Gruppe (61 Tests, enthält alle drei): 61/61 grün.
+
+## Nachprüfung 17.12. abends (Lord 17:31 „Dann Check das mal alles noch“)
+| Befund | Ursache (Beleg) | Korrektur |
+|---|---|---|
+| Motorrad-Füße in der Luft | Fab-Modell hat keine Fahrer-Rasten (Geometrie-Scan: nichts seitlich unter y 0,48 m); 7 Days hat keine Rasten-Zahlen (vehicles.xml, Prefab VMotorcycleP: nur Griff-IK) | eigene Fußrasten (fussrasten_bau.py, VehicleDef.Anbau), Sohle 5 cm über Raste (Raste stach bei 2 cm durch den Stiefel) |
+| Motorrad linker Arm „hochgezogen“ | Blickwinkel: hinteres Bild steht 0,6 m rechts versetzt | neues Bild gerade von hinten: Arme symmetrisch |
+| Fahrrad rechter Fuß unten 5 cm weg | Bein zu kurz bei Pedal unten; Pedal stach durch den Schuh (Ballen 2 cm über Pedalmitte) | Fußspitze darf nach unten drehen, Ballen 4 cm über Pedal, Becken 6 cm über Sattel (VehicleDef.Becken); Messung über ganze Umdrehung max 2,4 cm |
+| Körper und Arme in Kurven 9–13 cm auseinander (neue Probe-Zeile „Körper in Fahrt/Kurve“) | Körper neigt mit dem Modell, Kamera/Arme blieben senkrecht (bei 28° Schräglage Auge 0,8 m neben dem Kopf) | Auge und Arm-Rahmen folgen der gezeichneten Modelllage (Vehicle.ModellBasisBild); jetzt max 1,8/1,9 cm |
+| Markenschrift „HALBURY“ + Wappen am Fahrradrahmen | Fab-Textur | fahrrad_schrift_weg.py, Fahrrad neu gebaut |
+| Abweichung 7 Days | Lenkwinkel Fahrrad 32° statt 28°, Lenktempo 140/120 statt 130; Absteigen ohne „oben“ | übernommen (ROT nur Zahlen) |
+Nicht gebaut, nur gemeldet (fehlt gegenüber 7-Days-Fahrrad): Klingel/Hupe, Springen (hopForce), Federungs-Rumpelklang, Licht-Mod, nutzbarer Stauraum (Wert vorhanden, kein Fenster). Schräglage bleibt Fahrphysik (7 Days tiltAngleMax 20 ist nur Optik).
+Proben Cloud: Fahrrad, Motorrad, Quad, Geländewagen „alles bestanden“. Volle Suite 337/337 grün (17.12. abends, frischer Import). Bild: /mnt/project-files/fahrzeuge/bilder/nachpruefung_0431_cloud.jpg Ehrliche Note weiter 7 bis zum PC-Ego-Bild (Schräglage mit geneigtem Kopf noch nie im Fensterbild gesehen).

@@ -22,6 +22,8 @@ public partial class RiderBody : Node3D
     public bool Ego = true;
     /// <summary>Letzter Abstand Fußgelenk → Ziel (m), für Probe/Test.</summary>
     public float FussFehlerL, FussFehlerR, SchulterFehler;
+    /// <summary>Größte Fehler seit dem letzten Zurücksetzen (Probe: ganze Pedalumdrehung, Kurven).</summary>
+    public float FussMax, SchulterMax; public int MaxBilder;
 
     public override void _Ready()
     {
@@ -50,6 +52,10 @@ public partial class RiderBody : Node3D
 
     /// <summary>Haltung für dieses Bild. sattel = Sitzpunkt im Modellraum des Fahrzeugs (ModellWurzel); fuss/ballen = Ziele der Füße (Welt,
     /// Pedale/Rasten); arme = Fahrer-Arme (Schultern/Ellbogen, gezeichnete Lage); auge = Kameraauge (Welt, gezeichnet).</summary>
+    /// <summary>Hüftmitte über der Sitzfläche (Sitzbeinhöcker), Fahrerbild-Umgebung LS_FB_BECKEN.</summary>
+    /// <summary>Hüfthöhe aus dem Fahrzeug (VehicleDef.Becken).</summary>
+    public float Becken = 0.09f;
+    public float BeckenHoehe = float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_BECKEN"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var bh) ? bh : -1f;
     public void Setze(Vector3 sattel, Vector3 fussL, Vector3 fussR, Vector3 ballenL, Vector3 ballenR, Vector3 griffMitte, float mitdrehung, bool gezeichnet)
     {
         if (!_ok) return;
@@ -62,7 +68,7 @@ public partial class RiderBody : Node3D
         // Becken auf den Sattel: Hüftmitte 9 cm über der Sitzfläche (Sitzbeinhöcker)
         Position = Vector3.Zero;
         var hueft = SkWelt(_pelvis).Origin;
-        var sitz = GetParent<Node3D>().GlobalTransform * (sattel + new Vector3(0f, 0.09f, 0f));
+        var sitz = GetParent<Node3D>().GlobalTransform * (sattel + new Vector3(0f, BeckenHoehe >= 0f ? BeckenHoehe : Becken, 0f));
         GlobalPosition += sitz - hueft;
         var skw = _sk.GlobalTransform;
         var skwGez = gezeichnet && IsPhysicsInterpolatedAndEnabled() ? GetParent<Node3D>().GetGlobalTransformInterpolated() * (GetParent<Node3D>().GlobalTransform.AffineInverse() * skw) : skw;
@@ -98,6 +104,7 @@ public partial class RiderBody : Node3D
         if (Ego && _head >= 0) _sk.SetBonePoseScale(_head, new Vector3(0.001f, 0.001f, 0.001f));
         FussFehlerL = Bein(_thL, _caL, _ftL, _baL, inv * fussL, inv * ballenL, quer);
         FussFehlerR = Bein(_thR, _caR, _ftR, _baR, inv * fussR, inv * ballenR, -quer);
+        FussMax = MathF.Max(FussMax, MathF.Max(FussFehlerL, FussFehlerR)); MaxBilder++;
         _invGez = invGez;
     }
 
@@ -120,6 +127,7 @@ public partial class RiderBody : Node3D
                 _sk.SetBonePoseScale(_uaR, new Vector3(1f, Math.Clamp(G(_uaR).Origin.DistanceTo(invGez * arme.EllbogenR) / oa, 0.6f, 1.3f), 1f));
             }
             SchulterFehler = MathF.Max(G(_uaL).Origin.DistanceTo(invGez * arme.SchulterL), G(_uaR).Origin.DistanceTo(invGez * arme.SchulterR));
+            SchulterMax = MathF.Max(SchulterMax, SchulterFehler);
         }
     }
 
@@ -180,10 +188,22 @@ public partial class RiderBody : Node3D
     }
 
     /// <summary>Zwei-Knochen-IK Oberschenkel/Unterschenkel: Knie nach vorn und leicht nach außen, Fuß zeigt zum Ballen-Ziel. Rückgabe Restabstand.</summary>
+    /// <summary>Ballenknochen darf so weit vom Ziel liegen (Fußlänge der Figur ≠ Abstand Gelenk–Ballen der Zielpunkte).</summary>
+    public const float BallenToleranz = 0.03f;
     private float Bein(int th, int ca, int ft, int ba, Vector3 ziel, Vector3 ballen, Vector3 aussen)
     {
         var h = G(th).Origin;
         float A = _sk.GetBoneRest(ca).Origin.Length(), Bl = _sk.GetBoneRest(ft).Origin.Length();
+        float reich = (A + Bl) * 0.995f;
+        // Bein zu kurz (Pedal unten): Ferse senkt sich nicht, die Fußspitze zeigt nach unten – Gelenk dreht um den Ballen zur Hüfte hin
+        if ((ziel - h).Length() > reich)
+        {
+            float r = (ziel - ballen).Length();
+            var u0 = (ziel - ballen) / MathF.Max(r, 1e-4f); var uh = (h - ballen).Normalized();
+            float lo = 0f, hi = 1f;
+            for (int i = 0; i < 12; i++) { float t = (lo + hi) * 0.5f; if ((ballen + (u0 * (1f - t) + uh * t).Normalized() * r - h).Length() > reich) lo = t; else hi = t; }
+            ziel = ballen + (u0 * (1f - hi) + uh * hi).Normalized() * r;
+        }
         var d = ziel - h; float L = d.Length();
         if (L < 1e-4f) return 0f;
         var dir = d / L;
@@ -200,6 +220,7 @@ public partial class RiderBody : Node3D
         Richte(th, knie);
         Richte(ca, h + dir * Lc);
         Richte(ft, ballen);
-        return (G(ft).Origin - ziel).Length();
+        // Fehler = Fußballen zum Pedal/zur Raste (Gelenk darf um den Ballen drehen)
+        return MathF.Max((G(ft).Origin - ziel).Length(), (G(ba).Origin - ballen).Length() - BallenToleranz);
     }
 }

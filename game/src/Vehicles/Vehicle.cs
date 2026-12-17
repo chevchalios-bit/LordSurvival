@@ -89,6 +89,8 @@ public partial class Vehicle : CharacterBody3D
     public float ModellSenkung => _hoehe;
     /// <summary>Knoten, der Neigung/Nicken des Modells trägt (Fahrerkörper hängt hier, Master v19 Kap. 11).</summary>
     public Node3D ModellWurzel => _lean;
+    /// <summary>Gezeichnete Lage des Modells (mit Schräglage und Nicken): Hochachse für Auge und Fahrer-Arme auf Zweirädern.</summary>
+    public Basis ModellBasisBild => (BildKorrektur.Basis * _lean.GlobalTransform.Basis).Orthonormalized();
     public Node3D PedalL => _pedL;
     /// <summary>Gezeichnete (bildinterpolierte) Lage relativ zur Physiklage: Welt-Physik → Welt-Bild.</summary>
     public Transform3D BildKorrektur => IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated() * GlobalTransform.AffineInverse() : Transform3D.Identity;
@@ -104,10 +106,16 @@ public partial class Vehicle : CharacterBody3D
         if (Def.Rast is Vector3 r) { pl = _lean.GlobalTransform * new Vector3(-r.X, r.Y, r.Z); pr = _lean.GlobalTransform * r; }
         else if (_pedL != null && _pedR != null) { pl = _pedL.GlobalPosition - x * 0.06f; pr = _pedR.GlobalPosition + x * 0.06f; }
         else { pl = _lean.GlobalTransform * new Vector3(-0.15f, 0.3f, 0.1f); pr = _lean.GlobalTransform * new Vector3(0.15f, 0.3f, 0.1f); }
-        ballL = pl + y * 0.02f; ballR = pr + y * 0.02f;
-        fussL = pl + y * 0.10f + z * 0.08f; fussR = pr + y * 0.10f + z * 0.08f;
+        // Raste: Stiefelsohle unter dem Ballen ist dicker als am Pedal gemessen (Fahrerbild: Raste stach bei 2 cm durch die Sohle)
+        float sohle = Def.Rast != null ? SohleRaste : SohlePedal;
+        ballL = pl + y * sohle; ballR = pr + y * sohle;
+        fussL = pl + y * (sohle + 0.08f) + z * 0.08f; fussR = pr + y * (sohle + 0.08f) + z * 0.08f;
     }
     public Node3D PedalR => _pedR;
+    /// <summary>Ballenknochen über der Rastenoberkante (Sohle + Profil), Fahrerbild-Umgebung LS_FB_SOHLE.</summary>
+    /// <summary>Ballenknochen über der Pedalmitte (halbe Pedaldicke + Sohle; 7-Days-Wert 2 cm ließ das Pedal durch den Schuh stechen).</summary>
+    public static float SohlePedal = float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_SOHLEP"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sp) ? sp : 0.04f;
+    public static float SohleRaste = float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_SOHLE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var so) ? so : 0.05f;
     private float _parkLean;
 
     public const string Meta = "fahrzeug";
@@ -166,6 +174,7 @@ public partial class Vehicle : CharacterBody3D
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
         _lean.AddChild(_model);
+        if (!string.IsNullOrEmpty(Def.Anbau) && ResourceLoader.Exists(Def.Anbau) && GD.Load<PackedScene>(Def.Anbau) is PackedScene anbau) { var a = anbau.Instantiate<Node3D>(); a.Name = "Anbau"; _model.AddChild(a); }
         _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung") ?? Find("Lenkrad"); _crank = Find("Kurbel");
         _pedL = Find("Pedal_L"); _pedR = Find("Pedal_R"); _stand = Find("Staender");
         GripL = Find("Griff_L"); GripR = Find("Griff_R");
@@ -280,7 +289,8 @@ public partial class Vehicle : CharacterBody3D
         // sie erst danach zu lösen verhindert, dass Jolt Figur und Fahrgestell auseinanderstößt)
         float seite = MathF.Max(0.75f, Def.BoxBreite * 0.5f + 0.45f), hinten = MathF.Max(1.3f, Def.KastenLaenge * 0.5f + 0.45f);
         Vector3 best = GlobalPosition + b.X * -seite;
-        foreach (var off in new[] { b.X * -seite, b.X * seite, b.Z * hinten, b.Z * -hinten })
+        // Reihenfolge wie 7 Days (vehicles.xml exit: links, rechts, hinten, vorn, oben 1,5 m)
+        foreach (var off in new[] { b.X * -seite, b.X * seite, b.Z * hinten, b.Z * -hinten, Vector3.Up * 1.5f })
         {
             var t = new Transform3D(p.GlobalTransform.Basis, GlobalPosition + off + Vector3.Up * 0.05f);
             if (!p.TestMove(t, Vector3.Up * 0.01f)) { best = t.Origin; break; }

@@ -47,7 +47,7 @@ public partial class FahrerBild : Node3D
         AddChild(_auge);
         _arme = new RiderArms { Name = "FahrerArme" };
         _auge.AddChild(_arme);
-        if (_v.Def.Sattel != null && System.Environment.GetEnvironmentVariable("LS_FB_KOERPER") != "0") { _koerper = new RiderBody { Name = "Fahrerkoerper", Reichweite = def.Reichweite }; if (F("LS_FB_REICH") is float rw) _koerper.Reichweite = rw; _v.ModellWurzel.AddChild(_koerper); _arme.MitKoerper = true; }
+        if (_v.Def.Sattel != null && System.Environment.GetEnvironmentVariable("LS_FB_KOERPER") != "0") { _koerper = new RiderBody { Name = "Fahrerkoerper", Reichweite = def.Reichweite, Becken = def.Becken }; if (F("LS_FB_REICH") is float rw) _koerper.Reichweite = rw; _v.ModellWurzel.AddChild(_koerper); _arme.MitKoerper = true; }
         _cam = new Camera3D { Fov = 80f, Near = 0.05f, Far = 200f, Current = true };
         AddChild(_cam);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -96,6 +96,10 @@ public partial class FahrerBild : Node3D
             await Bild(Schau(auge + new Vector3(-1.8f, 0.1f, -0.35f), auge + new Vector3(0, -0.25f, -0.35f)), $"{n}_seite.png", 45f);
             await Bild(Schau(auge + new Vector3(0.01f, 1.8f, -0.35f), auge + new Vector3(0, -0.3f, -0.35f)), $"{n}_oben.png", 45f);
             await Bild(Schau(auge + new Vector3(0.6f, 0.5f, 1.2f), auge + new Vector3(0, -0.3f, -0.4f)), $"{n}_hinten.png", 50f);
+            // ganzes Fahrzeug mit Füßen (Rasten/Pedale) und gerade von hinten (Armlage links/rechts gleich?)
+            await Bild(Schau(auge + new Vector3(-3.4f, -0.5f, -0.3f), auge + new Vector3(0, -1.0f, -0.3f)), $"{n}_ganz.png", 45f);
+            await Bild(Schau(auge + new Vector3(0f, 0.25f, 2.4f), auge + new Vector3(0, -0.45f, -0.3f)), $"{n}_hinten_mitte.png", 45f);
+            await Bild(Schau(auge + new Vector3(-1.1f, -1.0f, -0.25f), auge + new Vector3(0, -1.35f, -0.1f)), $"{n}_fuss.png", 40f);
         }
         GetTree().Quit();
     }
