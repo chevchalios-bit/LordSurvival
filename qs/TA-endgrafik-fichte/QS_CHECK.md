@@ -131,3 +131,10 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Tests: BaumScanTest 43/43.
 - Tafel `stufe5c_fichte/nadelmass_r8_tafel.jpg`.
 - Selbstnote (streng): Krone von unten 8,5 (Nadelmaßstab stimmt, Äste als Etagen lesbar; einzelne nahe Karten unscharf), Augenhöhe 8,5 (Stockwerke und Durchblicke wie bei echten Fichten, etwas lichter als R7). Gesamt etwa 8,5, noch keine 9.
+
+## Liste P / Spielnachweis bb4cf34 (Leistungsprüfer 18.12. Nachtlauf, Release 1440p Hoch, Wald 120 s, gegen main af0713ca)
+- GPU Ø +0,14 ms (2,96 vs 2,82), p99 +0,6 ms; VRAM +63 MB (gestern +178); Draw-Calls −47. LS_AUS=nadel = main-Niveau.
+- Schalter: kronenunten ±0,00, impostorringe ±0,00, impostorschatten −0,016 ms.
+- Regel R: 1. Lauf nach frischem Import 1 echtes Bild 16,8 ms („wartet“), 2. Lauf 0 → **P1 offen**, Ursache klären (Kategorie „wartet“ = Hauptfaden wartet auf GPU/Upload?).
+- Spielbild: dunkle, realistische Fichten auch fern (bild_an/wald.png) gegen alte hellgrüne Kegel (bild_nadel_aus).
+- Bewertung: +0,14 ms Ø und p99 +0,6 ms sind für eine Baumart zu viel → nächster Schritt Kosten senken (Überzeichnung der Alpha-Karten, früherer Impostor-Wechsel für Fichten), dann neu messen.
