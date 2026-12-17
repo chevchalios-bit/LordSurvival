@@ -40,11 +40,11 @@ def bild_neu(daten, name, gmax, glack):
     out = io.BytesIO()
     if alpha:
         im.save(out, "PNG"); return out.getvalue(), "image/png"
-    im.convert("RGB").save(out, "JPEG", quality=88, subsampling=0 if "nor" in name.lower() or "nrm" in name.lower() else 2)
+    im.convert("RGB").save(out, "JPEG", quality=88, icc_profile=None, exif=b"", subsampling=0 if "nor" in name.lower() or "nrm" in name.lower() else 2)
     return out.getvalue(), "image/jpeg"
 
 
-def verkleinern(pfad, gmax=2048, glack=512):
+def verkleinern(pfad, gmax=2048, glack=2048):   # Lord 16.12. 18:29 kein Limit: Lack nicht mehr 512 (Texeldichte < 200 px/m)
     js, bn = lesen(pfad)
     if not js.get("images"): return len(bn or b""), len(bn or b"")
     views = js["bufferViews"]
@@ -65,7 +65,7 @@ def verkleinern(pfad, gmax=2048, glack=512):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; gmax, glack = 2048, 512
+    a = sys.argv[1:]; gmax, glack = 2048, 2048
     if "--max" in a: i = a.index("--max"); gmax = int(a[i + 1]); del a[i:i + 2]
     if "--lack" in a: i = a.index("--lack"); glack = int(a[i + 1]); del a[i:i + 2]
     s0 = s1 = 0

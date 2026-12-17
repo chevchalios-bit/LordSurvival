@@ -95,7 +95,8 @@ def _clip(ob, spur, schluessel):
     ad.action = act
     for t, (loc, rot) in schluessel:
         ob.location = loc; ob.rotation_euler = rot
-        ob.keyframe_insert("location", frame=1 + t * fps); ob.keyframe_insert("rotation_euler", frame=1 + t * fps)
+        f = 1 + round(t * fps)   # ganze Bilder: Clip endet exakt auf dem Endwert (BB1-Test 16.12.: Herd schloss nicht ganz)
+        ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_euler", frame=f)
     ad.action = None
     tr = ad.nla_tracks.new(); tr.name = spur
     tr.strips.new(spur, 1, act)

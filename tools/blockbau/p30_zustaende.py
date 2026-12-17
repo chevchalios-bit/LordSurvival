@@ -21,6 +21,9 @@ from mathutils import Vector, Matrix
 OPT = {}   # Auftragsoptionen fuer verwittern (kante: "pointiness" | "bevel")
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
     "heil": (0.0, 0.0, 0.0, 0.0),
+    "gebraucht": (0.24, 0.45, 0.0, 0.0),    # Lord 16.12. 18:35: auch "heil" sieht benutzt aus (Kanten, Schmutz), nie fabrikneu
+    "werkstatt": (0.42, 0.80, 0.0, 0.0),     # heil, aber im Werkstattbetrieb: Kantenabrieb, Schmutz, Staub (Pruefstelle 16.12.)
+    "rostig": (0.62, 0.55, 0.0, 0.0),        # Bloecke, die schon im Namen rostig sind (heil_stufe)
     "verwittert": (0.30, 0.40, 0.0, 0.0),
     "beschaedigt": (0.56, 0.60, 0.012, 2.5),
     "zerstoert": (0.74, 0.85, 0.030, 6.0),   # BB1-Befund 16.12.: Rost fleckig an Kanten/Hohlraeumen, nicht flaechig
@@ -156,6 +159,16 @@ def _bake_uv(ob):
     bpy.context.view_layer.objects.active = ob; ob.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.004)
+    if OPT.get("uv_je_material") and len(ob.material_slots) > 1:
+        # Pruefstelle 16.12. (Saeule pixelig): jedes Material hat ein eigenes Bild, Smart Project packt aber alle Materialien
+        # in ein 0..1 -> jedes Bild war zu ~70 % leer. Inseln je Material neu packen, damit jedes Bild voll genutzt wird.
+        ts = bpy.context.scene.tool_settings; ts.use_uv_select_sync = True   # ohne UV-Editor: Netzauswahl = UV-Auswahl
+        for i in range(len(ob.material_slots)):
+            bpy.ops.mesh.select_all(action="DESELECT"); ob.active_material_index = i
+            bpy.ops.object.material_slot_select()
+            r = bpy.ops.uv.pack_islands(margin=0.004, rotate=True)
+            print("UV je Material", i, ob.material_slots[i].name, r)
+        bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.object.mode_set(mode="OBJECT")
     uvb.active_render = True
     return orig
@@ -183,15 +196,25 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
     """Backt Rost/Schmutz in neue Albedo- und ARM-Bilder je Material (Emissions-Bake, Cycles)."""
     rost, schmutz = STUFE[stufe][0], STUFE[stufe][1]
     if rost <= 0: return
+    rost = min(OPT.get("rost_max", 0.95), rost + OPT.get("rost_extra", {}).get(stufe, 0.0))          # Auftrag: Stufen deutlicher trennen (Pruefstelle 16.12.)
+    schmutz = min(1.0, schmutz + OPT.get("schmutz_extra", {}).get(stufe, 0.0))
+    bleich = OPT.get("bleichen", {}).get(stufe, 0.0)                              # Lack ausbleichen (UV/Sonne), 0..1
     sc = bpy.context.scene
-    kachel = _uv_kachelt(ob)
+    kachel = _uv_kachelt(ob) or bool(OPT.get("uv_je_material"))   # eigene Back-UV je Material (Pruefstelle: Texeldichte)
     orig = _bake_uv(ob) if kachel else None
     gebacken = set()
     for si, slot in enumerate(ob.material_slots):
         alt = slot.material
         mt = alt.copy(); mt.name = f"{alt.name}_{stufe}"; slot.material = mt
         nt, bsdf, img_a, img_r, nrm = _quellen(mt)
-        if img_a is None or bsdf.inputs["Alpha"].is_linked or "glas" in alt.name.lower() or alt.name.lower().startswith("schild_"):
+        if img_a is None and OPT.get("einfarbig_altern") and not bsdf.inputs["Base Color"].is_linked and not bsdf.inputs["Alpha"].is_linked \
+                and "glas" not in alt.name.lower() and not alt.name.lower().startswith("schild_") and not any(k in alt.name.lower() for k in OPT.get("ohne", ())):
+            # Eigenbau-Material ohne Bild (mat_einfach): Grundfarbe als kleines Bild einhaengen, damit Kanten/Schmutz/Rost mitgebacken werden
+            c = bsdf.inputs["Base Color"].default_value
+            im = bpy.data.images.new(f"_einfarbig_{mt.name}", 4, 4); im.pixels[:] = [c[0], c[1], c[2], 1.0] * 16
+            img_a = nt.nodes.new("ShaderNodeTexImage"); img_a.image = im; nt.links.new(img_a.outputs["Color"], bsdf.inputs["Base Color"])
+        if img_a is None or bsdf.inputs["Alpha"].is_linked or "glas" in alt.name.lower() or alt.name.lower().startswith("schild_") \
+                or any(k in alt.name.lower() for k in OPT.get("ohne", ())):   # Auftrag "ohne": Scans, die schon alt sind (Reifen), behalten Original-Aufloesung
             # schild_*: Zustandstextur kommt fertig vom Bauskript (p38: Risse, Bruch, fehlende Ziffern), nicht ueberbacken
             # Glas/Lochwand (Alpha) bleibt unveraendert: Backen schreibt ins aktive Bild jedes Materials -> Platzhalterbild aktiv setzen
             dn = nt.nodes.new("ShaderNodeTexImage"); dn.image = _bild(f"_platzhalter_{mt.name}", 8)
@@ -200,6 +223,17 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
             continue
         L = nt.links; N = nt.nodes
         gebacken.add(si)
+        if bleich > 0 and OPT.get("bleich_farbe") and OPT.get("bleich_nur", "lack_") in alt.name.lower():
+            # Pruefstelle 16.12.: HSV im Linearraum hellt dunkles Rot rosa/orange auf -> stattdessen zur gemessenen Verblassfarbe mischen
+            hs = N.new("ShaderNodeMix"); hs.data_type = "RGBA"; hs.blend_type = "MIX"; hs.inputs["Factor"].default_value = bleich
+            L.new(img_a.outputs["Color"], hs.inputs[6]); hs.inputs[7].default_value = tuple(OPT["bleich_farbe"]) + (1.0,)
+            basis_out = hs.outputs[2]
+        elif bleich > 0 and not OPT.get("bleich_farbe"):   # ausgeblichene Basis (alt): entsaettigt, Richtung Orange-Braun
+            hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.0 - 0.08 * bleich; hs.inputs["Value"].default_value = 1.0 - 0.12 * bleich; hs.inputs["Hue"].default_value = 0.5 + 0.05 * bleich   # Pruefstelle 16.12.: Rot verblasst ins Braune, nicht ins Rosa
+            L.new(img_a.outputs["Color"], hs.inputs["Color"])
+            basis_out = hs.outputs["Color"]
+        else:
+            basis_out = img_a.outputs["Color"]
         if kachel:
             _quellen_auf_uv(nt, orig)
             zn = N.new("ShaderNodeTexImage"); zn.image = _bild(f"{ob.name}_{mt.name}_nrm", gr, farbe=False); mt["_bake_n"] = zn.name
@@ -216,7 +250,7 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         L.new(ao.outputs["AO"], inv_ao.inputs[1])
         kante = N.new("ShaderNodeMath"); kante.operation = "MULTIPLY_ADD"; kante.inputs[1].default_value = 2.8; kante.inputs[2].default_value = -1.32
         if OPT.get("kante") == "bevel":   # Scans mit grossen Flaechen aus wenigen Punkten: Pointiness verschmiert ueber die ganze Flaeche
-            bv = N.new("ShaderNodeBevel"); bv.samples = 8; bv.inputs["Radius"].default_value = 0.012
+            bv = N.new("ShaderNodeBevel"); bv.samples = 8; bv.inputs["Radius"].default_value = OPT.get("kante_radius", 0.012)
             dp = N.new("ShaderNodeVectorMath"); dp.operation = "DOT_PRODUCT"; L.new(bv.outputs["Normal"], dp.inputs[0]); L.new(geo.outputs["Normal"], dp.inputs[1])
             kv = N.new("ShaderNodeMath"); kv.operation = "MULTIPLY_ADD"; kv.inputs[1].default_value = -6.0; kv.inputs[2].default_value = 6.0 + 0.47
             L.new(dp.outputs["Value"], kv.inputs[0]); L.new(kv.outputs[0], kante.inputs[0])   # (1-dot)*6 + 0,47 -> flach 0,47 = wie Pointiness 0,5
@@ -225,9 +259,20 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         # Spielbefund BB1 16.12. (Kuehlschrank weisse Inseln): Hohlraum-AO nur halb gewichtet, sonst liegt die Maske auf ganzen Flaechen
         aoh = N.new("ShaderNodeMath"); aoh.operation = "MULTIPLY"; aoh.inputs[1].default_value = 0.5; L.new(inv_ao.outputs[0], aoh.inputs[0])
         k2 = N.new("ShaderNodeMath"); k2.operation = "ADD"; L.new(aoh.outputs[0], k2.inputs[0]); L.new(kante.outputs[0], k2.inputs[1])
-        nzw = N.new("ShaderNodeMath"); nzw.operation = "MULTIPLY"; nzw.inputs[1].default_value = 0.45   # Rauschen nur Aufbruch, Kanten/Hohlraeume fuehren
+        nzw = N.new("ShaderNodeMath"); nzw.operation = "MULTIPLY"; nzw.inputs[1].default_value = (lambda w: w.get(stufe, 0.45) if isinstance(w, dict) else w)(OPT.get("rausch_gewicht", 0.45))   # Rauschen nur Aufbruch, Kanten/Hohlraeume fuehren
         L.new(nz.outputs["Fac"], nzw.inputs[0]); L.new(nzw.outputs[0], add.inputs[0]); L.new(k2.outputs[0], add.inputs[1])
+        if OPT.get("rand_fein"):   # Pruefstelle 16.12.: Abplatzer mit ausgefransten Raendern (feines Rauschen auf die Schwelle)
+            nzf = N.new("ShaderNodeTexNoise"); nzf.inputs["Scale"].default_value = 70.0; nzf.inputs["Detail"].default_value = 6; nzf.inputs["Roughness"].default_value = 0.7
+            L.new(mp.outputs["Vector"], nzf.inputs["Vector"])
+            nff = N.new("ShaderNodeMath"); nff.operation = "MULTIPLY_ADD"; nff.inputs[1].default_value = OPT["rand_fein"]; nff.inputs[2].default_value = -0.5 * OPT["rand_fein"]
+            L.new(nzf.outputs["Fac"], nff.inputs[0])
+            add2 = N.new("ShaderNodeMath"); add2.operation = "ADD"; L.new(nff.outputs[0], add2.inputs[0]); L.new(add.outputs[0], add2.inputs[1]); add = add2
         hell = N.new("ShaderNodeRGBToBW"); L.new(img_a.outputs["Color"], hell.inputs[0])
+        if OPT.get("hell_max"):   # dunkles Signalrot hat Luminanz ~0,05 und galt halb als Gummi -> hellsten Kanal nehmen
+            spc = N.new("ShaderNodeSeparateColor"); L.new(img_a.outputs["Color"], spc.inputs[0])
+            m1 = N.new("ShaderNodeMath"); m1.operation = "MAXIMUM"; L.new(spc.outputs[0], m1.inputs[0]); L.new(spc.outputs[1], m1.inputs[1])
+            m2 = N.new("ShaderNodeMath"); m2.operation = "MAXIMUM"; L.new(m1.outputs[0], m2.inputs[0]); L.new(spc.outputs[2], m2.inputs[1])
+            hell = m2
         gummi = N.new("ShaderNodeMapRange"); gummi.inputs["From Min"].default_value = 0.025; gummi.inputs["From Max"].default_value = 0.07
         L.new(hell.outputs[0], gummi.inputs["Value"])
         addg = N.new("ShaderNodeMath"); addg.operation = "MULTIPLY"; L.new(add.outputs[0], addg.inputs[0]); L.new(gummi.outputs[0], addg.inputs[1])
@@ -254,21 +299,24 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         rt = _rost_tex(nt, rost_ordner, "diff.jpg", 2.0)
         rr = _rost_tex(nt, rost_ordner, "rough.jpg", 2.0, farbe=False)
         mixc = N.new("ShaderNodeMix"); mixc.data_type = "RGBA"; mixc.blend_type = "MIX"
-        L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6])
-        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte", "schild_", "beton", "akzent", "verbund"))
+        L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(basis_out, mixc.inputs[6])
+        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "tyre", "tire", "reifen", "matte", "schild_", "beton", "akzent", "verbund"))
         if rostbar:
             # Rost dunkelbraun statt orange; davor abgeplatzter Lack mit grauer Grundierung (breiterer Rand um den Rost)
             rd = N.new("ShaderNodeMix"); rd.data_type = "RGBA"; rd.blend_type = "MULTIPLY"; rd.inputs["Factor"].default_value = 1.0
             L.new(rt.outputs["Color"], rd.inputs[6]); rd.inputs[7].default_value = (0.42, 0.31, 0.24, 1.0)   # dunkelbraun (BB1: Lagerwagen zu orange)
             L.new(rd.outputs[2], mixc.inputs[7])
             rp2 = N.new("ShaderNodeValToRGB"); L.new(addg.outputs[0], rp2.inputs["Fac"])
-            rp2.color_ramp.elements[0].position = max(0.0, rp.color_ramp.elements[0].position - 0.025); rp2.color_ramp.elements[1].position = rp2.color_ramp.elements[0].position + 0.02
+            rp2.color_ramp.elements[0].position = max(0.0, rp.color_ramp.elements[0].position - OPT.get("grundierung_band", 0.025)); rp2.color_ramp.elements[1].position = rp2.color_ramp.elements[0].position + 0.02
             prim = N.new("ShaderNodeMix"); prim.data_type = "RGBA"; prim.blend_type = "MIX"
-            L.new(rp2.outputs["Color"], prim.inputs["Factor"]); L.new(img_a.outputs["Color"], prim.inputs[6]); prim.inputs[7].default_value = (0.05, 0.045, 0.04, 1.0)   # Grundierung dunkelgrau (linear; 0,13 wirkte im Spiel weiss-fleckig)
+            blank_metall = any(k in alt.name.lower() for k in ("stahl", "guss", "chrom", "zink", "verzinkt", "alu", "messing", "blank"))
+            if blank_metall: prim.inputs["Factor"].default_value = 0.0   # Pruefstelle 16.12.: keine helle Grundierung auf blankem Stahl/Guss
+            else: L.new(rp2.outputs["Color"], prim.inputs["Factor"])
+            L.new(basis_out, prim.inputs[6]); prim.inputs[7].default_value = tuple(OPT.get("grundierung", (0.05, 0.045, 0.04))) + (1.0,)   # Grundierung dunkelgrau (linear; 0,13 wirkte im Spiel weiss-fleckig)
             L.new(prim.outputs[2], mixc.inputs[6])
         else:   # Holz/Kunststoff rosten nicht: vergraut, nachgedunkelt, ausgeblichen statt Rost
             alt_f = N.new("ShaderNodeMix"); alt_f.data_type = "RGBA"; alt_f.blend_type = "MULTIPLY"; alt_f.inputs["Factor"].default_value = 1.0
-            L.new(img_a.outputs["Color"], alt_f.inputs[6]); alt_f.inputs[7].default_value = (0.62, 0.58, 0.54, 1.0)
+            L.new(basis_out, alt_f.inputs[6]); alt_f.inputs[7].default_value = (0.62, 0.58, 0.54, 1.0)
             grau = N.new("ShaderNodeHueSaturation"); grau.inputs["Saturation"].default_value = 0.55
             L.new(alt_f.outputs[2], grau.inputs["Color"]); L.new(grau.outputs["Color"], mixc.inputs[7])
         dirt = N.new("ShaderNodeMix"); dirt.data_type = "RGBA"; dirt.blend_type = "MULTIPLY"
@@ -288,8 +336,9 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         comb = N.new("ShaderNodeCombineColor"); L.new(ao_o, comb.inputs[0]); L.new(rmx2.outputs[0], comb.inputs[1]); L.new(mmix.outputs[0], comb.inputs[2])
         out = next(n for n in N if n.type == "OUTPUT_MATERIAL")
         em = N.new("ShaderNodeEmission")
-        ziel_a = N.new("ShaderNodeTexImage"); ziel_a.image = _bild(f"{ob.name}_{mt.name}_alb", gr)
-        ziel_r = N.new("ShaderNodeTexImage"); ziel_r.image = _bild(f"{ob.name}_{mt.name}_arm", gr, farbe=False)
+        grm = gr // 2 if img_a.image and img_a.image.name.startswith("_einfarbig_") else gr   # Eigenbau-Einfarbmaterial: halbe Aufloesung reicht
+        ziel_a = N.new("ShaderNodeTexImage"); ziel_a.image = _bild(f"{ob.name}_{mt.name}_alb", grm)
+        ziel_r = N.new("ShaderNodeTexImage"); ziel_r.image = _bild(f"{ob.name}_{mt.name}_arm", grm, farbe=False)
         mt["_bake"] = (ziel_a.name, ziel_r.name, mixc.name, dirt.name, comb.name, em.name, bsdf.name, out.name)
     # zwei Bake-Durchgaenge ueber alle Materialien
     for pas in (0, 1):
@@ -432,6 +481,7 @@ def kollision(ob, name):
     bm.to_mesh(me); bm.free()
     co = bpy.data.objects.new(name + "-convcolonly", me); bpy.context.scene.collection.objects.link(co)
     co.data.materials.clear()
+    co.matrix_world = ob.matrix_world.copy()   # Huelle in Objektkoordinaten -> gleiche Lage wie das Netz (Wucht v5: Huelle lag 13 cm versetzt)
     m = co.modifiers.new("d", "DECIMATE"); m.ratio = min(1.0, 180 / max(1, len(me.polygons)))
     bpy.context.view_layer.objects.active = co; bpy.ops.object.modifier_apply(modifier=m.name)
     return co
@@ -497,7 +547,8 @@ def main(auftrag):
     ergebnis = {}
     for i, z in enumerate(a.get("zustaende", ["heil", "verwittert", "beschaedigt", "zerstoert"])):
         reset()
-        KOLL_QUELLE[0] = bool(a.get("kollision_quelle")); OPT["kante"] = a.get("kante", "pointiness")
+        KOLL_QUELLE[0] = bool(a.get("kollision_quelle")); OPT["kante"] = a.get("kante", "pointiness"); [OPT.__setitem__(k, a[k]) if k in a else OPT.pop(k, None) for k in ("kante_radius", "rausch_gewicht", "rand_fein", "grundierung", "grundierung_band", "bleich_farbe", "bleich_nur", "hell_max", "rost_max", "uv_je_material")]; OPT["ohne"] = tuple(a.get("ohne", ()))
+        OPT["rost_extra"] = a.get("rost_extra", {}); OPT["schmutz_extra"] = a.get("schmutz_extra", {}); OPT["bleichen"] = a.get("bleichen", {}); OPT["einfarbig_altern"] = a.get("einfarbig_altern", False)
         ob = laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
         massstab(ob, a.get("skala", 1.0), a.get("zellen"))
         dezimieren(ob, a.get("ziel_dreiecke", 20000))
@@ -506,9 +557,15 @@ def main(auftrag):
         hoehe = ob.dimensions.z
         fp = [max(1.0, math.ceil(d - 0.03)) for d in (ob.dimensions.x, ob.dimensions.y, ob.dimensions.z)]   # Zellen des heilen Blocks
         seed = a.get("seed", 7) + i * 13
-        verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
+        if z == "heil" and a.get("heil_stufe"):
+            verwittern(ob, a["heil_stufe"], a["rost"], a.get("tex", 2048), seed, hoehe)
+        elif z == "heil" and a.get("heil_gebraucht"):
+            verwittern(ob, "gebraucht", a["rost"], a.get("tex", 2048), seed, hoehe)
+        else:
+            verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
         dellen(ob, STUFE[z][2], seed, a.get("dellen", 1.0))
-        ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0), {"zerstoert": 0.30}.get(z, 0), seed)
+        fa = a.get("abbrechen", 1.0)   # 0 = keine Teile abbrechen (runde Kanten zerfallen sonst in Einzelstuecke)
+        ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0) * fa, {"zerstoert": 0.30}.get(z, 0) * fa, seed)
         neigen(ob, STUFE[z][3] * a.get("neigen", 1.0), seed, umkippen=(z == "umgekippt"))
         if z != "umgekippt": raster_halten(ob, fp)
         if a.get("z_versatz"):   # haengende Bloecke (Deckenleuchten): Unterkante wie im heilen Block, nicht auf den Zellboden

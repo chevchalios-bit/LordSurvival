@@ -163,7 +163,9 @@ def container(B, x0, breite, tiefe, hoehe, fronten, korpus, front, griff, y_fron
     B.box(korpus, x0 + 0.02, x1 - 0.02, y0 + 0.03, y1 - 0.03, 0.0, z0, fase=0.003)
 
 
-def werkbank(name, L, farbe_gestell, farbe_front, cont, lochwand=False, unterboden=True, tiefe=0.75, hoehe=0.84, platte="holz"):
+def werkbank(name, L, farbe_gestell, farbe_front, cont, lochwand=False, unterboden=True, tiefe=0.75, hoehe=0.84, platte="holz",
+             lw_hoehe=0.95, extra=None):
+    """extra(B, mats): Zusatzteile (Werkzeug, Schraubstock ...) vor dem Zusammenfuehren; lw_hoehe = Lochwand ueber der Platte."""
     reset(); B = Bau(name)
     G = mat_lack(farbe_gestell); F = mat_lack(farbe_front); A = mat_einfach("alu_eloxiert", (0.62, 0.63, 0.64), 0.32, 1.0)
     K = mat_einfach("kunststoff_schwarz", (0.03, 0.03, 0.03), 0.6, 0.0)
@@ -193,15 +195,16 @@ def werkbank(name, L, farbe_gestell, farbe_front, cont, lochwand=False, unterbod
         LW = mat_lochwand(farbe_gestell)
         for sx in (-1, 1):
             x = sx * (L / 2 - 0.05)
-            B.rohr(G, (x, yb - 0.03, hoehe), (x, yb - 0.03, hoehe + 0.95), d)
-        B.box(LW, -L / 2 + 0.07, L / 2 - 0.07, yb - 0.035, yb - 0.033, hoehe + 0.08, hoehe + 0.9, fase=0.0, uvm=1 / 0.38)
-        B.rohr(G, (-L / 2 + 0.05, yb - 0.03, hoehe + 0.93), (L / 2 - 0.05, yb - 0.03, hoehe + 0.93), d)
+            B.rohr(G, (x, yb - 0.03, hoehe), (x, yb - 0.03, hoehe + lw_hoehe), d)
+        B.box(LW, -L / 2 + 0.07, L / 2 - 0.07, yb - 0.035, yb - 0.033, hoehe + 0.08, hoehe + lw_hoehe - 0.05, fase=0.0, uvm=1 / 0.38)
+        B.rohr(G, (-L / 2 + 0.05, yb - 0.03, hoehe + lw_hoehe - 0.02), (L / 2 - 0.05, yb - 0.03, hoehe + lw_hoehe - 0.02), d)
+    if extra: extra(B, {"gestell": G, "front": F, "alu": A, "kunststoff": K, "holz": H})
     # Zusammenfuehren: Gestell/Platte ein Netz, Schubladen/Tueren eigene Knoten (spaeter animierbar)
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     teile = BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
     BW.animieren(teile, name)
     # Kollision: Quader ueber Stellflaeche bis Plattenoberkante (+ Lochwand)
-    hz = hoehe + (0.95 if lochwand else 0)
+    hz = hoehe + (lw_hoehe if lochwand else 0)
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts: v.co = Vector((v.co.x * L, v.co.y * tiefe, (v.co.z + 0.5) * hz))
     me = bpy.data.meshes.new("col"); bm.to_mesh(me); bm.free()

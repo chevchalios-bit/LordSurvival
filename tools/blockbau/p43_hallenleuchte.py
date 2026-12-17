@@ -1,7 +1,7 @@
 """P43 (Block-Bauer 3): Aufwertung ls_block_hallenleuchte_haengend_1x1 im ALTEN Look (Lord 16.12. 17:36: alte Bloecke behalten
 Look/ID/Masse, nur AAA-Qualitaet). Alt: dunkles rostiges Stahlgehaeuse 1,22 x 0,16 m an zwei Pendeln mit Deckenplatten, 0,42 m hoch.
 Neu: gleiche Silhouette und Masse, aber echte Bauteile nach Foto-/Datenblattreferenz Industrie-Langfeldleuchte (Stahlblech-
-Wanne, weiss emaillierter Reflektor, 2x T8-Roehren 1,2 m mit Fassungen, Schutzgitter, Pendelrohre mit Baldachin, Zuleitung).
+Wanne, weiss emaillierter Reflektor, 2x T8-Roehren 0,9 m (Zelle 1 m) mit Fassungen, Schutzgitter, Pendelrohre mit Baldachin, Zuleitung).
 Materialien: Lack/Rauheit aus Poly-Haven-Scan rusty_metal_02 (CC0, ueber p32), Rost/Zustaende danach mit p30_zustaende.py.
 Funktion: Licht ueber Index (licht, hoehe_rel), braucht_strom. Alte Zustands-IDs _abgehaengt/_zerbrochen werden ebenfalls neu
 gebaut (in der Zelle, nichts faellt heraus: Lord 14:07).
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p32_werkbank as W
 
 ID = "ls_block_hallenleuchte_haengend_1x1"
-L2, T2 = 0.61, 0.08          # halbe Laenge/Tiefe Gehaeuse (1,22 x 0,16)
+L2, T2 = 0.49, 0.08          # halbe Laenge/Tiefe Gehaeuse 0,98 x 0,16 (Vorabpruefung 16.12.: alt 1,22 m ragte aus der 1x1-Zelle; 2x T8 0,9 m)
 
 
 def zyl(B, mat, a, b, r, n=14):
