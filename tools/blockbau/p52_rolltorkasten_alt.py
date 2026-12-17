@@ -22,10 +22,10 @@ def mats(zust, w=4):
     r = {"heil": 0.34, "verwittert": 0.5, "beschaedigt": 0.55, "zerstoert": 0.7}[zust]
     # Originaltexturen (CC0, Welle 16) GENAU weiterverwendet (Lord 16.12. 20:04): Frontblech = ls_stahl_verzinkt = stahl_verzinkt_rostadern
     # (die orange-braunen Flecken SIND diese Textur), Korpus/Kopfplatten = ls_stahl_anthrazit = alu_profil_anthrazit_pulverlack. Kachel 1 m wie alt.
-    extra = {"heil": 0.0, "verwittert": 0.12, "beschaedigt": 0.18, "zerstoert": 0.3}[zust]   # Zustaende: zusaetzliche Scan-Rostflecken
+    extra = {"heil": 0.0, "verwittert": 0.06, "beschaedigt": 0.09, "zerstoert": 0.14}[zust]   # BB1 17.12.: grosse Wolken wirkten wie Tarnmuster -> wenige, kleiner   # Zustaende: zusaetzliche Scan-Rostflecken
     rk = dict(rost_von="rusty_metal_02", rost=1.0, rost_ton=0.8, rost_flecken=extra, rost_farbe=(1.0, 0.72, 0.5)) if extra else {}
-    return dict(blech=PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_kasten_alt_front_%s" % zust, n=2048, saat=w, **rk),
-                kopf=PH.mat("alu_profil_anthrazit_pulverlack_hq", 1.0, name="ls_kasten_alt_korpus_%s" % zust, n=2048, saat=w + 7, **rk),
+    return dict(blech=PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_kasten_alt_front_%s" % zust, n=2048, saat=w, flach=0.5, ruhig=0.3, dunkel=1.25, grau=0.85, ausschnitt=(0.62, 0.55, 0.98, 0.92), **rk),   # grau: Orange-Adern der Kachel wiederholten sich je 1 m (BB1 "Tarnmuster"), Rost nur noch per Zustand
+                kopf=PH.mat("alu_profil_anthrazit_pulverlack_hq", 1.0, name="ls_kasten_alt_korpus_%s" % zust, n=2048, saat=w + 7, flach=0.35, dunkel=1.2, grau=0.6, **rk),
                 zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_kasten_alt_zink", n=512, grau=1.0, dunkel=1.5),
                 schraube=PH.farbe("ls_kasten_alt_schraube", (40, 40, 40), rough=0.5, metal=1.0),
                 innen=PH.farbe("ls_kasten_alt_innen", (22, 22, 22), rough=0.9))
@@ -48,7 +48,8 @@ def baue(w, lage, zust, out, grund=False):
     M.box(m["zink"], -B + 0.02, B - 0.02, yf - 0.004, yf + 0.004, min(zf, zf + s * 0.003), max(zf, zf + s * 0.003) - 0.0, ch=0.0, col=False)  # Falz
     # unteres Frontfeld: Gitter mit Delle (beschaedigt) bzw. abgerissen und heruntergebogen (zerstoert, bleibt in der Zelle)
     nu, nv = max(8, int(w * 6)), 8
-    xs = np.linspace(-B + 0.02, B - 0.02, nu); ys = np.linspace(Y0 + 0.012, yf - 0.004, nv)
+    xr0, xr1 = B * 0.5, B * 0.78                                                                # zerstoert: Frontfeld dazwischen herausgerissen (Loch, BB1 17.12. "5x1 zeigt keinen Schaden")
+    xs = np.linspace(-B + 0.02, B - 0.02 if not kaputt else xr0, nu); ys = np.linspace(Y0 + 0.012, yf - 0.004, nv)
     beulen = [] if not delle else [(rng.uniform(-B * 0.6, B * 0.3), rng.uniform(Y0 + 0.1, yf - 0.1), rng.uniform(0.12, 0.3), rng.uniform(0.02, 0.035))
                                    for _ in range(1 if not kaputt else 3)]
     if kaputt: beulen.append((rng.uniform(-B * 0.3, 0.0), Y0 + 0.22, 0.4, 0.06))              # eingedrueckte Front
@@ -59,12 +60,21 @@ def baue(w, lage, zust, out, grund=False):
             d = 0.0; aus = 0.0                                                                   # d: Delle nach innen, aus: aufgebogen nach aussen
             for (bx, by, br, bt) in beulen:
                 d += bt * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * br * br))
-            if kaputt and x > B * 0.35:                                                       # rechtes Ende aufgerissen, Unterkante nach aussen gebogen
-                f = (x - B * 0.35) / (B * 0.65); aus = 0.16 * f * f * (1 - (y - Y0) / (yf - Y0))
+            if kaputt and x > B * 0.3:                                                        # Rissrand nach aussen gebogen, Unterkante gezackt
+                f = (x - B * 0.3) / (xr0 - B * 0.3); aus = 0.08 * f * f * (1 - (y - Y0) / (yf - Y0)) + 0.01 * math.sin(y * 57 + x * 13)
             row.append((x, y, zf - s * 0.012 - s * d + s * aus))
             ru.append((x, y))
         P.append(row); UV.append(ru)
     M.gitter(m["blech"], P, UV, hint=np.array((0, 0, float(s))))
+    if kaputt:                                                                                 # abgerissener Rest am rechten Ende: nach aussen aufgebogen, haengt nur oben am Falz
+        xs2 = np.linspace(xr1, B - 0.02, 6); P2 = []; U2 = []
+        for y in ys:
+            t = 1 - (y - Y0) / (yf - Y0); row = []; ru = []
+            for x in xs2:
+                row.append((x, y + 0.04 * t * t, zf - s * 0.012 + s * (0.13 * t * t + 0.02 * math.sin(x * 21)))); ru.append((x, y))
+            P2.append(row); U2.append(ru)
+        M.gitter(m["blech"], P2, U2, hint=np.array((0, 0, float(s))))
+        M.box(m["innen"], xr0, xr1, Y0 + 0.012, yf - 0.004, min(zb, zb + s * 0.014), max(zb, zb + s * 0.014), ch=0.0, col=False)   # dunkles Kasteninneres im Loch
     M.cols.append(("box", (-B + 0.02, B - 0.02, Y0, yf, min(zf, zf - s * 0.012), max(zf, zf - s * 0.012))))
     # Kopfplatten (seitlich, etwas groesser) + Konsolenwinkel
     for sx in (-1, 1):
@@ -77,7 +87,7 @@ def baue(w, lage, zust, out, grund=False):
     # Schraubenkoepfe in der Front (Raster 0,5 m, zwei Reihen) + Revisionsdeckel mittig
     for x in np.arange(-B + 0.12, B - 0.08, 0.5):
         for y in (Y0 + 0.04, yf + 0.06):
-            if kaputt and x > B * 0.35 and y < yf: continue
+            if kaputt and x > B * 0.3 and y < yf: continue
             M.tube(m["schraube"], (x, y, zf - s * 0.012), (x, y, zf + s * 0.002), 0.008, segs=8, col=False)
     if w >= 5:                                                                                  # Revisionsdeckel nur bei langen Kaesten, klein und flach
         xr = -B * 0.55
