@@ -9,7 +9,6 @@ public sealed class NewGameOptions
 {
     public string Name = "";
     public string Seed = "LORD-16";
-    public float ZombieDensity = 1f;     // 1 / 0,5 / 0,25 wie bisher
     public bool StressTest;              // Pflichttest: 600 Zombies in der Innenstadt
 }
 

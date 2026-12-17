@@ -220,8 +220,9 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
             Cause = _player.Surv.Effects.Any(e => e.Type == EffectType.Infection && e.Level >= 100) ? "Die Infektion hat gewonnen." : "Von den Befallenen überrannt.",
         };
         d.Facts.Add(("Besiegt", _kills.ToString(), null));
+        d.Facts.Add(("Erfahrungsmalus", _xpLost > 0 ? $"−{_xpLost} Erfahrung" : "keiner", null));
         d.Facts.Add(("Rucksack", _player.Inv.Items.Count > 0 ? "liegt an der Todesstelle" : "leer", null));
-        d.Facts.Add(("Wiedereinstieg", "mit 60 Gesundheit, Wirkungen geheilt", null));
+        d.Facts.Add(("Wiedereinstieg", $"mit {Math.Min(_player.Surv.HealthMax, LordSurvival.Core.GameRules.RespawnHealth):0} Gesundheit, Wirkungen geheilt", null));
         var opts = new List<UI.Death.RespawnOption>
         {
             new("Schlafsack", "am eigenen Schlafplatz aufwachen", () => Respawn(true), _bed >= 0, "Kein Schlafsack ausgelegt"),
@@ -440,7 +441,6 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     void IMenuHost.SaveNow() => SaveNow(true);
     void IMenuHost.NewWorld(NewGameOptions o)
     {
-        _hud.DensityOpt.Selected = o.ZombieDensity >= 0.99f ? 0 : o.ZombieDensity >= 0.49f ? 1 : 2;
         ShowMenu(false);
         StartWorld(string.IsNullOrWhiteSpace(o.Seed) ? "LORD-16" : o.Seed.Trim(), null, o.StressTest);
     }

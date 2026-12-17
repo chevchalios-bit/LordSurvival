@@ -163,6 +163,7 @@ public partial class Player : CharacterBody3D
         float dt = (float)delta;
         if (_noiseBoostT > 0) _noiseBoostT -= dt;
         if (_attackCd > 0) _attackCd -= dt;
+        NahkampfZeitgeber(dt);
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
@@ -546,7 +547,7 @@ public partial class Player : CharacterBody3D
         float dist = wall; int hit = Sim != null ? Sim.HitRay(o, dir, wall, 0f, out dist) : -1;
         if (hit >= 0)
         {
-            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id);
+            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven;
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
             Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
@@ -628,14 +629,23 @@ public partial class Player : CharacterBody3D
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
-        GetTree().CreateTimer(def.HitDelay).Timeout += () => SwingHit(def);
+        // 0 B je Schwung (Master v19 Kap. 10e/13d): kein CreateTimer/Lambda, Treffer und Kamerarolle laufen über Felder in _PhysicsProcess
+        _hitDef = def; _hitT = def.HitDelay;
+    }
+
+    private Weapons.WeaponDef _hitDef; private float _hitT = -1f, _rollT = -1f;
+    /// <summary>Verzögerter Nahkampftreffer und Rückstellen der Kamerarolle ohne SceneTreeTimer (keine Belegung je Schwung/Treffer).</summary>
+    private void NahkampfZeitgeber(float dt)
+    {
+        if (_hitT >= 0f) { _hitT -= dt; if (_hitT < 0f) { var d = _hitDef; _hitDef = null; _hitT = -1f; if (d != null) SwingHit(d); } }
+        if (_rollT >= 0f) { _rollT -= dt; if (_rollT < 0f) { _rollT = -1f; _camRoll = 0f; } }
     }
 
     private void SwingHit(Weapons.WeaponDef def)
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held);
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven;
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)
@@ -648,7 +658,7 @@ public partial class Player : CharacterBody3D
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         _camRoll = 0.03f * MathF.Min(1.5f, 0.6f + def.Wucht);
-        GetTree().CreateTimer(0.1).Timeout += () => _camRoll = 0f;
+        _rollT = 0.1f;
     }
 
     public void ToggleLamp()

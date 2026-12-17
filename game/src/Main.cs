@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.42.0-cp";
+    public const string Version = "M2-0.43.0-beta";
 
     private Hud _hud;
     private WorldGen _w;
@@ -59,6 +59,7 @@ public partial class Main : Node3D
     private float _tLook;
     private string _prompt;
     private int _kills;
+    private long _xpLost;   // Erfahrung, die der letzte Tod gekostet hat (Todesbild)
     private PlayerXp _xp = new();   // R-X1 Erfahrung und Stufe nach UL
     private BloodMoonState _bm = new();   // Blutmond (Kapitel 10)
     private float _tBlood; private double _bloodMsg;
@@ -1958,8 +1959,7 @@ public partial class Main : Node3D
         _hud.MenuInfo.Text = $"Welt \"{seed}\" wird erzeugt …";
         ShowMenu(false); SetStatus(_hud.MenuInfo.Text);
         _quality = _hud.QualityOpt.Selected;
-        float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
-        var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
+        var cfg = new WorldConfig { Seed = seed };
         if (load?.Data != null)
         {
             cfg.Size = load.Data.WorldSize;
@@ -2028,7 +2028,7 @@ public partial class Main : Node3D
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
         _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
-        _pop = new Population(_w, _sim) { Density = density };
+        _pop = new Population(_w, _sim);
         _zr = new ZombieRenderer();
         // Zombiemodelle mit Animation (assets/zombies), sonst die eigene Gliederfigur als Ersatz
         var vat = OS.GetCmdlineUserArgs().Contains("--alte-zombies") ? null : ZombieVatSet.Load();
@@ -2662,10 +2662,12 @@ public partial class Main : Node3D
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _player.Frozen = true;
         _player.ResetMotion();
+        _xpLost = _xp.DeathPenalty(GameRules.Get("tod_erfahrungsmalus"));   // Master 02 Tod: Erfahrungsmalus (Einstellung, Standard 0 %)
         // Rucksack mit Inventar an der Todesstelle (Kapitel 02 "Tod"); frühere Rucksäcke bleiben bestehen
-        if (_player.Inv.Items.Count > 0)
+        string lossMode = GameRules.DeathLossMode();   // Einstellung tod_verlust: nichts / alles / alles löschen (Gürtel/Rucksack wirken wie „alles“, bis es Gürtelgruppen gibt)
+        if (_player.Inv.Items.Count > 0 && lossMode != "nichts")
         {
-            PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
+            if (lossMode != "alles löschen") PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
             _player.Inv.Items.Clear(); _player.Inv.Inst.Clear();
         }
         // Code-QS 8.12. P2-1: Tod sofort sichern (leerer Rucksack, Rucksack an der Todesstelle, Figur tot → beim Laden Wiedereinstieg),
@@ -2836,7 +2838,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i], Sa = _sim.Species[i], Sv = _sim.Variant[i],
                 Mm = _sim.Maimed[i], Rs = _sim.Rest[i], Gm = LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[i] ?? 0,
             });
         }
@@ -2942,7 +2944,7 @@ public partial class Main : Node3D
         _sim.Clear();
         foreach (var z in d.Zombies)
         {
-            int i = _sim.Spawn(z.X, z.Z, _rnd, (ZState)z.St, z.Hid, z.Tile);
+            int i = _sim.Spawn(z.X, z.Z, _rnd, (ZState)z.St, z.Hid, z.Tile, (byte)Math.Clamp(z.Sa, 0, ZombieSpecies.All.Length - 1), (byte)Math.Clamp(z.Sv, 0, ZombieSpecies.Variants.Length - 1));
             if (i < 0) break;
             _sim.Heading[i] = z.H; _sim.Hp[i] = z.Hp; _sim.Speed[i] = z.Sp; _sim.RouteS[i] = z.S; _sim.Lat[i] = z.Lat;
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
