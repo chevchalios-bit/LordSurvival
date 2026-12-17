@@ -39,3 +39,17 @@ Platzwahl (PoolPolicy), Teile-Zuordnung (`RagdollStandard.Resolve`) und Körperr
 
 ## Quellenprüfung
 Drop-In Ragdoll (MIT, geprüft) und Active Ragdoll (DanilKhmyrov) wurden als Vorlagen gesichtet, Code wurde nicht übernommen. Der Testkörper ist das vorhandene MakeHuman-CC0-Modell. Einträge stehen in `docs/LIZENZEN.md`.
+
+## P Leistung – PC-Lauf (Leistungsprüfer, 18.12. Nachtlauf, maßgeblich)
+Release 1440p Hoch, Blutmond 120 s, 120 Jäger, Kopf c526cb5a. Ablage `I:\LordSurvival\tests\results\leistung\2026-12-18_nachtlauf\ragdoll\`.
+
+| Lauf | Bildzeit Ø/p99/max | Godot-Physik Ø/p99/max | Bilder > 13,99 ms | Physik in Explosionssekunde |
+|---|---|---|---|---|
+| a ohne | 3,26 / 3,87 / 10,8 | 0,84 / 2,12 / 2,5 | 0 | – |
+| b 30 | 3,29 / 3,91 / 30,8 | 1,20 / 6,17 / 25,6 | 3 | Ø 16,9 / max 25,6 |
+| c 30, nicht untereinander | 3,32 / 3,94 / 44,6 | 1,11 / 2,44 / 15,4 | 2 | Ø 11,4 / max 15,4 |
+| d 16 | 3,24 / 3,86 / 21,0 | 0,93 / 2,12 / 2,4 | 1 (gc0, nicht Physik) | Ø 1,85 / max 2,1 |
+
+GPU gleich (3,18–3,24 ms), KI p99 0,29–0,30. Kerne: kein Kern > 50 %, Godot-Physik läuft im Wesentlichen auf einem Kern, Jolt nutzt hier nicht erkennbar mehrere Kerne.
+
+**Urteil:** 30 gleichzeitig wache Puppen verletzen in der Explosionssekunde Regel R und das Budget von 0,8 ms. 16 halten es ein (Physik ≈ ohne). Empfehlung für Stufe A: höchstens **16 wach**, die übrigen als Standbild oder VAT-Pose. Master 10f nennt „Startwert 32“, deshalb braucht die Abweichung Lords Okay. Mehrkern-Hebel: Physik-Faden-Schalter (Mehrkern-Messung) könnte die Grenze später anheben.
