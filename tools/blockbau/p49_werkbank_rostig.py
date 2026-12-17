@@ -69,8 +69,13 @@ def verformen(B, schaden, seed):
     r = random.Random(seed)
     for o in B.obs:
         if o.type != "MESH": continue
+        ws = [o.matrix_world @ v.co for v in o.data.vertices]
+        platte = min(w.z for w in ws) > H_ - 0.04
+        bein_vr = max(w.x for w in ws) > 0.2 and min(w.y for w in ws) < -0.15 and min(w.z for w in ws) < 0.40
+        if not (platte or bein_vr): continue   # nur verformte Teile unterteilen (sonst 15-18 MB je GLB)
         bm = bmesh.new(); bm.from_mesh(o.data)
-        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=10 if o.data.name.startswith("bein") else 16, use_grid_fill=True)
+        lang = [e for e in bm.edges if e.calc_length() > 0.08]   # nur lange Kanten teilen, Fasen bleiben
+        bmesh.ops.subdivide_edges(bm, edges=lang, cuts=12 if platte else 8, use_grid_fill=True)
         for v in bm.verts:
             w = o.matrix_world @ v.co
             if w.z > H_ - 0.04:   # Platte
