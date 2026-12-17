@@ -15,28 +15,41 @@ _mats0 = R.mats
 
 
 def laeufer_set():
-    """Abgeleitetes Set ls_rolltor_lamelle_laeufer: Originaltextur + Rostlaeufer, die an den Lamellenfugen (Geometrie-Phase wie p30)
-    beginnen und nach unten auslaufen (Pruefstelle 20:48 "verwittert braucht Rostlaeufer aus den Fugen"). Einmal erzeugt, im Repo."""
+    """Abgeleitete Sets aus der Originaltextur ls_rolltor_lamelle (Pruefstelle 17.12. nach Engine-Bild):
+    ls_rolltor_lamelle_g = Original + schmale Glanzkante an jeder Lamellenkante (ALT zeigt helle waagrechte Fugenlinien);
+    ls_rolltor_lamelle_laeufer2 = dazu weiche, unregelmaessig lange Rostlaeufer NUR unter einzelnen Fugen
+    (v1 = viele duenne Striche -> im Spiel pixeliger Barcode)."""
     import numpy as np, zlib
     from PIL import Image, ImageFilter
-    d = PH.ROOT_ALT; f = os.path.join(d, "ls_rolltor_lamelle_laeufer_%s_2k.jpg")
-    if os.path.exists(f % "diff"): return
+    d = PH.ROOT_ALT; fg = os.path.join(d, "ls_rolltor_lamelle_g_%s_2k.jpg"); fl = os.path.join(d, "ls_rolltor_lamelle_laeufer2_%s_2k.jpg")
+    if os.path.exists(fg % "diff") and os.path.exists(fl % "diff"): return
     al, nm, arm = PH.lade("ls_rolltor_lamelle")
-    a = np.asarray(al, np.float32).copy(); H, W = a.shape[:2]
-    n = 29; ph = PH.lamellen_phase("worn_shutter", n); rng = np.random.default_rng(zlib.crc32(b"laeufer"))
-    st = np.zeros((H, W), np.float32); ys = np.arange(H)[:, None]
+    a = np.asarray(al, np.float32).copy(); H, W = a.shape[:2]; o = np.asarray(arm, np.float32).copy()
+    n = 29; ph = PH.lamellen_phase("worn_shutter", n); rng = np.random.default_rng(zlib.crc32(b"laeufer2"))
+    ys = np.arange(H)[:, None].astype(np.float32); xs = np.arange(W)[None, :].astype(np.float32)
+    kante = np.zeros((H, 1), np.float32)
     for i in range(n):
         r0 = ((-(i / n + ph)) % 1.0) * H
-        for _ in range(int(rng.integers(2, 5))):
-            xc = rng.uniform(0, W); bw = rng.uniform(3.0, 10.0); L = rng.uniform(4.0, 9.0) * H / n
-            dy = (ys - r0) % H                                                   # nach unten (Bildzeilen wachsen), umlaufend
-            xs = np.arange(W)[None, :]; dx = np.minimum(np.abs(xs - xc), W - np.abs(xs - xc))
-            st += np.exp(-dx ** 2 / (2 * bw ** 2)) * np.clip(1 - dy / L, 0, 1) ** 1.3 * (dy < L) * rng.uniform(0.5, 1.0)
-    st = np.clip(st, 0, 1)[..., None]
-    a = a * (1 - 0.9 * st) + np.array((104, 56, 26), np.float32) * 0.9 * st
-    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f % "diff", quality=92)
-    o = np.asarray(arm, np.float32).copy(); o[..., 1] = np.clip(o[..., 1] + 70 * st[..., 0], 0, 255); o[..., 2] = o[..., 2] * (1 - 0.7 * st[..., 0])
-    Image.fromarray(o.astype(np.uint8)).save(f % "arm", quality=92); nm.save(f % "nor_gl", quality=92)
+        dy = (ys - r0 - 2.5 + H / 2) % H - H / 2
+        kante = np.maximum(kante, np.exp(-dy ** 2 / (2 * 1.1 ** 2)))
+    ag = a * (1 + 0.28 * kante[..., None]); og = o.copy(); og[..., 1] = og[..., 1] * (1 - 0.45 * kante)
+    Image.fromarray(np.clip(ag, 0, 255).astype(np.uint8)).save(fg % "diff", quality=92)
+    Image.fromarray(np.clip(og, 0, 255).astype(np.uint8)).save(fg % "arm", quality=92); nm.save(fg % "nor_gl", quality=92)
+    st = np.zeros((H, W), np.float32)
+    for i in range(n):
+        if rng.random() < 0.45: continue                                           # nicht jede Fuge laeuft
+        r0 = ((-(i / n + ph)) % 1.0) * H
+        for _ in range(int(rng.integers(1, 3))):
+            xc = rng.uniform(0, W); bw = rng.uniform(10.0, 22.0); L = rng.uniform(0.6, 3.5) * H / n
+            dy = (ys - r0) % H
+            dx = np.minimum(np.abs(xs - xc), W - np.abs(xs - xc))
+            br = bw * (1 + 0.6 * np.clip(dy / L, 0, 1))                              # nach unten breiter und blasser
+            st += np.exp(-dx ** 2 / (2 * br ** 2)) * np.clip(1 - dy / L, 0, 1) ** 1.6 * (dy < L) * rng.uniform(0.35, 0.7)
+    st = np.asarray(Image.fromarray((np.clip(st, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
+    al2 = ag * (1 - 0.75 * st[..., None]) + np.array((104, 58, 30), np.float32) * 0.75 * st[..., None]
+    Image.fromarray(np.clip(al2, 0, 255).astype(np.uint8)).save(fl % "diff", quality=92)
+    o2 = og.copy(); o2[..., 1] = np.clip(o2[..., 1] + 60 * st, 0, 255); o2[..., 2] = o2[..., 2] * (1 - 0.6 * st)
+    Image.fromarray(o2.astype(np.uint8)).save(fl % "arm", quality=92); nm.save(fl % "nor_gl", quality=92)
 
 
 def mats(v, zust):
@@ -48,9 +61,9 @@ def mats(v, zust):
     fl = {"heil": 0.0, "verwittert": 0.12, "beschaedigt": 0.2, "zerstoert": 0.3}[zust]
     rr = {"heil": 0.0, "verwittert": 0.25, "beschaedigt": 0.35, "zerstoert": 0.5}[zust]
     ro = dict(rost_von="rusty_metal_02", rost=rr * 0.3, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # keine gestempelten Flecken: Laeufer kommen aus dem Set
-    laeufer_set(); pz = "ls_rolltor_lamelle" if zust == "heil" else "ls_rolltor_lamelle_laeufer"
+    laeufer_set(); pz = "ls_rolltor_lamelle_g" if zust == "heil" else "ls_rolltor_lamelle_laeufer2"
     m["panzer"] = PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s" % zust, n=1024, metal=1.0, rough_add=0.0 if zust == "heil" else 0.1,
-                         dunkel=1.0, grau=0.0, **ro)   # Originalwolken bleiben   # verwittert: stumpfer, ausgeblichen
+                         dunkel=1.08, grau=0.0, **ro)   # Pruefstelle 17.12.: hoechstens 10 % heller, Wolken bleiben   # Originalwolken bleiben   # verwittert: stumpfer, ausgeblichen
     m["unten"] = [PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s_u%d" % (zust, k), n=512, metal=1.0, dunkel=d_,
                          rost_von="rusty_metal_02", rost=min(1.0, rr + r_), rost_fein=1, rost_ton=0.45) for k, (d_, r_) in enumerate(((0.7, 0.3), (0.8, 0.2), (0.9, 0.1)))]
     ro2 = dict(rost_von="rusty_metal_02", rost=rr * 0.6, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # Blende/Schiene: nur Rostschleier, keine Flecken
@@ -63,6 +76,13 @@ def mats(v, zust):
 
 R.mats = mats
 R.EXTRAS_ADD = dict(remaster_von_alt=True, textur_quelle="cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02")
+
+_baue0 = R.baue
+def _baue(v, w, h, lage, zust, out):
+    import zlib
+    R.UOFF = (zlib.crc32(("%dx%d_%s_%s" % (w, h, lage, zust)).encode()) % 1000) / 1000.0 * 1.37   # Wolkenversatz je Block (Pruefstelle 17.12.)
+    return _baue0(v, w, h, lage, zust, out)
+R.baue = _baue
 
 R.NAME_FN = lambda v, w, h, lage, zust: "ls_block_rolltor_%dx%d_%s%s" % (w, h, lage, "" if zust == "heil" else "_" + zust)
 

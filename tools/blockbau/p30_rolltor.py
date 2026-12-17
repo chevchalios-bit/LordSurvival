@@ -85,6 +85,9 @@ def profil(bauch):
     return ts, zs
 
 
+UOFF = 0.0                   # Haken p51: Wolkenversatz je Block (u), Lamellenphase (v) bleibt
+
+
 def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=True):
     """Lamellenpanzer in lokalen Koordinaten des Knotens 'blatt': y von -h_zu (unten) bis 0 (Wickelkante), Ebene z = 0.
     delle(x, y) -> dz; schnitt(i) -> (x0, x1) Teilbreite je Lamelle (ausgerissen)."""
@@ -130,7 +133,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
                     for xa in xx:
                         y = yb + ts[tk] * P; z = zs[tk] + off
                         if delle: z += delle(xa, y)
-                        rowp.append((xa, y, z)); rowu.append((xa / kachel, -((i + ts[tk]) / m["n"] + ph)))
+                        rowp.append((xa, y, z)); rowu.append((xa / kachel + UOFF, -((i + ts[tk]) / m["n"] + ph)))
                     P_.append(rowp); UV_.append(rowu)
                 M.gitter(mt, P_, UV_, hint=np.array([0, 0, hint]))
     return nl
