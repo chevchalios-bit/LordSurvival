@@ -167,3 +167,17 @@ Küchen- und Haushaltsgeräte laufen später mit Strom und sind zugleich Lagerco
 | Sonstige Haushaltsgeräte | Mixer, Brotbackautomat, Sodamaschine, Entsafter | Station, Strom |
 
 Einsatz: Küchen und Wohnräume in allen Wohnhaus-Blättern, Gastro in 03, 09, 13, 32, Kantinen in 04, 08, 74. Die 3 Einbaulagen gelten nicht, aber Zustände heil/verwittert/beschädigt/zerstört und Verfallsstufen.
+
+## 13. Steckdosen und Lichtschalter als fertige Assets (Lord 17.12. 17:50)
+
+Eigene, fertige Elektro-Assets, vorhandene Fab-/BlenderKit-/CC0-Modelle statt Eigenbau, KEINE aufgemalte Elektrik in der Wandtextur. IDs und Quellenliste liefert der Block-Bauer nach der Quellenprüfung.
+
+| Teil | Regel | Einbauhöhe |
+|---|---|---|
+| Lichtschalter | je Raum mind. 1, neben der Tür auf der Schlossseite | ca. 1,05 m |
+| Steckdose Wohnraum | mehrere je Raum, an freien Wandstücken | 0,3 m |
+| Steckdose Küche | über der Arbeitsplatte (Geräte laut §12) | ca. 1,1 m |
+| Steckdose Werkstatt/Halle | Aufputz | 1,1–1,3 m |
+| Außen/Feuchtraum | Aufputz mit Klappdeckel | 0,5–1,1 m |
+
+Zustände wie bei allen Blöcken (heil/verwittert/beschädigt/zerstört). Raster: Zierteile ohne eigene Zelle (Wandanbau), dürfen keine Fenster/Türen verdecken.

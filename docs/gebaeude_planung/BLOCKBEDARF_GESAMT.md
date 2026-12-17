@@ -146,3 +146,6 @@ Die Reihenfolge der gemeinsamen Familien (Schild, Wandsets, Dach, Hallen, Lampen
 
 ## Zusatz 16.12.: Strom-Geräte (siehe FEHLLISTE_MASTER §12)
 Herd, Mikrowelle, Toaster, Kühlschrank, Kaffeemaschine u. ä. als Familie „Strom-Gerät“ (Container + Crafting-Station, Knoten `strom_in`, an/aus-Zustand). Bedarf in allen Wohnhaus-Blättern und Gastro/Kantine.
+
+## Zusatz 17.12.: Steckdosen und Lichtschalter (siehe FEHLLISTE_MASTER §13)
+Fertige Assets (Fab/BlenderKit/CC0), keine Texturmalerei. Je Raum ≥1 Schalter neben der Tür (1,05 m, Schlossseite), Steckdosen nach Nutzung. In allen Bau-Blättern bei Raumausstattung vorsehen.
