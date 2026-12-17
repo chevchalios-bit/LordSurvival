@@ -123557,6 +123557,330 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_a_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_a_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.937,
+    0.93,
+    0.937
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "hoecker_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_a_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_a_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.937,
+    0.93,
+    0.937
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "hoecker_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_a_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_a_1x1_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.937,
+    0.93,
+    0.937
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "hoecker_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_a_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_a_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.937,
+    0.706,
+    0.937
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "hoecker_a",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_b_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_b_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.951,
+    0.984,
+    0.953
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "hoecker_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_b_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_b_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.951,
+    0.997,
+    0.953
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "hoecker_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_b_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_b_1x1_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.951,
+    0.984,
+    0.953
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "hoecker_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_b_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_b_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.951,
+    0.752,
+    0.953
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "hoecker_b",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_c_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_c_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.938,
+    0.91,
+    0.935
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "hoecker_c",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_c_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_c_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.938,
+    0.91,
+    0.935
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "hoecker_c",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_c_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_c_1x1_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.938,
+    0.91,
+    0.935
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "hoecker_c",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_sperre_hoecker_c_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/sperre/ls_block_sperre_hoecker_c_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.938,
+    0.721,
+    0.935
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "hoecker_c",
+   "familie": "sperre",
+   "textur_quelle": "cc0:concrete_layers_02 (Poly Haven Scan, reduziert, Zustaende gebacken)",
+   "quellen": [
+    "Poly Haven CC0: concrete_layers_02, concrete_wall_007, rusty_metal_02"
+   ],
+   "vorlage": "Poly Haven concrete_layers_02 (Scan, CC0)",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   }
  }
 }

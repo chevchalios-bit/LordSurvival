@@ -36,7 +36,7 @@ def scan_mat(d, farbe, zust):
 
 def bruch_mat(zust):
     m = PH.mat("concrete_wall_007", 1.0, name="ls_sperre_bruchflaeche_%s" % ("frisch" if zust == "beschaedigt" else "alt"), n=1024, metal=0.0,
-               dunkel=0.92 if zust == "beschaedigt" else 0.85, rough_add=0.1)
+               tint=(128, 126, 120), dunkel=0.78 if zust == "beschaedigt" else 0.7, rough_add=0.1)
     m.noatlas = True
     return m
 
@@ -60,11 +60,13 @@ def box_uv(P, N):
 
 
 FELS = {"findlinge_a": ("fa", 2), "findlinge_b": ("fb", 2), "findlinge": ("fc", 3), "findling": ("fe", 1)}
+HOECKER = {"hoecker_a": "ha", "hoecker_b": "hb", "hoecker_c": "hc"}            # Hochnetz aus p57_hoecker_hoch.py (concrete_layers_02)
 
 
 def baue(form, farbe, zust, lage):
-    fels = form in FELS
+    fels = form in FELS; hoe = form in HOECKER
     if fels: kurz, w = FELS[form]; quelle = "rock_moss_set_02"
+    elif hoe: kurz, w = HOECKER[form], 1; quelle = "concrete_layers_02"
     else: (kurz, quelle, _), w = SCANS[form], 2
     d = os.path.join(ROH, kurz)
     z = np.load(os.path.join(d, GEO[zust] + ".npz")); meta = json.loads(str(z["meta"]))
@@ -74,7 +76,7 @@ def baue(form, farbe, zust, lage):
     zc = {"mitte": 0.0, "vorn": 0.5 - tief / 2 - 0.006, "hinten": -0.5 + tief / 2 + 0.006}[lage]
     P[:, 2] += zc
     if fels: P[:, 1] = np.maximum(P[:, 1], -0.05)                                   # eingesunkener Teil wird unter dem Boden flach (unsichtbar), keine Stauchung
-    nm = ("ls_block_sperre_%s_%dx1%s" % (form, w, "" if zust == "heil" else "_" + zust)) if fels else \
+    nm = ("ls_block_sperre_%s_%dx1%s" % (form, w, "" if zust == "heil" else "_" + zust)) if (fels or hoe) else \
         "ls_block_sperre_beton_%s_%s_2x1_%s%s" % (form, farbe, lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(nm.encode()))
     M = Mesh(); ms = scan_mat(d, farbe, zust)
@@ -84,7 +86,11 @@ def baue(form, farbe, zust, lage):
         idx = (tris[:, None] * 3 + np.arange(3)[None, :]).ravel()
         uv = box_uv(P[idx], N[idx]) if bruch else UV[idx]
         roh_dreiecke(M, mat or bruch_mat(zust), P[idx], N[idx], uv)
-    if zust == "zerstoert" and not fels:                                            # Bewehrung ragt aus der Bruchflaeche von Stueck A
+    if zust == "zerstoert" and hoe:                                                 # Kopf ab: Bewehrungsstummel aus der Bruchflaeche
+        st = stahl(); yb = float(meta["kopf_y"])
+        for (dx, dz) in ((-0.1, -0.1), (0.1, -0.1), (-0.1, 0.1), (0.1, 0.1), (0.0, 0.0)):
+            M.tube(st, (dx, yb - 0.08, dz), (dx + rng.uniform(-0.05, 0.05), yb + rng.uniform(0.04, 0.14), dz + rng.uniform(-0.04, 0.04)), 0.008, segs=6, col=False)
+    if zust == "zerstoert" and not fels and not hoe:                                # Bewehrung ragt aus der Bruchflaeche von Stueck A
         bx = float(meta["bruch_x"]); st = stahl(); h = float(meta["hi"][2])
         for (yy, zz) in ((0.12, 0.6), (0.12, -0.6), (0.5, 0.4), (0.5, -0.4), (0.8, 0.0)):
             y = yy * h; zz_ = zc + zz * tief * 0.5 * 0.7
@@ -93,7 +99,9 @@ def baue(form, farbe, zust, lage):
             M.tube(st, (bx - 0.06, y, zz_), (bx + ln, y + kn, zz_ + rng.uniform(-0.03, 0.03)), 0.0075, segs=6, col=False)
     # Kollision: ein Quader je Stueck (Bruch: links/rechts der Bruchkante)
     lo, hi = P.min(0), P.max(0)
-    if fels:
+    if hoe:
+        M.cols.append(("box", (lo[0] * 0.8, hi[0] * 0.8, 0.0, hi[1], lo[2] * 0.8, hi[2] * 0.8)))
+    elif fels:
         M.cols.append(("box", (lo[0], hi[0], 0.0, hi[1] * 0.92, max(-0.5, lo[2]), min(0.5, hi[2]))))
     elif zust == "zerstoert":
         bx = float(meta["bruch_x"])
@@ -102,7 +110,7 @@ def baue(form, farbe, zust, lage):
     else:
         M.cols.append(("box", (lo[0], hi[0], 0.0, hi[1], zc - tief / 2, zc + tief / 2)))
     M.einpassen((-w / 2, -0.06 if fels else -0.02, -0.5), (w / 2, 1.0, 0.5), rand=0.003)
-    extras = dict(funktion="statisch", block_masse=[w, 1, 1], lage=lage, zustand=zust, variante=form if fels else "%s_%s" % (form, farbe), familie="sperre",
+    extras = dict(funktion="statisch", block_masse=[w, 1, 1], lage=lage, zustand=zust, variante=form if (fels or hoe) else "%s_%s" % (form, farbe), familie="sperre",
                   textur_quelle="cc0:%s (Poly Haven Scan, reduziert, Zustaende gebacken)" % quelle,
                   quellen=["Poly Haven CC0: %s, concrete_wall_007, rusty_metal_02" % quelle],
                   vorlage="Poly Haven %s (Scan, CC0)" % quelle, braucht_strom=False, strom_fallback="keiner", verbrauch_w=0)
@@ -119,6 +127,11 @@ if __name__ == "__main__":
                 for lage in ("mitte", "vorn", "hinten"):
                     if nur and not any(n in "%s_%s_%s_%s" % (form, farbe, zust, lage) for n in nur): continue
                     r = baue(form, farbe, zust, lage); print(r["name"], r["dreiecke"], round(r["bytes"] / 1e6, 2), "MB", flush=True)
+    for form, kurz in HOECKER.items():
+        if not os.path.isdir(os.path.join(ROH, kurz)): continue
+        for zust in ("heil", "verwittert", "beschaedigt", "zerstoert"):
+            if nur and not any(n in "%s_%s" % (form, zust) for n in nur): continue
+            r = baue(form, "grau", zust, "mitte"); print(r["name"], r["dreiecke"], round(r["bytes"] / 1e6, 2), "MB", flush=True)
     for form, (kurz, w) in FELS.items():
         if not os.path.isdir(os.path.join(ROH, kurz)): continue
         for zust in ("heil", "verwittert", "beschaedigt", "zerstoert"):

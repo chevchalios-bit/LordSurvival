@@ -15,12 +15,13 @@ args = sys.argv[sys.argv.index("--") + 1:]
 JOB = json.load(open(args[0])); OUT = args[1]; os.makedirs(OUT, exist_ok=True)
 RES = JOB.get("aufloesung", 2048)
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
+if JOB["quelle"].endswith(".blend"): bpy.ops.wm.open_mainfile(filepath=JOB["quelle"])
+else: bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 1
 sc.render.bake.margin = 8
 
 # ---------------------------------------------------------------- Scan laden, anordnen, zu einem Objekt vereinen
-bpy.ops.import_scene.gltf(filepath=JOB["quelle"])
+if not JOB["quelle"].endswith(".blend"): bpy.ops.import_scene.gltf(filepath=JOB["quelle"])
 src = {o.name: o for o in bpy.data.objects if o.type == "MESH"}
 teile = []
 if JOB.get("anordnung"):
@@ -140,7 +141,8 @@ def zustand_mat(alb):
         oben = mathe("GREATER_THAN", sepn.outputs["Z"], 0.45)
         fuss = mathe("LESS_THAN", zr, mathe("ADD", 0.08, mathe("MULTIPLY", w, 0.1)))
         moos = mathe("MULTIPLY", mathe("MAXIMUM", oben, fuss), mathe("GREATER_THAN", mo, 0.62 - 0.05 * st))
-        farbe = mische(farbe, (0.055, 0.075, 0.025), mathe("MULTIPLY", moos, 0.75))
+        moosfein = rausch(90.0, 3.0, off=41.0)                                             # Moos aufgerissen statt Farbklecks
+        farbe = mische(farbe, (0.045, 0.055, 0.022), mathe("MULTIPLY", mathe("MULTIPLY", moos, 0.55), mathe("GREATER_THAN", moosfein, 0.42)))
         # Flechten (hell-gruenlich, klein) verstreut
         fl = rausch(40.0, 2.0, off=31.0)
         farbe = mische(farbe, (0.32, 0.34, 0.22), mathe("MULTIPLY", mathe("GREATER_THAN", fl, 0.76), 0.5 * st))
@@ -225,7 +227,27 @@ def boolesch(ziel, schneider, op):
     bpy.context.view_layer.objects.active = ziel; bpy.ops.object.modifier_apply(modifier="b")
 
 
+def lose_teile_weg(o, anteil=0.03):
+    """Nach Booleschen Schnitten: kleine abgetrennte Inseln entfernen (schwebende Brocken)."""
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table()
+    gesehen = set(); gruppen = []
+    for f in bm.faces:
+        if f.index in gesehen: continue
+        st = [f]; g = []; gesehen.add(f.index)
+        while st:
+            x = st.pop(); g.append(x)
+            for e in x.edges:
+                for y in e.link_faces:
+                    if y.index not in gesehen: gesehen.add(y.index); st.append(y)
+        gruppen.append(g)
+    n = len(bm.faces); weg = [f for g in gruppen if len(g) < anteil * n for f in g]
+    if weg: bmesh.ops.delete(bm, geom=weg, context="FACES")
+    bm.to_mesh(o.data); bm.free()
+
+
 def exportiere(obj_list, name, meta):
+    if JOB.get("lose_weg"):
+        for (o, _) in obj_list: lose_teile_weg(o)                               # nur bei geschlossenen Eigen-Hochnetzen (Scans haben mehrere Schalen)
     P = []; Nn = []; UV = []; I = []; MT = []; off = 0
     for (o, Mx) in obj_list:
         me = o.data; me.calc_loop_triangles(); uvl = me.uv_layers.active.data if me.uv_layers else None
@@ -259,6 +281,16 @@ for g in JOB["geometrie"]:
             elif kante == "stirn": c = (rng.choice([LO.x, HI.x]), y * rng.uniform(0.2, 0.9), rng.uniform(0.2, 0.9) * HI.z)
             else: c = (x, y, LO.z + 0.03)
             sch = brocken_schneider("b%d" % k, c, rng.uniform(0.06, 0.13), rng); boolesch(o, sch, "DIFFERENCE"); bpy.data.objects.remove(sch)
+        exportiere([(o, Matrix.Identity(4))], g["name"], meta)
+    elif g["art"] == "kopf":                                                            # Kopf abgeschlagen: schraeger Bruch, obere Teil fehlt
+        yb = rng.uniform(0.6, 0.72) * HI.z
+        nrm = Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), 1.0)).normalized()
+        sa = zacken_schneider("sk", (0, 0, yb), nrm, rng, gross=2.0, amp=0.03)
+        boolesch(o, sa, "DIFFERENCE"); bpy.data.objects.remove(sa)
+        for k in range(g.get("n", 3)):
+            ang = rng.uniform(0, 6.283); c = (math.cos(ang) * 0.13, math.sin(ang) * 0.13, yb + rng.uniform(-0.02, 0.03))
+            sch = brocken_schneider("k%d" % k, c, rng.uniform(0.05, 0.09), rng); boolesch(o, sch, "DIFFERENCE"); bpy.data.objects.remove(sch)
+        meta.update(kopf_y=yb, kopf_n=list(nrm))
         exportiere([(o, Matrix.Identity(4))], g["name"], meta)
     elif g["art"] == "bruch":                                                           # in zwei Stuecke gebrochen, B verkantet, beide in der Zelle
         xs = rng.uniform(-0.12, 0.15) * (HI.x - LO.x)
