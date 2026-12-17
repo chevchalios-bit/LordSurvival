@@ -112,7 +112,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62840
+  "bytes": 62824
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_zerstoert",
@@ -152,7 +152,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43840
+  "bytes": 43828
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_zerstoert",
@@ -232,7 +232,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34800
+  "bytes": 34804
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_zerstoert",
@@ -352,7 +352,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34932
+  "bytes": 34916
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_zerstoert",
@@ -392,7 +392,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62808
+  "bytes": 62796
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_zerstoert",
@@ -412,7 +412,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62824
+  "bytes": 62812
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_zerstoert",
@@ -452,7 +452,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43832
+  "bytes": 43816
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_zerstoert",
@@ -472,7 +472,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43844
+  "bytes": 43832
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_zerstoert",
@@ -572,7 +572,7 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1156,
-  "bytes": 52296
+  "bytes": 52280
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_zerstoert",
@@ -632,7 +632,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51688
+  "bytes": 51676
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_zerstoert",
@@ -692,7 +692,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99416
+  "bytes": 99400
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_zerstoert",
@@ -712,7 +712,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99436
+  "bytes": 99424
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_zerstoert",
@@ -752,7 +752,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60604
+  "bytes": 60592
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_zerstoert",
@@ -772,7 +772,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60620
+  "bytes": 60608
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_zerstoert",
@@ -812,7 +812,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51524
+  "bytes": 51508
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_zerstoert",
@@ -892,7 +892,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 360,
-  "bytes": 20352
+  "bytes": 20348
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_zerstoert",
@@ -992,7 +992,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99376
+  "bytes": 99360
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_zerstoert",
@@ -1012,7 +1012,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99392
+  "bytes": 99376
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_zerstoert",
@@ -1072,7 +1072,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60600
+  "bytes": 60588
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_zerstoert",
@@ -1112,7 +1112,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51504
+  "bytes": 51488
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_zerstoert",
@@ -1172,7 +1172,7 @@
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1788,
-  "bytes": 81196
+  "bytes": 81180
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_zerstoert",
@@ -1232,7 +1232,7 @@
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 1064,
-  "bytes": 46856
+  "bytes": 46840
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_zerstoert",
@@ -1372,7 +1372,7 @@
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_beschaedigt",
   "dreiecke": 1240,
-  "bytes": 55132
+  "bytes": 55116
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_zerstoert",
@@ -1432,7 +1432,7 @@
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_beschaedigt",
   "dreiecke": 1024,
-  "bytes": 46048
+  "bytes": 46032
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_zerstoert",
@@ -1472,7 +1472,7 @@
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1756,
-  "bytes": 73572
+  "bytes": 73560
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_zerstoert",

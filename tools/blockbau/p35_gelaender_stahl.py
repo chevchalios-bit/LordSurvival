@@ -98,6 +98,7 @@ def baue(v, form, lage, zust, out):
     D = lambda q: np.zeros(3)
     if zust == "beschaedigt":        # angefahren: Feld in Kniehoehe nach hinten gebogen, Handlauf mitgezogen
         cx = rng.uniform(-w / 2 + 0.3, w / 2 - 0.3); amp = rng.uniform(0.09, 0.14) * (1 if rng.random() < 0.5 else -1)
+        if abs(zf) > 0.01: amp = -math.copysign(abs(amp), zf)                      # Einbaulage am Rand: nur zur Zellmitte biegen (Vorabpruefung)
         D = lambda q: np.array([0.0, -0.03 * max(0.0, 1 - abs(q[0] - cx) / 0.45) * (q[1] / HL), amp * max(0.0, 1 - abs(q[0] - cx) / 0.45) ** 1.5 * min(1.0, q[1] / 0.5)])
     cols = []
     if form != "ecke_1x1":

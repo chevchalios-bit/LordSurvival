@@ -39,6 +39,11 @@ def cube(x0, x1, y0, y1, z0, z1, mat):
     bpy.ops.object.transform_apply(scale=True); o.data.materials.append(mat); return o
 if not os.environ.get("NOWALL"): cube(-w/2-2, -w/2, 0, h+1, -0.5, 0.5, wand); cube(w/2, w/2+2, 0, h+1, -0.5, 0.5, wand); cube(-w/2, w/2, h, h+1, -0.5, 0.5, wand)
 else: cube(-w/2-3, -w/2-2.6, 0, h+0.6, -3, 3, wand)
+if os.environ.get("INNEN"):  # dunkler Innenraum hinter der Oeffnung (Garage), damit Durchblicke nicht hell wirken
+    dk = bpy.data.materials.new("innen"); dk.use_nodes = True; dk.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.03, 0.03, 0.03, 1)
+    D = float(os.environ.get("INNEN")) if os.environ.get("INNEN") not in ("1", "") else 5.0
+    cube(-w/2-0.2, w/2+0.2, 0, h+0.2, -D-0.1, -D, dk); cube(-w/2-0.2, w/2+0.2, h, h+0.2, -D, -0.6, dk)
+    cube(-w/2-0.2, w/2+0.2, -0.03, 0.001, -D, -0.6, dk); cube(-w/2-0.2, -w/2-0.1, 0, h, -D, -0.6, dk); cube(w/2+0.1, w/2+0.2, 0, h, -D, -0.6, dk)
 if os.environ.get("GRAS"):   # dunkler Gras-/Erdboden (Vergleich mit Original-Spielbild)
     boden = bpy.data.materials.new("gras"); boden.use_nodes = True; gt = boden.node_tree; gb = gt.nodes["Principled BSDF"]
     nz = gt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 14; nz.inputs["Detail"].default_value = 8
@@ -79,7 +84,7 @@ V = {"streif": ((-w*0.9, -(w*0.6+1.0), 1.3), (-w*0.1, 0, 1.2)),
      "flaschen": ((0.5, -1.25, 0.9), (-0.1, 0, 0.3)),
      "luke": ((1.3, -1.6, 2.3), (0, 0, 0.8)), "luke_nah": ((-0.85, -1.2, 1.0), (0, 0, 0.42)), "luke_seite": ((1.7, 0.5, 0.8), (0, 0, 0.25)),
      "tuer_nah": ((-0.45, -1.05, 0.95), (0.08, 0, 1.12)), "dt_nah": ((0.05, -1.0, 0.95), (0.55, 0, 1.05)), "t32_nah": ((0.5, -1.1, 0.95), (0.85, 0, 0.75)), "t33_nah": ((0.35, -1.15, 1.45), (0.75, 0, 1.4)), "ps_nah": ((0.12, -0.95, 1.15), (0.45, 0, 1.05)), "ps_streif": ((0.2, -1.2, 1.1), (0.7, 0, 0.9)), "ps_schiene": ((0.05, -1.1, 1.25), (0.0, 0, 1.75)), "zaun_nah": ((-0.2, -1.0, 0.75), (0.25, 0, 0.55)),
-     "boden_innen": ((0.75, 1.15, 0.85), (0.0, 0.2, 0.0)), "glas_nah": ((-0.15, -0.75, 1.65), (0.05, 0, 1.6)), "griff": ((0.05, -0.85, 1.2), (0.3, 0, 1.0)), "bt_glas": ((-0.25, -1.5, 1.15), (0.0, 0, 1.05)), "bt_glas_l": ((-0.7, -1.5, 1.15), (-0.45, 0, 1.05)), "boden_vorn": ((-0.7, -1.3, 0.9), (0.0, 0.2, 0.05)), "bt_mitte": ((0.35, -1.2, 1.2), (0.0, 0, 1.0)),
+     "boden_innen": ((0.75, 1.15, 0.85), (0.0, 0.2, 0.0)), "glas_nah": ((-0.15, -0.75, 1.65), (0.05, 0, 1.6)), "griff": ((0.05, -0.85, 1.2), (0.3, 0, 1.0)), "bt_glas": ((-0.25, -1.5, 1.15), (0.0, 0, 1.05)), "bt_glas_l": ((-0.7, -1.5, 1.15), (-0.45, 0, 1.05)), "boden_vorn": ((-0.7, -1.3, 0.9), (0.0, 0.2, 0.05)), "bt_mitte": ((0.35, -1.2, 1.2), (0.0, 0, 1.0)), "gt_nah": ((-1.25, -1.05, 1.25), (0.25, 0, 0.95)), "gt_front": ((0.0, -4.6, 1.2), (0, 0, 1.0)),
      "front": ((0, -(w*1.3+1.6), h*0.5), (0, 0, h*0.5))}
 for vn in views:
     p, t = V[vn]; look(p, t)

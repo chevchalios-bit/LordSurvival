@@ -17,7 +17,7 @@
  {
   "name": "ls_block_gaskaefig_matte_verzinkt_1x2_voll_zerstoert",
   "dreiecke": 7946,
-  "bytes": 385264
+  "bytes": 385268
  },
  {
   "name": "ls_block_gaskaefig_matte_verzinkt_1x2_leer",
@@ -257,7 +257,7 @@
  {
   "name": "ls_block_gaskaefig_matte_anthrazit_1x2_voll_zerstoert",
   "dreiecke": 7896,
-  "bytes": 383064
+  "bytes": 383068
  },
  {
   "name": "ls_block_gaskaefig_matte_anthrazit_1x2_leer",
@@ -377,7 +377,7 @@
  {
   "name": "ls_block_gaskaefig_stab_gelb_1x2_voll_zerstoert",
   "dreiecke": 2542,
-  "bytes": 145896
+  "bytes": 145900
  },
  {
   "name": "ls_block_gaskaefig_stab_gelb_1x2_leer",
@@ -497,7 +497,7 @@
  {
   "name": "ls_block_gaskaefig_stab_rot_1x2_voll_zerstoert",
   "dreiecke": 2526,
-  "bytes": 145156
+  "bytes": 145152
  },
  {
   "name": "ls_block_gaskaefig_stab_rot_1x2_leer",

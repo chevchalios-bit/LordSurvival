@@ -286,7 +286,7 @@ def baue(variante, form, lage, zust, out):
         M.cols[:] = [("box", (-w / 2, w / 2, 0.0, H * 0.95, -0.5, 0.5))]
         extras["zustand_info"] = "eingedrueckt, steht schief, Bleche fehlen"
     gx0, gx1 = GRENZE["x"]
-    M.einpassen((gx0, 0.0, -0.5), (gx1, H + 0.02, 0.5), rand=-0.015)   # aufgebogene Ecken/Schieflage bleiben in der Zelle (Vorabpruefung)
+    M.einpassen((gx0, 0.0, -0.5), (gx1, H + 0.015, 0.5), rand=-0.01)   # aufgebogene Ecken/Schieflage bleiben in der Zelle (Vorabpruefung)
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=extras)
 
 
