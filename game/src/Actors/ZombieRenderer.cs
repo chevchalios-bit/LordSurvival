@@ -58,6 +58,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     private int[] _vn;
     private float[][] _vbox;
     private sbyte[] _clip;
+    /// <summary>Körper je Art (ZombieAussehen.Bodies), Index in _vat.Variants.</summary>
+    private int[][] _bodies;
     private float[] _ct;
     private ulong _lastUs;
     public bool UsesModels => _vat != null;
@@ -69,6 +71,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     {
         GD.Print($"[Zombies] voll bis {FullDistance:0.#} m, Zwischenstufe bis {NearDistance:0.#} m ({(set.Variants.Count > 0 && !ReferenceEquals(set.Variants[0].Lods[2], set.Variants[0].Lods[0]) ? "LOD0b da" : "ohne LOD0b-Modell, voll bis zur Fernstufe")}), Schatten für die nächsten {SchattenN} (LS_ZOMBIE_LOD0, LS_ZOMBIE_LOD1, LS_ZOMBIE_SCHATTEN_N, LS_AUS=zombieschatten)");
         _sim = sim; _vat = set;
+        _bodies = ZombieAussehen.Bodies(set);
         int nv = set.Variants.Count;
         _vmm = new MultiMeshInstance3D[nv, 4];
         _vbuf = new float[nv * 4][]; _vsend = new float[nv * 4][]; _vn = new int[nv * 4]; _vbox = new float[nv * 4][];
@@ -130,7 +133,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         }
         int schattenZahl = 0;
 
-        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint, float gore = 0f, int lean = -1)
+        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint, float gore = 0f, int lean = -1, int species = 0, int variant = 0)
         {
             int slot = v * 4 + l;
             ref float[] tb = ref _vbuf[slot];
@@ -141,7 +144,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = x;
             tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = y;
             tb[o + 8] = basis.X.Z; tb[o + 9] = basis.Y.Z; tb[o + 10] = basis.Z.Z; tb[o + 11] = z;
-            tb[o + 12] = clip; tb[o + 13] = t; tb[o + 14] = tint; tb[o + 15] = gore;   // a = Gore-Zustand (VFX Einhängepunkt 6)
+            // r = Clip + 32 × Variante, b = Art + Tönung (Platzhalter-Aussehen, ZombieAussehen.Pack*), a = Gore-Zustand (VFX Einhängepunkt 6)
+            tb[o + 12] = ZombieAussehen.PackClip(clip, variant); tb[o + 13] = t; tb[o + 14] = ZombieAussehen.PackArt(species, (int)(tint * 255f + 0.5f)); tb[o + 15] = gore;
             _vn[slot] = n + 1;
             var b = _vbox[slot];
             b[0] = MathF.Min(b[0], x); b[1] = MathF.Min(b[1], y); b[2] = MathF.Min(b[2], z);
@@ -154,7 +158,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (_sim.State[i] == ZState.Free || _sim.Off(i)) { _clip[i] = -1; continue; }   // Hordennacht: abgeschaltet (10g)
             _sim.Lerped(i, frac, out float zx, out float zy, out float zz);
             int tint = _sim.Tint[i];
-            var vd = _vat.Variants[tint % nv];
+            int sp = _sim.Species[i], body = ZombieAussehen.BodyOf(_bodies, sp, tint);
+            var vd = _vat.Variants[body];
             bool shuffler = (tint * 7 + 3) % 10 < 3;
             float speed = _sim.Moving[i];
             string name = ZombieAnim.Pick(_sim.State[i] == ZState.Chase, _sim.Sleep[i] != 0, speed, _sim.AttackCd[i], shuffler);
@@ -179,11 +184,11 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (d2 > d2max) continue;
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
             float gz = GoreOf?.Invoke(i) ?? LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f;
-            Put(tint % nv, Stufe(vd, d2), zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i);
+            Put(body, Stufe(vd, d2), zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i, sp, _sim.Variant[i]);
             if (d2 <= schattenD2 && schattenZahl < sN)
             {
                 schattenZahl++;
-                Put(tint % nv, 2, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i);
+                Put(body, 2, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i, sp, _sim.Variant[i]);
             }
         }
         for (int c = 0; c < _sim.CorpseCount; c++)
@@ -193,7 +198,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float dx = k.X - cp.X, dz = k.Z - cp.Z;
             float d2 = dx * dx + dz * dz;
             if (d2 > 200f * 200f) continue;
-            var vd = _vat.Variants[k.Tint % nv];
+            int kb = ZombieAussehen.BodyOf(_bodies, k.Species, k.Tint);
+            var vd = _vat.Variants[kb];
             // Liegepose je Leiche aus Lage und Farbe gewählt (stabil über Bilder), Lord-Fund 6.12.: nicht alle gleich steif
             string fallClip = "umfallen", lieClip = "liegen"; float fallT = vd.FallTime;
             if (vd.Poses.Count > 0)
@@ -203,7 +209,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             }
             bool falling = k.Age < fallT;
             int ci = _vat.ClipOf(vd, falling ? fallClip : lieClip);
-            Put(k.Tint % nv, Stufe(vd, d2), k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - fallT) * 0.5f, ((k.Tint * 37) & 255) / 255f, k.Gore);
+            Put(kb, Stufe(vd, d2), k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - fallT) * 0.5f, ((k.Tint * 37) & 255) / 255f, k.Gore, -1, k.Species, k.Variant);
             CorpsesDrawn++;
         }
         VisibleCount = total; FarCount = far;

@@ -1,0 +1,1081 @@
+{
+ "_info": "Platzhalter-Aussehen je Zombie-Art (Lord 17.12. 14:13 „mach den besten Platzhalter“). Nur Farbe/Muster/Kopf per Shader auf den 8 MakeHuman-Körpern (zombie_vat.gdshader, Teile-Masken aus tools/zombies/aussehen_masken.py). KEIN AAA: Formen (Helm, Hut, Weste, Kleid) fehlen; echte Netze nach docs/ZOMBIE_AUSSEHEN_PLAN.md Phase 1–5. Typen nach 7 Days to Die, nichts übernommen.",
+ "platzhalter": true,
+ "muster": [
+  "uni",
+  "original",
+  "tarn",
+  "karo",
+  "hawaii",
+  "leder",
+  "jeans",
+  "schutz",
+  "zweifarbig",
+  "verkohlt"
+ ],
+ "kopf_arten": [
+  "haar",
+  "kahl",
+  "helm",
+  "muetze",
+  "maske",
+  "kapuze",
+  "hut",
+  "haarfarbe"
+ ],
+ "haut_arten": [
+  "normal",
+  "verbrannt",
+  "mutiert",
+  "frost",
+  "blass"
+ ],
+ "streifen": [
+  "keine",
+  "gelb",
+  "silber"
+ ],
+ "arten": [
+  {
+   "id": "zombieBoe",
+   "koerper": [
+    "zm_mann_schwer",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#b9b29f",
+     "#a8a391",
+     "#9c9583"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#4d4232",
+     "#3e3a30",
+     "#55493a"
+    ]
+   },
+   "kopf": {
+    "art": "kahl",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "aermel_kurz": true,
+   "notiz": "Unterhemd + Arbeitshose, kahl; nackte Arme nur per Farbe (Ärmel bleiben als Form)"
+  },
+  {
+   "id": "ulmZombieFirefighter",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#7d6a42",
+     "#6e5d3a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#7d6a42",
+     "#6e5d3a"
+    ]
+   },
+   "kopf": {
+    "art": "helm",
+    "farben": [
+     "#9c1c12",
+     "#b8901a"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.4,
+   "streifen": "gelb",
+   "handschuhe": true,
+   "notiz": "Schutzjacke/-hose sandfarben mit Reflexstreifen, Helm rot/gelb (Form = Haarkappe)"
+  },
+  {
+   "id": "zombieArlene",
+   "koerper": [
+    "zw_frau_jung",
+    "zw_frau_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#9e5a68",
+     "#6a7a9a",
+     "#b89a62"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#4b5b7a",
+     "#3e4c66"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "aermel_kurz": true,
+   "beine_kurz": 0.42,
+   "notiz": "Trägertop + kurze Jeans"
+  },
+  {
+   "id": "zombieBiker",
+   "koerper": [
+    "zm_mann_schwer",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "leder",
+    "farben": [
+     "#1f1b18",
+     "#2a211b"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#2f3546",
+     "#262b38"
+    ]
+   },
+   "kopf": {
+    "art": "kahl",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.45,
+   "aermel_kurz": true,
+   "notiz": "Lederweste (Arme frei), dunkle Jeans, kahl"
+  },
+  {
+   "id": "zombieBowler",
+   "koerper": [
+    "zm_mann_schwer",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "zweifarbig",
+    "farben": [
+     "#6e1a1a",
+     "#1c2a4e",
+     "#2a4a2a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#222222",
+     "#2c2a28"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "aermel_kurz": true,
+   "notiz": "Bowlinghemd zweifarbig (Mittelbahn hell)"
+  },
+  {
+   "id": "zombieBurnt",
+   "koerper": [
+    "zm_mann_jung",
+    "zw_frau_jung",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "verkohlt",
+    "farben": [
+     "#1a1410"
+    ]
+   },
+   "unten": {
+    "muster": "verkohlt",
+    "farben": [
+     "#1a1410"
+    ]
+   },
+   "kopf": {
+    "art": "kahl",
+    "farben": []
+   },
+   "haut": "verbrannt",
+   "zerfall": 1.0,
+   "notiz": "verkohlt, Glutrisse"
+  },
+  {
+   "id": "zombieBusinessMan",
+   "koerper": [
+    "zm_mann_buero"
+   ],
+   "oben": {
+    "muster": "original",
+    "farben": [
+     "#2b2b31",
+     "#3a3429",
+     "#2b3242"
+    ]
+   },
+   "unten": {
+    "muster": "original",
+    "farben": [
+     "#2b2b31",
+     "#3a3429",
+     "#2b3242"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "Anzug (Bürokörper), Farbton je Figur"
+  },
+  {
+   "id": "zombieChuck",
+   "koerper": [
+    "zm_mann_schwer"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#3a3a30",
+     "#3d342a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#2e2a24",
+     "#3a3328"
+    ]
+   },
+   "kopf": {
+    "art": "kahl",
+    "farben": []
+   },
+   "haut": "blass",
+   "zerfall": 0.9,
+   "oberteil_aus": true,
+   "notiz": "Riese (Größe 1,2 aus den Artdaten), nackter Oberkörper, kahl"
+  },
+  {
+   "id": "zombieDarlene",
+   "koerper": [
+    "zw_frau_alt",
+    "zw_frau_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#6b5a4e",
+     "#5a6670",
+     "#7a5f62"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#3a3a42",
+     "#4a3e36"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "beine_kurz": 0.3,
+   "notiz": "Strickjacke + Rock (Unterschenkel Haut)"
+  },
+  {
+   "id": "zombieDemolition",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "tarn",
+    "farben": [
+     "#3f4429"
+    ]
+   },
+   "unten": {
+    "muster": "tarn",
+    "farben": [
+     "#3f4429"
+    ]
+   },
+   "kopf": {
+    "art": "helm",
+    "farben": [
+     "#33381f"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.35,
+   "brustladung": true,
+   "guertel": true,
+   "notiz": "schwer gepanzert oliv, rot blinkende Brustladung"
+  },
+  {
+   "id": "zombieFatCop",
+   "koerper": [
+    "zm_mann_schwer"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#1d2636",
+     "#232c3c"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#1d2636",
+     "#232c3c"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "guertel": true,
+   "notiz": "Polizeiuniform dunkelblau, Gürtel"
+  },
+  {
+   "id": "zombieFatHawaiian",
+   "koerper": [
+    "zm_mann_schwer",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "hawaii",
+    "farben": [
+     "#2f8586",
+     "#b04a2a",
+     "#3a6a2a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#8d7d58",
+     "#7a6e50"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "aermel_kurz": true,
+   "beine_kurz": 0.4,
+   "notiz": "Hawaiihemd + kurze Hose"
+  },
+  {
+   "id": "zombieFemaleFat",
+   "koerper": [
+    "zw_frau_alt",
+    "zw_frau_mittel"
+   ],
+   "oben": {
+    "muster": "hawaii",
+    "farben": [
+     "#6a4a6a",
+     "#4a5a7a"
+    ]
+   },
+   "unten": {
+    "muster": "hawaii",
+    "farben": [
+     "#6a4a6a",
+     "#4a5a7a"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "kittel_lang": true,
+   "beine_kurz": 0.25,
+   "aermel_kurz": true,
+   "notiz": "geblümtes Kittelkleid (Big Mama)"
+  },
+  {
+   "id": "zombieFrostclaw",
+   "koerper": [
+    "zm_mann_schwer"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#8fa6b4",
+     "#a0b4c0"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#6a7e8c"
+    ]
+   },
+   "kopf": {
+    "art": "kahl",
+    "farben": []
+   },
+   "haut": "frost",
+   "zerfall": 0.9,
+   "oberteil_aus": true,
+   "notiz": "wie Chuck, vereist"
+  },
+  {
+   "id": "zombieInmate",
+   "koerper": [
+    "zm_arbeiter_alt",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#d0601a",
+     "#c45a1c"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#d0601a",
+     "#c45a1c"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "oranger Overall"
+  },
+  {
+   "id": "zombieJanitor",
+   "koerper": [
+    "zm_arbeiter_alt",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#5a6068",
+     "#4e5660"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#5a6068",
+     "#4e5660"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "grauer Overall"
+  },
+  {
+   "id": "zombieJoe",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_mann_jung"
+   ],
+   "oben": {
+    "muster": "jeans",
+    "farben": [
+     "#4b5b7a",
+     "#3e4c66"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#6a6048",
+     "#57503e"
+    ]
+   },
+   "kopf": {
+    "art": "muetze",
+    "farben": [
+     "#8a1e1a",
+     "#1e3a6a",
+     "#2a2a2a"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "Jeansjacke, Stoffhose, Schirmmütze (Form = Haarkappe)"
+  },
+  {
+   "id": "zombieLab",
+   "koerper": [
+    "zm_mann_buero",
+    "zm_mann_jung"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#c6c6be",
+     "#bcbcb4"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#2a2a2a",
+     "#303034"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "kittel_lang": true,
+   "notiz": "weißer Laborkittel bis zum Knie"
+  },
+  {
+   "id": "zombieLumberjack",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_mann_schwer"
+   ],
+   "oben": {
+    "muster": "karo",
+    "farben": [
+     "#8a1a14",
+     "#7a1612"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#3e4c66",
+     "#4b5b7a"
+    ]
+   },
+   "kopf": {
+    "art": "muetze",
+    "farben": [
+     "#5a1a1a",
+     "#3a3a3a"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.45,
+   "notiz": "rotes Flanellhemd kariert, Jeans, Strickmütze"
+  },
+  {
+   "id": "zombieMaleHazmat",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "schutz",
+    "farben": [
+     "#c8a818",
+     "#b8b028"
+    ]
+   },
+   "unten": {
+    "muster": "schutz",
+    "farben": [
+     "#c8a818",
+     "#b8b028"
+    ]
+   },
+   "kopf": {
+    "art": "maske",
+    "farben": [
+     "#c8a818"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.3,
+   "handschuhe": true,
+   "notiz": "gelber Schutzanzug, Atemschutzmaske, Handschuhe"
+  },
+  {
+   "id": "zombieMarlene",
+   "koerper": [
+    "zw_frau_alt",
+    "zw_frau_jung"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#b8a0a0",
+     "#a0a8b8",
+     "#b8b0a0"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#b8a0a0",
+     "#a0a8b8",
+     "#b8b0a0"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "kittel_lang": true,
+   "beine_kurz": 0.22,
+   "notiz": "Nachthemd/Morgenmantel"
+  },
+  {
+   "id": "zombieMoe",
+   "koerper": [
+    "zm_mann_schwer",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "karo",
+    "farben": [
+     "#2e4a3e",
+     "#3a3a5a"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#3e4c66"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "Flanellhemd, Jeans"
+  },
+  {
+   "id": "zombieMutated",
+   "koerper": [
+    "zm_mann_schwer"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#3a3428"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#2e2a22"
+    ]
+   },
+   "kopf": {
+    "art": "kahl",
+    "farben": []
+   },
+   "haut": "mutiert",
+   "zerfall": 1.0,
+   "oberteil_aus": true,
+   "notiz": "mutiert, Geschwüre"
+  },
+  {
+   "id": "zombieNurse",
+   "koerper": [
+    "zw_frau_jung",
+    "zw_frau_mittel",
+    "zw_frau_alt"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#7aa0b0",
+     "#c4c8c4"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#7aa0b0",
+     "#c4c8c4"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "kittel_lang": true,
+   "beine_kurz": 0.28,
+   "notiz": "Schwesternkleid hellblau/weiß"
+  },
+  {
+   "id": "zombiePartyGirl",
+   "koerper": [
+    "zw_frau_jung"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#7a1a3a",
+     "#1a1a1e",
+     "#b89a28"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#7a1a3a",
+     "#1a1a1e",
+     "#b89a28"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "kittel_lang": true,
+   "beine_kurz": 0.4,
+   "aermel_kurz": true,
+   "notiz": "kurzes Kleid"
+  },
+  {
+   "id": "zombiePlagueSpitter",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "karo",
+    "farben": [
+     "#4a4a2a"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#3a4030"
+    ]
+   },
+   "kopf": {
+    "art": "hut",
+    "farben": [
+     "#5a4a30"
+    ]
+   },
+   "haut": "mutiert",
+   "zerfall": 0.85,
+   "notiz": "wie Rancher, krank (ohne Spuckangriff, Lord)"
+  },
+  {
+   "id": "zombieRancher",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "karo",
+    "farben": [
+     "#6a4a2a",
+     "#5a3a28"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#3e4c66"
+    ]
+   },
+   "kopf": {
+    "art": "hut",
+    "farben": [
+     "#7a6040",
+     "#5a4a30"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "Karohemd, Jeans, Hut (Form = Haarkappe, keine Krempe)"
+  },
+  {
+   "id": "zombieScreamer",
+   "koerper": [
+    "zw_frau_jung",
+    "zw_frau_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#c8c4b8"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#c8c4b8"
+    ]
+   },
+   "kopf": {
+    "art": "haarfarbe",
+    "farben": [
+     "#141414"
+    ]
+   },
+   "haut": "blass",
+   "zerfall": 0.5,
+   "kittel_lang": true,
+   "beine_kurz": 0.25,
+   "notiz": "weißes Kleid, schwarze Haare"
+  },
+  {
+   "id": "zombieSkateboarder",
+   "koerper": [
+    "zm_mann_jung",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#2a2a2a",
+     "#8a6a2a",
+     "#3a5a7a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#5a5440",
+     "#4a4a44"
+    ]
+   },
+   "kopf": {
+    "art": "muetze",
+    "farben": [
+     "#1a1a1a",
+     "#5a1a1a"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "aermel_kurz": true,
+   "notiz": "T-Shirt, weite Hose, Beanie"
+  },
+  {
+   "id": "zombieSoldier",
+   "koerper": [
+    "zm_mann_mittel",
+    "zm_mann_jung",
+    "zm_arbeiter_alt"
+   ],
+   "oben": {
+    "muster": "tarn",
+    "farben": [
+     "#4a5030"
+    ]
+   },
+   "unten": {
+    "muster": "tarn",
+    "farben": [
+     "#4a5030"
+    ]
+   },
+   "kopf": {
+    "art": "helm",
+    "farben": [
+     "#3c4228"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "guertel": true,
+   "notiz": "Tarnuniform oliv (Lord: Militär dunkles Oliv), Helm"
+  },
+  {
+   "id": "zombieSteve",
+   "koerper": [
+    "zm_mann_jung",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#3a4a6a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#3a4a6a",
+     "#6a5a3a",
+     "#5a2a2a"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.6,
+   "oberteil_aus": true,
+   "beine_kurz": 0.4,
+   "notiz": "nackter Oberkörper, Shorts"
+  },
+  {
+   "id": "zombieSteveCrawler",
+   "koerper": [
+    "zm_mann_jung",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#3a4a6a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#3a4a6a",
+     "#6a5a3a"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.8,
+   "oberteil_aus": true,
+   "beine_kurz": 0.4,
+   "notiz": "wie Steve; Kriechhaltung/Beinstümpfe fehlen noch"
+  },
+  {
+   "id": "zombieTomClark",
+   "koerper": [
+    "zm_mann_jung",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "karo",
+    "farben": [
+     "#5a6a7a",
+     "#6a5a48"
+    ]
+   },
+   "unten": {
+    "muster": "jeans",
+    "farben": [
+     "#4b5b7a"
+    ]
+   },
+   "kopf": {
+    "art": "haar",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "offenes Hemd, Jeans"
+  },
+  {
+   "id": "zombieUtilityWorker",
+   "koerper": [
+    "zm_arbeiter_alt",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#d86a10",
+     "#b8c820"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#2a3040",
+     "#3a3a38"
+    ]
+   },
+   "kopf": {
+    "art": "helm",
+    "farben": [
+     "#d8b010",
+     "#e8e8e0"
+    ]
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "streifen": "silber",
+   "handschuhe": true,
+   "notiz": "Warnkleidung mit Reflexstreifen, Schutzhelm"
+  },
+  {
+   "id": "zombieYo",
+   "koerper": [
+    "zm_mann_jung",
+    "zm_mann_mittel"
+   ],
+   "oben": {
+    "muster": "uni",
+    "farben": [
+     "#3a3a3a",
+     "#6a2a2a",
+     "#2a3a5a"
+    ]
+   },
+   "unten": {
+    "muster": "uni",
+    "farben": [
+     "#5a5a5a",
+     "#3a3a3a"
+    ]
+   },
+   "kopf": {
+    "art": "kapuze",
+    "farben": []
+   },
+   "haut": "normal",
+   "zerfall": 0.5,
+   "notiz": "Kapuzenpulli, Jogginghose"
+  }
+ ]
+}

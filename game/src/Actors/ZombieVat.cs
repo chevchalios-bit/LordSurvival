@@ -31,17 +31,23 @@ public sealed class ZombieVatSet
         using var doc = JsonDocument.Parse(FileAccess.GetFileAsString(Dir + "/zombies.json"));
         var set = new ZombieVatSet { Fps = doc.RootElement.GetProperty("fps").GetSingle() };
         var shader = withGpu ? GD.Load<Shader>("res://shaders/zombie_vat.gdshader") : null;
+        // Platzhalter-Aussehen je Art (ZombieAussehen): gleiche Felder für alle Materialien
+        var felder = withGpu ? ZombieAussehen.ShaderFelder() : default;
+        static Vector4[] V4(float[] f) { var r = new Vector4[f.Length / 4]; for (int k = 0; k < r.Length; k++) r[k] = new Vector4(f[k * 4], f[k * 4 + 1], f[k * 4 + 2], f[k * 4 + 3]); return r; }
+        var fOben = withGpu ? V4(felder.oben) : null; var fUnten = withGpu ? V4(felder.unten) : null; var fKopf = withGpu ? V4(felder.kopf) : null;
+        var fHaut = withGpu ? V4(felder.haut) : null; var fFlag = withGpu ? V4(felder.flag) : null;
         foreach (var ve in doc.RootElement.GetProperty("variants").EnumerateArray())
         {
             var v = new Variant { Name = ve.GetProperty("name").GetString() };
             // Erwachsenengröße sicherstellen: zu kleine Modelle (gebeugt unter 1,40 m) hochskalieren
             if (ve.TryGetProperty("height", out var he)) { v.Height = he.GetSingle(); v.Norm = MathF.Max(1f, MinHeight / MathF.Max(0.5f, v.Height)); }
-            Texture2D alb = null, nor = null, rou = null;
+            Texture2D alb = null, nor = null, rou = null, teile = null;
             if (withGpu)
             {
                 alb = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_albedo.res"));
                 nor = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_normal.res"));
                 rou = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_rough.res"));
+                if (ResourceLoader.Exists($"{Dir}/{v.Name}_teile.png")) teile = GD.Load<Texture2D>($"{Dir}/{v.Name}_teile.png");
             }
             for (int l = 0; l < 3; l++)
             {
@@ -72,11 +78,19 @@ public sealed class ZombieVatSet
                     m.SetShaderParameter("albedo_tex", alb);
                     m.SetShaderParameter("normal_tex", nor);
                     m.SetShaderParameter("rough_tex", rou);
+                    if (teile != null)
+                    {
+                        m.SetShaderParameter("teile_tex", teile);
+                        m.SetShaderParameter("aussehen_an", true);
+                        m.SetShaderParameter("art_oben", fOben); m.SetShaderParameter("art_unten", fUnten); m.SetShaderParameter("art_kopf", fKopf);
+                        m.SetShaderParameter("art_haut", fHaut); m.SetShaderParameter("art_flag", fFlag);
+                    }
                     lod.Mat = m;
                 }
                 v.Lods[l] = lod;
             }
             for (int k = 0; k < v.Lods[1].Clips.Length; k++) v.ClipIndex[v.Lods[1].Clips[k].Name] = k;
+            if (withGpu) KoerperMasse(v);
             float Sp(string n, float dflt) => v.ClipIndex.TryGetValue(n, out int k) && v.Lods[1].Clips[k].Speed > 0.2f ? v.Lods[1].Clips[k].Speed : dflt;
             v.WalkSpeed = Sp("gehen", 1.2f); v.ShuffleSpeed = Sp("schlurfen", 0.9f); v.RunSpeed = Sp("rennen", 3.5f);
             v.FallTime = v.ClipIndex.TryGetValue("umfallen", out int fi) ? v.Lods[1].Clips[fi].Frames / set.Fps : 1.3f;
@@ -87,6 +101,26 @@ public sealed class ZombieVatSet
             set.Variants.Add(v);
         }
         return set.Variants.Count > 0 ? set : null;
+    }
+
+    /// <summary>Maße der Ruhehaltung fürs Platzhalter-Aussehen (Höhe, Gesichtsvorderkante, Brustvorderkante), an alle Materialien des Körpers.</summary>
+    private static void KoerperMasse(Variant v)
+    {
+        var a = v.Lods[0].Mesh.SurfaceGetArrays(0);
+        var p = a[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+        float h = 0.1f; foreach (var q in p) h = MathF.Max(h, q.Y);
+        float gz = -1f, bz = -1f;
+        foreach (var q in p)
+        {
+            if (q.Y > 0.86f * h) gz = MathF.Max(gz, q.Z);
+            if (q.Y > 0.64f * h && q.Y < 0.78f * h && MathF.Abs(q.X) < 0.1f) bz = MathF.Max(bz, q.Z);
+        }
+        foreach (var l in v.Lods)
+        {
+            l.Mat.SetShaderParameter("koerper_h", h);
+            l.Mat.SetShaderParameter("gesicht_z", gz);
+            l.Mat.SetShaderParameter("brust_z", bz);
+        }
     }
 
     public int ClipOf(Variant v, string name) => v.ClipIndex.TryGetValue(name, out int k) ? k : 0;

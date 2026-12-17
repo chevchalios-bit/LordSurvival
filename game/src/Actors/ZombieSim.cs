@@ -171,7 +171,7 @@ public sealed partial class ZombieSim
     }
 
     /// <summary>Gefallene Figur: liegt nach dem Tod noch eine Weile (Darstellung), Umfallen in den ersten 0,9 s.</summary>
-    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; /// <summary>Platz im Körperpool + 1 (Physics.CorpsePhysics); 0 = liegt fest (auch bei geladenen Leichen).</summary>
+    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint, Species, Variant; /* Art/Variante fürs Aussehen der Leiche */ /// <summary>Platz im Körperpool + 1 (Physics.CorpsePhysics); 0 = liegt fest (auch bei geladenen Leichen).</summary>
         public short Body; }
     public const int CorpseCap = 256;
     public const float CorpseLife = 150f;
@@ -196,7 +196,7 @@ public sealed partial class ZombieSim
         if (State[i] == ZState.Free) return;
         ref var old = ref Corpses[_corpseNext];
         if (CorpseCount == CorpseCap && old.Body > 0) CorpseBodies?.Free(old.Body - 1, _corpseNext);   // Ring überschreibt eine Leiche mit Körper
-        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0, Gore = LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f };   // Leiche behält Blut und Wunden
+        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Species = Species[i], Variant = Variant[i], Age = 0, Gore = LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f };   // Leiche behält Blut und Wunden
         if (CorpseBodies != null) Corpses[_corpseNext].Body = (short)(CorpseBodies.Take(_corpseNext, X[i], Y[i], Z[i], Heading[i], KickOf(i)) + 1);
         _corpseNext = (_corpseNext + 1) % CorpseCap; CorpseCount = Math.Min(CorpseCount + 1, CorpseCap);
         OnDied?.Invoke(i);
