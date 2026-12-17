@@ -14138,6 +14138,36 @@
     "beute": "werkstatt_oel",
     "offen": true
    }
+  },
+  "ls_block_hallenleuchte_emaille_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_emaille_1x1.glb",
+   "masse_m": [
+    0.55,
+    1.355,
+    0.55
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "ersetzt_bestand": true,
+   "braucht_strom": true,
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in",
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 9,
+    "hoehe_rel": 0.1
+   }
   }
  }
 }
