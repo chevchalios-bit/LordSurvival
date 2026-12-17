@@ -253,3 +253,14 @@ Das Spiel waehlt keine Varianten selbst (jede `_vN` ist eine eigene ID, die gese
 
 - `vorab_pruefung.py` auf die 11 Dateien: 0 Fehler, 26 Hinweise wie vorher. (Der ganze Ordner `game/assets/neue_bloecke` meldet Fehler aus anderen, hier nicht angefassten Familien.) Frontflaeche ohne umgeklappte Dreiecke (Pruefung im Generator).
 - Offen: Umrisse wirken jetzt teils etwas rundlicher als vorher (weniger koernig). Nichts in Godot geprueft, `spalt_`/`uv_pruefung.py` nicht gelaufen.
+
+## Fehlerbehebung: helle Linie in 1 m Hoehe auf Beton/Stahlbeton (17.12., Master v19 Kap. 04d/13d)
+
+**Ursache (an den GLB-Daten nachgemessen):** die p49-Arbeitsfugen-Fase an der Oberkante aller Sockel (y 0,990 bis 1,000, z 0,491 bis 0,500, Normale (0 / 0,64 / 0,77)). Sie steht nach oben, faengt mehr Himmels- und Sonnenlicht als die Wand, und weil an.y >= 0,5 ist, ueberspringen beide Shader dort auch Verwitterung und Flecken. Vor p49 (b0a4575e2) gab es die Flaeche nicht. Die Schaltafel-Fuge bei 1,25 m ist die dunkle Linie darueber, nicht die helle.
+
+**Aenderung:** Fase in `p49_beton_geometrie.py` entfernt, Generator bricht jetzt ab, wenn ein Sockel oben wieder eine nach oben geneigte Flaeche hat. 7 Sockel-GLBs neu (3 Beton, 4 Stahlbeton); die 4 anderen p49-Dateien bleiben byte-gleich. Dreiecke Sockel: Beton 989/1345/3210 -> 923/1256/3172, Stahlbeton 1229/1171/1212/1180 -> 1161/1103/1144/1112. `vorab_pruefung.py`: keine Meldung zu diesen Dateien.
+
+**Pruefpunkte Tageslauf (nach `--import`):**
+1. Beton und Stahlbeton, 1,4 m und 5 m: in 1 m Hoehe keine helle Linie, auch beim Bruch (beschaedigt).
+2. Dunkle Tafelfuge bei 1,25 m bleibt; kein Spalt oder Absatz zwischen Sockel- und Vollblock.
+3. Nebenbefund, nicht geaendert: `beton_sicht.gdshader` setzt BINORMAL nach unten. Sitzt damit das Scan-Relief und die 5-mm-Fase an der Fuge richtig herum (Licht von oben: Unterkante der Fuge hell)?

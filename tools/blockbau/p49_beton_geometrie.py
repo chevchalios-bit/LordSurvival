@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P49 Geometrie aus dem Muster p48 in die vorhandenen Beton-/Stahlbeton-Wandsets (Master v19 Kap. 04d/13d).
 Gleiche IDs, Dateien, Masse, Kollision und Materialnamen (die Welt-Shader haengen an den Namen). Ersetzt wird nur die Frontschicht:
-Hoehenfeld mit Arbeitsfugen-Fase (Sockel oben), Kantenabplatzern (Sockel unten), flachen Poren (verwittert) und Ausbruechen (beschaedigt).
+Hoehenfeld mit Kantenabplatzern (Sockel unten), flachen Poren (verwittert) und Ausbruechen (beschaedigt).
 Die Ausbruchraender sind nicht an das Raster gebunden: Rasterpunkte werden auf die Randlinie gezogen (keine Treppenstufen, keine zusaetzlichen Punkte).
 Ankertrichter fehlen absichtlich: die Anker zeichnet der Shader in Weltkoordinaten, Trichter im Block laegen daneben.
 Bruchmaterial = vorhandener CC0-Scan concrete_wall_007 (Verweis, keine neue Datei).
@@ -116,9 +116,8 @@ def felder(art, form, zust, var):
         for i, (cx, cy, rx, ry) in enumerate(kanten):
             d, m = M.abplatzer(cx, cy, rx * (1.0 + 0.5 * (not heil)), ry * (1.0 + 0.5 * (not heil)), 0.016 if heil else 0.026, "k%d" % i, *k)
             D = np.maximum(D, d); B = np.maximum(B, m)
-        fase = 0.009 * np.clip(1 - (1 - Y) / 0.010, 0, 1)                # Arbeitsfuge: Fase an der Oberkante
-        D = np.maximum(np.where((Y < 0.25) & (D <= 0.0005), -0.002, D), fase)          # 2-mm-Vorsprung der Sockelzone wie bisher
-        D0 = np.maximum(np.where(Y < 0.25, -0.002, D0), fase)
+        D = np.where((Y < 0.25) & (D <= 0.0005), -0.002, D)          # 2-mm-Vorsprung der Sockelzone wie bisher; oben buendig, keine Fase
+        D0 = np.where(Y < 0.25, -0.002, D0)
     return D, B, liste, D0
 
 
@@ -338,6 +337,9 @@ def baue(art, form, zust, var, aus):
     lo = np.min([p["att"]["POSITION"].min(0) for p in netze[vis]], 0); hi = np.max([p["att"]["POSITION"].max(0) for p in netze[vis]], 0)
     assert np.abs(lo - lo0).max() < 0.0025 and np.abs(hi - hi0).max() < 0.0025, (name, lo0, hi0, lo, hi)
     nachher = sum(len(p["idx"]) // 3 for p in netze[vis]); assert nachher <= 8000, (name, nachher)
+    for p in netze[vis] if form == "sockel" else []:        # keine nach oben geneigte Flaeche an der Oberkante: sie faengt das Himmelslicht (helle Linie ueber die Wand)
+        T = ecken_von(p).astype(float); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+        assert not ((T[..., 1].min(1) > 0.98) & (n[:, 1] > 0.3) & (n[:, 2] > 0.3)).any(), (name, "Fase an der Oberkante")
     j.setdefault("extras", {})["ls_geo_muster"] = 1
     schreibe(os.path.join(aus, name + ".glb"), j, netze)
     print(name, vorher, "->", nachher, "Dreiecke", flush=True)
