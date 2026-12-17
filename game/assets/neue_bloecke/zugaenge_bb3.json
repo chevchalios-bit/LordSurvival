@@ -13555,9 +13555,9 @@
   "ls_block_wuchtmaschine_rot_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_beschaedigt.glb",
    "masse_m": [
-    0.918,
-    1.34,
-    0.977
+    0.919,
+    1.273,
+    0.915
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13603,9 +13603,9 @@
   "ls_block_wuchtmaschine_rot_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_zerstoert.glb",
    "masse_m": [
-    0.959,
+    0.999,
     1.157,
-    0.853
+    0.849
    ],
    "zustand": "zerstoert",
    "funktion": "station",
