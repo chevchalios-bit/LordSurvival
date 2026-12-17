@@ -13,7 +13,7 @@ from p46_stahltuer_alt import merge
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p47"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
 ID = "ls_block_bunker_luke_stahl_1x1"
-SOCKEL = {"vorn": 0.80, "mitte": 0.32, "hinten": -0.14}       # Oberkante Betonsockel (hinten: Ring sitzt im Boden)
+SOCKEL = {"vorn": 0.80, "mitte": 0.32, "hinten": -0.045}      # Oberkante Betonsockel (hinten: Ring sitzt im Boden; Unterkante >= -0,07 = Ursprungstest BB1 17.12.)
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 RR, RL, RI = 0.47, 0.38, 0.30  # Flanschradius aussen (alt: fast zellbreit), Deckeltrommel, Ring innen (= halbe Schachtweite)
 ZH = -0.41                   # Scharnierachse (Hinterkante)

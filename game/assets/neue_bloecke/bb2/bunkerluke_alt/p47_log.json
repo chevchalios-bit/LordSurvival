@@ -2,66 +2,66 @@
  {
   "name": "ls_block_bunker_luke_stahl_1x1_vorn",
   "dreiecke": 1544,
-  "bytes": 4654404
+  "bytes": 261872
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_vorn_verwittert",
   "dreiecke": 1544,
-  "bytes": 4485104
+  "bytes": 270492
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_vorn_beschaedigt",
   "dreiecke": 1544,
-  "bytes": 4540200
+  "bytes": 274408
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_vorn_zerstoert",
   "dreiecke": 5576,
-  "bytes": 4528740
+  "bytes": 278164
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_mitte",
   "dreiecke": 1544,
-  "bytes": 3312980
+  "bytes": 260236
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_mitte_verwittert",
   "dreiecke": 1544,
-  "bytes": 3299480
+  "bytes": 273888
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_mitte_beschaedigt",
   "dreiecke": 1544,
-  "bytes": 3289388
+  "bytes": 274428
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_mitte_zerstoert",
   "dreiecke": 5540,
-  "bytes": 3297336
+  "bytes": 275636
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_hinten",
   "dreiecke": 1508,
-  "bytes": 735648
+  "bytes": 248824
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_hinten_verwittert",
   "dreiecke": 1508,
-  "bytes": 729240
+  "bytes": 259084
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_hinten_beschaedigt",
   "dreiecke": 1508,
-  "bytes": 736436
+  "bytes": 261316
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1_hinten_zerstoert",
   "dreiecke": 5492,
-  "bytes": 741728
+  "bytes": 262060
  },
  {
   "name": "ls_block_bunker_luke_stahl_1x1",
   "dreiecke": 1544,
-  "bytes": 3312952
+  "bytes": 260204
  }
 ]

@@ -359,7 +359,7 @@ def baue_flasche(farbe, k, zust, out):
     if lieg:     # liegend mittig ausrichten
         P_ = np.array([p for d in M.prims.values() for p in d["P"]]); mk = ({}, 0); M.xform(mk, None, (-(P_[:, 0].max() + P_[:, 0].min()) / 2, 0.0, 0.0))
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(funktion="requisit", block_masse=[0.6, 0.3, 0.3] if lieg else [0.3, 0.59, 0.3], variante=farbe,
-                     zustand=zust, container=False, **({"zustand_info": info} if info else {}),
+                     zustand=zust, **({"zustand_info": info} if info else {}),
                      hinweis="beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand"))
 
 

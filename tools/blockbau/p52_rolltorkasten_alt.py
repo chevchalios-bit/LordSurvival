@@ -14,7 +14,7 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 BREITEN = [3, 4, 5, 7]
 LAGEN = ["mitte", "vorn", "hinten"]
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
-T = 0.375; Y0, Y1 = 0.40, 1.02
+T = 0.375; Y0, Y1 = 0.0, 0.62   # direkt auf der Torkante (BB1 17.12.: alt Unterkante 0,40 liess 0,40 m Luecke zum Rolltor)
 ZC = {"mitte": 0.0275, "vorn": 0.5 - 0.005 - T / 2, "hinten": -0.5 + 0.005 + T / 2}   # mitte wie alt (z -0,16..0,215)
 
 
