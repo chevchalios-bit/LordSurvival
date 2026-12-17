@@ -153,7 +153,11 @@ Kein Spinnenzombie (Lord). Varianten Feral, Radiated, Charged und Infernal laufe
   - Kein Abschnitt fabrikneu.
 - Leistung im QS_CHECK vorher und nachher (Release-Build, L1/L6).
 
-## 9. Offene Fragen an Lord
+## 9. Entscheidungen Lord (17.12. 15:36 Berlin: „alle 3“)
+
+Alle drei Fragen mit Ja beantwortet: MetaHuman-Grundkörper (einmal UE 5.8 auf Lords PC zum Start), 7-Days-Spielbild je Art als interne Vergleichsreferenz auf der Tafel (nur anschauen, nichts übernehmen), Firefighter (Undead Legacy) bleibt.
+
+Ursprüngliche Fragen
 
 1. Grundkörper aus **MetaHuman** (Empfehlung, braucht beim Start einmal UE 5.8 auf deinem PC) oder lieber Fertigzombies von Fab/Sketchfab?
 2. Darf je Art ein 7-Days-Spielbild als interne Vergleichsreferenz auf der Tafel stehen? Es wird nur angeschaut, nichts übernommen.
