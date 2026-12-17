@@ -1,0 +1,2402 @@
+[
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte",
+  "dreiecke": 288,
+  "bytes": 25552
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_verwittert",
+  "dreiecke": 288,
+  "bytes": 25620
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_beschaedigt",
+  "dreiecke": 300,
+  "bytes": 26388
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_zerstoert",
+  "dreiecke": 276,
+  "bytes": 24504
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn",
+  "dreiecke": 288,
+  "bytes": 25540
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_verwittert",
+  "dreiecke": 288,
+  "bytes": 25608
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_beschaedigt",
+  "dreiecke": 348,
+  "bytes": 29736
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_zerstoert",
+  "dreiecke": 318,
+  "bytes": 27756
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten",
+  "dreiecke": 288,
+  "bytes": 25560
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_verwittert",
+  "dreiecke": 288,
+  "bytes": 25628
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_beschaedigt",
+  "dreiecke": 234,
+  "bytes": 21712
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_zerstoert",
+  "dreiecke": 378,
+  "bytes": 31840
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_mitte",
+  "dreiecke": 326,
+  "bytes": 28392
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_mitte_verwittert",
+  "dreiecke": 326,
+  "bytes": 28460
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_mitte_beschaedigt",
+  "dreiecke": 398,
+  "bytes": 33300
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_mitte_zerstoert",
+  "dreiecke": 302,
+  "bytes": 26632
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_vorn",
+  "dreiecke": 326,
+  "bytes": 28380
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_verwittert",
+  "dreiecke": 326,
+  "bytes": 28448
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 34612
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_zerstoert",
+  "dreiecke": 386,
+  "bytes": 32628
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_hinten",
+  "dreiecke": 326,
+  "bytes": 28400
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_hinten_verwittert",
+  "dreiecke": 326,
+  "bytes": 28468
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_hinten_beschaedigt",
+  "dreiecke": 308,
+  "bytes": 27200
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x1_hinten_zerstoert",
+  "dreiecke": 356,
+  "bytes": 30608
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte",
+  "dreiecke": 358,
+  "bytes": 31132
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_verwittert",
+  "dreiecke": 358,
+  "bytes": 31200
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_beschaedigt",
+  "dreiecke": 388,
+  "bytes": 33292
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_zerstoert",
+  "dreiecke": 400,
+  "bytes": 34076
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn",
+  "dreiecke": 502,
+  "bytes": 41712
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_verwittert",
+  "dreiecke": 502,
+  "bytes": 41784
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_beschaedigt",
+  "dreiecke": 466,
+  "bytes": 39192
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_zerstoert",
+  "dreiecke": 598,
+  "bytes": 48116
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten",
+  "dreiecke": 98,
+  "bytes": 11520
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_verwittert",
+  "dreiecke": 98,
+  "bytes": 11588
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_beschaedigt",
+  "dreiecke": 98,
+  "bytes": 11644
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_zerstoert",
+  "dreiecke": 80,
+  "bytes": 10384
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte",
+  "dreiecke": 332,
+  "bytes": 28888
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_verwittert",
+  "dreiecke": 332,
+  "bytes": 28956
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_beschaedigt",
+  "dreiecke": 314,
+  "bytes": 27688
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_zerstoert",
+  "dreiecke": 404,
+  "bytes": 33848
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn",
+  "dreiecke": 332,
+  "bytes": 28876
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_verwittert",
+  "dreiecke": 332,
+  "bytes": 28944
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_beschaedigt",
+  "dreiecke": 314,
+  "bytes": 27676
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_zerstoert",
+  "dreiecke": 374,
+  "bytes": 31800
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten",
+  "dreiecke": 332,
+  "bytes": 28896
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_verwittert",
+  "dreiecke": 332,
+  "bytes": 28964
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_beschaedigt",
+  "dreiecke": 344,
+  "bytes": 29732
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_zerstoert",
+  "dreiecke": 512,
+  "bytes": 41292
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte",
+  "dreiecke": 370,
+  "bytes": 31728
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_verwittert",
+  "dreiecke": 370,
+  "bytes": 31796
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_beschaedigt",
+  "dreiecke": 400,
+  "bytes": 33888
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_zerstoert",
+  "dreiecke": 334,
+  "bytes": 29252
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn",
+  "dreiecke": 370,
+  "bytes": 31716
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_verwittert",
+  "dreiecke": 370,
+  "bytes": 31784
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_beschaedigt",
+  "dreiecke": 400,
+  "bytes": 33876
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_zerstoert",
+  "dreiecke": 394,
+  "bytes": 33316
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten",
+  "dreiecke": 370,
+  "bytes": 31736
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_verwittert",
+  "dreiecke": 370,
+  "bytes": 31804
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_beschaedigt",
+  "dreiecke": 460,
+  "bytes": 37968
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_zerstoert",
+  "dreiecke": 430,
+  "bytes": 35980
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte",
+  "dreiecke": 446,
+  "bytes": 37804
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_verwittert",
+  "dreiecke": 446,
+  "bytes": 37876
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_beschaedigt",
+  "dreiecke": 506,
+  "bytes": 42004
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_zerstoert",
+  "dreiecke": 518,
+  "bytes": 42784
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn",
+  "dreiecke": 590,
+  "bytes": 48388
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_verwittert",
+  "dreiecke": 590,
+  "bytes": 48456
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_beschaedigt",
+  "dreiecke": 602,
+  "bytes": 49224
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_zerstoert",
+  "dreiecke": 680,
+  "bytes": 54708
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten",
+  "dreiecke": 110,
+  "bytes": 12364
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_verwittert",
+  "dreiecke": 110,
+  "bytes": 12432
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_beschaedigt",
+  "dreiecke": 92,
+  "bytes": 11156
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_zerstoert",
+  "dreiecke": 110,
+  "bytes": 12552
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_mitte",
+  "dreiecke": 112,
+  "bytes": 46424
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46500
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_mitte_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44860
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_vorn",
+  "dreiecke": 112,
+  "bytes": 46416
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 46488
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44844
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_hinten",
+  "dreiecke": 112,
+  "bytes": 46432
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 46508
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46512
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x1_hinten_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44864
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte",
+  "dreiecke": 112,
+  "bytes": 46424
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46500
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44856
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn",
+  "dreiecke": 112,
+  "bytes": 46416
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 46488
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44840
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten",
+  "dreiecke": 112,
+  "bytes": 46432
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 46508
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46512
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44856
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte",
+  "dreiecke": 288,
+  "bytes": 24308
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_verwittert",
+  "dreiecke": 288,
+  "bytes": 24372
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_beschaedigt",
+  "dreiecke": 300,
+  "bytes": 25140
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_zerstoert",
+  "dreiecke": 318,
+  "bytes": 26516
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn",
+  "dreiecke": 288,
+  "bytes": 24296
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_verwittert",
+  "dreiecke": 288,
+  "bytes": 24364
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_beschaedigt",
+  "dreiecke": 270,
+  "bytes": 23092
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_zerstoert",
+  "dreiecke": 468,
+  "bytes": 36692
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten",
+  "dreiecke": 288,
+  "bytes": 24312
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_verwittert",
+  "dreiecke": 288,
+  "bytes": 24380
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_beschaedigt",
+  "dreiecke": 282,
+  "bytes": 23820
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_zerstoert",
+  "dreiecke": 342,
+  "bytes": 27948
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte",
+  "dreiecke": 326,
+  "bytes": 27148
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_verwittert",
+  "dreiecke": 326,
+  "bytes": 27212
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_beschaedigt",
+  "dreiecke": 308,
+  "bytes": 25944
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_zerstoert",
+  "dreiecke": 416,
+  "bytes": 33432
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn",
+  "dreiecke": 326,
+  "bytes": 27136
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_verwittert",
+  "dreiecke": 326,
+  "bytes": 27204
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_beschaedigt",
+  "dreiecke": 356,
+  "bytes": 29296
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_zerstoert",
+  "dreiecke": 368,
+  "bytes": 30064
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten",
+  "dreiecke": 326,
+  "bytes": 27152
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_verwittert",
+  "dreiecke": 326,
+  "bytes": 27220
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_beschaedigt",
+  "dreiecke": 326,
+  "bytes": 27272
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_zerstoert",
+  "dreiecke": 368,
+  "bytes": 30076
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte",
+  "dreiecke": 358,
+  "bytes": 29888
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_verwittert",
+  "dreiecke": 358,
+  "bytes": 29952
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_beschaedigt",
+  "dreiecke": 358,
+  "bytes": 30004
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_zerstoert",
+  "dreiecke": 382,
+  "bytes": 31504
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn",
+  "dreiecke": 502,
+  "bytes": 40480
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_verwittert",
+  "dreiecke": 502,
+  "bytes": 40544
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_beschaedigt",
+  "dreiecke": 532,
+  "bytes": 42632
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_zerstoert",
+  "dreiecke": 694,
+  "bytes": 53596
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten",
+  "dreiecke": 98,
+  "bytes": 10280
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_verwittert",
+  "dreiecke": 98,
+  "bytes": 10344
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_beschaedigt",
+  "dreiecke": 98,
+  "bytes": 10400
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_zerstoert",
+  "dreiecke": 80,
+  "bytes": 9144
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte",
+  "dreiecke": 332,
+  "bytes": 27640
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_verwittert",
+  "dreiecke": 332,
+  "bytes": 27708
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_beschaedigt",
+  "dreiecke": 362,
+  "bytes": 29800
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_zerstoert",
+  "dreiecke": 260,
+  "bytes": 22520
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn",
+  "dreiecke": 332,
+  "bytes": 27632
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_verwittert",
+  "dreiecke": 332,
+  "bytes": 27696
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_beschaedigt",
+  "dreiecke": 332,
+  "bytes": 27752
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_zerstoert",
+  "dreiecke": 326,
+  "bytes": 27196
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten",
+  "dreiecke": 332,
+  "bytes": 27648
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_verwittert",
+  "dreiecke": 332,
+  "bytes": 27712
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_beschaedigt",
+  "dreiecke": 332,
+  "bytes": 27768
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_zerstoert",
+  "dreiecke": 434,
+  "bytes": 34648
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte",
+  "dreiecke": 370,
+  "bytes": 30484
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_verwittert",
+  "dreiecke": 370,
+  "bytes": 30548
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_beschaedigt",
+  "dreiecke": 352,
+  "bytes": 29280
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_zerstoert",
+  "dreiecke": 424,
+  "bytes": 34120
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn",
+  "dreiecke": 370,
+  "bytes": 30472
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_verwittert",
+  "dreiecke": 370,
+  "bytes": 30540
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_beschaedigt",
+  "dreiecke": 370,
+  "bytes": 30592
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_zerstoert",
+  "dreiecke": 382,
+  "bytes": 31360
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten",
+  "dreiecke": 370,
+  "bytes": 30488
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_verwittert",
+  "dreiecke": 370,
+  "bytes": 30556
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_beschaedigt",
+  "dreiecke": 352,
+  "bytes": 29284
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_zerstoert",
+  "dreiecke": 382,
+  "bytes": 31376
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte",
+  "dreiecke": 446,
+  "bytes": 36560
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_verwittert",
+  "dreiecke": 446,
+  "bytes": 36624
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_beschaedigt",
+  "dreiecke": 566,
+  "bytes": 44828
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_zerstoert",
+  "dreiecke": 488,
+  "bytes": 39500
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn",
+  "dreiecke": 590,
+  "bytes": 47152
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_verwittert",
+  "dreiecke": 590,
+  "bytes": 47216
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_beschaedigt",
+  "dreiecke": 584,
+  "bytes": 46656
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_zerstoert",
+  "dreiecke": 638,
+  "bytes": 50188
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten",
+  "dreiecke": 110,
+  "bytes": 11120
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_verwittert",
+  "dreiecke": 110,
+  "bytes": 11184
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_beschaedigt",
+  "dreiecke": 110,
+  "bytes": 11236
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_zerstoert",
+  "dreiecke": 110,
+  "bytes": 11288
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte",
+  "dreiecke": 112,
+  "bytes": 45920
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 45988
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 45992
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_zerstoert",
+  "dreiecke": 614,
+  "bytes": 43596
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn",
+  "dreiecke": 112,
+  "bytes": 45912
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 45980
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 45988
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_zerstoert",
+  "dreiecke": 614,
+  "bytes": 43588
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten",
+  "dreiecke": 112,
+  "bytes": 45928
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 46000
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46004
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_zerstoert",
+  "dreiecke": 614,
+  "bytes": 43608
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte",
+  "dreiecke": 112,
+  "bytes": 45920
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 45988
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 45992
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_zerstoert",
+  "dreiecke": 614,
+  "bytes": 43596
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn",
+  "dreiecke": 112,
+  "bytes": 45912
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 45980
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 45988
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_zerstoert",
+  "dreiecke": 614,
+  "bytes": 43592
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten",
+  "dreiecke": 112,
+  "bytes": 45928
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 46000
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46004
+ },
+ {
+  "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_zerstoert",
+  "dreiecke": 614,
+  "bytes": 43608
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte",
+  "dreiecke": 336,
+  "bytes": 28400
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_verwittert",
+  "dreiecke": 336,
+  "bytes": 28468
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_beschaedigt",
+  "dreiecke": 336,
+  "bytes": 28524
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_zerstoert",
+  "dreiecke": 288,
+  "bytes": 25216
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn",
+  "dreiecke": 336,
+  "bytes": 28388
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_verwittert",
+  "dreiecke": 336,
+  "bytes": 28456
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_beschaedigt",
+  "dreiecke": 288,
+  "bytes": 25152
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_zerstoert",
+  "dreiecke": 300,
+  "bytes": 26044
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten",
+  "dreiecke": 336,
+  "bytes": 28408
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_verwittert",
+  "dreiecke": 336,
+  "bytes": 28476
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_beschaedigt",
+  "dreiecke": 324,
+  "bytes": 27692
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_zerstoert",
+  "dreiecke": 300,
+  "bytes": 26064
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte",
+  "dreiecke": 368,
+  "bytes": 30884
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_verwittert",
+  "dreiecke": 368,
+  "bytes": 30952
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_beschaedigt",
+  "dreiecke": 356,
+  "bytes": 30168
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_zerstoert",
+  "dreiecke": 332,
+  "bytes": 28540
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn",
+  "dreiecke": 368,
+  "bytes": 30872
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_verwittert",
+  "dreiecke": 368,
+  "bytes": 30940
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_beschaedigt",
+  "dreiecke": 368,
+  "bytes": 30996
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_zerstoert",
+  "dreiecke": 308,
+  "bytes": 26852
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten",
+  "dreiecke": 368,
+  "bytes": 30888
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_verwittert",
+  "dreiecke": 368,
+  "bytes": 30960
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_beschaedigt",
+  "dreiecke": 368,
+  "bytes": 31016
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_zerstoert",
+  "dreiecke": 332,
+  "bytes": 28544
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte",
+  "dreiecke": 496,
+  "bytes": 40344
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_verwittert",
+  "dreiecke": 496,
+  "bytes": 40416
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_beschaedigt",
+  "dreiecke": 472,
+  "bytes": 38788
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_zerstoert",
+  "dreiecke": 460,
+  "bytes": 38020
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn",
+  "dreiecke": 592,
+  "bytes": 47056
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_verwittert",
+  "dreiecke": 592,
+  "bytes": 47124
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_beschaedigt",
+  "dreiecke": 532,
+  "bytes": 42976
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_zerstoert",
+  "dreiecke": 544,
+  "bytes": 43908
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten",
+  "dreiecke": 176,
+  "bytes": 16924
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_verwittert",
+  "dreiecke": 176,
+  "bytes": 16992
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_beschaedigt",
+  "dreiecke": 176,
+  "bytes": 17048
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_zerstoert",
+  "dreiecke": 152,
+  "bytes": 15440
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte",
+  "dreiecke": 476,
+  "bytes": 38456
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_verwittert",
+  "dreiecke": 476,
+  "bytes": 38528
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_beschaedigt",
+  "dreiecke": 476,
+  "bytes": 38584
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_zerstoert",
+  "dreiecke": 392,
+  "bytes": 32772
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn",
+  "dreiecke": 476,
+  "bytes": 38448
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_verwittert",
+  "dreiecke": 476,
+  "bytes": 38516
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_beschaedigt",
+  "dreiecke": 452,
+  "bytes": 36888
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_zerstoert",
+  "dreiecke": 380,
+  "bytes": 31904
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten",
+  "dreiecke": 476,
+  "bytes": 38464
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_verwittert",
+  "dreiecke": 476,
+  "bytes": 38532
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_beschaedigt",
+  "dreiecke": 440,
+  "bytes": 36068
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_zerstoert",
+  "dreiecke": 440,
+  "bytes": 36120
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte",
+  "dreiecke": 508,
+  "bytes": 40940
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_verwittert",
+  "dreiecke": 508,
+  "bytes": 41008
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_beschaedigt",
+  "dreiecke": 508,
+  "bytes": 41064
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_zerstoert",
+  "dreiecke": 460,
+  "bytes": 37752
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn",
+  "dreiecke": 508,
+  "bytes": 40928
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_verwittert",
+  "dreiecke": 508,
+  "bytes": 40996
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_beschaedigt",
+  "dreiecke": 508,
+  "bytes": 41052
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_zerstoert",
+  "dreiecke": 412,
+  "bytes": 34384
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten",
+  "dreiecke": 508,
+  "bytes": 40944
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_verwittert",
+  "dreiecke": 508,
+  "bytes": 41016
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_beschaedigt",
+  "dreiecke": 496,
+  "bytes": 40232
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_zerstoert",
+  "dreiecke": 448,
+  "bytes": 36920
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte",
+  "dreiecke": 776,
+  "bytes": 60460
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_verwittert",
+  "dreiecke": 776,
+  "bytes": 60528
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_beschaedigt",
+  "dreiecke": 728,
+  "bytes": 57224
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_zerstoert",
+  "dreiecke": 728,
+  "bytes": 57292
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn",
+  "dreiecke": 872,
+  "bytes": 67168
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_verwittert",
+  "dreiecke": 872,
+  "bytes": 67236
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_beschaedigt",
+  "dreiecke": 848,
+  "bytes": 65612
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_zerstoert",
+  "dreiecke": 776,
+  "bytes": 60640
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten",
+  "dreiecke": 92,
+  "bytes": 11032
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_verwittert",
+  "dreiecke": 92,
+  "bytes": 11104
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_beschaedigt",
+  "dreiecke": 92,
+  "bytes": 11156
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_zerstoert",
+  "dreiecke": 92,
+  "bytes": 11224
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte",
+  "dreiecke": 112,
+  "bytes": 46424
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46500
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44856
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn",
+  "dreiecke": 112,
+  "bytes": 46416
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 46488
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44844
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten",
+  "dreiecke": 112,
+  "bytes": 46432
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 46508
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46512
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44864
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte",
+  "dreiecke": 112,
+  "bytes": 46424
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46500
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44856
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn",
+  "dreiecke": 112,
+  "bytes": 46416
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 46488
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46496
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44840
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten",
+  "dreiecke": 112,
+  "bytes": 46432
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 46508
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 46512
+ },
+ {
+  "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_zerstoert",
+  "dreiecke": 614,
+  "bytes": 44860
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte",
+  "dreiecke": 260,
+  "bytes": 23340
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_verwittert",
+  "dreiecke": 260,
+  "bytes": 23408
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_beschaedigt",
+  "dreiecke": 296,
+  "bytes": 25984
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_zerstoert",
+  "dreiecke": 276,
+  "bytes": 24384
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn",
+  "dreiecke": 260,
+  "bytes": 23332
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_verwittert",
+  "dreiecke": 260,
+  "bytes": 23400
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_beschaedigt",
+  "dreiecke": 332,
+  "bytes": 28496
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_zerstoert",
+  "dreiecke": 308,
+  "bytes": 26884
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten",
+  "dreiecke": 260,
+  "bytes": 23348
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_verwittert",
+  "dreiecke": 260,
+  "bytes": 23416
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_beschaedigt",
+  "dreiecke": 216,
+  "bytes": 20132
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_zerstoert",
+  "dreiecke": 320,
+  "bytes": 27724
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte",
+  "dreiecke": 316,
+  "bytes": 27504
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_verwittert",
+  "dreiecke": 316,
+  "bytes": 27576
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_beschaedigt",
+  "dreiecke": 304,
+  "bytes": 26788
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_zerstoert",
+  "dreiecke": 388,
+  "bytes": 32720
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn",
+  "dreiecke": 316,
+  "bytes": 27496
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_verwittert",
+  "dreiecke": 316,
+  "bytes": 27564
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_beschaedigt",
+  "dreiecke": 296,
+  "bytes": 25960
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_zerstoert",
+  "dreiecke": 284,
+  "bytes": 25176
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten",
+  "dreiecke": 316,
+  "bytes": 27512
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_verwittert",
+  "dreiecke": 316,
+  "bytes": 27580
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_beschaedigt",
+  "dreiecke": 308,
+  "bytes": 26816
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_zerstoert",
+  "dreiecke": 404,
+  "bytes": 33592
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte",
+  "dreiecke": 392,
+  "bytes": 33580
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_verwittert",
+  "dreiecke": 392,
+  "bytes": 33648
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_beschaedigt",
+  "dreiecke": 380,
+  "bytes": 32860
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_zerstoert",
+  "dreiecke": 396,
+  "bytes": 33804
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn",
+  "dreiecke": 452,
+  "bytes": 37772
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_verwittert",
+  "dreiecke": 452,
+  "bytes": 37840
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_beschaedigt",
+  "dreiecke": 440,
+  "bytes": 37052
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_zerstoert",
+  "dreiecke": 480,
+  "bytes": 39668
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten",
+  "dreiecke": 104,
+  "bytes": 11880
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_verwittert",
+  "dreiecke": 104,
+  "bytes": 11952
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_beschaedigt",
+  "dreiecke": 104,
+  "bytes": 12004
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_zerstoert",
+  "dreiecke": 92,
+  "bytes": 11248
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte",
+  "dreiecke": 304,
+  "bytes": 26676
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_verwittert",
+  "dreiecke": 304,
+  "bytes": 26744
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_beschaedigt",
+  "dreiecke": 260,
+  "bytes": 23464
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_zerstoert",
+  "dreiecke": 364,
+  "bytes": 31056
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn",
+  "dreiecke": 304,
+  "bytes": 26668
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_verwittert",
+  "dreiecke": 304,
+  "bytes": 26736
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_beschaedigt",
+  "dreiecke": 248,
+  "bytes": 22612
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_zerstoert",
+  "dreiecke": 248,
+  "bytes": 22668
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten",
+  "dreiecke": 304,
+  "bytes": 26684
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_verwittert",
+  "dreiecke": 304,
+  "bytes": 26752
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_beschaedigt",
+  "dreiecke": 292,
+  "bytes": 25968
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_zerstoert",
+  "dreiecke": 340,
+  "bytes": 29380
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte",
+  "dreiecke": 360,
+  "bytes": 30840
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_verwittert",
+  "dreiecke": 360,
+  "bytes": 30908
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_beschaedigt",
+  "dreiecke": 304,
+  "bytes": 26788
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_zerstoert",
+  "dreiecke": 384,
+  "bytes": 32696
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn",
+  "dreiecke": 360,
+  "bytes": 30832
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_verwittert",
+  "dreiecke": 360,
+  "bytes": 30900
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_beschaedigt",
+  "dreiecke": 316,
+  "bytes": 27616
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_zerstoert",
+  "dreiecke": 292,
+  "bytes": 25992
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten",
+  "dreiecke": 360,
+  "bytes": 30848
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_verwittert",
+  "dreiecke": 360,
+  "bytes": 30916
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_beschaedigt",
+  "dreiecke": 424,
+  "bytes": 35196
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_zerstoert",
+  "dreiecke": 432,
+  "bytes": 36060
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte",
+  "dreiecke": 480,
+  "bytes": 40252
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_verwittert",
+  "dreiecke": 480,
+  "bytes": 40324
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_beschaedigt",
+  "dreiecke": 460,
+  "bytes": 38720
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_zerstoert",
+  "dreiecke": 400,
+  "bytes": 34588
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn",
+  "dreiecke": 540,
+  "bytes": 44448
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_verwittert",
+  "dreiecke": 540,
+  "bytes": 44516
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_beschaedigt",
+  "dreiecke": 576,
+  "bytes": 47092
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_zerstoert",
+  "dreiecke": 484,
+  "bytes": 40456
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten",
+  "dreiecke": 116,
+  "bytes": 12724
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_verwittert",
+  "dreiecke": 116,
+  "bytes": 12792
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_beschaedigt",
+  "dreiecke": 116,
+  "bytes": 12848
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_zerstoert",
+  "dreiecke": 152,
+  "bytes": 15440
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte",
+  "dreiecke": 112,
+  "bytes": 42200
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 42272
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42280
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40632
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn",
+  "dreiecke": 112,
+  "bytes": 42192
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 42264
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42272
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40616
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten",
+  "dreiecke": 112,
+  "bytes": 42212
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 42284
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40640
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte",
+  "dreiecke": 112,
+  "bytes": 42200
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 42272
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42280
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40632
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn",
+  "dreiecke": 112,
+  "bytes": 42192
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 42264
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42272
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40616
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten",
+  "dreiecke": 112,
+  "bytes": 42212
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 42284
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40636
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte",
+  "dreiecke": 260,
+  "bytes": 23356
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_verwittert",
+  "dreiecke": 260,
+  "bytes": 23424
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_beschaedigt",
+  "dreiecke": 248,
+  "bytes": 22640
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_zerstoert",
+  "dreiecke": 300,
+  "bytes": 26076
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn",
+  "dreiecke": 260,
+  "bytes": 23344
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_verwittert",
+  "dreiecke": 260,
+  "bytes": 23416
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_beschaedigt",
+  "dreiecke": 204,
+  "bytes": 19288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_zerstoert",
+  "dreiecke": 240,
+  "bytes": 21864
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten",
+  "dreiecke": 260,
+  "bytes": 23364
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_verwittert",
+  "dreiecke": 260,
+  "bytes": 23432
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_beschaedigt",
+  "dreiecke": 260,
+  "bytes": 23484
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_zerstoert",
+  "dreiecke": 276,
+  "bytes": 24400
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte",
+  "dreiecke": 316,
+  "bytes": 27520
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_verwittert",
+  "dreiecke": 316,
+  "bytes": 27588
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_beschaedigt",
+  "dreiecke": 296,
+  "bytes": 25984
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_zerstoert",
+  "dreiecke": 308,
+  "bytes": 26876
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn",
+  "dreiecke": 316,
+  "bytes": 27512
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_verwittert",
+  "dreiecke": 316,
+  "bytes": 27580
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_beschaedigt",
+  "dreiecke": 304,
+  "bytes": 26792
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_zerstoert",
+  "dreiecke": 284,
+  "bytes": 25192
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten",
+  "dreiecke": 316,
+  "bytes": 27528
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_verwittert",
+  "dreiecke": 316,
+  "bytes": 27596
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_beschaedigt",
+  "dreiecke": 272,
+  "bytes": 24312
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_zerstoert",
+  "dreiecke": 308,
+  "bytes": 26888
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte",
+  "dreiecke": 392,
+  "bytes": 33596
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_verwittert",
+  "dreiecke": 392,
+  "bytes": 33664
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_beschaedigt",
+  "dreiecke": 348,
+  "bytes": 30380
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_zerstoert",
+  "dreiecke": 400,
+  "bytes": 33840
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn",
+  "dreiecke": 452,
+  "bytes": 37788
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_verwittert",
+  "dreiecke": 452,
+  "bytes": 37856
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_beschaedigt",
+  "dreiecke": 432,
+  "bytes": 36252
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_zerstoert",
+  "dreiecke": 412,
+  "bytes": 34664
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten",
+  "dreiecke": 104,
+  "bytes": 11896
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_verwittert",
+  "dreiecke": 104,
+  "bytes": 11964
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_beschaedigt",
+  "dreiecke": 92,
+  "bytes": 11176
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_zerstoert",
+  "dreiecke": 104,
+  "bytes": 12104
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte",
+  "dreiecke": 304,
+  "bytes": 26692
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_verwittert",
+  "dreiecke": 304,
+  "bytes": 26760
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_beschaedigt",
+  "dreiecke": 296,
+  "bytes": 26000
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_zerstoert",
+  "dreiecke": 296,
+  "bytes": 26072
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn",
+  "dreiecke": 304,
+  "bytes": 26680
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_verwittert",
+  "dreiecke": 304,
+  "bytes": 26752
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_beschaedigt",
+  "dreiecke": 248,
+  "bytes": 22628
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_zerstoert",
+  "dreiecke": 320,
+  "bytes": 27728
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten",
+  "dreiecke": 304,
+  "bytes": 26700
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_verwittert",
+  "dreiecke": 304,
+  "bytes": 26768
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_beschaedigt",
+  "dreiecke": 260,
+  "bytes": 23484
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_zerstoert",
+  "dreiecke": 236,
+  "bytes": 21860
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte",
+  "dreiecke": 360,
+  "bytes": 30856
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_verwittert",
+  "dreiecke": 360,
+  "bytes": 30924
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_beschaedigt",
+  "dreiecke": 388,
+  "bytes": 32684
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_zerstoert",
+  "dreiecke": 412,
+  "bytes": 34416
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn",
+  "dreiecke": 360,
+  "bytes": 30844
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_verwittert",
+  "dreiecke": 360,
+  "bytes": 30916
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_beschaedigt",
+  "dreiecke": 396,
+  "bytes": 33492
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_zerstoert",
+  "dreiecke": 280,
+  "bytes": 25164
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten",
+  "dreiecke": 360,
+  "bytes": 30864
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_verwittert",
+  "dreiecke": 360,
+  "bytes": 30932
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_beschaedigt",
+  "dreiecke": 396,
+  "bytes": 33508
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_zerstoert",
+  "dreiecke": 376,
+  "bytes": 31904
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte",
+  "dreiecke": 480,
+  "bytes": 40268
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_verwittert",
+  "dreiecke": 480,
+  "bytes": 40336
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_beschaedigt",
+  "dreiecke": 468,
+  "bytes": 39552
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_zerstoert",
+  "dreiecke": 516,
+  "bytes": 42980
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn",
+  "dreiecke": 540,
+  "bytes": 44460
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_verwittert",
+  "dreiecke": 540,
+  "bytes": 44532
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_beschaedigt",
+  "dreiecke": 496,
+  "bytes": 41244
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_zerstoert",
+  "dreiecke": 548,
+  "bytes": 44720
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten",
+  "dreiecke": 116,
+  "bytes": 12740
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_verwittert",
+  "dreiecke": 116,
+  "bytes": 12808
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_beschaedigt",
+  "dreiecke": 104,
+  "bytes": 12020
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_zerstoert",
+  "dreiecke": 92,
+  "bytes": 11232
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte",
+  "dreiecke": 112,
+  "bytes": 42216
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 42288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42292
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40648
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn",
+  "dreiecke": 112,
+  "bytes": 42208
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 42280
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40632
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten",
+  "dreiecke": 112,
+  "bytes": 42224
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 42300
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42304
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40656
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte",
+  "dreiecke": 112,
+  "bytes": 42216
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_verwittert",
+  "dreiecke": 112,
+  "bytes": 42288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42292
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40648
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn",
+  "dreiecke": 112,
+  "bytes": 42208
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_verwittert",
+  "dreiecke": 112,
+  "bytes": 42280
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42288
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40632
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten",
+  "dreiecke": 112,
+  "bytes": 42224
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_verwittert",
+  "dreiecke": 112,
+  "bytes": 42300
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 112,
+  "bytes": 42304
+ },
+ {
+  "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_zerstoert",
+  "dreiecke": 560,
+  "bytes": 40652
+ }
+]

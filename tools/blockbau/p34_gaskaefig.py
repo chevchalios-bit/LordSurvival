@@ -8,7 +8,7 @@ Fuellung: _voll = 11-kg-Flaschen (grau/rot, Pfand) als feste Geometrie, _leer = 
 Varianten: matte_verzinkt, matte_gruen, matte_anthrazit, stab_gelb, stab_rot. Groessen 1x2, 2x2, 3x2 (B x H, Tiefe 1).
 IDs: ls_block_gaskaefig_<variante>_<w>x2_<voll|leer>[_zustand]
 Aufruf: python p34_gaskaefig.py <ausgabe> [varianten] [groessen] [fuellung] [zustaende]"""
-import os, sys, math, json
+import os, sys, math, json, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 os.environ.setdefault("LS_COLNAME", "-col")
@@ -124,8 +124,8 @@ def mats(v, zust):
         lack = PH.mat("blue_metal_plate", 2.5, name="ls_gaskaefig_lack_%s%s" % (v, "_alt" if verw else ""), tint=tint, ruhig=0.6 if not verw else 0.2, n=512, metal=0.0,
                       rough_add=0.2, rost_von="rusty_metal_02" if verw else None, rost=r, rost_fein=4, rost_ton=0.6)
     else:
-        lack = PH.mat("metal_plate_02", 2.0, name="ls_gaskaefig_zink%s" % ("_alt" if verw else ""), n=512, grau=0.85, ruhig=0.4 if not verw else 0.0, dunkel=1.0 if not verw else 0.85,
-                      rost_von="rusty_metal_02" if verw else None, rost=r * 0.6, rost_fein=4, rost_ton=0.6)
+        lack = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_gaskaefig_zink%s" % ("_alt" if verw else ""), n=512, tint=(150, 152, 150), metal=1.0, ruhig=0.55 if not verw else 0.15, dunkel=1.0 if not verw else 0.85,
+                      rost_von="rusty_metal_02" if verw else None, rost=r *  0.3, rost_fein=4, rost_ton=0.6)
     return dict(lack=lack, art=art,
                 zink=PH.mat("metal_plate_02", 2.0, name="ls_gaskaefig_rost_boden%s" % ("_alt" if verw else ""), n=512, grau=0.85, dunkel=0.9 if not verw else 0.75),
                 dach=PH.mat("container_side", 2.4, name="ls_gaskaefig_dach%s" % ("_alt" if verw else ""), n=512, tint=(150, 154, 156), metal=0.0, rough_add=0.15,
@@ -338,8 +338,28 @@ def baue_flasche(farbe, k, zust, out):
     nm = "ls_block_gasflasche_11kg_%s_%d%s" % (farbe, k, "" if zust == "heil" else "_" + zust)
     m = mats("matte_verzinkt", zust); M = Mesh()
     flasche(M, m, 0.0, 0.0, rot=farbe == "rot", kachel=k - 1, yaw=0.0)
-    M.auf_boden(); M.cols.append(("box", (-0.15, 0.15, 0.0, 0.59, -0.15, 0.15)))
-    return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(funktion="requisit", block_masse=[0.3, 0.59, 0.3], variante=farbe, zustand=zust,
+    info = None
+    if zust in ("beschaedigt", "zerstoert"):     # Beule in der Wand (zur Flaschenachse gedrueckt), zerstoert tiefer + Flasche umgekippt
+        rng = np.random.default_rng(zlib.crc32(repr((farbe, k, zust)).encode()))
+        tief = 0.02 if zust == "beschaedigt" else 0.045; a0 = rng.uniform(0, 2 * math.pi); yc = rng.uniform(0.18, 0.4); rr = 0.11
+        d0 = np.array([math.cos(a0), 0.0, math.sin(a0)])
+        for d in M.prims.values():
+            P = np.asarray(d["P"], float)
+            if not len(P): continue
+            rad = np.hypot(P[:, 0], P[:, 2]); dirn = np.stack([P[:, 0], np.zeros(len(P)), P[:, 2]], 1) / np.maximum(rad, 1e-6)[:, None]
+            ang = np.arccos(np.clip(dirn @ d0, -1, 1)) * 0.15; dist = np.hypot(ang, P[:, 1] - yc)
+            f = np.clip(1 - dist / rr, 0, 1) ** 2 * (rad > 0.1)
+            d["P"] = [tuple(x) for x in P - dirn * (tief * f)[:, None]]
+        info = "verbeult (%.0f mm)" % (tief * 1000)
+        if zust == "zerstoert":
+            mk = ({}, 0); M.xform(mk, np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1.0]]), (0.0, 0.0, 0.0)); info += ", umgekippt, Ventil abgeknickt"
+    M.auf_boden()
+    lieg = zust == "zerstoert"
+    M.cols.append(("box", (-0.3, 0.3, 0.0, 0.3, -0.15, 0.15) if lieg else (-0.15, 0.15, 0.0, 0.59, -0.15, 0.15)))
+    if lieg:     # liegend mittig ausrichten
+        P_ = np.array([p for d in M.prims.values() for p in d["P"]]); mk = ({}, 0); M.xform(mk, None, (-(P_[:, 0].max() + P_[:, 0].min()) / 2, 0.0, 0.0))
+    return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(funktion="requisit", block_masse=[0.6, 0.3, 0.3] if lieg else [0.3, 0.59, 0.3], variante=farbe,
+                     zustand=zust, **({"zustand_info": info} if info else {}),
                      hinweis="beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand"))
 
 
@@ -347,7 +367,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "flaschen":
         for f in ("grau", "rot"):
             for k in range(1, 5):
-                for z in ("heil", "verwittert"):
+                for z in ZUSTAENDE:
                     r = baue_flasche(f, k, z, OUT); print(r["name"], round(r["bytes"] / 1e6, 2), "MB")
         sys.exit(0)
     vs = _arg(2, list(VARIANTEN)); gs = [int(g.split("x")[0]) for g in _arg(3, ["%dx2" % g for g in GROESSEN])]; fs = _arg(4, FUELLUNG); zs = _arg(5, ZUSTAENDE)

@@ -6,7 +6,7 @@ Block = w Zellen breit, 1 Zelle tief, Hoehe 2 (Gehaeuse + Baum ~1,0 m; geoeffnet
 Arten: schlagbaum (Alu-Rundbaum rot/weiss, Gehaeuse lichtgrau), parkhaus (kurzer Baum weiss mit roten Streifen, Gehaeuse anthrazit),
 bahn (Bahnschranke rot/weiss mit 3 roten Leuchten, Auflagestuetze), kontrollpunkt (schwerer Kastenbaum rot/weiss, Gegengewicht, Stuetze),
 hand (Handschranke: Lagerbock + Gegengewicht, Rohr rot/weiss, Vorhangschloss).
-Groessen 2x1, 3x1, 4x1 (bahn auch 5x1). Lagen mitte/vorn/hinten (z = 0 / +0,38 / -0,38). Zustaende heil, _verwittert, _beschaedigt
+Groessen 2x1, 3x1, 4x1 (bahn auch 5x1), Name B x H (Baumachse 0,82 m, alles <= 1,02 m hoch). Lagen mitte/vorn/hinten (z = 0 / +0,38 / -0,38). Zustaende heil, _verwittert, _beschaedigt
 (Baum angefahren: verbogen), _zerstoert (Baum abgebrochen, Stumpf bleibt, Rest fehlt; Gehaeuse verbeult; statisch).
 Strom: braucht_strom=false (Handbetrieb), strom_info fuer den spaeteren Antrieb (Spielvertrag offen).
 IDs: ls_block_schranke_<art>_<w>x1_<lage>[_zustand]"""
@@ -23,7 +23,7 @@ ARTEN = ["schlagbaum", "parkhaus", "bahn", "kontrollpunkt", "hand"]
 GROESSEN = {"schlagbaum": [2, 3, 4], "parkhaus": [2, 3, 4], "bahn": [2, 3, 4, 5], "kontrollpunkt": [2, 3, 4], "hand": [2, 3, 4]}
 LAGEN = {"mitte": 0.0, "vorn": 0.38, "hinten": -0.38}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
-YB = 0.98          # Baumachse ueber Boden
+YB = 0.82          # Baumachse ueber Boden
 
 
 def lack(name, rgb, verw, scan="blue_metal_plate", k=2.5):
@@ -48,7 +48,7 @@ def baum(B, m, art, L, rng, knick=None, bruch=None):
     def P(x):
         if knick is None or x <= knick[0]: return np.array([x, 0.0, 0.0])
         d = x - knick[0]; a = knick[1]
-        return np.array([knick[0] + d * math.cos(a), -d * math.sin(a) * 0.35, d * math.sin(a)])
+        return np.array([knick[0] + d * math.cos(a), -d * abs(math.sin(a)) * 0.35, d * math.sin(a)])      # angefahren: immer nach unten
     eck = art == "kontrollpunkt"
     r = {"schlagbaum": 0.045, "parkhaus": 0.04, "bahn": 0.05, "kontrollpunkt": 0.06, "hand": 0.038}[art]
     x = 0.12; k = 0
@@ -77,7 +77,7 @@ def baum(B, m, art, L, rng, knick=None, bruch=None):
     else:
         e = P(L); B.box(m["gummi"], e[0] - 0.02, e[0] + 0.02, -r - 0.005, r + 0.005, -r - 0.005, r + 0.005, ch=0.004, col=False)     # Endkappe
     # Gegengewicht / Hebel auf der Achsseite
-    gw = {"schlagbaum": 0.35, "parkhaus": 0.2, "bahn": 0.4, "kontrollpunkt": 0.55, "hand": 0.6}[art]
+    gw = {"schlagbaum": 0.35, "parkhaus": 0.2, "bahn": 0.4, "kontrollpunkt": 0.55, "hand": 0.45}[art]
     B.box(m["stahl"], -gw, 0.12, -0.04, 0.04, -0.035, 0.035, ch=0.004, col=False)
     if art in ("kontrollpunkt", "hand", "bahn"):
         B.box(m["stahl"] if art != "hand" else m["beton"], -gw, -gw + 0.22, -0.12, 0.08, -0.08, 0.08, ch=0.01, col=False)
@@ -123,8 +123,13 @@ def stuetze(M, m, x, zf):
     M.cols.append(("box", (x - 0.1, x + 0.1, 0.0, YB - 0.02, zf - 0.1, zf + 0.1)))
 
 
+HALB = {"hand": 0.12, "schlagbaum": 0.23, "parkhaus": 0.22, "bahn": 0.26, "kontrollpunkt": 0.28}   # halbe Fundamenttiefe je Art
+
+
 def baue(art, w, lage, zust, out):
-    zf = LAGEN[lage]; nm = "ls_block_schranke_%s_%dx1_%s%s" % (art, w, lage, "" if zust == "heil" else "_" + zust)
+    # Lage vorn/hinten = Fundament buendig an der Zellkante (Vorabpruefung: Ueberstand <= 0,02 m)
+    zf = 0.0 if lage == "mitte" else (1 if lage == "vorn" else -1) * (0.5 - HALB[art] - 0.005)
+    nm = "ls_block_schranke_%s_%dx1_%s%s" % (art, w, lage, "" if zust == "heil" else "_" + zust)   # B x H (flaches Linienelement, BB1 16.12.; Hoehe 1 Zelle)
     rng = np.random.default_rng(zlib.crc32(repr((art, w, lage, zust)).encode()))
     m = mats(art, zust); M = Mesh()
     xa = gehaeuse(M, m, art, -w / 2, zf, rng, delle=zust == "zerstoert")
@@ -134,8 +139,8 @@ def baue(art, w, lage, zust, out):
     knick = (rng.uniform(0.45, 0.7) * L, math.radians(rng.uniform(7, 12)) * (1 if rng.random() < 0.5 else -1)) if zust == "beschaedigt" else None
     bruch = rng.uniform(0.35, 0.55) * L if zust == "zerstoert" else None
     baum(B, m, art, L, rng, knick=knick, bruch=bruch)
-    extras = dict(block_masse=[w, 2, 1], lage=lage, zustand=zust, variante=art, form="schranke_%dx1" % w, braucht_strom=False,
-                  strom_info="Handbetrieb; Antrieb spaeter an Strom (Spielvertrag offen)", schwenkraum_m=round(YB + L, 2),
+    extras = dict(block_masse=[w, 1, 1], lage=lage, zustand=zust, variante=art, form="schranke_%dx1" % w, braucht_strom=art != "hand",
+                  strom_fallback="von_hand" if art != "hand" else "keiner", verbrauch_w=250 if art != "hand" else 0, schwenkraum_m=round(YB + L, 2),
                   quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02, concrete_wall_006"])
     if zust == "zerstoert":       # Baum abgebrochen: Stumpf haengt leicht durch, Rest fehlt (bleibt in der Zelle)
         a = math.radians(rng.uniform(4, 9)); Rz = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1]])

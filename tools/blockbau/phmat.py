@@ -16,11 +16,18 @@ def _jpg(im, n, q=86):
 
 
 ROOT_BETON = os.path.join(os.path.dirname(ROOT), "polyhaven_beton_16-12")
+ROOT_ALT = os.path.join(os.path.dirname(ROOT), "alt_texturen_cc0")
+
+
+# Lord 16.12. 18:42 "Das gruen war schon sehr geil, generell fuer Militaer": dunkles, warmes Khaki-Oliv der alten Bunkertore
+# (Spielbild alt ~ RGB 55/57/48 im Tageslicht). Fester Ton fuer alle Militaer-/Bunker-/Einsatzbloecke (tint= mit dunkel ~0,7).
+MILITAER_OLIV = (84, 78, 40)
 
 
 def lade(pid):
     p = os.path.join(ROOT, pid + "_%s_2k.jpg")
     if not os.path.exists(p % "diff"): p = os.path.join(ROOT_BETON, pid + "_%s_2k.jpg")      # Beton-Scans liegen im Nachbarordner
+    if not os.path.exists(p % "diff"): p = os.path.join(ROOT_ALT, pid + "_%s_2k.jpg")        # Originaltexturen alter Bloecke (CC0, Lord 16.12. 20:04)
     return Image.open(p % "diff").convert("RGB"), Image.open(p % "nor_gl").convert("RGB"), Image.open(p % "arm").convert("RGB")
 
 
@@ -38,12 +45,12 @@ def spiegelkachel(al, nm, arm, box):
     return tuple(out)
 
 
-def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0):
+def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0, rost_flecken=0.0, saat=0, rost_farbe=None):
     """kachel_m = Kantenlaenge der Scan-Kachel in Metern (Echtmass aus Poly Haven 'dimensions').
     tint: Zielfarbe, Helligkeitsverlauf des Scans bleibt (Lack in anderer Farbe).
     ruhig 0..1: mischt die Albedo zur weichgezeichneten Fassung (weniger Rostflecken, heiler Zustand) - der Scan bleibt die Quelle.
     rost_von/rost: zweiter Scan (z. B. rusty_metal_02), dessen Rostanteil mit Gewicht rost ueberblendet wird (verwittert)."""
-    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach)
+    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach, rost_flecken, saat, rost_farbe)
     if key in _cache: return _cache[key]
     al, nm, arm = lade(pid)
     if ausschnitt: al, nm, arm = spiegelkachel(al, nm, arm, ausschnitt)
@@ -69,6 +76,20 @@ def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, meta
         r = np.asarray(ra.resize(al.size), np.float32) * rost_ton; rr = np.asarray(rarm.resize(al.size), np.float32)
         # Rostanteil = Abstand vom Grau (Saettigung Richtung Orange)
         sat = np.clip(((r[..., 0] - r[..., 2]) - 25) / 70.0, 0, 1)[..., None] * rost
+        if rost_flecken > 0:  # nur einzelne grosse Rostflecken (Flaechenanteil ~rost_flecken), nahtlos kachelnd, wie die alten Bloecke
+            rg = np.random.default_rng(saat); N = 256; yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
+            f = np.zeros((N, N), np.float32)
+            for _ in range(int(6 + 10 * rost_flecken)):                 # runde Flecken verschiedener Groesse, nahtlos (Wrap)
+                cx, cy, rad = rg.random(), rg.random(), rg.uniform(0.05, 0.16) * (0.7 + rost_flecken)
+                for ox in (-1, 0, 1):
+                    for oy in (-1, 0, 1):
+                        f += np.exp(-(((xx - cx - ox) ** 2) * rg.uniform(0.8, 1.25) + (yy - cy - oy) ** 2) / (2 * rad * rad))
+            rau = np.asarray(Image.fromarray((rg.random((32, 32)) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
+            f = f + 0.35 * (rau - 0.5)                                    # unregelmaessiger Rand
+            f = np.asarray(Image.fromarray(np.clip(f / max(f.max(), 1e-3) * 255, 0, 255).astype(np.uint8)).resize(al.size, Image.BICUBIC), np.float32)
+            thr = np.quantile(f, 1 - rost_flecken); mk = np.clip((f - thr) / (0.6 * max(f.std(), 1e-3)), 0, 1)[..., None] ** 0.8   # weicher Rand
+            sat = mk * (0.65 + 0.35 * np.clip(sat / max(rost, 1e-3), 0, 1))   # runde wolkige Flecken (keine Scan-Laeufer), Scan-Struktur nur als Koernung
+        if rost_farbe is not None: r = r * np.array(rost_farbe, np.float32)   # Rostton z. B. orange-braun wie alt
         a = a * (1 - sat) + r * sat
         o[..., 1:2] = o[..., 1:2] * (1 - sat) + rr[..., 1:2] * sat
         o[..., 2:3] = o[..., 2:3] * (1 - sat)

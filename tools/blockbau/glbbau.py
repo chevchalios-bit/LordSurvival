@@ -194,6 +194,21 @@ class Mesh:
             pad = r * np.sqrt(np.clip(1 - d * d, 0, 1)); lo = np.minimum(p0, p1) - pad; hi = np.maximum(p0, p1) + pad; self.cols.append(("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])))
     def mark(self):
         return ({m: len(d["P"]) for m, d in self.prims.items()}, len(self.cols))
+    def einpassen(self, lo, hi, rand=0.01):
+        """Haelt das Netz in der Zelle (Vorabpruefung: Ueberstand <= 0,02 m): je Achse wird nur die Seite, die ueber lo/hi hinausragt,
+        zur Zellmitte hin gestaucht (affin, Mitte bleibt). Fuer schiefe/verbogene Zustaende (zerstoert), deren Neigung sonst aus der Zelle ragt.
+        Kollisionsquader werden auf die Zelle geklemmt. Normalen werden mit der inversen Transponierten nachgefuehrt."""
+        lo = np.asarray(lo, float) + rand; hi = np.asarray(hi, float) - rand; c = (lo + hi) / 2
+        alle = [d for d in self.prims.values() if d["P"]]
+        if not alle: return
+        P = np.concatenate([np.asarray(d["P"], float) for d in alle]); mn, mx = P.min(0), P.max(0)
+        kn = np.where(mn < lo, (c - lo) / np.maximum(c - mn, 1e-9), 1.0); kp = np.where(mx > hi, (hi - c) / np.maximum(mx - c, 1e-9), 1.0)
+        if np.all(kn == 1) and np.all(kp == 1): return
+        for d in alle:
+            Q = np.asarray(d["P"], float); k = np.where(Q < c, kn, kp); d["P"] = [tuple(x) for x in c + (Q - c) * k]
+            N = np.asarray(d["N"], float) / k; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); d["N"] = [tuple(x) for x in N]
+        self.cols = [(t, (max(b[0], lo[0]), min(b[1], hi[0]), max(b[2], lo[1]), min(b[3], hi[1]), max(b[4], lo[2]), min(b[5], hi[2])))
+                     if t == "box" else (t, b) for (t, b) in self.cols]
     def xform(self, mk, R=None, t=(0, 0, 0)):
         """Wendet Rotation R (3x3) und Verschiebung t auf alles an, was nach mark() entstand (inkl. Kollisionsquader als Huellquader)."""
         R = np.eye(3) if R is None else np.asarray(R, float); t = np.asarray(t, float)
@@ -465,6 +480,18 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         pi_ = [i for i, n in enumerate(nodes) if n["name"] == em["parent"]][0]
         nodes.append(dict(name=em["name"], translation=list(em["t"]), **({"extras": em["extras"]} if em.get("extras") else {})))
         nodes[pi_].setdefault("children", []).append(len(nodes) - 1)
+    if anims and not (extras or {}).get("schwenkraum_m") and (extras or {}).get("schwenkraum_m") != 0:
+        # Vorabpruefung (BB1 16.12.): jeder animierte Block nennt seinen Schwenkraum. Drehende Teile: groesster waagrechter Abstand
+        # eines Punktes vom Drehpunkt (Teilnetz liegt lokal zum Drehpunkt); nur verschobene/skalierte Teile bleiben in der Zelle = 0.
+        r = 0.0
+        for an in anims:
+            for ka in (an.get("kanaele") or [dict(node=an.get("node"), path=an.get("path", "translation"))]):
+                pm = (parts or {}).get(ka.get("node"))
+                if pm is None or ka.get("path") != "rotation": continue
+                for d in pm.prims.values():
+                    if d["P"]:
+                        q = np.asarray(d["P"], np.float32); r = max(r, float(np.sqrt(q[:, 0] ** 2 + q[:, 2] ** 2).max()))
+        extras = dict(extras or {}, schwenkraum_m=round(r, 3))
     if SEITEN[0]: extras = dict(extras or {}, seiten=["seite_px", "seite_nx", "seite_py", "seite_ny", "seite_pz", "seite_nz", "seite_bruch"], uv_dichte="1 UV = 1 m (Schnitt/Kante), Ziegel/Bretter je Teil")
     if extras: nodes[0]["extras"] = extras
     g = dict(asset=dict(version="2.0", generator="LordSurvival Block-Bauer (glbbau.py)"), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, meshes=meshes, materials=materials,

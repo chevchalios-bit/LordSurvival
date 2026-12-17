@@ -1,0 +1,602 @@
+[
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_voll",
+  "dreiecke": 3812,
+  "bytes": 219184
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_voll_verwittert",
+  "dreiecke": 3812,
+  "bytes": 219256
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_voll_beschaedigt",
+  "dreiecke": 7712,
+  "bytes": 399208
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_voll_zerstoert",
+  "dreiecke": 7946,
+  "bytes": 385264
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_leer",
+  "dreiecke": 2132,
+  "bytes": 166144
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_leer_verwittert",
+  "dreiecke": 2132,
+  "bytes": 166220
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_leer_beschaedigt",
+  "dreiecke": 6452,
+  "bytes": 358040
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_1x2_leer_zerstoert",
+  "dreiecke": 7106,
+  "bytes": 356716
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_voll",
+  "dreiecke": 7296,
+  "bytes": 378332
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_voll_verwittert",
+  "dreiecke": 7296,
+  "bytes": 378404
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_voll_beschaedigt",
+  "dreiecke": 15136,
+  "bytes": 753648
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_voll_zerstoert",
+  "dreiecke": 14130,
+  "bytes": 703980
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_leer",
+  "dreiecke": 3096,
+  "bytes": 254100
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_leer_verwittert",
+  "dreiecke": 3096,
+  "bytes": 254172
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_leer_beschaedigt",
+  "dreiecke": 12616,
+  "bytes": 676876
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_2x2_leer_zerstoert",
+  "dreiecke": 13290,
+  "bytes": 675428
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_voll",
+  "dreiecke": 11162,
+  "bytes": 522304
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_voll_verwittert",
+  "dreiecke": 11162,
+  "bytes": 522376
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_voll_beschaedigt",
+  "dreiecke": 23822,
+  "bytes": 1111668
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_voll_zerstoert",
+  "dreiecke": 20246,
+  "bytes": 988112
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_leer",
+  "dreiecke": 4442,
+  "bytes": 326884
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_leer_verwittert",
+  "dreiecke": 4442,
+  "bytes": 326956
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_leer_beschaedigt",
+  "dreiecke": 18782,
+  "bytes": 963668
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_verzinkt_3x2_leer_zerstoert",
+  "dreiecke": 19406,
+  "bytes": 959568
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_voll",
+  "dreiecke": 3812,
+  "bytes": 218088
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_voll_verwittert",
+  "dreiecke": 3812,
+  "bytes": 219252
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_voll_beschaedigt",
+  "dreiecke": 7282,
+  "bytes": 385796
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_voll_zerstoert",
+  "dreiecke": 7926,
+  "bytes": 384376
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_leer",
+  "dreiecke": 2132,
+  "bytes": 166140
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_leer_verwittert",
+  "dreiecke": 2132,
+  "bytes": 166212
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_leer_beschaedigt",
+  "dreiecke": 6442,
+  "bytes": 357588
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_1x2_leer_zerstoert",
+  "dreiecke": 7086,
+  "bytes": 355828
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_voll",
+  "dreiecke": 7296,
+  "bytes": 378320
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_voll_verwittert",
+  "dreiecke": 7296,
+  "bytes": 378396
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_voll_beschaedigt",
+  "dreiecke": 16806,
+  "bytes": 800660
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_voll_zerstoert",
+  "dreiecke": 14100,
+  "bytes": 702640
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_leer",
+  "dreiecke": 3096,
+  "bytes": 254092
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_leer_verwittert",
+  "dreiecke": 3096,
+  "bytes": 254168
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_leer_beschaedigt",
+  "dreiecke": 12606,
+  "bytes": 676428
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_2x2_leer_zerstoert",
+  "dreiecke": 13260,
+  "bytes": 674088
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_voll",
+  "dreiecke": 11162,
+  "bytes": 522296
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_voll_verwittert",
+  "dreiecke": 11162,
+  "bytes": 522364
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_voll_beschaedigt",
+  "dreiecke": 23842,
+  "bytes": 1112548
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_voll_zerstoert",
+  "dreiecke": 20296,
+  "bytes": 990324
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_leer",
+  "dreiecke": 4442,
+  "bytes": 326876
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_leer_verwittert",
+  "dreiecke": 4442,
+  "bytes": 326952
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_leer_beschaedigt",
+  "dreiecke": 18802,
+  "bytes": 964552
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_gruen_3x2_leer_zerstoert",
+  "dreiecke": 19456,
+  "bytes": 961780
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_voll",
+  "dreiecke": 3812,
+  "bytes": 219204
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_voll_verwittert",
+  "dreiecke": 3812,
+  "bytes": 219280
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_voll_beschaedigt",
+  "dreiecke": 7252,
+  "bytes": 384488
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_voll_zerstoert",
+  "dreiecke": 7896,
+  "bytes": 383064
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_leer",
+  "dreiecke": 2132,
+  "bytes": 166168
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_leer_verwittert",
+  "dreiecke": 2132,
+  "bytes": 166240
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_leer_beschaedigt",
+  "dreiecke": 6412,
+  "bytes": 356284
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_1x2_leer_zerstoert",
+  "dreiecke": 7056,
+  "bytes": 354520
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_voll",
+  "dreiecke": 7296,
+  "bytes": 378348
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_voll_verwittert",
+  "dreiecke": 7296,
+  "bytes": 378420
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_voll_beschaedigt",
+  "dreiecke": 15536,
+  "bytes": 764644
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_voll_zerstoert",
+  "dreiecke": 14100,
+  "bytes": 702668
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_leer",
+  "dreiecke": 3096,
+  "bytes": 254120
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_leer_verwittert",
+  "dreiecke": 3096,
+  "bytes": 254196
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_leer_beschaedigt",
+  "dreiecke": 12596,
+  "bytes": 676012
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_2x2_leer_zerstoert",
+  "dreiecke": 13260,
+  "bytes": 674120
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_voll",
+  "dreiecke": 11162,
+  "bytes": 522324
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_voll_verwittert",
+  "dreiecke": 11162,
+  "bytes": 522400
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_voll_beschaedigt",
+  "dreiecke": 22572,
+  "bytes": 1076520
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_voll_zerstoert",
+  "dreiecke": 20276,
+  "bytes": 989464
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_leer",
+  "dreiecke": 4442,
+  "bytes": 326904
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_leer_verwittert",
+  "dreiecke": 4442,
+  "bytes": 326980
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_leer_beschaedigt",
+  "dreiecke": 18792,
+  "bytes": 964136
+ },
+ {
+  "name": "ls_block_gaskaefig_matte_anthrazit_3x2_leer_zerstoert",
+  "dreiecke": 19436,
+  "bytes": 960920
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_voll",
+  "dreiecke": 3000,
+  "bytes": 172956
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_voll_verwittert",
+  "dreiecke": 3000,
+  "bytes": 173028
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_voll_beschaedigt",
+  "dreiecke": 1740,
+  "bytes": 136324
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_voll_zerstoert",
+  "dreiecke": 2542,
+  "bytes": 145896
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_leer",
+  "dreiecke": 1320,
+  "bytes": 119916
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_leer_verwittert",
+  "dreiecke": 1320,
+  "bytes": 119992
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_leer_beschaedigt",
+  "dreiecke": 1320,
+  "bytes": 119996
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_1x2_leer_zerstoert",
+  "dreiecke": 1702,
+  "bytes": 117352
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_voll",
+  "dreiecke": 6196,
+  "bytes": 308004
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_voll_verwittert",
+  "dreiecke": 6196,
+  "bytes": 308076
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_voll_beschaedigt",
+  "dreiecke": 3256,
+  "bytes": 223940
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_voll_zerstoert",
+  "dreiecke": 3202,
+  "bytes": 208444
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_leer",
+  "dreiecke": 1996,
+  "bytes": 183776
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_leer_verwittert",
+  "dreiecke": 1996,
+  "bytes": 183852
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_leer_beschaedigt",
+  "dreiecke": 1996,
+  "bytes": 183856
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_2x2_leer_zerstoert",
+  "dreiecke": 2362,
+  "bytes": 179900
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_voll",
+  "dreiecke": 9512,
+  "bytes": 427724
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_voll_verwittert",
+  "dreiecke": 9512,
+  "bytes": 427800
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_voll_beschaedigt",
+  "dreiecke": 7396,
+  "bytes": 367748
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_voll_zerstoert",
+  "dreiecke": 4022,
+  "bytes": 257724
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_leer",
+  "dreiecke": 2792,
+  "bytes": 232312
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_leer_verwittert",
+  "dreiecke": 2792,
+  "bytes": 232384
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_leer_beschaedigt",
+  "dreiecke": 2776,
+  "bytes": 231652
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_gelb_3x2_leer_zerstoert",
+  "dreiecke": 3182,
+  "bytes": 229176
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_voll",
+  "dreiecke": 3000,
+  "bytes": 171864
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_voll_verwittert",
+  "dreiecke": 3000,
+  "bytes": 173020
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_voll_beschaedigt",
+  "dreiecke": 2160,
+  "bytes": 149280
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_voll_zerstoert",
+  "dreiecke": 2526,
+  "bytes": 145156
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_leer",
+  "dreiecke": 1320,
+  "bytes": 119912
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_leer_verwittert",
+  "dreiecke": 1320,
+  "bytes": 119984
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_leer_beschaedigt",
+  "dreiecke": 1320,
+  "bytes": 119988
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_1x2_leer_zerstoert",
+  "dreiecke": 1686,
+  "bytes": 116608
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_voll",
+  "dreiecke": 6196,
+  "bytes": 308000
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_voll_verwittert",
+  "dreiecke": 6196,
+  "bytes": 308076
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_voll_beschaedigt",
+  "dreiecke": 4920,
+  "bytes": 271748
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_voll_zerstoert",
+  "dreiecke": 3202,
+  "bytes": 208436
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_leer",
+  "dreiecke": 1996,
+  "bytes": 183772
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_leer_verwittert",
+  "dreiecke": 1996,
+  "bytes": 183844
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_leer_beschaedigt",
+  "dreiecke": 1980,
+  "bytes": 183112
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_2x2_leer_zerstoert",
+  "dreiecke": 2362,
+  "bytes": 179892
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_voll",
+  "dreiecke": 9512,
+  "bytes": 427716
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_voll_verwittert",
+  "dreiecke": 9512,
+  "bytes": 427792
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_voll_beschaedigt",
+  "dreiecke": 6992,
+  "bytes": 356604
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_voll_zerstoert",
+  "dreiecke": 4014,
+  "bytes": 257352
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_leer",
+  "dreiecke": 2792,
+  "bytes": 232304
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_leer_verwittert",
+  "dreiecke": 2792,
+  "bytes": 232376
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_leer_beschaedigt",
+  "dreiecke": 2792,
+  "bytes": 232384
+ },
+ {
+  "name": "ls_block_gaskaefig_stab_rot_3x2_leer_zerstoert",
+  "dreiecke": 3174,
+  "bytes": 228800
+ }
+]

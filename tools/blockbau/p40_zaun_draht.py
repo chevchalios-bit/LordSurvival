@@ -14,6 +14,7 @@ IDs: ls_block_zaun_draht_<art>_<form>_<lage>[_zustand]
 Aufruf: python p40_zaun_draht.py <ausgabe> [arten] [formen] [lagen] [zustaende]"""
 import zlib, os, sys, math, json
 import numpy as np
+from glbbau import write_glb as _write_glb
 from glbbau import Mesh, write_glb
 import phmat as PH
 
@@ -24,7 +25,7 @@ ARTEN = {"maschendraht_verzinkt": ("masch", None), "maschendraht_gruen": ("masch
          "doppelstab_verzinkt": ("stab", None), "doppelstab_anthrazit": ("stab", (54, 60, 64)), "industrie": ("masch", None)}
 FORMEN = {"gerade_1x1": (1, 1), "ende_1x1": (1, 1), "ecke_1x1": (1, 1), "gerade_1x2": (1, 2), "ende_1x2": (1, 2), "ecke_1x2": (1, 2),
           "tor_1x1": (1, 1), "tor_1x2": (1, 2), "tor_2x2": (2, 2)}
-LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
+LAGEN = {"mitte": 0.0, "vorn": 0.427, "hinten": -0.427}     # Pfosten und Halter buendig, Ueberstand <= 0,02 m
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 
 
@@ -35,8 +36,8 @@ def mats(art, zust):
         lack = PH.mat("blue_metal_plate", 2.5, name="ls_drahtzaun_lack_%s%s" % (art, sfx), tint=tint, ruhig=0.6 if not verw else 0.2, n=512, metal=0.0, dunkel=0.75,
                       rough_add=0.15, flach=0.3, rost_von="rusty_metal_02" if verw else None, rost=r * 0.6, rost_fein=4, rost_ton=0.6)
     else:
-        lack = PH.mat("metal_plate_02", 2.0, name="ls_drahtzaun_zink%s" % sfx, n=512, grau=0.85, ruhig=0.4 if not verw else 0.0, dunkel=1.0 if not verw else 0.85,
-                      rost_von="rusty_metal_02" if verw else None, rost=r * 0.6, rost_fein=4, rost_ton=0.6)
+        lack = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_drahtzaun_zink%s" % sfx, n=512, tint=(150, 152, 150), metal=1.0, ruhig=0.55 if not verw else 0.15, dunkel=1.0 if not verw else 0.85,
+                      rost_von="rusty_metal_02" if verw else None, rost=r *  0.3, rost_fein=4, rost_ton=0.6)
     m = dict(lack=lack, typ=typ, tint=tint,
              kappe=PH.farbe("ls_drahtzaun_kappe", (28, 30, 30), rough=0.55),
              draht=lack)
@@ -78,14 +79,17 @@ def pfosten(b, x, H, typ, industrie=False):
             b.rohr((x, top, 0.0), (x, top + 0.02, 0.0), 0.023, mat=b.m["kappe"], segs=12)
         else:               # Y-Ausleger 45 Grad nach beiden Seiten, 3 Stacheldraehte je Seite (Werkszaun)
             b.rohr((x, H - 0.05, 0.0), (x, H + 0.02, 0.0), 0.024, segs=12)
-            for s in (1, -1):
+            for s in AUSL:
                 b.rohr((x, H, 0.0), (x, H + 0.32, s * 0.32), 0.016, stueck=0.15, segs=8)
         for y in ([0.05, H / 2, H - 0.05] if not industrie else [0.05, H / 2, H - 0.05]):     # Spanndrahthalter
             b.kasten(x - 0.012, x + 0.012, y - 0.012, y + 0.012, -0.028, 0.028)
 
 
+AUSL = (1, -1)          # Seiten des Auslegers: mitte Y (beide), vorn/hinten L-Ausleger nach innen (bleibt in der Zelle)
+
+
 def stacheldraht(b, x0, x1, H):
-    for s in (1, -1):
+    for s in AUSL:
         for k in range(1, 4):
             y = H + 0.32 * k / 3.2 + 0.02; z = s * 0.32 * k / 3.2
             b.rohr((x0, y, z), (x1, y, z), 0.0018, mat=b.m["draht"], stueck=0.5, segs=5)
@@ -168,8 +172,17 @@ def tor(b, x0, x1, H, m, sg):
         b.rohr((0.0, y - 0.04, 0.0), (0.0, y + 0.04, 0.0), 0.014, segs=10)
 
 
+def write_glb(path, name, M, **kw):
+    """Statische beschaedigt/zerstoert-Bloecke in die Zelle einpassen (Vorabpruefung Ueberstand <= 0,02 m, BB1 16.12.)."""
+    ex = kw.get("extras") or {}
+    if not kw.get("parts") and ex.get("zustand") in ("beschaedigt", "zerstoert"):
+        w, h, t = ex["block_masse"]; M.einpassen((-w / 2, -0.02, -t / 2), (w / 2, h, t / 2))
+    return _write_glb(path, name, M, **kw)
+
+
 def baue(art, form, lage, zust, out):
     zf = LAGEN[lage]; w, h = FORMEN[form]; H = float(h) - 0.08 if h == 2 else 1.0 - 0.05
+    global AUSL; AUSL = {"mitte": (1, -1), "vorn": (-1,), "hinten": (1,)}[lage]
     if art == "industrie": H = 2.0 - 0.36       # Ausleger ragt bis 2,0 m
     nm = "ls_block_zaun_draht_%s_%s_%s%s" % (art, form, lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(repr((art, form, lage, zust)).encode()))

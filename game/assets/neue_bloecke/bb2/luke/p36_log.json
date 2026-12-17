@@ -1,0 +1,302 @@
+[
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_vorn",
+  "dreiecke": 120,
+  "bytes": 29380
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_vorn_verwittert",
+  "dreiecke": 120,
+  "bytes": 29448
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_vorn_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 53816
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_vorn_zerstoert",
+  "dreiecke": 1352,
+  "bytes": 50552
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_mitte",
+  "dreiecke": 120,
+  "bytes": 29388
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_mitte_verwittert",
+  "dreiecke": 120,
+  "bytes": 29456
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_mitte_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 53824
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_mitte_zerstoert",
+  "dreiecke": 1352,
+  "bytes": 50560
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_hinten",
+  "dreiecke": 120,
+  "bytes": 29448
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_hinten_verwittert",
+  "dreiecke": 120,
+  "bytes": 29516
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_hinten_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 53888
+ },
+ {
+  "name": "ls_block_luke_riffel_verzinkt_1x1_hinten_zerstoert",
+  "dreiecke": 1352,
+  "bytes": 50596
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_vorn",
+  "dreiecke": 120,
+  "bytes": 33956
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_vorn_verwittert",
+  "dreiecke": 120,
+  "bytes": 34024
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_vorn_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 58392
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_vorn_zerstoert",
+  "dreiecke": 1400,
+  "bytes": 55156
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_mitte",
+  "dreiecke": 120,
+  "bytes": 33964
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_mitte_verwittert",
+  "dreiecke": 120,
+  "bytes": 34032
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_mitte_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 58400
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_mitte_zerstoert",
+  "dreiecke": 1400,
+  "bytes": 55160
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_hinten",
+  "dreiecke": 120,
+  "bytes": 34024
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_hinten_verwittert",
+  "dreiecke": 120,
+  "bytes": 34092
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_hinten_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 58460
+ },
+ {
+  "name": "ls_block_luke_riffel_gelb_1x1_hinten_zerstoert",
+  "dreiecke": 1400,
+  "bytes": 55204
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_vorn",
+  "dreiecke": 120,
+  "bytes": 50752
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_vorn_verwittert",
+  "dreiecke": 120,
+  "bytes": 50824
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_vorn_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 50828
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_vorn_zerstoert",
+  "dreiecke": 620,
+  "bytes": 48320
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_mitte",
+  "dreiecke": 120,
+  "bytes": 50760
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_mitte_verwittert",
+  "dreiecke": 120,
+  "bytes": 50828
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_mitte_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 50836
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_mitte_zerstoert",
+  "dreiecke": 620,
+  "bytes": 48324
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_hinten",
+  "dreiecke": 120,
+  "bytes": 50820
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_hinten_verwittert",
+  "dreiecke": 120,
+  "bytes": 50892
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_hinten_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 50896
+ },
+ {
+  "name": "ls_block_luke_holz_1x1_hinten_zerstoert",
+  "dreiecke": 620,
+  "bytes": 48376
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_vorn",
+  "dreiecke": 120,
+  "bytes": 64760
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_vorn_verwittert",
+  "dreiecke": 120,
+  "bytes": 64828
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_vorn_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 64832
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_vorn_zerstoert",
+  "dreiecke": 856,
+  "bytes": 61592
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_mitte",
+  "dreiecke": 120,
+  "bytes": 64768
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_mitte_verwittert",
+  "dreiecke": 120,
+  "bytes": 64832
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_mitte_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 64840
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_mitte_zerstoert",
+  "dreiecke": 856,
+  "bytes": 61596
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_hinten",
+  "dreiecke": 120,
+  "bytes": 64828
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_hinten_verwittert",
+  "dreiecke": 120,
+  "bytes": 64896
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_hinten_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 64900
+ },
+ {
+  "name": "ls_block_luke_gitterrost_1x1_hinten_zerstoert",
+  "dreiecke": 856,
+  "bytes": 61632
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_vorn",
+  "dreiecke": 120,
+  "bytes": 28112
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_vorn_verwittert",
+  "dreiecke": 120,
+  "bytes": 28180
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_vorn_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 52552
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_vorn_zerstoert",
+  "dreiecke": 1328,
+  "bytes": 50012
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_mitte",
+  "dreiecke": 120,
+  "bytes": 28120
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_mitte_verwittert",
+  "dreiecke": 120,
+  "bytes": 28188
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_mitte_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 52556
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_mitte_zerstoert",
+  "dreiecke": 1328,
+  "bytes": 50008
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_hinten",
+  "dreiecke": 120,
+  "bytes": 28180
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_hinten_verwittert",
+  "dreiecke": 120,
+  "bytes": 28248
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_hinten_beschaedigt",
+  "dreiecke": 120,
+  "bytes": 52616
+ },
+ {
+  "name": "ls_block_luke_dach_isoliert_1x1_hinten_zerstoert",
+  "dreiecke": 1328,
+  "bytes": 50072
+ }
+]

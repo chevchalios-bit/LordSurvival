@@ -37,7 +37,7 @@ def warnrand():
 def mats(v, zust):
     verw = zust != "heil"; r = 0.2 if zust == "verwittert" else 0.38
     rost = dict(rost_von="rusty_metal_02" if verw else None, rost=r, rost_fein=4, rost_ton=0.6)
-    zink = PH.mat("metal_plate_02", 2.0, name="ls_luke_zink%s" % ("_alt" if verw else ""), n=512, grau=0.85, ruhig=0.4 if not verw else 0.0, dunkel=1.0 if not verw else 0.85,
+    zink = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_luke_zink%s" % ("_alt" if verw else ""), n=512, tint=(150, 152, 150), metal=1.0, ruhig=0.55 if not verw else 0.15, dunkel=1.0 if not verw else 0.85,
                   **dict(rost, rost=r * 0.6))
     m = dict(zink=zink, scharnier=PH.farbe("ls_scharnier_stahl", (110, 110, 106), rough=0.45, metal=1.0),
              gummi=PH.farbe("ls_dichtung_schwarz", (16, 16, 16), rough=0.9))

@@ -11,6 +11,7 @@ IDs: ls_block_zaun_holz_<art>_<form>_<lage>[_zustand]
 Aufruf: python p41_zaun_holz.py <ausgabe> [arten] [formen] [lagen] [zustaende]"""
 import zlib, os, sys, math, json
 import numpy as np
+from glbbau import write_glb as _write_glb
 from glbbau import Mesh, write_glb
 import phmat as PH
 from p39_fluegeltor_holz import balken, FUGE_U, KACHEL
@@ -22,7 +23,7 @@ ARTEN = {"latten_natur": ("latten", None), "latten_weiss": ("latten", (226, 222,
          "bretter_sicht": ("bretter", None), "bretter_dunkel": ("bretter", (74, 54, 40))}
 FORMEN = {"gerade_1x1": (1, 1), "ende_1x1": (1, 1), "ecke_1x1": (1, 1), "gerade_1x2": (1, 2), "ende_1x2": (1, 2), "ecke_1x2": (1, 2),
           "tor_1x1": (1, 1), "tor_1x2": (1, 2)}
-LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
+LAGEN = {"mitte": 0.0, "vorn": 0.427, "hinten": -0.427}     # Pfosten und Halter buendig, Ueberstand <= 0,02 m
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 PFB = 0.09
 
@@ -151,6 +152,14 @@ def merge(M, B):
 
 def bounds(M):
     P_ = np.array([p for d in M.prims.values() for p in d["P"]]); return P_.min(0), P_.max(0)
+
+
+def write_glb(path, name, M, **kw):
+    """Statische beschaedigt/zerstoert-Bloecke in die Zelle einpassen (Vorabpruefung Ueberstand <= 0,02 m, BB1 16.12.)."""
+    ex = kw.get("extras") or {}
+    if not kw.get("parts") and ex.get("zustand") in ("beschaedigt", "zerstoert"):
+        w, h, t = ex["block_masse"]; M.einpassen((-w / 2, -0.02, -t / 2), (w / 2, h, t / 2))
+    return _write_glb(path, name, M, **kw)
 
 
 def baue(art, form, lage, zust, out):
