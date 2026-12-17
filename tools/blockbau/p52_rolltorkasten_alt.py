@@ -79,6 +79,20 @@ def baue(w, lage, zust, out, grund=False):
                 row.append((xx, y + 0.04 * t * t, zf - s * 0.012 + s * (0.16 * t * t + 0.03 * t * math.sin(x * 21 + y * 9)))); ru.append(((xx + uoff) / KF, y / KF))
             P2.append(row); U2.append(ru)
         M.gitter(m["blech"], P2, U2, hint=np.array((0, 0, float(s))))
+        # Lochraender (Pruefstelle 17.12.): oben eingerissener Blechlappen, unten Restblech nach innen gedrueckt, beide gezackt
+        xs3 = np.linspace(xr0 - 0.04, xr1 + 0.04, 14)
+        for oben in (True, False):
+            P3 = []; U3 = []
+            for k in range(4):
+                t = k / 3.0; row = []; ru = []
+                for i, x in enumerate(xs3):
+                    jag = 0.05 + 0.05 * abs(math.sin(x * 37 + (1.1 if oben else 2.3))) + 0.03 * abs(math.sin(x * 91))
+                    if oben: y = yf - 0.004 - jag * t; z = zf - s * 0.012 + s * 0.04 * t * t
+                    else: y = Y0 + 0.012 + jag * t; z = zf - s * 0.012 - s * 0.07 * t ** 1.5
+                    row.append((x, y, z)); ru.append(((x + uoff) / KF, y / KF))
+                P3.append(row if oben else row); U3.append(ru)
+            if oben: P3 = P3[::-1]; U3 = U3[::-1]
+            M.gitter(m["blech"], P3, U3, hint=np.array((0, 0, float(s))))
         M.box(m["innen"], xr0, xr1, Y0 + 0.012, yf - 0.004, min(zb, zb + s * 0.014), max(zb, zb + s * 0.014), ch=0.0, col=False)   # dunkles Kasteninneres im Loch
     M.cols.append(("box", (-B + 0.02, B - 0.02, Y0, yf, min(zf, zf - s * 0.012), max(zf, zf - s * 0.012))))
     # Kopfplatten (seitlich, etwas groesser) + Konsolenwinkel
