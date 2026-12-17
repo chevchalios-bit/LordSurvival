@@ -7,8 +7,10 @@ Baut auf p22/p25 auf (gleiche Geometrie, IDs, Masse, Lagen) und ergaenzt nur bei
 - Variante _v2: Gardinenrest an der Stange am Fluegel und verblasster Aufkleber
 - Glas-UV je Scheibe 0..1 (vorher planar in Metern: der Spiel-Shader hat das Scheibenbild nur am Rand geklemmt gelesen)
 - Leerknoten ls_fahnen: das Spiel haengt dann die Schmutzfahnen (Decal) auch auf Klinker unter die Sohlbank
-Aufruf: python p46_fenster_muster.py <ausgabeordner> [gross]   (gross = 2x1 und 2x2, Sohlbank/Laibung wie 1x1)"""
-import copy, io, math, os, sys
+Aufruf: python p46_fenster_muster.py <ausgabeordner> [gross]   (gross = 2x1 und 2x2, Sohlbank/Laibung wie 1x1)
+        python p46_fenster_muster.py <ausgabeordner> zustand   (2x1 und 2x2 verwittert und beschaedigt, alle Lagen, Texturen in tex/)
+Zustaende (Muster): verwittert = vergraut, Algen, Laeufer, mehr Lack ab, blindes Glas; beschaedigt = dazu Spruenge in jeder Scheibe, Aussenbank und Fensterbrett verrutscht."""
+import copy, io, math, os, sys, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import p22_fenster as F
@@ -23,7 +25,7 @@ FARB_MUSTER = (("pvc", "einfluegel", "braun"), ("pvc", "einfluegel", "anthrazit"
 # Texturfarbe; das Spiel daempft Profil/Lack noch mit 0,74 (WandsetStein.PvcProfil)
 FARBEN = {"pvc": {"weiss": (172, 166, 140), "braun": (94, 66, 50), "anthrazit": (72, 77, 84)},
           "holz": {"weiss": (168, 150, 112), "braun": (120, 78, 46), "anthrazit": (74, 78, 80)}}
-V = {"var": 1, "mat": "pvc", "farbe": "weiss"}
+V = {"var": 1, "mat": "pvc", "farbe": "weiss", "zust": "heil"}
 _mats0, _fluegel0 = F.mats, F.fluegel
 _cache = {}
 
@@ -152,14 +154,45 @@ def merke(name, fn):
     return _cache[name]
 
 
+def altprofil(mt, material, richtung):
+    """Verwittertes Profil aus dem gebrauchten: vergraut/vergilbt, gruener Schimmer und Laeufer; Holz verliert dazu weitere Lackschollen.
+    Name bleibt ls_pvcprofil_* / ls_fensterlack_* (Daempfung im Atlas und im Spiel)."""
+    name = mt.name + "_verw"
+    if name not in _cache:
+        a, nm, orm = (np.asarray(Image.open(io.BytesIO(b)).convert("RGB"), np.float32) for b in mt.custom)
+        a, orm = a.copy(), orm.copy(); n = a.shape[0]; rng = np.random.default_rng(97)
+        dreh = lambda x: x.T if richtung == "v" else x                       # u laeuft bei stehenden Profilen senkrecht
+        grau = a.mean(2, keepdims=True)
+        a = (a * 0.45 + grau * 0.55) * np.array((0.86, 0.84, 0.74), np.float32)
+        algen = np.clip((F._noise(rng, n, 5) * 0.6 + F._noise(rng, n, 23) * 0.4 - 0.48) * 3.0, 0, 1) * 0.55
+        a = a * (1 - algen[..., None]) + np.array((74, 80, 52), np.float32) * algen[..., None]
+        lauf = np.clip(dreh(F._streif(rng, n, 4, 46)) - 0.55, 0, 1) * 1.3
+        a = a * (1 - lauf[..., None] * 0.55) + np.array((60, 52, 40), np.float32) * lauf[..., None] * 0.55
+        schimmel = np.clip(F._noise(rng, n, min(n // 2, 110)) - 0.70, 0, 1) * 2.2
+        a *= (1 - np.clip(schimmel, 0, 0.6))[..., None]
+        rauh = np.clip(algen + lauf, 0, 1)
+        if material == "holz":
+            chip = dreh(abplatzer(rng, n))
+            holzton = np.array((112, 102, 86), np.float32) * (0.75 + 0.5 * dreh(F._streif(rng, n, min(n, 420), 12)))[..., None]
+            a = a * (1 - chip[..., None]) + holzton * chip[..., None]
+            a *= (1 - 0.45 * chip * (1 - np.roll(chip, 4, 0)))[..., None]
+            rauh = np.clip(rauh + chip, 0, 1)
+        orm[..., 1] = np.clip(orm[..., 1] + 70 * rauh, 0, 255)
+        m = Mat(name, name, custom=(F._f(a), mt.custom[1], F._f(orm)), metal=1.0, rough=1.0); m.noatlas = True
+        _cache[name] = m
+    return _cache[name]
+
+
 def mats(material, zust, seed=0):
     M = _mats0(material, zust, seed)
-    if zust != "heil": return M
+    if zust != "heil" and V["zust"] == "heil": return M
     profil, farbe = (pvc, V["farbe"]) if material == "pvc" else (holz, V["farbe"])
     M["RAHMEN"] = profil(farbe, "h"); M["RAHMEN_V"] = profil(farbe, "v")
     if material == "pvc": M["DICHT"] = M["FUGE"] = merke("dicht", dichtung)
     else: M["DICHT"] = merke("kitt_" + farbe, lambda: kitt(farbe))                             # Gehrungsfugen bleiben dunkel
-    g = copy.copy(F.glas(0.12 if V["var"] == 2 else 0.26, seed=seed)); g.fit = True; g.noatlas = True; M["GLAS"] = g
+    if V["zust"] != "heil":
+        M["RAHMEN"] = altprofil(M["RAHMEN"], material, "h"); M["RAHMEN_V"] = altprofil(M["RAHMEN_V"], material, "v")
+    g = copy.copy(F.glas({"heil": 0.12 if V["var"] == 2 else 0.26, "verwittert": 0.80, "beschaedigt": 0.55}[V["zust"]], seed=seed)); g.fit = True; g.noatlas = True; M["GLAS"] = g
     return M
 
 
@@ -305,6 +338,12 @@ def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=T
     ecke(m, a, c, 0.0105, 1, 0.18, 0.11); ecke(m, b, c, 0.0105, -1, 0.12, 0.07)                      # Glasecken unten
     yf = y0 + 0.040 if V["mat"] == "holz" else y0
     ecke(m, x0, yf, z1 + 0.0011, 1, 0.15, 0.065); ecke(m, x1, yf, z1 + 0.0011, -1, 0.10, 0.05)         # Fluegelecken
+    if V["zust"] != "heil":                                            # Dreck steht hoch in den Glasecken
+        ecke(m, a - rand, c - rand, 0.0108, 1, 0.36, 0.24); ecke(m, b + rand, c - rand, 0.0108, -1, 0.30, 0.18)
+    if V["zust"] == "beschaedigt":
+        rng = np.random.default_rng(zlib.crc32(("riss%s%.2f%.2f%.2f" % (V["mat"], x0, x1, y1)).encode()))
+        g0, g1, g2, g3 = x0 + sw + 0.004, x1 - sw - 0.004, y0 + sw + 0.004, y1 - sw - 0.004
+        for _ in range(2 if y1 - y0 > 1.2 else 1): F.risse(m, M, g0, g1, g2, g3, rng, z=0.0118)
     if V["var"] == 2:
         gardine(m, M["BESCHLAG_D"], a - 0.01, b + 0.01, c - 0.01, d + 0.01)
         aw, ah = 0.16, 0.11; ax, ay = b - aw - 0.012, c + 0.04
@@ -314,11 +353,26 @@ def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=T
 def baenke(m, w, zoff, stein):
     """Wie p25.baenke, aber Sohlbank mit eigener Gebrauchstextur (der Spiel-Austausch von ls_sohlbank_alu greift so nicht) und Schmutz obenauf."""
     YB = B.YB
+    schief = V["zust"] == "beschaedigt"
     Bk = copy.copy(C.mat("Concrete034", 1.0, "heil", (188, 180, 160), name="ls_fensterbank_innen", strength=0.4)); Bk.name = "ls_fensterbank_innen"; Bk.noatlas = True
     zf0, zf1 = zoff - 0.07, zoff + 0.065; x0, x1 = -w / 2, w / 2
+    def zelle(mk):                              # nach dem Schiefstellen nichts ueber die Zellenbreite hinaus
+        for mt, d_ in m.prims.items():
+            i0 = mk[0].get(mt, 0); d_["P"][i0:] = [(min(max(float(v[0]), x0), x1), float(v[1]), float(v[2])) for v in d_["P"][i0:]]
+    mk = m.mark()
     m.box(Bk, x0, x1, YB - 0.032, YB, max(-0.5, min(zf0 - 0.04, -0.47)), zf0 + 0.01, ch=0.005, col=False)
+    if schief:                                  # Fensterbrett innen: linkes Ende abgesackt (bleibt ueber der Zellenunterkante)
+        R = F.rot_z(math.atan(0.012 / w)); p = np.array((x1, YB - 0.032, 0.0)); m.xform(mk, R, p - R @ p)
+        zelle(mk)
+    hub = F.rot_z(math.atan(0.05 / w)); dreh = np.array((x0, YB, 0.0))        # beschaedigt: rechtes Ende der Aussenbank 5 cm hochgehebelt
+    def heben(mk):
+        if not schief: return
+        m.xform(mk, hub, dreh - hub @ dreh)
+        zelle(mk)
+    mk = m.mark()
     if stein:
         m.box(B.laibung(False, sturz=True), x0, x1, 0.0, YB, zf1 - 0.01, 0.5495, ch=0.004, col=False)
+        heben(mk)                              # Stein ist ein Riegel: hebt als Ganzes, Spalt darunter
     else:
         if "bank" not in _cache:
             n = 512; rng = np.random.default_rng(23)
@@ -333,12 +387,26 @@ def baenke(m, w, zoff, stein):
             a = a * (1 - s) + np.array((64, 56, 40), np.float32) * s
             A = tmat("ls_sohlbank_geb", a, 0.55); A.fit = False; A.uv = 1.0; _cache["bank"] = A
         A = _cache["bank"]
+        if V["zust"] != "heil":                                     # verwittert: gruen-braun angelaufen
+            if "bank_verw" not in _cache:
+                al, rng = np.asarray(Image.open(io.BytesIO(A.custom[0])).convert("RGB"), np.float32), np.random.default_rng(29)
+                t = np.clip((F._noise(rng, al.shape[0], 7) * 0.6 + F._noise(rng, al.shape[0], 40) * 0.4 - 0.42) * 2.6, 0, 1)[..., None] * 0.7
+                V_ = tmat("ls_sohlbank_geb_verw", al * 0.85 * (1 - t) + np.array((58, 62, 36), np.float32) * t, 0.75); V_.fit = False; V_.uv = 1.0; _cache["bank_verw"] = V_
+            A = _cache["bank_verw"]
+        mk = m.mark()
         m.box(A, x0, x1, YB - 0.012, YB, zf1 - 0.01, 0.5495, ch=0.002, col=False)
+        heben(mk)                              # Blech: nur das Deckblech, die Schuerze bleibt stehen
         m.box(A, x0, x1, 0.0, YB, 0.537, 0.5492, ch=0.002, col=False)
+    mk = m.mark()
     y = YB + 0.0012; D = merke("dreck", dreck_tex); saum = (0.504, 0.996)
     za, zb = min(zf1 + 0.09, 0.5495), min(zf1 + 0.06, 0.5495)
     viereck(m, D, (x0, y, za), (x0 + 0.62, y, za), (x0 + 0.62, y, zf1), (x0, y, zf1), hint=(0, 1, 0), u=saum)       # Saum am Blendrahmen
     viereck(m, D, (x1 - 0.30, y, zb), (x1, y, zb), (x1, y, zf1), (x1 - 0.30, y, zf1), hint=(0, 1, 0), u=saum)
+    if V["zust"] != "heil":                                          # Dreck ueber die ganze Bank
+        for k in range(int(w / 0.5)):
+            xa = x0 + 0.5 * k
+            viereck(m, D, (xa, y + 0.0006, 0.5495), (xa + 0.5, y + 0.0006, 0.5495), (xa + 0.5, y + 0.0006, zf1), (xa, y + 0.0006, zf1), hint=(0, 1, 0), u=saum)
+    heben(mk)
     if not stein: viereck(m, D, (x0, 0.0, 0.5498), (x0 + 0.34, 0.0, 0.5498), (x0 + 0.34, YB, 0.5498), (x0, YB, 0.5498), u=saum)
 
 
@@ -371,22 +439,26 @@ def spinnwebe(m, zoff, links, w=1, h=1):
             (xe - s * L, o, zt(0.12)) if links else (xe, o, zt(0.16)), (xe, o, zt(0.16)) if links else (xe - s * L, o, zt(0.12)))
 
 
-def bauen(material, stil, variante=1, lage="mitte", farbe="weiss", w=1, h=1):
+def bauen(material, stil, variante=1, lage="mitte", farbe="weiss", w=1, h=1, zust="heil"):
     """lage "alt" = Name ohne Suffix. farbe weiss = bisherige ID, sonst Suffix _braun / _anthrazit."""
     F.mats, F.fluegel, B.baenke = mats, fluegel, baenke
-    V.update(var=variante, mat=material, farbe=farbe)
-    name, m, blatts, part_t, anims, extras = B.bauen(material, stil, w, "heil", lage, h)
+    V.update(var=variante, mat=material, farbe=farbe, zust=zust)
+    basis = "heil" if zust == "heil" else "verschmutzt"                  # Blaetter bleiben beweglich, Innenputz gealtert
+    name, m, blatts, part_t, anims, extras = B.bauen(material, stil, w, basis, lage, h)
     zoff = B.LAGEN[lage]
-    M = F.mats(material, "heil")
+    M = F.mats(material, basis)
     x, y0, y1 = w / 2 - F.FW, B.YB + F.FW, h - F.FW; z1 = zoff + 0.065                        # Innenkante Blendrahmen
     if material == "holz": rundstab(m, M["RAHMEN"], M["RAHMEN_V"], -x, x, y0, y1, z1 - 0.002, 0.008)
     else: schraege(m, M["RAHMEN"], M["RAHMEN_V"], -x - 0.012, x + 0.012, y0 - 0.012, y1 + 0.012, 0.014, z1 + 0.0004, z1 - 0.014)
     spinnwebe(m, zoff, variante == 1 and material == "pvc", w, h)
+    if zust != "heil":
+        spinnwebe(m, zoff, not (variante == 1 and material == "pvc"), w, h)
+        name = name.replace("_verschmutzt", "")
     if stil.startswith("zweifluegel"):                       # Setzholz: stehende Maserung / Profil davor (p22 legt dort das liegende Bild)
         m.box(M["RAHMEN_V"], -0.022, 0.022, B.YB + F.FW + 0.004, h - F.FW - 0.004, zoff + 0.0495, zoff + 0.056, ch=0.0025, col=False)
     zusatz = ("_v%d" % variante if variante != 1 else "") + ("_" + farbe if farbe != "weiss" else "")
-    name = name.replace("_%dx%d" % (w, h), "_%dx%d" % (w, h) + zusatz)
-    extras = dict(extras, textur_quelle="eigene (prozedural), cc0:Concrete034, cc0:Plaster001", muster="p46", farbe=farbe)
+    name = name.replace("_%dx%d" % (w, h), "_%dx%d" % (w, h) + zusatz) + ("" if zust == "heil" else "_" + zust)
+    extras = dict(extras, textur_quelle="eigene (prozedural), cc0:Concrete034, cc0:Plaster001", muster="p46", farbe=farbe, zustand=zust)
     return name, m, blatts, part_t, anims, extras
 
 
@@ -457,8 +529,8 @@ def atlasen(meshes, kappe=1024):
                 d["C"] += [0] * len(ecken); d["S"] += [None] * len(ecken); d["I"] += (um.ravel() + n0).tolist()
 
 
-def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss", w=1, h=1):
-    name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage, farbe, w, h)
+def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss", w=1, h=1, zust="heil"):
+    name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage, farbe, w, h, zust)
     atlasen([m] + list(blatts.values()), 1024 if w == h == 1 else 2048)
     os.environ["LS_COLNAME"] = "-col" if blatts else "-colonly"
     write_glb(os.path.join(out, name + ".glb"), name, m, parts=blatts or None, part_t=part_t or None, anims=anims or None, extras=extras,
@@ -472,6 +544,14 @@ def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss", w=1, h
 
 if __name__ == "__main__":
     os.makedirs(sys.argv[1], exist_ok=True)
+    if "zustand" in sys.argv[2:]:
+        glbbau.EXTERN_TEX["dir"] = os.path.join(sys.argv[1], "tex")          # gemeinsame Texturen statt je GLB eingebettet
+        for material, stil in GROSS:
+            for h in (1, 2):
+                for zust in ("verwittert", "beschaedigt"):
+                    for lage in ("mitte", "vorn", "hinten") + (("alt",) if h == 1 else ()):
+                        schreiben(sys.argv[1], material, stil, 1, lage=lage, w=2, h=h, zust=zust)
+        sys.exit()
     if "gross" in sys.argv[2:]:                                 # nur die grossen Muster 2x1 / 2x2 (2x2 gibt es nur mit Einbaulage)
         for material, stil in GROSS:
             for h in (1, 2):

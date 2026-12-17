@@ -671,3 +671,11 @@ Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `to
 - Paare zum vollen Block: halb oben+unten, halb links+rechts, `giebel_unten_links`+`giebel_oben_rechts`, `giebel_unten_rechts`+`giebel_oben_links`. Nur `unten_*` trägt die Ortgangleiste, `oben_*` keine; `oben_*` nimmt die Texturvariante des Gegenstücks.
 - 168 bis 1252 Dreiecke. `vorab_pruefung.py`: 0 Fehler, 11 Hinweise (10 nur heil, 1 Texeldichte 158 auf einer Stirnseite).
 - Offen: Ein einzeln gesetzter `oben_*`-Giebel hat an der Schräge keine Leiste (nur Schnittfläche). Keine Zustände, keine Lagen. Ob `wandduenn.gdshader` die Zuschnitte richtig zeichnet, ist nicht geprüft.
+
+## Fenster 2x1 und 2x2: verwittert und beschädigt: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. `p46_fenster_muster.py <ordner> zustand`; 28 GLBs in `bilder_prio_a/fenster_muster_glb/` (Texturen in `tex/`), Bild `bilder_prio_a/fenster_zustaende.jpg` (Blender, **kein Spielbild**). PVC und Holz mit Sprossen, alle Lagen wie bei heil; die heil-Muster bleiben byte-gleich.
+- `_verwittert`: Profile vergraut mit Algen, Läufern und Stockflecken (Holz: zusätzliche Lackschollen), blindes Glas, hoher Dreck in den Glasecken, Spinnweben in beiden Ecken, Außenbank angelaufen (nur PVC; beim Holz ist sie das Wandmaterial).
+- `_beschaedigt`: wie verwittert, dazu Sprünge in jeder Scheibe (bei 2x2 je zwei Einschläge), Außenbank rechts 5 cm hochgehebelt, Fensterbrett innen links abgesackt. Alles innerhalb der Zellenbreite; Überstand nach außen wie bei heil (Sohlbank 5 cm).
+- 1162 bis 4096 Dreiecke. `vorab_pruefung.py` (Fenster-Ordner): 0 Fehler, 106 Hinweise (58 schwenkraum_m, 36 Sohlbank-Überstand, 11 Zustände, 1 Texturquellen-Protokoll).
+- Offen: nichts in Godot geprüft. Die Spielzustände heißen bisher `verschmutzt` / `gesprungen`; ob diese Namen statt `verwittert` / `beschaedigt` gelten sollen, ist vor dem Ausrollen zu entscheiden. Die Flügel bleiben auch beschädigt beweglich (das Spiel-`gesprungen` ist heute starr). Die Sprünge wirken hell und gezeichnet. Das Fensterbrett innen ist in der Vorschau nicht zu sehen.
