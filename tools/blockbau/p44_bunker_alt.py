@@ -47,7 +47,7 @@ def mats(v, zust):
     m["lack"] = PH.mat("green_metal_rust", 2.0, name="ls_bunker_altlack_%s%s" % (v, "_" + zust if verw else ""), n=1024, metal=0.0, rough_add=0.3,
                        tint=PH.MILITAER_OLIV if v == "oliv" else None, grau=0.0 if v == "oliv" else 0.92, dunkel=0.7 if v == "oliv" else 0.8, ruhig=0.0,
                        rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6)
-    m["niet"] = PH.mat("metal_plate_02", 2.0, name="ls_bunker_niet", n=128, grau=0.8, dunkel=0.35)
+    m["niet"] = PH.mat("metal_plate_02", 2.0, name="ls_bunker_niet", n=128, grau=0.8, dunkel=0.55, metal=0.6, rough=0.6)
     m["gelb"] = PH.mat("blue_metal_plate", 2.5, name="ls_bunker_warn_gelb_%s" % zust, tint=(184, 140, 34), dunkel=0.85, ruhig=0.0, n=512, metal=0.0, flach=0.1,
                        rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6)          # auch heil verschmutzt wie alt
     if v == "stahlgrau":        # Sicherheitstuer: Zarge/Baender grau-gruen wie das Blatt (Original 66,71,70 am Spielbild), Rostlaeufer oben
@@ -74,7 +74,7 @@ def mats(v, zust):
         m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_zarge_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=(38, 42, 52), ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              ruhig=0.3, dunkel=1.0, rost_von="rusty_metal_02", rost=0.04 + rr * 0.4, rost_flecken=0.12 * verw, saat=31, rost_farbe=(0.7, 0.5, 0.4), rost_fein=3, rost_ton=0.5)
         m["stahl"] = m["dunkel"]
-        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(22, 24, 27), dunkel=1.0, metal=0.3, flach=0.3, rough_add=0.1)   # alt: fast schwarze Koepfe
+        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(52, 55, 58), dunkel=1.0, metal=0.6, flach=0.3, rough=0.55)   # alt: dunkle Koepfe; im Spiellicht sonst schwarze Loecher (BB1 17.12.)
         m["rad"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_rad_%s" % zust, n=256, tint=(54, 56, 52), dunkel=1.0, metal=0.3, flach=0.4, rough_add=0.15,
                           rost_von="rusty_metal_02" if verw else None, rost=0.1 + 0.1 * (zust == "zerstoert"), rost_flecken=0.2 + 0.1 * (zust == "zerstoert"),
                           saat=33, rost_farbe=(0.3, 0.22, 0.18))   # Handrad dunkel graugruen Stahlguss wie alt; verwittert fleckig braun, kein Orange
@@ -83,20 +83,20 @@ def mats(v, zust):
         m["nabe"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_nabe", n=128, tint=(30, 33, 36), dunkel=1.0, metal=0.4, flach=0.3)
     if CUR.get("bauart") == "tor_3x2":    # Bunkertor 3x2: Original-Lack lack_gruen (CC0 green_metal_rust, aus altem GLB) unveraendert
         rr = {"heil": 0.0, "verwittert": 0.3, "beschaedigt": 0.38, "zerstoert": 0.55}[zust]
-        m["lack"] = dt_lack(zust, basis="lack_gruen", wolke_st=0.62)          # Originalset + kraeftige dunkle Schmutzwolken, Rost braun an Punkten/Laeufern
+        m["lack"] = dt_lack(zust, basis="lack_gruen", wolke_st=0.42)          # BB1 17.12. "sehr dunkel": Wolken schwaecher. Originalset + kraeftige dunkle Schmutzwolken, Rost braun an Punkten/Laeufern
         m["platte"] = m["lack"]
         m["kante"] = PH.mat("lack_gruen", 1.01, name="ls_bt32_kante", n=512, metal=0.0, dunkel=1.45, rough_add=-0.05)   # helle Lichtkante der Stege
         m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_bt32_zarge_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=(38, 43, 52), ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              ruhig=0.3, dunkel=1.0, rost_von="rusty_metal_02", rost=0.04 + rr * 0.5, rost_flecken=0.12 * verw, saat=23, rost_farbe=(0.7, 0.5, 0.4), rost_fein=3, rost_ton=0.5)
         m["stahl"] = m["dunkel"]
-        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_niet", n=128, tint=(34, 38, 44), dunkel=1.0, metal=0.4, flach=0.3)
+        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_niet", n=128, tint=(56, 60, 66), dunkel=1.0, metal=0.6, flach=0.3, rough=0.55)
     if CUR.get("bauart") == "tuer_2x2":   # Doppeltuer nach altem Spielbild: grau-oliver Lack mit feinen Rostpunkten + dunklen Wolken, Zarge anthrazit-blau
         rr = {"heil": 0.2, "verwittert": 0.4, "beschaedigt": 0.45, "zerstoert": 0.6}[zust]
         m["lack"] = dt_lack(zust)
         m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_zarge_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=DT_ZARGE, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              ruhig=0.3, dunkel=1.0, rost_von="rusty_metal_02", rost=rr * 0.5, rost_flecken=0.05 + 0.12 * verw, saat=17, rost_farbe=(0.7, 0.5, 0.4), rost_fein=3, rost_ton=0.5)
         m["stahl"] = m["dunkel"]
-        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_niet", n=128, tint=(34, 38, 44), dunkel=1.0, metal=0.4, flach=0.3)
+        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_niet", n=128, tint=(56, 60, 66), dunkel=1.0, metal=0.6, flach=0.3, rough=0.55)
         m["rad"] = m["niet"]                                   # Handrad dunkler Stahl wie alt (nicht rostig-orange)
     m["schild"] = PH.farbe("ls_bunker_typenschild_rand", (118, 116, 108), rough=0.55, metal=0.6)
     m["schild_tex"] = typenschild()
@@ -157,8 +157,19 @@ def schild(B, m, x0, x1, y0, y1, z):
     B.tri(m["schild_tex"], a, c, d, hint=np.array((0, 0, 1.0)), uvs=[(0, 1), (1, 0), (0, 0)])
 
 
+def kalotte(B, mat, x, y, z0, r, s=1, h=None, nu=12):
+    """Echter Nietkopf: Kuppel (glatte Normalen, Glanzlicht) ab z0 in Richtung s (BB1 17.12.: Zylinder = flache schwarze Scheiben im Spiel)."""
+    h = r * 0.6 if h is None else h; P = []; UV = []
+    for j in range(5):
+        t = j / 4.0; ph = t * math.pi / 2; rr = r * math.cos(ph) + 1e-5; zz = z0 + s * h * math.sin(ph)
+        ang = [2 * math.pi * i / nu * s for i in range(nu + 1)]
+        P.append([(x + rr * math.cos(a), y + rr * math.sin(a), zz) for a in ang]); UV.append([(i / nu, t) for i in range(nu + 1)])
+    B.gitter(mat, P, UV, hint=None)
+
+
 def niet(B, m, x, y, z, s, r=0.011):
-    B.tube(m["niet"], (x, y, z), (x, y, z + s * 0.009), r, segs=8, col=False)
+    B.tube(m["niet"], (x, y, z), (x, y, z + s * 0.003), r, segs=8, col=False)
+    kalotte(B, m["niet"], x, y, z + s * 0.003, r, s, h=r * 0.65, nu=10)
 
 
 def nietreihe(B, m, a, b, z, s, abst=0.14):
@@ -641,8 +652,8 @@ def bt33_fluegel(B, m, bw, H, sg, zust, xa, xb, xfrei, xband, z, s):
             B.xform(mk, Rz, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, dz(cx, cy)))
     def nt(x, y, r=0.02):                                                              # grosser dunkler Nietkopf (Kalotte angedeutet)
         zz = z + hr + dz(x, y)
-        B.tube(m["niet"], (x, y, zz - 0.004), (x, y, zz + 0.008), r, segs=12, col=False)
-        B.tube(m["niet"], (x, y, zz + 0.008), (x, y, zz + 0.013), r * 0.72, segs=12, col=False)
+        B.tube(m["niet"], (x, y, zz - 0.004), (x, y, zz + 0.003), r, segs=12, col=False)
+        kalotte(B, m["niet"], x, y, zz + 0.003, r, 1, h=r * 0.55)
     for (x0, x1, y0, y1) in ((xa, xa + 0.08, 0, H), (xb - 0.08, xb, 0, H), (xa + 0.08, xb - 0.08, 0, 0.08), (xa + 0.08, xb - 0.08, H - 0.08, H)):   # Randrahmen
         leiste(m["lack"], x0, x1, y0, y1, z - 0.006, z + hr)
     for y in (H / 3, 2 * H / 3):                                                     # Querstege

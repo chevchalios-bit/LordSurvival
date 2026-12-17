@@ -78,7 +78,7 @@ def mats(zust):
                          ruhig=0.3, rost_von="rusty_metal_02", rost=0.04 + r * 0.4, rost_flecken=0.1 * verw, saat=47, rost_farbe=(0.6, 0.45, 0.36), rost_fein=3, rost_ton=0.5)
     m["kante"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_kante", n=256, grau=1.0, dunkel=1.25, metal=0.7, flach=0.5)   # abgegriffene helle Kante
     m["stahl"] = m["dunkel"]
-    m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(34, 37, 40), dunkel=1.0, metal=0.55, flach=0.3, rough_add=0.0)
+    m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet_ps", n=128, tint=(54, 57, 60), dunkel=1.0, metal=0.6, flach=0.3, rough=0.5)
     m["blank"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_blank_%s" % ("alt" if verw else "neu"), n=256, grau=1.0, dunkel=1.5, metal=0.85, rough_add=-0.1, flach=0.5,
                         rost_von="rusty_metal_02" if verw else None, rost=0.2, rost_flecken=0.15, saat=49, rost_farbe=(0.5, 0.38, 0.3))
     return m

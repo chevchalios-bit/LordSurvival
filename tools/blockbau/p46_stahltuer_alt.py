@@ -40,7 +40,7 @@ def mats(art, zust):
         # Zarge ls_stahl_anthrazit, Stufe ls_beton (aus altem GLB); metallisch wie alt (spiegelt den Himmel = blau mit Rostwolken im Spiel)
         fl = {"heil": 0.0, "verwittert": 0.1, "beschaedigt": 0.16, "zerstoert": 0.24}[zust]
         ro = dict(rost_von="rusty_metal_02", rost=0.45, rost_flecken=fl, saat=13, rost_farbe=(0.8, 0.58, 0.44), rost_ton=0.5) if verw else {}
-        m["blatt"] = PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_stt_lager_%s" % zust, n=1024, metal=1.0, dunkel=0.72, rough_add=0.05 * verw, **ro)
+        m["blatt"] = PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_stt_lager_%s" % zust, n=1024, metal=0.6, dunkel=1.2, rough_add=0.05 * verw, **ro)
         m["dunkel"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_stt_lager_zarge%s" % ("_alt" if verw else ""), n=512, metal=1.0 if not verw else 0.7, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              **(dict(rost_von="rusty_metal_02", rost=0.3, rost_fein=2, rost_ton=0.5, dunkel=1.5, grau=0.4, rough_add=0.3) if verw else {}))   # verwittert: ausgeblichen
         m["beton"] = PH.mat("concrete_wall_006", 2.0, name="ls_stt_lager_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, tint=(168, 140, 98), dunkel=0.85 if not verw else 0.74)   # beige wie alt, etwas gedeckter (BB1: "heller Sandstein")
@@ -124,7 +124,7 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
     rostbild = np.clip(farbe * rl, 0, 255)
     grund = np.where(rm[..., None] > 0, grund, grund)
     gl = grund.mean(2, keepdims=True); grund = gl * np.array((0.84, 0.92, 1.06), np.float32)    # Blechgrund ohne Orangeschleier
-    a = grund * (1 - rm[..., None]) * 0.62 + rostbild * rm[..., None] * 0.72
+    a = grund * (1 - rm[..., None]) * 1.0 + rostbild * rm[..., None] * 0.85   # BB1 17.12.: im Spiel 2,2x dunkler als ALT (gemessen 13/17/28 zu 35/39/49)
     rand_h = np.asarray(Image.fromarray((rm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
     o = np.asarray(zuschnitt(arm, 3.5), np.float32).copy()
     fein = np.asarray(Image.open(os.path.join(PH.ROOT, "metal_plate_02_diff_2k.jpg")).convert("L").crop((0, 0, W, H // 2)).resize((W, H)), np.float32)
@@ -157,7 +157,7 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
     n_ = zuschnitt(nm, 0)
     mt = Mat("ls_stt_lager_front_%s_%d" % (zust, saat), "x", custom=(PH._jpg(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), W),
              PH._jpg(Image.fromarray(np.full((H, W, 3), (128, 128, 255), np.uint8)) if False else Image.fromarray(np.clip(np.stack([128 + 6 * hp, 128 - 6 * np.roll(hp, 1, 0), np.full_like(hp, 250)], 2), 0, 255).astype(np.uint8)), W, 88),   # nur Feinkorn, keine Blechfugen
-             PH._jpg(Image.fromarray(o.astype(np.uint8)), 512)), metal=1.0, rough=1.0, uv=1.0)
+             PH._jpg(Image.fromarray(o.astype(np.uint8)), 512)), metal=0.6, rough=1.0, uv=1.0)
     mt.noatlas = True; _BT[key] = mt
     return mt
 
