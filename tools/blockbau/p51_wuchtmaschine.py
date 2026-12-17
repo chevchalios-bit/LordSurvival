@@ -48,7 +48,8 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     WB.reset(); B = WB.Bau(name)
     lack = WB.mat_lack(farbe); dunkel = WB.mat_lack("anthrazit")
     stahl = WB.mat_einfach("stahl_blank_geoelt", (0.50, 0.50, 0.52), 0.32, 1.0)
-    chrom = WB.mat_einfach("stahl_verchromt_welle", (0.72, 0.72, 0.74), 0.16, 1.0)
+    chrom = WB.mat_einfach("stahl_verchromt_welle", (0.40, 0.40, 0.42), 0.30, 1.0)   # dunkles, leicht mattes Chrom (Pruefstelle v5: Welle wirkte weiss gestrichelt)
+    gewinde = WB.mat_einfach("stahl_gewinde_dunkel", (0.22, 0.22, 0.23), 0.45, 1.0)
     gummi = WB.mat_einfach("gummi_schwarz", (0.025, 0.025, 0.025), 0.75, 0.0)
     haube_m = WB.mat_einfach("kunststoff_haube_grau", (0.16, 0.17, 0.18), 0.55, 0.0)
     zink = WB.mat_einfach("stahl_wuchtgewicht_zink", (0.58, 0.58, 0.60), 0.45, 1.0)
@@ -92,8 +93,8 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     B.box(gummi, 0.14, 0.26, y0 - 0.12, y0 - 0.04, 0.06, 0.08, fase=0.006)
     # Aufkleber, Typenschild, Kreidezahl
     if schaden < 2:   # kleines Logo (Pruefstelle: kein Grossschild), bei Schaden halb abgezogen
-        mk = K.aufkleber_mat(name[9:30] + "_logo", "RABENMARK", (230, 228, 220), (30, 30, 32))
-        o = B.box(mk, x1 - 0.06 - (0.15 if schaden == 0 else 0.08), x1 - 0.06, y0 - 0.0015, y0, 0.76, 0.795, fase=0.0); K.flaeche_uv(o, 0, 2)
+        mk = K.aufkleber_mat(name[9:30] + "_logo", "RABENMARK", (176, 164, 128), (40, 36, 30))   # vergilbt statt weiss (Pruefstelle v5)
+        o = B.box(mk, x1 - 0.06 - (0.09 if schaden == 0 else 0.05), x1 - 0.06, y0 - 0.0015, y0, 0.77, 0.79, fase=0.0); K.flaeche_uv(o, 0, 2)
     oel = WB.mat_einfach("matte_oelfleck", (0.012, 0.011, 0.010), 0.12, 0.0)
     fleck(B, oel, (0.15, y0 + 0.05), 0.13, 0.0015, seed + 1, (1.5, 0.8))
     for k in range(3 + 5 * schaden):   # heruntergefallene Gewichte am Boden
@@ -136,8 +137,8 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     zyl(B, dunkel, (x0 - 0.03, wy, wz), 0.075, 0.06, "X", 28)                                  # Flansch
     zyl(B, stahl, (x0 - 0.07, wy, wz), 0.06, 0.02, "X", 28)
     zyl(B, chrom, (x0 - 0.22, wy, wz), 0.019, 0.30, "X", 18)                                  # Welle mit Gewinde
-    for k in range(9):
-        zyl(B, stahl, (x0 - 0.12 - k * 0.025, wy, wz), 0.0205, 0.006, "X", 18)
+    for k in range(16):   # feines Gewinde: viele schmale dunkle Gaenge, kaum ueber der Welle
+        zyl(B, gewinde, (x0 - 0.11 - k * 0.012, wy, wz), 0.0198, 0.005, "X", 18)
     for k, (yy, zz) in enumerate(((-0.17, 0.66), (-0.05, 0.66), (0.07, 0.66), (0.19, 0.66))):   # Kegel auf Bolzen (Seitenwand rechts)
         zyl(B, stahl, (x1 + 0.03, yy, zz), 0.008, 0.06, "X", 10)
         if k < schaden * 2: continue   # Kegel fehlen

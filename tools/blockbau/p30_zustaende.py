@@ -481,6 +481,7 @@ def kollision(ob, name):
     bm.to_mesh(me); bm.free()
     co = bpy.data.objects.new(name + "-convcolonly", me); bpy.context.scene.collection.objects.link(co)
     co.data.materials.clear()
+    co.matrix_world = ob.matrix_world.copy()   # Huelle in Objektkoordinaten -> gleiche Lage wie das Netz (Wucht v5: Huelle lag 13 cm versetzt)
     m = co.modifiers.new("d", "DECIMATE"); m.ratio = min(1.0, 180 / max(1, len(me.polygons)))
     bpy.context.view_layer.objects.active = co; bpy.ops.object.modifier_apply(modifier=m.name)
     return co
