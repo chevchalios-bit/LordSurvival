@@ -27,7 +27,8 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD Difficulty",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Player.TryMelee/Schuss (Schaden an Zombies)"
   },
   {
    "schluessel": "spielerschaden_erhalten",
@@ -41,7 +42,8 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD Difficulty",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Damage (Schaden an der Figur)"
   },
   {
    "schluessel": "erfahrung_faktor",
@@ -342,7 +344,8 @@
    ],
    "einheit": "%",
    "vorbild": "UL Infektion",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Tick Infektionsfortschritt"
   },
   {
    "schluessel": "tod_verlust",
@@ -358,7 +361,8 @@
     "alles löschen"
    ],
    "vorbild": "7DtD DropOnDeath",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Main.Die (nichts, alles, alles löschen; Gürtel/Rucksack wie alles bis Gürtelgruppen)"
   },
   {
    "schluessel": "beenden_verlust",
@@ -387,8 +391,25 @@
    ],
    "einheit": "%",
    "vorbild": "eigen",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Survival.ApplyRespawn"
   },
+  {
+   "schluessel": "tod_erfahrungsmalus",
+   "name": "Erfahrungsverlust beim Tod",
+   "kategorie": "Überleben",
+   "typ": "prozent",
+   "standard": 0,
+   "bereich": [
+    0,
+    50
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD DeathPenalty (Master 02 Tod: Erfahrungsmalus)",
+   "eingebaut": true,
+   "wirkt_auf": "PlayerXp.DeathPenalty (nimmt Prozent der Erfahrung der laufenden Stufe, nie eine Stufe)"
+  },
+
   {
    "schluessel": "blockschaden_spieler",
    "name": "Blockschaden durch Spieler",
