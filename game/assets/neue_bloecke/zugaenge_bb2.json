@@ -146673,6 +146673,1114 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
+  },
+  "ls_block_zauntor_maschendraht_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.165
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.1
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.99,
+    0.997,
+    0.281
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.113
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    1.0,
+    0.336
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
+  },
+  "ls_block_zauntor_maschendraht_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.165
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.267
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.175
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    1.0,
+    0.438
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
+  },
+  "ls_block_zauntor_maschendraht_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.102
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.282
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    0.997,
+    0.113
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.753
+  },
+  "ls_block_zauntor_maschendraht_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.988,
+    1.0,
+    0.44
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
+  },
+  "ls_block_zauntor_maschendraht_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.149
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_hinten.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.102
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.99,
+    0.997,
+    0.284
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_hinten_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.157
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    1.0,
+    0.278
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
+  },
+  "ls_block_zauntor_maschendraht_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_mitte.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.149
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.267
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_mitte_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.199
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    1.0,
+    0.392
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
+  },
+  "ls_block_zauntor_maschendraht_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_vorn.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.142
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.291
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_vorn_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    0.997,
+    0.123
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.897
+  },
+  "ls_block_zauntor_maschendraht_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_maschendraht_alt/ls_block_zauntor_maschendraht_2x1_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.988,
+    1.0,
+    0.426
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.668,
+    0.89
+   ],
+   "textur_quelle": "fab-angeglichen:stahl_verzinkt_rostadern (Original ls_r3_verzinkt/ls_r3_stahl nur Messwert), cc0:modular_chainlink_fence (Geflecht wie p68)",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, Poly Haven CC0 modular_chainlink_fence, concrete; Rost/Laeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
   }
  }
 }
