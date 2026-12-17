@@ -636,3 +636,9 @@ Eigene Geometrie; die royalty_free-Vorlage aus BlenderKit wurde dafuer weder geo
 - Zustaende: verwittert (Staub, Laeufer, Rost bzw. Weissoxid, Halme und Laub), beschaedigt (eine Lamelle aus dem Sitz, haengt durch; Delle, eine Schraube fehlt), zerstoert (Rahmenecke eingeschlagen, Draht gerissen, Lamellen haengen bzw. liegen in der Zelle; Kollision nur Rahmen).
 - 21 GLB, 2 Materialien je Block (Gitter-Atlas, Innenputz). Dreiecke heil 1180, verwittert 1404, beschaedigt etwa 2500, zerstoert etwa 4900. `vorab_pruefung.py`: 0 Fehler, 0 Hinweise.
 - Offen: nichts in Godot geprueft (Import, Mipmaps der duennen Draehte, Kollision). Kein Echtfoto, kein 7-Days-Vergleich. Keine Rostfahne in die Zelle darunter (waere ein Decal). Hinter duennen Wandsets staende das Innenfutter als Kasten in den Raum (gleiche Regel wie beim Fenster). Verbogene und haengende Lamellen sind von nahem facettiert.
+
+## Fenster-Muster 2x1 und 2x2 (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster aus `p46` (Aufruf `p46_fenster_muster.py <ordner> gross`), **nicht im Spielindex, nicht ausgerollt**, keine Note. PVC zweiflügelig und Holz zweiflügelig mit Sprossen, heil, weiss; 2x1 in vier Lagen, 2x2 in drei Lagen (wie heute ohne bündige Lage). Sohlbank, Laibungs-Slot, Innenfutter und Charakter wie beim 1x1; neu nur eine Deckleiste mit stehender Maserung auf dem Setzholz. Die 1x1-Muster bleiben byte-gleich. Bild `bilder_prio_a/fenster_gross_muster.jpg` (Blender, **kein Spielbild**), GLBs in `bilder_prio_a/fenster_muster_glb/`.
+- 1106 bis 1388 Dreiecke, 8 bis 10 Flächen (Zeichenaufrufe) je Block. `vorab_pruefung.py`: 0 Fehler, 19 Hinweise (schwenkraum_m, nur heil).
+- Offen: nichts in Godot geprüft (auch nicht, wo die Schmutzfahnen-Decals bei 2 m Breite sitzen). 2x2 hat wie der Bestand keinen Kämpfer, die Flügel sind 1,85 m hoch. Spinnwebe und Eckschmutz sind gleich gross wie beim 1x1 und fallen auf der grossen Fläche wenig auf.

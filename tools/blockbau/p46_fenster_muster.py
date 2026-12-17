@@ -7,7 +7,7 @@ Baut auf p22/p25 auf (gleiche Geometrie, IDs, Masse, Lagen) und ergaenzt nur bei
 - Variante _v2: Gardinenrest an der Stange am Fluegel und verblasster Aufkleber
 - Glas-UV je Scheibe 0..1 (vorher planar in Metern: der Spiel-Shader hat das Scheibenbild nur am Rand geklemmt gelesen)
 - Leerknoten ls_fahnen: das Spiel haengt dann die Schmutzfahnen (Decal) auch auf Klinker unter die Sohlbank
-Aufruf: python p46_fenster_muster.py <ausgabeordner>"""
+Aufruf: python p46_fenster_muster.py <ausgabeordner> [gross]   (gross = 2x1 und 2x2, Sohlbank/Laibung wie 1x1)"""
 import copy, io, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -18,6 +18,7 @@ import glbbau
 from glbbau import Mat, Mesh, write_glb
 
 MUSTER = (("pvc", "einfluegel", 1), ("pvc", "einfluegel", 2), ("holz", "sprossen", 1))
+GROSS = (("pvc", "zweifluegel"), ("holz", "zweifluegel_sprossen"))
 FARB_MUSTER = (("pvc", "einfluegel", "braun"), ("pvc", "einfluegel", "anthrazit"), ("holz", "sprossen", "braun"), ("holz", "sprossen", "anthrazit"))
 # Texturfarbe; das Spiel daempft Profil/Lack noch mit 0,74 (WandsetStein.PvcProfil)
 FARBEN = {"pvc": {"weiss": (172, 166, 140), "braun": (94, 66, 50), "anthrazit": (72, 77, 84)},
@@ -362,32 +363,34 @@ def netz_tex(seed):
     return tmat("ls_spinnwebe", a, 0.95, maske=True, double=True)
 
 
-def spinnwebe(m, zoff, links):
+def spinnwebe(m, zoff, links, w=1, h=1):
     """Ecke aus Blendrahmen, Laibung (Zellenkante) und Sturz; Tiefe auf die Zelle begrenzt (Lage vorn: fast flach auf der Rahmenecke)."""
     s = -1 if links else 1
-    zr = zoff + 0.068; xe = 0.497 * s; L = 0.20; zt = lambda dz: min(zr + dz, 0.499)
-    viereck(m, netz_tex(5 if links else 6), (xe, 0.997 - L, zt(0.05)) if links else (xe - s * L, 0.997 - L, zr), (xe - s * L, 0.997 - L, zr) if links else (xe, 0.997 - L, zt(0.05)),
-            (xe - s * L, 0.997, zt(0.12)) if links else (xe, 0.997, zt(0.16)), (xe, 0.997, zt(0.16)) if links else (xe - s * L, 0.997, zt(0.12)))
+    zr = zoff + 0.068; xe = (w / 2 - 0.003) * s; L = 0.20; o = h - 0.003; zt = lambda dz: min(zr + dz, 0.499)
+    viereck(m, netz_tex(5 if links else 6), (xe, o - L, zt(0.05)) if links else (xe - s * L, o - L, zr), (xe - s * L, o - L, zr) if links else (xe, o - L, zt(0.05)),
+            (xe - s * L, o, zt(0.12)) if links else (xe, o, zt(0.16)), (xe, o, zt(0.16)) if links else (xe - s * L, o, zt(0.12)))
 
 
-def bauen(material, stil, variante=1, lage="mitte", farbe="weiss"):
+def bauen(material, stil, variante=1, lage="mitte", farbe="weiss", w=1, h=1):
     """lage "alt" = Name ohne Suffix. farbe weiss = bisherige ID, sonst Suffix _braun / _anthrazit."""
     F.mats, F.fluegel, B.baenke = mats, fluegel, baenke
     V.update(var=variante, mat=material, farbe=farbe)
-    name, m, blatts, part_t, anims, extras = B.bauen(material, stil, 1, "heil", lage, 1)
+    name, m, blatts, part_t, anims, extras = B.bauen(material, stil, w, "heil", lage, h)
     zoff = B.LAGEN[lage]
     M = F.mats(material, "heil")
-    x, y0, y1 = 0.5 - F.FW, B.YB + F.FW, 1.0 - F.FW; z1 = zoff + 0.065                        # Innenkante Blendrahmen
+    x, y0, y1 = w / 2 - F.FW, B.YB + F.FW, h - F.FW; z1 = zoff + 0.065                        # Innenkante Blendrahmen
     if material == "holz": rundstab(m, M["RAHMEN"], M["RAHMEN_V"], -x, x, y0, y1, z1 - 0.002, 0.008)
     else: schraege(m, M["RAHMEN"], M["RAHMEN_V"], -x - 0.012, x + 0.012, y0 - 0.012, y1 + 0.012, 0.014, z1 + 0.0004, z1 - 0.014)
-    spinnwebe(m, zoff, variante == 1 and material == "pvc")
+    spinnwebe(m, zoff, variante == 1 and material == "pvc", w, h)
+    if stil.startswith("zweifluegel"):                       # Setzholz: stehende Maserung / Profil davor (p22 legt dort das liegende Bild)
+        m.box(M["RAHMEN_V"], -0.022, 0.022, B.YB + F.FW + 0.004, h - F.FW - 0.004, zoff + 0.0495, zoff + 0.056, ch=0.0025, col=False)
     zusatz = ("_v%d" % variante if variante != 1 else "") + ("_" + farbe if farbe != "weiss" else "")
-    name = name.replace("_1x1", "_1x1" + zusatz)
+    name = name.replace("_%dx%d" % (w, h), "_%dx%d" % (w, h) + zusatz)
     extras = dict(extras, textur_quelle="eigene (prozedural), cc0:Concrete034, cc0:Plaster001", muster="p46", farbe=farbe)
     return name, m, blatts, part_t, anims, extras
 
 
-def atlasen(meshes):
+def atlasen(meshes, kappe=1024):
     """Alle Fenstermaterialien ausser Glas und Laibungs-Slots in zwei Bilder packen (deckend JPEG, Maske PNG): je Knoten hoechstens
     zwei eigene Flaechen statt bis zu neun. Kachelnde UVs werden dabei ausgerollt, beidseitige Teile bekommen Rueckseiten-Dreiecke.
     Die 0,74-Daempfung, die das Spiel sonst auf ls_pvcprofil_*/ls_fensterlack_* legt, steckt hier im Bild."""
@@ -409,7 +412,7 @@ def atlasen(meshes):
             alle = np.concatenate([t.reshape(-1, 2) for _, _, _, t in liste]); lo, hi = alle.min(0), alle.max(0)
             H, W = bilder[0].shape[:2]
             if all(b.reshape(-1, b.shape[2]).std(0).max() < 1.5 for b in bilder): groesse, fest_uv = (8, 8), True      # einfarbig
-            else: groesse, fest_uv = tuple(int(min(max(math.ceil((hi[i] - lo[i]) * n), 8), 1024)) for i, n in ((0, W), (1, H))), False
+            else: groesse, fest_uv = tuple(int(min(max(math.ceil((hi[i] - lo[i]) * n), 8), kappe)) for i, n in ((0, W), (1, H))), False
             stuecke.append(dict(mt=mt, liste=liste, bilder=bilder, lo=lo, span=np.maximum(hi - lo, 1e-6), groesse=groesse, fest=fest_uv))
         BREITE, R, mass = 2048, 6, 0.72
         stuecke.sort(key=lambda e: (-e["groesse"][1], e["mt"].name))
@@ -454,9 +457,9 @@ def atlasen(meshes):
                 d["C"] += [0] * len(ecken); d["S"] += [None] * len(ecken); d["I"] += (um.ravel() + n0).tolist()
 
 
-def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss"):
-    name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage, farbe)
-    atlasen([m] + list(blatts.values()))
+def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss", w=1, h=1):
+    name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage, farbe, w, h)
+    atlasen([m] + list(blatts.values()), 1024 if w == h == 1 else 2048)
     os.environ["LS_COLNAME"] = "-col" if blatts else "-colonly"
     write_glb(os.path.join(out, name + ".glb"), name, m, parts=blatts or None, part_t=part_t or None, anims=anims or None, extras=extras,
               empties=[dict(name="ls_fahnen", parent=name, t=(0, 0, 0))])
@@ -469,6 +472,12 @@ def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss"):
 
 if __name__ == "__main__":
     os.makedirs(sys.argv[1], exist_ok=True)
+    if "gross" in sys.argv[2:]:                                 # nur die grossen Muster 2x1 / 2x2 (2x2 gibt es nur mit Einbaulage)
+        for material, stil in GROSS:
+            for h in (1, 2):
+                for lage in ("mitte", "vorn", "hinten") + (("alt",) if h == 1 else ()):
+                    schreiben(sys.argv[1], material, stil, 1, lage=lage, w=2, h=h)
+        sys.exit()
     for muster in MUSTER:
         for lage in ("mitte", "vorn", "hinten", "alt"):
             schreiben(sys.argv[1], *muster, lage=lage)
