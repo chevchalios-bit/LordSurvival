@@ -49,8 +49,8 @@ def mats(v, zust):
     rr = {"heil": 0.0, "verwittert": 0.25, "beschaedigt": 0.35, "zerstoert": 0.5}[zust]
     ro = dict(rost_von="rusty_metal_02", rost=rr * 0.3, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # keine gestempelten Flecken: Laeufer kommen aus dem Set
     laeufer_set(); pz = "ls_rolltor_lamelle" if zust == "heil" else "ls_rolltor_lamelle_laeufer"
-    m["panzer"] = PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s" % zust, n=1024, metal=0.55, rough_add=0.05 if zust == "heil" else 0.15,
-                         dunkel=1.5, grau=0.0, flach=0.6, ruhig=0.25, **ro)   # BB1 17.12.: Rost wiederholt sich/zu dunkel -> heller, Flecken flacher   # Originalwolken bleiben   # verwittert: stumpfer, ausgeblichen
+    m["panzer"] = PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s" % zust, n=1024, metal=1.0, rough_add=0.0 if zust == "heil" else 0.1,
+                         dunkel=1.0, grau=0.0, **ro)   # Originalwolken bleiben   # verwittert: stumpfer, ausgeblichen
     m["unten"] = [PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s_u%d" % (zust, k), n=512, metal=1.0, dunkel=d_,
                          rost_von="rusty_metal_02", rost=min(1.0, rr + r_), rost_fein=1, rost_ton=0.45) for k, (d_, r_) in enumerate(((0.7, 0.3), (0.8, 0.2), (0.9, 0.1)))]
     ro2 = dict(rost_von="rusty_metal_02", rost=rr * 0.6, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # Blende/Schiene: nur Rostschleier, keine Flecken

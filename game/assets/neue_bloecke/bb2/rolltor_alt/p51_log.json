@@ -12,7 +12,7 @@
  {
   "name": "ls_block_rolltor_3x3_mitte_beschaedigt",
   "dreiecke": 2128,
-  "bytes": 435152
+  "bytes": 435148
  },
  {
   "name": "ls_block_rolltor_3x3_mitte_zerstoert",
@@ -32,17 +32,17 @@
  {
   "name": "ls_block_rolltor_3x3_vorn_beschaedigt",
   "dreiecke": 2128,
-  "bytes": 435132
+  "bytes": 435128
  },
  {
   "name": "ls_block_rolltor_3x3_vorn_zerstoert",
   "dreiecke": 8656,
-  "bytes": 392832
+  "bytes": 392828
  },
  {
   "name": "ls_block_rolltor_3x3_hinten",
   "dreiecke": 2060,
-  "bytes": 267700
+  "bytes": 267696
  },
  {
   "name": "ls_block_rolltor_3x3_hinten_verwittert",
@@ -72,7 +72,7 @@
  {
   "name": "ls_block_rolltor_4x3_mitte_verwittert",
   "dreiecke": 2248,
-  "bytes": 530936
+  "bytes": 530932
  },
  {
   "name": "ls_block_rolltor_4x3_mitte_beschaedigt",
@@ -107,7 +107,7 @@
  {
   "name": "ls_block_rolltor_4x3_hinten",
   "dreiecke": 2196,
-  "bytes": 273132
+  "bytes": 273128
  },
  {
   "name": "ls_block_rolltor_4x3_hinten_verwittert",
@@ -142,7 +142,7 @@
  {
   "name": "ls_block_rolltor_4x3_hinten_halboffen",
   "dreiecke": 4048,
-  "bytes": 243904
+  "bytes": 243900
  },
  {
   "name": "ls_block_rolltor_4x3_halboffen",
@@ -157,7 +157,7 @@
  {
   "name": "ls_block_rolltor_4x3_mitte_ausgerissen",
   "dreiecke": 10932,
-  "bytes": 452604
+  "bytes": 452600
  },
  {
   "name": "ls_block_rolltor_4x3_vorn_ausgerissen",
@@ -187,7 +187,7 @@
  {
   "name": "ls_block_rolltor_5x4_mitte_zerstoert",
   "dreiecke": 14968,
-  "bytes": 562700
+  "bytes": 562696
  },
  {
   "name": "ls_block_rolltor_5x4_vorn",
@@ -207,7 +207,7 @@
  {
   "name": "ls_block_rolltor_5x4_vorn_zerstoert",
   "dreiecke": 14968,
-  "bytes": 562668
+  "bytes": 562664
  },
  {
   "name": "ls_block_rolltor_5x4_hinten",
@@ -247,17 +247,17 @@
  {
   "name": "ls_block_rolltor_7x4_mitte_beschaedigt",
   "dreiecke": 2704,
-  "bytes": 923944
+  "bytes": 923940
  },
  {
   "name": "ls_block_rolltor_7x4_mitte_zerstoert",
   "dreiecke": 19472,
-  "bytes": 679064
+  "bytes": 679060
  },
  {
   "name": "ls_block_rolltor_7x4_vorn",
   "dreiecke": 2636,
-  "bytes": 309888
+  "bytes": 309884
  },
  {
   "name": "ls_block_rolltor_7x4_vorn_verwittert",
@@ -297,6 +297,6 @@
  {
   "name": "ls_block_rolltor_7x4",
   "dreiecke": 2636,
-  "bytes": 309868
+  "bytes": 309864
  }
 ]
