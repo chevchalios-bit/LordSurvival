@@ -147781,6 +147781,924 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band gebrochen, Fluegel haengt am unteren Band, Schlossseite am Boden, Geflecht zerrissen"
+  },
+  "ls_block_schranke_komplett_4x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_hinten.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_hinten_beschaedigt.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.92,
+    0.98,
+    0.671
+   ],
+   "unterkante_y": -0.003,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_hinten_verwittert.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_hinten_zerstoert.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.645,
+    1.008,
+    0.653
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Baum abgebrochen, Stumpf haengt, Reststueck liegt in der Zelle, Gehaeuse verbeult, Stuetze schief"
+  },
+  "ls_block_schranke_komplett_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_mitte.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_mitte_beschaedigt.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.944,
+    0.98,
+    0.54
+   ],
+   "unterkante_y": -0.003,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_mitte_verwittert.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_mitte_zerstoert.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.645,
+    1.008,
+    0.649
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Baum abgebrochen, Stumpf haengt, Reststueck liegt in der Zelle, Gehaeuse verbeult, Stuetze schief"
+  },
+  "ls_block_schranke_komplett_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_vorn.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_vorn_beschaedigt.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.944,
+    0.98,
+    0.54
+   ],
+   "unterkante_y": -0.003,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_vorn_verwittert.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.965,
+    0.977,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen_hoch",
+   "durchfahrt_m": 2.85
+  },
+  "ls_block_schranke_komplett_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_komplett_4x1_vorn_zerstoert.glb",
+   "raster": [
+    4,
+    1,
+    1
+   ],
+   "masse_m": [
+    3.644,
+    1.008,
+    0.656
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "komplett",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "schwenkraum_m": 4.48,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Baum abgebrochen, Stumpf haengt, Reststueck liegt in der Zelle, Gehaeuse verbeult, Stuetze schief"
+  },
+  "ls_block_schranke_sockel": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "benutzt"
+  },
+  "ls_block_schranke_sockel_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "benutzt"
+  },
+  "ls_block_schranke_sockel_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.835,
+    0.892,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Pfosten angefahren, leicht schief"
+  },
+  "ls_block_schranke_sockel_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Rost, ausgeblichen"
+  },
+  "ls_block_schranke_sockel_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.909,
+    0.941,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Pfosten schief, Kopf verdreht"
+  },
+  "ls_block_schranke_sockel_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "benutzt"
+  },
+  "ls_block_schranke_sockel_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.892,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Pfosten angefahren, leicht schief"
+  },
+  "ls_block_schranke_sockel_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Rost, ausgeblichen"
+  },
+  "ls_block_schranke_sockel_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.869,
+    0.937,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Pfosten schief, Kopf verdreht"
+  },
+  "ls_block_schranke_sockel_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "benutzt"
+  },
+  "ls_block_schranke_sockel_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.892,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Pfosten angefahren, leicht schief"
+  },
+  "ls_block_schranke_sockel_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.82,
+    0.89,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Rost, ausgeblichen"
+  },
+  "ls_block_schranke_sockel_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke_alt/ls_block_schranke_sockel_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.92,
+    0.94,
+    0.54
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "sockel",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.935,
+    0.96,
+    0.56
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack rot/weiss/anthrazit, Original ls_r3_* nur Messwert), cc0:metal_plate_02, cc0:rusty_metal_02, cc0:concrete_wall_006",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02, concrete_wall_006; Ringel/Typenfeld prozedural"
+   ],
+   "funktion": "statisch",
+   "zustand_info": "Pfosten schief, Kopf verdreht"
   }
  }
 }
