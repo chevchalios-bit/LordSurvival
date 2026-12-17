@@ -392,7 +392,8 @@ def _glas_sektion(B, m, i, zust, zl, glas, rng, var):
     z0, z1 = zl - DS, zl
     bx(B, ra, -XL, XL, y0 + 0.002, y0 + rw, z0, z1, ch=0.004)
     bx(B, ra, -XL, XL, y0 + HS - rw, y0 + HS - 0.002, z0, z1, ch=0.004)
-    bx(B, ra, -XL, XL, y0 + rw - 0.006, y0 + rw, z1 - 0.004, z1 + 0.004, ch=0.0015)                  # Profilnase
+    for s in (-1, 1): bx(B, m["griff"], s * XL, s * (XL + 0.005), y0 + 0.004, y0 + HS - 0.004, z0 - 0.001, z1 + 0.001, ch=0.0015)   # Kunststoff-Endkappen der Sektion
+    bx(B, m["gummi"], -XL + 0.01, XL - 0.01, y0 + 0.0, y0 + 0.004, z1 - 0.006, z1 - 0.001, ch=0.0)                         # Fingerklemmschutz-Fuge (dunkel)
     for s in (-1, 1): bx(B, ra, s * (XL - rs), s * XL, y0 + rw, y0 + HS - rw, z0, z1, ch=0.004)
     for xm in MULL: bx(B, ra, xm - ps / 2, xm + ps / 2, y0 + rw, y0 + HS - rw, z0 + 0.004, z1 - 0.003, ch=0.003)
     B.cols.append(("box", (-XL, XL, y0, y0 + HS, z0, z1)))
