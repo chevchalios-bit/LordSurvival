@@ -172,14 +172,19 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
         for pg in t.data.polygons: pg.use_smooth = True
     zyl(B, dunkel, (x0 - 0.24, wy + 0.40, wz), 0.014, 0.34, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
     o = B.box(dunkel, x0 - 0.10, x0 - 0.02, wy + 0.30, wy + 0.43, wz - 0.025, wz + 0.035, fase=0.008)   # Haubenhebel bis ins Gelenk (dreht mit)
-    zyl(B, dunkel, (x0 - 0.04, wy + 0.40, wz), 0.03, 0.06, "X", 16)                             # Gelenk
-    stab(B, dunkel, (x0 - 0.04, wy + 0.40, wz), (x0 + 0.02, y1 - 0.02, wz - 0.06), 0.03)
     if schaden == 2:   # Haube abgerissen: liegt schraeg vor der Maschine am Boden (in der Zelle)
         piv = Vector((x0 - 0.24, wy, wz))
         drehen(B, ab, Matrix.Translation((0.10, -0.02, -0.30)) @ Matrix.Translation(piv) @ Matrix.Rotation(1.35, 4, "X") @ Matrix.Rotation(0.3, 4, "Z") @ Matrix.Translation(-piv))
     elif haube == "oben":   # hochgeklappt: Schale um das Gelenk (Achse x) nach hinten oben drehen
         piv = Vector((0, wy + 0.40, wz))
         drehen(B, ab, Matrix.Translation(piv) @ Matrix.Rotation(-0.85, 4, "X") @ Matrix.Translation(-piv))
+    # Gelenk + Lagerarm sind fest am Korpus (drehen nicht mit), sonst schwebt die Haube
+    if schaden == 2:   # abgerissen: Lagerarm mit Bruchstummel bleibt stehen
+        stab(B, dunkel, (x0 - 0.02, wy + 0.40, wz - 0.01), (x0 + 0.02, y1 - 0.02, wz - 0.06), 0.03)
+    else:
+        zyl(B, dunkel, (x0 - 0.04, wy + 0.40, wz), 0.03, 0.06, "X", 16)                         # Gelenk
+        stab(B, dunkel, (x0 - 0.04, wy + 0.40, wz), (x0 + 0.02, y1 - 0.02, wz - 0.06), 0.03)
+    B.box(dunkel, x0 - 0.005, x0 + 0.01, y1 - 0.10, y1 - 0.01, wz - 0.12, wz + 0.02, fase=0.004)   # Lagerplatte am Korpus
 
     # --- Knoten, Kollision, Mitte in die Zelle, Export ---
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
