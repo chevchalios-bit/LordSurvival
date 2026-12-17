@@ -58,11 +58,11 @@ Auftragsliste bzw. aus den Originalbildern zurückgerechnet: Kiosk passt auf etw
 
 | Auftrag | Kamera (name:pos:ziel, FOV) |
 |---|---|
-| Attika gerade, 4 Zustände | `k:3.08,0.801,4.398:0,0.301,-0`, FOV 38 |
-| Attika Außenecke | `k:2.327,0.801,3.388:-0.152,0.301,-0.152`, FOV 38 |
-| Attika Ende links | `k:2.531,0.801,3.4:0.15,0.301,-0`, FOV 38 |
-| Eckpfeiler | `k:2.609,1.048,3.728:-0.001,0.548,0`, FOV 38 |
-| Kiosk, 4 Zustände (bb1_034..037) | `k:2.237,1.75,6.482:0.5,1.5,0.001`, FOV 38 |
+| Attika gerade, 4 Zustände | `k:3.083,1.645,4.403:0,0.301,-0`, FOV 38 |
+| Attika Außenecke | `k:2.33,1.383,3.392:-0.152,0.301,-0.152`, FOV 38 |
+| Attika Ende links | `k:2.534,1.34,3.404:0.15,0.301,-0`, FOV 38 |
+| Eckpfeiler | `k:2.612,1.687,3.732:-0.001,0.548,0`, FOV 38 |
+| Kiosk, 4 Zustände (bb1_034..037) | `k:2.097,2.271,5.96:0.5,1.5,0.001`, FOV 38 |
 | Zusatz Kiosk nah | `k:1.018,1.6,1.933:0.5,1.45,0.001`, FOV 60 |
 
 Zeit 10.5, Wetter klar (Vorgaben von spiel_vorschau), Auflösung 1600x900, `--nur-eigene --gras_frei 4`.
