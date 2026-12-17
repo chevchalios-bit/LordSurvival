@@ -481,3 +481,18 @@ Je Ausbruch per Saat (crc32 aus Block und Nummer) eines von vier Profilen: zacki
 - Schlitz mit schiefen, unterschiedlich breiten Raendern, offenen und zugespachtelten Abschnitten; Dose mit Kunststoffrand, Einsatz bzw. Tragsteg mit Aderenden.
 - Bild `bilder_prio_a/innenputz.jpg` (Shaderlogik in numpy nachgerechnet, in Blender gerendert, **kein Spielbild**).
 - Geprueft: `dotnet build -c Debug` 0 Fehler. **Nicht geprueft:** Shader nie von Godot uebersetzt, neuer Test "Innenputz-Dosen" nicht gelaufen. GPU-Zeit nicht gemessen (bis 18 Gitterzellen je Pixel auf Rueckseiten).
+
+## Sturz-Bloecke: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `tools/blockbau/p52_sturz_muster.py` (+ `_tafel.py`), GLBs `bilder_prio_a/sturz_muster_glb/`, Bild `bilder_prio_a/sturz_muster.jpg` (Blender, **kein Spielbild**).
+
+| ID (je heil, _verwittert, _beschaedigt als 1x1; 2x1 nur heil) | Inhalt |
+|---|---|
+| ls_block_sturz_klinker_1x1 / _2x1 | Grenadierschicht (12 Steine je m, 0,25 m hoch) auf Stahlwinkel mit Rost; beschaedigt: Winkel haengt durch, Steine verrutscht, einer gebrochen |
+| ls_block_sturz_beton_1x1 / _2x1 | Fertigteilsturz: Poren, Moertelfugen, Rostpunkte mit Fahnen; beschaedigt: Ausbrueche unten, ein Stab |
+| ls_block_sturz_stahlbeton_1x1 / _2x1 | Schalungsscan, Spannstellen mit Rostfahnen, Tropfnut; beschaedigt: Bewehrung und Buegel frei |
+
+- Mass wie p25/p46: Block w x 1 x 1 m, sitzt direkt ueber dem Fensterblock; oberhalb der 0,25 m liegt der Laibungs-Slot (Nachbar-Wandmaterial), innen Innenputz. Die vorhandenen `ls_block_sturz_<w>x1` bleiben.
+- Texturen: ambientCG Bricks097, Poly Haven concrete_wall_006 / concrete_layers_02 (alle CC0, schon im Projekt), Alterung selbst gerechnet.
+- Dreiecke 170 bis 654; Materialien 3 bis 5 je Block. `vorab_pruefung.py`: 0 Fehler, 6 Hinweise (Zustaende).
+- Offen: Rostfahnen bleiben auf dem Sturz selbst, nichts laeuft in die Fensterzelle darunter (dafuer waere ein Decal wie `ls_fahnen` noetig). Klinkersteine wirken noch plattenartig. Auflager ueber die Oeffnung hinaus gibt es nicht. Nichts in Godot geprueft.
