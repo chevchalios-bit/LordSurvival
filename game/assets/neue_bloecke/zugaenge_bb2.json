@@ -132458,6 +132458,573 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_haustuer_holz_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.529
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_haustuer_holz_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.52
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_haustuer_holz_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.183
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_haustuer_holz_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_haustuer_holz_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.538
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "haustuer",
+   "bauart": "haustuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.834,
+    1.905
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ],
+   "quellen": [
+    "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
+   ],
+   "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
   }
  }
 }
