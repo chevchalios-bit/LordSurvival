@@ -1,7 +1,7 @@
 """P52 MUSTER Sturz-Bloecke je Material (Master v19 Kap. 04d/13d). Noch nicht ausgerollt: nicht im Index, Spielcode unveraendert.
 Block w x 1 x 1 m (w = Fensterbreite wie p25/p46), Ursprung unten Mitte, Front +Z, alles in der Zelle. Unten 0,25 m Sturz,
 darueber Wand im Slot ls_laibung_putz (das Spiel belegt ihn mit dem Nachbar-Wandmaterial), innen Innenputz.
-klinker = Grenadierschicht (13 Steine je m, Einzelsteine) auf duenner Stahlwinkelkante, Auflager in eigenen Nachbarbloecken; beton = Fertigteilsturz; stahlbeton = Ortbeton mit Brettschalung und Tropfnut.
+klinker = Grenadierschicht (13 Steine je m, Einzelsteine) auf duenner Stahlwinkelkante, Enden buendig an der Zellengrenze (keine Auflager-/Nachbarbloecke); beton = Fertigteilsturz; stahlbeton = Ortbeton mit Brettschalung und Tropfnut.
 Texturen: Klinker-Steinpool der Wand (ambientCG, steinpool_cc0.json) und Poly Haven concrete_wall_006 / concrete_layers_02 (alle CC0), Alterung und Rost selbst gerechnet.
 Aufruf: python p52_sturz_muster.py <ausgabeordner>"""
 import io, json, math, os, sys, zlib
@@ -335,7 +335,6 @@ def beton_sturz(art, w, zust):
 # Einzelsteine aus dem Steinpool der Klinkerwand (steinpool_cc0.json), Grenadier etwas dunkler. Fuge 10 mm, 12 mm tief, Fase 5 mm.
 PRO_M = 13                              # Grenadiere je Meter (Stein 67 mm + Fuge 10 mm)
 TEIL = 1.0 / PRO_M
-AUF = 2 * TEIL                          # Auflager: 2 Steine = 15,4 cm in die Laibung (liegt im Nachbarblock)
 FUGE_G = 0.010
 ZF, ZM, ZH = 0.5, 0.488, 0.385          # Steinvorderseite, Fugenmoertel, Steinrueckseite
 Y0 = 0.007                              # Steine liegen auf der 6-mm-Kante des Winkels
@@ -525,6 +524,14 @@ def bauch_fn(zust, lx0, lx1):
     return lambda x: -durch * max(0.0, math.sin(math.pi * min(1.0, max(0.0, (x - lx0) / (lx1 - lx0)))))
 
 
+def enden(m, MO, x0, x1):
+    """Stirnseiten sauber schliessen (kein Auflager in Nachbarbloecken): Moertel zwischen Hintermauerung und Fugenebene, Deckel am Winkel."""
+    S = rostmat()
+    for x, h_ in ((x0, -1), (x1, 1)):
+        platte(m, MO, [(x, 0.012, 0.27), (x, 0.012, ZM), (x, H, ZM), (x, H, 0.27)], [(0, 1), (0.44, 1), (0.44, 0), (0, 0)], (h_, 0, 0))
+        platte(m, S, [(x, 0.0, 0.475), (x, 0.0, 0.5015), (x, 0.006, 0.5015), (x, 0.006, 0.475)], [(0, 0.9), (0.03, 0.9), (0.03, 0.8), (0, 0.8)], (h_, 0, 0))
+
+
 def klinker_sturz(art, w, zust):
     m = Mesh(); L = B.laibung(False); PL = B.innenputz(False)
     x0, x1 = -w / 2, w / 2
@@ -546,28 +553,7 @@ def klinker_sturz(art, w, zust):
         stein(m, K, i, n, a, b, y0, y1, r, versatz=0.008 if i in rutsch else 0.0, bruch=(0.095, 0.055) if i in kaputt else None)
     reihe_hinten(m, K, n, x0, n, r)
     winkel(m, x0, x1, bauch)
-    return m
-
-
-def klinker_auflager(zust, seiten):
-    """Nachbarblock neben dem Sturz (1x1): Wandmaterial, unten 2 Grenadiere und der Winkel als Auflager (15,4 cm).
-    seiten: "l" = Block steht links vom Sturz (Auflager an seiner rechten Kante), "r" = rechts davon, "lr" = zwischen zwei Stuerzen."""
-    m = Mesh(); L = B.laibung(False); PL = B.innenputz(False)
-    m.box(PL, -0.5, 0.5, 0.0, 1.0, -0.5, 0.0, ch=0.0, col=False)
-    m.box(L, -0.5, 0.5, H, 1.0, 0.0, 0.5, ch=0.0, col=False)
-    xa = -0.5 + (AUF if "r" in seiten else 0.0); xb = 0.5 - (AUF if "l" in seiten else 0.0)
-    m.box(L, xa, xb, 0.0, H, 0.0, 0.5, ch=0.0, col=False)
-    K = klinker_atlas(4, zust, "auflager"); MO = moertel(zust)
-    r = rng_("auflager", zust, seiten)
-    for s, x0 in (("l", 0.5 - AUF), ("r", -0.5)):
-        if s not in seiten:
-            continue
-        m.box(L, x0, x0 + AUF, 0.012, H, 0.0, 0.27, ch=0.0, col=False)
-        bett(m, MO, x0, x0 + AUF, zust)
-        for i in range(2):
-            stein(m, K, i + (2 if s == "r" else 0), 4, x0 + i * TEIL + FUGE_G / 2, x0 + (i + 1) * TEIL - FUGE_G / 2, Y0, H - 0.008, r)
-        reihe_hinten(m, K, 4, x0, 2, r)
-        winkel(m, x0, x0 + AUF, lambda x: 0.0)
+    enden(m, MO, x0, x1)
     return m
 
 
@@ -588,13 +574,6 @@ def main():
             info = write_glb(os.path.join(AUS, name + ".glb"), name, m, extras=dict(art="sturz", breite_m=w, hoehe_m=1, raster=[w, 1]))
             tris = sum(len(d["I"]) // 3 for d in m.prims.values())
             print(name, tris, "Dreiecke", len(m.prims), "Materialien")
-    for zust in ZUST:                                        # Auflagerbloecke zum Klinkersturz
-        for seiten, sfx in (("l", "links"), ("r", "rechts"), ("lr", "beide")):
-            m = klinker_auflager(zust, seiten)
-            m.cols = [("box", (-0.5, 0.5, 0.0, 1.0, -0.5, 0.5))]
-            name = "ls_block_sturz_klinker_auflager_%s_1x1%s" % (sfx, "" if zust == "heil" else "_" + zust)
-            write_glb(os.path.join(AUS, name + ".glb"), name, m, extras=dict(art="sturz_auflager", breite_m=1, hoehe_m=1, raster=[1, 1]))
-            print(name, sum(len(d["I"]) // 3 for d in m.prims.values()), "Dreiecke", len(m.prims), "Materialien")
 
 
 if __name__ == "__main__":

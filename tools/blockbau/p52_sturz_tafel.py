@@ -12,7 +12,6 @@ if "--render" in sys.argv:                                   # Teil in Blender
     import bpy, bmesh, math, mathutils
     glb, arbeit, art, *ansichten = sys.argv[sys.argv.index("--render") + 1:]
     sys.path.insert(0, os.path.dirname(ICH))
-    AUF = 2.0 / 13
     cache = {}
 
     def laden(pfad):
@@ -63,14 +62,6 @@ if "--render" in sys.argv:                                   # Teil in Blender
                 setzen(w, x, y, weg=[(-0.6, 0.6, 0.25)])
                 setzen("%s/ls_block_sturz_%s_1x1%s.glb" % (glb, art, sfx(stx[x])), x, y, ohne="ls_laibung")
                 continue
-            nachbar = [s for s, dx in (("l", 1), ("r", -1)) if y == 2 and (x + dx) in stx]
-            if art == "klinker" and nachbar:
-                name = {"l": "links", "r": "rechts", "lr": "beide"}["".join(nachbar)]
-                z = stx[x + 1] if "l" in nachbar else stx[x - 1]
-                weg = ([(0.5 - AUF, 0.6, 0.25)] if "l" in nachbar else []) + ([(-0.6, -0.5 + AUF, 0.25)] if "r" in nachbar else [])
-                setzen(w, x, y, weg=weg)
-                setzen("%s/ls_block_sturz_klinker_auflager_%s_1x1%s.glb" % (glb, name, sfx(z)), x, y, ohne="ls_laibung")
-                continue
             setzen(w, x, y)
     def flaeche(name, farbe, ecken):
         me = bpy.data.meshes.new(name); me.from_pydata(ecken, [], [(0, 1, 2, 3)])
@@ -101,7 +92,7 @@ from PIL import Image, ImageDraw, ImageFont
 ZIEL, GLB, ARBEIT = sys.argv[1:4]
 ARTEN = sys.argv[4].split(",") if len(sys.argv) > 4 else ["klinker", "beton", "stahlbeton"]
 NAMEN = {"klinker": "Klinker-Grenadiersturz", "beton": "Beton-Fertigteilsturz", "stahlbeton": "Stahlbetonsturz"}
-ANSICHTEN = [("heil / verwittert / beschaedigt, 5 m", "0;5.6;0;2.0;4;55"), ("nah: Ende links mit Auflager, heil", "14;1.7;-2.2;2.12;-3;60"),
+ANSICHTEN = [("heil / verwittert / beschaedigt, 5 m", "0;5.6;0;2.0;4;55"), ("nah: linkes Ende im Zellraster, heil", "14;1.7;-2.2;2.12;-3;60"),
              ("nah: verwittert", "14;1.7;0.1;2.12;-3;60"), ("von unten: verwittert", "18;1.35;0.15;2.02;-52;50"), ("von unten: beschaedigt", "20;1.6;2.0;2.04;-38;52")]
 os.makedirs(ARBEIT, exist_ok=True)
 bilder = []

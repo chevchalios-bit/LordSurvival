@@ -567,3 +567,7 @@ Erst nach Spielbild-Note des Musters; je Familie 4 bis 5 Varianten und 3 Zustän
 - **Sturz Klinker:** v2 überbrannte Steine in der Mitte, v3 Fugen ausgewaschen, v4 ein ersetzter heller Stein, v5 Moos auf der Oberkante. Parameter: Saat in `klinker_atlas`/`stein` um `var` erweitern. Auflagerblöcke je Variante nicht nötig.
 - **Sturz Beton/Stahlbeton:** v2 Kantenabbruch an anderer Stelle, v3 Anfahrschaden unten, v4 alter Anstrichrest, v5 Flickmörtel (`ausbrueche`/`beton_bild` mit `var`).
 - **Treppe:** v2 andere Bruchlagen, v3 Laub in den Ecken, v4 Feuchte mit Moos, v5 Reste eines Farbstreifens auf der Kante. Vorher klären: Material Stahlbeton/Stein und Dreieckszahl.
+
+## Klinkersturz ohne Auflagerblöcke (17.12., Master v19 Kap. 04d/13d)
+
+Entscheidung des Koordinators: keine Zusatz- oder Nachbarblöcke fürs Auflager. Die neun `..._auflager_links|rechts|beide_1x1`-GLBs und ihre sieben nur dort benutzten Texturen sind entfernt (erzeugte Dateien, in der Git-Historie bis fcf38ae40 vorhanden). Der Sturz bleibt im Zellraster; die Stirnseiten sind jetzt geschlossen (Mörtel bis zur Hintermauerung, Deckel am Stahlwinkel). Ersetzt die Auflager-Punkte unter "Sturz Klinker, Runde 2". Bild `bilder_prio_a/sturz_klinker.jpg` (Blender, **kein Spielbild**, keine Note). 1x1 1630 Dreiecke. `vorab_pruefung.py` (Sturz-Ordner): 0 Fehler, 6 Hinweise.
