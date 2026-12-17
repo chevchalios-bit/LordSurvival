@@ -72,6 +72,8 @@ public partial class SpielVorschau : Node3D
             "bewoelkt" => WeatherKind.Bewoelkt, "regen" => WeatherKind.Regen, "nebel" => WeatherKind.Nebel, "gewitter" => WeatherKind.Gewitter, _ => WeatherKind.Klar,
         };
         _env.Weather = wx; _env.Target = wx; _env.NextChangeHours = 1e9;
+        // --schatten m: Schattenweite wie Grafikstufe (Spiel hoch 160 m, max 220 m), z. B. für Impostor-Schatten am Wechsel 140 m
+        if (_a.TryGetValue("schatten", out var sw)) { _env.QualityShadowDistance = float.Parse(sw[^1], System.Globalization.CultureInfo.InvariantCulture); _env.Sun.DirectionalShadowMaxDistance = _env.QualityShadowDistance; }
         (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx);
         _env.Wetness = wx == WeatherKind.Regen || wx == WeatherKind.Gewitter ? 1f : 0f;
         var vp = GetViewport();

@@ -82,3 +82,17 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Tests: BaumScanTest 42/42, neu „Impostor mit 3 Höhenringen …“.
 - Bilder: `stufe5c_fichte/fichte_rinde_r4_tafel.jpg` (0,8 m Streiflicht + Wurzelanlauf), `stufe5c_fichte/impostor_ringe_huegel.jpg` (Hügel vorher/nachher, Cloud).
 - Selbstnote: Rinde nah 8,5 (Relief und Anlauf da, Farbe im Morgenlicht noch etwas rötlich), Impostor vom Hügel 7,5 → 8 (Kronen voller, Fichten fern leicht weicher wegen Rahmen 1,2).
+
+## Runde 5 (Bild-QS 17.12.: Rinde lachsrosa R/B 1,54 P1, Relief oben fehlt; Impostor-Folge fehlt)
+- **Fotoreferenz:** Wikimedia Commons „Norway Spruce bark detail“ (MONGO, gemeinfrei), projektintern `referenz_intern/fichtenrinde_foto_commons_PD_MONGO.png`: grau, Median 152/151/151, R/B 1,0.
+- **Rinde:** pine_bark auf 0,25 entsättigt, heller (×1,5 linear) → Albedo-Median 110/102/99, R/B 1,11.
+  Spielbild 12 Uhr Stamm R/B 0,90 (Himmelslicht im Schatten), 7:24 Uhr 1,40: das Morgenlicht selbst ist orange, gleiche Rinde. Mittags erfüllt, morgens nicht.
+  Muster bleibt gröber als das Foto (Kiefernplatten statt kleiner Fichtenschuppen) → echte Fichtenrinde aus den Fab-Downloads am PC ab 00:30.
+- **Relief oben:** Blick nach oben zeigt Platten bis in die Krone (Tafel Bild 4).
+- **Impostor-Folge 120/140/160 m × 0/25/50°** (`stufe5c_fichte/impostor_folge_r5.jpg`): kein Sprung in Form und Größe. Befund 1: der Fichten-Impostor war ~18 % heller und gelber
+  → Farbangleich je Baumart im Atlas (impostor_atlas.py TON fichte 0,80/0,84/0,96 linear), danach nah beieinander.
+  Befund 2: Impostoren warfen keinen Schatten. Bei Schattenweite 160 m (hoch) / 220 m (max) verschwand der Baumschatten am Wechsel → Impostoren werfen jetzt Schatten
+  (Schattenpass dreht das Rechteck zur Sonne). `LS_AUS=impostorschatten` = ohne. Belegt mit `--schatten 220`: Impostor bei 160 m mit Schatten.
+  Neue Kosten: Impostor-Quads im Schattenpass bis 160/220 m → in die Liste-P-Anmeldung beim Leistungsprüfer aufgenommen.
+- Tests BaumScanTest 42/42; der Halter-Test erwartet jetzt Impostor mit Schatten.
+- Selbstnote: Rinde 8 (Farbe mittags gut, Schuppen zu grob), Impostor-Übergang 8,5.

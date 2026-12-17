@@ -25,7 +25,7 @@ public static class BaumScanTest
         }
         Try("Stufe 5: alle Birken laden mit Rinde + Laub, ≤ 12.000 Dreiecke, Höhe 12–32 m", Birken);
         Try("Stufe 5: Impostor-Atlas kennt jede große Birke, Maße > 0", Impostor);
-        Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz nur nah, fern = nur Impostor", Halter);
+        Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz nur nah, fern = nur Impostor, Impostor mit Schatten (LS_AUS=impostorschatten ohne)", Halter);
         Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
         Try("Stufe 5 R3: Abschnitt-Laubbäume = Birken, mit LS_AUS=birken alte Laubbäume (MakeLaub-Verdrahtung)", Verdrahtung);
         Try("Stufe 5 R3: Überblendung voll ↔ Impostor um BirkeNahM (Fade Self, Rand > 0)", Ueberblendung);
@@ -235,7 +235,7 @@ public static class BaumScanTest
             int summe = voll.Sum(m => m.Multimesh.InstanceCount);
             var mmF = fern.GetChildren().OfType<MultiMeshInstance3D>().ToList();
             bool ok = voll.Count >= 1 && voll.Count <= TreeModels.BirkenNamen.Length && summe == 40 && imp.Count == 1 && imp[0].Multimesh.InstanceCount == 40
-                && imp[0].CastShadow == GeometryInstance3D.ShadowCastingSetting.Off && mmF.Count == 1 && mmF[0].VisibilityRangeBegin == 0
+                && imp[0].CastShadow == TreeModels.ImpostorSchatten && mmF.Count == 1 && mmF[0].VisibilityRangeBegin == 0
                 && Math.Abs(nah.Position.X - 32) < 0.01f && unter >= 10 && unter <= 80
                 && fern.GetChildren().OfType<MultiMeshInstance3D>().All(m => !m.Name.ToString().StartsWith("Unterholz"));
             return (ok, $"nah {voll.Count} Formen/{summe} Bäume + {unter} Jungbirken + {imp.Count} Impostor, fern {mmF.Count}");

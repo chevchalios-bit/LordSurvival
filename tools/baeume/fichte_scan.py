@@ -541,7 +541,7 @@ def rinde(quelle, aus):
     d = np.asarray(Image.open(os.path.join(quelle, "pb_diff.jpg")).convert("RGB"), np.float32) / 255
     lin = d ** 2.2
     l = (lin @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
-    lin = (l + (lin - l) * 0.3) * np.array([1.06, 1.0, 0.96]) * 1.0
+    lin = (l + (lin - l) * 0.25) * np.array([1.02, 1.0, 1.03]) * 1.5   # Foto Commons (PD) grau R/B 1,0; Soll im Spiel R/B ≤ 1,25 (Bild-QS 17.12.)
     Image.fromarray(np.clip(lin ** (1 / 2.2) * 255, 0, 255).astype(np.uint8)).save(os.path.join(aus, "fichte_rinde_albedo.webp"), "WEBP", quality=92)
     Image.open(os.path.join(quelle, "pb_nor_gl.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
     a = np.asarray(Image.open(os.path.join(quelle, "pb_arm.jpg")).convert("RGB"), np.float32)

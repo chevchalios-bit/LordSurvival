@@ -419,7 +419,7 @@ public static class TreeModels
                 }
             holder.AddChild(new MultiMeshInstance3D
             {
-                Multimesh = mi, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = lod == 0 ? nahM : 0f,
+                Multimesh = mi, CastShadow = ImpostorSchatten, VisibilityRangeBegin = lod == 0 ? nahM : 0f,
                 VisibilityRangeBeginMargin = lod == 0 ? UeberblendM : 0f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self,
                 Name = "Impostor",
             });
@@ -481,12 +481,17 @@ public static class TreeModels
                 n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = ende,
                     VisibilityRangeEndMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
         }
-        n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten });
         foreach (float ende in ProbeBlendEnden)
-            n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = ende,
+            n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten, VisibilityRangeBegin = ende,
                 VisibilityRangeBeginMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
         return n;
     }
+
+    /// <summary>Impostoren werfen Schatten (Schattenweite 220 m > Wechsel bei 140 m: sonst verschwindet der Baumschatten beim Wechsel,
+    /// Bildfolge 17.12.). Im Schattenpass zeigt das Rechteck zur Sonne und wählt den Ring nach Sonnenhöhe. LS_AUS=impostorschatten = ohne.</summary>
+    public static GeometryInstance3D.ShadowCastingSetting ImpostorSchatten => LordSurvival.Env.EnvController.Aus("impostorschatten")
+        ? GeometryInstance3D.ShadowCastingSetting.Off : GeometryInstance3D.ShadowCastingSetting.On;
 
     /// <summary>Blendgrenzen der Probe (3 m vor der Kamera liegt bei Rand 2 m in beiden Fällen im Blendband).</summary>
     public static readonly float[] ProbeBlendEnden = { 2f, 4f };

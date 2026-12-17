@@ -13,6 +13,9 @@ from PIL import Image
 SRC, OUT = sys.argv[1], sys.argv[2]
 FW, FH, N = 128, 192, 8
 RINGE, RING_GRAD, RAHMEN = 3, [0, 25, 50], 1.2
+# Farbangleich je Baumart an den vollen Baum (Bildfolge 120/140/160 m, 17.12.: Fichten-Impostor ~18 % heller und gelber,
+# weil die gebackene Krone ohne Eigenschatten ist); linear auf die Albedo
+TON = {"fichte": (0.80, 0.84, 0.96)}
 masse = [l.split() for l in open(os.path.join(SRC, "masse.txt")) if l.strip()]
 alb = np.zeros((FH * len(masse) * RINGE, FW * N, 4), np.float32)
 nor = np.zeros((FH * len(masse) * RINGE, FW * N, 3), np.float32)
@@ -46,6 +49,8 @@ for row, (name, w, h) in enumerate(masse):
         mask = a[..., 3] >= 0.5
         rgb = np.where(mask[..., None], a[..., :3] / np.maximum(a[..., 3:], 1e-3), 0)
         rgb = ausdehnen(np.clip(rgb, 0, 1), mask)
+        ton = next((t for k, t in TON.items() if name.startswith(k)), None)
+        if ton: rgb = np.clip(srgb2lin(rgb) * np.array(ton), 0, 1) ** (1 / 2.2)
         nn = srgb2lin(n[..., :3] / np.maximum(n[..., 3:], 1e-3)) * 2 - 1
         nn = nn / np.maximum(np.linalg.norm(nn, axis=-1, keepdims=True), 1e-3)
         nn = ausdehnen(nn * 0.5 + 0.5, mask)
