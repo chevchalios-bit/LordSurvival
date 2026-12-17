@@ -432,3 +432,18 @@ Erst ausfuehren, wenn das jeweilige Muster nach **Spielbild** eine Note hat. Zie
 - Beschaedigt: `var` 2 bis 4 fuer `beton_voll` (andere Lage der Ausbrueche ueber `M.schadensliste(..., var)`), je rund 760 Dreiecke. Noetig dafuer: `baue()` liest die Quelle heute unter dem Namen der Variante aus BASIS; fuer neue `_vN` die Grundvariante als Quelle nehmen. `netz_beschaedigt` nimmt `var` schon.
 - Neue IDs `ls_block_wandset_beton_voll_v2..v4_1x1_beschaedigt` brauchen auch heil und verwittert unter derselben ID (Kopie der Grundform) und Zufallswahl bzw. Setzen durch die POI-Bauer.
 - Stahlbeton hat keine beschaedigten Zustaende; erst entscheiden, ob sie gebraucht werden.
+
+## BlenderKit-Auswahl (17.12., Block-Bauer 1, Master v19 Kap. 04d/13d)
+
+Quelle `F:\blenderkit\top100` (nur gelesen; `.blend` mit `--factory-startup -Y`). Liste: 61 cc_zero, 69 royalty_free, 1 cc_zero mit Abbruch. Eine Zuteilungsliste `blenderkit_zuteilung_17-12.md` wurde nicht gefunden, Auswahl selbst. Bild `bilder_prio_a/blenderkit_auswahl.jpg` (Blender-Vorschau, **kein Spielbild**).
+
+| cc_zero-Datei | Taugt für | Einschränkung |
+|---|---|---|
+| Concrete fragments (PBRPX, 2 Stück) | Bruchgrund Beton: Zuschlag, Normal + Höhe 2K | UV in Inseln, nur Ausschnitte aus einer Insel nutzbar |
+| Scan Concrete Damaged Master (Free poly) | heller Putz mit Schrammen (Streifen unten im Bild), Ziegelreste | nur der Streifen ist sauber |
+| Broken brick / Fired brick (PBRPX) | Trümmerstücke | stark bemoost, Einzelsteine |
+| Grafitti Wall, Abandoned Room (Nik Kottmann) | höchstens Decals | Schriftzüge, nur ein Bild ohne Normalmap |
+| Scan Broken brick wall, Broken yellow wall, Abandoned corners (Free poly) | kaum | zerstückelte Atlanten |
+| PBRPX Broken Wall | kaum | schmales glattes Stück |
+
+`Stone and brick Old scanned Wall` und `Air vent from old house` sind royalty_free: nicht ins Repo, auch nicht gebacken.
