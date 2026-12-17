@@ -440,11 +440,11 @@ Quelle `F:\blenderkit\top100` (nur gelesen; `.blend` mit `--factory-startup -Y`)
 | cc_zero-Datei | Taugt für | Einschränkung |
 |---|---|---|
 | Concrete fragments (PBRPX, 2 Stück) | Bruchgrund Beton: Zuschlag, Normal + Höhe 2K | UV in Inseln, nur Ausschnitte aus einer Insel nutzbar |
-| Scan Concrete Damaged Master (Free poly) | heller Putz mit Schrammen (Streifen unten im Bild), Ziegelreste | nur der Streifen ist sauber |
+| Scan Concrete Damaged Master (Free poly) | Beton-/Estrichstücke | zerstückelter Atlas |
 | Broken brick / Fired brick (PBRPX) | Trümmerstücke | stark bemoost, Einzelsteine |
 | Grafitti Wall, Abandoned Room (Nik Kottmann) | höchstens Decals | Schriftzüge, nur ein Bild ohne Normalmap |
 | Scan Broken brick wall, Broken yellow wall, Abandoned corners (Free poly) | kaum | zerstückelte Atlanten |
-| PBRPX Broken Wall | kaum | schmales glattes Stück |
+| PBRPX Broken Wall | **geweißter Innenputz** mit Rissen und Abplatzern (großer Streifen im Albedo), Normal + Rauheit 2K | rund 1,5 x 0,4 m sauber (Korrektur: erst fälschlich dem Scan "Concrete Damaged Master" zugeordnet) |
 
 `Stone and brick Old scanned Wall` und `Air vent from old house` sind royalty_free: nicht ins Repo, auch nicht gebacken.
 
@@ -461,3 +461,11 @@ Bruchgrund: Albedo und Normalmap aus dem cc0-Scan "Concrete fragments" (`p50_bru
 `vorab_pruefung.py` (16 geänderte GLBs): 0 Fehler, 41 Hinweise (Texturquelle, Texeldichte Mauergrund 181, Zustände im Teilordner).
 
 Offen: Die zwei neuen JPG brauchen den Godot-Import; danach die `.import` mit Mipmaps und VRAM-Kompression einchecken. Nichts in Godot geprüft. Die Bruchstellen an der Ecke wirken aus der Vorschau eher gleichförmig. `stahlbeton_ecke`/`krone` haben keinen beschädigten Zustand (heil 902 bis 3738 Dreiecke, nicht angefasst).
+
+## Klinker-Rückseite als echter Innenputz (17.12., Master v19 Kap. 04d/13d)
+
+Putz aus dem cc0-Scan "Broken Wall" (PBRPX, `p51_innenputz.py`, 1024 x 512, 1,48 x 0,71 m, Albedo/Normal/Rauheit). Keine GLB geändert: `wandset_stein.gdshader` nutzt ihn für alle Rückseiten und das Fensterfutter am Klinker-Atlas (`WandsetStein.Innenputz`), in Weltkoordinaten, zweite gespiegelte Probe gegen die Wiederholung. Schmutzkante, Wasserflecken und Abrieb bleiben.
+Elektrik-Spuren (`ip_spur` = 0,3): je 3 m und Geschoss teils ein Dosenloch 30 cm über `sockel_y`, Schlitz mit Flickmörtel bis 2,45 m, teils offenes Kabel. Abschaltbar: `ip_spur` 0; ganz alt: `LS_PUTZ_ALT=1`.
+Bild `bilder_prio_a/innenputz.jpg` (Shaderlogik in numpy nachgerechnet und in Blender gerendert, ALT ebenfalls Nachbau; **kein Spielbild**, keine Note).
+Geprüft: `dotnet build -c Debug` 0 Fehler. **Nicht geprüft:** Shader noch nie von Godot übersetzt, neuer Test in `NeueBloeckeTest` nicht gelaufen. Ohne Godot-Import der drei JPG bleibt der alte Putz; `.import` (Mipmaps, VRAM) danach einchecken.
+Offen: Abplatzer wiederholen sich bei großen Flächen noch erkennbar; Dosen können vor Fenstern/Türen liegen (Schlitz endet an der Öffnung, ohne Bezug zu ihr); bei Geschossen nicht auf `sockel_y` + 4 m die Dosenhöhe falsch; GPU-Zeit nicht gemessen.

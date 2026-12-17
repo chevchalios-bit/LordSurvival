@@ -33,6 +33,14 @@ uniform float warp_stark = 0.10;
 uniform float alter_stark = 1.0;
 instance uniform float schalung_art = -1.0;   // -1 = Region (Hash ueber 8 x 8 m Weltzellen), 0 = Bretter, 1 = Grossflaechenschalung (Planer/POI setzbar)
 instance uniform float sockel_y = 0.0;
+// Klinker-Rueckseite als echter Innenputz (cc0-Scan, p51_innenputz.py), in Weltkoordinaten; ip_spur = Anteil der 3-m-Felder je Geschoss mit Dose und Leitungsschlitz
+uniform bool ip_scan = false;
+uniform sampler2D ip_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D ip_nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D ip_rgh : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 ip_mittel = vec3(0.4394, 0.4206, 0.3685);
+uniform vec2 ip_mass = vec2(1.48, 0.71);
+uniform float ip_spur : hint_range(0.0, 1.0) = 0.3;
 instance uniform float oben_y = -1000.0;   // Wandoberkante (Lader, WandsetStein.Oberkanten); -1000 = unbekannt
 #include "res://assets/materials/verwitterung.gdshaderinc"
 #include "res://assets/materials/beton_merkmale.gdshaderinc"
@@ -187,7 +195,13 @@ void fragment() {
 		dy = vec2(gv.x * (256.0 / 0.24), -gv.y * (80.0 / 0.071)) / atlas_px;
 	}
 	float rueck_ton = 1.0;
-	if (ist_rueck > 0.5) {
+	bool ip = ip_scan && ist_rueck > 0.5;
+	vec3 an_ip = abs(wnrm);
+	float u_ip = an_ip.x > an_ip.z ? wpos.z : wpos.x;
+	vec2 ip_uv = (an_ip.y > 0.7 ? wpos.xz : vec2(u_ip, -wpos.y)) / ip_mass;
+	vec2 ip_dx = dFdx(ip_uv), ip_dy = dFdy(ip_uv);
+	float ip_misch = 0.0;      // zweite, versetzte Probe in grossen Flecken: keine Wiederholung im Kachelraster
+	if (ist_rueck > 0.5 && !ip_scan) {
 		// Rueckseite (Innenputz/Hintermauerwerk): Kachel in Weltkoordinaten abgebildet -> laeuft ueber Blockgrenzen, Periode ~3 m statt 1 m
 		vec3 anr = abs(wnrm);
 		vec2 wr = anr.z > 0.5 ? vec2(wpos.x, -wpos.y) : (anr.x > 0.5 ? vec2(wpos.z, -wpos.y) : vec2(wpos.x, wpos.z));
@@ -225,6 +239,13 @@ void fragment() {
 		float nr = vn(wpos * 0.7) * 0.6 + vn(wpos * 2.3 + 3.0) * 0.4;
 		float fl = vn(wpos * 0.4 + 9.0);
 		col_ = vec3(0.74, 0.67, 0.55) * rueck_ton * (1.0 + (nr - 0.5) * 0.30) * (1.0 - 0.20 * smoothstep(0.55, 0.85, fl));
+		if (ip) {
+			ip_misch = smoothstep(0.44, 0.56, vn(vec3(u_ip * 1.1, wpos.y * 1.9, 17.0)));
+			vec3 t = mix(textureGrad(ip_alb, ip_uv, ip_dx, ip_dy).rgb, textureGrad(ip_alb, ip_uv * vec2(-1.0, 1.0) + vec2(0.37, 0.5), ip_dx * vec2(-1.0, 1.0), ip_dy * vec2(-1.0, 1.0)).rgb, ip_misch);
+			// Risse/Abplatzer nur stellenweise kraeftig: bricht das Kachelraster auf
+			float kr = 0.25 + 1.05 * smoothstep(0.42, 0.70, vn(vec3(u_ip * 0.9 + 3.0, wpos.y * 1.3, 29.0)));
+			col_ = vec3(0.70, 0.64, 0.53) * max(mix(vec3(1.0), t / ip_mittel, kr), vec3(0.2)) * (1.0 + (nr - 0.5) * 0.12) * (1.0 - 0.12 * smoothstep(0.55, 0.85, fl));
+		}
 		float ur = (abs(wnrm.z) > 0.5) ? wpos.x : wpos.z;
 		float hy = wpos.y - sockel_y;
 		float sn = vn(vec3(ur * 5.0, 0.0, 3.0)) * 0.6 + vn(vec3(ur * 17.0, 0.0, 6.0)) * 0.4;
@@ -235,6 +256,27 @@ void fragment() {
 		col_ = mix(col_, col_ * vec3(0.86, 0.80, 0.66), flaeche * 0.35 + ring * 0.35);
 		float abr = smoothstep(0.78, 0.9, vn(wpos * vec3(12.0, 3.0, 12.0))) * smoothstep(1.6, 0.4, hy);   // Abrieb in Hand-/Schulterhoehe
 		col_ = mix(col_, col_ * 0.82, abr * 0.5);
+		// Spuren der Elektrik: Dosenloch 30 cm ueber dem Geschossboden (4 Bloecke), Schlitz mit Flickmoertel nach oben, teils offenes Kabel
+		if (ip && an_ip.y < 0.5) {
+			float et = floor(hy / 4.0), h_ = hy - et * 4.0, z = floor(u_ip / 3.0);
+			if (h31(vec3(z, et, 71.0)) < ip_spur) {
+				float du = u_ip - (z * 3.0 + 0.6 + h31(vec3(z, et, 72.0)) * 1.8);
+				float aa = max(fwidth(u_ip), 0.001);
+				float rand_ = (vn(vec3(h_ * 14.0, z, 3.0)) - 0.5) * 0.018;
+				float oben = step(0.30, h_) * step(h_, 2.45);
+				float schlitz = (1.0 - smoothstep(0.022 - aa, 0.022 + aa, abs(du + rand_))) * oben;
+				col_ = mix(col_, col_ * vec3(0.60, 0.59, 0.58) * (0.85 + 0.3 * vn(wpos * 55.0)), schlitz);
+				if (h31(vec3(z, et, 73.0)) < 0.4) {
+					float kabel = (1.0 - smoothstep(0.004 - aa * 0.5, 0.004 + aa * 0.5, abs(du - 0.006 * sin(h_ * 9.0)))) * step(0.30, h_) * step(h_, 1.15);
+					col_ = mix(col_, vec3(0.025, 0.025, 0.03), kabel);
+				}
+				float d = length(vec2(du, h_ - 0.30));
+				col_ = mix(col_, col_ * 0.62, 1.0 - smoothstep(0.048 - aa, 0.048 + aa, d));
+				col_ = mix(col_, vec3(0.03, 0.025, 0.02), 1.0 - smoothstep(0.034 - aa, 0.034 + aa, d));
+				float schraube = 1.0 - smoothstep(0.006 - aa * 0.5, 0.006 + aa * 0.5, length(vec2(abs(du) - 0.041, h_ - 0.30)));
+				col_ = mix(col_, vec3(0.20, 0.09, 0.04), schraube);
+			}
+		}
 	}
 	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum
 	float rgh_add = 0.0;
@@ -362,6 +404,18 @@ void fragment() {
 	METALLIC = ist_rueck > 0.5 ? 0.0 : o.b;
 	if (laib_mort > 0.5) { NORMAL_MAP = vec3(0.5, 0.5, 1.0); ROUGHNESS = 0.95; METALLIC = 0.0; AO = 0.8; }
 	SPECULAR = ist_rueck > 0.5 ? 0.25 : 0.5;
+	if (ip) {
+		// Relief in Weltrichtungen (die UV der Rueckseiten sind nicht einheitlich ausgerichtet)
+		vec2 n1 = textureGrad(ip_nrm, ip_uv, ip_dx, ip_dy).xy, n2 = textureGrad(ip_nrm, ip_uv * vec2(-1.0, 1.0) + vec2(0.37, 0.5), ip_dx * vec2(-1.0, 1.0), ip_dy * vec2(-1.0, 1.0)).xy;
+		n2.x = 1.0 - n2.x;
+		vec2 n = mix(n1, n2, ip_misch) * 2.0 - 1.0;
+		vec3 tw = an_ip.x > an_ip.z ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 bw_ = an_ip.y > 0.7 ? vec3(0.0, 0.0, -1.0) : vec3(0.0, 1.0, 0.0);
+		NORMAL_MAP = vec3(0.5, 0.5, 1.0);
+		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(tw, 0.0)).xyz * n.x + (VIEW_MATRIX * vec4(bw_, 0.0)).xyz * n.y);
+		AO = 1.0;
+		ROUGHNESS = clamp(mix(textureGrad(ip_rgh, ip_uv, ip_dx, ip_dy).r, textureGrad(ip_rgh, ip_uv * vec2(-1.0, 1.0) + vec2(0.37, 0.5), ip_dx * vec2(-1.0, 1.0), ip_dy * vec2(-1.0, 1.0)).r, ip_misch), 0.82, 0.97);
+	}
 	if ((n_norm + n_dark) > 0 && ist_rueck < 0.5) {
 		// Fernansicht (Lord 16.12. 12:46 "das muss besser"): Fugenrelief und Steinfoto erzeugen Baender/Moire, sobald eine Lage nur wenige Pixel hoch ist.
 		// Ab ~8 m gleitet jede Flaeche auf die Mittelfarbe ihres Steins (Fuge = Wandmittel), ab ~25 m auf das Wandmittel.

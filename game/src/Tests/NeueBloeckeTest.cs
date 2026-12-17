@@ -434,6 +434,22 @@ public static class NeueBloeckeTest
             System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
             return (ok && alt == 0, detail + "Gegenprobe " + alt);
         });
+        Try("Klinker-Rueckseite: Atlasmaterial hat den Innenputz-Scan (Gegenprobe LS_PUTZ_ALT=1: ohne)", () =>
+        {
+            const string wp = "res://assets/neue_bloecke/ls_block_wandset_klinker_voll_1x1.glb";
+            if (!Godot.ResourceLoader.Exists(wp) || !Godot.ResourceLoader.Exists("res://assets/materials/innenputz/innenputz_cc0_diff.jpg")) return (true, "Dateien fehlen in diesem Stand");
+            var w = Godot.GD.Load<Godot.PackedScene>(wp).Instantiate<Godot.Node3D>(); WandsetStein.Anwenden(w);
+            int mit = 0, atlas = 0;
+            foreach (var c in w.FindChildren("*", "MeshInstance3D", true, false))
+            {
+                var mi = (Godot.MeshInstance3D)c;
+                for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0); s++)
+                    if (mi.GetSurfaceOverrideMaterial(s) is Godot.ShaderMaterial sm && (sm.ResourceName ?? "").StartsWith("ls_wandset_atlas")) { atlas++; if (sm.GetShaderParameter("ip_scan").AsBool()) mit++; }
+            }
+            w.Free();
+            bool alt = System.Environment.GetEnvironmentVariable("LS_PUTZ_ALT") == "1";
+            return (atlas > 0 && mit == (alt ? 0 : atlas), $"{mit}/{atlas} Atlasflaechen mit Innenputz-Scan");
+        });
         Try("Beton-Merkmale: beide Welt-Shader übersetzen mit beton_merkmale (Gegenprobe: Shader mit Fehler liefert keine Uniforms)", () =>
         {
             int Zahl(Godot.Shader sh) => sh.GetShaderUniformList().Count;

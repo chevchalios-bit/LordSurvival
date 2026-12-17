@@ -282,6 +282,17 @@ public static class WandsetStein
         sm.SetShaderParameter("beton_verw", verwittert ? 1.0f : 0.0f);
     }
 
+    const string PutzOrdner = "res://assets/materials/innenputz/innenputz_cc0_";
+    /// <summary>Klinker-Rueckseite und Fensterfutter: Innenputz aus cc0-Scan (p51_innenputz.py). Fehlen die Dateien oder LS_PUTZ_ALT=1, bleibt der bisherige Putz.</summary>
+    static void Innenputz(ShaderMaterial sm)
+    {
+        if (System.Environment.GetEnvironmentVariable("LS_PUTZ_ALT") == "1" || !ResourceLoader.Exists(PutzOrdner + "diff.jpg")) return;
+        sm.SetShaderParameter("ip_alb", GD.Load<Texture2D>(PutzOrdner + "diff.jpg"));
+        sm.SetShaderParameter("ip_nrm", GD.Load<Texture2D>(PutzOrdner + "nor_gl.jpg"));
+        sm.SetShaderParameter("ip_rgh", GD.Load<Texture2D>(PutzOrdner + "rough.jpg"));
+        sm.SetShaderParameter("ip_scan", true);
+    }
+
     static int LaibungSetzen(Node fenster, ShaderMaterial sm)
     {
         int n = 0;
@@ -396,6 +407,7 @@ public static class WandsetStein
                     sm.SetShaderParameter("n_dark", nd);
                     sm.SetShaderParameter("tile_nv", tv); sm.SetShaderParameter("tile_y0", (float)ty);
                     if (tv > 1 && nn == 0) BetonScans(sm, (bm.ResourceName ?? "").Contains("verw"));
+                    if (nn > 0) Innenputz(sm);
                     _cache[key] = sm;
                 }
                 mi.SetSurfaceOverrideMaterial(s, sm); n++;

@@ -153,3 +153,6 @@ ambientCG Concrete031, Concrete019, Concrete042A (CC0 1.0, keine Namensnennung n
 
 ## Bruchgrund Beton (17.12.2026, P50)
 `game/assets/materials/beton/bruch_fragment_cc0_diff.jpg`, `..._nor_gl.jpg` (512 px): Ausschnitt aus "Concrete fragments" von PBRPX (BlenderKit, assetBaseId 70d75ee7-1d86-48de-bd42-a4793998d283, Lizenz CC0), kachelbar gemacht, Farbe auf concrete_wall_007 (Poly Haven, CC0) gebracht. Skript `tools/blockbau/p50_bruchkarte.py`. Ampel: grün.
+
+## Innenputz Klinker-Rückseite (17.12.2026, P51)
+`game/assets/materials/innenputz/innenputz_cc0_{diff,nor_gl,rough}.jpg`: Ausschnitt aus "Broken Wall" von PBRPX (BlenderKit, assetBaseId e5d3e731-00a3-4987-9dff-a787026218ed, Lizenz CC0), Helligkeit eingeebnet, kachelbar. Skript `tools/blockbau/p51_innenputz.py`. Ampel: grün.
