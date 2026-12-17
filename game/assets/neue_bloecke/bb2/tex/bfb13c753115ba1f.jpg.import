@@ -2,29 +2,28 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://85vm0xuxedcw"
-path.s3tc="res://.godot/imported/bfb13c753115ba1f.jpg-65b2ecc31adccb9f50f5ca2f7e64dcb7.s3tc.ctex"
+uid="uid://de71467k8h68t"
+path="res://.godot/imported/bfb13c753115ba1f.jpg-65b2ecc31adccb9f50f5ca2f7e64dcb7.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/neue_bloecke/bb2/tex/bfb13c753115ba1f.jpg"
-dest_files=["res://.godot/imported/bfb13c753115ba1f.jpg-65b2ecc31adccb9f50f5ca2f7e64dcb7.s3tc.ctex"]
+dest_files=["res://.godot/imported/bfb13c753115ba1f.jpg-65b2ecc31adccb9f50f5ca2f7e64dcb7.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1
