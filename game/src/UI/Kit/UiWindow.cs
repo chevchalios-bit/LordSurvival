@@ -116,7 +116,7 @@ public abstract partial class UiWindow : Control
     protected void BuildFrame(string icon, string title, string closeHint = "Esc schließen")
     {
         var head = new PanelContainer { CustomMinimumSize = new Vector2(0, 56) };
-        head.AddThemeStyleboxOverride("panel", UiStyle.HeadBox());
+        head.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Panel, UiStyle.PanelBorder, 1, 3, 8));
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 8);
         head.AddChild(row);

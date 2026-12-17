@@ -83,15 +83,8 @@ public partial class HudView : Control
     private static PanelContainer Glass(int pad = 10, float alpha = 0.72f)
     {
         var p = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
-        p.AddThemeStyleboxOverride("panel", GlassBox(alpha, pad));
+        p.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(0.10f, 0.135f, 0.155f, alpha), new Color(0.30f, 0.38f, 0.43f, 0.8f), 1, 3, pad));
         return p;
-    }
-
-    private static StyleBoxFlat GlassBox(float alpha, int pad)
-    {
-        var sb = UiStyle.Box(new Color(0.10f, 0.135f, 0.155f, alpha), new Color(0.30f, 0.38f, 0.43f, 0.8f), 1, 2, pad);
-        sb.BorderWidthLeft = 3; sb.BorderColor = new Color(UiStyle.Accent, 0.55f);   // türkiser Streifen wie im Fensterkopf
-        return sb;
     }
 
     private static Label Shadowed(Label l)
@@ -422,7 +415,7 @@ public partial class SlantBar : Control
 
     public override void _Draw()
     {
-        float h = Size.Y, sl = 0f, ix = h + 4, w = Size.X - ix - sl;   // gerade Balken mit Teilstrichen wie die Wertebalken im Ausrüstungsfenster (17.12.)
+        float h = Size.Y, sl = h * 0.35f, ix = h + 4, w = Size.X - ix - sl;
         if (UiStyle.Icon(_icon) is { } tex)
         {
             DrawRect(new Rect2(0, 0, h, h), new Color(0.10f, 0.135f, 0.155f, 0.75f));
@@ -434,7 +427,6 @@ public partial class SlantBar : Control
         if (fMax < w) DrawColoredPolygon(Para(fMax, w, h, sl, ix), Locked);
         float f = w * Math.Clamp(_cur / _cap, 0, 1);
         if (f > 0.5f) DrawColoredPolygon(Para(0, f, h, sl, ix), _alarm ? UiStyle.Bad : _color);
-        for (int t = 1; t < 10; t++) { float tx = ix + w * t / 10f; DrawLine(new Vector2(tx, h - 4), new Vector2(tx, h - 1), new Color(1, 1, 1, 0.16f)); }
         var pl = Para(0, w, h, sl, ix);
         for (int i = 0; i < 4; i++) _line[i] = pl[i];
         _line[4] = pl[0];
@@ -517,7 +509,6 @@ public partial class CompassTape : Control
         var r = new Rect2(Vector2.Zero, Size);
         DrawRect(r, new Color(0.10f, 0.135f, 0.155f, 0.72f));
         DrawRect(r, new Color(0.30f, 0.38f, 0.43f, 0.8f), false, 1);
-        DrawRect(new Rect2(0, Size.Y - 2, Size.X, 2), new Color(UiStyle.Accent, 0.55f));
         float pxPerDeg = Size.X / 180f, cx = Size.X / 2;
         for (int d = 0; d < 360; d += 15)
         {

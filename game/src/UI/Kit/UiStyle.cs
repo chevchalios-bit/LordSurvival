@@ -124,22 +124,6 @@ public static class UiStyle
         }
     }
 
-    private static GradientTexture2D _glow;
-    /// <summary>Weicher Lichtfleck (Mitte hell, Rand transparent) für Fächer mit Qualitätsfarbe; wird nur getönt, nie neu gebaut.</summary>
-    public static Texture2D Glow => _glow ??= new GradientTexture2D
-    {
-        Fill = GradientTexture2D.FillEnum.Radial, FillFrom = new Vector2(0.5f, 0.55f), FillTo = new Vector2(1f, 0.55f), Width = 64, Height = 64,
-        Gradient = new Gradient { Colors = new[] { new Color(1, 1, 1, 0.55f), new Color(1, 1, 1, 0f) }, Offsets = new[] { 0f, 1f } },
-    };
-
-    /// <summary>Kopfleiste der Fenster: dunkle Schiefertafel mit türkisem Strich unten.</summary>
-    public static StyleBoxFlat HeadBox()
-    {
-        var sb = Box(PanelHead, PanelBorder, 1, 2, 8);
-        sb.BorderWidthBottom = 3; sb.BorderColor = Accent;
-        return sb;
-    }
-
     public static StyleBoxFlat Box(Color bg, Color border, int borderWidth = 1, int radius = 3, int pad = 0)
     {
         var sb = new StyleBoxFlat { BgColor = bg, BorderColor = border };
