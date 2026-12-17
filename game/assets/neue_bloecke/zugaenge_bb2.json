@@ -137515,6 +137515,551 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "verklemmt 30 cm offen, untere Sektion eingedrueckt und unten aus der Schiene gesprungen, Unterkante verbogen, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_scheunentor_doppel_3x3": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_hinten.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_hinten_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.38
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Bretter fehlen"
+  },
+  "ls_block_scheunentor_doppel_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_mitte.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_mitte_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.55
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Bretter fehlen"
+  },
+  "ls_block_scheunentor_doppel_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_vorn.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.217
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.217
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_vorn_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.217
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "drehen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 1.451
+  },
+  "ls_block_scheunentor_doppel_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/scheunentor_alt/ls_block_scheunentor_doppel_3x3_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.49
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rotbraun_gebeizt",
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    2.66,
+    2.825
+   ],
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ],
+   "textur_quelle": "cc0:weathered_planks (= Originalset holz_scheune) mit eigener Beize/Kratzern; cc0:stahl_verzinkt_rostadern (Baender); cc0:concrete (Schwelle)",
+   "quellen": [
+    "Poly Haven CC0: weathered_planks, concrete, rust_coarse_01; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Bretter fehlen"
   }
  }
 }
