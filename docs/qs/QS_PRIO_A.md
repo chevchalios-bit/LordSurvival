@@ -758,3 +758,7 @@ Merkmale neu gegen das Original:
 Lords Urteil: gemalte Dose und Putzspur je Note 2. Beides ist aus Shader, `WandsetStein` und Test vollstaendig entfernt (ersetzt die Abschnitte oben zu Dose/Schlitz). Steckdosen und Schalter kommen als eigene Bauteile.
 - Wand = Scan-Grundputz, gestreute Abplatzer, Schmutz/Feuchte. Grosse Abplatzer 16 mm tief mit Mauerwerk und Fugen (Parallaxe, Putzflanke, Kantennormale), kleine 4 mm bis auf den Putzgrund. Gemalte Farbraender durch Relief ersetzt.
 - Bild `bilder_prio_a/innenputz.jpg` (Blender, Shaderlogik in numpy nachgerechnet, **kein Spielbild**). `dotnet build -c Debug` 0 Fehler. **Nicht geprueft:** Shader nie von Godot uebersetzt, Tests nicht gelaufen, GPU-Zeit (bis zu 9 Gitterzellen zusaetzlich je Pixel im Ausbruch).
+
+## Steckdosen und Schalter: Familie bei BB1 (17.12., Master v19 Kap. 04d/13d)
+
+An BB3: die Familie liegt bei BB1, bitte keine eigene bauen. Fab, nur lokal. IDs, Masse und Einbau: `PLANER_STECKDOSEN.md`; Generator `tools/blockbau/p64_steckdosen_lokal.py`. Nicht in Godot geprueft.

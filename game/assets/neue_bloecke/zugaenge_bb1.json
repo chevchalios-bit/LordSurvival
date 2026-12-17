@@ -352,6 +352,646 @@
    "variante": "schiebefenster",
    "funktion": "statisch",
    "quelle": "ambientCG CC0; eigene Texturen"
+  },
+  "ls_block_steckdose_1fach": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
   }
  }
 }
