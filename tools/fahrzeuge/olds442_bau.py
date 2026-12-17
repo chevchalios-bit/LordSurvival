@@ -194,6 +194,8 @@ def main(mod, out):
      {'name': 'felge', 'pbrMetallicRoughness': {'baseColorFactor': [0.62, 0.62, 0.64, 1], 'metallicFactor': 0.9, 'roughnessFactor': 0.35}},
      {'name': 'lenkrad', 'pbrMetallicRoughness': {'baseColorFactor': [0.05, 0.05, 0.055, 1], 'metallicFactor': 0.1, 'roughnessFactor': 0.6}},
      {'name': 'saeule', 'pbrMetallicRoughness': {'baseColorFactor': [0.12, 0.12, 0.13, 1], 'metallicFactor': 0.5, 'roughnessFactor': 0.5}}]
+    for m_ in G.mats:
+        if m_['name'] != 'glas': m_['doubleSided'] = True   # Räder/Haube/Innenraum von beiden Seiten sichtbar (Wicklung der Mod-Netze uneinheitlich)
     mid = {'lack': 0, 'glas': 1, 'innen': 2}
     G.nodes.append({'name': 'Olds442', 'children': []})
     info = {}
@@ -239,6 +241,17 @@ def main(mod, out):
     sp, sn, suv, si = zylinder(a, b, 0.032)
     sm = G.mesh(sp, sn, suv, [(6, si)]); G.nodes.append({'name': 'Lenksaeule', 'mesh': sm}); G.nodes[0]['children'].append(len(G.nodes)-1)
     info['Lenkrad'] = len(lenkrad_mesh()[3])//3; info['_huefte_y'] = round(sitzflaeche, 3); info['_auge_y'] = round(sitzflaeche + SITZ_AUGE, 3); info['_lenkrad'] = lc
+    # Unterboden: geschlossener Wagenboden + Motorraumwanne (sonst sieht man aus dem Sitz durch den Boden aufs Gras)
+    def kasten(x0, x1, y0, y1, z0, z1):
+        v = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        P_, N_, U_, I_ = [], [], [], []
+        for nrm, quad in (((0, 1, 0), (2, 3, 7, 6)), ((0, -1, 0), (0, 4, 5, 1)), ((-1, 0, 0), (0, 1, 3, 2)), ((1, 0, 0), (4, 6, 7, 5)), ((0, 0, -1), (0, 2, 6, 4)), ((0, 0, 1), (1, 5, 7, 3))):
+            b0 = len(P_)
+            for k, i in enumerate(quad): P_.append(v[i]); N_.append(nrm); U_.append(((0, 1, 1, 0)[k], (0, 0, 1, 1)[k]))
+            I_ += [b0, b0+1, b0+2, b0, b0+2, b0+3]
+        return np.array(P_, np.float32), np.array(N_, np.float32), np.array(U_, np.float32), np.array(I_, np.uint32)
+    kp, kn, ku, ki = kasten(-0.80, 0.80, 0.20, 0.23, -2.30, 2.05)
+    km = G.mesh(kp, kn, ku, [(6, ki)]); G.nodes.append({'name': 'Unterboden', 'mesh': km}); G.nodes[0]['children'].append(len(G.nodes)-1)
     G.save(out, None)
     print(json.dumps({'dreiecke': info, 'gesamt': sum(v for k, v in info.items() if not k.startswith('_') and isinstance(v, int)), 'datei': out, 'bytes': os.path.getsize(out)}, indent=1))
 
