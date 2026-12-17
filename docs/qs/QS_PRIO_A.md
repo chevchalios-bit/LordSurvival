@@ -447,3 +447,17 @@ Quelle `F:\blenderkit\top100` (nur gelesen; `.blend` mit `--factory-startup -Y`)
 | PBRPX Broken Wall | kaum | schmales glattes Stück |
 
 `Stone and brick Old scanned Wall` und `Air vent from old house` sind royalty_free: nicht ins Repo, auch nicht gebacken.
+
+## Beton-Ecken und Krone beschädigt leicht, Splitter-Bruchgrund (17.12., Master v19 Kap. 04d/13d)
+
+Neu `p50_beton_kanten.py` (gleiche 5 IDs, Maße, Kollision, Materialnamen; Quelle Stand 9bc5ece30): gezeichnete Flächen, gebrochene Kante, Ausbrüche je Variante anders (Ecke auch auf der Seitenfläche), Bewehrungskreuz nur im größten Ausbruch.
+
+| Block beschädigt | vorher | jetzt |
+|---|---|---|
+| beton_ecke v1 / v2 / v3 / v4 | 1790 / 1163 / 1779 / 1536 | 638 / 628 / 590 / 614 |
+| beton_krone | 2021 | 756 |
+
+Bruchgrund: Albedo und Normalmap aus dem cc0-Scan "Concrete fragments" (`p50_bruchkarte.py`), 2,6 Kacheln je Meter. Gilt auch für die 11 p49-Blöcke (Material `ls_bruch_beton`, dort sonst unverändert; Ton neutraler). Bild `bilder_prio_a/beton_kanten.jpg` (Blender, **kein Spielbild**, keine Note).
+`vorab_pruefung.py` (16 geänderte GLBs): 0 Fehler, 41 Hinweise (Texturquelle, Texeldichte Mauergrund 181, Zustände im Teilordner).
+
+Offen: Die zwei neuen JPG brauchen den Godot-Import; danach die `.import` mit Mipmaps und VRAM-Kompression einchecken. Nichts in Godot geprüft. Die Bruchstellen an der Ecke wirken aus der Vorschau eher gleichförmig. `stahlbeton_ecke`/`krone` haben keinen beschädigten Zustand (heil 902 bis 3738 Dreiecke, nicht angefasst).

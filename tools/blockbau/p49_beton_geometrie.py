@@ -24,6 +24,7 @@ PLAN = ([("beton", "voll", z, 1) for z in ("verwittert", "beschaedigt")] +
         [("beton", "ende", z, 1) for z in ("verwittert", "beschaedigt")] +
         [("stahlbeton", "sockel", "heil", v) for v in (1, 2, 3, 4)])
 R = 64                       # feinste Zelle 1/64 m
+BRUCH_UV = 2.6               # Kacheln je Meter auf dem Bruchgrund (Splitter 1 bis 3 cm)
 FLACH = 0.0007               # erlaubte Abweichung in m, bevor eine Zelle geteilt wird
 KANTEN = [(-0.31, 0.0, 0.07, 0.030), (0.18, 0.0, 0.045, 0.022), (0.41, 0.005, 0.03, 0.018)]
 
@@ -90,6 +91,7 @@ def material(j, name, faktor):
     ids = []
     for karte in ("diff", "nor_gl", "arm"):
         uri = "../materials/beton/concrete_wall_007_%s_2k.jpg" % karte
+        if name == "ls_bruch_beton" and karte != "arm": uri = "../materials/beton/bruch_fragment_cc0_%s.jpg" % karte     # p50_bruchkarte.py: Splitter aus cc0-Scan
         q = next((i for i, im in enumerate(j["images"]) if im["uri"] == uri), None)
         if q is None: j["images"].append({"name": "concrete_wall_007_" + karte, "uri": uri}); q = len(j["images"]) - 1
         t = next((i for i, x in enumerate(j["textures"]) if x["source"] == q), None)
@@ -486,11 +488,11 @@ def baue(art, form, zust, var, aus):
         kante = {"l": (kern["mat"], uv_l), "r": (kern["mat"], uv_l), "u": (kern["mat"], lambda p: uv_l((p[0], p[0], p[2]))), "o": (oben["mat"], uv_o)}
         if form == "sockel": kern_als_quader(kern, tief).anhaengen(prims)
 
-    bruch = material(j, "ls_bruch_beton", (0.86, 0.80, 0.72)) if B.max() > 0.3 else None
+    bruch = material(j, "ls_bruch_beton", (0.76, 0.73, 0.69)) if B.max() > 0.3 else None
     for pts, ist_bruch in tris:
         if ist_bruch:
             nn = [weich.get(schluessel(p)) for p in pts]
-            S.tri(bruch, pts, [(p[0] * 1.6, -p[1] * 1.6) for p in pts], (0, 0, 1), None if any(n is None for n in nn) else nn)
+            S.tri(bruch, pts, [(p[0] * BRUCH_UV, -p[1] * BRUCH_UV) for p in pts], (0, 0, 1), None if any(n is None for n in nn) else nn)
         else: S.tri(vorn, pts, [uv_vorn(p) for p in pts], (0, 0, 1))
     for a, b in zip(rand, rand[1:] + rand[:1]):                  # Raender nach hinten
         if abs(a[1]) < 1e-6 and abs(b[1]) < 1e-6: s, h = "u", (0, -1, 0)
