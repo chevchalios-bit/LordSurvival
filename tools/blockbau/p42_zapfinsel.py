@@ -16,6 +16,7 @@ import p38_preismast as P
 W = P.W
 HS = 0.20          # Inselhoehe
 KW = 0.06          # Kantenwinkel
+KNICK = [0.0]      # Grad, nur Quelle fuer den Zustand zerstoert (Anfahrschutz eingedrueckt)
 
 
 def mat_warn():
@@ -95,6 +96,12 @@ def buegel(B, Gb, A, x, y, breite, richtung="x", hoehe=1.0, r=0.0445):
     o = bpy.data.objects.new("buegel", cu); bpy.context.scene.collection.objects.link(o)
     bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.convert(target="MESH"); o = bpy.context.object; o.select_set(False)
     o.data.materials.clear(); o.data.materials.append(Gb)
+    if KNICK[0]:   # zerstoert: Anfahrschaden, Rohr ab 15 cm ueber dem Fuss nach innen (-x) geknickt, eine Seite staerker
+        for v in o.data.vertices:
+            u = (v.co.y - y) if richtung == "y" else (v.co.x - x)
+            dz = max(0.0, v.co.z - HS - 0.15)
+            v.co.x -= dz * math.tan(math.radians(KNICK[0])) * (1.0 + 0.5 * u / breite)
+            v.co.z -= dz * 0.06
     bm = bmesh.new(); bm.from_mesh(o.data); uv = bm.loops.layers.uv[0] if bm.loops.layers.uv else bm.loops.layers.uv.new("UVMap")
     for f in bm.faces:
         for l in f.loops: l[uv].uv = (l.vert.co.x + l.vert.co.y, l.vert.co.z)
@@ -182,6 +189,11 @@ VARIANTEN = [("ls_block_zapfinsel_beton_gerade_2x1", "gerade"), ("ls_block_zapfi
              ("ls_block_zapfinsel_beton_montage_2x1", "montage")]
 
 if __name__ == "__main__":
+    if "--knick" in sys.argv:   # Quellen fuer zerstoert: Buegel geknickt (Ende, Ecke), Rest wie heil
+        KNICK[0] = 16.0; W.AUS = os.path.join(W.AUS, "knick"); os.makedirs(W.AUS, exist_ok=True)
+        for n, f in VARIANTEN:
+            if f in ("ende", "ecke"): insel(n, f)
+        sys.exit(0)
     erg = {}
     for n, f in VARIANTEN:
         p, m = insel(n, f); erg[n] = {"pfad": p, "masse_m": m, "zustand": "heil"}

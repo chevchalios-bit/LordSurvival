@@ -7,6 +7,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from p30_verkleinern import lesen, schreiben
 
 
+def ohne_metadaten(daten, fn):
+    """EXIF/ICC/XMP entfernen (BB1-Lauf 16.12.: Godot meldet Fremd-Metadaten). Name bleibt md5 der Originaldaten (Dedupe)."""
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(daten)); raw = daten[:300000]
+    if not (im.info.get("icc_profile") or im.info.get("exif") or b"Exif\x00" in raw or b"ns.adobe.com/xap" in raw or "XML:com.adobe.xmp" in im.info):
+        return daten
+    im.load(); sauber = im.copy(); sauber.info = {}; out = io.BytesIO()
+    if fn.endswith(".png"): sauber.save(out, "PNG")
+    else: sauber.convert("RGB").save(out, "JPEG", quality=92)
+    return out.getvalue()
+
+
 def auslagern(pfad, tex):
     js, bn = lesen(pfad)
     if not js.get("images"): return 0
@@ -19,7 +32,7 @@ def auslagern(pfad, tex):
         fn = hashlib.md5(daten).hexdigest()[:16] + (".png" if im.get("mimeType") == "image/png" else ".jpg")
         fp = os.path.join(tex, fn)
         if not os.path.exists(fp):
-            os.makedirs(tex, exist_ok=True); open(fp, "wb").write(daten)
+            os.makedirs(tex, exist_ok=True); open(fp, "wb").write(ohne_metadaten(daten, fn))
         im.clear(); im.update(uri=os.path.relpath(fp, os.path.dirname(os.path.abspath(pfad))).replace(os.sep, "/"), name=fn.split(".")[0])
         weg.add(k)
     # nicht mehr benutzte Views entfernen, Indizes umschreiben
