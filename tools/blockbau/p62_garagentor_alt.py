@@ -23,7 +23,7 @@ import p60_holztuer_alt as P60
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p62"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
-ARTEN = ["sektional", "schwingtor"]
+ARTEN = ["sektional", "schwingtor", "sektional_glas_alu", "sektional_glas_schwarz", "sektional_glas_milch"]
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 LAGEN = {"mitte": 0.0, "vorn": 0.37, "hinten": -0.37}
 BW, HB = 3.0, 2.0
@@ -139,14 +139,30 @@ def torbild(zust, art, rillen=(), dichte=1.0, laeufer=1.0, tint=None):
     if st >= 2.0:                                                                        # zerstoert: grosse Rostflaechen mit Lackrand
         ra, _, _ = PH.lade("rust_coarse_01"); r = np.asarray(ra.resize((683, 683)), np.float32)
         r = np.tile(r, (2, 3, 1))[:Hh, :W] * np.array((0.72, 0.6, 0.52), np.float32)
-        f = np.zeros((Hh, W), np.float32)
-        for _ in range(int(26 * dichte)):
-            cx, cy, rr = rng.uniform(0, 3), (rng.uniform(0, 1) ** 1.5) * 2, rng.uniform(0.04, 0.16)
-            f += np.exp(-(((Xm - cx) / rr) ** 2 + ((Ym - cy) / (rr * rng.uniform(0.5, 1.2))) ** 2))
-        f = f + 0.55 * (rausch((30, 45)) - 0.5) + 0.45 * (rausch((140, 210)) - 0.5)
-        mk = np.clip((f - 0.55) / 0.25, 0, 1); rand = np.clip(1 - np.abs(f - 0.5) / 0.06, 0, 1) * (f < 0.55)
-        leg(rand * 0.8, (156, 152, 146), 0.6)                                            # Grundierungsrand
-        col = col * (1 - mk[..., None]) + r * mk[..., None]; rau[:] = rau * (1 - mk) + 0.93 * mk; hgt += mk * 0.4 - rand * 0.25
+        # Wachstum: von der Unterkante, unter Rippen/Fugen bzw. in den Sicken, wenige Herde; fraktal ausgefranst
+        lf = np.clip((rausch((6, 9)) - 0.42) * 3.0, 0, 1)
+        g = np.exp(-Ym / (0.05 + 0.22 * rausch((14, 4)))) * 1.1
+        if rillen:
+            for yr in rillen: g += 0.6 * lf * np.exp(-((Ym - yr + 0.012) / 0.018) ** 2)
+        elif art == "schwingtor":
+            ph = np.mod(Xm, 0.058); g += 0.55 * lf * np.exp(-((ph - 0.049) / 0.006) ** 2)
+        for _ in range(int(9 * dichte)):
+            cx, cy, rr = rng.uniform(0, 3), (rng.uniform(0, 1) ** 1.5) * 1.8, rng.uniform(0.03, 0.09)
+            g += 0.7 * np.exp(-(((Xm - cx) / rr) ** 2 + ((Ym - cy) / (rr * rng.uniform(0.6, 1.4))) ** 2))
+        f = g * (0.55 + 0.9 * rausch((22, 33))) + 0.5 * (rausch((90, 135)) - 0.5) + 0.35 * (rausch((330, 500)) - 0.5)
+        thr = np.quantile(f, 0.80)
+        mk = np.clip((f - thr) / 0.05, 0, 1)
+        # Laeufer nach unten aus den Rostflaechen (duenne Streifen, verblassend)
+        spalte = (rng.random(W) < 0.22).astype(np.float32) * rng.uniform(0.5, 1.0, W).astype(np.float32)
+        dec = rng.uniform(0.990, 0.998, W).astype(np.float32); run = np.zeros((Hh, W), np.float32)
+        for y_ in range(1, Hh): run[y_] = np.maximum(mk[y_ - 1], run[y_ - 1] * dec)
+        run = np.asarray(Image.fromarray((np.clip(run * spalte * (1 - mk), 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)), np.float32) / 255
+        rand = np.clip((f - (thr - 0.06)) / 0.06, 0, 1) * (1 - mk)                       # Blasen-/Abplatzrand zum Weiss hin
+        blasen = rand * (rausch((500, 750)) > 0.62)
+        leg(rand * 0.55, (205, 200, 190), 0.5)                                           # aufgehellter, aufgeworfener Lack
+        leg(blasen * 0.7, (150, 140, 128), 0.7)
+        leg(run * 0.55, (112, 74, 52), 0.85)
+        col = col * (1 - mk[..., None]) + r * mk[..., None]; rau[:] = rau * (1 - mk) + 0.93 * mk; hgt += mk * 0.4 + rand * 0.35 + blasen * 0.3
     # Normal aus Hoehe + Korn des Scans
     korn = np.tile(np.asarray(al.convert("L").resize((683, 683)), np.float32) / 255, (2, 3))[:Hh, :W]
     h = hgt * 2.2 + korn * 0.6
@@ -178,6 +194,10 @@ def mats(zust):
         anthr=PH.mat("metal_plate_02", 0.8, name="ls_gt_anthrazit" + sfx, n=512, metal=0.35, tint=(56, 58, 60), flach=0.5, rough_add=0.15 + 0.08 * s,
                      rost_von="rust_coarse_01" if s else None, rost=0.3 * s, rost_flecken=0.06 * s, saat=65),
         gummi=PH.farbe("ls_gt_gummi", (24, 24, 24), rough=0.85),
+        alu_alu=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_silber" + sfx, n=512, metal=0.75, tint=(196, 198, 200), flach=0.4, rough_add=0.06 + 0.1 * s),
+        alu_schwarz=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_schwarz" + sfx, n=512, metal=0.3, tint=(36, 37, 39), flach=0.3, rough_add=0.05 + 0.12 * s),
+        alu_milch=None,
+        alu_panel=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_gt_alu_paneel" + sfx, n=512, metal=0.6, tint=(204, 205, 206), flach=0.6, rough_add=0.08 + 0.1 * s),
         griff=PH.farbe("ls_gt_griff", (30, 30, 32), rough=0.45),
         rolle=PH.farbe("ls_gt_rolle", (46, 46, 46), rough=0.6),
         chrom=PH.mat("metal_plate_02", 0.3, name="ls_gt_schloss", n=256, metal=0.95, tint=(184, 184, 180), flach=0.8, rough_add=0.0),
@@ -276,52 +296,55 @@ def sek_pfad(zm):
     return P, L1
 
 
-def sektion(m, i, zust, zl, tb, glas, rng, dl):
+def sektion(m, i, zust, zl, tb, glas, rng, dl, var=None):
     """Sektion i in globaler Zu-Lage (Unterkante y0, Front zl). Front: runde Baender (Gitter, Dellen), Kern innen, Fenster oben."""
     B = Mesh(); y0 = YA + i * HS; zm = zl - DS / 2
-    zf, amp = zl - 0.004, 0.0045                       # Bandscheitel zl+0.0005, Fuge zl-0.004
-    def band_profil(ya, yb, nb):
-        ys, zs = [ya, ya + 0.002], [zm + 0.004, zf - 0.006]
-        for b in range(nb):
-            a, c = ya + (yb - ya) * b / nb, ya + (yb - ya) * (b + 1) / nb
-            for t in (0.06, 0.2, 0.35, 0.5, 0.65, 0.8, 0.94):
-                ys.append(a + (c - a) * t); zs.append(zf + amp * math.sin(math.pi * t) ** 0.55 - (0.003 if t in (0.06, 0.94) else 0))
-        ys += [yb - 0.002, yb]; zs += [zf - 0.006, zm + 0.004]
-        return ys, zs
-    nb_ = 4 if i < NS - 1 else 2
-    yb_ = y0 + HS if i < NS - 1 else y0 + 0.235
-    ys, zs = band_profil(y0 + 0.001, yb_, nb_)
-    nu = 40 if dl else 2; xs = np.linspace(-XL, XL, nu)
-    P = np.array([[[x, y, z] for x in xs] for y, z in zip(ys, zs)])
-    if dl: P = dellen(P, dl)
-    UV = np.stack([P[..., 0] / 3.0, -P[..., 1] / 2.0], axis=-1)
-    B.gitter(tb, P, UV, hint=np.array([0, 0, 1.0]))
-    Pb = np.array([[[x, y, zl - DS] for x in xs] for y in np.linspace(y0 + 0.003, y0 + HS - 0.003, 14 if dl else 2)])      # Rueckseite als Raster
-    B.gitter(m["innen"], Pb, np.stack([Pb[..., 0] / 3.0, -Pb[..., 1] / 2.0], axis=-1), hint=np.array([0, 0, -1.0]))
-    for yy in (y0 + 0.003, y0 + HS - 0.006):                                                                     # Deckstreifen oben/unten
-        bx(B, m["innen"], -XL, XL, yy, yy + 0.003, zl - DS, zm + 0.004, ch=0.0)
-    B.cols.append(("box", (-XL, XL, y0, y0 + HS, zl - DS, zl)))
-    for s in (-1, 1):                                                                                  # Stirnkappen seitlich
-        bx(B, m["innen"], s * XL - 0.004 * s, s * XL + 0.0 * s, y0 + 0.004, y0 + HS - 0.004, zl - DS, zl - 0.002, ch=0.0)
-    if i == NS - 1:                                                                                    # Fensterzone
-        fy0, fy1 = y0 + 0.30, y0 + 0.42; fx = [(-1.30, -0.80), (-0.60, -0.10), (0.10, 0.60), (0.80, 1.30)]
-        stuecke = [(-XL, XL, yb_, fy0), (-XL, XL, fy1, y0 + HS - 0.003), (-XL, fx[0][0], fy0, fy1), (fx[-1][1], XL, fy0, fy1)]
-        stuecke += [(a[1], b[0], fy0, fy1) for a, b in zip(fx, fx[1:])]
-        for (a, b, c, d) in stuecke:
-            bx(B, tb, a, b, c, d, zl - 0.012, zl - 0.0005, ch=0.0015)
-        for k, (a, b) in enumerate(fx):                                                                # Fensterrahmen schwarz + Glas
-            r_ = 0.018
-            for (p0, p1, q0, q1) in ((a, b, fy0, fy0 + r_), (a, b, fy1 - r_, fy1), (a, a + r_, fy0, fy1), (b - r_, b, fy0, fy1)):
-                bx(B, m["gummi"], p0, p1, q0, q1, zl - 0.03, zl + 0.003, ch=0.003)
-            P60.scheibe(B, P60.glas_mat(glas[k], web=(k == 1), ton=GLAS_TON), a + r_ - 0.003, b - r_ + 0.003, fy0 + r_ - 0.003, fy1 - r_ + 0.003, zl - 0.016, glas[k], rng)
-            for p0, p1 in ((a, b),):                                                                   # Rahmen innen
-                bx(B, m["gummi"], p0 - 0.004, p1 + 0.004, fy0 - 0.004, fy0 + 0.012, zl - DS - 0.004, zl - DS + 0.002, ch=0.0)
-                bx(B, m["gummi"], p0 - 0.004, p1 + 0.004, fy1 - 0.012, fy1 + 0.004, zl - DS - 0.004, zl - DS + 0.002, ch=0.0)
-        # Kern nur ausserhalb der Fenster: Kern oben durch Stuecke ersetzen
-        B = _kern_fenster(B, m, y0, zl, fx, fy0, fy1)
+    if var:
+        _glas_sektion(B, m, i, zust, zl, glas, rng, var)
+    else:
+        zf, amp = zl - 0.004, 0.0045                       # Bandscheitel zl+0.0005, Fuge zl-0.004
+        def band_profil(ya, yb, nb):
+            ys, zs = [ya, ya + 0.002], [zm + 0.004, zf - 0.006]
+            for b in range(nb):
+                a, c = ya + (yb - ya) * b / nb, ya + (yb - ya) * (b + 1) / nb
+                for t in (0.06, 0.2, 0.35, 0.5, 0.65, 0.8, 0.94):
+                    ys.append(a + (c - a) * t); zs.append(zf + amp * math.sin(math.pi * t) ** 0.55 - (0.003 if t in (0.06, 0.94) else 0))
+            ys += [yb - 0.002, yb]; zs += [zf - 0.006, zm + 0.004]
+            return ys, zs
+        nb_ = 4 if i < NS - 1 else 2
+        yb_ = y0 + HS if i < NS - 1 else y0 + 0.235
+        ys, zs = band_profil(y0 + 0.001, yb_, nb_)
+        nu = 40 if dl else 2; xs = np.linspace(-XL, XL, nu)
+        P = np.array([[[x, y, z] for x in xs] for y, z in zip(ys, zs)])
+        if dl: P = dellen(P, dl)
+        UV = np.stack([P[..., 0] / 3.0, -P[..., 1] / 2.0], axis=-1)
+        B.gitter(tb, P, UV, hint=np.array([0, 0, 1.0]))
+        Pb = np.array([[[x, y, zl - DS] for x in xs] for y in np.linspace(y0 + 0.003, y0 + HS - 0.003, 14 if dl else 2)])      # Rueckseite als Raster
+        B.gitter(m["innen"], Pb, np.stack([Pb[..., 0] / 3.0, -Pb[..., 1] / 2.0], axis=-1), hint=np.array([0, 0, -1.0]))
+        for yy in (y0 + 0.003, y0 + HS - 0.006):                                                                     # Deckstreifen oben/unten
+            bx(B, m["innen"], -XL, XL, yy, yy + 0.003, zl - DS, zm + 0.004, ch=0.0)
+        B.cols.append(("box", (-XL, XL, y0, y0 + HS, zl - DS, zl)))
+        for s in (-1, 1):                                                                                  # Stirnkappen seitlich
+            bx(B, m["innen"], s * XL - 0.004 * s, s * XL + 0.0 * s, y0 + 0.004, y0 + HS - 0.004, zl - DS, zl - 0.002, ch=0.0)
+        if i == NS - 1:                                                                                    # Fensterzone
+            fy0, fy1 = y0 + 0.30, y0 + 0.42; fx = [(-1.30, -0.80), (-0.60, -0.10), (0.10, 0.60), (0.80, 1.30)]
+            stuecke = [(-XL, XL, yb_, fy0), (-XL, XL, fy1, y0 + HS - 0.003), (-XL, fx[0][0], fy0, fy1), (fx[-1][1], XL, fy0, fy1)]
+            stuecke += [(a[1], b[0], fy0, fy1) for a, b in zip(fx, fx[1:])]
+            for (a, b, c, d) in stuecke:
+                bx(B, tb, a, b, c, d, zl - 0.012, zl - 0.0005, ch=0.0015)
+            for k, (a, b) in enumerate(fx):                                                                # Fensterrahmen schwarz + Glas
+                r_ = 0.018
+                for (p0, p1, q0, q1) in ((a, b, fy0, fy0 + r_), (a, b, fy1 - r_, fy1), (a, a + r_, fy0, fy1), (b - r_, b, fy0, fy1)):
+                    bx(B, m["gummi"], p0, p1, q0, q1, zl - 0.03, zl + 0.003, ch=0.003)
+                P60.scheibe(B, P60.glas_mat(glas[k], web=(k == 1), ton=GLAS_TON), a + r_ - 0.003, b - r_ + 0.003, fy0 + r_ - 0.003, fy1 - r_ + 0.003, zl - 0.016, glas[k], rng)
+                for p0, p1 in ((a, b),):                                                                   # Rahmen innen
+                    bx(B, m["gummi"], p0 - 0.004, p1 + 0.004, fy0 - 0.004, fy0 + 0.012, zl - DS - 0.004, zl - DS + 0.002, ch=0.0)
+                    bx(B, m["gummi"], p0 - 0.004, p1 + 0.004, fy1 - 0.012, fy1 + 0.004, zl - DS - 0.004, zl - DS + 0.002, ch=0.0)
+            # Kern nur ausserhalb der Fenster: Kern oben durch Stuecke ersetzen
+            B = _kern_fenster(B, m, y0, zl, fx, fy0, fy1)
     if i == 0:                                                                                         # Bodendichtung + Griff
         bx(B, m["gummi"], -XL, XL, YA - 0.010, YA + 0.006, zm - 0.008, zm + 0.008, ch=0.002)
-        xg = -0.12
+        xg = -0.12 if not var else -0.36
         bx(B, m["griff"], xg - 0.075, xg + 0.075, y0 + 0.21, y0 + 0.245, zl, zl + 0.014, ch=0.006)
         bx(B, m["griff"], xg - 0.055, xg + 0.055, y0 + 0.216, y0 + 0.239, zl + 0.014, zl + 0.03, ch=0.005)
         bx(B, m["griff"], xg - 0.06, xg + 0.06, y0 + 0.2, y0 + 0.25, zl - DS - 0.016, zl - DS, ch=0.006)        # innen
@@ -329,7 +352,7 @@ def sektion(m, i, zust, zl, tb, glas, rng, dl):
     if i == NS - 1:
         bx(B, m["zink"], -XL + 0.05, XL - 0.05, y0 + HS - 0.09, y0 + HS - 0.04, zl - DS - 0.03, zl - DS, ch=0.003)  # Verstaerkungsprofil
     # Scharniere an der Oberkante (Teil der unteren Sektion), Rollenhalter unten (+ oben bei der obersten)
-    for xh in (-1.0, 0.0, 1.0):
+    for xh in ((-1.0, 0.0, 1.0) if not var else (-0.715, 0.0, 0.715)):
         if i < NS - 1:
             bx(B, m["zink"], xh - 0.03, xh + 0.03, y0 + HS - 0.06, y0 + HS - 0.004, zl - DS - 0.004, zl - DS, ch=0.001)
             B.tube(m["zink"], (xh - 0.03, y0 + HS, zl - DS - 0.008), (xh + 0.03, y0 + HS, zl - DS - 0.008), 0.006, segs=8, col=False)
@@ -353,6 +376,37 @@ def _kern_fenster(B, m, y0, zl, fx, fy0, fy1):
     return B
 
 
+GLASVAR = {"alu": dict(rahmen=(196, 198, 200), ton=((62, 82, 88), 0.72), sockel=True),
+           "schwarz": dict(rahmen=(34, 35, 37), ton=((44, 54, 58), 0.8), sockel=False),
+           "milch": dict(rahmen=(34, 35, 37), ton=((214, 218, 218), 0.9), sockel=False)}
+MULL = (-0.715, 0.0, 0.715)
+
+
+def _glas_sektion(B, m, i, zust, zl, glas, rng, var):
+    """Alu-Glas-Sektion: Rahmen aus Strangpressprofil (Riegel oben/unten, Pfosten aussen, 3 Sprossen), 4 Glasfelder; alu unten Sockelpaneel."""
+    v = GLASVAR[var]; y0 = YA + i * HS; st = ST[zust]
+    ra = m["alu_" + var]; rw, rs, ps = 0.058, 0.055, 0.05
+    z0, z1 = zl - DS, zl
+    bx(B, ra, -XL, XL, y0 + 0.002, y0 + rw, z0, z1, ch=0.004)
+    bx(B, ra, -XL, XL, y0 + HS - rw, y0 + HS - 0.002, z0, z1, ch=0.004)
+    bx(B, ra, -XL, XL, y0 + rw - 0.006, y0 + rw, z1 - 0.004, z1 + 0.004, ch=0.0015)                  # Profilnase
+    for s in (-1, 1): bx(B, ra, s * (XL - rs), s * XL, y0 + rw, y0 + HS - rw, z0, z1, ch=0.004)
+    for xm in MULL: bx(B, ra, xm - ps / 2, xm + ps / 2, y0 + rw, y0 + HS - rw, z0 + 0.004, z1 - 0.003, ch=0.003)
+    B.cols.append(("box", (-XL, XL, y0, y0 + HS, z0, z1)))
+    kanten = [-XL + rs] + [x for xm in MULL for x in (xm - ps / 2, xm + ps / 2)] + [XL - rs]
+    felder = [(kanten[k], kanten[k + 1]) for k in range(0, len(kanten), 2)]
+    gy0, gy1 = y0 + rw, y0 + HS - rw
+    for k, (xa, xb) in enumerate(felder):
+        for zz in (z1 - 0.006, z0 + 0.006):                                                          # Glasleisten/Dichtung schwarz
+            for (p0, p1, q0, q1) in ((xa, xb, gy0, gy0 + 0.008), (xa, xb, gy1 - 0.008, gy1), (xa, xa + 0.008, gy0, gy1), (xb - 0.008, xb, gy0, gy1)):
+                bx(B, m["gummi"], p0, p1, q0, q1, zz - 0.004, zz + 0.004, ch=0.0)
+        if v["sockel"] and i == 0:                                                                    # geschlossenes Sockelpaneel (Alu-Sandwich)
+            bx(B, m["alu_panel"], xa, xb, gy0, gy1, z0 + 0.012, z1 - 0.012, ch=0.002)
+            continue
+        gz = glas[(i * 4 + k) % len(glas)]
+        P60.scheibe(B, P60.glas_mat(gz, web=(i == 2 and k == 3), ton=v["ton"]), xa + 0.006, xb - 0.006, gy0 + 0.006, gy1 - 0.006, zl - DS / 2, gz, rng)
+
+
 def sek_pose(P, i, d):
     sb = d + i * HS; pb = P(sb); pt = P(sb + HS); v = pt - pb; v /= np.linalg.norm(v)
     a = math.atan2(v[1], v[0])                                  # Drehung um x: (0,1,0) -> (0, cos a, sin a)
@@ -364,7 +418,7 @@ def rot_y(a): return np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.
 def rot_z(a): return np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
 
 
-def baue_sektional(lage, zust, nm, out, extras):
+def baue_sektional(lage, zust, nm, out, extras, var=None):
     zc = LAGEN[lage]; rng = np.random.default_rng(zlib.crc32(repr(("sek", lage, zust)).encode())); st = ST[zust]
     m = mats(zust); M = Mesh(); zl = zc - 0.035; zm = zl - DS / 2
     rillen = [YA + i * HS + HS * b / 4 for i in range(NS) for b in range(1, 4 if i < NS - 1 else 2)] + [YA + i * HS for i in range(1, NS)]
@@ -389,7 +443,11 @@ def baue_sektional(lage, zust, nm, out, extras):
     if st >= 1.3:
         dl += [(rng.uniform(-0.5, 0.5), 0.62, 0.42, 0.09, 0.013 * min(st, 1.6) / 1.3), (rng.uniform(-0.5, 0.5) + 0.7, 0.58, 0.12, 0.06, 0.008)]
         dl += [(rng.uniform(-1.3, 1.3), rng.uniform(0.1, 1.2), rng.uniform(0.04, 0.08), rng.uniform(0.04, 0.07), rng.uniform(0.004, 0.009)) for _ in range(int(3 * st))]
-    secs = [sektion(m, i, zust, zl, tb, glas, rng, [x for x in dl if abs(x[1] - (YA + i * HS + HS / 2)) < HS]) for i in range(NS)]
+    if var:
+        m["alu_milch"] = m["alu_schwarz"]
+        glas = {"heil": ["heil"] * 16, "verwittert": ["verwittert"] * 16}.get(zust) or [
+            "beschaedigt" if rng.random() < (0.2 if zust == "beschaedigt" else 0.3) else ("zerstoert" if zust == "zerstoert" and rng.random() < 0.55 else "verwittert") for _ in range(16)]
+    secs = [sektion(m, i, zust, zl, tb, glas, rng, [x for x in dl if abs(x[1] - (YA + i * HS + HS / 2)) < HS], var=var) for i in range(NS)]
     namen = ["blatt"] + ["sektion_%d" % (i + 1) for i in range(1, NS)]
     if zust == "zerstoert":
         d0 = 0.30
@@ -566,13 +624,18 @@ def name(art, lage, zust, grund=False):
 
 
 def baue(art, lage, zust, out, grund=False):
-    nm = name(art, lage, zust, grund)
-    alt = {"sektional": [3.0, 2.004, 2.2], "schwingtor": [3.0, 2.008, 1.78]}[art]
-    extras = dict(block_masse=[3, 2, 3 if art == "sektional" else 1], lage=lage, zustand=zust, variante=art, bauart="garagentor_%s" % art,
-                  remaster_von_alt=True, alt_masse_m=alt, oeffnung_licht=[round(BW - 2 * ZW, 3), round(HB - ZS - (0.018 if art == "schwingtor" else 0.0), 3)],
+    nm = name(art, lage, zust, grund); var = art.split("_")[-1] if "glas" in art else None
+    alt = {"sektional": [3.0, 2.004, 2.2], "schwingtor": [3.0, 2.008, 1.78]}.get(art)
+    extras = dict(block_masse=[3, 2, 3 if art.startswith("sektional") else 1], lage=lage, zustand=zust, variante=art, bauart="garagentor_%s" % art,
+                  oeffnung_licht=[round(BW - 2 * ZW, 3), round(HB - ZS - (0.018 if art == "schwingtor" else 0.0), 3)],
                   braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, **QUELLE)
-    if art == "sektional": extras["hinweis_tiefe"] = "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht"
-    return (baue_sektional if art == "sektional" else baue_schwingtor)(lage, zust, nm, out, extras)
+    if alt: extras.update(remaster_von_alt=True, alt_masse_m=alt)
+    else: extras.update(textur_quelle="cc0:alu_profil_anthrazit_pulverlack (Rahmen/Paneel getoent), Glas eigen (p60.glas_mat), Zarge/Schienen wie p62",
+                        vorbild="Alu-Glas-Sektionaltor (Lord 17.12. 21:15, Fotos Ausstellungs-/Hallentor)")
+    if art.startswith("sektional"):
+        extras["hinweis_tiefe"] = "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht"
+        return baue_sektional(lage, zust, nm, out, extras, var=var)
+    return baue_schwingtor(lage, zust, nm, out, extras)
 
 
 if __name__ == "__main__":
@@ -581,5 +644,5 @@ if __name__ == "__main__":
         for l in _arg(3, list(LAGEN)):
             for z in _arg(4, ZUSTAENDE):
                 r = baue(a, l, z, OUT); print(r["name"], r["dreiecke"], round(r["bytes"] / 1e6, 2), "MB", flush=True)
-        if not (len(sys.argv) > 3 and sys.argv[3]):
+        if not (len(sys.argv) > 3 and sys.argv[3]) and "glas" not in a:
             r = baue(a, "mitte", "heil", OUT, grund=True); print(r["name"])
