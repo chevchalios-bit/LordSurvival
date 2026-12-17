@@ -20168,7 +20168,7 @@
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -20207,14 +20207,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.635
+    3.0,
+    0.575
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -20252,13 +20252,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -20297,14 +20297,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    0.757
+    2.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -20327,13 +20327,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -20372,14 +20372,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.669
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -20417,14 +20417,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.658
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -20462,14 +20462,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -20492,13 +20492,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -20537,14 +20537,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -20582,13 +20582,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -20627,14 +20627,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -20657,13 +20657,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_4x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -20702,14 +20702,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.616
+    3.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -20747,13 +20747,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -20792,14 +20792,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    0.757
+    3.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -20822,13 +20822,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_4x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -20867,14 +20867,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.661
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -20912,14 +20912,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.666
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -20957,14 +20957,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -20987,13 +20987,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_4x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -21032,14 +21032,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -21077,13 +21077,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -21122,14 +21122,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_4x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -21152,13 +21152,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_5x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -21197,14 +21197,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.574
+    3.0,
+    0.651
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -21242,13 +21242,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -21287,14 +21287,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    0.768
+    4.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -21317,13 +21317,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_5x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -21362,14 +21362,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.634
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -21407,14 +21407,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.647
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -21452,14 +21452,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -21482,13 +21482,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_5x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -21527,14 +21527,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -21572,13 +21572,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -21617,14 +21617,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -21647,13 +21647,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_5x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -21692,14 +21692,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.608
+    4.0,
+    0.61
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -21737,13 +21737,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -21782,14 +21782,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    0.762
+    4.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -21812,13 +21812,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_5x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -21857,14 +21857,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.655
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -21902,14 +21902,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.657
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -21947,14 +21947,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -21977,13 +21977,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_5x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -22022,14 +22022,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -22067,13 +22067,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -22112,14 +22112,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_5x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -22142,13 +22142,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_6x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -22187,14 +22187,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.598
+    4.0,
+    0.636
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -22232,13 +22232,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -22277,14 +22277,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    0.757
+    5.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -22307,13 +22307,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_6x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -22352,14 +22352,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.624
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -22397,14 +22397,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.68
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -22442,14 +22442,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -22472,13 +22472,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_6x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -22517,14 +22517,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -22562,13 +22562,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -22607,14 +22607,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_6x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -22637,13 +22637,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_7x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -22682,14 +22682,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.577
+    4.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -22727,13 +22727,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -22772,14 +22772,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    0.774
+    6.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -22802,13 +22802,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_7x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -22847,14 +22847,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.64
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -22892,14 +22892,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.565
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -22937,14 +22937,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -22967,13 +22967,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_alu_7x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -23012,14 +23012,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -23057,13 +23057,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -23102,14 +23102,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_alu_7x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -23132,13 +23132,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -23177,13 +23177,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -23222,13 +23222,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -23267,14 +23267,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    0.757
+    2.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -23297,13 +23297,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -23342,14 +23342,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.647
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -23387,14 +23387,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.642
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -23432,14 +23432,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -23462,13 +23462,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -23507,14 +23507,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -23552,13 +23552,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -23597,14 +23597,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -23627,13 +23627,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_4x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -23672,14 +23672,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.596
+    3.0,
+    0.576
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -23717,13 +23717,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -23762,14 +23762,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    0.757
+    3.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -23792,13 +23792,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_4x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -23837,14 +23837,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.667
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -23882,14 +23882,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.562
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -23927,14 +23927,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -23957,13 +23957,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_4x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24002,14 +24002,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -24047,13 +24047,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24092,14 +24092,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_4x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -24122,13 +24122,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_5x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -24167,14 +24167,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.595
+    3.0,
+    0.605
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -24212,13 +24212,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -24257,14 +24257,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    0.757
+    4.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -24287,13 +24287,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_5x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24332,14 +24332,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.652
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -24377,14 +24377,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.647
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -24422,14 +24422,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -24452,13 +24452,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_5x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24497,14 +24497,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -24542,13 +24542,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24587,14 +24587,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -24617,13 +24617,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_5x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -24662,14 +24662,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.598
+    4.0,
+    0.597
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -24707,13 +24707,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -24752,14 +24752,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    0.757
+    4.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -24782,13 +24782,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_5x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24827,14 +24827,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.666
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -24872,14 +24872,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.656
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -24917,14 +24917,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -24947,13 +24947,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_5x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -24992,14 +24992,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -25037,13 +25037,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -25082,14 +25082,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_5x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -25112,13 +25112,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_6x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -25157,13 +25157,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.61
    ],
    "funktion": "animiert",
@@ -25202,13 +25202,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -25247,14 +25247,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    0.778
+    5.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -25277,13 +25277,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_6x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -25322,14 +25322,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.671
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -25367,14 +25367,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.59
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -25412,14 +25412,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -25442,13 +25442,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_6x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -25487,14 +25487,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -25532,13 +25532,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -25577,14 +25577,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_6x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -25607,13 +25607,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_7x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -25652,14 +25652,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.617
+    4.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -25697,13 +25697,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -25742,14 +25742,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    0.783
+    6.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -25772,13 +25772,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_7x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -25817,14 +25817,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.669
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -25862,14 +25862,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.614
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -25907,14 +25907,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -25937,13 +25937,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_dunkel_7x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -25982,14 +25982,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -26027,13 +26027,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -26072,14 +26072,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_dunkel_7x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -26102,13 +26102,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -26147,14 +26147,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.593
+    3.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -26192,13 +26192,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -26237,14 +26237,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    0.757
+    2.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -26267,13 +26267,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -26312,14 +26312,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.662
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -26357,14 +26357,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.612
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -26402,14 +26402,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -26432,13 +26432,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -26477,14 +26477,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -26522,13 +26522,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -26567,14 +26567,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -26597,13 +26597,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_4x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -26642,13 +26642,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.576
    ],
    "funktion": "animiert",
@@ -26687,13 +26687,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -26732,14 +26732,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    0.757
+    3.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -26762,13 +26762,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_4x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -26807,14 +26807,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.659
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -26852,14 +26852,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.643
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -26897,14 +26897,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -26927,13 +26927,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_4x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -26972,14 +26972,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -27017,13 +27017,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -27062,14 +27062,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_4x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -27092,13 +27092,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_5x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -27137,14 +27137,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.624
+    3.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -27182,13 +27182,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -27227,14 +27227,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    0.777
+    4.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -27257,13 +27257,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_5x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -27302,14 +27302,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.663
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -27347,14 +27347,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.634
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -27392,14 +27392,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -27422,13 +27422,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_5x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -27467,14 +27467,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -27512,13 +27512,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -27557,14 +27557,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -27587,13 +27587,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_5x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -27632,14 +27632,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.603
+    4.0,
+    0.597
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -27677,13 +27677,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -27722,14 +27722,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    0.759
+    4.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -27752,13 +27752,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_5x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -27797,14 +27797,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.635
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -27842,14 +27842,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.653
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -27887,14 +27887,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -27917,13 +27917,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_5x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -27962,14 +27962,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -28007,13 +28007,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -28052,14 +28052,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_5x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -28082,13 +28082,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_6x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -28127,13 +28127,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.58
    ],
    "funktion": "animiert",
@@ -28172,13 +28172,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -28217,14 +28217,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    0.757
+    5.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -28247,13 +28247,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_6x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -28292,14 +28292,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.603
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -28337,14 +28337,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.666
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -28382,14 +28382,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -28412,13 +28412,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_6x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -28457,14 +28457,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -28502,13 +28502,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -28547,14 +28547,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_6x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -28577,13 +28577,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_7x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -28622,14 +28622,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.577
+    4.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -28667,13 +28667,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -28712,14 +28712,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    0.783
+    6.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -28742,13 +28742,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_7x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -28787,14 +28787,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.676
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -28832,14 +28832,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.601
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -28877,14 +28877,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -28907,13 +28907,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_industrie_7x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -28952,14 +28952,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -28997,13 +28997,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -29042,14 +29042,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_industrie_7x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -29072,13 +29072,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -29117,14 +29117,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.574
+    3.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -29162,13 +29162,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -29207,14 +29207,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    0.757
+    2.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -29237,13 +29237,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -29282,14 +29282,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.674
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -29327,14 +29327,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.564
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -29372,14 +29372,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -29402,13 +29402,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -29447,14 +29447,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn_beschaedigt.glb",
    "masse_m": [
     3.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -29492,13 +29492,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn_verwittert.glb",
    "masse_m": [
     3.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -29537,14 +29537,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn_zerstoert.glb",
    "masse_m": [
-    3.13,
-    3.05,
-    1.184
+    2.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -29567,13 +29567,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_4x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -29612,13 +29612,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.616
    ],
    "funktion": "animiert",
@@ -29657,13 +29657,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -29702,14 +29702,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    0.776
+    3.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -29732,13 +29732,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_4x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -29777,14 +29777,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.645
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -29822,14 +29822,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.673
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -29867,14 +29867,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -29897,13 +29897,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_4x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -29942,14 +29942,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn_beschaedigt.glb",
    "masse_m": [
     4.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -29987,13 +29987,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn_verwittert.glb",
    "masse_m": [
     4.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -30032,14 +30032,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_4x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn_zerstoert.glb",
    "masse_m": [
-    4.18,
-    3.05,
-    1.184
+    3.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -30062,13 +30062,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_5x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -30107,14 +30107,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.639
+    3.0,
+    0.583
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -30152,13 +30152,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.571
    ],
    "funktion": "animiert",
@@ -30197,14 +30197,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    0.757
+    4.992,
+    2.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -30227,13 +30227,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_5x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -30272,14 +30272,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.65
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -30317,14 +30317,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.647
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -30362,14 +30362,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -30392,13 +30392,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_5x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -30437,14 +30437,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    2.996,
-    0.495
+    3.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -30482,13 +30482,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    2.996,
+    3.0,
     0.495
    ],
    "funktion": "animiert",
@@ -30527,14 +30527,14 @@
     3,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    3.05,
-    1.184
+    4.992,
+    2.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -30557,13 +30557,13 @@
     3,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_5x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -30602,14 +30602,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.608
+    4.0,
+    0.6
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -30647,13 +30647,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -30692,14 +30692,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    0.758
+    4.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -30722,13 +30722,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_5x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -30767,14 +30767,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.652
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -30812,14 +30812,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.647
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -30857,14 +30857,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -30887,13 +30887,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_5x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -30932,14 +30932,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn_beschaedigt.glb",
    "masse_m": [
     5.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -30977,13 +30977,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn_verwittert.glb",
    "masse_m": [
     5.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -31022,14 +31022,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_5x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn_zerstoert.glb",
    "masse_m": [
-    5.23,
-    4.05,
-    1.184
+    4.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -31052,13 +31052,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_6x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -31097,14 +31097,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.642
+    4.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -31142,13 +31142,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -31187,14 +31187,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    0.762
+    5.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -31217,13 +31217,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_6x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -31262,14 +31262,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.651
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -31307,14 +31307,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.642
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -31352,14 +31352,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -31382,13 +31382,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_6x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -31427,14 +31427,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn_beschaedigt.glb",
    "masse_m": [
     6.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -31472,13 +31472,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn_verwittert.glb",
    "masse_m": [
     6.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -31517,14 +31517,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_6x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn_zerstoert.glb",
    "masse_m": [
-    6.28,
-    4.05,
-    1.184
+    5.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -31547,13 +31547,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_7x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -31592,14 +31592,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.601
+    4.0,
+    0.571
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -31637,13 +31637,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.571
    ],
    "funktion": "animiert",
@@ -31682,14 +31682,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    0.78
+    6.992,
+    3.98,
+    0.481
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -31712,13 +31712,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_7x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -31757,14 +31757,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.666
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -31802,14 +31802,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.638
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -31847,14 +31847,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.91
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -31877,13 +31877,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_rolltor_stahl_7x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -31922,14 +31922,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn_beschaedigt.glb",
    "masse_m": [
     7.0,
-    3.996,
-    0.495
+    4.0,
+    0.502
    ],
    "funktion": "animiert",
    "lage": "vorn",
@@ -31967,13 +31967,13 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn_verwittert.glb",
    "masse_m": [
     7.0,
-    3.996,
+    4.0,
     0.495
    ],
    "funktion": "animiert",
@@ -32012,14 +32012,14 @@
     4,
     1
    ],
-   "unterkante_y": -0.0
+   "unterkante_y": -0.004
   },
   "ls_block_rolltor_stahl_7x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn_zerstoert.glb",
    "masse_m": [
-    7.33,
-    4.05,
-    1.184
+    6.992,
+    3.98,
+    0.541
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -32042,7 +32042,7 @@
     4,
     1
    ],
-   "unterkante_y": -0.054
+   "unterkante_y": 0.01
   },
   "ls_block_tuer_stahl_glas_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_hinten.glb",
@@ -105466,7 +105466,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -105503,7 +105503,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -105540,7 +105540,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -105577,7 +105577,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.7
+    0.697
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -105750,7 +105750,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -105787,7 +105787,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -105824,7 +105824,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -105892,7 +105892,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.452
+    0.449
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -105929,7 +105929,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -105966,7 +105966,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -106003,7 +106003,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -106040,7 +106040,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.708
+    0.701
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -106213,7 +106213,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -106250,7 +106250,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -106287,7 +106287,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -106355,7 +106355,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.46
+    0.453
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -106392,7 +106392,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -106429,7 +106429,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -106466,7 +106466,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -106503,7 +106503,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.713
+    0.706
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -106676,7 +106676,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -106713,7 +106713,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -106750,7 +106750,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -106818,7 +106818,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.465
+    0.458
    ],
    "funktion": "animiert",
    "lage": "mitte",
@@ -114245,7 +114245,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.607
+    0.584
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -115485,7 +115485,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.571
+    0.633
    ],
    "funktion": "animiert",
    "lage": "hinten",
@@ -116041,7 +116041,7 @@
    "masse_m": [
     7.0,
     4.0,
-    0.586
+    0.646
    ],
    "funktion": "animiert",
    "lage": "hinten",

@@ -95,7 +95,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
     x0, x1 = -w / 2 + 0.035, w / 2 - 0.035
     ts, zs = profil(V["bauch"])
     nl = int(math.ceil((h_zu - 0.07) / P))
-    nx = max(6, int(w / 0.4)) if delle else 1          # ohne Verformung reicht ein Streifen je Lamellenprofil
+    nx = max(4, int(w / 0.6)) if delle else 1          # BB1 17.12.: LOD0 sparen (Dellen sind weich)          # ohne Verformung reicht ein Streifen je Lamellenprofil
     xs = np.linspace(x0, x1, nx + 1)
     kachel = m["kachel"]
     fen_k = set()
@@ -128,7 +128,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
                 if side < 0 and not rueck: continue
                 mt = (m["unten"][min(i, len(m["unten"]) - 1)] if i < len(m["unten"]) else m["panzer"]) if side > 0 else m["rueck"]   # unterste Lamellen: Spritzwasser/Schmutz
                 P_ = []; UV_ = []
-                for tk in (range(len(ts)) if side > 0 else (0, 1, 3, 5, 6)):          # Rueckseite: 5 Stuetzstellen reichen
+                for tk in (range(len(ts)) if side > 0 else (0, 3, 6)):                # Rueckseite: 3 Stuetzstellen (BB1 17.12. LOD0)
                     rowp = []; rowu = []
                     for xa in xx:
                         y = yb + ts[tk] * P; z = zs[tk] + off

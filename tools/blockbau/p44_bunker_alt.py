@@ -157,19 +157,19 @@ def schild(B, m, x0, x1, y0, y1, z):
     B.tri(m["schild_tex"], a, c, d, hint=np.array((0, 0, 1.0)), uvs=[(0, 1), (1, 0), (0, 0)])
 
 
-def kalotte(B, mat, x, y, z0, r, s=1, h=None, nu=12):
-    """Echter Nietkopf: Kuppel (glatte Normalen, Glanzlicht) ab z0 in Richtung s (BB1 17.12.: Zylinder = flache schwarze Scheiben im Spiel)."""
+def kalotte(B, mat, x, y, z0, r, s=1, h=None, nu=None):
+    """Nietkopf als flache Kuppel, 8 Seiten, 2 Ringe + Spitze (BB1 17.12.: LOD0 sparen; Rand 2 mm versenkt, kein Schaft)."""
     h = r * 0.6 if h is None else h; P = []; UV = []
-    for j in range(5):
-        t = j / 4.0; ph = t * math.pi / 2; rr = r * math.cos(ph) + 1e-5; zz = z0 + s * h * math.sin(ph)
+    nu = nu or (6 if r < 0.018 else 8)                  # kleine Niete 6 Seiten
+    for j, t in enumerate((0.0, 0.55, 1.0)):
+        ph = t * math.pi / 2; rr = r * math.cos(ph) + 1e-5; zz = z0 - s * 0.002 + s * (h + 0.002) * math.sin(ph)
         ang = [2 * math.pi * i / nu * s for i in range(nu + 1)]
         P.append([(x + rr * math.cos(a), y + rr * math.sin(a), zz) for a in ang]); UV.append([(i / nu, t) for i in range(nu + 1)])
     B.gitter(mat, P, UV, hint=None)
 
 
 def niet(B, m, x, y, z, s, r=0.011):
-    B.tube(m["niet"], (x, y, z), (x, y, z + s * 0.003), r, segs=8, col=False)
-    kalotte(B, m["niet"], x, y, z + s * 0.003, r, s, h=r * 0.65, nu=10)
+    kalotte(B, m["niet"], x, y, z, r, s, h=r * 0.65)
 
 
 def nietreihe(B, m, a, b, z, s, abst=0.14):
@@ -410,8 +410,8 @@ def alu_handrad(B, m, cx, cy, z, R=0.15, knick=0.0, speiche_weg=False, zpt=None)
 
 
 def bolzen(B, mat, x, y, z, r=0.022):
-    B.tube(mat, (x, y, z), (x, y, z + 0.012), r, segs=14, col=False)
-    B.tube(mat, (x, y, z + 0.012), (x, y, z + 0.018), r * 0.7, segs=14, col=False)
+    """Bolzenkopf: niedriger Schaft (6 Seiten) + Kuppel 8 Seiten (BB1 17.12.: LOD0 sparen, vorher 2 Zylinder je 14 Seiten)."""
+    kalotte(B, mat, x, y, z + 0.002, r, 1, h=r * 0.55, nu=8)       # ohne Schaft: Rand 2 mm versenkt
 
 
 _fl0 = P.fluegel
@@ -637,13 +637,13 @@ def bt33_fluegel(B, m, bw, H, sg, zust, xa, xb, xfrei, xband, z, s):
     def folge(mk, x, y): B.xform(mk, None, (0.0, 0.0, dz(x, y)))
     def leiste(mat, x0, x1, y0, y1, z0, z1, ch=0.004):                                # Box, bei Beulen in Stuecke geteilt, die der Flaeche folgen
         if not dl: B.box(mat, x0, x1, y0, y1, z0, z1, ch=ch, col=False); return
-        lx = x1 - x0 > y1 - y0; L = (x1 - x0) if lx else (y1 - y0); n = max(1, int(math.ceil(L / 0.06)))
+        lx = x1 - x0 > y1 - y0; L = (x1 - x0) if lx else (y1 - y0); n = max(1, int(math.ceil(L / 0.2)))   # Beulen-Folge max. 5 mm: 20-cm-Stuecke reichen (BB1 17.12. LOD0)
         for k in range(n):
             a_, b_ = (x0 + L * k / n, x0 + L * (k + 1) / n) if lx else (y0 + L * k / n, y0 + L * (k + 1) / n)
             q = (a_, b_, y0, y1) if lx else (x0, x1, a_, b_); mk = B.mark()
             B.box(mat, q[0], q[1], q[2], q[3], z0 - 0.004, z1, ch=0.0 if n > 1 else ch, col=False); folge(mk, (q[0] + q[1]) / 2, (q[2] + q[3]) / 2)
     def flach(p0, p1, b=0.05, h=hr - 0.003):                                          # X liegt 3 mm unter den Querstegen (keine Doppelflaechen)
-        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); a = math.atan2(p1[1] - p0[1], p1[0] - p0[0]); n = max(1, int(math.ceil(L / 0.06))) if dl else 1
+        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); a = math.atan2(p1[1] - p0[1], p1[0] - p0[0]); n = max(1, int(math.ceil(L / 0.2)))   # Beulen-Folge max. 5 mm: 20-cm-Stuecke reichen (BB1 17.12. LOD0) if dl else 1
         Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
         for k in range(n):
             u0, u1 = -L / 2 + L * k / n, -L / 2 + L * (k + 1) / n; mk = B.mark()
@@ -652,7 +652,6 @@ def bt33_fluegel(B, m, bw, H, sg, zust, xa, xb, xfrei, xband, z, s):
             B.xform(mk, Rz, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, dz(cx, cy)))
     def nt(x, y, r=0.02):                                                              # grosser dunkler Nietkopf (Kalotte angedeutet)
         zz = z + hr + dz(x, y)
-        B.tube(m["niet"], (x, y, zz - 0.004), (x, y, zz + 0.003), r, segs=12, col=False)
         kalotte(B, m["niet"], x, y, zz + 0.003, r, 1, h=r * 0.55)
     for (x0, x1, y0, y1) in ((xa, xa + 0.08, 0, H), (xb - 0.08, xb, 0, H), (xa + 0.08, xb - 0.08, 0, 0.08), (xa + 0.08, xb - 0.08, H - 0.08, H)):   # Randrahmen
         leiste(m["lack"], x0, x1, y0, y1, z - 0.006, z + hr)

@@ -86,14 +86,7 @@ def mats(zust):
 
 def nt(M, m, x, y, z, r=0.02):
     """Grosser dunkler Nietkopf (rund, Kalotte angedeutet) wie alt."""
-    # BB1 17.12.: flache Zylinder wirkten wie schwarze Scheiben/Loecher -> echte Kalotte (glatte Normalen, Glanzlicht) auf kurzem Schaft
-    M.tube(m["niet"], (x, y, z - 0.004), (x, y, z + 0.003), r, segs=14, col=False)
-    h = r * 0.55; nu = 14; P = []; UV = []
-    for j in range(6):                                   # Zeilen vom Rand zur Kuppe (Normalen nach aussen)
-        t = j / 5.0; ph = t * math.pi / 2; rr = r * math.cos(ph) + 1e-5; zz = z + 0.003 + h * math.sin(ph)
-        P.append([(x + rr * math.cos(2 * math.pi * i / nu), y + rr * math.sin(2 * math.pi * i / nu), zz) for i in range(nu + 1)])
-        UV.append([(i / nu, t) for i in range(nu + 1)])
-    M.gitter(m["niet"], P, UV, hint=None)
+    A.kalotte(M, m["niet"], x, y, z + 0.003, r, 1, h=r * 0.55)        # Kuppel 8 Seiten/2 Ringe ohne Schaft (BB1 17.12. LOD0)
 
 
 _ABP = {}
