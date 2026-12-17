@@ -80,6 +80,8 @@ public static partial class TestRunner
         Run(BodyPoolPolicyTest);
         Run(CorpseBodyLink);
         Run(BodyPoolLive);
+        Run(RagdollStandardTest);
+        Run(RagdollPoolLive);
         Run(CorpseDeathInTick);
         Run(BunkerLayouts);
         Run(DeepComplexes);

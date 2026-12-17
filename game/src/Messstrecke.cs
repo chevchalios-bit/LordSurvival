@@ -34,6 +34,14 @@ public partial class Main
     private double _messKampfNext, _messBruchNext, _messKampfLog;
     private int _messKampfTote, _messKampfBrueche, _messBruchIdx;
     private readonly List<(Structure st, int id)> _messBruch = new();
+    /// <summary>LS_MESS_RAGDOLL=N (Ragdoll-Messfall, Lord 17.12. „Nur Messfall jetzt“, Master v19 Kap. 10f): im Blutmond-Lauf ein Pool von N echten
+    /// Gelenk-Ragdolls (Testkörper zm_mann_mittel, 12 Teile). Wechsel alle 12 s: Explosion (alle N auf einmal, gedeckelt 4 je Schritt)
+    /// und nacheinander (alle 0,25 s eine). Ohne die Variable bleibt alles wie bisher (Schalter = Gegenprobe).</summary>
+    private int _messRagdoll;
+    private LordSurvival.Physics.RagdollPool _messRagPool;
+    private double _messRagNext, _messRagLog, _messRagEinzelNext;
+    private int _messRagPhase, _messRagEinzel;
+    private Rng _messRagRng;
 
     private void MessstreckeStart(string[] args)
     {
@@ -42,6 +50,7 @@ public partial class Main
         if (Array.IndexOf(MessSzenen, szene) < 0) { GD.PushError($"--messlauf: unbekannte Szene \"{szene}\" (erlaubt: {string.Join(", ", MessSzenen)})"); GetTree().Quit(2); return; }
         _messSzene = szene;
         _messKampf = szene == "blutmond" && OS.GetEnvironment("LS_MESS_KAMPF") == "1";
+        if (szene == "blutmond" && int.TryParse(OS.GetEnvironment("LS_MESS_RAGDOLL"), out int rd) && rd > 0) _messRagdoll = Math.Min(rd, 64);
         MessVergleich = szene == "blutmond" && string.Equals(OS.GetEnvironment("LS_MESSBILD"), "vergleich", StringComparison.OrdinalIgnoreCase);
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
@@ -119,6 +128,17 @@ public partial class Main
                             _messBruch.Add((st, pc.Id));
             GD.Print($"KAMPF Messung: an, {_messBruch.Count} zerbrechliche Bauteile an der Strecke");
         }
+        if (_messRagdoll > 0)
+        {
+            var body = GD.Load<PackedScene>("res://assets/zombies/ragdoll_test/zm_mann_mittel_ragdoll.glb");
+            _messRagPool = new LordSurvival.Physics.RagdollPool { Name = "RagdollMessfall", Cap = _messRagdoll, Body = body, Player = _player };
+            // LS_MESS_RAGDOLL_UNTEREINANDER=0: Puppen stoßen nur an die Welt, nicht aneinander (A/B für die Haufen-Spitze)
+            if (OS.GetEnvironment("LS_MESS_RAGDOLL_UNTEREINANDER") == "0") _messRagPool.Mask = 1u;
+            _worldRoot.AddChild(_messRagPool);
+            _messRagRng = new Rng(_w.SeedHash ^ 0x4A6D);
+            _messRagNext = 0; _messRagPhase = 0;
+            GD.Print($"RAGDOLL Messung: an, Pool {_messRagPool.Built}/{_messRagdoll} Puppen, fehlende Teile {_messRagPool.MissingParts}, untereinander {(_messRagPool.Mask != 1u ? "ja" : "nein")}");
+        }
         // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
         _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
 
@@ -126,7 +146,7 @@ public partial class Main
         _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = MessVergleich ? 0f : tempo, Setzen = MessFahrtSetzen };
         AddChild(_messFahrt);
         _hud.Message($"Messstrecke {_messSzene}: Weg {weg.Count} Punkte, {WegLaenge(weg):0} m, Tempo {tempo:0.0} m/s. Messlauf startet nach dem Laden.", _now, 8);
-        WaitStreamingThenMeasure("messlauf_" + _messSzene + (_messSzene is "blutmond" or "hordenstart" && _messZombies != 120 ? "_z" + _messZombies : ""), 0);
+        WaitStreamingThenMeasure("messlauf_" + _messSzene + (_messSzene is "blutmond" or "hordenstart" && _messZombies != 120 ? "_z" + _messZombies : "") + (_messRagdoll > 0 ? "_rd" + _messRagdoll : ""), 0);
     }
 
     /// <summary>Wird von der Messfahrt je Bild aufgerufen: Figur auf den Weg setzen, Blick in Laufrichtung.</summary>
@@ -145,6 +165,48 @@ public partial class Main
         _player.Surv.Health = _player.Surv.HealthMax;
         if (MessVergleich) _player.Surv.Effects.Clear();   // kein Blutungshinweis/Rotfilter im Vergleichsbild
         if (_messKampf) MessKampfTick(p);
+        if (_messRagPool != null) MessRagdollTick(p, dir);
+    }
+
+    /// <summary>Ragdoll-Messfall: Explosion (alle auf einmal) und Einzeltote im Wechsel, vor dem Spieler 3–10 m (im Bild).</summary>
+    private void MessRagdollTick(Vector2 p, Vector2 dir)
+    {
+        var pool = _messRagPool;
+        if (_now >= _messRagNext)
+        {
+            _messRagNext = _now + 12;
+            _messRagPhase ^= 1;
+            if (_messRagPhase == 1)
+            {
+                // Explosion 6 m vor dem Spieler: alle N im Umkreis 1–4 m darum, radial weg und nach oben
+                var c = p + dir * 6f;
+                for (int k = 0; k < _messRagdoll; k++)
+                {
+                    float a = _messRagRng.Range(0, MathF.Tau), d = _messRagRng.Range(1f, 4f);
+                    float x = c.X + MathF.Cos(a) * d, z = c.Y + MathF.Sin(a) * d;
+                    var imp = new Vector3(MathF.Cos(a) * 5f, 3.5f, MathF.Sin(a) * 5f) * 70f;
+                    pool.Request(new Vector3(x, _w.Height(x, z) + 0.05f, z), _messRagRng.Range(0, MathF.Tau), imp, new Vector2(x - p.X, z - p.Y).Length(), 2);
+                }
+            }
+            else { _messRagEinzel = _messRagdoll; _messRagEinzelNext = _now; }
+        }
+        if (_messRagEinzel > 0 && _now >= _messRagEinzelNext)
+        {
+            _messRagEinzelNext = _now + 0.25; _messRagEinzel--;
+            float a = _messRagRng.Range(-1f, 1f), d = _messRagRng.Range(3f, 10f);
+            var f = dir.Rotated(a);
+            float x = p.X + f.X * d, z = p.Y + f.Y * d;
+            int part = (_messRagEinzel % 3) switch { 0 => 3, 1 => 2, _ => 9 };   // Kopf, Brust, Unterschenkel
+            var imp = new Vector3(f.X * 2.5f, 0.6f, f.Y * 2.5f) * 70f;
+            pool.Request(new Vector3(x, _w.Height(x, z) + 0.05f, z), MathF.Atan2(-f.X, -f.Y), imp, d, part);
+        }
+        if (_now >= _messRagLog)
+        {
+            _messRagLog = _now + 10;
+            double phys = Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0;
+            GD.Print($"RAGDOLL Messung: aktiv {pool.Active}, wach {pool.Awake}, gestartet {pool.Spawned}, abgelehnt {pool.Denied}, geschlafen {pool.Slept}, wartend {pool.Pending}, Pool-Skript {pool.ScriptMs:0.00} ms/10 s, Godot-Physikschritt jetzt {phys:0.00} ms");
+            pool.ScriptMs = 0;
+        }
     }
 
     private void MessKampfTick(Vector2 p)

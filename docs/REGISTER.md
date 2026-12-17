@@ -15,7 +15,7 @@ Erzeugt von `tools/register.py` (deterministisch, ohne KI). **Nicht von Hand än
 | `docs/BOARD.md` | 136 | Aufgabenboard |
 | `docs/GRAFIKOPTIONEN.md` | 111 | Grafikoptionen (Optik-Plan T8) |
 | `docs/LEISTUNG.md` | 174 | Leistung: Budget je System, Messplan und Stand (Leistungsprüfer) |
-| `docs/LIZENZEN.md` | 108 | Lizenzliste fremder und erzeugter Inhalte (QS-B10, Master v17 Vorspann „eigene Inhalte“) |
+| `docs/LIZENZEN.md` | 113 | Lizenzliste fremder und erzeugter Inhalte (QS-B10, Master v17 Vorspann „eigene Inhalte“) |
 | `docs/LIZENZEN_DEKO.md` | 201 | LIZENZEN_DEKO – Deko-Teile (Probe 1–3) |
 | `docs/LordSurvival_Master_v19.txt` | 1840 | 01 Welt, Zeit und Erkundung |
 | `docs/MASSSTAB.md` | 192 | Maßstab von Spieler und Welt (verbindlich) |
@@ -28,6 +28,7 @@ Erzeugt von `tools/register.py` (deterministisch, ohne KI). **Nicht von Hand än
 | `docs/SPIELREGELN.md` | 181 | Spielregeln, Beute und Balance (Game Designer) |
 | `docs/STAND_10-12.md` | 114 | Stand aller Arbeiter – 10.12.2026, 10:30 Berlin |
 | `docs/STAND_11-12.md` | 30 | Stand 11.12.2026, 07:10 Berlin (Nachtrag zu STAND_10-12.md) |
+| `docs/STROM_FALLEN_GESCHUETZE.md` | 106 | Strom, Fallen und Geschütztürme – Design (Game Designer, 15.12.2026) |
 | `docs/STUDIO.md` | 57 | LordSurvival Studio – Rollen und Ablauf |
 | `docs/TESTWERKZEUGE.md` | 86 | Testwerkzeuge fürs Grundgerüst (Lord 8.12.) |
 | `docs/UEBERGABE.md` | 33 | UEBERGABE |
@@ -39,12 +40,15 @@ Erzeugt von `tools/register.py` (deterministisch, ohne KI). **Nicht von Hand än
 | `docs/nachtraege/M2-29b_QS_CHECK.md` | 74 | QS_CHECK M2-29b – Kamin „Feuer 1×1 Block“ (Folge-PR zu #12) |
 | `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md` | 53 | Master v18 – Nachtrag 8.12. (Lord-Wünsche, Ober-QS) |
 | `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md` | 20 | Nachtrag Master v18 – 10g Blutmond, Änderung 2 (Lord 7.12.: nur Hordenzombies, reguläre ru |
+| `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md` | 23 | Entwurf Master-Nachtrag (für Ober-QS): Strom, Stromtüren, Fallen und Geschütztürme (Lord 1 |
 | `docs/nachtraege/REGISTER_QS_CHECK.md` | 11 | QS_CHECK – Stichwortregister (tools/register.py, docs/REGISTER.md) |
+| `docs/nachtraege/STROM_QS_CHECK.md` | 65 | QS_CHECK – Strom, Fallen, Geschütztürme (Game Designer, 15.12.2026) |
 | `docs/optik_nach_pr17/LIESMICH.md` | 7 | Optik-Teile, die auf Welt-PR #17 warten |
 | `docs/optik_nach_pr17/TerrainManager_walddach.cs.txt` | 717 | using System; |
 | `docs/qs/QS_CHECK_glb_format.md` | 9 | QS_CHECK glb:<name>[:grad[:zustand]] (15.12.) |
+| `docs/qs/QS_CHECK_schwung_speicher.md` | 18 | QS_CHECK – Schwung-Speicher (Branch claude/project-thread-febiyd) |
 | `docs/wissen/MEMORY.md` | 27 | LordSurvival – Index (gekürzt 9.12. 19:45, Details in Themendateien) |
-| `docs/wissen/README.md` | 13 | docs/wissen – Projektwissen aus den Claude-Threads (Stand 11.12.2026) |
+| `docs/wissen/README.md` | 15 | docs/wissen – Projektwissen aus den Claude-Threads (Stand 11.12.2026) |
 | `docs/wissen/animation-7dtd.md` | 23 | Regie: 7DtD-Nahkampfclips (rot) auf v2.1-Arme übertragen – Weg, Werkzeuge, Befunde |
 | `docs/wissen/animation-a1-runde3.md` | 17 | Stand und Erkenntnisse A1 Runde 3 nach QS-Sperre (Maßstab, FOV, Stützgriff, Handgelenk) |
 | `docs/wissen/animation-a1-runde4.md` | 15 | A1 Runde 4: Ich-Sicht Visierlinie, Stützhand-/Daumensuche, Waffendrehung, Vorschau-Falle |
@@ -68,6 +72,7 @@ Erzeugt von `tools/register.py` (deterministisch, ohne KI). **Nicht von Hand än
 | `docs/wissen/deko-muell-sets.md` | 24 | Rolle Deko/Müll-Sets (Z34–Z37): Abgrenzung, technische Vorgaben, Set-Format, Stand |
 | `docs/wissen/engine-wahl.md` | 9 | Ergebnis des Engine-Vergleichs Godot 4.7 C# gegen UE 5.8 (6.12.), Empfehlung, Messversuch |
 | `docs/wissen/game-design.md` | 35 | Rolle Game Designer: Auftrag, Abgrenzung, Plan, Stand der Abnahmen und Datendateien |
+| `docs/wissen/gebaeude-regeln-16-12.md` | 12 | Lords Block-Regeln 15./16.12. für Bauer, Planer, Prüfer, QS |
 | `docs/wissen/gegner-ki.md` | 15 | Rolle Gegner-KI (Zombies, Horden, Blutmond, Trefferreaktion, Ragdoll, Tiere): Plan, Stand |
 | `docs/wissen/ideen-spaeter.md` | 10 | Ideen für später (Lord) |
 | `docs/wissen/kamin-1x1.md` | 10 | Kamin-Umbau auf 1-m-Feuerzelle, PR #68 (enthält #12) auf main, offene Punkte |
@@ -130,18 +135,26 @@ Erzeugt von `tools/register.py` (deterministisch, ohne KI). **Nicht von Hand än
 | `qs/TA-endgrafik-verwitterung/QS_CHECK.md` | 72 | QS_CHECK – Endgrafik Stufe 6 R1: Verwitterung außen (Außenflächen, Regenläufer, Spritzwass |
 | `qs/TA-endgrafik-wald/QS_CHECK.md` | 86 | QS_CHECK – Endgrafik Stufe 5 Wald: Scan-Birken, Impostor, Unterholz (TA) |
 | `qs/TA-lp20b/QS_CHECK.md` | 63 | LP-20b Deko-Texturen komprimiert (TA, 12.12.) – QS_CHECK |
+| `qs/beta-0-43-1-bedienung/QS_CHECK.md` | 23 | QS_CHECK Beta 0.43.1: Tab-Taste, Schatzkarte, Looten, 7-Days-Bedienung (17.12.) |
+| `qs/beta-0-43-1-bedienung/beleg_gruen_mit_fix.txt` | 5 | TABPROBE 0: auf True (Dialog False, Fenster , Fokus ) zu True |
+| `qs/beta-0-43-1-bedienung/beleg_rot_ohne_fix.txt` | 5 | TABPROBE 0: auf False (Dialog False, Fenster , Fokus ShapeCell) zu True |
 | `qs/bewehrung-ruinen/QS_CHECK.md` | 28 | QS_CHECK Bewehrung an Ruinenformen (Ober-QS 9.12. P1, Altfehler auf main) |
 | `qs/fahrrad/QS_CHECK.md` | 73 | Fahrrad (fahrbar, animiert) – QS_CHECK |
 | `qs/fahrrad/fahrradprobe_cloud.md` | 23 | Fahrzeugprobe Fahrrad M2-0.42.0-cp · 2026-12-15 10:41 · Linux · |
 | `qs/formmenue-vorwaermen/QS_CHECK.md` | 26 | QS_CHECK Formenmenü vorwärmen (Leistungsprüfer 9.12.: Regex im Spielpfad) |
+| `qs/gegner-flussfeld/QS_CHECK.md` | 48 | QS_CHECK – Gegner-KI: Flussfeld der Horde (Stufe 1 von 3) |
 | `qs/gelaende-puffer/QS_CHECK.md` | 67 | QS_CHECK Gelände-Puffer (gc1-P1 des Leistungsprüfers, 9.12.) |
+| `qs/grundmechanik-regler/QS_CHECK.md` | 19 | QS_CHECK Grund-Spielmechanik: Überlebensregler verdrahtet (Spiel-Thread Sparmodus, 16.12.) |
 | `qs/kistenfenster/QS_CHECK.md` | 62 | QS_CHECK Kisten- und Rucksackfenster ohne Neuaufbau (Leistungsprüfer P1, Ober-QS 8.12.) |
 | `qs/makarov_inventar/QS_CHECK.md` | 24 | QS_CHECK – Makarov im Inventar (Master 12a, UI) |
 | `qs/motorrad/QS_CHECK.md` | 61 | Motorrad (Enduro, fahrbar) – QS_CHECK |
 | `qs/motorrad/motorradprobe_cloud.md` | 9 | Fahrzeugprobe Motorrad M2-0.42.0-cp · 2026-12-15 10:40 · Linux · |
 | `qs/quad/QS_CHECK.md` | 36 | QS_CHECK Quad + Vierrad-Physik (15.12.2026) |
 | `qs/quad/quadprobe_cloud.md` | 25 | Fahrzeugprobe Quad M2-0.42.0-cp · 2026-12-15 11:40 · Linux · |
+| `qs/ragdoll-messfall/QS_CHECK.md` | 41 | QS_CHECK – Ragdoll-Messfall (echte Gelenk-Ragdolls, nur Messung) |
+| `qs/sound-fahrzeuge-waffen/QS_CHECK.md` | 64 | Sound Fahrzeuge und Waffen – QS_CHECK |
 | `qs/weltrand-strahlung/QS_CHECK.md` | 44 | QS_CHECK Weltrand-Strahlung (Lord 9.12. 10:15: Weltrand wie 7 Days) |
+| `qs/zombie-arten/QS_CHECK.md` | 13 | QS_CHECK Zombie-Arten als Daten (Roadmap R28 vorgezogen, Lord 17.12.) |
 
 ## 2. Stichwörter (aus Überschriften und C#-Typnamen)
 
@@ -191,7 +204,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **ActionSkillView** → `game/src/UI/Character/SkillsWindow.cs:28`
 - **Active** → `docs/ROADMAP.md:310`
 - **ad405fe8** → `docs/wissen/game-design.md:27`
+- **Adapter** → `docs/nachtraege/STROM_QS_CHECK.md:58`
 - **ADS-FOV** → `docs/wissen/qs-bilder-archiv-6-12.md:103`
+- **ae6ac1a** → `qs/gegner-flussfeld/QS_CHECK.md:22`, `qs/gegner-flussfeld/QS_CHECK.md:38`
 - **Aenderung** → `docs/LordSurvival_Master_v19.txt:1668`, `docs/LordSurvival_Master_v19.txt:1686`, `docs/STUDIO.md:36`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:1`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:19`, `docs/qs/QS_CHECK_glb_format.md:7` +6 weitere
 - **Aenderungen** → `docs/SPIELREGELN.md:57`, `docs/UEBERGABE.md:13`, `docs/nachtraege/M2-28-29_QS_CHECK.md:82`, `docs/nachtraege/M2-28-29_QS_CHECK.md:109`, `docs/wissen/testwerkzeuge.md:8`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:33` +1 weitere
 - **Aenderungsliste** → `docs/LordSurvival_Master_v19.txt:1584`, `docs/LordSurvival_Master_v19.txt:1605`, `docs/LordSurvival_Master_v19.txt:1619`, `docs/LordSurvival_Master_v19.txt:1635`, `docs/LordSurvival_Master_v19.txt:1672`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:5`
@@ -199,17 +214,19 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **AerialMap** → `game/src/UI/Map/AerialMap.cs:15`
 - **afac29** → `docs/STAND_11-12.md:8`
 - **AGENTS** → `docs/wissen/lordsurvival-spielstand-042.md:39`
+- **Aktiv** → `qs/zombie-arten/QS_CHECK.md:7`
 - **Aktualisieren** → `docs/STAND_10-12.md:24`, `docs/TESTWERKZEUGE.md:83`, `qs/TA-lp20b/QS_CHECK.md:35`
 - **Aktuell** → `docs/UEBERGABE.md:7`, `docs/wissen/MEMORY.md:24`
 - **aktuellen** → `docs/STAND_11-12.md:21`
 - **Albedo** → `docs/nachtraege/LP-20_QS_CHECK.md:13`, `docs/wissen/vfx-gore-2.md:9`, `docs/wissen/vfx-gore-2.md:14`
-- **allen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/LordSurvival_Master_v19.txt:1757`, `docs/nachtraege/LP-20_QS_CHECK.md:42`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`, `docs/wissen/animation.md:23`, `docs/wissen/asset-pipeline-fallen.md:16`
+- **allen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/LordSurvival_Master_v19.txt:1757`, `docs/nachtraege/LP-20_QS_CHECK.md:42`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:13`, `docs/wissen/animation.md:23` +1 weitere
 - **aller** → `docs/STAND_10-12.md:1`, `docs/nachtraege/LP-20_QS_CHECK.md:21`, `docs/nachtraege/LP-20_QS_CHECK.md:53`, `docs/wissen/qs-bilder.md:21`, `docs/wissen/stand-10-12.md:1`
 - **allgemein** → `qs/motorrad/QS_CHECK.md:17`
 - **allgemeines** → `docs/LordSurvival_Master_v19.txt:1726`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:37`
 - **AllocProbe** → `game/src/Core/AllocProbe.cs:11`
 - **alten** → `qs/TA-lp20b/QS_CHECK.md:31`
 - **Altfehler** → `qs/bewehrung-ruinen/QS_CHECK.md:1`
+- **AmmoSlots** → `game/src/Power/Defense.cs:67`
 - **Anbaupunkte** → `docs/LordSurvival_Master_v19.txt:909`
 - **Anbauteile** → `docs/ROADMAP.md:376`
 - **Anbauten** → `docs/BAUANLEITUNG.md:103`, `docs/LordSurvival_Master_v19.txt:1814`
@@ -217,8 +234,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **anders** → `docs/LordSurvival_Master_v19.txt:1708`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:19`
 - **angehaengt** → `docs/wissen/technical-art-4.md:5`
 - **angehängt** → `docs/wissen/technical-art-4.md:5`
-- **angelegt** → `docs/BAUANLEITUNG.md:31`
+- **angelegt** → `docs/BAUANLEITUNG.md:31`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:18`
 - **angelehnt** → `docs/MASSSTAB.md:65`
+- **angeschlossen** → `qs/gegner-flussfeld/QS_CHECK.md:22`
 - **ANI-** → `docs/wissen/animation-a1-runde4.md:14`
 - **anim** → `docs/wissen/animation-a1-runde3.md:7`
 - **Animation** → `docs/nachtraege/M2-28-29_QS_CHECK.md:143`, `docs/nachtraege/M2-28-29_QS_CHECK.md:192`, `docs/wissen/animation-7dtd.md:1`, `docs/wissen/animation-a1-runde3.md:1`, `docs/wissen/animation-a1-runde3.md:7`, `docs/wissen/animation-a1-runde3.md:13` +19 weitere
@@ -228,12 +246,16 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Anlass** → `docs/wissen/animation-faust.md:5`
 - **ANLEGEN** → `docs/wissen/vfx-gore-3.md:6`
 - **anliegen** → `docs/LordSurvival_Master_v19.txt:1770`
+- **Annahmen** → `docs/STROM_FALLEN_GESCHUETZE.md:89`, `qs/grundmechanik-regler/QS_CHECK.md:19`
+- **Anschluss-Metadaten** → `docs/STROM_FALLEN_GESCHUETZE.md:78`
 - **ansehen** → `docs/LordSurvival_Master_v19.txt:1744`
 - **Ansicht** → `docs/wissen/animation-arm7.md:14`
 - **ansprechend** → `docs/LordSurvival_Master_v19.txt:1744`
+- **Anspruch** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:3`, `qs/grundmechanik-regler/QS_CHECK.md:3`
 - **Antenne** → `docs/wissen/musterhaus-aussen.md:10`
 - **Anti-Kachel-Shader-Entwurf** → `docs/wissen/technical-art.md:9`
 - **Antwort** → `docs/wissen/animation-arm7.md:19`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:31`
+- **anzumelden** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:46`
 - **App-Browser** → `docs/wissen/assets-grafik-sound.md:7`
 - **APP2** → `docs/nachtraege/LP-20_QS_CHECK.md:45`
 - **APPDATA** → `docs/MESSANLEITUNG.md:23`
@@ -246,7 +268,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **arm7** → `docs/wissen/animation-arm7-v21.md:1`, `docs/wissen/animation-arm7.md:1`
 - **Arme** → `docs/wissen/vfx-gore-3.md:7`
 - **ArmRig** → `game/src/Weapons/ArmRig.cs:12`
-- **Art** → `game/src/World/Art.cs:11`
+- **Art** → `game/src/Actors/ZombieSpecies.cs:25`, `game/src/World/Art.cs:11`
 - **Arten** → `docs/ROADMAP.md:336`
 - **Artist** → `docs/OPTIK_BUDGET.md:1`
 - **Asphalt** → `docs/STAND_10-12.md:74`, `docs/wissen/asset-downloads-runde5.md:18`, `docs/wissen/qs-bilder.md:19`, `docs/wissen/qs-code-archiv.md:25`, `docs/wissen/technical-art-kurz.md:8`
@@ -256,19 +278,20 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Asset-Thread** → `docs/LordSurvival_Master_v19.txt:1795`, `docs/wissen/technical-art.md:9`
 - **Asset-Verteiler** → `docs/wissen/poi-design.md:11`
 - **ASSETKATALOG** → `docs/wissen/animation.md:14`, `docs/wissen/asset-verteiler.md:6`, `docs/wissen/vfx-gore.md:16`, `docs/wissen/waffen-umwandlung.md:18`
-- **assets** → `docs/LIZENZEN.md:85`, `docs/LIZENZEN.md:100`, `docs/ROADMAP.md:433`, `docs/STAND_10-12.md:26`, `docs/wissen/assets-grafik-sound.md:1`, `docs/wissen/musterhaus.md:7`
+- **assets** → `docs/LIZENZEN.md:87`, `docs/LIZENZEN.md:102`, `docs/ROADMAP.md:433`, `docs/STAND_10-12.md:26`, `docs/wissen/assets-grafik-sound.md:1`, `docs/wissen/musterhaus.md:7`
 - **Atmo** → `docs/LordSurvival_Master_v19.txt:1714`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:25`, `docs/wissen/welt-wetter-atmo.md:1`
 - **Atmo-Mod** → `docs/LordSurvival_Master_v19.txt:1714`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:25`
 - **AtmoAudio** → `game/src/Audio/AtmoAudio.cs:16`
 - **Atmosphaere** → `docs/GRAFIKOPTIONEN.md:43`, `docs/LordSurvival_Master_v19.txt:313`
 - **Atmosphäre** → `docs/GRAFIKOPTIONEN.md:43`, `docs/LordSurvival_Master_v19.txt:313`
 - **AttrView** → `game/src/UI/Character/SkillsWindow.cs:20`
-- **Audio** → `docs/LordSurvival_Master_v19.txt:1087`
+- **ATV-** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:61`
+- **Audio** → `docs/LordSurvival_Master_v19.txt:1087`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:12`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:14`
 - **AudioBuses** → `game/src/Audio/AudioBuses.cs:9`
-- **AudioHub** → `game/src/Audio/AudioHub.cs:11`
-- **AudioTest** → `game/src/Audio/AudioTest.cs:8`
+- **AudioHub** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:15`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:18`, `game/src/Audio/AudioHub.cs:11`
+- **AudioTest** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:36`, `game/src/Audio/AudioTest.cs:8`
 - **Aufbau** → `docs/POI.md:5`, `qs/TA-endgrafik-wald/QS_CHECK.md:15`
-- **Aufgabe** → `docs/STUDIO.md:42`, `docs/nachtraege/REGISTER_QS_CHECK.md:5`, `docs/wissen/game-design.md:6`
+- **Aufgabe** → `docs/STUDIO.md:42`, `docs/nachtraege/REGISTER_QS_CHECK.md:5`, `docs/wissen/game-design.md:6`, `qs/gegner-flussfeld/QS_CHECK.md:11`, `qs/ragdoll-messfall/QS_CHECK.md:10`
 - **Aufgabenart** → `docs/STUDIO.md:29`
 - **Aufgabenboard** → `docs/BOARD.md:1`
 - **aufhoert** → `docs/LordSurvival_Master_v19.txt:1753`
@@ -276,6 +299,8 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Aufkleber** → `qs/motorrad/QS_CHECK.md:54`
 - **Auflagen** → `docs/STAND_10-12.md:59`
 - **aufnehmen** → `docs/wissen/poi-bauer1-laendlich.md:21`
+- **Aufprallklaenge** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
+- **Aufprallklänge** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
 - **Aufraeumer** → `docs/wissen/asset-verteiler.md:16`, `docs/wissen/aufraeumer.md:1`
 - **Aufruf** → `docs/VORSCHAU.md:16`
 - **Aufräumer** → `docs/wissen/asset-verteiler.md:16`
@@ -284,7 +309,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Auftauchen** → `qs/LP-shader-ruckeln/QS_CHECK.md:1`
 - **Aufteilung** → `docs/wissen/assets-grafik-sound.md:15`, `docs/wissen/musterhaus-aussen.md:6`, `docs/wissen/welt-wetter-atmo.md:10`
 - **Auftraege** → `docs/LordSurvival_Master_v19.txt:499`, `docs/LordSurvival_Master_v19.txt:517`
-- **Auftrag** → `docs/MESSANLEITUNG.md:33`, `docs/nachtraege/LP-20_QS_CHECK.md:1`, `docs/wissen/animation-arm7-v21.md:5`, `docs/wissen/animation-arm7.md:5`, `docs/wissen/animation-schwung.md:5`, `docs/wissen/lp20-moebel-texturen.md:5` +9 weitere
+- **Auftrag** → `docs/MESSANLEITUNG.md:33`, `docs/nachtraege/LP-20_QS_CHECK.md:1`, `docs/nachtraege/STROM_QS_CHECK.md:5`, `docs/wissen/animation-arm7-v21.md:5`, `docs/wissen/animation-arm7.md:5`, `docs/wissen/animation-schwung.md:5` +10 weitere
 - **Auftragsart** → `docs/STUDIO.md:32`
 - **Auftragsarten** → `docs/LordSurvival_Master_v19.txt:545`
 - **Aufträge** → `docs/LordSurvival_Master_v19.txt:499`, `docs/LordSurvival_Master_v19.txt:517`
@@ -312,6 +337,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **AutobahnExit** → `game/src/World/RoadProps.cs:23`
 - **AUTOMATISCH** → `docs/wissen/testwerkzeuge.md:5`
 - **Automatische** → `docs/LordSurvival_Master_v19.txt:1175`, `docs/TESTWERKZEUGE.md:15`
+- **Autos** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
 - **außen** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:1`
 - **Außenanalyse** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:35`
 - **Außenansicht** → `qs/fahrrad/QS_CHECK.md:44`
@@ -319,6 +345,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **außer** → `docs/LordSurvival_Master_v19.txt:1761`
 - **b00231f** → `docs/optik_nach_pr17/LIESMICH.md:5`
 - **b2007f3** → `docs/wissen/animation-schwung-2.md:12`
+- **b2d09d8** → `docs/nachtraege/STROM_QS_CHECK.md:58`
 - **b38ebfe0** → `docs/STAND_10-12.md:78`
 - **B41-4** → `docs/UEBERGABE.md:19`
 - **b4aafe3** → `docs/OPTIK_BUDGET.md:52`
@@ -330,17 +357,19 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **b84a77fc** → `docs/STAND_10-12.md:51`, `docs/wissen/stand-10-12.md:3`
 - **b9bb85** → `docs/wissen/welt-rand-roadkind.md:6`
 - **Backen** → `qs/TA-endgrafik-wald/QS_CHECK.md:18`
-- **Backpack** → `game/src/Main.cs:2637`
-- **BackpackRec** → `game/src/Save/SaveSystem.cs:37`
+- **Backpack** → `game/src/Main.cs:2729`
+- **BackpackRec** → `game/src/Save/SaveSystem.cs:39`
 - **baeume** → `qs/TA-endgrafik-wald/QS_CHECK.md:16`
 - **BagDef** → `game/src/Actors/LootData.cs:67`
 - **Baker** → `qs/LP-shader-ruckeln/QS_CHECK.md:1`, `qs/LP-shader-ruckeln/QS_CHECK.md:11`
 - **Balance** → `docs/ROADMAP.md:356`, `docs/SPIELREGELN.md:1`, `docs/wissen/game-design.md:24`
 - **Ballistik** → `game/src/Weapons/Ballistik.cs:11`
 - **Ballistiktisch** → `docs/SPIELREGELN.md:25`
-- **BaseBuilder** → `game/src/World/BaseBuilder.cs:41`
+- **BaseBuilder** → `game/src/World/BaseBuilder.cs:45`
 - **Basis** → `docs/LordSurvival_Master_v19.txt:1649`, `docs/nachtraege/LP-20_QS_CHECK.md:4`
 - **Basisfarb-Atlas** → `qs/motorrad/QS_CHECK.md:10`
+- **Batterie** → `docs/STROM_FALLEN_GESCHUETZE.md:25`
+- **Battery** → `game/src/Power/PowerData.cs:27`
 - **Bau-QS** → `docs/nachtraege/M2-28-29_QS_CHECK.md:190`, `docs/wissen/poi-design.md:13`
 - **Bau-Threads** → `docs/BAUANLEITUNG.md:1`, `docs/POI.md:53`
 - **BAUANLEITUNG** → `docs/BAUANLEITUNG.md:1`, `docs/LordSurvival_Master_v19.txt:1814`, `docs/LordSurvival_Master_v19.txt:1807`, `docs/POI.md:54`, `docs/STAND_10-12.md:11`, `docs/STAND_10-12.md:75` +15 weitere
@@ -351,13 +380,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **bauer3** → `docs/wissen/poi-bauer3-grossbauten.md:1`
 - **Bauernhaus** → `docs/STAND_10-12.md:56`, `game/src/World/Poi/Bauernhaus.cs:21`
 - **Bauernhof** → `docs/ROADMAP.md:218`
-- **Baum** → `docs/VFX.md:25`
+- **Baum** → `docs/STROM_FALLEN_GESCHUETZE.md:21`, `docs/VFX.md:25`
 - **BaumImpostorBacken** → `game/src/Render/BaumImpostorBacken.cs:14`
 - **BaumScanTest** → `game/src/Tests/BaumScanTest.cs:14`
 - **Baumweite** → `docs/optik_nach_pr17/LIESMICH.md:5`
 - **Baustatik** → `docs/LordSurvival_Master_v19.txt:273`
+- **Bausystem** → `docs/nachtraege/STROM_QS_CHECK.md:61`
 - **baut** → `docs/VFX.md:21`
 - **Bauteil** → `docs/VFX.md:24`
+- **Bauten** → `qs/gegner-flussfeld/QS_CHECK.md:9`
 - **Bauweise** → `docs/LordSurvival_Master_v19.txt:1779`, `docs/STAND_10-12.md:44`, `qs/weltrand-strahlung/QS_CHECK.md:33`
 - **Bauzeit** → `qs/bewehrung-ruinen/QS_CHECK.md:24`
 - **BDoor** → `game/src/World/Bunkers.cs:20`
@@ -372,21 +403,22 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Begehung** → `docs/MESSANLEITUNG.md:1`, `docs/MESSANLEITUNG.md:25`
 - **beginnen** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:36`
 - **Behaelter** → `docs/MASSSTAB.md:80`
-- **behoben** → `qs/fahrrad/QS_CHECK.md:64`, `qs/fahrrad/QS_CHECK.md:70`
+- **behoben** → `docs/nachtraege/STROM_QS_CHECK.md:63`, `docs/qs/QS_CHECK_schwung_speicher.md:14`, `qs/fahrrad/QS_CHECK.md:64`, `qs/fahrrad/QS_CHECK.md:70`
 - **Behälter** → `docs/MASSSTAB.md:80`
 - **BEID** → `docs/wissen/animation-7dtd.md:10`, `docs/wissen/animation-arm7-v21.md:8`, `docs/wissen/animation-arm7-v21.md:11`, `docs/wissen/animation-arm7.md:12`
 - **beide** → `qs/motorrad/QS_CHECK.md:54`
 - **BEIDHAeNDIG** → `docs/wissen/animation-arm7.md:12`
 - **BEIDHÄNDIG** → `docs/wissen/animation-arm7.md:12`
-- **beim** → `docs/LEISTUNG.md:105`, `docs/LordSurvival_Master_v19.txt:1723`, `docs/VFX.md:27`, `docs/nachtraege/M2-28-29_QS_CHECK.md:46`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:34`, `docs/wissen/poi-bauer2-gewerbe.md:15` +2 weitere
+- **beim** → `docs/LEISTUNG.md:105`, `docs/LordSurvival_Master_v19.txt:1723`, `docs/VFX.md:27`, `docs/nachtraege/M2-28-29_QS_CHECK.md:46`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:34`, `docs/wissen/poi-bauer2-gewerbe.md:15` +3 weitere
 - **Bein-Zielscheibe** → `docs/wissen/vfx-gore-mh.md:15`
 - **Beine** → `docs/wissen/vfx-gore-3.md:8`, `qs/fahrrad/QS_CHECK.md:44`
 - **BEITEILE** → `docs/wissen/block-design-2.md:7`
 - **Bekannte** → `docs/UEBERGABE.md:16`
 - **bekommt** → `qs/gelaende-puffer/QS_CHECK.md:15`
-- **Beleg** → `qs/TA-endgrafik/QS_CHECK.md:30`
+- **Beleg** → `qs/TA-endgrafik/QS_CHECK.md:30`, `qs/beta-0-43-1-bedienung/beleg_gruen_mit_fix.txt:1`, `qs/beta-0-43-1-bedienung/beleg_rot_ohne_fix.txt:1`
 - **Belegen** → `docs/VFX.md:27`
 - **BELEGT** → `docs/wissen/technical-art-kurz.md:11`
+- **Belegung** → `docs/qs/QS_CHECK_schwung_speicher.md:6`
 - **Belohnungen** → `docs/LordSurvival_Master_v19.txt:545`, `docs/SPIELREGELN.md:61`
 - **Belohnungswerte** → `docs/SPIELREGELN.md:46`
 - **bemaengelt** → `docs/wissen/waffen-design.md:16`
@@ -402,14 +434,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Bestaetigte** → `docs/LordSurvival_Master_v19.txt:339`
 - **BESTAND** → `docs/wissen/deko-muell-sets.md:9`, `docs/wissen/vfx-gore.md:7`, `docs/wissen/waffen-design-archiv.md:17`
 - **Bestand-Fakten** → `docs/wissen/animation.md:25`
-- **bestanden** → `docs/UEBERGABE.md:33`, `qs/bewehrung-ruinen/QS_CHECK.md:16`, `qs/fahrrad/QS_CHECK.md:50`, `qs/quad/QS_CHECK.md:11`
+- **bestanden** → `docs/UEBERGABE.md:33`, `docs/nachtraege/STROM_QS_CHECK.md:46`, `qs/bewehrung-ruinen/QS_CHECK.md:16`, `qs/fahrrad/QS_CHECK.md:50`, `qs/quad/QS_CHECK.md:11`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:56` +1 weitere
 - **bestehen** → `docs/BAUANLEITUNG.md:15`
 - **Bestehender** → `docs/wissen/gegner-ki.md:6`
 - **bestimmt** → `docs/ROADMAP.md:427`
 - **bestimmte** → `docs/wissen/lordsurvival-spielstand-040.md:17`
 - **bestätigt** → `docs/MESSANLEITUNG.md:50`
 - **Bestätigte** → `docs/LordSurvival_Master_v19.txt:339`
-- **beta** → `docs/wissen/beta-test-cloud.md:1`
+- **beta** → `docs/wissen/beta-test-cloud.md:1`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:1`
 - **Beton** → `docs/nachtraege/M2-28-29_QS_CHECK.md:113`
 - **Beute** → `docs/LordSurvival_Master_v19.txt:433`, `docs/LordSurvival_Master_v19.txt:1655`, `docs/ROADMAP.md:104`, `docs/ROADMAP.md:272`, `docs/SPIELREGELN.md:1`, `docs/SPIELREGELN.md:131` +1 weitere
 - **Beute-Tabellen** → `docs/wissen/poi-bauer2-gewerbe.md:8`
@@ -423,11 +455,11 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Bewegungsschritt** → `qs/weltrand-strahlung/QS_CHECK.md:10`
 - **Bewehrung** → `qs/bewehrung-ruinen/QS_CHECK.md:1`, `qs/bewehrung-ruinen/QS_CHECK.md:16`
 - **Bewertung** → `docs/MESSANLEITUNG.md:52`, `docs/qs/QS_CHECK_glb_format.md:9`
-- **Bewusst** → `qs/motorrad/QS_CHECK.md:30`
+- **Bewusst** → `qs/motorrad/QS_CHECK.md:30`, `qs/ragdoll-messfall/QS_CHECK.md:15`
 - **Bezug** → `docs/MASSSTAB.md:10`
 - **bf4897bc** → `docs/wissen/animation-7dtd.md:21`
 - **Bicycle** → `qs/fahrrad/QS_CHECK.md:54`
-- **Bild** → `docs/GRAFIKOPTIONEN.md:93`, `docs/LEISTUNG.md:14`, `docs/STAND_10-12.md:46`, `docs/STAND_10-12.md:47`, `docs/nachtraege/LP-20_CHUNKLISTE.md:1`, `docs/nachtraege/LP-20_QS_CHECK.md:24` +4 weitere
+- **Bild** → `docs/GRAFIKOPTIONEN.md:93`, `docs/LEISTUNG.md:14`, `docs/STAND_10-12.md:46`, `docs/STAND_10-12.md:47`, `docs/STROM_FALLEN_GESCHUETZE.md:72`, `docs/nachtraege/LP-20_CHUNKLISTE.md:1` +7 weitere
 - **Bild-QS** → `docs/LordSurvival_Master_v19.txt:1839`, `docs/nachtraege/LP-20_QS_CHECK.md:38`, `docs/nachtraege/LP-20_QS_CHECK.md:48`, `docs/nachtraege/LP-20_QS_CHECK.md:43`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:24` +24 weitere
 - **Bild-QS-Befunde** → `docs/nachtraege/M2-28-29_QS_CHECK.md:60`, `docs/nachtraege/M2-28-29_QS_CHECK.md:78`
 - **Bild-QS-P2** → `qs/makarov_inventar/QS_CHECK.md:18`
@@ -436,23 +468,24 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Bild-QS-Rueckfrage** → `qs/TA-lp20b/QS_CHECK.md:39`
 - **Bild-QS-Rückfrage** → `qs/TA-lp20b/QS_CHECK.md:39`
 - **Bild-QS-Sperre** → `docs/nachtraege/LP-20_QS_CHECK.md:8`
-- **Bilder** → `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/ROADMAP.md:432`, `docs/wissen/lordsurvival-spielstand-040.md:17`, `docs/wissen/qs-bilder-archiv-6-12.md:1`, `docs/wissen/qs-bilder-archiv-9-12.md:1` +7 weitere
-- **bilderrahmen_gefallen_v18** → `docs/LIZENZEN.md:64`
-- **bilderrahmen_gefallen_v24** → `docs/LIZENZEN.md:65`
-- **bilderrahmen_gefallen_v27** → `docs/LIZENZEN.md:66`
-- **bilderrahmen_gross_v12** → `docs/LIZENZEN.md:67`
-- **bilderrahmen_gross_v16** → `docs/LIZENZEN.md:68`
-- **bilderrahmen_gross_v20** → `docs/LIZENZEN.md:69`
-- **bilderrahmen_gross_v23** → `docs/LIZENZEN.md:70`
-- **bilderrahmen_klein_v14** → `docs/LIZENZEN.md:71`
-- **bilderrahmen_klein_v17** → `docs/LIZENZEN.md:72`
-- **bilderrahmen_klein_v21** → `docs/LIZENZEN.md:73`
-- **bilderrahmen_klein_v25** → `docs/LIZENZEN.md:74`
-- **bilderrahmen_mittel_v13** → `docs/LIZENZEN.md:75`
-- **bilderrahmen_mittel_v15** → `docs/LIZENZEN.md:76`
-- **bilderrahmen_mittel_v19** → `docs/LIZENZEN.md:77`
-- **bilderrahmen_mittel_v22** → `docs/LIZENZEN.md:78`
-- **bilderrahmen_mittel_v26** → `docs/LIZENZEN.md:79`
+- **Bilder** → `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/ROADMAP.md:432`, `docs/nachtraege/STROM_QS_CHECK.md:42`, `docs/wissen/lordsurvival-spielstand-040.md:17`, `docs/wissen/qs-bilder-archiv-6-12.md:1` +8 weitere
+- **Bildern** → `docs/STROM_FALLEN_GESCHUETZE.md:73`
+- **bilderrahmen_gefallen_v18** → `docs/LIZENZEN.md:66`
+- **bilderrahmen_gefallen_v24** → `docs/LIZENZEN.md:67`
+- **bilderrahmen_gefallen_v27** → `docs/LIZENZEN.md:68`
+- **bilderrahmen_gross_v12** → `docs/LIZENZEN.md:69`
+- **bilderrahmen_gross_v16** → `docs/LIZENZEN.md:70`
+- **bilderrahmen_gross_v20** → `docs/LIZENZEN.md:71`
+- **bilderrahmen_gross_v23** → `docs/LIZENZEN.md:72`
+- **bilderrahmen_klein_v14** → `docs/LIZENZEN.md:73`
+- **bilderrahmen_klein_v17** → `docs/LIZENZEN.md:74`
+- **bilderrahmen_klein_v21** → `docs/LIZENZEN.md:75`
+- **bilderrahmen_klein_v25** → `docs/LIZENZEN.md:76`
+- **bilderrahmen_mittel_v13** → `docs/LIZENZEN.md:77`
+- **bilderrahmen_mittel_v15** → `docs/LIZENZEN.md:78`
+- **bilderrahmen_mittel_v19** → `docs/LIZENZEN.md:79`
+- **bilderrahmen_mittel_v22** → `docs/LIZENZEN.md:80`
+- **bilderrahmen_mittel_v26** → `docs/LIZENZEN.md:81`
 - **Bildformat** → `docs/nachtraege/LP-20_QS_CHECK.md:9`
 - **Bildgestaltung** → `docs/LordSurvival_Master_v19.txt:291`
 - **Bildordner** → `docs/BAUANLEITUNG.md:57`
@@ -477,6 +510,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Blender** → `docs/wissen/animation-schwung-2.md:15`, `docs/wissen/asset-pipeline-fallen.md:17`, `docs/wissen/asset-pipeline-fallen.md:23`
 - **Blitzableiter** → `docs/BAUANLEITUNG.md:75`
 - **Block** → `docs/BLOCKWELT.md:12`, `docs/MASSSTAB.md:9`, `docs/MASSSTAB.md:64`, `docs/nachtraege/M2-29b_QS_CHECK.md:1`, `docs/wissen/block-design-2.md:1`, `docs/wissen/block-design.md:1` +4 weitere
+- **Block-Bauer** → `docs/STROM_FALLEN_GESCHUETZE.md:78`
 - **Block-Designer** → `docs/wissen/poi-bauer1-laendlich.md:11`
 - **Block-Limit** → `docs/wissen/lordsurvival-spielstand-040.md:8`
 - **Blockbau** → `docs/ROADMAP.md:104`
@@ -490,12 +524,13 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **BlockPoly** → `docs/BLOCKFORMEN.md:43`, `game/src/World/BlockPoly.cs:12`
 - **Blockraster** → `docs/BAUANLEITUNG.md:92`, `docs/LordSurvival_Master_v19.txt:1800`, `docs/MOEBEL_RASTER.md:14`
 - **Blocks** → `docs/BLOCKFORMEN.md:44`, `game/src/World/Blocks.cs:20`
+- **Blockschaden** → `docs/nachtraege/STROM_QS_CHECK.md:58`
 - **BlockShowcase** → `game/src/World/BlockShowcase.cs:19`
 - **Blocktexturen** → `docs/wissen/charaktere-metahuman-aab.md:11`
 - **BLOCKWELT** → `docs/BLOCKWELT.md:1`
 - **Blockzerstoerung** → `docs/LordSurvival_Master_v19.txt:1651`
 - **Blockzerstörung** → `docs/LordSurvival_Master_v19.txt:1651`
-- **Bloecke** → `docs/LordSurvival_Master_v19.txt:1809`, `docs/MASSSTAB.md:64`, `docs/MASSSTAB.md:70`, `docs/nachtraege/M2-28-29_QS_CHECK.md:140`, `docs/nachtraege/M2-28-29_QS_CHECK.md:188`, `docs/wissen/technical-art.md:7`
+- **Bloecke** → `docs/LordSurvival_Master_v19.txt:1809`, `docs/MASSSTAB.md:64`, `docs/MASSSTAB.md:70`, `docs/STROM_FALLEN_GESCHUETZE.md:78`, `docs/STROM_FALLEN_GESCHUETZE.md:105`, `docs/STROM_FALLEN_GESCHUETZE.md:98` +5 weitere
 - **Bloecken** → `docs/BAUANLEITUNG.md:1`, `docs/BAUANLEITUNG.md:15`, `docs/LordSurvival_Master_v19.txt:381`, `docs/LordSurvival_Master_v19.txt:1697`, `docs/MASSSTAB.md:69`, `docs/POI.md:1` +5 weitere
 - **BloodMoon** → `game/src/Actors/BloodMoon.cs:75`
 - **BloodMoonPhase** → `game/src/Actors/BloodMoon.cs:26`
@@ -503,22 +538,23 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **BloodMoonState** → `game/src/Actors/BloodMoon.cs:7`
 - **Blut** → `docs/LordSurvival_Master_v19.txt:733`, `docs/STUDIO.md:37`, `docs/VFX.md:1`, `docs/VFX.md:31`, `docs/wissen/physik-erweiterungen.md:10`
 - **Blut-Physik** → `docs/VFX.md:33`
-- **BLUTMOND** → `docs/BLUTMOND.md:1`, `docs/BLUTMOND.md:50`, `docs/LordSurvival_Master_v19.txt:571`, `docs/LordSurvival_Master_v19.txt:1630`, `docs/LordSurvival_Master_v19.txt:1637`, `docs/LordSurvival_Master_v19.txt:1668` +5 weitere
-- **Blöcke** → `docs/LordSurvival_Master_v19.txt:1809`, `docs/MASSSTAB.md:64`, `docs/MASSSTAB.md:70`, `docs/nachtraege/M2-28-29_QS_CHECK.md:140`, `docs/nachtraege/M2-28-29_QS_CHECK.md:188`, `docs/wissen/technical-art.md:7`
+- **BLUTMOND** → `docs/BLUTMOND.md:1`, `docs/BLUTMOND.md:50`, `docs/LordSurvival_Master_v19.txt:571`, `docs/LordSurvival_Master_v19.txt:1630`, `docs/LordSurvival_Master_v19.txt:1637`, `docs/LordSurvival_Master_v19.txt:1668` +6 weitere
+- **Blöcke** → `docs/LordSurvival_Master_v19.txt:1809`, `docs/MASSSTAB.md:64`, `docs/MASSSTAB.md:70`, `docs/STROM_FALLEN_GESCHUETZE.md:78`, `docs/STROM_FALLEN_GESCHUETZE.md:105`, `docs/STROM_FALLEN_GESCHUETZE.md:98` +5 weitere
 - **Blöcken** → `docs/BAUANLEITUNG.md:1`, `docs/BAUANLEITUNG.md:15`, `docs/LordSurvival_Master_v19.txt:381`, `docs/LordSurvival_Master_v19.txt:1697`, `docs/MASSSTAB.md:69`, `docs/POI.md:1` +5 weitere
 - **BMat** → `game/src/World/BaseBuilder.cs:11`
 - **BMat-Enum** → `docs/wissen/technical-art-4.md:5`
 - **Board** → `docs/BLOCKFORMEN.md:1`, `docs/BLOCKWELT.md:1`, `docs/BOARD.md:1`, `docs/LordSurvival_Master_v19.txt:1309`, `docs/LordSurvival_Master_v19.txt:1315`, `docs/LordSurvival_Master_v19.txt:1676` +20 weitere
 - **Board-Punkte** → `docs/LEISTUNG.md:113`
 - **Boden** → `docs/LordSurvival_Master_v19.txt:1753`, `docs/ROADMAP.md:153`, `docs/VORSCHAU.md:13`, `docs/wissen/technical-art-3.md:6`, `qs/TA-endgrafik/QS_CHECK.md:47`, `qs/TA-endgrafik-boden/QS_CHECK.md:1`
-- **Bodenscans** → `docs/LIZENZEN.md:81`, `docs/wissen/technical-art-2.md:7`
+- **Bodenscans** → `docs/LIZENZEN.md:83`, `docs/wissen/technical-art-2.md:7`
+- **BodyPool** → `game/src/Physics/BodyPool.cs:30`
 - **Boeschung** → `docs/LordSurvival_Master_v19.txt:1837`
 - **bolzen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
 - **BookSeriesView** → `game/src/UI/Character/SkillsWindow.cs:31`
 - **Bot-Kopie** → `docs/wissen/beta-test-cloud.md:9`
-- **Box** → `game/src/World/WorldGen.cs:1252`
+- **Box** → `game/src/World/WorldGen.cs:1251`
 - **BPTC** → `docs/wissen/qs-code-archiv.md:25`, `docs/wissen/technical-art-5.md:35`, `docs/wissen/technical-art-kurz.md:8`, `docs/wissen/technical-art-kurz.md:11`
-- **Branch** → `docs/STAND_10-12.md:33`, `docs/wissen/animation-schwung-2.md:6`, `docs/wissen/musterhaus-aussen.md:7`, `docs/wissen/welt-rand-roadkind.md:6`, `docs/wissen/welt-w3-und-fernsicht.md:5`, `docs/wissen/welt-w3-und-fernsicht.md:23` +1 weitere
+- **Branch** → `docs/STAND_10-12.md:33`, `docs/qs/QS_CHECK_schwung_speicher.md:1`, `docs/wissen/animation-schwung-2.md:6`, `docs/wissen/musterhaus-aussen.md:7`, `docs/wissen/welt-rand-roadkind.md:6`, `docs/wissen/welt-w3-und-fernsicht.md:5` +2 weitere
 - **Branch-Wechsel** → `docs/STAND_10-12.md:26`
 - **braucht** → `docs/LordSurvival_Master_v19.txt:1757`
 - **Break** → `game/src/World/Fracture.cs:192`
@@ -528,6 +564,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Brettzugang** → `docs/UEBERGABE.md:17`
 - **Bridge** → `game/src/World/WorldGen.cs:193`
 - **BridgeFactory** → `game/src/World/BridgeFactory.cs:8`
+- **Brocken** → `qs/gegner-flussfeld/QS_CHECK.md:46`
 - **BRoom** → `game/src/World/Bunkers.cs:11`
 - **Browser** → `docs/wissen/animation-schwung.md:13`
 - **Bruch-Tests** → `docs/wissen/lordsurvival-spielstand-042.md:9`
@@ -539,8 +576,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Budget-Startwert** → `docs/wissen/animation.md:10`
 - **Buecher** → `docs/LordSurvival_Master_v19.txt:1765`
 - **Buero** → `docs/ROADMAP.md:236`
-- **build** → `docs/nachtraege/LP-20_QS_CHECK.md:31`
+- **build** → `docs/nachtraege/LP-20_QS_CHECK.md:31`, `qs/ragdoll-messfall/QS_CHECK.md:35`
 - **BuildArrays** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:12`
+- **BuildBlockHp** → `docs/nachtraege/STROM_QS_CHECK.md:60`, `game/src/Power/BuildBlockHp.cs:12`
 - **BuildDoors** → `game/src/World/BuildDoors.cs:19`
 - **Builder** → `game/src/Actors/ZombieModel.cs:27`
 - **Building** → `game/src/World/WorldGen.cs:22`
@@ -555,8 +593,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Burst** → `docs/VFX.md:8`, `game/src/Vfx/Burst.cs:58`
 - **BurstLayers** → `game/src/Vfx/Burst.cs:6`
 - **BurstSpec** → `game/src/Vfx/VfxCatalog.cs:10`
-- **BusyMotion** → `game/src/Weapons/WaffenTest.cs:618`
+- **BusyMotion** → `game/src/Weapons/WaffenTest.cs:669`
 - **BVH-** → `docs/wissen/animation-schwung.md:7`
+- **BY-SA** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:63`
 - **Bytes** → `docs/nachtraege/REGISTER_QS_CHECK.md:10`
 - **Böschung** → `docs/LordSurvival_Master_v19.txt:1837`
 - **Bücher** → `docs/LordSurvival_Master_v19.txt:1765`
@@ -571,14 +610,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **c9462f1** → `docs/wissen/beta-test-cloud.md:19`
 - **CAMS** → `docs/wissen/musterhaus.md:6`
 - **CC-BY** → `docs/wissen/assets-grafik-sound.md:13`, `docs/wissen/lord-7days-mods-herkunft.md:7`, `docs/wissen/lord-7days-mods-herkunft.md:10`, `docs/wissen/waffen-design-archiv.md:8`
-- **CC-BY-** → `docs/LIZENZEN.md:104`, `docs/wissen/asset-verteiler.md:12`, `docs/wissen/charaktere-metahuman-aab.md:13`, `docs/wissen/lordsurvival-spielstand-040.md:18`, `docs/wissen/moebel-qs-nachweise.md:21`
+- **CC-BY-** → `docs/LIZENZEN.md:106`, `docs/wissen/asset-verteiler.md:12`, `docs/wissen/charaktere-metahuman-aab.md:13`, `docs/wissen/lordsurvival-spielstand-040.md:18`, `docs/wissen/moebel-qs-nachweise.md:21`
 - **Cell** → `game/src/World/PoiBlocks.cs:42`
-- **Challenge** → `game/src/World/Treasure.cs:96`
-- **Challenges** → `game/src/World/Treasure.cs:98`
+- **Challenge** → `game/src/World/Treasure.cs:105`
+- **Challenges** → `game/src/World/Treasure.cs:107`
 - **ChallengeView** → `game/src/UI/Character/SkillsWindow.cs:32`
 - **CharacterWindow** → `game/src/UI/Character/CharacterWindow.cs:35`
 - **charaktere** → `docs/wissen/charaktere-metahuman-aab.md:1`
-- **CHECK** → `docs/nachtraege/LP-20_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-29b_QS_CHECK.md:1`, `docs/nachtraege/REGISTER_QS_CHECK.md:1`, `docs/qs/QS_CHECK_glb_format.md:1`, `qs/LP-shader-ruckeln/QS_CHECK.md:1` +14 weitere
+- **CHECK** → `docs/nachtraege/LP-20_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-29b_QS_CHECK.md:1`, `docs/nachtraege/REGISTER_QS_CHECK.md:1`, `docs/nachtraege/STROM_QS_CHECK.md:1`, `docs/qs/QS_CHECK_glb_format.md:1` +22 weitere
 - **Checkliste** → `docs/STAND_10-12.md:68`
 - **Checkpoint** → `docs/STUDIO.md:56`, `docs/UEBERGABE.md:7`
 - **ChopTree** → `docs/VFX.md:25`
@@ -586,13 +625,13 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **CHUNKLISTE** → `docs/nachtraege/LP-20_CHUNKLISTE.md:1`
 - **Civics** → `docs/wissen/stadtplanung.md:9`
 - **CLASS** → `docs/wissen/asset-elektro-deko.md:15`
-- **claude** → `docs/STAND_10-12.md:76`, `docs/STAND_10-12.md:77`, `docs/STAND_10-12.md:78`, `docs/wissen/MEMORY.md:22`, `docs/wissen/leistungspruefer.md:16`, `docs/wissen/lordsurvival-spielstand-040.md:14` +9 weitere
+- **claude** → `docs/STAND_10-12.md:76`, `docs/STAND_10-12.md:77`, `docs/STAND_10-12.md:78`, `docs/qs/QS_CHECK_schwung_speicher.md:1`, `docs/qs/QS_CHECK_schwung_speicher.md:3`, `docs/wissen/MEMORY.md:22` +11 weitere
 - **Claude-Browser** → `docs/wissen/lord-7days-mods-herkunft.md:13`
 - **Claude-Threads** → `docs/wissen/README.md:1`
 - **Clip** → `docs/wissen/animation-7dtd.md:21`, `game/src/Actors/ZombieVat.cs:16`
 - **Clips** → `docs/wissen/animation-a3.md:7`, `docs/wissen/asset-pipeline-fallen.md:20`
 - **CLIPS-** → `docs/wissen/animation-a1-runde4.md:5`
-- **Cloud** → `docs/BLUTMOND.md:50`, `docs/ROADMAP.md:432`, `docs/TESTWERKZEUGE.md:56`, `docs/VORSCHAU.md:16`, `docs/wissen/beta-test-cloud.md:1`, `docs/wissen/leistungspruefer.md:13` +12 weitere
+- **Cloud** → `docs/BLUTMOND.md:50`, `docs/ROADMAP.md:432`, `docs/TESTWERKZEUGE.md:56`, `docs/VORSCHAU.md:16`, `docs/qs/QS_CHECK_schwung_speicher.md:9`, `docs/wissen/beta-test-cloud.md:1` +17 weitere
 - **Cloud-Aufbau** → `docs/wissen/qs-code.md:9`
 - **Cloud-Bau** → `docs/wissen/musterhaus-aussen.md:8`
 - **Cloud-Falle** → `docs/wissen/poi-bau-threads.md:11`
@@ -603,8 +642,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Cloud-Vorschau** → `qs/TA-endgrafik/QS_CHECK.md:18`
 - **cmsg_01VsgkmRnFh9fqpGcftS11cCF2C6Rf88vaj4bYGdRtn1b3** → `docs/wissen/welt-w3-und-fernsicht.md:17`
 - **Cockpit** → `docs/LordSurvival_Master_v19.txt:939`
-- **Code** → `docs/LordSurvival_Master_v19.txt:1665`, `docs/STAND_10-12.md:44`, `docs/nachtraege/M2-28-29_QS_CHECK.md:100`, `docs/nachtraege/M2-28-29_QS_CHECK.md:146`, `docs/nachtraege/M2-28-29_QS_CHECK.md:195`, `docs/wissen/engine-wahl.md:7` +9 weitere
-- **Code-QS** → `docs/nachtraege/LP-20_QS_CHECK.md:56`, `docs/wissen/game-design.md:13`, `docs/wissen/welt-w3-und-fernsicht.md:7`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:31`, `qs/TA-endgrafik-wald/QS_CHECK.md:61`, `qs/weltrand-strahlung/QS_CHECK.md:16`
+- **Code** → `docs/LordSurvival_Master_v19.txt:1665`, `docs/STAND_10-12.md:44`, `docs/nachtraege/M2-28-29_QS_CHECK.md:100`, `docs/nachtraege/M2-28-29_QS_CHECK.md:146`, `docs/nachtraege/M2-28-29_QS_CHECK.md:195`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:23` +12 weitere
+- **Code-QS** → `docs/nachtraege/LP-20_QS_CHECK.md:56`, `docs/wissen/game-design.md:13`, `docs/wissen/welt-w3-und-fernsicht.md:7`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:31`, `qs/TA-endgrafik-wald/QS_CHECK.md:61`, `qs/gegner-flussfeld/QS_CHECK.md:45` +1 weitere
+- **Code-QS-Runde** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:59`
 - **Code-QS-Sperre** → `qs/fahrrad/QS_CHECK.md:64`
 - **Code-Stand** → `docs/wissen/game-design.md:35`
 - **colliosion** → `docs/LordSurvival_Master_v19.txt:1773`
@@ -612,12 +652,13 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **ComfyUI** → `docs/STAND_11-12.md:13`
 - **Commit** → `docs/wissen/lp20-moebel-texturen.md:8`, `docs/wissen/vfx-gore-2.md:7`
 - **Commits** → `docs/optik_nach_pr17/LIESMICH.md:5`
-- **Compass** → `game/src/Actors/HordeDirector.cs:273`
+- **Compass** → `game/src/Actors/HordeDirector.cs:275`
 - **CompassMark** → `game/src/UI/HudView.cs:11`
 - **CompassTape** → `game/src/UI/HudView.cs:444`
 - **Construction_VOL2** → `docs/LIZENZEN_DEKO.md:7`
+- **Consumer** → `game/src/Power/PowerData.cs:38`
 - **CONT** → `docs/wissen/asset-pipeline-fallen.md:6`
-- **Container** → `docs/wissen/moebel-qs-nachweise.md:18`
+- **Container** → `docs/wissen/gebaeude-regeln-16-12.md:10`, `docs/wissen/moebel-qs-nachweise.md:18`
 - **ContainerData** → `qs/kistenfenster/QS_CHECK.md:60`, `game/src/UI/Loot/ContainerWindow.cs:11`
 - **ContainerInfo** → `game/src/World/BuildingFactory.cs:18`
 - **ContainerRec** → `game/src/World/Containers.cs:13`
@@ -629,8 +670,10 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Copycat-Blöcke** → `docs/ROADMAP.md:441`
 - **Copycat-Formbloecke** → `docs/BLOCKFORMEN.md:53`
 - **Copycat-Formblöcke** → `docs/BLOCKFORMEN.md:53`
-- **Corpse** → `game/src/Actors/ZombieSim.cs:150`
-- **CPU-** → `docs/LEISTUNG.md:16`, `docs/LEISTUNG.md:49`, `docs/LordSurvival_Master_v19.txt:769`, `docs/LordSurvival_Master_v19.txt:1205`, `docs/LordSurvival_Master_v19.txt:1661`, `docs/OPTIK_BUDGET.md:60` +6 weitere
+- **Corpse** → `game/src/Actors/ZombieSim.cs:174`
+- **CorpseDeathInTick** → `qs/gegner-flussfeld/QS_CHECK.md:47`
+- **CorpsePhysics** → `game/src/Physics/CorpsePhysics.cs:31`
+- **CPU-** → `docs/LEISTUNG.md:16`, `docs/LEISTUNG.md:49`, `docs/LordSurvival_Master_v19.txt:769`, `docs/LordSurvival_Master_v19.txt:1205`, `docs/LordSurvival_Master_v19.txt:1661`, `docs/OPTIK_BUDGET.md:60` +9 weitere
 - **Craft** → `game/src/Actors/Crafting.cs:40`
 - **Craften** → `docs/ROADMAP.md:104`
 - **CraftJob** → `game/src/Actors/Crafting.cs:14`
@@ -663,11 +706,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Dateigrenzen** → `docs/wissen/ui-design.md:10`
 - **Dateizustaendigkeit** → `docs/wissen/technical-art.md:6`
 - **Dateizuständigkeit** → `docs/wissen/technical-art.md:6`
+- **Daten** → `docs/nachtraege/STROM_QS_CHECK.md:6`, `qs/zombie-arten/QS_CHECK.md:1`
+- **Datenmodell** → `docs/STROM_FALLEN_GESCHUETZE.md:67`
 - **Datum** → `docs/UEBERGABE.md:3`
 - **Dauerregel** → `docs/LordSurvival_Master_v19.txt:1601`, `docs/LordSurvival_Master_v19.txt:1608`
 - **DAUMEN** → `docs/wissen/waffen-design.md:16`
-- **Days** → `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1702`, `docs/LordSurvival_Master_v19.txt:1714`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/LordSurvival_Master_v19.txt:1744` +14 weitere
+- **Days** → `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1702`, `docs/LordSurvival_Master_v19.txt:1714`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/LordSurvival_Master_v19.txt:1744` +18 weitere
 - **Days-Auswertung** → `docs/BAUANLEITUNG.md:95`
+- **Days-Bedienung** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:1`
+- **Days-Eigenschaften** → `docs/STROM_FALLEN_GESCHUETZE.md:39`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:13`
 - **Days-Referenzbildern** → `docs/STAND_10-12.md:45`
 - **Days-Vergleich** → `docs/nachtraege/M2-29b_QS_CHECK.md:18`
 - **daystodie** → `docs/BLUTMOND.md:68`, `docs/BLUTMOND.md:71`
@@ -681,9 +728,10 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Debug-Menü** → `docs/TESTWERKZEUGE.md:64`
 - **Debug-Trick** → `docs/wissen/vfx-gore-2.md:9`
 - **Decke** → `docs/MASSSTAB.md:64`, `docs/POI.md:11`
+- **dedcc** → `qs/gegner-flussfeld/QS_CHECK.md:45`
 - **Def** → `game/src/Core/GameRules.cs:19`, `game/src/World/Blocks.cs:22`
 - **deinem** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
-- **Deko** → `docs/BLOCKWELT.md:35`, `docs/LIZENZEN.md:58`, `docs/LIZENZEN_DEKO.md:1`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/MASSSTAB.md:87`, `docs/wissen/asset-elektro-deko.md:1` +4 weitere
+- **Deko** → `docs/BLOCKWELT.md:35`, `docs/LIZENZEN.md:60`, `docs/LIZENZEN_DEKO.md:1`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/MASSSTAB.md:87`, `docs/wissen/asset-elektro-deko.md:1` +4 weitere
 - **Deko-Ladung** → `docs/wissen/asset-downloads-runde5.md:21`
 - **Deko-Teile** → `docs/LIZENZEN_DEKO.md:1`
 - **Deko-Texturen** → `qs/TA-lp20b/QS_CHECK.md:1`
@@ -691,44 +739,48 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **DekoModelle** → `game/src/World/DekoModelle.cs:14`
 - **dekorieren** → `docs/wissen/musterhaus-innen.md:5`
 - **deshalb** → `docs/nachtraege/LP-20_QS_CHECK.md:58`
-- **design** → `docs/wissen/block-design-2.md:1`, `docs/wissen/block-design.md:1`, `docs/wissen/game-design.md:1`, `docs/wissen/poi-design.md:1`, `docs/wissen/sound-design.md:1`, `docs/wissen/ui-design.md:1` +2 weitere
-- **Designer** → `docs/SPIELREGELN.md:1`, `docs/wissen/poi-bauer2-gewerbe.md:8`
+- **Design** → `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/wissen/block-design-2.md:1`, `docs/wissen/block-design.md:1`, `docs/wissen/game-design.md:1`, `docs/wissen/poi-design.md:1`, `docs/wissen/sound-design.md:1` +3 weitere
+- **Designer** → `docs/SPIELREGELN.md:1`, `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/nachtraege/STROM_QS_CHECK.md:1`, `docs/wissen/poi-bauer2-gewerbe.md:8`
 - **Designers** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/SPIELREGELN.md:76`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49`
-- **DesignScreen** → `game/src/UI/Menu/MenuHost.cs:40`
+- **DesignScreen** → `game/src/UI/Menu/MenuHost.cs:39`
 - **Details** → `docs/STAND_10-12.md:100`, `docs/wissen/MEMORY.md:1`, `docs/wissen/qs-bau-welt.md:14`, `docs/wissen/qs-bilder.md:11`
 - **Deutsch** → `docs/STAND_10-12.md:114`
-- **diesem** → `docs/SPIELREGELN.md:57`
+- **diesem** → `docs/SPIELREGELN.md:57`, `docs/STROM_FALLEN_GESCHUETZE.md:97`
 - **diesen** → `docs/LordSurvival_Master_v19.txt:1717`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28`
-- **dieser** → `docs/UEBERGABE.md:13`, `docs/nachtraege/M2-28-29_QS_CHECK.md:118`, `qs/TA-endgrafik/QS_CHECK.md:47`
+- **dieser** → `docs/UEBERGABE.md:13`, `docs/nachtraege/M2-28-29_QS_CHECK.md:118`, `docs/nachtraege/STROM_QS_CHECK.md:6`, `qs/TA-endgrafik/QS_CHECK.md:47`
 - **dieses** → `docs/nachtraege/M2-28-29_QS_CHECK.md:165`
 - **DIFFUSE-** → `docs/wissen/asset-elektro-deko.md:19`
-- **DigResult** → `game/src/World/WorldGen.cs:654`
+- **DigResult** → `game/src/World/WorldGen.cs:653`
 - **Direkt** → `docs/ROADMAP.md:131`
 - **Discord** → `docs/LordSurvival_Master_v19.txt:1833`, `docs/wissen/qs-controller.md:8`, `docs/wissen/technical-art-5.md:18`, `qs/TA-endgrafik-wald/QS_CHECK.md:79`
 - **District** → `game/src/World/Towns.cs:10`
 - **DLL-** → `docs/LordSurvival_Master_v19.txt:1345`
 - **DLSS** → `docs/GRAFIKOPTIONEN.md:103`, `docs/LordSurvival_Master_v19.txt:39`, `docs/LordSurvival_Master_v19.txt:723`, `docs/LordSurvival_Master_v19.txt:727`, `docs/ROADMAP.md:413`, `docs/ROADMAP.md:69` +1 weitere
 - **DLSS-** → `docs/LordSurvival_Master_v19.txt:723`, `docs/ROADMAP.md:68`, `docs/wissen/roadmap.md:11`
-- **Doc** → `game/src/Actors/LootData.cs:73`, `game/src/Actors/Progression.cs:29`, `game/src/Core/GameRules.cs:37`
+- **Doc** → `game/src/Actors/LootData.cs:73`, `game/src/Actors/Progression.cs:29`, `game/src/Actors/ZombieSpecies.cs:59`, `game/src/Core/GameRules.cs:37`, `game/src/Power/PowerData.cs:119`
 - **docs** → `docs/MASSSTAB.md:85`, `docs/MASSSTAB.md:132`, `docs/TESTWERKZEUGE.md:39`, `docs/nachtraege/REGISTER_QS_CHECK.md:1`, `docs/wissen/README.md:1`, `docs/wissen/animation-a1-runde3.md:9` +2 weitere
 - **docx-Bearbeitung** → `docs/wissen/lordsurvival-spielstand-042.md:13`
 - **Doerfer** → `docs/LordSurvival_Master_v19.txt:103`, `docs/ROADMAP.md:254`
 - **Dokument** → `docs/wissen/lordsurvival-projekt.md:12`
 - **DoorDef** → `game/src/World/BuildDoors.cs:12`
 - **DoorMotion** → `game/src/World/BuildDoors.cs:9`
+- **DoorPower** → `game/src/Power/DoorPower.cs:10`
+- **Doors** → `game/src/Power/PowerData.cs:114`
 - **doppeln** → `docs/wissen/vfx-gore-3.md:8`
 - **Dosen** → `qs/TA-lp20b/QS_CHECK.md:58`, `qs/TA-lp20b/QS_CHECK.md:62`
-- **dotnet** → `docs/nachtraege/LP-20_QS_CHECK.md:31`
+- **dotnet** → `docs/nachtraege/LP-20_QS_CHECK.md:31`, `qs/ragdoll-messfall/QS_CHECK.md:35`
 - **downloads** → `docs/wissen/asset-downloads-runde5.md:1`
 - **Drehung** → `docs/BLOCKWELT.md:12`, `docs/wissen/animation-a1-runde4.md:8`
-- **drei** → `docs/BLOCKWELT.md:29`, `docs/BLUTMOND.md:17`
+- **drei** → `docs/BLOCKWELT.md:29`, `docs/BLUTMOND.md:17`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:15`
 - **Dreiecke** → `docs/OPTIK_BUDGET.md:66`, `qs/fahrrad/QS_CHECK.md:62`
 - **dreimal** → `docs/MESSANLEITUNG.md:37`
+- **Drive** → `game/src/Power/DoorPower.cs:13`
 - **DriveInput** → `game/src/Vehicles/TwoWheelSim.cs:6`
 - **DtD-Kopien** → `docs/wissen/leistungspruefer.md:11`
 - **DtD-Waffen** → `docs/ROADMAP.md:376`
 - **dtdcentral** → `docs/BLUTMOND.md:69`
 - **Dubletten** → `docs/LordSurvival_Master_v19.txt:1765`
+- **Ducken** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:10`
 - **Duenne** → `docs/MOEBEL_RASTER.md:16`
 - **Durable** → `game/src/Actors/Inventory.cs:11`
 - **durch** → `docs/ROADMAP.md:403`, `docs/SPIELREGELN.md:76`, `docs/STAND_10-12.md:66`, `docs/wissen/animation.md:6`, `docs/wissen/welt-w3-und-fernsicht.md:33`, `qs/weltrand-strahlung/QS_CHECK.md:18`
@@ -749,8 +801,8 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Ebene** → `docs/BAUANLEITUNG.md:31`
 - **ebenem** → `docs/LordSurvival_Master_v19.txt:1837`
 - **ebenfalls** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:61`
-- **echte** → `docs/ROADMAP.md:171`
-- **ECHTEN** → `docs/wissen/animation-arm7-v21.md:6`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:36`, `qs/fahrrad/QS_CHECK.md:30`
+- **echte** → `docs/ROADMAP.md:171`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:14`, `qs/ragdoll-messfall/QS_CHECK.md:1`
+- **echten** → `docs/nachtraege/STROM_QS_CHECK.md:58`, `docs/wissen/animation-arm7-v21.md:6`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:36`, `qs/fahrrad/QS_CHECK.md:30`
 - **echtes** → `docs/LEISTUNG.md:8`, `docs/MESSANLEITUNG.md:50`
 - **Echtmass-Faktor** → `docs/MASSSTAB.md:13`
 - **Echtmaß-Faktor** → `docs/MASSSTAB.md:13`
@@ -766,12 +818,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Egoansicht** → `docs/LordSurvival_Master_v19.txt:939`
 - **EHIB** → `docs/wissen/animation-arm7-v21.md:8`, `docs/wissen/animation-arm7.md:14`
 - **ehrlich** → `docs/qs/QS_CHECK_glb_format.md:9`, `qs/TA-endgrafik/QS_CHECK.md:21`
-- **Eigene** → `docs/BLUTMOND.md:9`, `docs/LIZENZEN.md:1`, `docs/wissen/animation-a1-runde4.md:10`
+- **Eigene** → `docs/BLUTMOND.md:9`, `docs/LIZENZEN.md:1`, `docs/wissen/animation-a1-runde4.md:10`, `docs/wissen/gebaeude-regeln-16-12.md:6`, `qs/gegner-flussfeld/QS_CHECK.md:9`
 - **eigenen** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `qs/motorrad/QS_CHECK.md:54`
 - **Eigener** → `docs/BAUANLEITUNG.md:49`, `docs/wissen/technical-art-kurz.md:6`
 - **eigenes** → `qs/fahrrad/QS_CHECK.md:62`
 - **Eigentum** → `docs/LordSurvival_Master_v19.txt:273`
+- **Einbau** → `docs/STROM_FALLEN_GESCHUETZE.md:98`
 - **einbauen** → `docs/wissen/lordsurvival-spielstand-040.md:10`, `qs/motorrad/QS_CHECK.md:54`
+- **Einbaulage** → `docs/wissen/gebaeude-regeln-16-12.md:7`
 - **Einbauwerte** → `docs/wissen/animation-schwung-2.md:7`
 - **EINEM** → `docs/wissen/moebel-qs-nachweise.md:21`
 - **einen** → `docs/GRAFIKOPTIONEN.md:107`, `docs/wissen/game-design.md:18`
@@ -779,6 +833,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **einfaches** → `docs/ROADMAP.md:104`
 - **Einfahrten** → `docs/LordSurvival_Master_v19.txt:1770`, `docs/wissen/technical-art-5.md:6`
 - **EINFRIEREN** → `docs/wissen/vfx-gore-3.md:6`, `docs/wissen/vfx-gore-mh.md:9`
+- **Eingaben** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:14`
 - **Eingebaut** → `docs/wissen/animation-schwung-2.md:12`
 - **eingecheckt** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:34`
 - **eingeschossig** → `docs/POI.md:3`
@@ -787,6 +842,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Einhaender** → `docs/wissen/animation-schwung-2.md:11`
 - **Einhaengepunkt** → `docs/nachtraege/M2-28-29_QS_CHECK.md:45`, `docs/wissen/technical-art.md:7`, `docs/wissen/technical-art.md:10`
 - **Einhaengepunkte** → `docs/VFX.md:21`
+- **Einheitentests** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:16`
 - **einheitliche** → `docs/OPTIK_BUDGET.md:92`
 - **Einhänder** → `docs/wissen/animation-schwung-2.md:11`
 - **Einhängepunkt** → `docs/nachtraege/M2-28-29_QS_CHECK.md:45`, `docs/wissen/technical-art.md:7`, `docs/wissen/technical-art.md:10`
@@ -797,8 +853,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **einrichten** → `docs/wissen/musterhaus-innen.md:5`
 - **Einrichtung** → `docs/wissen/beta-test-cloud.md:6`
 - **Einsatzprofile** → `docs/LordSurvival_Master_v19.txt:883`
+- **einschlagen** → `qs/gegner-flussfeld/QS_CHECK.md:9`
 - **einstellbar** → `docs/LordSurvival_Master_v19.txt:1730`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:41`
-- **Einstellungen** → `docs/SPIELREGELN.md:123`, `docs/wissen/game-design.md:21`
+- **Einstellungen** → `docs/SPIELREGELN.md:123`, `docs/wissen/game-design.md:21`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:11`
 - **EINVERSTANDEN** → `docs/wissen/block-design-2.md:9`, `docs/wissen/block-design.md:13`
 - **Einzeleffekte** → `docs/OPTIK_BUDGET.md:43`
 - **Einzelteilen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
@@ -817,23 +874,23 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Enduro** → `qs/motorrad/QS_CHECK.md:1`, `qs/motorrad/QS_CHECK.md:32`
 - **Engine** → `docs/UEBERGABE.md:3`, `docs/wissen/engine-wahl.md:1`
 - **entfernen** → `docs/wissen/asset-elektro-deko.md:7`
-- **entfernt** → `docs/nachtraege/M2-28-29_QS_CHECK.md:32`
+- **entfernt** → `docs/nachtraege/M2-28-29_QS_CHECK.md:32`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:15`
 - **enthaelt** → `docs/wissen/lordsurvival-spielstand-040.md:6`
 - **enthält** → `docs/wissen/lordsurvival-spielstand-040.md:6`
 - **entlang** → `docs/wissen/stadtplanung.md:9`
 - **Entry** → `game/src/Actors/LootData.cs:21`
 - **Entscheidung** → `docs/OPTIK_BUDGET.md:62`, `docs/OPTIK_BUDGET.md:88`
 - **Entscheidungskarte** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
-- **ENTSCHIEDEN** → `docs/wissen/testwerkzeuge.md:10`
+- **ENTSCHIEDEN** → `docs/wissen/testwerkzeuge.md:10`, `qs/zombie-arten/QS_CHECK.md:9`
 - **entsteht** → `docs/BLUTMOND.md:34`
 - **ENTWICKLUNGSSPEZIFIKATION** → `docs/LordSurvival_Master_v19.txt:1`
 - **Entwicklungsstaende** → `docs/LordSurvival_Master_v19.txt:1153`
 - **Entwicklungsstand** → `docs/LordSurvival_Master_v19.txt:1311`
 - **Entwicklungsstände** → `docs/LordSurvival_Master_v19.txt:1153`
 - **Entwicklungsteam** → `docs/LordSurvival_Master_v19.txt:1197`
-- **Entwurf** → `docs/BLOCKWELT.md:1`
+- **Entwurf** → `docs/BLOCKWELT.md:1`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`
 - **EnvController** → `game/src/Env/EnvController.cs:14`
-- **Envelope** → `game/src/Save/SaveSystem.cs:247`
+- **Envelope** → `game/src/Save/SaveSystem.cs:252`
 - **EquipCell** → `game/src/UI/Character/CharacterWindow.cs:178`
 - **EquipSlotView** → `game/src/UI/Character/CharacterWindow.cs:11`
 - **Erfahrung** → `docs/LordSurvival_Master_v19.txt:1655`, `docs/SPIELREGELN.md:127`, `docs/SPIELREGELN.md:131`
@@ -865,7 +922,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **erzeugter** → `docs/LIZENZEN.md:1`
 - **etwa** → `docs/MESSANLEITUNG.md:25`
 - **etwas** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:61`
-- **EULA** → `docs/LIZENZEN.md:24`, `docs/LIZENZEN.md:26`, `docs/LIZENZEN.md:28`, `docs/LIZENZEN.md:29`, `docs/LIZENZEN.md:30`, `docs/LIZENZEN.md:32` +3 weitere
+- **EULA** → `docs/LIZENZEN.md:26`, `docs/LIZENZEN.md:28`, `docs/LIZENZEN.md:30`, `docs/LIZENZEN.md:31`, `docs/LIZENZEN.md:32`, `docs/LIZENZEN.md:34` +3 weitere
 - **Event** → `game/src/Actors/BloodMoon.cs:232`
 - **exakt** → `docs/LordSurvival_Master_v19.txt:1717`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28`
 - **EXIF** → `docs/nachtraege/LP-20_QS_CHECK.md:9`, `docs/nachtraege/LP-20_QS_CHECK.md:46`, `docs/wissen/lp20-moebel-texturen.md:6`, `qs/TA-lp20b/QS_CHECK.md:9`
@@ -886,6 +943,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Fab-Suche** → `docs/wissen/animation-7dtd.md:11`
 - **fab_kisten** → `docs/wissen/poi-design.md:13`
 - **Fach-QS** → `docs/wissen/qs-controller.md:7`
+- **faehrt** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:14`
 - **Faeuste** → `docs/wissen/animation-faust.md:8`
 - **fahrbar** → `qs/fahrrad/QS_CHECK.md:1`, `qs/motorrad/QS_CHECK.md:1`
 - **Fahrerkoerper** → `qs/fahrrad/QS_CHECK.md:44`
@@ -893,12 +951,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Fahrrad** → `qs/fahrrad/QS_CHECK.md:1`, `qs/fahrrad/fahrradprobe_cloud.md:1`
 - **Fahrradprobe** → `qs/fahrrad/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:61`, `qs/fahrrad/fahrradprobe_cloud.md:1`
 - **Fahrzeug** → `docs/LordSurvival_Master_v19.txt:965`, `qs/motorrad/QS_CHECK.md:55`
-- **Fahrzeuge** → `docs/LIZENZEN.md:100`, `docs/LordSurvival_Master_v19.txt:775`, `docs/LordSurvival_Master_v19.txt:853`, `docs/MASSSTAB.md:105`, `docs/ROADMAP.md:385`
+- **Fahrzeuge** → `docs/LIZENZEN.md:102`, `docs/LordSurvival_Master_v19.txt:775`, `docs/LordSurvival_Master_v19.txt:853`, `docs/MASSSTAB.md:105`, `docs/ROADMAP.md:385`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:1`
+- **fahrzeuge_waffen_synth** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:8`
+- **FahrzeugEreignis** → `game/src/Audio/VehicleSoundModel.cs:7`
+- **Fahrzeughupe** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
+- **FahrzeugKlangEingabe** → `game/src/Audio/VehicleSoundModel.cs:10`
 - **Fahrzeugklassen** → `docs/LordSurvival_Master_v19.txt:995`
 - **Fahrzeugprobe** → `qs/fahrrad/fahrradprobe_cloud.md:1`, `qs/motorrad/QS_CHECK.md:17`, `qs/motorrad/motorradprobe_cloud.md:1`, `qs/quad/quadprobe_cloud.md:1`
 - **Fahrzeugsteuerung** → `docs/LordSurvival_Master_v19.txt:793`
 - **FAIL** → `docs/wissen/lordsurvival-spielstand-042.md:21`
 - **Fake** → `game/src/Weapons/WaffenVorschau.cs:18`
+- **FakeBodies** → `game/src/Tests/CorpseTests.cs:14`
 - **FakeChar** → `game/src/UI/Preview/UiPreviewExtra.cs:61`
 - **FakeHost** → `game/src/UI/Preview/UiPreview.cs:15`
 - **FakeJournal** → `game/src/UI/Preview/UiPreviewExtra.cs:222`
@@ -908,7 +971,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **FakeShapes** → `game/src/UI/Preview/UiPreviewExtra.cs:137`
 - **FakeSkillsHost** → `game/src/UI/Preview/UiPreviewExtra.cs:84`
 - **FALLE** → `docs/wissen/animation-a1-runde4.md:12`, `docs/wissen/animation-a1-runde4.md:15`, `docs/wissen/animation-a3.md:6`, `docs/wissen/animation-schwung-2.md:15`, `docs/wissen/animation-schwung.md:11`, `docs/wissen/game-design.md:26` +33 weitere
-- **Fallen** → `docs/LordSurvival_Master_v19.txt:1653`, `docs/ROADMAP.md:394`, `docs/STAND_11-12.md:27`, `docs/wissen/asset-downloads-runde5.md:20`, `docs/wissen/asset-elektro-deko.md:9`, `docs/wissen/asset-elektro-deko.md:17` +10 weitere
+- **Fallen** → `docs/LordSurvival_Master_v19.txt:1653`, `docs/ROADMAP.md:394`, `docs/STAND_11-12.md:27`, `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/STROM_FALLEN_GESCHUETZE.md:56`, `docs/STROM_FALLEN_GESCHUETZE.md:105` +19 weitere
 - **Fallrohre** → `docs/BAUANLEITUNG.md:73`
 - **Falls** → `docs/nachtraege/LP-20_QS_CHECK.md:43`
 - **Fallstricke** → `docs/wissen/beta-test-cloud.md:8`
@@ -923,16 +986,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **FBX-** → `docs/wissen/charaktere-metahuman-aab.md:13`, `docs/wissen/moebel-qs-nachweise.md:21`
 - **fe8c953** → `docs/wissen/animation-schwung-2.md:11`
 - **Feder** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
-- **FEHLER** → `docs/STAND_10-12.md:28`, `docs/STAND_10-12.md:70`, `docs/TESTWERKZEUGE.md:85`, `docs/UEBERGABE.md:16`, `docs/wissen/lordsurvival-spielstand-042.md:21`, `docs/wissen/qs-code-archiv.md:8` +9 weitere
+- **Federungs** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
+- **FEHLER** → `docs/STAND_10-12.md:28`, `docs/STAND_10-12.md:70`, `docs/TESTWERKZEUGE.md:85`, `docs/UEBERGABE.md:16`, `docs/nachtraege/STROM_QS_CHECK.md:62`, `docs/qs/QS_CHECK_schwung_speicher.md:9` +13 weitere
 - **Fehlerberichte** → `docs/TESTWERKZEUGE.md:15`
 - **FehlerLogger** → `game/src/Testwerkzeuge/Fehlerwache.cs:379`
 - **Fehlersuche** → `docs/wissen/lordsurvival-spielstand-042.md:8`
-- **fehlgeschlagen** → `docs/UEBERGABE.md:33`
+- **fehlgeschlagen** → `docs/UEBERGABE.md:33`, `docs/nachtraege/STROM_QS_CHECK.md:46`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:56`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:64`
 - **fehlt** → `docs/LEISTUNG.md:47`, `docs/STAND_10-12.md:28`, `docs/wissen/lordsurvival-spielstand-042.md:21`, `docs/wissen/qs-controller.md:23`
 - **fehlten** → `docs/wissen/vfx-gore-mh.md:15`
 - **feiern** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **Feinschliff** → `docs/ROADMAP.md:319`
-- **Fenster** → `docs/BAUANLEITUNG.md:87`, `docs/MASSSTAB.md:59`, `docs/wissen/ui-design.md:10`
+- **Fenster** → `docs/BAUANLEITUNG.md:87`, `docs/MASSSTAB.md:59`, `docs/STROM_FALLEN_GESCHUETZE.md:99`, `docs/wissen/gebaeude-regeln-16-12.md:7`, `docs/wissen/ui-design.md:10`
 - **Fensterbank** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:36`
 - **fern** → `docs/VORSCHAU.md:64`
 - **fernsicht** → `docs/wissen/welt-w3-und-fernsicht.md:1`
@@ -957,6 +1021,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **FILTER** → `docs/wissen/vfx-gore-2.md:17`
 - **FINGER** → `docs/wissen/animation-7dtd.md:6`
 - **Fireplace** → `game/src/World/Fireplace.cs:16`
+- **Fixes** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:15`
 - **flache** → `docs/wissen/moebel-qs-nachweise.md:8`
 - **Flaechen** → `docs/BAUANLEITUNG.md:31`
 - **Flaechen-Shader** → `docs/wissen/leistungspruefer.md:12`
@@ -964,9 +1029,11 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **FlameLight** → `game/src/Vfx/VfxFire.cs:130`
 - **Flamme** → `docs/nachtraege/M2-29b_QS_CHECK.md:28`
 - **Flicken** → `docs/wissen/technical-art-5.md:38`
+- **FlowField** → `game/src/Core/FlowField.cs:14`
 - **fluchtartig** → `docs/BAUANLEITUNG.md:11`, `docs/BLOCKWELT.md:30`
 - **fluechtig** → `docs/wissen/animation-faust.md:9`, `docs/wissen/moebel-qs-nachweise.md:18`
 - **fluessige** → `docs/ROADMAP.md:122`
+- **Flussfeld** → `qs/gegner-flussfeld/QS_CHECK.md:1`
 - **Flächen** → `docs/BAUANLEITUNG.md:31`
 - **Flächen-Shader** → `docs/wissen/leistungspruefer.md:12`
 - **Flächenshader** → `qs/TA-endgrafik-boden/QS_CHECK.md:21`
@@ -977,7 +1044,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Force-Push** → `docs/STAND_10-12.md:35`
 - **Force-Push-Sperre** → `docs/wissen/welt-w3-und-fernsicht.md:5`
 - **Fordern** → `docs/wissen/qs-bilder-archiv-6-12.md:8`
-- **Form** → `docs/BLOCKWELT.md:17`
+- **Form** → `docs/BLOCKWELT.md:17`, `game/src/Physics/RagdollPool.cs:15`
 - **format** → `docs/qs/QS_CHECK_glb_format.md:1`, `docs/wissen/waffen-umwandlung.md:7`, `docs/wissen/welt-w3-und-fernsicht.md:19`
 - **Formbausatz** → `docs/BLOCKFORMEN.md:38`
 - **Formen** → `docs/BLOCKFORMEN.md:7`, `docs/BLOCKWELT.md:9`, `docs/BLOCKWELT.md:12`, `docs/BLOCKWELT.md:45`, `docs/wissen/block-design-2.md:6`
@@ -996,7 +1063,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Frame** → `docs/ROADMAP.md:413`
 - **FrameStats** → `game/src/Core/FrameStats.cs:13`
 - **Freezes** → `docs/LordSurvival_Master_v19.txt:1723`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:34`
-- **FREI** → `docs/LIZENZEN.md:62`, `docs/LIZENZEN_DEKO.md:9`, `docs/MASSSTAB.md:134`, `docs/STAND_10-12.md:74`, `docs/wissen/animation-7dtd.md:16`, `docs/wissen/animation-7dtd.md:17` +144 weitere
+- **FREI** → `docs/LIZENZEN.md:64`, `docs/LIZENZEN_DEKO.md:9`, `docs/MASSSTAB.md:134`, `docs/STAND_10-12.md:74`, `docs/wissen/animation-7dtd.md:16`, `docs/wissen/animation-7dtd.md:17` +145 weitere
 - **freie** → `docs/MASSSTAB.md:87`
 - **Freigabe** → `docs/LEISTUNG.md:133`, `docs/LordSurvival_Master_v19.txt:1333`, `docs/MESSANLEITUNG.md:35`, `docs/ROADMAP.md:440`
 - **Freigabe-Ablauf** → `docs/wissen/lordsurvival-spielstand-040.md:13`
@@ -1005,7 +1072,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **fremden** → `docs/LordSurvival_Master_v19.txt:1597`
 - **fremder** → `docs/LIZENZEN.md:1`
 - **frischem** → `qs/makarov_inventar/QS_CHECK.md:8`
-- **Frischer** → `docs/nachtraege/LP-20_QS_CHECK.md:29`, `qs/fahrrad/QS_CHECK.md:50`
+- **Frischer** → `docs/nachtraege/LP-20_QS_CHECK.md:29`, `qs/fahrrad/QS_CHECK.md:50`, `qs/gegner-flussfeld/QS_CHECK.md:37`, `qs/ragdoll-messfall/QS_CHECK.md:36`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:55`
 - **frueh** → `docs/wissen/qs-code-archiv.md:12`, `docs/wissen/testwerkzeuge.md:26`
 - **früh** → `docs/wissen/qs-code-archiv.md:12`, `docs/wissen/testwerkzeuge.md:26`
 - **Fuellt** → `docs/MOEBEL_RASTER.md:12`
@@ -1013,20 +1080,21 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **fuers** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/TESTWERKZEUGE.md:1`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **Fund** → `qs/TA-endgrafik-wald/QS_CHECK.md:79`, `qs/fahrrad/QS_CHECK.md:70`
 - **Funde** → `qs/quad/QS_CHECK.md:14`
-- **Funktion** → `qs/TA-endgrafik/QS_CHECK.md:7`, `qs/fahrrad/QS_CHECK.md:16`, `qs/motorrad/QS_CHECK.md:19`
+- **Funktion** → `qs/TA-endgrafik/QS_CHECK.md:7`, `qs/fahrrad/QS_CHECK.md:16`, `qs/motorrad/QS_CHECK.md:19`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:21`
 - **Funktionierendes** → `docs/LordSurvival_Master_v19.txt:939`
 - **FXAA** → `docs/GRAFIKOPTIONEN.md:96`, `docs/VORSCHAU.md:11`, `docs/wissen/asset-pipeline-fallen.md:13`, `docs/wissen/qs-bilder-archiv-6-12.md:65`, `docs/wissen/technical-art-2.md:9`
 - **fymghd** → `docs/wissen/musterhaus-aussen.md:12`
 - **FZIEL** → `docs/wissen/animation-a1-runde3.md:17`
+- **fährt** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:14`
 - **Fäuste** → `docs/wissen/animation-faust.md:8`
 - **Füllt** → `docs/MOEBEL_RASTER.md:12`
 - **Fünf** → `docs/LordSurvival_Master_v19.txt:151`
 - **fürs** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/TESTWERKZEUGE.md:1`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **g9tovz** → `docs/wissen/musterhaus-aussen.md:7`
-- **game** → `docs/LIZENZEN.md:85`, `docs/LIZENZEN.md:100`, `docs/LordSurvival_Master_v19.txt:1738`, `docs/SPIELREGELN.md:1`, `docs/SPIELREGELN.md:76`, `docs/TESTWERKZEUGE.md:41` +8 weitere
-- **GAMEAUDIOGDC** → `docs/LIZENZEN.md:24`, `docs/LIZENZEN.md:26`, `docs/LIZENZEN.md:28`, `docs/LIZENZEN.md:29`, `docs/LIZENZEN.md:30`, `docs/LIZENZEN.md:32`
-- **GameDesignTest** → `game/src/Tests/GameDesignTest.cs:15`
-- **GameRules** → `game/src/Core/GameRules.cs:17`
+- **game** → `docs/LIZENZEN.md:87`, `docs/LIZENZEN.md:102`, `docs/LordSurvival_Master_v19.txt:1738`, `docs/SPIELREGELN.md:1`, `docs/SPIELREGELN.md:76`, `docs/STROM_FALLEN_GESCHUETZE.md:1` +11 weitere
+- **GAMEAUDIOGDC** → `docs/LIZENZEN.md:26`, `docs/LIZENZEN.md:28`, `docs/LIZENZEN.md:30`, `docs/LIZENZEN.md:31`, `docs/LIZENZEN.md:32`, `docs/LIZENZEN.md:34`
+- **GameDesignTest** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:16`, `game/src/Tests/GameDesignTest.cs:15`
+- **GameRules** → `qs/grundmechanik-regler/QS_CHECK.md:6`, `game/src/Core/GameRules.cs:17`
 - **GameSettings** → `game/src/UI/Menu/GameSettings.cs:13`
 - **ganze** → `docs/OPTIK_BUDGET.md:47`, `docs/nachtraege/M2-29b_QS_CHECK.md:46`
 - **ganzen** → `docs/BAUANLEITUNG.md:15`, `docs/LordSurvival_Master_v19.txt:1697`, `docs/MASSSTAB.md:69`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:8`
@@ -1034,17 +1102,19 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **GC-Versuch** → `docs/wissen/leistungspruefer-archiv.md:6`
 - **gc1-P1** → `qs/gelaende-puffer/QS_CHECK.md:1`
 - **gdshader** → `docs/wissen/technical-art-4.md:6`, `docs/wissen/technical-art-5.md:9`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:56`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:13`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:70`
-- **geaendert** → `docs/LordSurvival_Master_v19.txt:671`, `docs/nachtraege/M2-28-29_QS_CHECK.md:156`
+- **geaendert** → `docs/LordSurvival_Master_v19.txt:671`, `docs/nachtraege/M2-28-29_QS_CHECK.md:156`, `docs/nachtraege/STROM_QS_CHECK.md:10`
 - **geaenderte** → `qs/kistenfenster/QS_CHECK.md:43`
 - **Gebackene** → `docs/wissen/asset-pipeline-fallen.md:17`
-- **Gebaeude** → `docs/BLOCKWELT.md:26`, `docs/LordSurvival_Master_v19.txt:381`, `docs/LordSurvival_Master_v19.txt:499`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1770`, `docs/LordSurvival_Master_v19.txt:1837` +4 weitere
+- **Gebaeude** → `docs/BLOCKWELT.md:26`, `docs/LordSurvival_Master_v19.txt:381`, `docs/LordSurvival_Master_v19.txt:499`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1770`, `docs/LordSurvival_Master_v19.txt:1837` +5 weitere
+- **Gebaeude-Planer** → `docs/STROM_FALLEN_GESCHUETZE.md:78`
 - **Gebaeude-Prompt** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:8`
 - **Gebaeudeart** → `docs/STUDIO.md:31`
 - **Gebaeuden** → `docs/BAUANLEITUNG.md:71`, `docs/ROADMAP.md:336`
-- **gebaut** → `docs/OPTIK_BUDGET.md:31`, `docs/OPTIK_BUDGET.md:32`, `docs/wissen/waffen-design.md:18`
+- **gebaut** → `docs/OPTIK_BUDGET.md:31`, `docs/OPTIK_BUDGET.md:32`, `docs/wissen/waffen-design.md:18`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:6`, `qs/grundmechanik-regler/QS_CHECK.md:5`, `qs/zombie-arten/QS_CHECK.md:7`
 - **Gebirgs-Lehre** → `docs/wissen/welt-generator.md:33`
 - **gebuendelt** → `docs/STAND_10-12.md:112`
 - **Gebäude** → `docs/BLOCKWELT.md:26`, `docs/LordSurvival_Master_v19.txt:381`, `docs/LordSurvival_Master_v19.txt:499`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1770`, `docs/LordSurvival_Master_v19.txt:1837` +4 weitere
+- **Gebäude-Planer** → `docs/STROM_FALLEN_GESCHUETZE.md:78`
 - **Gebäude-Prompt** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:8`
 - **Gebäudeart** → `docs/STUDIO.md:31`
 - **Gebäuden** → `docs/BAUANLEITUNG.md:71`, `docs/ROADMAP.md:336`
@@ -1055,12 +1125,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **gefragt** → `docs/wissen/animation-arm7-v21.md:24`
 - **gegen** → `docs/SPIELREGELN.md:65`
 - **gegenlicht** → `docs/VORSCHAU.md:65`, `docs/nachtraege/M2-28-29_QS_CHECK.md:126`, `docs/nachtraege/M2-29b_QS_CHECK.md:6`, `docs/wissen/waffen-umwandlung-2.md:11`
-- **Gegenprobe** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:69`, `qs/TA-endgrafik-wald/QS_CHECK.md:22`, `qs/TA-endgrafik-wald/QS_CHECK.md:62`
+- **Gegenprobe** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:69`, `qs/TA-endgrafik-wald/QS_CHECK.md:22`, `qs/TA-endgrafik-wald/QS_CHECK.md:62`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:15`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:62`
+- **Gegenproben** → `docs/nachtraege/STROM_QS_CHECK.md:62`
 - **Gegenpruefung** → `qs/quad/QS_CHECK.md:14`
 - **Gegenprüfung** → `qs/quad/QS_CHECK.md:14`
 - **Gegenstaende** → `qs/fahrrad/QS_CHECK.md:10`, `qs/motorrad/QS_CHECK.md:15`
 - **Gegenstände** → `qs/fahrrad/QS_CHECK.md:10`, `qs/motorrad/QS_CHECK.md:15`
 - **Gegner** → `docs/LordSurvival_Master_v19.txt:571`, `docs/wissen/gegner-ki.md:1`
+- **Gegner-KI** → `qs/gegner-flussfeld/QS_CHECK.md:1`
 - **Gehaeuse** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
 - **Geheimzugaenge** → `docs/LordSurvival_Master_v19.txt:129`
 - **Geheimzugänge** → `docs/LordSurvival_Master_v19.txt:129`
@@ -1070,17 +1142,19 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **gehört** → `docs/BAUANLEITUNG.md:33`
 - **gekuerzt** → `docs/wissen/MEMORY.md:1`
 - **gekürzt** → `docs/wissen/MEMORY.md:1`
-- **Gelaende** → `docs/BAUANLEITUNG.md:29`, `docs/GRAFIKOPTIONEN.md:67`, `docs/LIZENZEN.md:81`, `docs/POI.md:47`, `docs/POI.md:49`, `docs/wissen/leistungspruefer.md:12`
+- **Gelaende** → `docs/BAUANLEITUNG.md:29`, `docs/GRAFIKOPTIONEN.md:67`, `docs/LIZENZEN.md:83`, `docs/POI.md:47`, `docs/POI.md:49`, `docs/wissen/leistungspruefer.md:12`
 - **Gelaende-Puffer** → `qs/gelaende-puffer/QS_CHECK.md:1`
-- **Gelaender** → `docs/LordSurvival_Master_v19.txt:1757`
+- **Gelaender** → `docs/LordSurvival_Master_v19.txt:1757`, `docs/wissen/gebaeude-regeln-16-12.md:7`
+- **gelaufen** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:57`
+- **Gelenk-Ragdolls** → `qs/ragdoll-messfall/QS_CHECK.md:1`
 - **gelesen** → `docs/MASSSTAB.md:16`
 - **geliefert** → `docs/wissen/vfx-gore-2.md:10`
 - **geloescht** → `docs/wissen/MEMORY.md:19`
 - **gelogen** → `docs/wissen/musterhaus.md:23`
 - **gelten** → `docs/MOEBEL_RASTER.md:17`
-- **Gelände** → `docs/BAUANLEITUNG.md:29`, `docs/GRAFIKOPTIONEN.md:67`, `docs/LIZENZEN.md:81`, `docs/POI.md:47`, `docs/POI.md:49`, `docs/wissen/leistungspruefer.md:12`
+- **Gelände** → `docs/BAUANLEITUNG.md:29`, `docs/GRAFIKOPTIONEN.md:67`, `docs/LIZENZEN.md:83`, `docs/POI.md:47`, `docs/POI.md:49`, `docs/wissen/leistungspruefer.md:12`
 - **Gelände-Puffer** → `qs/gelaende-puffer/QS_CHECK.md:1`
-- **Geländer** → `docs/LordSurvival_Master_v19.txt:1757`
+- **Geländer** → `docs/LordSurvival_Master_v19.txt:1757`, `docs/wissen/gebaeude-regeln-16-12.md:7`
 - **gelöscht** → `docs/wissen/MEMORY.md:19`
 - **Gemaelde-Motive** → `docs/LIZENZEN_DEKO.md:9`
 - **gemeinsamer** → `docs/LordSurvival_Master_v19.txt:995`
@@ -1089,7 +1163,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Gemälde-Motive** → `docs/LIZENZEN_DEKO.md:9`
 - **genauer** → `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1750`
 - **Generation** → `docs/ROADMAP.md:413`
-- **Generator** → `docs/BLOCKWELT.md:39`, `docs/wissen/poi-design.md:12`, `docs/wissen/welt-generator.md:1`
+- **Generator** → `docs/BLOCKWELT.md:39`, `docs/STROM_FALLEN_GESCHUETZE.md:24`, `docs/wissen/poi-design.md:12`, `docs/wissen/welt-generator.md:1`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:53`
 - **Generator-Version** → `docs/STAND_10-12.md:79`
 - **GeneratorMatsTest** → `game/src/Tests/GeneratorMatsTest.cs:10`
 - **Generatorversion** → `docs/BAUANLEITUNG.md:46`
@@ -1097,7 +1171,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **GEPACKTEN** → `docs/wissen/asset-pipeline-fallen.md:23`
 - **GEPARKT** → `docs/wissen/animation-a1-runde4.md:14`
 - **geplant** → `docs/wissen/lordsurvival-spielstand-040.md:9`
-- **Geplante** → `docs/LIZENZEN.md:44`
+- **Geplante** → `docs/LIZENZEN.md:46`
 - **geprueft** → `docs/wissen/animation-schwung.md:13`, `docs/wissen/asset-downloads-runde5.md:16`, `qs/TA-lp20b/QS_CHECK.md:33`, `qs/motorrad/QS_CHECK.md:10`
 - **geprüft** → `docs/wissen/animation-schwung.md:13`, `docs/wissen/asset-downloads-runde5.md:16`, `qs/TA-lp20b/QS_CHECK.md:33`, `qs/motorrad/QS_CHECK.md:10`
 - **gepusht** → `docs/wissen/stand-10-12.md:8`
@@ -1115,8 +1189,10 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Geschoss** → `docs/MASSSTAB.md:59`, `docs/MASSSTAB.md:64`
 - **Geschosshoehe** → `docs/BAUANLEITUNG.md:98`, `docs/LordSurvival_Master_v19.txt:1809`, `docs/MASSSTAB.md:74`
 - **Geschosshöhe** → `docs/BAUANLEITUNG.md:98`, `docs/LordSurvival_Master_v19.txt:1809`, `docs/MASSSTAB.md:74`
-- **Geschuetze** → `docs/LordSurvival_Master_v19.txt:1653`, `docs/ROADMAP.md:394`
-- **Geschütze** → `docs/LordSurvival_Master_v19.txt:1653`, `docs/ROADMAP.md:394`
+- **Geschuetze** → `docs/LordSurvival_Master_v19.txt:1653`, `docs/ROADMAP.md:394`, `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/STROM_FALLEN_GESCHUETZE.md:83`
+- **Geschuetztuerme** → `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/STROM_FALLEN_GESCHUETZE.md:39`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:13`, `docs/nachtraege/STROM_QS_CHECK.md:1`
+- **Geschütze** → `docs/LordSurvival_Master_v19.txt:1653`, `docs/ROADMAP.md:394`, `docs/STROM_FALLEN_GESCHUETZE.md:83`
+- **Geschütztürme** → `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/STROM_FALLEN_GESCHUETZE.md:39`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:13`, `docs/nachtraege/STROM_QS_CHECK.md:1`
 - **gesichert** → `docs/wissen/MEMORY.md:19`, `docs/wissen/stand-10-12.md:8`
 - **GESPERRT** → `docs/MASSSTAB.md:134`, `docs/wissen/animation-7dtd.md:12`, `docs/wissen/animation-arm7.md:12`, `docs/wissen/animation-schwung.md:12`, `docs/wissen/animation.md:26`, `docs/wissen/asset-downloads-runde5.md:10` +73 weitere
 - **gestalten** → `docs/wissen/musterhaus-aussen.md:5`
@@ -1137,29 +1213,29 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **gezeigt** → `qs/TA-lp20b/QS_CHECK.md:56`
 - **gezielt** → `docs/BAUANLEITUNG.md:31`
 - **gezählt** → `docs/wissen/block-design.md:7`
-- **geändert** → `docs/LordSurvival_Master_v19.txt:671`, `docs/nachtraege/M2-28-29_QS_CHECK.md:156`
+- **geändert** → `docs/LordSurvival_Master_v19.txt:671`, `docs/nachtraege/M2-28-29_QS_CHECK.md:156`, `docs/nachtraege/STROM_QS_CHECK.md:10`
 - **geänderte** → `qs/kistenfenster/QS_CHECK.md:43`
 - **GIER** → `docs/wissen/animation-a1-runde3.md:6`, `docs/wissen/animation-a1-runde3.md:17`, `docs/wissen/animation-a1-runde4.md:5`
 - **gilt** → `docs/BAUANLEITUNG.md:71`, `docs/BLUTMOND.md:17`, `docs/BLUTMOND.md:40`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28` +1 weitere
 - **gitignore** → `docs/STAND_11-12.md:9`, `docs/nachtraege/LP-20_QS_CHECK.md:16`
-- **GLB-** → `docs/qs/QS_CHECK_glb_format.md:2`, `docs/wissen/waffen-umwandlung-2.md:6`
+- **GLB-** → `docs/STROM_FALLEN_GESCHUETZE.md:79`, `docs/qs/QS_CHECK_glb_format.md:2`, `docs/wissen/waffen-umwandlung-2.md:6`
 - **glb-Neuexport** → `docs/wissen/asset-downloads-runde5.md:17`
 - **glbbox** → `docs/MOEBEL_RASTER.md:68`
 - **gleiche** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:20`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:45`, `qs/TA-endgrafik-wald/QS_CHECK.md:76`
 - **gleicher** → `docs/LordSurvival_Master_v19.txt:1765`
 - **Gleichheit** → `qs/gelaende-puffer/QS_CHECK.md:24`
 - **gleichverteilt** → `docs/wissen/technical-art-5.md:26`
-- **Gleichzeitig** → `docs/BLUTMOND.md:40`
+- **Gleichzeitig** → `docs/BLUTMOND.md:40`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:15`
 - **Gleichzeitige** → `docs/LordSurvival_Master_v19.txt:645`
 - **glTF-Import** → `docs/wissen/animation-schwung-2.md:15`
 - **GlutLicht** → `game/src/World/GlutLicht.cs:10`
-- **Godot** → `docs/STAND_10-12.md:25`, `docs/TESTWERKZEUGE.md:41`, `docs/nachtraege/LP-20_QS_CHECK.md:29`, `docs/wissen/engine-wahl.md:5`, `docs/wissen/physik-erweiterungen.md:5`, `docs/wissen/technical-art.md:26` +2 weitere
+- **Godot** → `docs/STAND_10-12.md:25`, `docs/TESTWERKZEUGE.md:41`, `docs/nachtraege/LP-20_QS_CHECK.md:29`, `docs/wissen/engine-wahl.md:5`, `docs/wissen/physik-erweiterungen.md:5`, `docs/wissen/technical-art.md:26` +5 weitere
 - **godot-Cache** → `qs/TA-lp20b/QS_CHECK.md:31`
 - **Godot-Import** → `docs/STAND_10-12.md:24`
 - **Gore** → `docs/LordSurvival_Master_v19.txt:733`, `docs/ROADMAP.md:336`, `docs/STUDIO.md:37`, `docs/VFX.md:1`, `docs/wissen/vfx-gore-2.md:1`, `docs/wissen/vfx-gore-3.md:1` +2 weitere
 - **GoreState** → `game/src/Vfx/VfxGore.cs:101`
-- **GPL-** → `docs/LIZENZEN.md:11`
-- **GPU-** → `docs/LEISTUNG.md:32`, `docs/LEISTUNG.md:64`, `docs/LEISTUNG.md:79`, `docs/LEISTUNG.md:104`, `docs/LIZENZEN.md:42`, `docs/LordSurvival_Master_v19.txt:707` +11 weitere
+- **GPL-** → `docs/LIZENZEN.md:13`
+- **GPU-** → `docs/LEISTUNG.md:32`, `docs/LEISTUNG.md:64`, `docs/LEISTUNG.md:79`, `docs/LEISTUNG.md:104`, `docs/LIZENZEN.md:44`, `docs/LordSurvival_Master_v19.txt:707` +11 weitere
 - **GPU-Zeit** → `docs/OPTIK_BUDGET.md:7`
 - **grad** → `docs/qs/QS_CHECK_glb_format.md:1`
 - **Grafik** → `docs/BLUTMOND.md:50`, `docs/wissen/assets-grafik-sound.md:1`, `qs/fahrrad/QS_CHECK.md:36`
@@ -1170,28 +1246,31 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Gratis-Assets** → `docs/STAND_10-12.md:110`
 - **greifen** → `docs/ROADMAP.md:95`
 - **GRENZE** → `docs/wissen/animation-a1-runde4.md:9`, `docs/wissen/leistungspruefer.md:12`, `docs/wissen/vfx-gore-mh.md:17`, `qs/TA-endgrafik-boden/QS_CHECK.md:21`
-- **Grenzen** → `docs/BLUTMOND.md:17`, `docs/BLUTMOND.md:40`, `docs/VORSCHAU.md:73`, `docs/nachtraege/REGISTER_QS_CHECK.md:11`, `docs/wissen/stadtplanung.md:7`
+- **Grenzen** → `docs/BLUTMOND.md:17`, `docs/BLUTMOND.md:40`, `docs/VORSCHAU.md:73`, `docs/nachtraege/REGISTER_QS_CHECK.md:11`, `docs/wissen/stadtplanung.md:7`, `qs/gegner-flussfeld/QS_CHECK.md:11` +3 weitere
 - **Griff** → `docs/wissen/waffen-design.md:8`
 - **Griff-Korrektur** → `qs/fahrrad/QS_CHECK.md:51`
 - **Griff-Zielbild** → `docs/LordSurvival_Master_v19.txt:1776`
 - **Griffe** → `docs/LordSurvival_Master_v19.txt:1750`
 - **Griffposen** → `docs/wissen/waffen-design-archiv.md:11`
 - **GripPose** → `game/src/Weapons/ArmRig.cs:36`
-- **Groesse** → `docs/nachtraege/LP-20_QS_CHECK.md:8`
+- **Groesse** → `docs/nachtraege/LP-20_QS_CHECK.md:8`, `qs/zombie-arten/QS_CHECK.md:12`
 - **Groessere** → `docs/ROADMAP.md:443`
 - **Groesste** → `qs/kistenfenster/QS_CHECK.md:41`
 - **gross** → `docs/ROADMAP.md:218`, `docs/nachtraege/REGISTER_QS_CHECK.md:9`, `docs/nachtraege/REGISTER_QS_CHECK.md:11`
 - **GROSS-** → `docs/nachtraege/REGISTER_QS_CHECK.md:5`
+- **Grossanlagen-POIs** → `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:19`
 - **Grossbau** → `docs/LEISTUNG.md:156`
 - **Grossbauten** → `docs/BAUANLEITUNG.md:68`, `docs/STAND_10-12.md:78`, `docs/wissen/poi-bauer3-grossbauten.md:1`
 - **grosse** → `docs/LordSurvival_Master_v19.txt:623`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:54`
 - **groß** → `docs/ROADMAP.md:218`
+- **Großanlagen-POIs** → `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:19`
 - **Großbau** → `docs/LEISTUNG.md:156`
 - **Großbauten** → `docs/BAUANLEITUNG.md:68`, `docs/STAND_10-12.md:78`
 - **große** → `docs/LordSurvival_Master_v19.txt:623`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:54`
-- **gruen** → `docs/STAND_10-12.md:51`, `docs/STAND_10-12.md:27`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:5`, `docs/wissen/stand-10-12.md:3`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:40` +1 weitere
+- **gruen** → `docs/STAND_10-12.md:51`, `docs/STAND_10-12.md:27`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:5`, `docs/qs/QS_CHECK_schwung_speicher.md:15`, `docs/wissen/stand-10-12.md:3` +4 weitere
 - **Gruende** → `docs/wissen/engine-wahl.md:6`
 - **Grund** → `qs/LP-shader-ruckeln/QS_CHECK.md:3`, `qs/makarov_inventar/QS_CHECK.md:3`
+- **Grund-Spielmechanik** → `qs/grundmechanik-regler/QS_CHECK.md:1`
 - **Grundgeruest** → `docs/GRAFIKOPTIONEN.md:10`, `docs/LordSurvival_Master_v19.txt:1738`, `docs/LordSurvival_Master_v19.txt:1792`, `docs/ROADMAP.md:75`, `docs/ROADMAP.md:200`, `docs/ROADMAP.md:328` +5 weitere
 - **Grundgeruest-Abnahme** → `docs/STAND_10-12.md:66`
 - **Grundgeruest-Klaenge** → `docs/wissen/sound-design.md:18`
@@ -1213,14 +1292,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Gruppe** → `qs/makarov_inventar/QS_CHECK.md:14`
 - **Gruppen** → `docs/BLUTMOND.md:9`
 - **Gruppenstufe** → `docs/BLUTMOND.md:21`, `docs/BLUTMOND.md:44`
-- **Größe** → `docs/nachtraege/LP-20_QS_CHECK.md:8`
+- **Größe** → `docs/nachtraege/LP-20_QS_CHECK.md:8`, `qs/zombie-arten/QS_CHECK.md:12`
 - **Größere** → `docs/ROADMAP.md:443`
 - **Größte** → `qs/kistenfenster/QS_CHECK.md:41`
-- **grün** → `docs/STAND_10-12.md:51`, `docs/STAND_10-12.md:27`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:5`, `docs/wissen/stand-10-12.md:3`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:40` +1 weitere
+- **grün** → `docs/STAND_10-12.md:51`, `docs/STAND_10-12.md:27`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:5`, `docs/qs/QS_CHECK_schwung_speicher.md:15`, `docs/wissen/stand-10-12.md:3` +3 weitere
 - **Gründe** → `docs/wissen/engine-wahl.md:6`
 - **gs9sol** → `docs/wissen/poi-bauer3-grossbauten.md:7`
 - **Gueltige** → `docs/wissen/qs-bilder.md:11`
 - **Guertel** → `docs/ROADMAP.md:86`
+- **GUI-** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:7`
 - **Gültige** → `docs/wissen/qs-bilder.md:11`
 - **Gürtel** → `docs/ROADMAP.md:86`
 - **h-Update-Weckruf** → `docs/wissen/MEMORY.md:19`
@@ -1245,6 +1325,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **HandleSwing** → `docs/VFX.md:24`
 - **Handposition** → `docs/wissen/waffen-design.md:8`
 - **Harvest** → `game/src/World/Harvest.cs:11`
+- **Hash** → `docs/nachtraege/STROM_QS_CHECK.md:13`
 - **hatte** → `docs/nachtraege/LP-20_QS_CHECK.md:29`
 - **Hauptmenue** → `docs/ROADMAP.md:131`
 - **Hauptmenü** → `docs/ROADMAP.md:131`
@@ -1263,7 +1344,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Haven** → `docs/wissen/technical-art-5.md:35`
 - **HDR-** → `docs/LordSurvival_Master_v19.txt:727`
 - **HEAD** → `docs/TESTWERKZEUGE.md:54`, `docs/wissen/lordsurvival-spielstand-042.md:25`, `docs/wissen/poi-bauer1-laendlich.md:27`, `docs/wissen/poi-design.md:9`
-- **headless** → `qs/fahrrad/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:50`, `qs/motorrad/QS_CHECK.md:36`, `qs/motorrad/QS_CHECK.md:50`, `qs/quad/QS_CHECK.md:11`
+- **headless** → `docs/qs/QS_CHECK_schwung_speicher.md:9`, `qs/fahrrad/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:50`, `qs/gegner-flussfeld/QS_CHECK.md:37`, `qs/motorrad/QS_CHECK.md:36`, `qs/motorrad/QS_CHECK.md:50` +2 weitere
 - **heilen** → `docs/wissen/lordsurvival-spielstand-042.md:10`
 - **heisst** → `docs/BAUANLEITUNG.md:11`
 - **heißt** → `docs/BAUANLEITUNG.md:11`
@@ -1297,13 +1378,13 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Holz** → `docs/nachtraege/LP-20_QS_CHECK.md:41`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:61`
 - **home** → `docs/wissen/animation-a1-runde3.md:7`
 - **HONEY** → `docs/wissen/asset-elektro-deko.md:15`
-- **Horde** → `docs/LordSurvival_Master_v19.txt:1705`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:16`, `game/src/Actors/HordeDirector.cs:10`
+- **Horde** → `docs/LordSurvival_Master_v19.txt:1705`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:16`, `qs/gegner-flussfeld/QS_CHECK.md:1`, `game/src/Actors/HordeDirector.cs:10`
 - **HordeDirector** → `game/src/Actors/HordeDirector.cs:47`
 - **HordeGroup** → `game/src/Actors/BloodMoon.cs:34`
 - **Horden-KI** → `docs/LordSurvival_Master_v19.txt:1686`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:19`
-- **Hordennacht** → `docs/LEISTUNG.md:47`, `docs/LordSurvival_Master_v19.txt:1630`, `docs/LordSurvival_Master_v19.txt:1637`, `docs/LordSurvival_Master_v19.txt:1720`, `docs/OPTIK_BUDGET.md:38`, `docs/ROADMAP.md:95` +2 weitere
+- **Hordennacht** → `docs/LEISTUNG.md:47`, `docs/LordSurvival_Master_v19.txt:1630`, `docs/LordSurvival_Master_v19.txt:1637`, `docs/LordSurvival_Master_v19.txt:1720`, `docs/OPTIK_BUDGET.md:38`, `docs/ROADMAP.md:95` +3 weitere
 - **Hordenzombies** → `docs/BLUTMOND.md:1`, `docs/BLUTMOND.md:28`, `docs/BLUTMOND.md:42`, `docs/LEISTUNG.md:47`, `docs/LordSurvival_Master_v19.txt:1668`, `docs/LordSurvival_Master_v19.txt:1730` +2 weitere
-- **HordeRec** → `game/src/Save/SaveSystem.cs:29`
+- **HordeRec** → `game/src/Save/SaveSystem.cs:31`
 - **HordeStage** → `game/src/Actors/BloodMoon.cs:51`
 - **HordeWave** → `game/src/Actors/BloodMoon.cs:42`
 - **HTML** → `docs/wissen/ideen-spaeter.md:8`, `docs/wissen/qs-controller.md:27`, `docs/wissen/stand-10-12.md:7`
@@ -1320,13 +1401,16 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Höhe** → `docs/MASSSTAB.md:64`, `docs/MASSSTAB.md:66`, `docs/nachtraege/M2-28-29_QS_CHECK.md:40`
 - **Höhlen** → `docs/ROADMAP.md:281`
 - **Hütte** → `docs/POI.md:3`, `docs/ROADMAP.md:209`
+- **IBlockHp** → `game/src/Power/Defense.cs:48`
 - **ICC-** → `docs/wissen/asset-elektro-deko.md:17`, `docs/wissen/qs-code.md:13`, `docs/wissen/waffen-design.md:15`, `qs/motorrad/QS_CHECK.md:50`
 - **Ich-Perspektive** → `docs/MASSSTAB.md:120`
 - **Ich-Sicht-Geometrie** → `docs/wissen/animation-faust.md:7`
 - **ICharacterHost** → `game/src/UI/Character/CharacterWindow.cs:13`
 - **Icons** → `qs/makarov_inventar/QS_CHECK.md:17`
+- **ICorpseBodies** → `game/src/Physics/CorpsePhysics.cs:18`
 - **IDAT** → `docs/nachtraege/LP-20_QS_CHECK.md:58`, `docs/nachtraege/LP-20_QS_CHECK.md:60`
 - **ideen** → `docs/wissen/ideen-spaeter.md:1`
+- **IDefenseSink** → `game/src/Power/Defense.cs:32`
 - **IDENTITAeT** → `docs/wissen/animation-arm7.md:16`
 - **IDENTITÄT** → `docs/wissen/animation-arm7.md:16`
 - **IEND** → `docs/nachtraege/LP-20_QS_CHECK.md:60`
@@ -1334,9 +1418,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **IJournalHost** → `game/src/UI/Journal/JournalWindow.cs:27`
 - **IKind** → `game/src/World/Interactables.cs:7`
 - **IMapHost** → `game/src/UI/Map/MapWindow.cs:20`
-- **IMenuHost** → `game/src/UI/Menu/MenuHost.cs:20`
+- **IMenuHost** → `game/src/UI/Menu/MenuHost.cs:19`
 - **immer** → `docs/LordSurvival_Master_v19.txt:1744`, `docs/wissen/assets-grafik-sound.md:14`, `docs/wissen/lord-7days-mods-herkunft.md:12`, `docs/wissen/lordsurvival-projekt.md:12`, `docs/wissen/lordsurvival-spielstand-042.md:40`, `docs/wissen/poi-bauer1-laendlich.md:32` +3 weitere
-- **import** → `docs/nachtraege/LP-20_QS_CHECK.md:10`, `docs/nachtraege/LP-20_QS_CHECK.md:15`, `docs/nachtraege/LP-20_QS_CHECK.md:29`, `qs/TA-lp20b/QS_CHECK.md:20`, `qs/TA-lp20b/QS_CHECK.md:31`, `qs/makarov_inventar/QS_CHECK.md:8`
+- **import** → `docs/nachtraege/LP-20_QS_CHECK.md:10`, `docs/nachtraege/LP-20_QS_CHECK.md:15`, `docs/nachtraege/LP-20_QS_CHECK.md:29`, `qs/TA-lp20b/QS_CHECK.md:20`, `qs/TA-lp20b/QS_CHECK.md:31`, `qs/gegner-flussfeld/QS_CHECK.md:37` +3 weitere
 - **Importfehler** → `docs/nachtraege/LP-20_QS_CHECK.md:30`, `docs/wissen/lp20-moebel-texturen.md:9`
 - **Importstand** → `docs/nachtraege/LP-20_QS_CHECK.md:29`
 - **Impostor** → `qs/TA-endgrafik-wald/QS_CHECK.md:1`
@@ -1349,7 +1433,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **InfoStat** → `game/src/UI/Kit/InfoPanel.cs:12`
 - **Inhalte** → `docs/LIZENZEN.md:1`
 - **innen** → `docs/nachtraege/M2-28-29_QS_CHECK.md:190`, `docs/wissen/musterhaus-innen.md:1`, `docs/wissen/musterhaus-innen.md:5`, `docs/wissen/musterhaus.md:23`
-- **Inneneinrichter** → `docs/LIZENZEN.md:85`
+- **Inneneinrichter** → `docs/LIZENZEN.md:87`
 - **InstBatch** → `game/src/World/Interactables.cs:35`
 - **Intakt** → `docs/BAUANLEITUNG.md:11`, `docs/BLOCKWELT.md:30`
 - **Interactable** → `game/src/World/Interactables.cs:10`
@@ -1358,6 +1442,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Inventory** → `game/src/Actors/Inventory.cs:18`
 - **InventoryPanel** → `game/src/UI/InventoryPanel.cs:17`
 - **InvEntry** → `game/src/UI/InventoryPanel.cs:11`
+- **IPoolView** → `game/src/Physics/CorpsePhysics.cs:9`
 - **IQuestHost** → `game/src/UI/Quests/QuestWindow.cs:37`
 - **IShapeHost** → `game/src/UI/Build/ShapeMenu.cs:11`
 - **ISkillsHost** → `game/src/UI/Character/SkillsWindow.cs:34`
@@ -1377,13 +1462,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **jeweils** → `qs/motorrad/QS_CHECK.md:54`
 - **JFIF** → `docs/nachtraege/LP-20_CHUNKLISTE.md:2`
 - **Job** → `game/src/World/TerrainManager.cs:48`
+- **Joint** → `game/src/Physics/RagdollPool.cs:16`
 - **Jolt** → `qs/quad/QS_CHECK.md:11`
 - **JournalEntry** → `game/src/UI/Journal/JournalWindow.cs:10`
 - **JournalWindow** → `game/src/UI/Journal/JournalWindow.cs:41`
 - **JPEG** → `docs/nachtraege/LP-20_CHUNKLISTE.md:2`, `docs/nachtraege/LP-20_QS_CHECK.md:9`, `docs/wissen/asset-elektro-deko.md:17`, `docs/wissen/qs-code.md:13`, `docs/wissen/qs-controller.md:31`, `docs/wissen/waffen-design.md:15` +2 weitere
 - **JPEG-** → `docs/nachtraege/LP-20_QS_CHECK.md:46`, `docs/nachtraege/LP-20_QS_CHECK.md:57`, `docs/wissen/lordsurvival-spielstand-040.md:14`, `qs/TA-lp20b/QS_CHECK.md:32`
 - **JPG-** → `docs/wissen/poi-design.md:14`
-- **JSON** → `docs/LIZENZEN_DEKO.md:3`, `docs/wissen/animation-a1-runde4.md:8`, `docs/wissen/asset-downloads-runde5.md:6`, `docs/wissen/leistungspruefer-archiv.md:12`
+- **JSON** → `docs/LIZENZEN_DEKO.md:3`, `docs/STROM_FALLEN_GESCHUETZE.md:68`, `docs/wissen/animation-a1-runde4.md:8`, `docs/wissen/asset-downloads-runde5.md:6`, `docs/wissen/leistungspruefer-archiv.md:12`
 - **JUMBF** → `docs/nachtraege/LP-20_QS_CHECK.md:57`
 - **k_eckschrank** → `docs/MOEBEL_RASTER.md:87`
 - **k_oberschrank** → `docs/MOEBEL_RASTER.md:88`
@@ -1406,6 +1492,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **kamin_fertig_tag_brennt_seite** → `docs/nachtraege/M2-28-29_QS_CHECK.md:172`
 - **Kamine** → `docs/LordSurvival_Master_v19.txt:1761`, `docs/LordSurvival_Master_v19.txt:1773`, `docs/LordSurvival_Master_v19.txt:1814`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:24`, `docs/nachtraege/M2-28-29_QS_CHECK.md:60` +4 weitere
 - **Kaminfeuer** → `docs/nachtraege/M2-28-29_QS_CHECK.md:44`, `docs/wissen/vfx-gore-2.md:10`
+- **KAMPF** → `qs/gegner-flussfeld/QS_CHECK.md:30`
 - **kann** → `docs/LordSurvival_Master_v19.txt:1773`, `qs/motorrad/QS_CHECK.md:54`
 - **Kante** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:42`
 - **Kanten** → `docs/wissen/lordsurvival-spielstand-042.md:10`
@@ -1415,17 +1502,18 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Karte** → `docs/LordSurvival_Master_v19.txt:1809`
 - **Karten** → `qs/TA-lp20b/QS_CHECK.md:20`
 - **Kasten** → `docs/POI.md:17`
-- **KATALOG** → `docs/LIZENZEN.md:15`, `docs/wissen/asset-verteiler.md:6`, `docs/wissen/aufraeumer.md:13`, `docs/wissen/aufraeumer.md:15`
+- **KATALOG** → `docs/LIZENZEN.md:17`, `docs/wissen/asset-verteiler.md:6`, `docs/wissen/aufraeumer.md:13`, `docs/wissen/aufraeumer.md:15`
 - **KATALOGENDE** → `docs/wissen/block-design-2.md:7`
 - **kaufen** → `docs/STAND_10-12.md:110`
 - **KeepInWorld** → `qs/weltrand-strahlung/QS_CHECK.md:10`
-- **Kein** → `docs/STAND_10-12.md:35`, `docs/STAND_10-12.md:46`, `docs/STAND_10-12.md:110`, `docs/wissen/MEMORY.md:13`, `docs/wissen/animation-7dtd.md:19`, `docs/wissen/block-design.md:13` +4 weitere
+- **Kein** → `docs/STAND_10-12.md:35`, `docs/STAND_10-12.md:46`, `docs/STAND_10-12.md:110`, `docs/wissen/MEMORY.md:13`, `docs/wissen/animation-7dtd.md:19`, `docs/wissen/block-design.md:13` +5 weitere
 - **keine** → `docs/BAUANLEITUNG.md:33`, `docs/BAUANLEITUNG.md:103`, `docs/BAUANLEITUNG.md:10`, `docs/LordSurvival_Master_v19.txt:1723`, `docs/LordSurvival_Master_v19.txt:1814`, `docs/LordSurvival_Master_v19.txt:1790` +11 weitere
 - **KEINE-** → `docs/wissen/vfx-gore-mh.md:22`
 - **keinen** → `docs/LordSurvival_Master_v19.txt:1761`, `docs/nachtraege/LP-20_QS_CHECK.md:29`
 - **Keller** → `docs/wissen/poi-bauer3-grossbauten.md:8`
 - **Kernwerte** → `docs/wissen/masstab-waechter.md:8`
 - **Kette** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49`
+- **KI-Spitzen** → `qs/gegner-flussfeld/QS_CHECK.md:39`
 - **Kimme** → `docs/wissen/waffen-umwandlung-2.md:6`
 - **Kind** → `game/src/Actors/LootData.cs:38`
 - **kippt** → `docs/BLOCKFORMEN.md:37`
@@ -1437,7 +1525,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Kistenöffnen** → `qs/kistenfenster/QS_CHECK.md:58`
 - **Klaenge** → `docs/STUDIO.md:34`, `docs/wissen/sound-design.md:13`
 - **Klang** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/ROADMAP.md:272`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
-- **KLANGREGELN** → `docs/BOARD.md:49`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/LordSurvival_Master_v19.txt:1742`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:53`, `docs/wissen/sound-design.md:9`
+- **KLANGREGELN** → `docs/BOARD.md:49`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/LordSurvival_Master_v19.txt:1742`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:53`, `docs/wissen/sound-design.md:9` +1 weitere
 - **Kleidung** → `docs/wissen/asset-pipeline-fallen.md:16`
 - **Kleine** → `docs/BAUANLEITUNG.md:77`
 - **kleiner** → `docs/wissen/asset-elektro-deko.md:14`
@@ -1456,6 +1544,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **KnowledgeView** → `game/src/UI/Character/SkillsWindow.cs:30`
 - **Kochen** → `docs/SPIELREGELN.md:62`
 - **Koerper** → `docs/ROADMAP.md:319`, `docs/wissen/animation.md:14`
+- **Koerperpool** → `qs/gegner-flussfeld/QS_CHECK.md:20`
 - **Kollision** → `docs/BLOCKWELT.md:17`, `docs/MOEBEL_RASTER.md:14`, `docs/wissen/asset-downloads-runde5.md:17`, `docs/wissen/asset-elektro-deko.md:14`
 - **Kollisions-Debugbild** → `docs/wissen/moebel-qs-nachweise.md:6`
 - **komischen** → `docs/LordSurvival_Master_v19.txt:1717`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28`
@@ -1481,11 +1570,13 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Kritischer** → `docs/wissen/roadmap.md:14`
 - **kräftiger** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:61`
 - **Kuehler** → `qs/motorrad/QS_CHECK.md:32`
+- **Kurbel** → `docs/STROM_FALLEN_GESCHUETZE.md:34`
 - **KURZ** → `docs/LEISTUNG.md:96`, `docs/STAND_10-12.md:114`, `docs/TESTWERKZEUGE.md:50`, `docs/wissen/qs-bilder-archiv-9-12.md:17`, `docs/wissen/technical-art-kurz.md:1`
 - **Kurzfassung** → `docs/STAND_10-12.md:100`
 - **Kurzform** → `docs/wissen/MEMORY.md:4`
 - **Kälte** → `docs/ROADMAP.md:347`
 - **Körper** → `docs/ROADMAP.md:319`, `docs/wissen/animation.md:14`
+- **Körperpool** → `qs/gegner-flussfeld/QS_CHECK.md:20`
 - **Kühler** → `qs/motorrad/QS_CHECK.md:32`
 - **L-IK** → `docs/wissen/waffen-design.md:12`
 - **Laden** → `docs/ROADMAP.md:122`, `docs/ROADMAP.md:227`
@@ -1497,6 +1588,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Lage** → `docs/BLOCKFORMEN.md:37`, `docs/MOEBEL_RASTER.md:14`, `docs/wissen/animation-a1-runde3.md:13`, `docs/wissen/animation-a1-runde3.md:14`, `docs/wissen/animation-a1-runde3.md:16`
 - **LagerkisteVorschau** → `game/src/World/Containers.cs:275`
 - **LakeBody** → `game/src/World/Landscape.cs:27`
+- **Lampen** → `docs/STROM_FALLEN_GESCHUETZE.md:30`, `docs/STROM_FALLEN_GESCHUETZE.md:31`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:9`
 - **LandBau** → `game/src/World/Poi/Land.cs:14`
 - **Landscape** → `game/src/World/Landscape.cs:40`
 - **Landschaft** → `docs/STUDIO.md:39`
@@ -1509,46 +1601,54 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Lauf** → `docs/wissen/qs-code-archiv.md:5`, `docs/wissen/qs-code-archiv.md:6`, `docs/wissen/qs-code-archiv.md:7`, `docs/wissen/qs-code-archiv.md:8`, `docs/wissen/qs-code-archiv.md:9`, `docs/wissen/qs-code-archiv.md:10` +10 weitere
 - **laufen** → `docs/GRAFIKOPTIONEN.md:107`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/ROADMAP.md:86`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **laufend** → `docs/ROADMAP.md:405`
+- **Laufzeit** → `docs/STROM_FALLEN_GESCHUETZE.md:69`
 - **laut** → `docs/LordSurvival_Master_v19.txt:1735`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:46`
 - **lb6ok1** → `docs/wissen/animation-arm7.md:17`, `docs/wissen/animation-schwung-2.md:6`
-- **Legacy** → `docs/LordSurvival_Master_v19.txt:1105`, `docs/LordSurvival_Master_v19.txt:1708`, `docs/LordSurvival_Master_v19.txt:1726`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/SPIELREGELN.md:131`, `docs/SPIELREGELN.md:160` +4 weitere
+- **Legacy** → `docs/LordSurvival_Master_v19.txt:1105`, `docs/LordSurvival_Master_v19.txt:1708`, `docs/LordSurvival_Master_v19.txt:1726`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/SPIELREGELN.md:131`, `docs/SPIELREGELN.md:160` +5 weitere
 - **Lehre** → `docs/wissen/qs-bilder-archiv-6-12.md:23`, `docs/wissen/qs-bilder-archiv-6-12.md:24`, `docs/wissen/qs-bilder-archiv-6-12.md:106`, `docs/wissen/qs-code-archiv.md:23`, `docs/wissen/qs-code.md:13`, `docs/wissen/qs-controller.md:32` +1 weitere
 - **Lehren** → `docs/wissen/qs-bau-welt.md:15`, `docs/wissen/qs-bilder.md:21`
-- **Leistung** → `docs/BLOCKFORMEN.md:48`, `docs/BLOCKWELT.md:20`, `docs/BLUTMOND.md:50`, `docs/BOARD.md:27`, `docs/BOARD.md:29`, `docs/BOARD.md:30` +56 weitere
+- **Leichen** → `qs/gegner-flussfeld/QS_CHECK.md:46`
+- **LeichenVorschau** → `game/src/Render/LeichenVorschau.cs:19`
+- **Leistung** → `docs/BLOCKFORMEN.md:48`, `docs/BLOCKWELT.md:20`, `docs/BLUTMOND.md:50`, `docs/BOARD.md:27`, `docs/BOARD.md:29`, `docs/BOARD.md:30` +71 weitere
 - **Leistungsaenderung** → `docs/STUDIO.md:33`
-- **Leistungsbudget** → `docs/wissen/gegner-ki.md:13`
-- **Leistungspruefer** → `docs/LEISTUNG.md:1`, `docs/OPTIK_BUDGET.md:43`, `docs/wissen/leistungspruefer-archiv.md:1`, `docs/wissen/leistungspruefer.md:1`, `docs/wissen/stand-10-12.md:6`, `qs/LP-shader-ruckeln/QS_CHECK.md:8` +3 weitere
+- **Leistungsbudget** → `docs/STROM_FALLEN_GESCHUETZE.md:72`, `docs/wissen/gegner-ki.md:13`
+- **Leistungspruefer** → `docs/LEISTUNG.md:1`, `docs/OPTIK_BUDGET.md:43`, `docs/wissen/leistungspruefer-archiv.md:1`, `docs/wissen/leistungspruefer.md:1`, `docs/wissen/stand-10-12.md:6`, `qs/LP-shader-ruckeln/QS_CHECK.md:8` +5 weitere
 - **Leistungspruefers** → `qs/bewehrung-ruinen/QS_CHECK.md:25`, `qs/gelaende-puffer/QS_CHECK.md:1`
 - **Leistungspruefung** → `docs/LordSurvival_Master_v19.txt:1197`
-- **Leistungsprüfer** → `docs/LEISTUNG.md:1`, `docs/OPTIK_BUDGET.md:43`, `docs/wissen/stand-10-12.md:6`, `qs/LP-shader-ruckeln/QS_CHECK.md:8`, `qs/formmenue-vorwaermen/QS_CHECK.md:1`, `qs/kistenfenster/QS_CHECK.md:1` +1 weitere
+- **Leistungsprüfer** → `docs/LEISTUNG.md:1`, `docs/OPTIK_BUDGET.md:43`, `docs/wissen/stand-10-12.md:6`, `qs/LP-shader-ruckeln/QS_CHECK.md:8`, `qs/formmenue-vorwaermen/QS_CHECK.md:1`, `qs/kistenfenster/QS_CHECK.md:1` +3 weitere
 - **Leistungsprüfers** → `qs/bewehrung-ruinen/QS_CHECK.md:25`, `qs/gelaende-puffer/QS_CHECK.md:1`
 - **Leistungsprüfung** → `docs/LordSurvival_Master_v19.txt:1197`
 - **Leistungsziel** → `docs/LordSurvival_Master_v19.txt:1661`, `docs/LordSurvival_Master_v19.txt:1682`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:15`
 - **Leistungsänderung** → `docs/STUDIO.md:33`
 - **Leiter** → `docs/UEBERGABE.md:17`
+- **Leitungen** → `docs/STROM_FALLEN_GESCHUETZE.md:21`
 - **lesbar** → `docs/wissen/game-design.md:18`
 - **Lese-Regel** → `docs/LEISTUNG.md:152`
 - **lesen** → `docs/wissen/welt-wetter-atmo.md:7`
 - **Letzte** → `docs/UEBERGABE.md:29`, `docs/wissen/musterhaus-innen.md:9`
+- **LICENSE** → `docs/LIZENZEN.md:12`
 - **Licht** → `docs/GRAFIKOPTIONEN.md:30`, `docs/LordSurvival_Master_v19.txt:313`, `docs/MASSSTAB.md:105`, `docs/ROADMAP.md:153`, `docs/STUDIO.md:38`, `docs/VORSCHAU.md:10`
 - **lichte** → `docs/MASSSTAB.md:64`, `docs/MASSSTAB.md:66`
+- **Lichter** → `docs/STROM_FALLEN_GESCHUETZE.md:76`
 - **Lieferanten** → `docs/wissen/qs-controller.md:9`
 - **Lieferanten-Sessions** → `docs/wissen/qs-code.md:7`
 - **Lieferer** → `docs/wissen/masstab-waechter.md:11`, `docs/wissen/qs-bau-welt.md:13`
 - **Lieferweg** → `docs/nachtraege/LP-20_QS_CHECK.md:58`
 - **liegen** → `docs/wissen/asset-downloads-runde5.md:7`
 - **liegt** → `docs/STAND_10-12.md:5`, `docs/wissen/asset-elektro-deko.md:13`, `docs/wissen/game-design.md:18`
-- **LIESMICH** → `docs/LIZENZEN.md:41`, `docs/LordSurvival_Master_v19.txt:1588`, `docs/optik_nach_pr17/LIESMICH.md:1`, `docs/wissen/animation-7dtd.md:10`, `docs/wissen/animation-schwung-2.md:14`, `docs/wissen/animation-schwung-2.md:16` +16 weitere
-- **LINQ** → `docs/BOARD.md:97`, `docs/LEISTUNG.md:166`, `docs/SPIELREGELN.md:118`, `docs/STAND_10-12.md:47`, `docs/wissen/gegner-ki.md:13`, `docs/wissen/leistungspruefer-archiv.md:6` +4 weitere
-- **Linux** → `qs/fahrrad/fahrradprobe_cloud.md:1`, `qs/motorrad/motorradprobe_cloud.md:1`, `qs/quad/quadprobe_cloud.md:1`
-- **Liste** → `docs/BAUANLEITUNG.md:81`, `docs/LordSurvival_Master_v19.txt:1750`, `docs/LordSurvival_Master_v19.txt:1812`, `docs/nachtraege/M2-29b_QS_CHECK.md:9`, `docs/nachtraege/M2-29b_QS_CHECK.md:18`, `docs/nachtraege/M2-29b_QS_CHECK.md:33` +16 weitere
+- **LIESMICH** → `docs/LIZENZEN.md:43`, `docs/LordSurvival_Master_v19.txt:1588`, `docs/optik_nach_pr17/LIESMICH.md:1`, `docs/wissen/animation-7dtd.md:10`, `docs/wissen/animation-schwung-2.md:14`, `docs/wissen/animation-schwung-2.md:16` +16 weitere
+- **LINQ** → `docs/BOARD.md:97`, `docs/LEISTUNG.md:166`, `docs/SPIELREGELN.md:118`, `docs/STAND_10-12.md:47`, `docs/qs/QS_CHECK_schwung_speicher.md:6`, `docs/wissen/gegner-ki.md:13` +5 weitere
+- **Linux** → `docs/qs/QS_CHECK_schwung_speicher.md:9`, `qs/fahrrad/fahrradprobe_cloud.md:1`, `qs/motorrad/motorradprobe_cloud.md:1`, `qs/quad/quadprobe_cloud.md:1`
+- **Liste** → `docs/BAUANLEITUNG.md:81`, `docs/LordSurvival_Master_v19.txt:1750`, `docs/LordSurvival_Master_v19.txt:1812`, `docs/nachtraege/M2-29b_QS_CHECK.md:9`, `docs/nachtraege/M2-29b_QS_CHECK.md:18`, `docs/nachtraege/M2-29b_QS_CHECK.md:33` +18 weitere
 - **ListePStufen** → `game/src/World/ListePStufen.cs:8`
-- **LITE** → `docs/LIZENZEN.md:31`
-- **LIZENZEN** → `docs/BOARD.md:27`, `docs/LIZENZEN.md:1`, `docs/LIZENZEN_DEKO.md:1`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/LordSurvival_Master_v19.txt:375`, `docs/LordSurvival_Master_v19.txt:379` +24 weitere
+- **LITE** → `docs/LIZENZEN.md:33`
+- **Lizenz** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:63`
+- **LIZENZEN** → `docs/BOARD.md:27`, `docs/LIZENZEN.md:1`, `docs/LIZENZEN_DEKO.md:1`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/LordSurvival_Master_v19.txt:375`, `docs/LordSurvival_Master_v19.txt:379` +26 weitere
 - **LIZENZEN-** → `docs/wissen/qs-controller.md:18`, `docs/wissen/waffen-design.md:10`
 - **LIZENZEN_DEKO** → `docs/LIZENZEN_DEKO.md:1`
 - **Lizenzliste** → `docs/LIZENZEN.md:1`
-- **LoadResult** → `game/src/Save/SaveSystem.cs:411`
+- **LoadResult** → `game/src/Save/SaveSystem.cs:416`
+- **LocalBlockHp** → `game/src/Power/Defense.cs:57`
 - **Lod** → `game/src/Actors/ZombieVat.cs:17`
 - **LOD-** → `docs/GRAFIKOPTIONEN.md:76`, `docs/LEISTUNG.md:170`, `docs/wissen/moebel-qs-nachweise.md:14`, `docs/wissen/qs-controller.md:22`, `docs/wissen/vfx-gore-mh.md:24`, `docs/wissen/waffen-umwandlung.md:16`
 - **LOD0** → `docs/OPTIK_BUDGET.md:66`
@@ -1560,6 +1660,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **LOKALER** → `docs/wissen/technical-art-4.md:31`, `docs/wissen/technical-art-5.md:17`, `docs/wissen/technical-art-5.md:20`, `docs/wissen/technical-art-kurz.md:11`, `docs/wissen/waffen-design.md:19`
 - **Look** → `docs/ROADMAP.md:153`, `docs/ROADMAP.md:162`, `docs/ROADMAP.md:171`, `docs/ROADMAP.md:180`, `docs/ROADMAP.md:189`
 - **LootData** → `game/src/Actors/LootData.cs:19`
+- **Looten** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:1`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:9`
 - **LootGroup** → `game/src/Actors/LootData.cs:30`
 - **LootStageDef** → `game/src/Actors/Progression.cs:23`
 - **LootState** → `game/src/Actors/LootData.cs:11`
@@ -1569,7 +1670,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Lord-Kritik** → `docs/wissen/musterhaus.md:23`
 - **Lord-Regel** → `docs/STAND_11-12.md:5`, `docs/wissen/testwerkzeuge.md:28`
 - **Lord-Regeln** → `docs/wissen/MEMORY.md:4`, `docs/wissen/README.md:3`, `docs/wissen/asset-verteiler.md:11`, `docs/wissen/masstab-waechter.md:9`, `docs/wissen/qs-controller.md:10`
-- **Lord-Vorgaben** → `docs/wissen/lordsurvival-spielstand-040.md:9`
+- **Lord-Vorgaben** → `docs/wissen/lordsurvival-spielstand-040.md:9`, `qs/zombie-arten/QS_CHECK.md:8`
 - **Lord-Wuensche** → `docs/LordSurvival_Master_v19.txt:1690`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:1`
 - **Lord-Wünsche** → `docs/LordSurvival_Master_v19.txt:1690`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:1`
 - **Lords** → `docs/LEISTUNG.md:150`, `docs/LordSurvival_Master_v19.txt:1714`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/MESSANLEITUNG.md:35`, `docs/ROADMAP.md:71`, `docs/ROADMAP.md:376` +14 weitere
@@ -1585,9 +1686,11 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **lp20_bilder** → `docs/nachtraege/LP-20_CHUNKLISTE.md:1`
 - **ls-gen-3** → `docs/POI.md:49`, `docs/wissen/poi-design.md:25`, `docs/wissen/welt-w3-und-fernsicht.md:16`
 - **LS_AUS** → `qs/TA-endgrafik-wald/QS_CHECK.md:63`
-- **LS_TEST** → `qs/TA-endgrafik/QS_CHECK.md:24`
+- **LS_MESS_RAGDOLL** → `qs/ragdoll-messfall/QS_CHECK.md:13`
+- **LS_TEST** → `docs/nachtraege/STROM_QS_CHECK.md:11`, `docs/nachtraege/STROM_QS_CHECK.md:64`, `qs/TA-endgrafik/QS_CHECK.md:24`
 - **luftgekuehlt** → `qs/motorrad/QS_CHECK.md:32`
 - **luftgekühlt** → `qs/motorrad/QS_CHECK.md:32`
+- **Luke** → `docs/wissen/gebaeude-regeln-16-12.md:7`
 - **ländlich** → `docs/STAND_10-12.md:76`
 - **Läufen** → `qs/bewehrung-ruinen/QS_CHECK.md:25`
 - **Läufer** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:36`
@@ -1620,8 +1723,8 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **macht** → `docs/LordSurvival_Master_v19.txt:1761`
 - **Maerz** → `docs/ROADMAP.md:413`
 - **Magazin** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`, `docs/wissen/animation-a1-runde3.md:10`
-- **main** → `docs/STAND_10-12.md:51`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:5`, `docs/VFX.md:23`, `docs/VFX.md:24`, `docs/VFX.md:25` +22 weitere
-- **main-Merge** → `docs/nachtraege/M2-29b_QS_CHECK.md:46`
+- **main** → `docs/STAND_10-12.md:51`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:5`, `docs/STROM_FALLEN_GESCHUETZE.md:98`, `docs/VFX.md:23`, `docs/VFX.md:24` +25 weitere
+- **main-Merge** → `docs/nachtraege/M2-29b_QS_CHECK.md:46`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:64`
 - **MainMenu** → `game/src/UI/Menu/MainMenu.cs:14`
 - **MainUi** → `qs/kistenfenster/QS_CHECK.md:12`
 - **Makarov** → `qs/makarov_inventar/QS_CHECK.md:1`, `qs/makarov_inventar/QS_CHECK.md:14`
@@ -1637,16 +1740,20 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **MASK** → `docs/wissen/asset-elektro-deko.md:6`
 - **Masse** → `docs/BAUANLEITUNG.md:13`, `docs/nachtraege/M2-28-29_QS_CHECK.md:38`, `docs/nachtraege/M2-29b_QS_CHECK.md:9`, `docs/wissen/block-design.md:11`, `docs/wissen/stadtplanung.md:9`, `qs/LP-shader-ruckeln/QS_CHECK.md:12` +1 weitere
 - **Massen** → `docs/LordSurvival_Master_v19.txt:645`
+- **massgeblich** → `qs/ragdoll-messfall/QS_CHECK.md:17`
 - **Massnahme** → `qs/LP-shader-ruckeln/QS_CHECK.md:4`, `qs/makarov_inventar/QS_CHECK.md:4`
-- **MASSSTAB** → `docs/BAUANLEITUNG.md:13`, `docs/BAUANLEITUNG.md:98`, `docs/BAUANLEITUNG.md:79`, `docs/LordSurvival_Master_v19.txt:1753`, `docs/LordSurvival_Master_v19.txt:1698`, `docs/LordSurvival_Master_v19.txt:1736` +39 weitere
+- **MASSSTAB** → `docs/BAUANLEITUNG.md:13`, `docs/BAUANLEITUNG.md:98`, `docs/BAUANLEITUNG.md:79`, `docs/LordSurvival_Master_v19.txt:1753`, `docs/LordSurvival_Master_v19.txt:1698`, `docs/LordSurvival_Master_v19.txt:1736` +40 weitere
 - **MASSSTAB-PR** → `docs/wissen/qs-controller.md:21`
 - **Massstab-Waechter** → `docs/MASSSTAB.md:5`, `docs/wissen/animation-a1-runde3.md:9`, `docs/wissen/animation-arm7.md:11`, `docs/wissen/welt-w3-und-fernsicht.md:9`
 - **Massstabsfigur** → `docs/MASSSTAB.md:133`
 - **masstab** → `docs/wissen/masstab-waechter-archiv.md:1`, `docs/wissen/masstab-waechter.md:1`
 - **Masstabelle** → `docs/MASSSTAB.md:44`
-- **Master** → `docs/BAUANLEITUNG.md:13`, `docs/BLOCKFORMEN.md:1`, `docs/LIZENZEN.md:1`, `docs/LordSurvival_Master_v19.txt:1`, `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1601` +23 weitere
-- **Master-Abgleich** → `docs/nachtraege/REGISTER_QS_CHECK.md:7`, `qs/LP-shader-ruckeln/QS_CHECK.md:10`, `qs/TA-endgrafik/QS_CHECK.md:7`, `qs/TA-endgrafik-boden/QS_CHECK.md:5`, `qs/bewehrung-ruinen/QS_CHECK.md:27`, `qs/formmenue-vorwaermen/QS_CHECK.md:25` +5 weitere
+- **Master** → `docs/BAUANLEITUNG.md:13`, `docs/BLOCKFORMEN.md:1`, `docs/LIZENZEN.md:1`, `docs/LordSurvival_Master_v19.txt:1`, `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1601` +29 weitere
+- **Master-Abgleich** → `docs/nachtraege/REGISTER_QS_CHECK.md:7`, `docs/nachtraege/STROM_QS_CHECK.md:30`, `docs/qs/QS_CHECK_schwung_speicher.md:3`, `qs/LP-shader-ruckeln/QS_CHECK.md:10`, `qs/TA-endgrafik/QS_CHECK.md:7`, `qs/TA-endgrafik-boden/QS_CHECK.md:5` +11 weitere
+- **Master-Bezug** → `docs/STROM_FALLEN_GESCHUETZE.md:7`
 - **Master-Kapitel** → `docs/BLUTMOND.md:1`, `docs/qs/QS_CHECK_glb_format.md:2`
+- **Master-Nachtrag** → `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`
+- **Master-Text** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:32`
 - **Master-Treue** → `docs/LordSurvival_Master_v19.txt:1694`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:5`, `qs/makarov_inventar/QS_CHECK.md:13`
 - **Masterdokument** → `docs/SPIELREGELN.md:65`
 - **Mat** → `game/src/World/Structures.cs:10`
@@ -1656,8 +1763,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **MaterialVorschau** → `game/src/Render/MaterialVorschau.cs:17`
 - **Maustaste** → `docs/BLOCKFORMEN.md:36`
 - **Maße** → `docs/BAUANLEITUNG.md:13`, `docs/nachtraege/M2-28-29_QS_CHECK.md:38`, `docs/nachtraege/M2-29b_QS_CHECK.md:9`, `docs/wissen/stadtplanung.md:9`, `qs/LP-shader-ruckeln/QS_CHECK.md:12`, `qs/makarov_inventar/QS_CHECK.md:10`
+- **maßgeblich** → `qs/ragdoll-messfall/QS_CHECK.md:17`
 - **Maßnahme** → `qs/LP-shader-ruckeln/QS_CHECK.md:4`, `qs/makarov_inventar/QS_CHECK.md:4`
-- **Maßstab** → `docs/MASSSTAB.md:1`, `docs/MASSSTAB.md:132`, `docs/STAND_10-12.md:44`, `docs/STAND_10-12.md:107`, `docs/nachtraege/M2-28-29_QS_CHECK.md:190`, `docs/nachtraege/M2-29b_QS_CHECK.md:65` +12 weitere
+- **Maßstab** → `docs/MASSSTAB.md:1`, `docs/MASSSTAB.md:132`, `docs/STAND_10-12.md:44`, `docs/STAND_10-12.md:107`, `docs/nachtraege/M2-28-29_QS_CHECK.md:190`, `docs/nachtraege/M2-29b_QS_CHECK.md:65` +13 weitere
 - **Maßstab-Wächter** → `docs/MASSSTAB.md:5`, `docs/wissen/animation-a1-runde3.md:9`, `docs/wissen/animation-arm7.md:11`, `docs/wissen/welt-w3-und-fernsicht.md:9`
 - **Maßstabsfigur** → `docs/MASSSTAB.md:133`
 - **Maßtabelle** → `docs/MASSSTAB.md:44`
@@ -1667,6 +1775,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Megascans** → `docs/wissen/asset-elektro-deko.md:17`
 - **Megascans-Bildnamen** → `docs/wissen/asset-pipeline-fallen.md:10`
 - **mehr** → `docs/LEISTUNG.md:47`, `docs/LordSurvival_Master_v19.txt:1668`, `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/POI.md:13`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:1` +1 weitere
+- **Mehrkern** → `qs/ragdoll-messfall/QS_CHECK.md:31`
 - **Mehrspieler** → `docs/ROADMAP.md:439`
 - **Meilenstein** → `docs/STUDIO.md:40`, `docs/STUDIO.md:57`
 - **MEILENSTEINE** → `docs/LordSurvival_Master_v19.txt:1309`, `docs/LordSurvival_Master_v19.txt:1315`, `docs/MEILENSTEINE.md:1`, `docs/ROADMAP.md:71`, `docs/STAND_10-12.md:14`, `docs/wissen/roadmap.md:6`
@@ -1687,16 +1796,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **MeshBuilder** → `game/src/World/MeshBuilder.cs:11`
 - **MESSANLEITUNG** → `docs/LordSurvival_Master_v19.txt:1309`, `docs/MESSANLEITUNG.md:1`, `docs/STAND_10-12.md:13`
 - **messen** → `docs/STAND_10-12.md:29`, `qs/LP-shader-ruckeln/QS_CHECK.md:8`
-- **MessFahrt** → `game/src/Messstrecke.cs:476`
-- **Messlauf** → `docs/MESSANLEITUNG.md:25`, `docs/STAND_10-12.md:29`
+- **MessFahrt** → `game/src/Messstrecke.cs:602`
+- **Messfall** → `qs/ragdoll-messfall/QS_CHECK.md:13`
+- **Messlauf** → `docs/MESSANLEITUNG.md:25`, `docs/STAND_10-12.md:29`, `qs/ragdoll-messfall/QS_CHECK.md:13`
 - **Messplan** → `docs/LEISTUNG.md:1`
 - **Messregel** → `docs/LEISTUNG.md:111`
 - **Messregeln** → `docs/LEISTUNG.md:148`
 - **Messstrecke** → `docs/LEISTUNG.md:81`
-- **Messung** → `docs/MESSANLEITUNG.md:1`, `docs/MESSANLEITUNG.md:10`, `docs/MESSANLEITUNG.md:35`, `docs/OPTIK_BUDGET.md:85`, `docs/nachtraege/REGISTER_QS_CHECK.md:10`
+- **Messung** → `docs/MESSANLEITUNG.md:1`, `docs/MESSANLEITUNG.md:10`, `docs/MESSANLEITUNG.md:35`, `docs/OPTIK_BUDGET.md:85`, `docs/nachtraege/REGISTER_QS_CHECK.md:10`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:13` +4 weitere
 - **Messversuch** → `docs/wissen/engine-wahl.md:9`
 - **Messwerkzeug** → `docs/LEISTUNG.md:68`
-- **Messwerte** → `docs/nachtraege/M2-28-29_QS_CHECK.md:12`, `docs/nachtraege/M2-28-29_QS_CHECK.md:48`, `docs/nachtraege/M2-28-29_QS_CHECK.md:90`, `docs/nachtraege/M2-28-29_QS_CHECK.md:120`, `docs/nachtraege/M2-28-29_QS_CHECK.md:168`
+- **Messwerte** → `docs/nachtraege/M2-28-29_QS_CHECK.md:12`, `docs/nachtraege/M2-28-29_QS_CHECK.md:48`, `docs/nachtraege/M2-28-29_QS_CHECK.md:90`, `docs/nachtraege/M2-28-29_QS_CHECK.md:120`, `docs/nachtraege/M2-28-29_QS_CHECK.md:168`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:8` +1 weitere
 - **Messzeile** → `qs/LP-shader-ruckeln/QS_CHECK.md:1`
 - **metahuman** → `docs/wissen/charaktere-metahuman-aab.md:1`
 - **MetaHuman-Karten** → `docs/wissen/asset-pipeline-fallen.md:13`
@@ -1714,15 +1824,16 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Minuten** → `docs/MESSANLEITUNG.md:25`, `docs/MESSANLEITUNG.md:37`
 - **Mittag** → `qs/TA-endgrafik-wald/QS_CHECK.md:76`
 - **Mitte** → `docs/ROADMAP.md:413`
-- **mittel** → `docs/VORSCHAU.md:63`
+- **Mittel** → `docs/STROM_FALLEN_GESCHUETZE.md:73`, `docs/VORSCHAU.md:63`
 - **Mittel-RGB** → `docs/nachtraege/M2-28-29_QS_CHECK.md:12`, `docs/nachtraege/M2-28-29_QS_CHECK.md:48`, `docs/nachtraege/M2-28-29_QS_CHECK.md:90`, `docs/nachtraege/M2-28-29_QS_CHECK.md:120`, `docs/nachtraege/M2-28-29_QS_CHECK.md:168`
 - **mitten** → `docs/LordSurvival_Master_v19.txt:1761`
 - **mittig** → `docs/MOEBEL_RASTER.md:16`
 - **mittlere** → `docs/BLOCKFORMEN.md:36`
 - **mm0cfn** → `docs/wissen/waffen-design.md:14`
+- **Mode** → `game/src/Power/DoorPower.cs:12`
 - **Model** → `game/src/World/Containers.cs:298`
 - **Modell** → `qs/fahrrad/QS_CHECK.md:11`, `qs/fahrrad/QS_CHECK.md:61`, `qs/fahrrad/QS_CHECK.md:62`, `qs/motorrad/QS_CHECK.md:6`, `qs/quad/QS_CHECK.md:20`
-- **Modelle** → `docs/MASSSTAB.md:11`, `docs/nachtraege/M2-28-29_QS_CHECK.md:135`, `docs/nachtraege/M2-28-29_QS_CHECK.md:182`, `docs/wissen/MEMORY.md:13`, `docs/wissen/asset-downloads-runde5.md:7`, `docs/wissen/block-design-2.md:6` +2 weitere
+- **Modelle** → `docs/MASSSTAB.md:11`, `docs/STROM_FALLEN_GESCHUETZE.md:86`, `docs/nachtraege/M2-28-29_QS_CHECK.md:135`, `docs/nachtraege/M2-28-29_QS_CHECK.md:182`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:21`, `docs/wissen/MEMORY.md:13` +4 weitere
 - **Modells** → `docs/wissen/moebel-qs-nachweise.md:8`
 - **Mods** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `docs/wissen/lord-7days-mods-herkunft.md:1`, `docs/wissen/lord-7days-mods-herkunft.md:7`
 - **Modulare** → `docs/LordSurvival_Master_v19.txt:853`
@@ -1731,20 +1842,21 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Moebel-Namen** → `docs/wissen/poi-design.md:11`
 - **Moebel-Texturen** → `docs/nachtraege/LP-20_QS_CHECK.md:1`
 - **Moebel-VRAM** → `docs/wissen/technical-art-kurz.md:9`
-- **moebel_muster** → `docs/LIZENZEN.md:85`, `docs/MOEBEL_RASTER.md:68`, `docs/wissen/musterhaus.md:7`
+- **moebel_muster** → `docs/LIZENZEN.md:87`, `docs/MOEBEL_RASTER.md:68`, `docs/wissen/musterhaus.md:7`
 - **MOEBEL_RASTER** → `docs/MASSSTAB.md:85`
 - **Moebeltexturen** → `docs/nachtraege/LP-20_QS_CHECK.md:21`, `docs/nachtraege/LP-20_QS_CHECK.md:53`
 - **moeglich** → `docs/LordSurvival_Master_v19.txt:1773`
+- **mono** → `qs/gegner-flussfeld/QS_CHECK.md:37`, `qs/ragdoll-messfall/QS_CHECK.md:36`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:35`
 - **Morgen** → `qs/TA-endgrafik/QS_CHECK.md:20`
 - **morgens** → `docs/wissen/MEMORY.md:21`
 - **Motorblock** → `qs/motorrad/QS_CHECK.md:32`
 - **Motorrad** → `qs/fahrrad/QS_CHECK.md:47`, `qs/motorrad/QS_CHECK.md:1`, `qs/motorrad/QS_CHECK.md:54`, `qs/motorrad/QS_CHECK.md:12`, `qs/motorrad/motorradprobe_cloud.md:1`
 - **Motorradprobe** → `qs/motorrad/QS_CHECK.md:39`, `qs/motorrad/motorradprobe_cloud.md:1`
-- **MPFB** → `docs/BOARD.md:27`, `docs/LIZENZEN.md:8`, `docs/LIZENZEN.md:11`, `docs/LordSurvival_Master_v19.txt:375`, `docs/wissen/assets-grafik-sound.md:15`
+- **MPFB** → `docs/BOARD.md:27`, `docs/LIZENZEN.md:8`, `docs/LIZENZEN.md:11`, `docs/LIZENZEN.md:13`, `docs/LordSurvival_Master_v19.txt:375`, `docs/wissen/assets-grafik-sound.md:15`
 - **MPFB-** → `docs/LIZENZEN.md:9`, `docs/wissen/assets-grafik-sound.md:13`, `docs/wissen/assets-grafik-sound.md:18`
 - **MSAA** → `docs/GRAFIKOPTIONEN.md:96`, `docs/wissen/asset-pipeline-fallen.md:13`, `docs/wissen/qs-bilder-archiv-6-12.md:65`
 - **muell** → `docs/wissen/deko-muell-sets.md:1`
-- **Muell-Modelle** → `docs/LIZENZEN.md:58`
+- **Muell-Modelle** → `docs/LIZENZEN.md:60`
 - **Muellsack** → `qs/TA-lp20b/QS_CHECK.md:58`
 - **Muellsack-Aufdruck** → `qs/TA-lp20b/QS_CHECK.md:59`
 - **Muelltonne** → `qs/TA-lp20b/QS_CHECK.md:40`
@@ -1756,9 +1868,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Musterhaus** → `docs/BAUANLEITUNG.md:89`, `docs/STAND_10-12.md:56`, `docs/wissen/musterhaus-aussen.md:1`, `docs/wissen/musterhaus-innen.md:1`, `docs/wissen/musterhaus-innen.md:5`, `docs/wissen/musterhaus.md:1` +2 weitere
 - **Musterhaus-Abnahme** → `docs/wissen/poi-bauer2-gewerbe.md:13`
 - **Musterhaus-Fassade** → `docs/wissen/musterhaus-aussen.md:5`
-- **Musterhaus-Moebel** → `docs/LIZENZEN.md:85`
+- **Musterhaus-Moebel** → `docs/LIZENZEN.md:87`
 - **Musterhaus-Muster** → `docs/STAND_10-12.md:75`
-- **Musterhaus-Möbel** → `docs/LIZENZEN.md:85`
+- **Musterhaus-Möbel** → `docs/LIZENZEN.md:87`
 - **MusterhausAussen** → `game/src/World/Poi/MusterhausAussen.cs:20`
 - **MusterhausEinrichtung** → `game/src/World/Poi/MusterhausEinrichtung.cs:22`
 - **MusterhausTest** → `game/src/Tests/MusterhausTest.cs:13`
@@ -1770,7 +1882,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Möbel-VRAM** → `docs/wissen/technical-art-kurz.md:9`
 - **Möbeltexturen** → `docs/nachtraege/LP-20_QS_CHECK.md:21`, `docs/nachtraege/LP-20_QS_CHECK.md:53`
 - **möglich** → `docs/LordSurvival_Master_v19.txt:1773`
-- **Müll-Modelle** → `docs/LIZENZEN.md:58`
+- **Müll-Modelle** → `docs/LIZENZEN.md:60`
 - **Müllsack** → `qs/TA-lp20b/QS_CHECK.md:58`
 - **Müllsack-Aufdruck** → `qs/TA-lp20b/QS_CHECK.md:59`
 - **Mülltonne** → `qs/TA-lp20b/QS_CHECK.md:40`
@@ -1778,9 +1890,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **N-ORM** → `docs/nachtraege/LP-20_QS_CHECK.md:52`
 - **Nachbearbeitung** → `docs/GRAFIKOPTIONEN.md:93`, `docs/ROADMAP.md:180`
 - **nachbessern** → `docs/wissen/asset-downloads-runde5.md:17`
-- **Nachbesserung** → `qs/makarov_inventar/QS_CHECK.md:17`, `qs/weltrand-strahlung/QS_CHECK.md:16`
+- **Nachbesserung** → `qs/gegner-flussfeld/QS_CHECK.md:45`, `qs/makarov_inventar/QS_CHECK.md:17`, `qs/weltrand-strahlung/QS_CHECK.md:16`
 - **nacheinander** → `docs/ROADMAP.md:431`
-- **nachher** → `docs/STAND_10-12.md:44`, `docs/nachtraege/LP-20_QS_CHECK.md:19`, `qs/TA-endgrafik/QS_CHECK.md:40`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:45`, `qs/TA-endgrafik-wald/QS_CHECK.md:29`, `qs/TA-endgrafik-wald/QS_CHECK.md:76` +3 weitere
+- **nachher** → `docs/STAND_10-12.md:44`, `docs/nachtraege/LP-20_QS_CHECK.md:19`, `docs/nachtraege/STROM_QS_CHECK.md:19`, `docs/qs/QS_CHECK_schwung_speicher.md:11`, `qs/TA-endgrafik/QS_CHECK.md:40`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:45` +7 weitere
 - **Nachher-Bilder** → `qs/gelaende-puffer/QS_CHECK.md:60`
 - **Nachher-Bildern** → `docs/STAND_10-12.md:45`
 - **nachher_icon_v3** → `qs/makarov_inventar/QS_CHECK.md:24`
@@ -1791,11 +1903,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Nacht** → `docs/BLUTMOND.md:34`
 - **NACHTLAUF** → `docs/LEISTUNG.md:96`, `docs/STAND_10-12.md:30`, `docs/STAND_11-12.md:16`, `docs/STAND_11-12.md:21`, `docs/TESTWERKZEUGE.md:39`, `docs/TESTWERKZEUGE.md:41` +2 weitere
 - **NACHTRAeGE** → `docs/LordSurvival_Master_v19.txt:1575`, `docs/wissen/lordsurvival-spielstand-042.md:12`
-- **Nachtrag** → `docs/BAUANLEITUNG.md:29`, `docs/BAUANLEITUNG.md:98`, `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1601`, `docs/LordSurvival_Master_v19.txt:1615`, `docs/LordSurvival_Master_v19.txt:1630` +22 weitere
+- **Nachtrag** → `docs/BAUANLEITUNG.md:29`, `docs/BAUANLEITUNG.md:98`, `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1601`, `docs/LordSurvival_Master_v19.txt:1615`, `docs/LordSurvival_Master_v19.txt:1630` +31 weitere
 - **NACHTRÄGE** → `docs/LordSurvival_Master_v19.txt:1575`, `docs/wissen/lordsurvival-spielstand-042.md:12`
 - **nachweise** → `docs/wissen/moebel-qs-nachweise.md:1`
+- **nachziehen** → `docs/STROM_FALLEN_GESCHUETZE.md:89`
 - **Nachzug** → `qs/TA-endgrafik-wald/QS_CHECK.md:67`
-- **naechste** → `docs/POI.md:40`, `docs/POI.md:20`, `docs/STAND_10-12.md:64`, `docs/STAND_10-12.md:79`, `docs/STAND_11-12.md:20`, `docs/VFX.md:39` +3 weitere
+- **naechste** → `docs/POI.md:40`, `docs/POI.md:20`, `docs/STAND_10-12.md:64`, `docs/STAND_10-12.md:79`, `docs/STAND_11-12.md:20`, `docs/STROM_FALLEN_GESCHUETZE.md:97` +4 weitere
 - **naeher** → `docs/LordSurvival_Master_v19.txt:1744`
 - **Naehrwerte** → `docs/SPIELREGELN.md:36`
 - **Naesse** → `qs/fahrrad/QS_CHECK.md:13`
@@ -1807,12 +1920,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Nahrung** → `docs/LordSurvival_Master_v19.txt:415`, `docs/ROADMAP.md:347`
 - **Nahstufe** → `docs/OPTIK_BUDGET.md:66`
 - **name** → `docs/qs/QS_CHECK_glb_format.md:1`, `docs/wissen/vfx-gore-2.md:17`
+- **NATO-** → `docs/STROM_FALLEN_GESCHUETZE.md:65`
 - **Natur** → `docs/MASSSTAB.md:105`
 - **Nebel** → `docs/ROADMAP.md:162`, `docs/VORSCHAU.md:10`
+- **Nebenbei** → `docs/nachtraege/STROM_QS_CHECK.md:63`
 - **nehmen** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **NEIN** → `docs/wissen/animation-schwung.md:13`
 - **NetNode** → `game/src/World/Wayfinding.cs:31`
-- **Netz** → `qs/bewehrung-ruinen/QS_CHECK.md:24`
+- **Netz** → `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:7`, `qs/bewehrung-ruinen/QS_CHECK.md:24`
+- **Netzlogik** → `docs/STROM_FALLEN_GESCHUETZE.md:20`
 - **Neuaufbau** → `qs/kistenfenster/QS_CHECK.md:1`
 - **neuem** → `qs/fahrrad/QS_CHECK.md:61`
 - **neuen** → `docs/STAND_10-12.md:26`, `docs/wissen/MEMORY.md:13`
@@ -1823,9 +1939,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **NewGameWindow** → `game/src/UI/Menu/NewGameWindow.cs:12`
 - **nichts** → `docs/BLUTMOND.md:34`, `docs/STAND_10-12.md:42`, `docs/STAND_10-12.md:110`, `docs/wissen/MEMORY.md:19`, `docs/wissen/animation-schwung.md:14`, `docs/wissen/waffen-umwandlung-2.md:10`
 - **NICK** → `docs/wissen/animation-a1-runde3.md:17`, `docs/wissen/animation-a1-runde4.md:5`
+- **niedrig** → `qs/gegner-flussfeld/QS_CHECK.md:46`
+- **nirgends** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:18`
 - **NLA-** → `docs/wissen/animation.md:13`
 - **nochmal** → `docs/LordSurvival_Master_v19.txt:1744`
-- **noetig** → `docs/wissen/animation-schwung-2.md:7`
+- **NodeRec** → `game/src/Power/PowerGrid.cs:283`
+- **noetig** → `docs/nachtraege/STROM_QS_CHECK.md:50`, `docs/wissen/animation-schwung-2.md:7`
 - **Noise2** → `game/src/Core/Rng.cs:50`
 - **Normal** → `docs/wissen/asset-elektro-deko.md:15`
 - **Normal-Maps** → `docs/nachtraege/LP-20_QS_CHECK.md:12`
@@ -1837,13 +1956,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **NVIDIA** → `docs/LordSurvival_Master_v19.txt:727`
 - **NVIDIA-** → `docs/wissen/technical-art-3.md:8`
 - **NVIDIA-RTX-** → `docs/wissen/technical-art.md:16`
-- **nächste** → `docs/POI.md:40`, `docs/POI.md:20`, `docs/STAND_10-12.md:64`, `docs/STAND_10-12.md:79`, `docs/STAND_11-12.md:20`, `docs/VFX.md:39` +3 weitere
+- **nächste** → `docs/POI.md:40`, `docs/POI.md:20`, `docs/STAND_10-12.md:64`, `docs/STAND_10-12.md:79`, `docs/STAND_11-12.md:20`, `docs/STROM_FALLEN_GESCHUETZE.md:97` +4 weitere
 - **näher** → `docs/LordSurvival_Master_v19.txt:1744`
 - **Nährwerte** → `docs/SPIELREGELN.md:36`
 - **Nässe** → `qs/fahrrad/QS_CHECK.md:13`
-- **nötig** → `docs/wissen/animation-schwung-2.md:7`
+- **nötig** → `docs/nachtraege/STROM_QS_CHECK.md:50`, `docs/wissen/animation-schwung-2.md:7`
 - **oben** → `docs/wissen/moebel-qs-nachweise.md:6`
-- **Ober-QS** → `docs/BAUANLEITUNG.md:81`, `docs/LordSurvival_Master_v19.txt:1630`, `docs/LordSurvival_Master_v19.txt:1686`, `docs/LordSurvival_Master_v19.txt:1690`, `docs/LordSurvival_Master_v19.txt:1776`, `docs/LordSurvival_Master_v19.txt:1793` +34 weitere
+- **Ober-QS** → `docs/BAUANLEITUNG.md:81`, `docs/LordSurvival_Master_v19.txt:1630`, `docs/LordSurvival_Master_v19.txt:1686`, `docs/LordSurvival_Master_v19.txt:1690`, `docs/LordSurvival_Master_v19.txt:1776`, `docs/LordSurvival_Master_v19.txt:1793` +37 weitere
+- **Ober-QS-Auflage** → `docs/nachtraege/STROM_QS_CHECK.md:58`
 - **Ober-QS-Endfreigabe** → `docs/LordSurvival_Master_v19.txt:1783`, `docs/wissen/musterhaus.md:19`, `docs/wissen/poi-bauer1-laendlich.md:30`
 - **Ober-QS-endfreigegebene** → `docs/STAND_11-12.md:5`
 - **Ober-QS-Entscheid** → `docs/MOEBEL_RASTER.md:15`
@@ -1861,15 +1981,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Oeffnen** → `qs/formmenue-vorwaermen/QS_CHECK.md:21`, `qs/kistenfenster/QS_CHECK.md:36`
 - **Oeffnung** → `docs/LordSurvival_Master_v19.txt:1773`, `docs/MASSSTAB.md:69`
 - **Oeffnungen** → `docs/BAUANLEITUNG.md:103`, `docs/BAUANLEITUNG.md:15`, `docs/LordSurvival_Master_v19.txt:1697`, `docs/LordSurvival_Master_v19.txt:1814`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:8`
-- **OFFEN** → `docs/BOARD.md:99`, `docs/POI.md:40`, `docs/STAND_11-12.md:17`, `docs/UEBERGABE.md:24`, `docs/UEBERGABE.md:25`, `docs/nachtraege/M2-29b_QS_CHECK.md:56` +42 weitere
+- **OFFEN** → `docs/BOARD.md:99`, `docs/POI.md:40`, `docs/STAND_11-12.md:17`, `docs/UEBERGABE.md:24`, `docs/UEBERGABE.md:25`, `docs/nachtraege/M2-29b_QS_CHECK.md:56` +48 weitere
 - **Offene** → `docs/SPIELREGELN.md:65`, `docs/STAND_10-12.md:59`, `docs/STAND_11-12.md:8`
 - **OFFENEN** → `docs/wissen/technical-art-4.md:13`
 - **offener** → `docs/LEISTUNG.md:113`, `docs/wissen/asset-pipeline-fallen.md:19`, `qs/TA-endgrafik-wald/QS_CHECK.md:67`
 - **OGG-** → `docs/wissen/sound-design.md:17`
-- **ohne** → `docs/BLUTMOND.md:50`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1783`, `docs/LordSurvival_Master_v19.txt:1795`, `docs/MESSANLEITUNG.md:25`, `docs/SPIELREGELN.md:46` +17 weitere
+- **ohne** → `docs/BLUTMOND.md:50`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1783`, `docs/LordSurvival_Master_v19.txt:1795`, `docs/MESSANLEITUNG.md:25`, `docs/SPIELREGELN.md:46` +19 weitere
 - **OPAQUE** → `docs/wissen/animation-arm7.md:17`
 - **OpenGL** → `docs/nachtraege/M2-29b_QS_CHECK.md:48`
-- **Optik** → `docs/LIZENZEN.md:81`, `docs/LordSurvival_Master_v19.txt:1580`, `docs/OPTIK_BUDGET.md:1`, `docs/OPTIK_BUDGET.md:92`, `docs/STAND_10-12.md:44`, `docs/STUDIO.md:38` +2 weitere
+- **Optik** → `docs/LIZENZEN.md:83`, `docs/LordSurvival_Master_v19.txt:1580`, `docs/OPTIK_BUDGET.md:1`, `docs/OPTIK_BUDGET.md:92`, `docs/STAND_10-12.md:44`, `docs/STUDIO.md:38` +2 weitere
 - **Optik-Budgets** → `docs/OPTIK_BUDGET.md:1`
 - **Optik-Plan** → `docs/GRAFIKOPTIONEN.md:1`, `docs/wissen/technical-art.md:8`
 - **Optik-Richtlinie** → `docs/wissen/qs-bilder-archiv-9-12.md:10`
@@ -1905,8 +2025,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **PAUSIERT** → `docs/wissen/aufraeumer.md:14`, `docs/wissen/aufraeumer.md:15`, `docs/wissen/musterhaus.md:21`, `docs/wissen/musterhaus.md:23`, `docs/wissen/poi-bauer3-grossbauten.md:14`, `docs/wissen/stand-10-12.md:8` +1 weitere
 - **PC-Belege** → `docs/STAND_10-12.md:59`
 - **PC-Job** → `docs/STAND_10-12.md:62`
-- **PC-Lauf** → `docs/wissen/stand-10-12.md:5`, `qs/gelaende-puffer/QS_CHECK.md:58`, `qs/kistenfenster/QS_CHECK.md:36`, `qs/kistenfenster/QS_CHECK.md:58`
+- **PC-Lauf** → `docs/wissen/stand-10-12.md:5`, `qs/gelaende-puffer/QS_CHECK.md:58`, `qs/kistenfenster/QS_CHECK.md:36`, `qs/kistenfenster/QS_CHECK.md:58`, `qs/ragdoll-messfall/QS_CHECK.md:29`
 - **PC-Messung** → `docs/LEISTUNG.md:113`, `docs/OPTIK_BUDGET.md:43`, `docs/OPTIK_BUDGET.md:52`, `docs/wissen/technical-art-2.md:12`
+- **PC-Release-Lauf** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:46`
 - **PC-Stand** → `docs/STAND_10-12.md:67`
 - **PC-Tests** → `docs/wissen/technical-art-2.md:5`
 - **PCG-** → `qs/TA-endgrafik-wald/QS_CHECK.md:83`
@@ -1928,15 +2049,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Pflichtpunkt** → `docs/nachtraege/M2-28-29_QS_CHECK.md:125`, `docs/wissen/qs-bilder-archiv-6-12.md:37`
 - **Pflichtregeln** → `docs/wissen/poi-bauer3-grossbauten.md:10`
 - **Phasen** → `docs/TESTWERKZEUGE.md:44`
-- **PHYS-** → `docs/BOARD.md:28`, `docs/BOARD.md:91`, `docs/BOARD.md:126`, `docs/BOARD.md:127`, `docs/BOARD.md:128`, `docs/LEISTUNG.md:58` +13 weitere
+- **PHYS-** → `docs/BOARD.md:28`, `docs/BOARD.md:91`, `docs/BOARD.md:126`, `docs/BOARD.md:127`, `docs/BOARD.md:128`, `docs/LEISTUNG.md:58` +14 weitere
+- **Physics** → `qs/ragdoll-messfall/QS_CHECK.md:11`
 - **physik** → `docs/wissen/physik-erweiterungen.md:1`
-- **Physik-Erweiterungen** → `docs/LIZENZEN.md:44`, `docs/wissen/physik-erweiterungen.md:5`
+- **Physik-Erweiterungen** → `docs/LIZENZEN.md:46`, `docs/wissen/physik-erweiterungen.md:5`
 - **Piece** → `game/src/World/Structures.cs:15`
 - **PieceKind** → `game/src/World/Structures.cs:12`
 - **PIL-** → `docs/wissen/asset-pipeline-fallen.md:23`, `docs/wissen/qs-bilder-archiv-6-12.md:6`
 - **pipeline** → `docs/wissen/asset-pipeline-fallen.md:1`, `docs/wissen/vfx-gore-mh.md:8`
 - **Pips** → `game/src/UI/Character/SkillsWindow.cs:211`
 - **Pistolen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
+- **PKind** → `game/src/Power/PowerGrid.cs:8`
 - **Plaetze** → `qs/kistenfenster/QS_CHECK.md:43`
 - **PLAN** → `docs/LordSurvival_Master_v19.txt:1789`, `docs/wissen/animation.md:13`, `docs/wissen/block-design.md:8`, `docs/wissen/game-design.md:8`, `docs/wissen/gegner-ki.md:15`, `docs/wissen/lord-7days-mods-herkunft.md:9` +4 weitere
 - **Plan-Doc** → `docs/wissen/animation.md:6`, `docs/wissen/technical-art.md:8`, `docs/wissen/vfx-gore.md:6`, `docs/wissen/waffen-design-archiv.md:5`, `docs/wissen/welt-generator.md:8`
@@ -1950,19 +2073,21 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Platzhaltertueren** → `docs/STAND_11-12.md:17`
 - **Platzhaltertüren** → `docs/STAND_11-12.md:17`
 - **platzieren** → `docs/LordSurvival_Master_v19.txt:1773`
-- **player** → `docs/VFX.md:23`, `docs/wissen/animation-a3.md:10`, `qs/weltrand-strahlung/QS_CHECK.md:8`, `game/src/Actors/Player.cs:13`
-- **PlayerSense** → `game/src/Actors/ZombieSim.cs:184`
+- **player** → `docs/VFX.md:23`, `docs/wissen/animation-a3.md:10`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:17`, `qs/weltrand-strahlung/QS_CHECK.md:8`, `game/src/Actors/Player.cs:13`
+- **PlayerSense** → `game/src/Actors/ZombieSim.cs:225`
 - **PlayerWeaponMotion** → `game/src/Weapons/WeaponRig.cs:1528`
 - **PlayerXp** → `game/src/Actors/Progression.cs:82`
 - **Pluendern** → `docs/ROADMAP.md:77`
 - **Plätze** → `qs/kistenfenster/QS_CHECK.md:43`
 - **Plündern** → `docs/ROADMAP.md:77`
 - **PNG-** → `docs/nachtraege/LP-20_QS_CHECK.md:57`, `docs/wissen/lordsurvival-spielstand-042.md:37`, `docs/wissen/musterhaus.md:20`, `docs/wissen/qs-code.md:13`, `docs/wissen/qs-controller.md:24`, `docs/wissen/qs-controller.md:26` +3 weitere
-- **POI-** → `docs/BLOCKWELT.md:3`, `docs/BOARD.md:76`, `docs/BOARD.md:80`, `docs/BOARD.md:103`, `docs/LEISTUNG.md:156`, `docs/LordSurvival_Master_v19.txt:27` +137 weitere
+- **POI-** → `docs/BLOCKWELT.md:3`, `docs/BOARD.md:76`, `docs/BOARD.md:80`, `docs/BOARD.md:103`, `docs/LEISTUNG.md:156`, `docs/LordSurvival_Master_v19.txt:27` +148 weitere
 - **POI-Arten** → `docs/LordSurvival_Master_v19.txt:177`
 - **POI-Bauer** → `docs/LEISTUNG.md:156`, `docs/STAND_10-12.md:75`, `docs/wissen/welt-w3-und-fernsicht.md:16`, `docs/wissen/welt-w3-und-fernsicht.md:17`, `docs/wissen/welt-w3-und-fernsicht.md:23`, `docs/wissen/welt-w3-und-fernsicht.md:24`
 - **POI-Bauer-Threads** → `docs/wissen/stadtplanung.md:8`
 - **POI-Designer** → `docs/LordSurvival_Master_v19.txt:1806`, `docs/wissen/poi-bauer2-gewerbe.md:15`, `docs/wissen/poi-bauer2-gewerbe.md:16`, `docs/wissen/poi-bauer3-grossbauten.md:13`
+- **POI-Tueren** → `docs/STROM_FALLEN_GESCHUETZE.md:37`
+- **POI-Türen** → `docs/STROM_FALLEN_GESCHUETZE.md:37`
 - **PoiBlocks** → `docs/POI.md:8`, `game/src/World/Poi/Arten.cs:11`, `game/src/World/PoiBlocks.cs:16`
 - **PoiFurniture** → `game/src/World/PoiFurniture.cs:12`
 - **PoiGlb** → `game/src/World/Poi/PoiGlb.cs:16`
@@ -1974,11 +2099,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Poly** → `docs/wissen/technical-art-5.md:35`
 - **Pond** → `game/src/World/Water.cs:12`
 - **PondKind** → `game/src/World/Water.cs:9`
+- **Pool** → `qs/gegner-flussfeld/QS_CHECK.md:22`
+- **PoolPolicy** → `game/src/Physics/BodyPool.cs:7`
 - **Population** → `game/src/Actors/Population.cs:14`
 - **Posen** → `docs/wissen/asset-pipeline-fallen.md:17`
 - **POSITION-** → `qs/TA-lp20b/QS_CHECK.md:47`
 - **Post** → `docs/VORSCHAU.md:10`
 - **Posten** → `qs/kistenfenster/QS_CHECK.md:41`
+- **Power** → `docs/nachtraege/STROM_QS_CHECK.md:60`
+- **PowerData** → `game/src/Power/PowerData.cs:14`
+- **PowerGrid** → `game/src/Power/PowerGrid.cs:19`
+- **PowerWorld** → `docs/STROM_FALLEN_GESCHUETZE.md:69`, `game/src/Power/PowerWorld.cs:9`
 - **PR-Stau** → `docs/ROADMAP.md:142`
 - **Prioritaet** → `docs/LordSurvival_Master_v19.txt:671`, `docs/ROADMAP.md:151`, `docs/ROADMAP.md:290`, `docs/ROADMAP.md:345`
 - **Prioritaeten** → `docs/ROADMAP.md:71`, `docs/STUDIO.md:48`, `docs/wissen/roadmap.md:10`, `docs/wissen/roadmap.md:11`
@@ -1987,12 +2118,13 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Prioritäten** → `docs/ROADMAP.md:71`, `docs/STUDIO.md:48`, `docs/wissen/roadmap.md:10`, `docs/wissen/roadmap.md:11`
 - **Prioritätsreihenfolge** → `docs/STAND_10-12.md:64`
 - **Prison** → `docs/wissen/welt-w3-und-fernsicht.md:24`
-- **PRIVAT** → `docs/LIZENZEN.md:36`, `docs/LIZENZEN.md:37`, `docs/wissen/animation-7dtd.md:5`
+- **PRIVAT** → `docs/LIZENZEN.md:38`, `docs/LIZENZEN.md:39`, `docs/wissen/animation-7dtd.md:5`
 - **Privatprojekt** → `docs/STAND_10-12.md:110`
 - **Probe** → `docs/LIZENZEN_DEKO.md:1`, `docs/LordSurvival_Master_v19.txt:1663`, `docs/LordSurvival_Master_v19.txt:1684`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:17`, `docs/wissen/deko-muell-sets.md:13`
 - **Progression** → `game/src/Actors/Progression.cs:15`
 - **project-thread-06j43o** → `docs/STAND_10-12.md:78`
 - **project-thread-0scr4k** → `docs/STAND_10-12.md:76`
+- **project-thread-febiyd** → `docs/qs/QS_CHECK_schwung_speicher.md:1`
 - **project-thread-kpm3wt** → `docs/STAND_10-12.md:77`
 - **project-thread-om6r0o** → `docs/wissen/musterhaus-aussen.md:7`
 - **projekt** → `docs/wissen/lordsurvival-projekt.md:1`
@@ -2004,7 +2136,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **PROPERTY** → `docs/wissen/asset-elektro-deko.md:15`
 - **PropKind** → `game/src/World/RoadProps.cs:10`
 - **Pruefablauf** → `docs/MASSSTAB.md:130`
-- **pruefen** → `docs/UEBERGABE.md:24`, `docs/wissen/physik-erweiterungen.md:5`
+- **pruefen** → `docs/STROM_FALLEN_GESCHUETZE.md:89`, `docs/UEBERGABE.md:24`, `docs/wissen/physik-erweiterungen.md:5`, `qs/grundmechanik-regler/QS_CHECK.md:19`
 - **Pruefhilfen** → `docs/wissen/waffen-design.md:11`
 - **Pruefliste** → `docs/SPIELREGELN.md:112`, `docs/wissen/moebel-qs-nachweise.md:19`
 - **PRUeFPFLICHT** → `docs/wissen/qs-controller.md:14`
@@ -2012,9 +2144,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Pruefregel** → `docs/STAND_10-12.md:46`, `docs/wissen/qs-code.md:13`
 - **Pruefrhythmus** → `docs/wissen/qs-controller.md:12`
 - **Pruefung** → `docs/LordSurvival_Master_v19.txt:1804`, `docs/LordSurvival_Master_v19.txt:1812`, `docs/LordSurvival_Master_v19.txt:1820`, `docs/LordSurvival_Master_v19.txt:1839`, `docs/ROADMAP.md:413`
-- **Pruefungen** → `qs/TA-endgrafik/QS_CHECK.md:24`, `qs/TA-lp20b/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:27`, `qs/motorrad/QS_CHECK.md:36`
+- **Pruefungen** → `qs/TA-endgrafik/QS_CHECK.md:24`, `qs/TA-lp20b/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:27`, `qs/motorrad/QS_CHECK.md:36`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:35`
 - **Prüfablauf** → `docs/MASSSTAB.md:130`
-- **prüfen** → `docs/UEBERGABE.md:24`, `docs/wissen/physik-erweiterungen.md:5`
+- **prüfen** → `docs/STROM_FALLEN_GESCHUETZE.md:89`, `docs/UEBERGABE.md:24`, `docs/wissen/physik-erweiterungen.md:5`, `qs/grundmechanik-regler/QS_CHECK.md:19`
 - **Prüfhilfen** → `docs/wissen/waffen-design.md:11`
 - **Prüfliste** → `docs/SPIELREGELN.md:112`, `docs/wissen/moebel-qs-nachweise.md:19`
 - **PRÜFPFLICHT** → `docs/wissen/qs-controller.md:14`
@@ -2022,7 +2154,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Prüfregel** → `docs/STAND_10-12.md:46`, `docs/wissen/qs-code.md:13`
 - **Prüfrhythmus** → `docs/wissen/qs-controller.md:12`
 - **Prüfung** → `docs/LordSurvival_Master_v19.txt:1804`, `docs/LordSurvival_Master_v19.txt:1812`, `docs/LordSurvival_Master_v19.txt:1820`, `docs/LordSurvival_Master_v19.txt:1839`, `docs/ROADMAP.md:413`
-- **Prüfungen** → `qs/TA-endgrafik/QS_CHECK.md:24`, `qs/TA-lp20b/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:27`, `qs/motorrad/QS_CHECK.md:36`
+- **Prüfungen** → `qs/TA-endgrafik/QS_CHECK.md:24`, `qs/TA-lp20b/QS_CHECK.md:30`, `qs/fahrrad/QS_CHECK.md:27`, `qs/motorrad/QS_CHECK.md:36`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:35`
 - **PSNR** → `docs/wissen/qs-code.md:13`
 - **PSX-** → `docs/wissen/asset-verteiler.md:11`
 - **Punch** → `docs/wissen/charaktere-metahuman-aab.md:8`
@@ -2045,7 +2177,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **QS-Runden** → `docs/ROADMAP.md:429`
 - **QS-Weg** → `docs/wissen/welt-generator.md:32`
 - **qs3c** → `docs/wissen/moebel-qs-nachweise.md:18`
-- **QS_CHECK** → `docs/BAUANLEITUNG.md:57`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:24`, `docs/nachtraege/M2-28-29_QS_CHECK.md:60`, `docs/nachtraege/M2-28-29_QS_CHECK.md:78`, `docs/nachtraege/M2-28-29_QS_CHECK.md:105` +22 weitere
+- **QS_CHECK** → `docs/BAUANLEITUNG.md:57`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:24`, `docs/nachtraege/M2-28-29_QS_CHECK.md:60`, `docs/nachtraege/M2-28-29_QS_CHECK.md:78`, `docs/nachtraege/M2-28-29_QS_CHECK.md:105` +30 weitere
 - **QS_CHECK-Erzeuger** → `docs/wissen/moebel-qs-nachweise.md:18`
 - **QS_PRUEFLISTEN** → `docs/wissen/qs-bilder.md:11`
 - **Quad** → `qs/quad/QS_CHECK.md:1`, `qs/quad/quadprobe_cloud.md:1`
@@ -2055,9 +2187,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Quaternius** → `docs/wissen/animation-a3.md:7`
 - **Quelle** → `docs/LordSurvival_Master_v19.txt:1798`, `docs/SPIELREGELN.md:36`, `docs/wissen/animation-7dtd.md:5`, `docs/wissen/roadmap.md:8`, `docs/wissen/waffen-umwandlung.md:6`, `docs/wissen/welt-wetter-atmo.md:7`
 - **Quellen** → `docs/wissen/animation-schwung.md:7`
+- **Quellenpruefung** → `qs/ragdoll-messfall/QS_CHECK.md:40`
+- **Quellenprüfung** → `qs/ragdoll-messfall/QS_CHECK.md:40`
+- **Quelltext** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:13`
 - **quer** → `docs/ROADMAP.md:403`
 - **QuestBoard** → `game/src/World/Quests.cs:43`
-- **QuestCtx** → `game/src/MainUi.cs:493`
+- **QuestCtx** → `game/src/MainUi.cs:501`
 - **QuestDef** → `game/src/World/Quests.cs:15`
 - **QuestFacts** → `game/src/World/Quests.cs:562`
 - **QuestGen** → `game/src/World/Quests.cs:51`
@@ -2070,6 +2205,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **R-E1** → `docs/SPIELREGELN.md:123`
 - **R-L2** → `docs/SPIELREGELN.md:149`
 - **R-L5** → `docs/SPIELREGELN.md:149`
+- **R-P13** → `docs/nachtraege/STROM_QS_CHECK.md:61`
 - **R-X1** → `docs/SPIELREGELN.md:127`
 - **R-X3** → `docs/SPIELREGELN.md:127`
 - **R11-Fix** → `docs/wissen/vfx-gore-3.md:5`
@@ -2084,7 +2220,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **RadiationStep** → `qs/weltrand-strahlung/QS_CHECK.md:10`
 - **RadLevel** → `qs/weltrand-strahlung/QS_CHECK.md:9`
 - **Raeume** → `docs/LordSurvival_Master_v19.txt:1806`
-- **Ragdoll** → `docs/LordSurvival_Master_v19.txt:733`, `docs/ROADMAP.md:301`, `docs/ROADMAP.md:310`
+- **Ragdoll** → `docs/LordSurvival_Master_v19.txt:733`, `docs/ROADMAP.md:301`, `docs/ROADMAP.md:310`, `qs/ragdoll-messfall/QS_CHECK.md:13`
+- **Ragdoll-Messfall** → `qs/ragdoll-messfall/QS_CHECK.md:1`
+- **Ragdoll-Puppen** → `qs/gegner-flussfeld/QS_CHECK.md:20`
+- **RagdollPool** → `qs/ragdoll-messfall/QS_CHECK.md:11`, `game/src/Physics/RagdollPool.cs:79`
+- **RagdollRequest** → `game/src/Physics/RagdollPool.cs:70`
+- **RagdollStandard** → `game/src/Physics/RagdollPool.cs:13`
 - **rand** → `docs/wissen/welt-rand-roadkind.md:1`
 - **Randwand** → `docs/LordSurvival_Master_v19.txt:1790`
 - **RangeDef** → `game/src/World/Landscape.cs:67`
@@ -2096,7 +2237,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Raststätte** → `docs/ROADMAP.md:227`
 - **Rauch** → `docs/wissen/physik-erweiterungen.md:10`
 - **rauchfang** → `docs/wissen/block-design-2.md:5`
-- **Rauchtest** → `docs/STAND_10-12.md:28`, `docs/nachtraege/M2-29b_QS_CHECK.md:45`, `docs/nachtraege/M2-29b_QS_CHECK.md:48`, `docs/wissen/block-design.md:12`, `qs/bewehrung-ruinen/QS_CHECK.md:17`, `qs/kistenfenster/QS_CHECK.md:22` +2 weitere
+- **Rauchtest** → `docs/STAND_10-12.md:28`, `docs/nachtraege/M2-29b_QS_CHECK.md:45`, `docs/nachtraege/M2-29b_QS_CHECK.md:48`, `docs/nachtraege/STROM_QS_CHECK.md:50`, `docs/wissen/block-design.md:12`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:14` +12 weitere
 - **Rauchtest-Zeile** → `qs/kistenfenster/QS_CHECK.md:59`
 - **Raum** → `docs/LordSurvival_Master_v19.txt:1761`, `docs/wissen/musterhaus.md:18`
 - **RaumSpiegelung** → `game/src/Render/RaumSpiegelung.cs:17`
@@ -2111,12 +2252,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **README** → `docs/wissen/README.md:1`
 - **Ready** → `docs/VFX.md:31`
 - **Reaktion** → `docs/wissen/gegner-ki.md:10`
+- **Reaktionen** → `qs/ragdoll-messfall/QS_CHECK.md:7`
 - **Realistische** → `docs/LordSurvival_Master_v19.txt:291`, `docs/LordSurvival_Master_v19.txt:793`
 - **Realmasse** → `docs/MOEBEL_RASTER.md:17`
 - **Realmaße** → `docs/MOEBEL_RASTER.md:17`
 - **Rebar** → `qs/bewehrung-ruinen/QS_CHECK.md:8`
+- **Rec** → `game/src/Power/Defense.cs:268`, `game/src/Power/Defense.cs:455`
 - **Recipe** → `game/src/Actors/Crafting.cs:11`
 - **Reduktion** → `docs/wissen/asset-elektro-deko.md:16`
+- **Ref** → `game/src/Actors/ZombieSpecies.cs:58`
 - **Referenz** → `docs/LordSurvival_Master_v19.txt:1580`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1587`, `docs/MESSANLEITUNG.md:6`, `docs/OPTIK_BUDGET.md:92` +3 weitere
 - **Referenz-PC** → `docs/LEISTUNG.md:14`, `docs/LEISTUNG.md:10`, `docs/MESSANLEITUNG.md:1`, `docs/OPTIK_BUDGET.md:7`, `docs/OPTIK_BUDGET.md:85`
 - **Referenzbildern** → `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1597`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28`
@@ -2127,6 +2271,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **regal_3** → `docs/MOEBEL_RASTER.md:90`
 - **Regeldetails** → `docs/wissen/qs-bilder-archiv-9-12.md:7`
 - **Regelfall** → `docs/BAUANLEITUNG.md:99`
+- **Regelkern** → `docs/nachtraege/STROM_QS_CHECK.md:6`
 - **regelt** → `docs/BLUTMOND.md:5`
 - **Regen** → `docs/wissen/physik-erweiterungen.md:10`
 - **Regenlaeufer** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:1`
@@ -2144,13 +2289,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Reihenfolge** → `docs/BLOCKWELT.md:43`, `docs/ROADMAP.md:421`
 - **Reihenmoebel** → `docs/MOEBEL_RASTER.md:13`
 - **Reihenmöbel** → `docs/MOEBEL_RASTER.md:13`
+- **relativ** → `qs/zombie-arten/QS_CHECK.md:12`
 - **Release** → `docs/STAND_10-12.md:30`, `docs/wissen/leistungspruefer-archiv.md:16`
 - **Release-Beleg** → `qs/TA-endgrafik-boden/QS_CHECK.md:11`
 - **Release-Build** → `docs/STAND_10-12.md:29`
 - **Render** → `docs/wissen/lordsurvival-spielstand-042.md:8`, `docs/wissen/musterhaus-innen.md:9`, `docs/wissen/poi-bauer1-laendlich.md:31`, `docs/wissen/poi-bauer2-gewerbe.md:10`, `docs/wissen/poi-bauer3-grossbauten.md:9`
 - **rendern** → `docs/wissen/ui-design.md:12`
 - **RenderStatsProbe** → `game/src/Render/RenderStatsProbe.cs:18`
-- **Repo** → `docs/LIZENZEN.md:44`, `docs/nachtraege/LP-20_QS_CHECK.md:29`
+- **Repo** → `docs/LIZENZEN.md:46`, `docs/nachtraege/LP-20_QS_CHECK.md:29`
 - **Repo-Arbeitsstand** → `docs/nachtraege/LP-20_CHUNKLISTE.md:1`
 - **reproduzierbar** → `docs/BLOCKWELT.md:29`
 - **RespawnOption** → `game/src/UI/Death/DeathScreen.cs:20`
@@ -2178,7 +2324,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Road** → `game/src/World/WorldGen.cs:176`
 - **RoadClass** → `game/src/World/WorldGen.cs:174`
 - **roadkind** → `docs/wissen/welt-rand-roadkind.md:1`
-- **Roadmap** → `docs/LordSurvival_Master_v19.txt:1822`, `docs/ROADMAP.md:1`, `docs/STAND_10-12.md:10`, `docs/STAND_10-12.md:84`, `docs/wissen/lordsurvival-spielstand-042.md:46`, `docs/wissen/qs-controller.md:27` +4 weitere
+- **Roadmap** → `docs/LordSurvival_Master_v19.txt:1822`, `docs/ROADMAP.md:1`, `docs/STAND_10-12.md:10`, `docs/STAND_10-12.md:84`, `docs/wissen/lordsurvival-spielstand-042.md:46`, `docs/wissen/qs-controller.md:27` +5 weitere
 - **RoadProp** → `game/src/World/RoadProps.cs:12`
 - **RoadPropFactory** → `game/src/World/RoadPropFactory.cs:8`
 - **RoadSection** → `game/src/World/RoadWear.cs:13`
@@ -2192,6 +2338,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **RoofKind** → `game/src/Audio/WeatherAudio.cs:8`
 - **RoomKind** → `game/src/Audio/AtmoAudio.cs:8`, `game/src/World/WorldGen.cs:131`
 - **ROT-** → `qs/makarov_inventar/QS_CHECK.md:8`
+- **Rote** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:15`
 - **ROTX** → `docs/wissen/asset-elektro-deko.md:13`
 - **Rucksack** → `qs/kistenfenster/QS_CHECK.md:41`
 - **Rucksackfenster** → `qs/kistenfenster/QS_CHECK.md:1`
@@ -2205,7 +2352,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **RUHT** → `docs/wissen/leistungspruefer.md:10`
 - **Ruinenformen** → `qs/bewehrung-ruinen/QS_CHECK.md:1`
 - **RunAll** → `docs/VFX.md:29`
-- **Runde** → `docs/LIZENZEN.md:85`, `docs/POI.md:19`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:24`, `docs/nachtraege/M2-28-29_QS_CHECK.md:60`, `docs/nachtraege/M2-28-29_QS_CHECK.md:78` +26 weitere
+- **Runde** → `docs/LIZENZEN.md:87`, `docs/POI.md:19`, `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-28-29_QS_CHECK.md:24`, `docs/nachtraege/M2-28-29_QS_CHECK.md:60`, `docs/nachtraege/M2-28-29_QS_CHECK.md:78` +26 weitere
 - **runde3** → `docs/wissen/animation-a1-runde3.md:1`
 - **runde4** → `docs/wissen/animation-a1-runde4.md:1`
 - **runde5** → `docs/wissen/asset-downloads-runde5.md:1`
@@ -2225,9 +2372,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Satt** → `docs/SPIELREGELN.md:63`
 - **sauberen** → `qs/TA-lp20b/QS_CHECK.md:20`
 - **sauberer** → `docs/STAND_10-12.md:67`, `qs/TA-lp20b/QS_CHECK.md:31`
-- **SaveData** → `game/src/Save/SaveSystem.cs:44`
-- **SaveInfo** → `game/src/UI/Menu/MenuHost.cs:17`
-- **SaveSystem** → `game/src/Save/SaveSystem.cs:126`
+- **SaveData** → `game/src/Save/SaveSystem.cs:46`
+- **SaveInfo** → `game/src/UI/Menu/MenuHost.cs:16`
+- **SaveSystem** → `game/src/Save/SaveSystem.cs:131`
 - **Scan-Birken** → `qs/TA-endgrafik-wald/QS_CHECK.md:1`
 - **ScanDef** → `game/src/World/Art.cs:274`
 - **Scans** → `docs/LordSurvival_Master_v19.txt:1798`, `docs/wissen/asset-pipeline-fallen.md:19`
@@ -2236,14 +2383,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Schaden** → `docs/LordSurvival_Master_v19.txt:1702`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:13`
 - **Schadensmodell** → `docs/LordSurvival_Master_v19.txt:1057`
 - **Schaetzung** → `qs/TA-endgrafik/QS_CHECK.md:30`, `qs/TA-endgrafik-boden/QS_CHECK.md:21`
-- **Schalter** → `docs/VORSCHAU.md:32`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:14`
+- **Schalter** → `docs/VORSCHAU.md:32`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:14`, `qs/ragdoll-messfall/QS_CHECK.md:14`, `qs/zombie-arten/QS_CHECK.md:11`
 - **Schatten** → `docs/GRAFIKOPTIONEN.md:13`, `docs/LordSurvival_Master_v19.txt:313`
 - **Schattenseite** → `docs/nachtraege/M2-28-29_QS_CHECK.md:94`, `docs/nachtraege/M2-28-29_QS_CHECK.md:123`, `docs/nachtraege/M2-28-29_QS_CHECK.md:172`
+- **Schatzkarte** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:1`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:8`
+- **Schaufenster** → `docs/wissen/gebaeude-regeln-16-12.md:7`
 - **Scheite** → `docs/nachtraege/M2-28-29_QS_CHECK.md:1`, `docs/nachtraege/M2-29b_QS_CHECK.md:27`, `docs/nachtraege/M2-29b_QS_CHECK.md:73`
 - **Scheune** → `docs/ROADMAP.md:218`, `game/src/World/Poi/Scheune.cs:17`
 - **Schlag** → `docs/wissen/MEMORY.md:19`
 - **Schlagloch** → `docs/wissen/technical-art-5.md:39`
-- **Schlamm** → `docs/LordSurvival_Master_v19.txt:823`
+- **Schlamm** → `docs/LordSurvival_Master_v19.txt:823`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
+- **Schleifen** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:38`
 - **Schlitten** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
 - **Schmutz** → `qs/fahrrad/QS_CHECK.md:13`
 - **Schnee** → `docs/wissen/physik-erweiterungen.md:10`
@@ -2256,7 +2406,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Schrift** → `docs/qs/QS_CHECK_glb_format.md:6`, `docs/wissen/asset-elektro-deko.md:7`, `docs/wissen/asset-elektro-deko.md:15`, `qs/LP-shader-ruckeln/QS_CHECK.md:12`, `qs/TA-endgrafik-wald/QS_CHECK.md:55`, `qs/TA-lp20b/QS_CHECK.md:58` +4 weitere
 - **Schrift-Pruefbilder** → `docs/wissen/ui-design.md:12`
 - **Schrift-Prüfbilder** → `docs/wissen/ui-design.md:12`
-- **Schritt** → `docs/POI.md:1`, `docs/SPIELREGELN.md:57`
+- **Schritt** → `docs/POI.md:1`, `docs/SPIELREGELN.md:57`, `docs/STROM_FALLEN_GESCHUETZE.md:97`, `docs/nachtraege/STROM_QS_CHECK.md:6`
 - **Schritte** → `docs/ROADMAP.md:405`, `docs/STAND_10-12.md:64`, `docs/STAND_11-12.md:20`, `docs/wissen/sound-design.md:16`, `qs/motorrad/QS_CHECK.md:30`
 - **Schritten** → `docs/BLOCKWELT.md:12`
 - **Schränke** → `docs/LordSurvival_Master_v19.txt:1761`
@@ -2268,10 +2418,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Schusswaffe** → `docs/ROADMAP.md:86`
 - **Schusswaffen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/ROADMAP.md:367`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`, `docs/wissen/animation-arm7.md:10`
 - **schwach** → `docs/wissen/gegner-ki.md:10`
+- **schwer** → `docs/STROM_FALLEN_GESCHUETZE.md:34`
 - **Schwerlaster** → `docs/MASSSTAB.md:111`
 - **Schwierigkeit** → `docs/LordSurvival_Master_v19.txt:1657`
 - **Schwierigkeitsstufen** → `docs/LordSurvival_Master_v19.txt:517`
-- **schwung** → `docs/wissen/animation-schwung-2.md:1`, `docs/wissen/animation-schwung.md:1`
+- **schwung** → `docs/qs/QS_CHECK_schwung_speicher.md:1`, `docs/wissen/animation-schwung-2.md:1`, `docs/wissen/animation-schwung.md:1`
+- **Schwung-Speicher** → `docs/qs/QS_CHECK_schwung_speicher.md:1`
 - **Schätzung** → `qs/TA-endgrafik/QS_CHECK.md:30`, `qs/TA-endgrafik-boden/QS_CHECK.md:21`
 - **schöner** → `docs/LordSurvival_Master_v19.txt:1765`
 - **scr4k** → `docs/wissen/welt-w3-und-fernsicht.md:23`
@@ -2279,13 +2431,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **SDFGI** → `docs/GRAFIKOPTIONEN.md:34`, `docs/OPTIK_BUDGET.md:52`, `docs/OPTIK_BUDGET.md:54`, `docs/OPTIK_BUDGET.md:59`, `docs/OPTIK_BUDGET.md:60`, `docs/OPTIK_BUDGET.md:61` +7 weitere
 - **SDFGI-** → `docs/wissen/technical-art-5.md:14`
 - **SDFGI-Vergleich** → `docs/wissen/technical-art-5.md:14`
-- **SDUK** → `docs/LIZENZEN.md:91`
+- **SDUK** → `docs/LIZENZEN.md:93`
 - **SDXL** → `docs/wissen/MEMORY.md:13`
 - **Seating** → `docs/wissen/animation.md:19`, `game/src/World/Seating.cs:27`
 - **SeatKind** → `game/src/World/Seating.cs:9`
-- **Seed** → `docs/BLOCKWELT.md:29`
+- **Seed** → `docs/BLOCKWELT.md:29`, `docs/nachtraege/STROM_QS_CHECK.md:48`
+- **Seeds** → `docs/nachtraege/STROM_QS_CHECK.md:13`
 - **sehen** → `docs/LordSurvival_Master_v19.txt:1757`
 - **sehr** → `docs/LordSurvival_Master_v19.txt:1714`, `docs/LordSurvival_Master_v19.txt:1735`, `docs/LordSurvival_Master_v19.txt:1744`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:25`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:46`, `docs/wissen/asset-pipeline-fallen.md:10` +2 weitere
+- **Seilwinde** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:52`
 - **sein** → `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1770`, `docs/LordSurvival_Master_v19.txt:1773`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28`, `qs/makarov_inventar/QS_CHECK.md:17`
 - **SEIT** → `docs/LordSurvival_Master_v19.txt:1575`, `docs/nachtraege/M2-28-29_QS_CHECK.md:125`, `docs/wissen/beta-test-cloud.md:12`, `docs/wissen/lordsurvival-spielstand-040.md:13`, `docs/wissen/moebel-qs-nachweise.md:13`, `docs/wissen/musterhaus-aussen.md:5` +5 weitere
 - **Seite** → `docs/LordSurvival_Master_v19.txt:1770`, `docs/VORSCHAU.md:66`, `docs/nachtraege/M2-29b_QS_CHECK.md:6`, `docs/wissen/moebel-qs-nachweise.md:6`, `docs/wissen/roadmap.md:6`, `docs/wissen/roadmap.md:7`
@@ -2307,7 +2461,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Shader** → `docs/STUDIO.md:38`, `docs/wissen/technical-art-4.md:6`, `docs/wissen/technical-art-4.md:7`, `docs/wissen/technical-art-5.md:53`, `docs/wissen/technical-art-kurz.md:7`, `docs/wissen/vfx-gore-mh.md:10` +4 weitere
 - **Shader-Ruckeln** → `qs/LP-shader-ruckeln/QS_CHECK.md:1`
 - **ShapeCell** → `game/src/UI/Build/ShapeMenu.cs:541`
-- **ShapeChunk** → `game/src/World/Structures.cs:220`
+- **ShapeChunk** → `game/src/World/Structures.cs:222`
 - **ShapeDoor** → `game/src/UI/Build/ShapeMenu.cs:39`
 - **ShapeMenu** → `game/src/UI/Build/ShapeMenu.cs:46`
 - **ShapeMenuWarmTest** → `qs/formmenue-vorwaermen/QS_CHECK.md:12`
@@ -2328,13 +2482,16 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **siehe** → `docs/LordSurvival_Master_v19.txt:1708`, `docs/nachtraege/M2-29b_QS_CHECK.md:61`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:19`, `qs/quad/QS_CHECK.md:11`
 - **SignRow** → `game/src/World/Wayfinding.cs:10`
 - **Sims** → `docs/nachtraege/M2-28-29_QS_CHECK.md:138`
-- **sind** → `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1761`, `docs/MASSSTAB.md:11`, `docs/OPTIK_BUDGET.md:47`, `docs/wissen/asset-pipeline-fallen.md:10`
+- **Simulation** → `qs/gegner-flussfeld/QS_CHECK.md:7`
+- **sind** → `docs/LordSurvival_Master_v19.txt:1744`, `docs/LordSurvival_Master_v19.txt:1761`, `docs/MASSSTAB.md:11`, `docs/OPTIK_BUDGET.md:47`, `docs/nachtraege/STROM_QS_CHECK.md:61`, `docs/wissen/asset-pipeline-fallen.md:10`
+- **Sink** → `game/src/Power/StromTest.cs:15`
 - **Sinn** → `docs/LordSurvival_Master_v19.txt:1761`
 - **Sitzanimation** → `docs/nachtraege/M2-28-29_QS_CHECK.md:144`, `docs/nachtraege/M2-28-29_QS_CHECK.md:193`
 - **Sitzen** → `docs/ROADMAP.md:319`, `docs/wissen/animation.md:19`, `docs/wissen/poi-design.md:11`
 - **Sitzmoebel** → `docs/nachtraege/M2-28-29_QS_CHECK.md:78`, `docs/nachtraege/M2-28-29_QS_CHECK.md:105`, `docs/nachtraege/M2-28-29_QS_CHECK.md:151`, `docs/wissen/lordsurvival-spielstand-040.md:10`
 - **Sitzmöbel** → `docs/nachtraege/M2-28-29_QS_CHECK.md:78`, `docs/nachtraege/M2-28-29_QS_CHECK.md:105`, `docs/nachtraege/M2-28-29_QS_CHECK.md:151`, `docs/wissen/lordsurvival-spielstand-040.md:10`
-- **SK-C-** → `docs/LIZENZEN.md:78`
+- **SizeScale** → `qs/zombie-arten/QS_CHECK.md:12`
+- **SK-C-** → `docs/LIZENZEN.md:80`
 - **SKAL** → `docs/wissen/animation-a1-runde3.md:6`, `docs/wissen/animation-a1-runde4.md:5`
 - **skala** → `docs/wissen/waffen-umwandlung-2.md:6`
 - **Sketchfab-Lizenzen** → `docs/wissen/lord-7days-mods-herkunft.md:13`
@@ -2345,27 +2502,29 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Slot** → `game/src/UI/Kit/Slot.cs:18`
 - **SlotDrag** → `game/src/UI/Kit/Slot.cs:7`
 - **SlotRing** → `game/src/Vfx/VfxBudget.cs:9`
-- **smoke** → `docs/nachtraege/M2-29b_QS_CHECK.md:48`
+- **smoke** → `docs/nachtraege/M2-29b_QS_CHECK.md:48`, `docs/nachtraege/STROM_QS_CHECK.md:50`, `qs/gegner-flussfeld/QS_CHECK.md:41`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:57`
 - **SmokeLogger** → `game/src/Tests/SmokeLogger.cs:11`
 - **SN** → `game/src/Core/SN.cs:11`
 - **snowOffsetM** → `docs/optik_nach_pr17/LIESMICH.md:6`
 - **Sockel** → `docs/BAUANLEITUNG.md:29`, `docs/POI.md:47`
 - **Sofa** → `docs/MASSSTAB.md:97`
 - **Software-Grafik** → `qs/TA-endgrafik/QS_CHECK.md:18`
-- **Solar** → `docs/wissen/musterhaus-aussen.md:10`
+- **Solar** → `docs/STROM_FALLEN_GESCHUETZE.md:26`, `docs/wissen/musterhaus-aussen.md:10`
 - **Solarpanele** → `docs/BAUANLEITUNG.md:76`
 - **Solche** → `docs/LordSurvival_Master_v19.txt:1773`
 - **Solid** → `game/src/World/Fracture.cs:27`
 - **sollte** → `docs/LordSurvival_Master_v19.txt:1757`
 - **sollten** → `docs/LordSurvival_Master_v19.txt:1708`, `docs/LordSurvival_Master_v19.txt:1761`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/LordSurvival_Master_v19.txt:1770`, `docs/LordSurvival_Master_v19.txt:1773`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:19` +1 weitere
+- **Sonderangriff** → `qs/zombie-arten/QS_CHECK.md:7`
 - **sonderlich** → `docs/LordSurvival_Master_v19.txt:1744`
 - **sonst** → `docs/wissen/leistungspruefer.md:18`
 - **sonstiges** → `docs/LordSurvival_Master_v19.txt:1765`
-- **Sound** → `docs/ROADMAP.md:405`, `docs/wissen/assets-grafik-sound.md:1`, `docs/wissen/sound-design.md:1`
+- **Sound** → `docs/ROADMAP.md:405`, `docs/wissen/assets-grafik-sound.md:1`, `docs/wissen/sound-design.md:1`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:1`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:8`
 - **Sound-Designers** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **SoundArt** → `qs/kistenfenster/QS_CHECK.md:60`
 - **SoundBank** → `game/src/Audio/SoundBank.cs:12`
 - **Sounds** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
+- **Source** → `game/src/Power/PowerData.cs:16`
 - **sowas** → `docs/LordSurvival_Master_v19.txt:1757`
 - **SP** → `game/src/Env/EnvController.cs:17`, `game/src/Render/WaterSim.cs:20`
 - **spaet** → `docs/wissen/asset-elektro-deko.md:19`
@@ -2374,41 +2533,47 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Spalte** → `docs/SPIELREGELN.md:76`
 - **Spans** → `qs/gelaende-puffer/QS_CHECK.md:15`
 - **sparen** → `docs/BAUANLEITUNG.md:63`, `docs/LordSurvival_Master_v19.txt:1834`, `docs/wissen/MEMORY.md:10`
+- **Sparmodus** → `qs/grundmechanik-regler/QS_CHECK.md:1`
 - **SPARSAM** → `docs/wissen/qs-bau-welt.md:11`, `docs/wissen/qs-controller.md:12`, `docs/wissen/qs-controller.md:18`, `docs/wissen/qs-controller.md:24`
 - **Spawn** → `docs/VFX.md:27`
+- **spawnen** → `qs/zombie-arten/QS_CHECK.md:7`
 - **Spawnregeln** → `docs/LordSurvival_Master_v19.txt:1647`, `docs/LordSurvival_Master_v19.txt:1680`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:13`
 - **SPECULAR** → `docs/wissen/technical-art-5.md:10`
-- **Speicher** → `docs/ROADMAP.md:434`, `docs/wissen/MEMORY.md:19`, `qs/gelaende-puffer/QS_CHECK.md:57`
+- **Speicher** → `docs/ROADMAP.md:434`, `docs/qs/QS_CHECK_schwung_speicher.md:1`, `docs/wissen/MEMORY.md:19`, `qs/gelaende-puffer/QS_CHECK.md:57`
 - **Speicherbelegung** → `docs/STAND_10-12.md:47`
-- **Speichern** → `docs/BLOCKWELT.md:39`, `docs/LordSurvival_Master_v19.txt:1659`, `docs/ROADMAP.md:122`
+- **Speichern** → `docs/BLOCKWELT.md:39`, `docs/LordSurvival_Master_v19.txt:1659`, `docs/ROADMAP.md:122`, `docs/nachtraege/STROM_QS_CHECK.md:6`
 - **Speicherstand** → `docs/STUDIO.md:35`
 - **Spezialaufbauten** → `docs/LordSurvival_Master_v19.txt:909`
 - **SPH-** → `docs/wissen/physik-erweiterungen.md:9`
 - **spiegel_alt** → `docs/wissen/moebel-qs-nachweise.md:23`
 - **Spiegeln** → `docs/BLOCKWELT.md:12`
 - **spiegelt** → `docs/BLOCKFORMEN.md:37`
-- **Spiel** → `docs/STAND_10-12.md:31`, `docs/VORSCHAU.md:1`, `docs/VORSCHAU.md:8`, `docs/wissen/sound-design.md:10`, `qs/fahrrad/QS_CHECK.md:30`
+- **Spiel** → `docs/STAND_10-12.md:31`, `docs/VORSCHAU.md:1`, `docs/VORSCHAU.md:8`, `docs/wissen/sound-design.md:10`, `qs/fahrrad/QS_CHECK.md:30`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:18`
 - **spiel-0** → `docs/wissen/lordsurvival-spielstand-040.md:14`
-- **Spiel-Thread** → `docs/VFX.md:21`, `docs/wissen/MEMORY.md:19`, `docs/wissen/README.md:5`, `docs/wissen/animation.md:19`, `docs/wissen/assets-grafik-sound.md:15`, `docs/wissen/sound-design.md:15` +5 weitere
+- **Spiel-Thread** → `docs/VFX.md:21`, `docs/wissen/MEMORY.md:19`, `docs/wissen/README.md:5`, `docs/wissen/animation.md:19`, `docs/wissen/assets-grafik-sound.md:15`, `docs/wissen/sound-design.md:15` +7 weitere
 - **Spielablauf** → `qs/formmenue-vorwaermen/QS_CHECK.md:14`, `qs/weltrand-strahlung/QS_CHECK.md:22`
 - **spielbare** → `docs/ROADMAP.md:75`
 - **Spielbarer** → `docs/STUDIO.md:57`
 - **Spielbilder** → `docs/STAND_10-12.md:45`
 - **Spielen** → `docs/LordSurvival_Master_v19.txt:1597`, `docs/MESSANLEITUNG.md:25`
 - **Spieler** → `docs/BLUTMOND.md:42`, `docs/LordSurvival_Master_v19.txt:1730`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/MASSSTAB.md:1`, `docs/ROADMAP.md:86`, `docs/ROADMAP.md:290` +3 weitere
+- **Spielergebaute** → `docs/STROM_FALLEN_GESCHUETZE.md:37`
 - **Spielfigur** → `docs/LordSurvival_Master_v19.txt:199`, `docs/MASSSTAB.md:10`
 - **Spielmechanik** → `docs/LordSurvival_Master_v19.txt:1726`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:37`
 - **Spielmodi** → `docs/LordSurvival_Master_v19.txt:1087`
+- **Spielnachweis** → `qs/ragdoll-messfall/QS_CHECK.md:37`
 - **Spielpfad** → `qs/formmenue-vorwaermen/QS_CHECK.md:1`
-- **SPIELREGELN** → `docs/BOARD.md:103`, `docs/LordSurvival_Master_v19.txt:1739`, `docs/SPIELREGELN.md:1`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:50`, `docs/wissen/game-design.md:9`, `docs/wissen/game-design.md:22` +1 weitere
+- **SPIELREGELN** → `docs/BOARD.md:103`, `docs/LordSurvival_Master_v19.txt:1739`, `docs/SPIELREGELN.md:1`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:50`, `docs/wissen/game-design.md:9`, `docs/wissen/game-design.md:22` +2 weitere
 - **Spielstaende** → `docs/LordSurvival_Master_v19.txt:1175`, `docs/wissen/technical-art-4.md:5`
-- **Spielstand** → `docs/BLOCKFORMEN.md:39`, `docs/wissen/lordsurvival-spielstand-040.md:1`, `docs/wissen/lordsurvival-spielstand-042.md:1`
+- **Spielstand** → `docs/BLOCKFORMEN.md:39`, `docs/STROM_FALLEN_GESCHUETZE.md:70`, `docs/wissen/lordsurvival-spielstand-040.md:1`, `docs/wissen/lordsurvival-spielstand-042.md:1`
 - **Spielstand-Sicherung** → `docs/TESTWERKZEUGE.md:70`
 - **Spielstände** → `docs/LordSurvival_Master_v19.txt:1175`, `docs/wissen/technical-art-4.md:5`
 - **Spieltempo** → `docs/wissen/animation-a3.md:10`
 - **Spieltest** → `docs/wissen/animation-7dtd.md:8`
 - **Spielvorschau** → `docs/wissen/asset-pipeline-fallen.md:5`, `game/src/Render/SpielVorschau.cs:24`
+- **Spielweg** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:13`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:14`
 - **Spielweg-Test** → `qs/weltrand-strahlung/QS_CHECK.md:17`
+- **Spitze** → `qs/ragdoll-messfall/QS_CHECK.md:26`
 - **Spitzhacke** → `docs/wissen/MEMORY.md:19`
 - **Spring3** → `game/src/Weapons/WeaponRig.cs:1514`
 - **Spritzwasser** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:1`
@@ -2429,32 +2594,32 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Staende** → `docs/STAND_11-12.md:5`
 - **Staerke** → `docs/LordSurvival_Master_v19.txt:1643`, `docs/LordSurvival_Master_v19.txt:1674`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:7`
 - **Staerkste** → `docs/nachtraege/LP-20_QS_CHECK.md:42`
-- **Stahl** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:54`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:59`
+- **Stahl** → `docs/STROM_FALLEN_GESCHUETZE.md:34`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:54`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:59`
 - **Stahl-Band** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:69`
 - **Stahlbeton** → `qs/bewehrung-ruinen/QS_CHECK.md:24`
 - **Stahlwand** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:69`
 - **Stair** → `game/src/World/WorldGen.cs:142`
 - **Stall** → `game/src/World/Poi/Stall.cs:16`
 - **STAND_10-12** → `docs/STAND_11-12.md:1`
-- **Standard** → `docs/GRAFIKOPTIONEN.md:8`
+- **Standard** → `docs/GRAFIKOPTIONEN.md:8`, `qs/grundmechanik-regler/QS_CHECK.md:9`
 - **stark** → `docs/LordSurvival_Master_v19.txt:1714`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:25`, `docs/wissen/ui-design.md:6`
 - **START** → `docs/wissen/animation-a1-runde3.md:14`, `docs/wissen/animation-a1-runde3.md:17`, `docs/wissen/animation-a1-runde4.md:6`
 - **starten** → `docs/wissen/MEMORY.md:19`
 - **Startwerte** → `docs/VFX.md:17`
-- **State** → `game/src/Actors/LootData.cs:52`
-- **StaticGrid** → `game/src/World/WorldGen.cs:1250`
+- **State** → `game/src/Actors/LootData.cs:52`, `game/src/Power/PowerGrid.cs:288`, `game/src/Power/PowerWorld.cs:35`
+- **StaticGrid** → `game/src/World/WorldGen.cs:1249`
 - **Statik** → `docs/BLOCKWELT.md:22`, `docs/POI.md:22`
 - **Stationen** → `docs/MASSSTAB.md:80`, `docs/MOEBEL_RASTER.md:58`
 - **StationKind** → `game/src/Actors/Crafting.cs:8`
 - **Stationsraster** → `docs/MASSSTAB.md:85`, `docs/MOEBEL_RASTER.md:1`
 - **StationState** → `game/src/Actors/Crafting.cs:23`
 - **statisch** → `qs/TA-lp20b/QS_CHECK.md:20`
-- **statt** → `docs/LordSurvival_Master_v19.txt:1765`
+- **statt** → `docs/LordSurvival_Master_v19.txt:1765`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:13`
 - **Status** → `docs/GRAFIKOPTIONEN.md:10`
 - **STAUCHEN** → `docs/wissen/vfx-gore-3.md:6`
 - **steckt** → `docs/wissen/asset-elektro-deko.md:15`
 - **stehen** → `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1761`, `docs/LordSurvival_Master_v19.txt:1765`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:28`
-- **steht** → `docs/wissen/animation-a1-runde3.md:10`
+- **steht** → `docs/wissen/animation-a1-runde3.md:10`, `qs/gegner-flussfeld/QS_CHECK.md:15`
 - **Steigung** → `docs/MASSSTAB.md:74`
 - **Stellflaeche** → `docs/wissen/moebel-qs-nachweise.md:8`
 - **Stellfläche** → `docs/wissen/moebel-qs-nachweise.md:8`
@@ -2478,6 +2643,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Straßen** → `docs/LordSurvival_Master_v19.txt:1770`
 - **Streugut** → `game/src/World/Poi/Streugut.cs:16`
 - **Streuung** → `docs/nachtraege/M2-28-29_QS_CHECK.md:12`, `docs/nachtraege/M2-28-29_QS_CHECK.md:48`, `docs/nachtraege/M2-28-29_QS_CHECK.md:90`
+- **STROM** → `docs/STROM_FALLEN_GESCHUETZE.md:1`, `docs/STROM_FALLEN_GESCHUETZE.md:23`, `docs/STROM_FALLEN_GESCHUETZE.md:34`, `docs/STROM_FALLEN_GESCHUETZE.md:68`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`, `docs/nachtraege/STROM_QS_CHECK.md:1`
+- **Strom-Klaenge** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:53`
+- **Strom-Klänge** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:53`
+- **strom_def** → `docs/STROM_FALLEN_GESCHUETZE.md:81`
+- **strom_fallback** → `docs/STROM_FALLEN_GESCHUETZE.md:34`
+- **strom_rolle** → `docs/STROM_FALLEN_GESCHUETZE.md:80`
+- **StromTest** → `docs/nachtraege/STROM_QS_CHECK.md:11`, `docs/nachtraege/STROM_QS_CHECK.md:64`, `game/src/Power/StromTest.cs:13`
+- **Stromtueren** → `docs/STROM_FALLEN_GESCHUETZE.md:37`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`
+- **Stromtüren** → `docs/STROM_FALLEN_GESCHUETZE.md:37`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:1`
 - **Structure** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:12`, `game/src/World/Structures.cs:57`
 - **STUDIO** → `docs/LordSurvival_Master_v19.txt:1309`, `docs/STUDIO.md:1`, `docs/UEBERGABE.md:7`, `docs/wissen/charaktere-metahuman-aab.md:8`, `docs/wissen/lordsurvival-projekt.md:9`
 - **Studioablauf** → `docs/LordSurvival_Master_v19.txt:1223`
@@ -2485,7 +2659,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Stuecke** → `docs/LordSurvival_Master_v19.txt:1757`
 - **Stuerme** → `docs/ROADMAP.md:263`
 - **stuetzgriff** → `docs/wissen/animation-a1-runde4.md:7`
-- **Stufe** → `docs/BLUTMOND.md:36`, `docs/SPIELREGELN.md:46`, `docs/UEBERGABE.md:17`, `qs/TA-endgrafik/QS_CHECK.md:1`, `qs/TA-endgrafik/QS_CHECK.md:44`, `qs/TA-endgrafik/QS_CHECK.md:47` +4 weitere
+- **Stufe** → `docs/BLUTMOND.md:36`, `docs/SPIELREGELN.md:46`, `docs/UEBERGABE.md:17`, `qs/TA-endgrafik/QS_CHECK.md:1`, `qs/TA-endgrafik/QS_CHECK.md:44`, `qs/TA-endgrafik/QS_CHECK.md:47` +7 weitere
 - **Stufen** → `docs/POI.md:40`, `docs/POI.md:20`, `docs/VFX.md:39`
 - **Stufenleiter** → `docs/BLUTMOND.md:35`
 - **STUMPF-DOPPEL** → `docs/wissen/vfx-gore-3.md:7`, `docs/wissen/vfx-gore-mh.md:9`
@@ -2497,14 +2671,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Stärkste** → `docs/nachtraege/LP-20_QS_CHECK.md:42`
 - **Stücke** → `docs/LordSurvival_Master_v19.txt:1757`
 - **Stürme** → `docs/ROADMAP.md:263`
-- **Suite** → `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:29`, `docs/nachtraege/LP-20_QS_CHECK.md:32`, `docs/wissen/waffen-design.md:10`, `qs/TA-endgrafik/QS_CHECK.md:25`, `qs/fahrrad/QS_CHECK.md:49` +6 weitere
+- **Suite** → `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:29`, `docs/nachtraege/LP-20_QS_CHECK.md:32`, `docs/nachtraege/STROM_QS_CHECK.md:45`, `docs/nachtraege/STROM_QS_CHECK.md:12`, `docs/nachtraege/STROM_QS_CHECK.md:65` +16 weitere
+- **Suitenlauf** → `docs/nachtraege/STROM_QS_CHECK.md:49`
 - **Summary** → `game/src/Core/FrameStats.cs:25`
 - **Summe** → `docs/BLOCKFORMEN.md:26`
 - **Supermarkt** → `docs/ROADMAP.md:227`
 - **Surface** → `game/src/Vfx/VfxCatalog.cs:7`
 - **Survival** → `docs/SPIELREGELN.md:36`, `game/src/Actors/Survival.cs:19`
 - **SVD-** → `docs/wissen/qs-bilder-archiv-6-12.md:125`
-- **SVG-** → `docs/LIZENZEN.md:17`
+- **SVG-** → `docs/LIZENZEN.md:19`
 - **SwingClip** → `game/src/Weapons/WeaponRig.cs:838`
 - **SWIVEL** → `docs/wissen/animation-arm7-v21.md:8`
 - **Symlink** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:34`
@@ -2520,7 +2695,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **TA-zerstoerung-045** → `docs/wissen/technical-art-3.md:15`
 - **ta_pc2** → `docs/wissen/technical-art-2.md:12`
 - **Tab** → `game/src/UI/Character/SkillsWindow.cs:55`, `game/src/UI/Quests/QuestWindow.cs:67`
+- **Tab-Taste** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:1`
 - **Table** → `game/src/Actors/LootData.cs:47`
+- **TABPROBE** → `qs/beta-0-43-1-bedienung/beleg_gruen_mit_fix.txt:1`, `qs/beta-0-43-1-bedienung/beleg_gruen_mit_fix.txt:2`, `qs/beta-0-43-1-bedienung/beleg_gruen_mit_fix.txt:3`, `qs/beta-0-43-1-bedienung/beleg_rot_ohne_fix.txt:1`, `qs/beta-0-43-1-bedienung/beleg_rot_ohne_fix.txt:2`, `qs/beta-0-43-1-bedienung/beleg_rot_ohne_fix.txt:3`
 - **taeglich** → `docs/STAND_10-12.md:112`
 - **Tafel** → `docs/nachtraege/LP-20_QS_CHECK.md:26`
 - **Tafeln** → `docs/nachtraege/LP-20_QS_CHECK.md:52`
@@ -2528,11 +2705,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Tageslauf** → `docs/nachtraege/LP-20_QS_CHECK.md:22`, `qs/LP-shader-ruckeln/QS_CHECK.md:8`, `qs/TA-endgrafik/QS_CHECK.md:30`, `qs/TA-endgrafik/QS_CHECK.md:38`
 - **Tageslauf-Bildern** → `qs/TA-endgrafik-wald/QS_CHECK.md:79`
 - **tagesminuten** → `docs/TESTWERKZEUGE.md:41`
-- **Takt** → `docs/wissen/qs-code.md:11`, `qs/fahrrad/QS_CHECK.md:29`
+- **Takt** → `docs/STROM_FALLEN_GESCHUETZE.md:28`, `docs/wissen/qs-code.md:11`, `qs/fahrrad/QS_CHECK.md:29`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:36`
+- **Takte** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:36`
 - **Talbruecken** → `docs/wissen/welt-generator.md:16`
 - **Talbrücken** → `docs/wissen/welt-generator.md:16`
 - **Tank-Aufkleber** → `qs/motorrad/QS_CHECK.md:54`
 - **Tankstelle** → `docs/POI.md:3`, `docs/ROADMAP.md:209`
+- **TargetMask** → `game/src/Power/Defense.cs:8`
+- **TargetSet** → `game/src/Power/Defense.cs:14`
 - **Tasten** → `docs/MESSANLEITUNG.md:10`
 - **Technical** → `docs/OPTIK_BUDGET.md:1`, `docs/wissen/technical-art-2.md:1`, `docs/wissen/technical-art-3.md:1`, `docs/wissen/technical-art-4.md:1`, `docs/wissen/technical-art-5.md:1`, `docs/wissen/technical-art-kurz.md:1` +1 weitere
 - **Technik** → `docs/BLOCKFORMEN.md:41`, `docs/wissen/block-design.md:10`, `docs/wissen/kamin-1x1.md:6`, `docs/wissen/poi-design.md:8`, `docs/wissen/poi-design.md:16`, `docs/wissen/projektablage-pc.md:7` +1 weitere
@@ -2540,13 +2720,15 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Technischer** → `docs/STUDIO.md:56`, `docs/UEBERGABE.md:7`
 - **Teile** → `docs/wissen/moebel-qs-nachweise.md:16`, `docs/wissen/projektablage-pc.md:8`, `qs/motorrad/QS_CHECK.md:32`, `qs/motorrad/QS_CHECK.md:55`
 - **Teilebaukasten** → `docs/LordSurvival_Master_v19.txt:995`
+- **Teilnetz** → `docs/STROM_FALLEN_GESCHUETZE.md:22`
 - **Teilpakete** → `docs/wissen/projektablage-pc.md:8`
 - **teils** → `docs/wissen/roadmap.md:11`
 - **Tempo** → `docs/ROADMAP.md:427`
 - **terrain** → `docs/wissen/technical-art-5.md:9`
 - **TerrainManager** → `docs/optik_nach_pr17/TerrainManager_walddach.cs.txt:1`, `qs/gelaende-puffer/QS_CHECK.md:9`, `game/src/World/TerrainManager.cs:16`
+- **Testlauf** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:55`
 - **Testreihe** → `docs/nachtraege/M2-29b_QS_CHECK.md:46`
-- **TestRunner** → `docs/VFX.md:29`, `game/src/Tests/BloodMoonTests.cs:15`, `game/src/Tests/FahrradTest.cs:10`, `game/src/Tests/MessstreckeTests.cs:10`, `game/src/Tests/MotorradTest.cs:11`, `game/src/Tests/QuadTest.cs:10` +7 weitere
+- **TestRunner** → `docs/VFX.md:29`, `game/src/Tests/BloodMoonTests.cs:15`, `game/src/Tests/CorpseTests.cs:11`, `game/src/Tests/FahrradTest.cs:10`, `game/src/Tests/FlowTests.cs:9`, `game/src/Tests/MessstreckeTests.cs:10` +10 weitere
 - **Testumgebung** → `docs/wissen/game-design.md:34`
 - **Testwelt** → `docs/TESTWERKZEUGE.md:8`
 - **Testwerkzeug** → `game/src/Testwerkzeuge/DebugMenue.cs:192`, `game/src/Testwerkzeuge/Testwerkzeuge.cs:187`
@@ -2559,7 +2741,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **tief** → `docs/MASSSTAB.md:101`
 - **tiefe** → `docs/wissen/waffen-umwandlung-2.md:8`
 - **Tiere** → `docs/LordSurvival_Master_v19.txt:571`
-- **TileRec** → `game/src/Save/SaveSystem.cs:42`
+- **TileRec** → `game/src/Save/SaveSystem.cs:44`
 - **TileState** → `game/src/Actors/Population.cs:30`
 - **TIME** → `qs/TA-endgrafik-wald/QS_CHECK.md:76`
 - **TODO** → `docs/wissen/technical-art-4.md:13`, `docs/wissen/technical-art-kurz.md:11`
@@ -2569,13 +2751,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Toleranz** → `docs/MASSSTAB.md:14`
 - **Tool** → `docs/wissen/technical-art-5.md:53`
 - **ToolClass** → `game/src/World/Harvest.cs:26`
-- **tools** → `docs/nachtraege/REGISTER_QS_CHECK.md:1`, `docs/wissen/animation-a1-runde3.md:7`, `docs/wissen/lp20-moebel-texturen.md:6`, `docs/wissen/waffen-umwandlung-2.md:8`, `qs/TA-endgrafik-wald/QS_CHECK.md:16`
+- **tools** → `docs/nachtraege/REGISTER_QS_CHECK.md:1`, `docs/wissen/animation-a1-runde3.md:7`, `docs/wissen/lp20-moebel-texturen.md:6`, `docs/wissen/waffen-umwandlung-2.md:8`, `qs/TA-endgrafik-wald/QS_CHECK.md:16`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:8`
+- **Topf** → `docs/STROM_FALLEN_GESCHUETZE.md:22`
+- **Tore** → `docs/STROM_FALLEN_GESCHUETZE.md:32`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:11`
 - **Tote** → `docs/ROADMAP.md:301`
 - **Trade** → `game/src/World/Traders.cs:38`
 - **Trader** → `game/src/World/Traders.cs:15`
 - **TraderState** → `game/src/World/Traders.cs:28`
 - **TradeWindow** → `game/src/UI/Trade/TradeWindow.cs:17`
 - **Transportlast** → `docs/LordSurvival_Master_v19.txt:433`
+- **Trap** → `game/src/Power/PowerData.cs:48`
+- **TrapSystem** → `game/src/Power/Defense.cs:295`
 - **Traufe** → `docs/wissen/musterhaus-aussen.md:9`
 - **Treasure** → `game/src/World/Treasure.cs:25`
 - **TreasureMap** → `game/src/World/Treasure.cs:10`
@@ -2585,11 +2771,19 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Treiber** → `docs/OPTIK_BUDGET.md:85`, `docs/wissen/technical-art-2.md:6`
 - **Treppe** → `docs/BAUANLEITUNG.md:101`, `docs/LordSurvival_Master_v19.txt:1753`
 - **Treppen** → `docs/BAUANLEITUNG.md:27`, `docs/LordSurvival_Master_v19.txt:1753`
-- **Tueren** → `docs/MASSSTAB.md:59`
+- **Truemmer** → `qs/gegner-flussfeld/QS_CHECK.md:20`
+- **Trümmer** → `qs/gegner-flussfeld/QS_CHECK.md:20`
+- **TState** → `game/src/Power/Defense.cs:101`
+- **Tueren** → `docs/MASSSTAB.md:59`, `docs/STROM_FALLEN_GESCHUETZE.md:30`, `docs/STROM_FALLEN_GESCHUETZE.md:32`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:11`
+- **Tuerme** → `docs/nachtraege/STROM_QS_CHECK.md:61`
+- **Turret** → `game/src/Power/PowerData.cs:76`
+- **TurretCameraPreview** → `game/src/Power/TurretCameraPreview.cs:11`
+- **TurretSystem** → `game/src/Power/Defense.cs:99`
 - **Tutorial-Start** → `docs/ROADMAP.md:131`
 - **TwoWheelSim** → `game/src/Vehicles/TwoWheelSim.cs:26`
 - **täglich** → `docs/STAND_10-12.md:112`
-- **Türen** → `docs/MASSSTAB.md:59`
+- **Türen** → `docs/MASSSTAB.md:59`, `docs/STROM_FALLEN_GESCHUETZE.md:30`, `docs/STROM_FALLEN_GESCHUETZE.md:32`, `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md:11`
+- **Türme** → `docs/nachtraege/STROM_QS_CHECK.md:61`
 - **U-Bahn** → `docs/ROADMAP.md:281`, `docs/wissen/welt-generator.md:29`
 - **Ueberblendung** → `qs/TA-endgrafik-wald/QS_CHECK.md:61`, `qs/TA-endgrafik-wald/QS_CHECK.md:64`
 - **ueberbucht** → `docs/LEISTUNG.md:64`
@@ -2598,6 +2792,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **UEBERGABE-** → `docs/wissen/aufraeumer.md:9`, `docs/wissen/gegner-ki.md:11`
 - **ueberholt** → `docs/wissen/roadmap.md:11`, `docs/wissen/welt-w3-und-fernsicht.md:33`
 - **Ueberleben** → `docs/LordSurvival_Master_v19.txt:199`, `docs/ROADMAP.md:345`, `docs/ROADMAP.md:347`
+- **Ueberlebensregler** → `qs/grundmechanik-regler/QS_CHECK.md:1`
 - **uebernimmt** → `docs/VORSCHAU.md:8`, `docs/wissen/animation-a1-runde4.md:8`
 - **uebernommen** → `docs/wissen/animation-7dtd.md:21`, `docs/wissen/poi-bauer1-laendlich.md:6`
 - **Ueberschneidung** → `docs/BAUANLEITUNG.md:33`
@@ -2606,7 +2801,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Uhr-Nachtlauf** → `docs/STAND_10-12.md:60`
 - **UI-LP-** → `docs/wissen/lordsurvival-spielstand-042.md:11`
 - **UI-PR** → `docs/UEBERGABE.md:14`
+- **UI-Thread** → `docs/STROM_FALLEN_GESCHUETZE.md:99`
 - **UID-** → `docs/wissen/leistungspruefer.md:16`, `docs/wissen/technical-art-kurz.md:9`
+- **UiFocus** → `game/src/UI/Kit/UiFocus.cs:6`
 - **UiItems** → `game/src/UI/Kit/UiItems.cs:8`
 - **UiMove** → `game/src/UI/Kit/UiMove.cs:7`
 - **UiPreview** → `game/src/UI/Preview/UiPreview.cs:13`, `game/src/UI/Preview/UiPreviewExtra.cs:19`
@@ -2614,6 +2811,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **UiStyle** → `game/src/UI/Kit/UiStyle.cs:11`
 - **UiWarm** → `game/src/UI/Kit/UiWarm.cs:12`
 - **UiWindow** → `qs/kistenfenster/QS_CHECK.md:9`, `game/src/UI/Kit/UiWindow.cs:11`
+- **UL-Code** → `docs/STROM_FALLEN_GESCHUETZE.md:89`
 - **Umfeld** → `game/src/World/Poi/Umfeld.cs:16`
 - **Umgang** → `docs/LordSurvival_Master_v19.txt:1597`
 - **Umgebung** → `docs/GRAFIKOPTIONEN.md:30`
@@ -2623,14 +2821,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **umlaufende** → `docs/POI.md:48`
 - **Umrechnung** → `docs/wissen/welt-wetter-atmo.md:9`
 - **Umschalt** → `docs/MESSANLEITUNG.md:37`
-- **Umsetzung** → `docs/GRAFIKOPTIONEN.md:106`, `docs/ROADMAP.md:413`, `docs/nachtraege/LP-20_QS_CHECK.md:7`, `qs/makarov_inventar/QS_CHECK.md:24`, `qs/weltrand-strahlung/QS_CHECK.md:40`
+- **Umsetzung** → `docs/GRAFIKOPTIONEN.md:106`, `docs/ROADMAP.md:413`, `docs/nachtraege/LP-20_QS_CHECK.md:7`, `docs/nachtraege/STROM_QS_CHECK.md:55`, `qs/makarov_inventar/QS_CHECK.md:24`, `qs/weltrand-strahlung/QS_CHECK.md:40`
 - **Umstiegsschaetzung** → `docs/wissen/engine-wahl.md:8`
 - **Umstiegsschätzung** → `docs/wissen/engine-wahl.md:8`
 - **umwandlung** → `docs/wissen/waffen-umwandlung-2.md:1`, `docs/wissen/waffen-umwandlung.md:1`
 - **unabhaengig** → `docs/nachtraege/LP-20_QS_CHECK.md:30`
 - **unabhängig** → `docs/nachtraege/LP-20_QS_CHECK.md:30`
 - **Unbrauchbar** → `docs/wissen/animation-schwung.md:15`
-- **Undead** → `docs/LordSurvival_Master_v19.txt:1105`, `docs/LordSurvival_Master_v19.txt:1708`, `docs/LordSurvival_Master_v19.txt:1726`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/SPIELREGELN.md:131`, `docs/SPIELREGELN.md:160` +4 weitere
+- **Undead** → `docs/LordSurvival_Master_v19.txt:1105`, `docs/LordSurvival_Master_v19.txt:1708`, `docs/LordSurvival_Master_v19.txt:1726`, `docs/LordSurvival_Master_v19.txt:1741`, `docs/SPIELREGELN.md:131`, `docs/SPIELREGELN.md:160` +5 weitere
 - **ungenau** → `docs/wissen/moebel-qs-nachweise.md:8`
 - **UNGEPRUeFT** → `docs/LordSurvival_Master_v19.txt:1695`, `docs/LordSurvival_Master_v19.txt:1807`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:6`, `docs/wissen/asset-pipeline-fallen.md:15`, `docs/wissen/moebel-qs-nachweise.md:5`, `docs/wissen/qs-bau-welt.md:6` +18 weitere
 - **UNGEPRÜFT** → `docs/LordSurvival_Master_v19.txt:1695`, `docs/LordSurvival_Master_v19.txt:1807`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:6`, `docs/wissen/asset-pipeline-fallen.md:15`, `docs/wissen/moebel-qs-nachweise.md:5`, `docs/wissen/qs-bau-welt.md:6` +18 weitere
@@ -2651,19 +2849,24 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **unterwegs** → `qs/quad/QS_CHECK.md:14`
 - **unveraendert** → `docs/wissen/README.md:3`, `qs/bewehrung-ruinen/QS_CHECK.md:16`
 - **unverändert** → `docs/wissen/README.md:3`, `qs/bewehrung-ruinen/QS_CHECK.md:16`
-- **Ursache** → `docs/nachtraege/LP-20_QS_CHECK.md:57`, `docs/wissen/lordsurvival-spielstand-042.md:10`, `docs/wissen/vfx-gore-2.md:14`, `docs/wissen/waffen-design.md:16`, `qs/TA-endgrafik-wald/QS_CHECK.md:82`, `qs/bewehrung-ruinen/QS_CHECK.md:8` +1 weitere
+- **Ursache** → `docs/nachtraege/LP-20_QS_CHECK.md:57`, `docs/qs/QS_CHECK_schwung_speicher.md:6`, `docs/wissen/lordsurvival-spielstand-042.md:10`, `docs/wissen/vfx-gore-2.md:14`, `docs/wissen/waffen-design.md:16`, `qs/TA-endgrafik-wald/QS_CHECK.md:82` +3 weitere
 - **Ursachen** → `docs/wissen/animation-a1-runde3.md:6`, `docs/wissen/welt-w3-und-fernsicht.md:6`
 - **user** → `docs/wissen/animation-a1-runde3.md:7`
 - **USMC** → `docs/wissen/animation-a1-runde3.md:8`
 - **V-Umbau** → `docs/ROADMAP.md:200`, `docs/ROADMAP.md:202`
-- **Variant** → `game/src/Actors/ZombieVat.cs:18`
+- **Val** → `game/src/Actors/ZombieSpecies.cs:17`
+- **Variant** → `game/src/Actors/ZombieSpecies.cs:40`, `game/src/Actors/ZombieVat.cs:18`
+- **Variante** → `qs/zombie-arten/QS_CHECK.md:6`
 - **Varianten** → `docs/LordSurvival_Master_v19.txt:545`
-- **VAT-** → `docs/ROADMAP.md:330`, `docs/UEBERGABE.md:22`, `docs/VFX.md:41`, `docs/VORSCHAU.md:75`, `docs/wissen/charaktere-metahuman-aab.md:12`, `docs/wissen/charaktere-metahuman-aab.md:15` +13 weitere
+- **Varianten-Regel** → `docs/STROM_FALLEN_GESCHUETZE.md:86`
+- **VAT-** → `docs/ROADMAP.md:330`, `docs/UEBERGABE.md:22`, `docs/VFX.md:41`, `docs/VORSCHAU.md:75`, `docs/wissen/charaktere-metahuman-aab.md:12`, `docs/wissen/charaktere-metahuman-aab.md:15` +14 weitere
 - **Vegetation** → `docs/GRAFIKOPTIONEN.md:67`
 - **Vehicle** → `game/src/Vehicles/Vehicle.Vierrad.cs:13`, `game/src/Vehicles/Vehicle.cs:16`
+- **VehicleAudio** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:14`, `game/src/Audio/VehicleAudio.cs:13`
 - **VehicleClass** → `game/src/Vehicles/VehicleDef.cs:7`
 - **VehicleDef** → `qs/motorrad/QS_CHECK.md:12`, `game/src/Vehicles/VehicleDef.cs:14`
 - **Vehicles** → `qs/fahrrad/QS_CHECK.md:7`
+- **VehicleSoundModel** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:12`, `game/src/Audio/VehicleSoundModel.cs:33`
 - **VehicleState** → `game/src/Vehicles/Main.Fahrzeuge.cs:10`
 - **Vending** → `game/src/World/Vending.cs:34`
 - **VendingMachine** → `game/src/World/Vending.cs:17`
@@ -2678,16 +2881,17 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **verbunden** → `docs/LordSurvival_Master_v19.txt:1757`
 - **verdecken** → `docs/BAUANLEITUNG.md:103`, `docs/LordSurvival_Master_v19.txt:1814`
 - **Verdeckungs-Culling** → `docs/OPTIK_BUDGET.md:85`
+- **verdrahtet** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:11`, `qs/grundmechanik-regler/QS_CHECK.md:1`, `qs/zombie-arten/QS_CHECK.md:10`
 - **Verdrahtung** → `qs/TA-endgrafik-wald/QS_CHECK.md:63`
 - **Verdrahtungstest** → `qs/fahrrad/QS_CHECK.md:66`
 - **vereinfacht** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49`, `docs/wissen/game-design.md:28`
 - **vereinfachte** → `docs/LordSurvival_Master_v19.txt:1686`, `docs/LordSurvival_Master_v19.txt:1705`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:16`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:19`
-- **Vergleich** → `docs/STAND_10-12.md:45`, `qs/LP-shader-ruckeln/QS_CHECK.md:9`, `qs/makarov_inventar/QS_CHECK.md:6`
+- **Vergleich** → `docs/STAND_10-12.md:45`, `qs/LP-shader-ruckeln/QS_CHECK.md:9`, `qs/beta-0-43-1-bedienung/QS_CHECK.md:21`, `qs/grundmechanik-regler/QS_CHECK.md:17`, `qs/makarov_inventar/QS_CHECK.md:6`
 - **Vergleichstafel** → `qs/makarov_inventar/QS_CHECK.md:21`
 - **vergroessert** → `qs/motorrad/QS_CHECK.md:10`
 - **vergrößert** → `qs/motorrad/QS_CHECK.md:10`
 - **Verhalten** → `docs/ROADMAP.md:336`
-- **Verifikation** → `docs/nachtraege/REGISTER_QS_CHECK.md:9`
+- **Verifikation** → `docs/nachtraege/REGISTER_QS_CHECK.md:9`, `qs/gegner-flussfeld/QS_CHECK.md:17`, `qs/gegner-flussfeld/QS_CHECK.md:37`, `qs/ragdoll-messfall/QS_CHECK.md:34`
 - **Verkauf** → `docs/STAND_10-12.md:110`
 - **Verkleinerung** → `docs/nachtraege/LP-20_QS_CHECK.md:42`
 - **verlangt** → `qs/makarov_inventar/QS_CHECK.md:17`
@@ -2695,6 +2899,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Verlassenes** → `docs/MEILENSTEINE.md:5`
 - **Verlauf** → `docs/UEBERGABE.md:24`, `docs/wissen/masstab-waechter.md:19`, `docs/wissen/musterhaus.md:8`, `docs/wissen/qs-bilder-archiv-9-12.md:17`
 - **Verlust** → `docs/nachtraege/LP-20_QS_CHECK.md:43`, `qs/TA-lp20b/QS_CHECK.md:17`
+- **verschlossen** → `docs/STROM_FALLEN_GESCHUETZE.md:34`
 - **Verschmutzung** → `docs/LordSurvival_Master_v19.txt:823`, `docs/LordSurvival_Master_v19.txt:965`
 - **Version** → `docs/LEISTUNG.md:81`, `docs/TESTWERKZEUGE.md:70`, `docs/UEBERGABE.md:3`, `docs/UEBERGABE.md:13`
 - **Versionen** → `docs/STUDIO.md:54`
@@ -2705,6 +2910,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Verwitterung** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:1`
 - **VerwitterungTest** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:40`, `game/src/Tests/VerwitterungTest.cs:14`
 - **Verworfen** → `docs/wissen/musterhaus.md:24`
+- **Verzoegert** → `game/src/Audio/AudioHub.cs:223`
 - **VFX-** → `docs/BOARD.md:28`, `docs/GRAFIKOPTIONEN.md:57`, `docs/LordSurvival_Master_v19.txt:769`, `docs/ROADMAP.md:296`, `docs/VFX.md:1`, `docs/VORSCHAU.md:37` +43 weitere
 - **VFX-Feuer** → `docs/nachtraege/M2-29b_QS_CHECK.md:67`, `docs/nachtraege/M2-29b_QS_CHECK.md:58`
 - **VFX-Kaminfeuer-Pruefung** → `docs/nachtraege/M2-28-29_QS_CHECK.md:24`
@@ -2732,14 +2938,14 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **voellig** → `docs/BLOCKWELT.md:32`
 - **voll** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49`, `docs/wissen/waffen-umwandlung-2.md:9`
 - **Vollbild** → `docs/wissen/leistungspruefer-archiv.md:5`
-- **volle** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/STAND_10-12.md:27`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:29`, `docs/nachtraege/LP-20_QS_CHECK.md:32`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49` +7 weitere
+- **volle** → `docs/LordSurvival_Master_v19.txt:1738`, `docs/STAND_10-12.md:27`, `docs/STAND_10-12.md:37`, `docs/STAND_11-12.md:29`, `docs/nachtraege/LP-20_QS_CHECK.md:32`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:49` +16 weitere
 - **voller** → `docs/LordSurvival_Master_v19.txt:699`
 - **VOLLGAS** → `docs/wissen/waffen-design.md:16`
 - **Vollstaendigkeit** → `docs/LordSurvival_Master_v19.txt:1333`
 - **Vollständigkeit** → `docs/LordSurvival_Master_v19.txt:1333`
 - **VORBEI** → `docs/wissen/poi-bauer1-laendlich.md:27`
 - **Vorbestehende** → `docs/nachtraege/LP-20_QS_CHECK.md:30`, `docs/wissen/lp20-moebel-texturen.md:9`
-- **Vorbild** → `docs/BAUANLEITUNG.md:89`, `docs/BLOCKFORMEN.md:38`, `docs/BLUTMOND.md:5`, `docs/LordSurvival_Master_v19.txt:1105`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1726` +15 weitere
+- **Vorbild** → `docs/BAUANLEITUNG.md:89`, `docs/BLOCKFORMEN.md:38`, `docs/BLUTMOND.md:5`, `docs/LordSurvival_Master_v19.txt:1105`, `docs/LordSurvival_Master_v19.txt:1717`, `docs/LordSurvival_Master_v19.txt:1726` +18 weitere
 - **Vorbild-Merkmale** → `qs/makarov_inventar/QS_CHECK.md:23`
 - **Vorbild-Tabelle** → `docs/MOEBEL_RASTER.md:19`
 - **Vorbild-Werte** → `docs/MASSSTAB.md:16`
@@ -2750,7 +2956,8 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **VORGABE** → `docs/wissen/poi-bau-threads.md:9`, `docs/wissen/poi-bauer1-laendlich.md:9`, `docs/wissen/stadtplanung.md:10`, `docs/wissen/technical-art-3.md:16`, `docs/wissen/welt-w3-und-fernsicht.md:18`
 - **Vorgemerkt** → `docs/LordSurvival_Master_v19.txt:1822`, `docs/ROADMAP.md:451`
 - **Vorgeschlagener** → `docs/wissen/engine-wahl.md:9`
-- **vorher** → `docs/LordSurvival_Master_v19.txt:1753`, `docs/STAND_10-12.md:44`, `docs/STAND_10-12.md:45`, `docs/nachtraege/LP-20_QS_CHECK.md:19`, `qs/TA-endgrafik/QS_CHECK.md:40`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:45` +7 weitere
+- **vorgezogen** → `qs/zombie-arten/QS_CHECK.md:1`
+- **vorher** → `docs/LordSurvival_Master_v19.txt:1753`, `docs/STAND_10-12.md:44`, `docs/STAND_10-12.md:45`, `docs/nachtraege/LP-20_QS_CHECK.md:19`, `docs/nachtraege/STROM_QS_CHECK.md:19`, `docs/qs/QS_CHECK_schwung_speicher.md:11` +11 weitere
 - **Vorladen** → `docs/LEISTUNG.md:105`, `docs/LordSurvival_Master_v19.txt:1723`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:34`
 - **vorlaeufig** → `docs/LordSurvival_Master_v19.txt:1750`
 - **Vorlage** → `docs/BAUANLEITUNG.md:3`, `docs/BLOCKWELT.md:29`, `docs/wissen/musterhaus.md:21`, `qs/makarov_inventar/QS_CHECK.md:17`, `qs/makarov_inventar/QS_CHECK.md:19`
@@ -2782,18 +2989,19 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **waehlte** → `docs/wissen/charaktere-metahuman-aab.md:6`
 - **Waende** → `docs/MOEBEL_RASTER.md:16`, `qs/weltrand-strahlung/QS_CHECK.md:18`
 - **Waffe** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `docs/wissen/animation-faust.md:8`, `qs/makarov_inventar/QS_CHECK.md:14`
-- **Waffen** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/MASSSTAB.md:120`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `docs/wissen/leistungspruefer.md:10`, `docs/wissen/leistungspruefer.md:16`, `docs/wissen/qs-bilder-archiv-6-12.md:23` +7 weitere
+- **Waffen** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/MASSSTAB.md:120`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`, `docs/qs/QS_CHECK_schwung_speicher.md:8`, `docs/wissen/leistungspruefer.md:10`, `docs/wissen/leistungspruefer.md:16` +9 weitere
 - **WAFFEN-** → `docs/wissen/leistungspruefer.md:16`, `docs/wissen/waffen-design.md:15`
-- **Waffen-Designer** → `docs/wissen/animation-a1-runde4.md:12`, `docs/wissen/animation-schwung-2.md:7`
+- **Waffen-Designer** → `docs/wissen/animation-a1-runde4.md:12`, `docs/wissen/animation-schwung-2.md:7`, `qs/sound-fahrzeuge-waffen/QS_CHECK.md:51`
 - **Waffen-Thread** → `docs/wissen/animation-schwung.md:10`, `docs/wissen/animation.md:12`
 - **waffen_drehung** → `docs/wissen/animation-a1-runde4.md:8`
 - **Waffenklaenge** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
-- **WaffenKlang** → `game/src/Audio/AudioHub.cs:275`
+- **WaffenKlang** → `game/src/Audio/AudioHub.cs:379`
 - **Waffenklänge** → `docs/LordSurvival_Master_v19.txt:1741`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:52`
 - **Waffenteilen** → `docs/LordSurvival_Master_v19.txt:1711`, `docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md:22`
 - **WaffenTest** → `game/src/Weapons/WaffenTest.cs:13`
 - **WaffenVorschau** → `game/src/Weapons/WaffenVorschau.cs:16`
 - **wahl** → `docs/wissen/engine-wahl.md:1`
+- **Wahrnehmung** → `qs/gegner-flussfeld/QS_CHECK.md:6`
 - **wahrscheinlich** → `docs/ROADMAP.md:86`, `docs/ROADMAP.md:95`, `docs/ROADMAP.md:113`, `docs/ROADMAP.md:122`, `docs/ROADMAP.md:131`, `docs/ROADMAP.md:162` +18 weitere
 - **Wald** → `docs/ROADMAP.md:171`, `qs/TA-endgrafik-wald/QS_CHECK.md:1`
 - **Walddach** → `docs/optik_nach_pr17/LIESMICH.md:5`, `docs/optik_nach_pr17/TerrainManager_walddach.cs.txt:1`
@@ -2801,6 +3009,8 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Wanderhorden** → `docs/LordSurvival_Master_v19.txt:623`
 - **Wandmoebel** → `docs/LordSurvival_Master_v19.txt:1761`
 - **Wandmöbel** → `docs/LordSurvival_Master_v19.txt:1761`
+- **Wandstaerke** → `docs/wissen/gebaeude-regeln-16-12.md:9`
+- **Wandstärke** → `docs/wissen/gebaeude-regeln-16-12.md:9`
 - **Wandzelle** → `docs/MOEBEL_RASTER.md:16`
 - **waren** → `docs/LordSurvival_Master_v19.txt:1765`
 - **warten** → `docs/optik_nach_pr17/LIESMICH.md:1`
@@ -2810,7 +3020,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **WasserVorschau** → `game/src/Render/WasserVorschau.cs:15`
 - **WaterMesh** → `game/src/World/Water.cs:172`
 - **WaterSim** → `game/src/Render/WaterSim.cs:17`
-- **WaypointRec** → `game/src/Save/SaveSystem.cs:40`
+- **WaypointRec** → `game/src/Save/SaveSystem.cs:42`
 - **WeaponDef** → `game/src/Weapons/WeaponDefs.cs:10`
 - **WeaponDefs** → `game/src/Weapons/WeaponDefs.cs:79`
 - **WeaponParts** → `game/src/Actors/WeaponParts.cs:12`
@@ -2847,12 +3057,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Weltstände** → `docs/LordSurvival_Master_v19.txt:1135`
 - **Weltversionen** → `qs/weltrand-strahlung/QS_CHECK.md:20`
 - **Weltwechsel** → `qs/kistenfenster/QS_CHECK.md:15`
-- **wenig** → `docs/STAND_11-12.md:30`
+- **wenig** → `docs/STAND_11-12.md:30`, `docs/STROM_FALLEN_GESCHUETZE.md:23`
 - **werden** → `docs/BAUANLEITUNG.md:31`, `qs/TA-endgrafik-verwitterung/QS_CHECK.md:61`
 - **Werkstatt** → `docs/LordSurvival_Master_v19.txt:469`, `docs/ROADMAP.md:227`
 - **Werkzeug** → `docs/MASSSTAB.md:190`, `docs/wissen/animation-a1-runde3.md:7`, `docs/wissen/welt-generator.md:36`
 - **Werkzeuge** → `docs/STAND_11-12.md:12`, `docs/nachtraege/LP-20_QS_CHECK.md:5`, `docs/wissen/animation-a1-runde3.md:7`, `docs/wissen/animation-faust.md:9`, `docs/wissen/lp20-moebel-texturen.md:6`
-- **Werte** → `docs/wissen/animation-arm7-v21.md:9`
+- **Werte** → `docs/STROM_FALLEN_GESCHUETZE.md:89`, `docs/wissen/animation-arm7-v21.md:9`, `qs/zombie-arten/QS_CHECK.md:6`
 - **Werten** → `docs/BLUTMOND.md:17`
 - **wertet** → `docs/nachtraege/LP-20_QS_CHECK.md:43`
 - **Wetter** → `docs/GRAFIKOPTIONEN.md:43`, `docs/LordSurvival_Master_v19.txt:255`, `docs/LordSurvival_Master_v19.txt:965`, `docs/LordSurvival_Master_v19.txt:1714`, `docs/ROADMAP.md:162`, `docs/ROADMAP.md:263` +2 weitere
@@ -2861,16 +3071,20 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Wiederanlauf** → `docs/wissen/poi-bauer2-gewerbe.md:15`
 - **Wiederholung** → `docs/LordSurvival_Master_v19.txt:1795`
 - **wiki** → `docs/BLUTMOND.md:68`, `docs/BLUTMOND.md:70`
-- **Wind** → `game/src/World/Wind.cs:14`
+- **Wind** → `docs/STROM_FALLEN_GESCHUETZE.md:27`, `game/src/World/Wind.cs:14`
+- **WindDef** → `game/src/Power/PowerData.cs:104`
 - **WINDOWS** → `docs/LordSurvival_Master_v19.txt:1`, `docs/STAND_10-12.md:22`
 - **Windows-Technik** → `docs/LordSurvival_Master_v19.txt:1135`
 - **Windrad** → `docs/wissen/musterhaus-aussen.md:10`
 - **Windraeder** → `docs/BAUANLEITUNG.md:77`
 - **Windräder** → `docs/BAUANLEITUNG.md:77`
 - **wird** → `docs/MESSANLEITUNG.md:52`
+- **Wire** → `game/src/Power/PowerData.cs:113`
 - **wirklich** → `docs/LordSurvival_Master_v19.txt:1753`, `docs/LordSurvival_Master_v19.txt:1773`
 - **Wissen** → `docs/LordSurvival_Master_v19.txt:451`, `docs/wissen/README.md:1`
 - **WMAX** → `docs/wissen/animation-7dtd.md:13`, `docs/wissen/animation-7dtd.md:15`, `docs/wissen/animation-arm7-v21.md:8`
+- **woertlich** → `docs/STROM_FALLEN_GESCHUETZE.md:7`
+- **woertliche** → `docs/nachtraege/STROM_QS_CHECK.md:30`
 - **Wohn** → `docs/LordSurvival_Master_v19.txt:1810`
 - **Wohnhaus** → `docs/POI.md:3`, `docs/ROADMAP.md:209`, `docs/ROADMAP.md:218`
 - **Wohnplaetze** → `docs/LordSurvival_Master_v19.txt:103`
@@ -2884,8 +3098,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Wuerfel** → `qs/bewehrung-ruinen/QS_CHECK.md:16`
 - **Wuerfelschatten** → `docs/OPTIK_BUDGET.md:47`
 - **Wunsch** → `qs/bewehrung-ruinen/QS_CHECK.md:25`
+- **wurde** → `qs/sound-fahrzeuge-waffen/QS_CHECK.md:18`
+- **Wurzel** → `qs/beta-0-43-1-bedienung/QS_CHECK.md:7`
 - **wählte** → `docs/wissen/charaktere-metahuman-aab.md:6`
 - **Wände** → `docs/MOEBEL_RASTER.md:16`, `qs/weltrand-strahlung/QS_CHECK.md:18`
+- **wörtlich** → `docs/STROM_FALLEN_GESCHUETZE.md:7`
+- **wörtliche** → `docs/nachtraege/STROM_QS_CHECK.md:30`
 - **Würfel** → `qs/bewehrung-ruinen/QS_CHECK.md:16`
 - **Würfelschatten** → `docs/OPTIK_BUDGET.md:47`
 - **XML-** → `docs/LordSurvival_Master_v19.txt:1357`, `docs/LordSurvival_Master_v19.txt:1445`, `docs/LordSurvival_Master_v19.txt:1513`, `docs/wissen/lord-7days-mods-herkunft.md:9`, `docs/wissen/lord-7days-mods-herkunft.md:12`
@@ -2898,7 +3116,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Zaeune** → `docs/LordSurvival_Master_v19.txt:1757`
 - **Zahl** → `docs/LordSurvival_Master_v19.txt:1680`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:13`
 - **Zahlen** → `docs/STAND_10-12.md:44`
-- **Zaun** → `docs/LordSurvival_Master_v19.txt:1757`
+- **Zaun** → `docs/LordSurvival_Master_v19.txt:1757`, `docs/wissen/gebaeude-regeln-16-12.md:7`
 - **Zeichenaufrufe** → `docs/OPTIK_BUDGET.md:80`
 - **Zeile** → `docs/LordSurvival_Master_v19.txt:1584`, `docs/LordSurvival_Master_v19.txt:1605`, `docs/LordSurvival_Master_v19.txt:1619`, `docs/LordSurvival_Master_v19.txt:1635`, `docs/LordSurvival_Master_v19.txt:1672`, `docs/nachtraege/M2-28-29_QS_CHECK.md:46` +5 weitere
 - **Zeilen** → `docs/GRAFIKOPTIONEN.md:107`
@@ -2924,17 +3142,21 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Zielrichtung** → `docs/LordSurvival_Master_v19.txt:339`
 - **Zielsuche** → `docs/LordSurvival_Master_v19.txt:1649`
 - **ZIP-** → `docs/BOARD.md:130`
+- **Zitate** → `docs/nachtraege/STROM_QS_CHECK.md:30`
 - **ZMIN** → `docs/wissen/animation-arm7.md:14`
 - **zmitte** → `docs/wissen/waffen-umwandlung-2.md:8`
+- **Zombie-Arten** → `qs/zombie-arten/QS_CHECK.md:1`
 - **ZombieAnim** → `game/src/Actors/ZombieVat.cs:96`
+- **ZombieArtenTest** → `game/src/Tests/ZombieArtenTest.cs:9`
 - **Zombiedichte** → `docs/LordSurvival_Master_v19.txt:699`
-- **ZombieLaut** → `game/src/Audio/AudioHub.cs:272`
+- **ZombieLaut** → `game/src/Audio/AudioHub.cs:376`
 - **ZombieModel** → `game/src/Actors/ZombieModel.cs:13`
 - **ZombieRec** → `game/src/Save/SaveSystem.cs:13`
 - **ZombieRenderer** → `docs/VFX.md:28`, `game/src/Actors/ZombieRenderer.cs:10`
-- **Zombies** → `docs/BLUTMOND.md:23`, `docs/LordSurvival_Master_v19.txt:1705`, `docs/LordSurvival_Master_v19.txt:1720`, `docs/MESSANLEITUNG.md:31`, `docs/OPTIK_BUDGET.md:92`, `docs/ROADMAP.md:95` +7 weitere
+- **Zombies** → `docs/BLUTMOND.md:23`, `docs/LordSurvival_Master_v19.txt:1705`, `docs/LordSurvival_Master_v19.txt:1720`, `docs/MESSANLEITUNG.md:31`, `docs/OPTIK_BUDGET.md:92`, `docs/ROADMAP.md:95` +8 weitere
 - **zombies_mh_gore** → `docs/wissen/vfx-gore-mh.md:8`
 - **ZombieSim** → `docs/VFX.md:27`, `game/src/Actors/ZombieSim.React.cs:17`, `game/src/Actors/ZombieSim.cs:16`
+- **ZombieSpecies** → `game/src/Actors/ZombieSpecies.cs:15`
 - **ZombieVatSet** → `game/src/Actors/ZombieVat.cs:13`
 - **ZoneType** → `game/src/World/WorldGen.cs:13`
 - **ZOOM** → `docs/wissen/animation-faust.md:9`
@@ -2955,12 +3177,12 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Zusammensetzung** → `docs/LordSurvival_Master_v19.txt:1645`, `docs/LordSurvival_Master_v19.txt:1676`, `docs/nachtraege/MASTER_v18_NACHTRAG_BLUTMOND_2_7-12.md:9`
 - **Zustaende** → `docs/BAUANLEITUNG.md:11`, `docs/BLOCKWELT.md:26`, `docs/BLOCKWELT.md:29`, `docs/LordSurvival_Master_v19.txt:177`, `docs/POI.md:26`, `docs/STAND_10-12.md:104`
 - **Zustaendig** → `docs/ROADMAP.md:82`, `docs/ROADMAP.md:91`, `docs/ROADMAP.md:100`, `docs/ROADMAP.md:109`, `docs/ROADMAP.md:118`, `docs/ROADMAP.md:127` +31 weitere
-- **zustand** → `docs/qs/QS_CHECK_glb_format.md:1`
+- **zustand** → `docs/qs/QS_CHECK_glb_format.md:1`, `game/src/Audio/VehicleSoundModel.cs:42`
 - **Zustände** → `docs/BAUANLEITUNG.md:11`, `docs/BLOCKWELT.md:26`, `docs/BLOCKWELT.md:29`, `docs/LordSurvival_Master_v19.txt:177`, `docs/POI.md:26`, `docs/STAND_10-12.md:104`
 - **Zuständig** → `docs/ROADMAP.md:82`, `docs/ROADMAP.md:91`, `docs/ROADMAP.md:100`, `docs/ROADMAP.md:109`, `docs/ROADMAP.md:118`, `docs/ROADMAP.md:127` +31 weitere
 - **zusätzlich** → `docs/wissen/moebel-qs-nachweise.md:6`, `docs/wissen/poi-bauer2-gewerbe.md:15`
 - **zweite** → `qs/TA-endgrafik-verwitterung/QS_CHECK.md:69`
-- **ZWISCHENSTAND** → `docs/wissen/poi-bauer3-grossbauten.md:12`
+- **ZWISCHENSTAND** → `docs/wissen/poi-bauer3-grossbauten.md:12`, `qs/gegner-flussfeld/QS_CHECK.md:20`
 - **zählen** → `docs/STAND_10-12.md:45`
 - **Zähler** → `docs/wissen/musterhaus-aussen.md:10`
 - **Zähltabelle** → `docs/BLOCKFORMEN.md:9`
@@ -2979,6 +3201,7 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - **Übergabe** → `docs/LordSurvival_Master_v19.txt:1153`
 - **überholt** → `docs/wissen/roadmap.md:11`, `docs/wissen/welt-w3-und-fernsicht.md:33`
 - **Überleben** → `docs/LordSurvival_Master_v19.txt:199`, `docs/ROADMAP.md:345`, `docs/ROADMAP.md:347`
+- **Überlebensregler** → `qs/grundmechanik-regler/QS_CHECK.md:1`
 - **übernimmt** → `docs/VORSCHAU.md:8`, `docs/wissen/animation-a1-runde4.md:8`
 - **übernommen** → `docs/wissen/animation-7dtd.md:21`, `docs/wissen/poi-bauer1-laendlich.md:6`
 - **Überschneidung** → `docs/BAUANLEITUNG.md:33`
@@ -3054,11 +3277,11 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 
 ### `docs/LIZENZEN.md`
 - 1: Lizenzliste fremder und erzeugter Inhalte (QS-B10, Master v17 Vorspann „eigene Inhalte“)
-- 44:   Geplante Physik-Erweiterungen (Lord 6.12. 15:43, noch nicht im Repo)
-- 58:   Deko- und Müll-Modelle (Z34–Z47)
-- 81:   Bodenscans Gelände (Optik T3)
-- 85:   Musterhaus-Möbel (game/assets/moebel_muster/, Runde 4, Inneneinrichter 9.12.)
-- 100:   Fahrzeuge (game/assets/fahrzeuge/, 15.12.)
+- 46:   Geplante Physik-Erweiterungen (Lord 6.12. 15:43, noch nicht im Repo)
+- 60:   Deko- und Müll-Modelle (Z34–Z47)
+- 83:   Bodenscans Gelände (Optik T3)
+- 87:   Musterhaus-Möbel (game/assets/moebel_muster/, Runde 4, Inneneinrichter 9.12.)
+- 102:   Fahrzeuge (game/assets/fahrzeuge/, 15.12.)
 
 ### `docs/LIZENZEN_DEKO.md`
 - 1: LIZENZEN_DEKO – Deko-Teile (Probe 1–3)
@@ -3295,6 +3518,21 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - 20:   4. Nächste Schritte (oberster zuerst)
 - 27:   5. Fallen
 
+### `docs/STROM_FALLEN_GESCHUETZE.md`
+- 1: Strom, Fallen und Geschütztürme – Design (Game Designer, 15.12.2026)
+- 7:   1. Master-Bezug (wörtlich, Master v19)
+- 20:   2. Netzlogik (wie UL/7 Days)
+- 30:   3. Lampen und Türen
+- 39:   4. Geschütztürme – alle 7-Days-Eigenschaften
+- 56:   5. Fallen
+- 67:   6. Datenmodell
+- 72:   7. Leistungsbudget (144 FPS, Hordennacht ≥ 100 Zombies, 0 B je Bild)
+- 78:   8. Anschluss-Metadaten für Blöcke (an Block-Bauer und Gebäude-Planer)
+- 86:   9. Modelle und Varianten-Regel
+- 89:   10. Annahmen (im UL-Code prüfen, dann Werte nachziehen)
+- 97:   11. Noch nicht in diesem Schritt (nächste PRs)
+- 105:   Nachtrag 15.12. 13:47 (Lord): Fallen wie Blöcke
+
 ### `docs/STUDIO.md`
 - 1: LordSurvival Studio – Rollen und Ablauf
 - 5:   Rollen
@@ -3418,14 +3656,37 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - 1: Nachtrag Master v18 – 10g Blutmond, Änderung 2 (Lord 7.12.: nur Hordenzombies, reguläre ruhen, mehr als 100 erlaubt)
 - 19:   Änderung 3 (Lord 8.12., Ober-QS 08:30): vereinfachte Horden-KI
 
+### `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md`
+- 1: Entwurf Master-Nachtrag (für Ober-QS): Strom, Stromtüren, Fallen und Geschütztürme (Lord 15.12.2026)
+
 ### `docs/nachtraege/REGISTER_QS_CHECK.md`
 - 1: QS_CHECK – Stichwortregister (tools/register.py, docs/REGISTER.md)
+
+### `docs/nachtraege/STROM_QS_CHECK.md`
+- 1: QS_CHECK – Strom, Fallen, Geschütztürme (Game Designer, 15.12.2026)
+- 5:   A – Auftrag
+- 8:   G – Code und Tests
+- 16:   M – Maßstab
+- 19:   P – Leistung (vorher/nachher)
+- 27:   V – Vorbild (UL / 7 Days)
+- 30:   Master-Abgleich (Liste Z, wörtliche Zitate Master v19)
+- 42:   Bilder
+- 45:   Suite
+- 52:   Nachtrag 15.12. (Lord 13:47): Fallen wie Blöcke
+- 58:   Nachtrag 2 (Ober-QS-Auflage zu 8b2d09d8): Adapter auf den echten Blockschaden
 
 ### `docs/optik_nach_pr17/LIESMICH.md`
 - 1: Optik-Teile, die auf Welt-PR #17 warten
 
 ### `docs/qs/QS_CHECK_glb_format.md`
 - 1: QS_CHECK glb:<name>[:grad[:zustand]] (15.12.)
+
+### `docs/qs/QS_CHECK_schwung_speicher.md`
+- 1: QS_CHECK – Schwung-Speicher (Branch claude/project-thread-febiyd)
+- 5:   G (Code/Tests)
+- 11:   P Leistung (vorher/nachher)
+- 14:   Test „Axt im Bild“ (offen, nicht behoben)
+- 17:   M/V/A
 
 ### `docs/wissen/MEMORY.md`
 - 1:   LordSurvival – Index (gekürzt 9.12. 19:45, Details in Themendateien)
@@ -3513,6 +3774,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - 49:   Nachtrag 15.12. (Bild-QS: weitere Materialgruppen)
 - 58:   Nachtrag 15.12. (2) Schrift/Logos Müllsack, Dosen
 
+### `qs/beta-0-43-1-bedienung/QS_CHECK.md`
+- 1: QS_CHECK Beta 0.43.1: Tab-Taste, Schatzkarte, Looten, 7-Days-Bedienung (17.12.)
+
 ### `qs/bewehrung-ruinen/QS_CHECK.md`
 - 1: QS_CHECK Bewehrung an Ruinenformen (Ober-QS 9.12. P1, Altfehler auf main)
 - 5:   A Befund
@@ -3545,6 +3809,18 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - 20:   P Leistung
 - 25:   Master-Abgleich
 
+### `qs/gegner-flussfeld/QS_CHECK.md`
+- 1: QS_CHECK – Gegner-KI: Flussfeld der Horde (Stufe 1 von 3)
+- 5:   Master-Abgleich (v19)
+- 11:   A (Aufgabe) / G (Grenzen)
+- 14:   M (Messung) / P Leistung
+- 17:   V (Verifikation)
+- 20:   Stufe 2 (Zwischenstand): Körperpool für Ragdoll-Puppen und Trümmer
+- 22:   Stufe 3: Pool angeschlossen (ae6ac1a, 9025f3c)
+- 34:   P Leistung (vorher/nachher)
+- 37:   V2 Verifikation (Cloud, Godot 4.7.2 mono headless, frischer Import)
+- 45:   Nachbesserung Ober-QS 15.12. (Code-QS FREI 8/10 auf 404dedcc)
+
 ### `qs/gelaende-puffer/QS_CHECK.md`
 - 1: QS_CHECK Gelände-Puffer (gc1-P1 des Leistungsprüfers, 9.12.)
 - 5:   A Auftrag
@@ -3555,6 +3831,9 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - 44:   P Leistung
 - 60:   Vorher/Nachher-Bilder
 - 64:   Master-Abgleich
+
+### `qs/grundmechanik-regler/QS_CHECK.md`
+- 1: QS_CHECK Grund-Spielmechanik: Überlebensregler verdrahtet (Spiel-Thread Sparmodus, 16.12.)
 
 ### `qs/kistenfenster/QS_CHECK.md`
 - 1: QS_CHECK Kisten- und Rucksackfenster ohne Neuaufbau (Leistungsprüfer P1, Ober-QS 8.12.)
@@ -3601,6 +3880,25 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 ### `qs/quad/quadprobe_cloud.md`
 - 1: Fahrzeugprobe Quad M2-0.42.0-cp · 2026-12-15 11:40 · Linux ·
 
+### `qs/ragdoll-messfall/QS_CHECK.md`
+- 1: QS_CHECK – Ragdoll-Messfall (echte Gelenk-Ragdolls, nur Messung)
+- 5:   Master-Abgleich (v19)
+- 10:   A (Aufgabe) / G (Grenzen)
+- 17:   M (Messung) / P Leistung (vorher/nachher) – Cloud, NICHT maßgeblich
+- 31:   Mehrkern
+- 34:   V (Verifikation)
+- 40:   Quellenprüfung
+
+### `qs/sound-fahrzeuge-waffen/QS_CHECK.md`
+- 1: Sound Fahrzeuge und Waffen – QS_CHECK
+- 7:   Was
+- 21:   Master v19 je Funktion
+- 35:   Prüfungen (Cloud, Godot 4.7.2 mono)
+- 40:   A / G / M / P / V
+- 49:   Offen
+- 55:   Nachtrag Testlauf (15.12., Cloud, frischer Import)
+- 59:   Nachtrag Code-QS-Runde 2 (15.12.)
+
 ### `qs/weltrand-strahlung/QS_CHECK.md`
 - 1: QS_CHECK Weltrand-Strahlung (Lord 9.12. 10:15: Weltrand wie 7 Days)
 - 5:   A Auftrag
@@ -3611,3 +3909,6 @@ Format: `stichwort` → `Datei:Zeile`, höchstens 6 Fundstellen, danach „+N we
 - 29:   P Leistung
 - 33:   V Bauweise wie Vorbild (7 Days)
 - 42:   Master-Abgleich
+
+### `qs/zombie-arten/QS_CHECK.md`
+- 1: QS_CHECK Zombie-Arten als Daten (Roadmap R28 vorgezogen, Lord 17.12.)
