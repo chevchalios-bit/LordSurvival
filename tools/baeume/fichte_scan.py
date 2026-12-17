@@ -207,9 +207,11 @@ def atlas(quelle, aus):
     nmap = ausdehnen(nmap, maske)
     Image.fromarray(np.concatenate([np.clip(rgb * 255, 0, 255), np.clip(a * 255, 0, 255)[..., None]], -1).astype(np.uint8), "RGBA") \
         .save(os.path.join(aus, "fichte_laub_albedo.webp"), "WEBP", quality=94, alpha_quality=100)
-    Image.fromarray(np.clip((nmap * 0.5 + 0.5) * 255, 0, 255).astype(np.uint8), "RGB").save(os.path.join(aus, "fichte_laub_normal.webp"), "WEBP", quality=94)
+    # Normale und smra in halber Auflösung (2k): spart ~30 MB VRAM, Nadelform trägt die Albedo-Alpha in 4k
+    halb = lambda im: im.resize((G // 2, G // 2), Image.LANCZOS)
+    halb(Image.fromarray(np.clip((nmap * 0.5 + 0.5) * 255, 0, 255).astype(np.uint8), "RGB")).save(os.path.join(aus, "fichte_laub_normal.webp"), "WEBP", quality=94)
     smra = np.stack([np.full(r.shape, 128.0), np.zeros(r.shape), ausdehnen(r, maske) * 255, ausdehnen(ao ** 0.5, maske) * 255], -1)
-    Image.fromarray(np.clip(smra, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(aus, "fichte_laub_smra.webp"), "WEBP", lossless=True)
+    halb(Image.fromarray(np.clip(smra, 0, 255).astype(np.uint8), "RGBA")).save(os.path.join(aus, "fichte_laub_smra.webp"), "WEBP", lossless=True)
     Image.fromarray(np.clip(rgb * 255 * maske[..., None] + 255 * (1 - maske[..., None]) * np.array([1, 0, 1]), 0, 255).astype(np.uint8)) \
         .resize((1024, 1024)).save("/tmp/ff/atlas_vorschau.jpg", quality=88)
     print("Atlas fertig:", aus)
@@ -444,6 +446,27 @@ def karten_ast(lp, pts, f, L, rmax, rng, H):
                 n = norm(nk * 0.6 + norm(np.array([p[0], 0.35, p[2]])) * 0.4)
                 nor.append(n); fa.append(ao(p)); re.append(reach(p))
             lp.quad_streifen(np.array(punkte), np.array(quer), uvs, np.array(nor), fa, re)
+    # Seitentriebe: einzelne Scan-Zweige (Zelle 3) schräg aus dem Ast, in verschiedene Richtungen gekippt.
+    # Brechen die flache Fächerscheibe auf: von unten und von der Seite sieht man einzelne Triebe mit Luft dazwischen.
+    for k in range(rng.integers(3, 6) if f > 0.12 else 1):
+        tt = rng.uniform(0.3, 0.95)
+        p = punkt(tt); d = norm(punkt(min(tt + 0.03, 1)) - punkt(max(tt - 0.03, 0)))
+        seite = 1 if k % 2 == 0 else -1
+        q0 = norm(np.cross(up, d)) * seite
+        winkel = rng.uniform(0.6, 1.1)                                    # vom Ast weg
+        richt = norm(d * math.cos(winkel) + q0 * math.sin(winkel) - up * rng.uniform(0.0, 0.45) * min(1, f + 0.3))
+        laenge = L * rng.uniform(0.28, 0.42) * (1.1 - 0.4 * tt)
+        breite = laenge * 0.33
+        quer = norm(np.cross(up, richt)); roll = rng.uniform(-0.7, 0.7)
+        quer = norm(quer * math.cos(roll) + np.cross(richt, quer) * math.sin(roll))
+        n0 = np.cross(richt, quer); n0 = norm(n0 if n0[1] > 0 else -n0)
+        i = int(rng.integers(6)); zu0 = Z_EINZELN[0] + (i % 3) / 3 * 0.5; zv1 = Z_EINZELN[1] + (i // 3 + 1) / 2 * 0.5
+        zelle = (zu0, zv1 - 0.25, zu0 + 0.5 / 3, zv1)
+        basis = p - up * 0.02
+        punkte = [[basis - quer * breite, basis + quer * breite], [basis + richt * laenge - quer * breite, basis + richt * laenge + quer * breite]]
+        uvs = [[zelle_uv(zelle, 0, 0), zelle_uv(zelle, 1, 0)], [zelle_uv(zelle, 0, 1), zelle_uv(zelle, 1, 1)]]
+        n = norm(n0 * 0.6 + norm(np.array([p[0], 0.35, p[2]])) * 0.4)
+        lp.quad_streifen(np.array(punkte), np.array([quer, quer]), uvs, np.array([n, n]), [ao(p), ao(p + richt * laenge)], [reach(p), reach(p + richt * laenge)])
     # Hängetriebe: eine senkrechte Karte unter der äußeren Asthälfte
     if f > 0.3 and rng.random() < 0.65:
         ts = np.linspace(0.4, 0.97, 4)

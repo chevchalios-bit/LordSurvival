@@ -236,7 +236,7 @@ public static class TreeModels
         m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(NadelPfad + k + "_albedo.webp"));
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(NadelPfad + k + "_normal.webp"));
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(NadelPfad + k + "_smra.webp"));
-        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(0.95f, 1.0f, 1.0f)); m.SetShaderParameter("mip_deckung", 0.1f); }   // Scan-Farbe der Zweige ist schon fichtengrün
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", 0.1f); }   // Scan-Farbe der Zweige ist schon fichtengrün
         _nadelMat[k] = m;
         return m;
     }

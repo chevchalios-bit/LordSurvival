@@ -46,3 +46,10 @@ Nächste Runde für 9: mehr kleinere Karten nah, Lichtdurchlass zwischen Etagen,
 Vorher alte Fichte wenige hundert Dreiecke; jetzt 14–24 Tsd. je Baum bis BirkeNahM (140 m), dahinter Impostor (2 Dreiecke). Im Nadelwald nah ≈ 40–80 Fichten
 → 0,6–1,5 Mio. Dreiecke mit Schatten. Erwartung +0,2–0,5 ms GPU im dichten Fichtenwald → muss am PC gemessen werden (Wald 120 s je 2× main gegen Branch,
 dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor wirkt wie im Atlas oben) oder zweite Kartenstufe.
+
+## Runde 2 (17.12. mittags)
+- PC-Lauf b4d2713 (Leistungsprüfer): GPU Ø +0,04 ms (Streuung 0,05–0,12) → P frei; VRAM +178 MB (1994 → 2173). Gegenprobe LS_AUS=nadel greift
+  (Bilder `bilder/TA-endgrafik/stufe5c_fichte/pc/wald_aus_an.jpg`). Ruckler nur im ersten Lauf nach frischem Import (main ebenso 20,8/25,6 ms).
+- Neu: Seitentriebe als eigene Scan-Zweigkarten (3–5 je Ast, gekippt) gegen die flache Fächerscheibe; Zweige heller (laub_ton 1,02/1,1/1,04);
+  Laub-Normale und smra 2k statt 4k (≈ −30 MB VRAM). Dreiecke 13–23 Tsd. + Rinde 3,6–5,7 Tsd.
+- Selbstnote streng: mittel/fern 8, nah 7. Noch nicht 9 → keine Endfreigabe beantragt.
