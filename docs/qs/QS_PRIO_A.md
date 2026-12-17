@@ -59,3 +59,34 @@ Das Scheibenbild hatte planare UVs in Metern (v negativ), der Glas-Shader liest 
 - Spinnwebe bei Lage _vorn nur per Maßprüfung, nicht im Bild.
 - Kein Echtfoto, kein 7-Days-Vergleich.
 - Beim Ausrollen: neue IDs in den Index, Farben mit allen Lagen, übrige Größen und Zustände, Flächenzahl (14–17) im Blick behalten.
+
+## Runde 2 (17.12., Master v19 Kap. 04d/13d) – Stand ersetzt „Offen und Schwächen“ oben
+
+Weiter nur Muster, nicht ausgerollt, keine Note. Bild ersetzt: `bilder_prio_a/wandset_muster.jpg` (mit Zeile „ALT -> NEU“: alte Wandsets aus welle34 als Charaktervorlage).
+
+| Punkt | Jetzt |
+|---|---|
+| Holz orange, wellig | gedecktes Dunkelbraun nach dem alten Set, gerade Faser |
+| Wiederholung alle 1 m | `voll` heil zusätzlich `_v2`–`_v4` (Stöße, Maserung, Rot, Rost anders), an der Blockgrenze gleich; übrige Formen nutzen je eine andere Texturvariante |
+| Eckbrett | eigene ruhige Textur |
+| Blech heil/verwittert | heil blaugrau mit wenig Rost, verwittert stumpf mit großen Rostfeldern |
+| Flickblech | olivgrün mit Rostrand, Kante, dunklem Falzrand, 8 Schrauben |
+| zerstört, Riegel | Riegel nur dort, wo Blech daran hängt; ein Stück liegt am Boden |
+| Sockel | Concrete031 (CC0) mit Poren, Ankerlöchern, Spritzschmutz, Moos (ersetzt Concrete034) |
+| Giebel | `giebel_rechts` als eigene Geometrie |
+
+30 GLBs (vorher 22), 208–3956 Dreiecke, je Block 1 Material und 6 Seiten-Slots. `vorab_pruefung.py`: 0 Fehler, 22 Hinweise (alle „nur Zustand heil“).
+
+### uv_pruefung „Dichte schwankt“ (26 von 30): Ursache
+1. Der Prüfer vergleicht UV-Einheiten je Meter, nicht Texel. Im nicht quadratischen Atlas ist 1 m in v = 1024/H. Beleg `wellblech_voll_1x1`: Atlas 1024x1248, v = 0,820 UV/m = 1023 Texel/m, u = 1,000 = 1024 Texel/m.
+2. Bei Holz zählt er in v nur exakt senkrechte Kanten. Die Bretter sind schräg gestellt, übrig bleiben die einfarbigen Teile der Unterkonstruktion (`holz_voll_1x1`: Median 154 Texel/m, ohne Bedeutung für die Schärfe).
+
+Gegenprobe im Generator (Texel je Meter über die Flächen-Jacobi-Matrix, texturierte Front-/Rückflächen): Holz Median 1024 (u) / 1029 (v), Wellblech 1024 / 1023; 96–97 % der Fläche innerhalb ±10 %. Die restlichen 3–4 % sind nicht einzeln untersucht. Begründet, nicht „behoben“: der Prüfer selbst ist unverändert.
+
+### Weiter offen
+- Nichts in Godot geprüft (Import, Mipmaps im Atlas, Kollision, Fernwirkung). Kein Echtfoto, kein 7-Days-Vergleich.
+- Holz bleibt in der Nahsicht streifig und gleichmäßig, kaum Astlöcher; Nagelreihen sehr regelmäßig.
+- Die Varianten sehen sich aus der Ferne sehr ähnlich; rote Reste liegen in Sockel- und Eckreihe weiter als Band.
+- Rost der verwitterten Bleche ist kräftig orange und körnig; die Rostfelder wiederholen sich beim Stapeln (nur `voll` heil hat Varianten).
+- Zerstört: aufgebogene Blechzungen wirken als dunkle Dreiecke, teils wie lose.
+- Zustände nur am Vollstück; Lagen `_mitte`/`_hinten` fehlen. Beim Ausrollen Texturen gemeinsam ablegen (GLBs zusammen 17 MB).

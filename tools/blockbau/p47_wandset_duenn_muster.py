@@ -15,10 +15,24 @@ from p2_ausstattung import rot_x, rot_y, rot_z
 Z0, ZU, ZF = 0.460, 0.478, 0.500          # Rueckseite, Grenze Unterkonstruktion/Haut, Aussenflaeche
 ZUST = ("heil", "verwittert", "beschaedigt", "zerstoert")
 STUFE = {"heil": 0.25, "verwittert": 0.95, "beschaedigt": 0.95, "zerstoert": 1.0}
-FORMEN = ("voll", "halb_unten", "viertel_ul", "ecke", "ende", "sockel", "giebel_links", "sturz")
+FORMEN = ("voll", "halb_unten", "viertel_ul", "ecke", "ende", "sockel", "giebel_links", "giebel_rechts", "sturz")
 BEREICH = {"voll": (-0.5, 0.5, 0.0, 1.0), "halb_unten": (-0.5, 0.5, 0.0, 0.5), "viertel_ul": (-0.5, 0.0, 0.0, 0.5), "ecke": (-0.5, 0.5, 0.0, 1.0),
-           "ende": (-0.5, 0.5, 0.0, 0.945), "sockel": (-0.5, 0.5, 0.235, 1.0), "giebel_links": (-0.5, 0.5, 0.0, 1.0), "sturz": (-0.5, 0.5, 0.765, 1.0)}
+           "ende": (-0.5, 0.5, 0.0, 0.945), "sockel": (-0.5, 0.5, 0.235, 1.0), "giebel_links": (-0.5, 0.5, 0.0, 1.0), "giebel_rechts": (-0.5, 0.5, 0.0, 1.0), "sturz": (-0.5, 0.5, 0.765, 1.0)}
 NPF = 8; BH = 1.0 / NPF                   # Bretter je Meter
+# Texturvariante je Form (voll: eigene Bloecke _v2.._v4). Alle Varianten sind an der Blockgrenze gleich (u = 0,5), damit sie beliebig nebeneinander passen.
+TEXVAR = {"voll": 1, "sockel": 2, "halb_unten": 3, "sturz": 4, "ende": 2, "ecke": 3, "viertel_ul": 4, "giebel_links": 4, "giebel_rechts": 2}
+_TV = [1]
+STOSS = {1: (1, 4, 7), 2: (0, 4, 6), 3: (2, 5), 4: (3, 7)}          # Reihen mit Brettstoss in Blockmitte
+
+
+def top_x(form, x):
+    """Obergrenze an Schraegen (Giebel); sonst unbegrenzt."""
+    return 0.5 - x if form == "giebel_links" else x + 0.5 if form == "giebel_rechts" else 9.0
+
+
+def grenzblende(n, breite):
+    """1 an der Blockgrenze (Bildspalte n/2, weil u = x), 0 ab 'breite' Pixeln Abstand."""
+    return 1 - stufe(np.abs(np.arange(n) - n / 2), breite * 0.35, breite)[None, :]
 NW = 13; WL = 1.0 / NW; WD = 0.018; WZ = 0.4775; RIEGEL = (0.09, 0.50, 0.91)
 
 
@@ -63,62 +77,86 @@ def scanmaserung(rng, h, w):
 
 
 _HC = {}
-def holz(zust, k, sorte="lasur"):
-    """Ein Brett 1,00 x 0,139 m (1024 x 144 px). sorte: lasur (braun), rot (Rest Scheunenrot), ersatz (helles Flickbrett)."""
-    key = (zust, k, sorte)
-    if key in _HC: return _HC[key]
-    w, h = 1024, 144; rng = np.random.default_rng(zlib.crc32(("h%d%s" % (k, sorte)).encode())); st = STUFE[zust]
+def _holz_felder(zust, k, sorte, tv):
+    """Ein Brett 1,00 x 0,139 m (1024 x 144 px): Farbe, Hoehe, Rauheit. Ton nach den alten Wandsets (gedecktes Dunkelbraun)."""
+    w, h = 1024, 144; rng = np.random.default_rng(zlib.crc32(("h%d%s%d" % (k, sorte, tv)).encode())); st = STUFE[zust]
     X, Y = np.meshgrid(np.arange(w), np.arange(h))
-    warp = rauschen(rng, h, w, 180, 40)
+    warp = rauschen(rng, h, w, 420, 50)
     d2 = np.zeros((h, w)); ast = np.zeros((h, w))
-    for _ in range(int(rng.integers(1, 3))):                    # Aeste: Maserung laeuft herum
-        cx, cy, r = rng.uniform(0, w), rng.uniform(35, h - 35), rng.uniform(9, 17)
-        dx = (X - cx + w / 2) % w - w / 2; q = np.hypot(dx / 1.7, Y - cy) / r
-        d2 += np.exp(-q ** 2 / 4) * r * 0.9 * np.sign(Y - cy); ast = np.maximum(ast, 1 - stufe(q, 0.6, 1.05))
-    phase = (Y - d2 + warp * 55) / 11.0 + rauschen(rng, h, w, 60, 12) * 2.2
-    jahr = (0.5 + 0.5 * np.sin(phase * 2 * math.pi / 1.35)) ** 3
-    fein = rauschen(rng, h, w, 40, 1.6); scan = scanmaserung(rng, h, w)
-    basis = {"lasur": [(146, 100, 62), (132, 92, 60), (158, 112, 70), (120, 86, 60), (150, 108, 72)][k % 5], "rot": (146, 100, 62), "ersatz": (184, 146, 98)}[sorte]
+    for _ in range(int(rng.integers(0, 3))):                    # Aeste: Maserung weicht leicht aus
+        cx, cy, r = rng.uniform(0, w), rng.uniform(35, h - 35), rng.uniform(7, 13)
+        dx = (X - cx + w / 2) % w - w / 2; q = np.hypot(dx / 1.9, Y - cy) / r
+        d2 += np.exp(-q ** 2 / 3) * r * 0.45 * np.sign(Y - cy); ast = np.maximum(ast, 1 - stufe(q, 0.6, 1.05))
+    faser = rauschen(rng, h, w, 340, 2.6); fein = rauschen(rng, h, w, 60, 1.4); scan = scanmaserung(rng, h, w)
+    phase = (Y - d2 + (warp - 0.5) * 16) / 13.0 + (rauschen(rng, h, w, 500, 14) - 0.5) * 1.6
+    jahr = (0.5 + 0.5 * np.sin(phase * 2 * math.pi)) ** 4 * (0.35 + 1.3 * rauschen(rng, h, w, 300, 20))
+    basis = {"lasur": [(104, 82, 62), (94, 74, 58), (114, 92, 72), (88, 72, 58), (108, 86, 68)][k % 5], "rot": (104, 82, 62), "ersatz": (146, 122, 94), "eck": (86, 68, 52)}[sorte]
     a = np.ones((h, w, 3), np.float32) * np.array(basis, np.float32)
-    a *= (1.0 - 0.19 * jahr + 0.26 * (fein - 0.5) + 0.075 * scan + 0.28 * (rauschen(rng, h, w, 250, 60) - 0.5))[..., None]
-    a = mix(a, (52, 34, 22), ast * 0.85)
-    silber = stufe(rauschen(rng, h, w, 200, 30) * 0.75 + fein * 0.25 + Y / h * 0.10, 0.80 - 0.42 * st, 0.95 - 0.30 * st)
-    grau = np.array((142, 138, 128), np.float32) * (1.0 - 0.22 * jahr + 0.3 * (fein - 0.5) + 0.06 * scan)[..., None]
+    ruhig = 0.35 if sorte == "eck" else 0.75                        # Eckbrett: kaum Streifen
+    faser = 0.5 + (faser - 0.5) * ruhig
+    a *= (1.0 - 0.14 * jahr + 0.42 * (faser - 0.5) + 0.22 * (fein - 0.5) + 0.035 * scan + 0.22 * (rauschen(rng, h, w, 260, 60) - 0.5))[..., None]
+    a = mix(a, (46, 32, 22), ast * 0.85)
+    silber = stufe(rauschen(rng, h, w, 260, 34) * 0.75 + faser * 0.25 + Y / h * 0.10, 0.80 - 0.40 * st, 0.98 - 0.30 * st) * (0.25 if sorte == "eck" else 1.0)
+    grau = np.array((124, 121, 113), np.float32) * (1.0 - 0.14 * jahr + 0.5 * (faser - 0.5) + 0.2 * (fein - 0.5))[..., None]
     a = a * (1 - silber[..., None] * 0.85) + grau * silber[..., None] * 0.85
     if sorte == "rot":                                           # Handschrift: Rest vom alten Scheunenrot, blaettert ab
         lack = stufe(rauschen(rng, h, w, 70, 16) * 0.7 + rauschen(rng, h, w, 14, 5) * 0.3, 0.55 + 0.07 * st, 0.60 + 0.07 * st)
-        a = mix(a, (128, 52, 40), lack * 0.85)
-        a *= (1 - 0.10 * jahr * lack)[..., None]
-    riss = stufe(rauschen(rng, h, w, 90, 1.2), 0.77 - 0.09 * st, 0.86 - 0.09 * st)
-    a = mix(a, (38, 28, 20), riss * 0.8)
-    rost = np.zeros((h, w))
-    for x in (-0.485, 0.0, 0.485):                              # Rostfahne unter jedem Nagel (Nagel bei Bildzeile 0,66)
-        px = (x % 1.0) * w; dx = (X - px + w / 2) % w - w / 2; ny = 0.66 * h
-        rost = np.maximum(rost, np.exp(-(dx / 7.0) ** 2 - ((Y - ny) / 8.0) ** 2) * 0.8)
-        rost = np.maximum(rost, np.exp(-(dx / (3.0 + 3 * st)) ** 2) * (Y > ny) * np.clip(1 - (Y - ny) / (20 + 45 * st), 0, 1))
-    a = mix(a, (70, 38, 22), np.clip(rost * (0.45 + 0.5 * st), 0, 1))
-    schmutz = stufe(Y / h + 0.25 * (rauschen(rng, h, w, 25, 14) - 0.5), 0.80, 1.02)
-    a = mix(a, (58, 50, 40), schmutz * (0.35 + 0.3 * st))
-    a *= (1 - 0.30 * stufe(1 - Y / h, 0.87, 1.0))[..., None]      # Schattenfuge unter dem oberen Brett
-    a = a * (1 - 0.06 * st)
-    hoehe = jahr * 0.8 + fein * 0.7 - riss * 2.2 - ast * 0.3 + scan * 0.12
-    m = mat_aus("ls_brett_%s_%d_%s" % (sorte, k, zust), a, hoehe, 0.72 + 0.2 * silber + 0.05 * fein, np.zeros((h, w)), 0.55)
+        a = mix(a, (112, 48, 38), lack * 0.82)
+    riss = stufe(rauschen(rng, h, w, 110, 1.2), 0.79 - 0.09 * st, 0.88 - 0.09 * st)
+    a = mix(a, (34, 26, 20), riss * 0.8)
+    if sorte != "eck":
+        rost = np.zeros((h, w))
+        for x in (-0.485, 0.0, 0.485):                           # Rostfahne unter jedem Nagel (Nagel bei Bildzeile 0,66)
+            px = (x % 1.0) * w; dx = (X - px + w / 2) % w - w / 2; ny = 0.66 * h
+            rost = np.maximum(rost, np.exp(-(dx / 7.0) ** 2 - ((Y - ny) / 8.0) ** 2) * 0.8)
+            rost = np.maximum(rost, np.exp(-(dx / (3.0 + 3 * st)) ** 2) * (Y > ny) * np.clip(1 - (Y - ny) / (20 + 45 * st), 0, 1))
+        a = mix(a, (62, 36, 22), np.clip(rost * (0.40 + 0.45 * st), 0, 1))
+        schmutz = stufe(Y / h + 0.25 * (rauschen(rng, h, w, 25, 14) - 0.5), 0.80, 1.02)
+        a = mix(a, (50, 45, 36), schmutz * (0.35 + 0.3 * st))
+        a *= (1 - 0.30 * stufe(1 - Y / h, 0.87, 1.0))[..., None]      # Schattenfuge unter dem oberen Brett
+    a = a * (1 - 0.10 * st)
+    hoehe = jahr * 0.35 + faser * 0.9 + fein * 0.4 - riss * 2.2 - ast * 0.3
+    return a, hoehe, 0.74 + 0.18 * silber + 0.05 * fein
+
+
+def holz(zust, k, sorte="lasur", tv=None):
+    tv = _TV[0] if tv is None else tv
+    key = (zust, k, sorte, tv)
+    if key in _HC: return _HC[key]
+    a, hoehe, rough = _holz_felder(zust, k, sorte, tv)
+    if sorte != "eck" and (tv != 1 or sorte != "lasur"):          # an der Blockgrenze wie die Grundvariante derselben Reihe
+        b, hb, rb = _holz_felder(zust, k, "lasur", 1); g = grenzblende(1024, 110)
+        a = a * (1 - g[..., None]) + b * g[..., None]; hoehe = hoehe * (1 - g) + hb * g; rough = rough * (1 - g) + rb * g
+    m = mat_aus("ls_brett_%s_%d_%s_t%d" % (sorte, k, zust, tv), a, hoehe, rough, np.zeros(a.shape[:2]), 0.55)
     _HC[key] = m; return m
 
 
 _WC = {}
-def blech(zust, flick=False):
-    """Verzinktes Wellblech 1 x 1 m (1024 px). Rost an Schrauben, Fuss und in Nestern. flick: Rest eines lackierten Flickblechs."""
-    key = (zust, flick)
+FLICK = (0.04, 0.37, 0.06, 0.40)          # x0, x1, y0, y1 des Flickblechs
+
+
+def blech(zust, flick=False, tv=None):
+    """Verzinktes Wellblech 1 x 1 m (1024 px). heil: blaugrau, wenig Rost an den Schrauben; verwittert+: stumpf, dunkel, grosse Rostfelder."""
+    tv = 1 if flick else (_TV[0] if tv is None else tv)
+    key = (zust, flick, tv)
     if key in _WC: return _WC[key]
-    n = 1024; st = STUFE[zust] + (0.12 if zust == "heil" else 0.0); rng = np.random.default_rng(4711 + flick)
+    a, hoehe, rough, metal = _blech_felder(zust, flick, tv)
+    if tv != 1:                                                   # an der Blockgrenze wie die Grundvariante
+        b, hb, rb, mb = _blech_felder(zust, False, 1); g = grenzblende(1024, 100)
+        a = a * (1 - g[..., None]) + b * g[..., None]; hoehe = hoehe * (1 - g) + hb * g; rough = rough * (1 - g) + rb * g; metal = metal * (1 - g) + mb * g
+    m = mat_aus("ls_wellblech_%s%s_t%d" % ("flick_" if flick else "", zust, tv), a, hoehe, np.clip(rough, 0, 1), np.clip(metal, 0, 1), 0.45)
+    _WC[key] = m; return m
+
+
+def _blech_felder(zust, flick, tv):
+    n = 1024; st = STUFE[zust] + (0.0 if zust != "heil" else 0.05); alt = zust != "heil"; rng = np.random.default_rng(4711 + 97 * tv + flick)
     X, Y = np.meshgrid(np.arange(n), np.arange(n)); u = X / n; y = 1.0 - (Y + 0.5) / n
     blume = rauschen(rng, n, n, 26, 26) * 0.6 + rauschen(rng, n, n, 9, 9) * 0.4
     walz = rauschen(rng, n, n, 5, 500); gross = rauschen(rng, n, n, 260, 340); korn = rauschen(rng, n, n, 3, 3)
-    a = np.ones((n, n, 3), np.float32) * np.array((134, 139, 140) if not flick else (112, 58, 44), np.float32)
+    a = np.ones((n, n, 3), np.float32) * np.array((78, 96, 72) if flick else (104, 108, 106) if alt else (132, 144, 148), np.float32)
     a *= (1 + 0.30 * (blume - 0.5) + 0.14 * (walz - 0.5) + 0.34 * (gross - 0.5) + 0.08 * (korn - 0.5))[..., None]
     if not flick:
-        a *= (1 - 0.09 * (u < 0.5))[..., None]
+        a *= (1 - 0.07 * (u < 0.5))[..., None]
         naht = np.exp(-((u - 0.5) * 1000 / 5.0) ** 2); a *= (1 - 0.40 * naht)[..., None]
     rough = 0.40 + 0.22 * blume; metal = np.full((n, n), 0.72 if not flick else 0.2)
     weiss = stufe(rauschen(rng, n, n, 90, 130) * 0.7 + korn * 0.3, 0.80 - 0.16 * st, 0.97 - 0.12 * st)       # Weissrost / stumpf
@@ -137,6 +175,13 @@ def blech(zust, flick=False):
             rost = np.maximum(rost, np.clip(hof * 0.95 + fahne * 0.9, 0, 1) * min(1, 0.55 + 0.5 * sk * st))
     fleck = rauschen(rng, n, n, 70, 60) * 0.65 + r1 * 0.35
     rost = np.maximum(rost, stufe(fleck, 0.86 - 0.24 * st, 0.92 - 0.22 * st))                                     # Nester
+    if alt and not flick:                                          # grosse Rostfelder: aus 5 m der Unterschied zu heil
+        feld = stufe(rauschen(rng, n, n, 190, 300) * 0.62 + rauschen(rng, n, n, 45, 90) * 0.38 + 0.10 * (0.5 - y), 0.53, 0.62)
+        rost = np.maximum(rost, feld * (0.78 + 0.22 * r1))
+    if flick:                                                      # Rostrand um das Flickblech
+        fx0, fx1, fy0, fy1 = FLICK
+        rand = np.minimum(np.minimum(u - fx0, fx1 - u), np.minimum(y - fy0, fy1 - y)) * 1000
+        rost = np.maximum(rost, (1 - stufe(rand + 34 * (r1 - 0.5), 8, 30)) * 0.95)
     fuss = 1 - stufe(y + 0.10 * (fleck - 0.5) + 0.03 * (r2 - 0.5), 0.01 + 0.07 * st, 0.04 + 0.16 * st)
     rost = np.maximum(rost, fuss * 0.9 * max(0.0, st - 0.7))
     if flick: rost = np.maximum(rost, stufe(r1 * 0.5 + rauschen(rng, n, n, 40, 40) * 0.5, 0.52, 0.66) * 0.85)
@@ -145,8 +190,7 @@ def blech(zust, flick=False):
     a = a * (1 - rost[..., None]) + rfarbe * rost[..., None]
     rough = rough * (1 - rost) + 0.88 * rost; metal = metal * (1 - rost) + 0.08 * rost
     hoehe = blume * 0.25 + rost * (korn * 1.6) + walz * 0.15
-    m = mat_aus("ls_wellblech_%s%s" % ("flick_" if flick else "", zust), a, hoehe, np.clip(rough, 0, 1), np.clip(metal, 0, 1), 0.45)
-    _WC[key] = m; return m
+    return a, hoehe, rough, metal
 
 
 def nagel(): return C.flach((58, 48, 42), "ls_nagel", 0.55, 0.8)
@@ -155,7 +199,25 @@ def altholz(): return C.flach((104, 80, 56), "ls_holz_staender", 0.92)
 def stahl(): return C.flach((92, 90, 88), "ls_riegel_stahl", 0.55, 0.85)
 def zink(): return C.flach((128, 134, 138), "ls_zink_kante", 0.45, 0.8)
 def schraube(): return C.flach((138, 132, 122), "ls_schraube", 0.4, 0.9)
-def beton(zust): return C.mat("Concrete034", 2.0, "heil" if zust == "heil" else "verwittert", None, name="ls_sockelbeton_" + zust, strength=0.55)
+_BC = {}
+def beton(zust):
+    """Sockelbeton 1 x 0,25 m (1024 x 256 px) aus Concrete031 (CC0): Poren, zwei Ankerloecher je Meter, Spritzschmutz und Moos am Fuss."""
+    if zust in _BC: return _BC[zust]
+    w, h = 1024, 256; rng = np.random.default_rng(31)
+    q = Image.open(C.ROOT + "Concrete031/Concrete031_1K-JPG_Color.jpg").convert("RGB")
+    a = np.asarray(q.crop((0, 300, 576, 428)).resize((1152, 256), Image.LANCZOS), np.float32)
+    t = np.linspace(0, 1, 128)[None, :, None]; b = a[:, :w].copy(); b[:, :128] = a[:, w:] * (1 - t) + a[:, :128] * t; a = b * 1.22
+    X, Y = np.meshgrid(np.arange(w), np.arange(h))
+    poren = stufe(rauschen(rng, h, w, 3.5, 3.5), 0.76, 0.86); a = mix(a, (50, 48, 44), poren * 0.8)
+    loch = np.zeros((h, w)); ring = np.zeros((h, w))
+    for cx in (256, 768):
+        d = np.hypot(X - cx, Y - 118); loch = np.maximum(loch, 1 - stufe(d, 12, 16)); ring = np.maximum(ring, stufe(d, 14, 18) * (1 - stufe(d, 24, 30)))
+    a = mix(a, (165, 160, 150), ring * 0.45); a = mix(a, (38, 35, 32), loch * 0.95)
+    nass = stufe(Y / h + 0.5 * (rauschen(rng, h, w, 60, 40) - 0.5), 0.62, 0.92); a = mix(a, (64, 56, 42), nass * 0.55)
+    moos = nass * stufe(rauschen(rng, h, w, 22, 16), 0.55, 0.70); a = mix(a, (62, 74, 36), moos * 0.75)
+    hoehe = rauschen(rng, h, w, 6, 6) * 0.8 - poren * 1.6 - loch * 3.0
+    m = mat_aus("ls_sockelbeton_" + zust, a, hoehe, np.clip(0.86 + 0.1 * nass, 0, 1), np.zeros((h, w)), 0.9)
+    _BC[zust] = m; return m
 
 
 # ------------------------------------------------------------------ Holz
@@ -168,7 +230,7 @@ def brett(m, mat, ys, xl, xr, zf, zb, v_u=None, kante=None, cap=(True, True), qu
         f = [(xl[i], ys[i], zf[i]), (xr[i], ys[i], zf[i]), (xr[j], ys[j], zf[j]), (xl[j], ys[j], zf[j])]
         b = [(xl[i], ys[i], zb[i]), (xr[i], ys[i], zb[i]), (xr[j], ys[j], zb[j]), (xl[j], ys[j], zb[j])]
         for pts, mt, n in ((f, mat, (0, 0, 1.0)), (b, mat, (0, 0, -1.0))):
-            n = np.array(n); p = [np.array(q, float) for q in pts]; uv = [(q[1], (q[0] - min(xl)) / BH * 0.9) for q in pts] if quer else [(q[0], vv(q[1])) for q in pts]
+            n = np.array(n); p = [np.array(q, float) for q in pts]; uv = [(q[1], 0.2 + 0.6 * (q[0] - min(xl)) / max(max(xr) - min(xl), 1e-3)) for q in pts] if quer else [(q[0], vv(q[1])) for q in pts]
             if n[2] < 0: p, uv = p[::-1], uv[::-1]
             m._add(mt, p, [n] * 4, uv)
         m.quad(kante, f[0], f[3], b[3], b[0], hint=np.array([-1.0, 0, 0]))
@@ -192,10 +254,10 @@ def holz_front(m, form, zust, rng):
         k = (i * 3 + 1) % 5; sorte = "lasur"
         if form == "halb_unten" and i == 2: sorte = "ersatz"
         if form in ("ecke", "sockel") and i == 5: sorte = "rot"
-        if form == "voll" and i == 4: sorte = "rot"
+        if form == "voll" and i == {1: 4, 2: -1, 3: 1, 4: 6}[_TV[0]]: sorte = "rot"
         mat = holz(zust, k, sorte)
         stoss = [None]
-        if i % 3 == 1: stoss = [0.0]
+        if i in STOSS[_TV[0]]: stoss = [0.0]
         teile = [(x0, xmax)] if stoss[0] is None or not (x0 + 0.05 < 0.0 < xmax - 0.05) else [(x0, -0.0015), (0.0015, xmax)]
         for ti, (a, b) in enumerate(teile):
             br_l = br_r = False; tilt = 0.0; drop = 0.0; schief = 0.0
@@ -229,6 +291,11 @@ def _brett_i(m, rng, mat, zust, ya, yb, a, b, br_l, br_r, schief, x0, xmax, form
     xl = splitter(rng, a, -1, n) if br_l else [a] * n
     xr = splitter(rng, b, 1, n) if br_r else [b] * n
     xl = [min(max(v, x0), xmax) for v in xl]; xr = [min(max(v, x0), xmax) for v in xr]
+    if form == "giebel_rechts":                                  # Schraege: y <= x + 0,5
+        yb = min(yb, xr[-1] + 0.5)
+        if yb - ya < 0.006: return
+        ys = [ya, yb]; xr = [xr[0], xr[-1]]; xl = [max(xl[0], ya - 0.5), max(xl[-1], yb - 0.5)]
+        xl = [min(xl[0], xr[0]), min(xl[1], xr[1])]
     if form == "giebel_links":                                   # Schraege: y <= 0,5 - x
         yb = min(yb, 0.5 - xl[0])
         if yb - ya < 0.006: return
@@ -253,7 +320,7 @@ def _brett_i(m, rng, mat, zust, ya, yb, a, b, br_l, br_r, schief, x0, xmax, form
         _klemmen(m, mk, x0, xmax, 0.0 if form != "sturz" else 0.765, 1.0)
     for x in (-0.485, 0.0, 0.485):                               # Naegel
         ny = i * BH + voll_h * 0.34
-        if min(xl) + 0.012 < x < max(xr) - 0.006 and ya < ny < yb - 0.005 and not (form == "giebel_links" and x > 0.5 - ny - 0.03):
+        if min(xl) + 0.012 < x < max(xr) - 0.006 and ya < ny < yb - 0.005 and ny < top_x(form, x) - 0.03:
             if zust == "zerstoert" and rng.random() < 0.4: continue          # ausgerissene Naegel
             m.tube(nagel(), (x, ny + drop, 0.4935), (x, ny + drop, 0.4998), 0.0055, segs=7, col=False)
 
@@ -272,12 +339,12 @@ def holz_unterbau(m, form, zust, rng):
     x0, x1, y0, y1 = BEREICH[form]
     if form == "sockel": y0 = 0.235
     if form == "ecke": x1 = 0.478
-    top = lambda x: min(y1, 0.5 - x) if form == "giebel_links" else y1
+    top = lambda x: min(y1, top_x(form, x))
     for px in (-0.5, -0.03, 0.44):
         a, b = max(px, x0), min(px + (0.03 if px in (-0.5,) else 0.06), x1)
         if px == 0.44: a, b = max(0.47, x0), min(0.5, x1)          # Randstaender: zwei Haelften ergeben mit dem Nachbarn einen Pfosten
         if b - a < 0.01: continue
-        oben = top(a if form != "giebel_links" else b)
+        oben = top(b if form == "giebel_links" else a)
         if oben - y0 < 0.03: continue
         if zust == "zerstoert" and px == -0.03:
             kasten(m, altholz(), a, b, y0, y0 + 0.36, Z0, ZU); kasten(m, bruchholz(), a + 0.008, a + 0.024, y0 + 0.36, y0 + 0.43, Z0 + 0.003, ZU - 0.003)
@@ -286,8 +353,9 @@ def holz_unterbau(m, form, zust, rng):
     for ry in (y0, 0.47, y1 - 0.06):                                 # Riegel
         if ry < y0 - 0.001 or ry + 0.06 > y1 + 0.001: continue
         r = x1 if form != "giebel_links" else min(x1, 0.5 - ry - 0.06)
+        l = x0 if form != "giebel_rechts" else max(x0, ry + 0.06 - 0.5)
         for a, b in ((-0.47, -0.03), (0.03, 0.47)):
-            a, b = max(a, x0), min(b, r)
+            a, b = max(a, l), min(b, r)
             if zust == "zerstoert" and ry == 0.47 and a > 0: continue
             kasten(m, altholz(), a, b, ry, ry + 0.06, Z0, ZU - 0.001)
     if form in ("voll", "ecke", "ende", "sockel") and zust != "zerstoert":          # Strebe
@@ -366,12 +434,9 @@ def tafel(m, mat, x0, x1, unten, oben, loecher, beule=None):
                 m._add(mat, [p - np.array((0, 0, 0.0009)) for p in front][::-1], [-n for n in nn][::-1], uv[::-1])
 
 
-def blech_front(m, form, zust, rng):
-    x0, x1, y0, y1 = BEREICH[form]
-    if form == "ecke": x1 = 0.478
-    st = STUFE[zust]; mat = blech(zust)
-    unten = lambda x: y0 + (0.0 if form != "sockel" else 0.0)
-    oben = (lambda x: min(y1, max(y0, 0.5 - x))) if form == "giebel_links" else (lambda x: y1)
+def schaeden(form, zust):
+    y1 = BEREICH[form][3]; y0 = BEREICH[form][2]
+    oben = (lambda x: min(y1, max(y0, top_x(form, x))))
     loecher = []; beule = None
     if zust == "beschaedigt":
         loecher = [loch(0.12, 0.64, 0.14, 0.11, 3), loch(-0.30, 0.27, 0.05, 0.07, 9)]
@@ -380,17 +445,39 @@ def blech_front(m, form, zust, rng):
         loecher = [loch(0.10, 0.60, 0.34, 0.27, 5), loch(-0.22, 0.86, 0.17, 0.20, 6), loch(0.38, 0.22, 0.12, 0.17, 7)]
         oben = lambda x: y1 - 0.02 - 0.03 * abs(math.sin(23 * x)) - (0.20 if -0.36 < x < -0.08 else 0.0)
         beule = lambda x, y: 0.016 * math.exp(-((x + 0.24) / 0.2) ** 2 - ((y - 0.3) / 0.2) ** 2)
+    return oben, loecher, beule
+
+
+def flickblech(m, zust):
+    """Aufgeschraubtes altes Lackblech: liegt 2,8 mm auf der Welle, mit sichtbarer Kante, dunklem Falzrand und Schrauben rundum."""
+    fx0, fx1, fy0, fy1 = FLICK; fm = blech(zust, True); H = 0.0028
+    xs = [fx0 + (fx1 - fx0) * i / 30 for i in range(31)]
+    def flaeche(a, b, ya, yb, lift, mat, kanten=()):
+        q = [(a, ya), (b, ya), (b, yb), (a, yb)]
+        m._add(mat, [np.array((p[0], p[1], welle(p[0]) + lift)) for p in q], [welle_n(p[0]) for p in q], [(p[0], -p[1]) for p in q])
+    for a, b in zip(xs[:-1], xs[1:]):
+        flaeche(a, b, fy0, fy1, H, fm)
+        flaeche(a, b, fy0, fy0 + 0.007, H + 0.0004, stahl()); flaeche(a, b, fy1 - 0.007, fy1, H + 0.0004, stahl())
+        for yk, n in ((fy0, -1.0), (fy1, 1.0)):
+            m.quad(stahl(), (a, yk, welle(a)), (b, yk, welle(b)), (b, yk, welle(b) + H), (a, yk, welle(a) + H), hint=np.array((0, n, 0)))
+    for xk, n in ((fx0, -1.0), (fx1, 1.0)):
+        m.quad(stahl(), (xk, fy0, welle(xk)), (xk, fy1, welle(xk)), (xk, fy1, welle(xk) + H), (xk, fy0, welle(xk) + H), hint=np.array((n, 0, 0)))
+        a, b = sorted((xk, xk - n * 0.007)); flaeche(a, b, fy0, fy1, H + 0.0004, stahl())
+    punkte = [(x, y) for x in (fx0 + 0.022, (fx0 + fx1) / 2, fx1 - 0.022) for y in (fy0 + 0.024, fy1 - 0.024)] + [(x, (fy0 + fy1) / 2) for x in (fx0 + 0.022, fx1 - 0.022)]
+    for sx, sy in punkte:
+        z = welle(sx) + H
+        m.tube(zink(), (sx, sy, z - 0.0005), (sx, sy, min(z + 0.0012, ZF)), 0.0135, segs=10, col=False)
+        m.tube(schraube(), (sx, sy, z), (sx, sy, ZF), 0.0075, segs=6, col=False)
+
+
+def blech_front(m, form, zust, rng):
+    x0, x1, y0, y1 = BEREICH[form]
+    if form == "ecke": x1 = 0.478
+    mat = blech(zust)
+    unten = lambda x: y0
+    oben, loecher, beule = schaeden(form, zust)
     tafel(m, mat, x0, x1, unten, oben, loecher, beule)
-    if form == "halb_unten":                       # Handschrift: aufgeschraubtes Flickblech aus altem Lackblech
-        fx0, fx1, fy0, fy1 = 0.04, 0.37, 0.06, 0.40; fm = blech(zust, True)
-        for i in range(24):
-            a, b = fx0 + (fx1 - fx0) * i / 24, fx0 + (fx1 - fx0) * (i + 1) / 24
-            sa = (a - fx0) * 0.06
-            q = [(a, fy0 + sa), (b, fy0 + sa + (b - a) * 0.06), (b, fy1 + sa + (b - a) * 0.06), (a, fy1 + sa)]
-            m._add(fm, [np.array((p[0], p[1], welle(p[0]) + 0.0012)) for p in q], [welle_n(p[0]) for p in q], [(p[0], -p[1]) for p in q])
-        for sx in (fx0 + 0.02, (fx0 + fx1) / 2, fx1 - 0.02):
-            for sy in (fy0 + 0.035, fy1 - 0.02):
-                z = welle(sx); m.tube(schraube(), (sx, sy, z), (sx, sy, min(z + 0.005, ZF)), 0.008, segs=8, col=False)
+    if form == "halb_unten": flickblech(m, zust)
     # Schrauben mit Dichtscheibe auf jedem zweiten Wellenberg
     for k in range(0, NW, 2):
         sx = -0.5 + (k + 0.5) * WL
@@ -421,11 +508,21 @@ def blech_riegel(m, form, zust):
     hs = [h for h in RIEGEL if y0 - 0.03 < h < y1 + 0.03]
     if form in ("halb_unten", "viertel_ul"): hs = [0.09, 0.45]
     if form == "sturz": hs = [0.91]
+    oben, loecher, _ = schaeden(form, zust)
     for h in hs:
         a, b = x0, x1 if form != "giebel_links" else min(x1, 0.5 - h - 0.03)
+        if form == "giebel_rechts": a = max(x0, h + 0.03 - 0.5)
         if b - a < 0.05: continue
         stuecke = [(a, b, 0.0)]
-        if zust == "zerstoert" and h == 0.50: stuecke = [(a, -0.12, 0.0), (0.22, b - 0.006, 0.16)]
+        if zust == "zerstoert":                                   # Riegel nur dort, wo noch Blech daran haengt (nichts steht frei)
+            stuecke = []; anfang = None
+            for x in [a + i * 0.005 for i in range(int((b - a) / 0.005) + 2)]:
+                gedeckt = x <= b + 1e-6 and h + 0.02 < oben(x) and not any((lambda c: c and c[0] < h + 0.02 and c[1] > h - 0.02)(schnitte(p, x)) for p in loecher)
+                if gedeckt and anfang is None: anfang = x
+                if not gedeckt and anfang is not None:
+                    if x - anfang > 0.03: stuecke.append((anfang, min(x, b), 0.0))
+                    anfang = None
+            if anfang is not None: stuecke.append((anfang, b, 0.0))
         for (p, q, knick) in stuecke:
             ya, yb = max(h - 0.028, y0), min(h + 0.028, y1)
             mk = m.mark()
@@ -435,7 +532,7 @@ def blech_riegel(m, form, zust):
             kasten(m, stahl(), p, q, ya, ya + 0.014, Z0, Z0 + 0.003, ch=0.0)
             if knick:
                 c = np.array((q, h, 0.0)); R = rot_z(knick); m.xform(mk, R, c - R @ c)
-    if form in ("voll", "ecke", "ende", "sockel", "giebel_links") and x0 <= -0.5 + 1e-6:     # Windverband innen
+    if form in ("voll", "ecke", "ende", "sockel") and x0 <= -0.5 + 1e-6:     # Windverband innen
         h = min(0.90, y1 - 0.06)
         if zust != "zerstoert" and form != "giebel_links":
             brett(m, stahl(), [max(0.12, y0), h], [-0.47, 0.43], [-0.45, 0.45], [0.4638] * 2, [Z0] * 2)
@@ -443,6 +540,8 @@ def blech_riegel(m, form, zust):
 
 def blech_truemmer(m, zust, rng):
     if zust != "zerstoert": return
+    mk = m.mark(); kasten(m, stahl(), -0.22, 0.20, 0.0, 0.02, -0.025, 0.025, ch=0.0)        # herausgerissenes Riegelstueck, liegt am Boden
+    m.xform(mk, rot_y(0.35), (0.04, 0.0, 0.22))
     for k, (w, h, x, z, a) in enumerate(((0.34, 0.20, -0.14, 0.27, 0.3), (0.22, 0.16, 0.19, 0.33, -0.5), (0.16, 0.10, 0.02, 0.13, 1.1))):
         mk = m.mark()
         tafel(m, blech(zust), -w / 2, w / 2, lambda x: -h / 2 + 0.02 * math.sin(31 * x), lambda x: h / 2 - 0.03 * abs(math.sin(19 * x + k)), [])
@@ -465,6 +564,12 @@ def abschluss(m, art, form, zust, rng):
         if art == "holz": brett(m, holz(zust, 3), [0.75, 0.802], [-0.5] * 2, [0.5] * 2, [0.4998] * 2, [Z0] * 2)
         else: kasten(m, zink(), -0.5, 0.5, 0.75, 0.79, Z0, ZF, ch=0.004)
         kasten(m, zink(), -0.5, 0.5, 0.802 if art == "holz" else 0.79, 0.810 if art == "holz" else 0.80, 0.49, ZF, ch=0.0)
+    if form == "giebel_rechts":
+        mk = m.mark(); L = math.sqrt(2)
+        if art == "holz": brett(m, holz(zust, 1), [-0.082, 0.0], [0.08, 0.04], [L - 0.04, L], [0.4998] * 2, [0.488] * 2)
+        else: kasten(m, zink(), 0.05, L - 0.03, -0.065, 0.0, 0.4955, ZF, ch=0.0015)
+        m.xform(mk, rot_z(math.pi / 4), (-0.5, 0.0, 0.0))
+        _klemmen(m, mk, -0.5, 0.5, 0.0, 1.0)
     if form == "giebel_links":                                        # Ortgangbrett / -blech entlang der Schraege
         mk = m.mark(); L = math.sqrt(2)
         if art == "holz": brett(m, holz(zust, 1), [-0.082, 0.0], [0.04, -0.0], [L - 0.04, L - 0.08 + 0.0], [0.4998] * 2, [0.488] * 2)
@@ -473,7 +578,7 @@ def abschluss(m, art, form, zust, rng):
         _klemmen(m, mk, -0.5, 0.5, 0.0, 1.0)
     if form == "ecke":
         if art == "holz":                                             # Eckbretter auf beiden Seiten, Eckpfosten innen
-            mt = holz(zust, 3)
+            mt = holz(zust, 3, "eck", 1)
             for front in (True, False):
                 mk = m.mark()
                 brett(m, mt, [0.0, 1.0], [0.425] * 2, [0.5 if front else 0.4878] * 2, [ZF - 0.0002] * 2, [0.488] * 2, quer=True)
@@ -501,8 +606,8 @@ def _spiegeln_z(m, mk):
 
 
 # ------------------------------------------------------------------ Block
-def name_von(art, form, zust):
-    return "ls_block_wandset_%s_%s_1x1%s" % (art, form, "" if zust == "heil" else "_" + zust)
+def name_von(art, form, zust, var=1):
+    return "ls_block_wandset_%s_%s_1x1%s%s" % (art, form, "" if var == 1 else "_v%d" % var, "" if zust == "heil" else "_" + zust)
 
 
 def kollision(m, form, zust):
@@ -514,6 +619,8 @@ def kollision(m, form, zust):
     def k(a, b, c, d): m.cols.append(("box", (a, b, c, d, Z0, ZF)))
     if form == "giebel_links":
         for i in range(8): k(-0.5, 0.5 - (i + 0.5) / 8, i / 8, (i + 1) / 8)
+    elif form == "giebel_rechts":
+        for i in range(8): k(-0.5 + (i + 0.5) / 8, 0.5, i / 8, (i + 1) / 8)
     elif zust == "zerstoert":
         k(-0.5, 0.5, 0.0, 0.18); k(-0.5, -0.3, 0.18, 1.0); k(0.34, 0.5, 0.45, 1.0)
     else: k(x0, x1, y0, y1)
@@ -521,9 +628,10 @@ def kollision(m, form, zust):
     if zust == "zerstoert": m.cols.append(("box", (-0.35, 0.35, 0.0, 0.05, 0.15, 0.42)))
 
 
-def bau(art, form, zust):
-    name = name_von(art, form, zust)
+def bau(art, form, zust, var=1):
+    name = name_von(art, form, zust, var)
     rng = np.random.default_rng(zlib.crc32(name.encode()))
+    _TV[0] = var if form == "voll" else TEXVAR[form]
     m = Mesh()
     def haut(ziel):
         if art == "holz": holz_front(ziel, form, zust, rng); holz_unterbau(ziel, form, zust, rng)
@@ -560,13 +668,6 @@ def _bild(b):
     return Image.open(io.BytesIO(b)).convert("RGB")
 
 
-def _nahtlos(im):
-    """rechten Rand auf den linken ueberblenden (Kachelung in u)."""
-    a = np.asarray(im, np.float32); n = a.shape[1] // 8; w = a.shape[1] - n
-    t = np.linspace(0, 1, n)[None, :, None]; o = a[:, :w].copy(); o[:, :n] = a[:, w:w + n] * (1 - t) + a[:, :n] * t
-    return Image.fromarray(o.astype(np.uint8)).resize((a.shape[1], a.shape[0]), Image.LANCZOS)
-
-
 def atlas(name, meshes):
     """Alle Materialien der Meshes in eine Textur (1024 breit, u kachelt) legen und die UVs umrechnen."""
     mats = {}
@@ -589,10 +690,8 @@ def atlas(name, meshes):
             im = _bild(mt.custom[k]); e = lage[n]; a = e[0]
             if a == "flach":
                 kanal[k].paste(im.resize((1024, 72)), (0, max(e[1] - 4, 0))); continue
-            if a == "beton": im = _nahtlos(im.crop((0, 0, im.width // 2, im.height // 8)).resize((1024, 256), Image.LANCZOS))
-            elif a == "flick": im = im.resize((1024, 1024)).crop((0, 564, 1024, 1024))
+            if a == "flick": im = im.resize((1024, 1024)).crop((0, 564, 1024, 1024))
             else: im = im.resize((1024, e[2]), Image.LANCZOS)
-            if a == "beton" and k == 0: im = Image.fromarray((np.asarray(im, np.float32) * np.array((0.66, 0.64, 0.60), np.float32)).astype(np.uint8))     # Sockel: dunkler, erdiger Beton
             kanal[k].paste(im, (0, e[1]))
             kanal[k].paste(im.crop((0, 0, 1024, 1)).resize((1024, 4)), (0, max(e[1] - 4, 0)))           # Rand gegen Mip-Bluten
             kanal[k].paste(im.crop((0, e[2] - 1, 1024, e[2])).resize((1024, 4)), (0, e[1] + e[2]))
@@ -600,6 +699,7 @@ def atlas(name, meshes):
         import io
         b = io.BytesIO(); im.save(b, "JPEG", quality=q); return b.getvalue()
     ziel = Mat(name, name, custom=(j(kanal[0], 90), j(kanal[1], 90), j(kanal[2], 88)), metal=1.0, rough=1.0, uv=1.0)
+    ziel.atlas_h = H; ziel.farbstreifen_ab = min([e[1] - 4 for e in lage.values() if e[0] == "flach"] or [H]) / H
     for m in meshes:
         neu = dict(P=[], N=[], T=[], I=[], C=[], S=[])
         for mt, d in m.prims.items():
@@ -618,6 +718,27 @@ def atlas(name, meshes):
         m.prims = {ziel: neu}
 
 
+def texelpruefung(alle):
+    """Nachweis zu uv_pruefung 'Dichte schwankt': Texel je Meter (UV mal Bildgroesse) auf allen texturierten Front-/Rueckflaechen, getrennt u/v.
+    uv_pruefung vergleicht UV-Einheiten; im nicht quadratischen Atlas ist 1 m in v = 1024/H, in u = 1."""
+    for art in ("holz", "wellblech"):
+        werte = [[], []]; gew = []; roh = []
+        for key, m in alle.items():
+            if key[0] != art: continue
+            for mt, d in m.prims.items():
+                P = np.array(d["P"]); T = np.array(d["T"]); I = np.array(d["I"]).reshape(-1, 3)
+                for t in I:
+                    A = np.array((P[t[1]] - P[t[0]], P[t[2]] - P[t[0]])); n = np.cross(A[0], A[1]); l = np.linalg.norm(n)
+                    if l < 2e-4 or abs(n[2]) / l < 0.9 or T[t][:, 1].max() > mt.farbstreifen_ab: continue
+                    J = np.linalg.solve(A[:, :2], np.array((T[t[1]] - T[t[0]], T[t[2]] - T[t[0]])) * (1024, mt.atlas_h))
+                    du, dv = np.linalg.norm(J[:, 0]), np.linalg.norm(J[:, 1])
+                    du, dv = (dv, du) if abs(J[0, 0]) < abs(J[0, 1]) else (du, dv)        # senkrechte Eckbretter: u laeuft in y
+                    werte[0].append(du); werte[1].append(dv); gew.append(l); roh.append(dv / mt.atlas_h * mt.atlas_h / 1024)
+        g = np.array(gew)
+        for i, ax in enumerate("uv"):
+            w = np.array(werte[i]); print("Texeldichte %s %s: Median %.0f Texel/m, Flaechenanteil innerhalb +-10 %%: %.1f %%" % (art, ax, np.median(w), 100 * g[np.abs(w - 1024) <= 102].sum() / g.sum()))
+
+
 # ------------------------------------------------------------------ Lieferung und Tafel
 def masse(m):
     P = np.vstack([np.array(d["P"]) for d in m.prims.values() if d["P"]]); return P.min(0), P.max(0)
@@ -625,23 +746,25 @@ def masse(m):
 
 def liefern(aus):
     os.makedirs(aus, exist_ok=True); alle = {}; zeilen = []
-    plan = [(art, form, zust) for art in ("holz", "wellblech") for form in FORMEN for zust in (ZUST if form == "voll" else ("heil",))]
+    plan = [(art, form, zust, 1) for art in ("holz", "wellblech") for form in FORMEN for zust in (ZUST if form == "voll" else ("heil",))]
+    plan += [(art, "voll", "heil", v) for art in ("holz", "wellblech") for v in (2, 3, 4)]
     gebaut = {p: bau(*p) for p in plan}
-    for art in ("holz", "wellblech"):
-        for zust in ZUST:
-            gruppe = [gebaut[p][1] for p in plan if p[0] == art and p[2] == zust]
-            atlas("ls_wandduenn_%s_%s" % (art, zust), gruppe)
-    for (art, form, zust) in plan:
-                name, m = gebaut[(art, form, zust)]
-                lo, hi = masse(m)
-                assert lo[0] >= -0.5005 and hi[0] <= 0.5005 and lo[1] >= -0.0005 and hi[1] <= 1.0005 and lo[2] >= -0.5005 and hi[2] <= 0.5005, (name, lo, hi)
-                tri = sum(len(d["I"]) // 3 for d in m.prims.values())
-                assert tri <= 8000, (name, tri)
-                mm = [round(float(hi[i] - lo[i]), 3) for i in range(3)]
-                glbbau.SEITEN[0] = True
-                write_glb(os.path.join(aus, name + ".glb"), name, m, extras=dict(masse_m=mm, textur_quelle="eigen + ambientCG CC0"))
-                alle[(art, form, zust)] = m; zeilen.append((name, mm, tri, len({(mt, ) for mt in m.prims})))
-                print(name, mm, tri)
+    tv = lambda p: p[3] if p[1] == "voll" else TEXVAR[p[1]]
+    for art, zust, v in sorted({(p[0], p[2], tv(p)) for p in plan}):
+        atlas("ls_wandduenn_%s_%s_t%d" % (art, zust, v), [gebaut[p][1] for p in plan if p[0] == art and p[2] == zust and tv(p) == v])
+    for p_ in plan:
+        art, form, zust, var = p_
+        name, m = gebaut[p_]
+        lo, hi = masse(m)
+        assert lo[0] >= -0.5005 and hi[0] <= 0.5005 and lo[1] >= -0.0005 and hi[1] <= 1.0005 and lo[2] >= -0.5005 and hi[2] <= 0.5005, (name, lo, hi)
+        tri = sum(len(d["I"]) // 3 for d in m.prims.values())
+        assert tri <= 8000, (name, tri)
+        mm = [round(float(hi[i] - lo[i]), 3) for i in range(3)]
+        glbbau.SEITEN[0] = True
+        write_glb(os.path.join(aus, name + ".glb"), name, m, extras=dict(masse_m=mm, textur_quelle="eigen + ambientCG CC0"))
+        alle[(art, form, zust) if var == 1 else (art, form, zust, var)] = m; zeilen.append((name, mm, tri))
+        print(name, mm, tri)
+    texelpruefung(alle)
     return alle, zeilen
 
 
@@ -664,16 +787,21 @@ def tafel_bild(ziel, arbeit, alle):
         jobs.append(dict(titel=titel, glb=p, kamera=kam, aus=os.path.join(arbeit, key + ".png"), w=w, h=h))
     for art, titel in (("holz", "Holz"), ("wellblech", "Wellblech")):
         h = lambda f: g(art, f, "heil")
+        v = lambda n: g(art, "voll", "heil") if n == 1 else alle[(art, "voll", "heil", n)]
         teile = [(h("sockel"), (-2, 0, 0)), (h("sockel"), (0, 0, 0)), (h("sockel"), (1, 0, 0)), (h("ecke"), (2, 0, 0)),
-                 (h("voll"), (-2, 1, 0)), (h("sturz"), (-1, 1, 0)), (h("voll"), (0, 1, 0)), (h("halb_unten"), (1, 1, 0)), (h("ecke"), (2, 1, 0)),
-                 (h("voll"), (-2, 2, 0)), (h("voll"), (-1, 2, 0)), (h("voll"), (0, 2, 0)), (h("sturz"), (1, 2, 0)), (h("ecke"), (2, 2, 0)),
-                 (h("giebel_links"), (0, 3, 0)), (h("viertel_ul"), (1, 3, 0)), (h("ende"), (2, 3, 0)), (h("voll"), (-1, 3, 0))]
-        # linke Giebelseite als gespiegelte Kopie nur fuer das Bild
-        sp = Mesh(); _anhaengen(sp, h("giebel_links")); _spiegeln_x(sp); teile.append((sp, (-2, 3, 0)))
-        job(art + "_wand", titel + ": 5 m Hauswand aus den Teilen, Blick aus 5 m (hinter den Oeffnungen nichts)", teile, [0.1, 1.9, 0.2, 26, 4, 5.8, 63], 1000, 760)
-        job(art + "_nah", titel + ": nah (1,6 m), Ecke, Halbteil und Sockel", teile, [2.0, 0.9, 0.4, 36, 10, 2.3, 56], 1000, 640)
+                 (v(1), (-2, 1, 0)), (h("sturz"), (-1, 1, 0)), (v(3), (0, 1, 0)), (h("halb_unten"), (1, 1, 0)), (h("ecke"), (2, 1, 0)),
+                 (v(2), (-2, 2, 0)), (v(4), (-1, 2, 0)), (v(1), (0, 2, 0)), (h("sturz"), (1, 2, 0)), (h("ecke"), (2, 2, 0)),
+                 (h("giebel_rechts"), (-2, 3, 0)), (v(3), (-1, 3, 0)), (h("giebel_links"), (0, 3, 0)), (h("viertel_ul"), (1, 3, 0)), (h("ende"), (2, 3, 0))]
+        job(art + "_wand", titel + ": 5 m Hauswand aus den Teilen, Blick aus 6 m (hinter den Oeffnungen nichts)", teile, [0.1, 1.9, 0.2, 26, 4, 5.8, 63], 1000, 760)
+        job(art + "_nah", titel + ": nah (2,3 m), Ecke, Halbteil und Sockel", teile, [2.0, 0.9, 0.4, 36, 10, 2.3, 56], 1000, 640)
         for z in ZUST:
             job(art + "_" + z, {"heil": "heil (gebraucht)"}.get(z, z), [(g(art, "voll", z), (0, 0, 0))], [0.0, 0.48, 0.45, 26, 14, 1.75, 40], 500, 500)
+        for n in (2, 3, 4):
+            job(art + "_v%d" % n, "Variante _v%d" % n, [(v(n), (0, 0, 0))], [0.0, 0.48, 0.45, 0, 4, 1.6, 40], 500, 500)
+        job(art + "_v1", "Grundform", [(v(1), (0, 0, 0))], [0.0, 0.48, 0.45, 0, 4, 1.6, 40], 500, 500)
+        for z in ("heil", "verwittert"):                              # alte Wandsets (welle34, 1 m tief) als Charaktervorlage
+            alt = r"I:\LordSurvival\_neue_bloecke\welle34_wandsets\glb\ls_block_wandset_%s_voll_1x1%s.glb" % (art, "" if z == "heil" else "_" + z)
+            jobs.append(dict(titel="ALT " + z, glb=alt, kamera=[0.0, 0.48, 0.45, 26, 14, 1.9, 40], aus=os.path.join(arbeit, art + "_alt_" + z + ".png"), w=500, h=500))
         job(art + "_hinten", titel + ": Innenseite mit Unterkonstruktion", [(h("voll"), (-0.5, 0, 0)), (g(art, "voll", "beschaedigt"), (0.5, 0, 0))],
             [0.0, 0.5, 0.45, 160, 8, 2.0, 55], 1000, 500, False)
     # ein Blender-Prozess je Bildgroesse nacheinander, nie gleichzeitig
@@ -688,7 +816,7 @@ def tafel_bild(ziel, arbeit, alle):
     def lade(j):
         im = Image.open(j["aus"]).convert("RGBA"); bg = Image.new("RGBA", im.size, (150, 168, 188, 255)); bg.alpha_composite(im); return bg.convert("RGB")
     J = {os.path.basename(j["aus"])[:-4]: j for j in jobs}
-    H = 40 + sum(34 + 760 + 34 + 640 + 34 + 250 + 34 + 500 for _ in range(2))
+    H = 40 + sum(34 + 760 + 34 + 640 + 3 * (34 + 250) + 34 + 500 for _ in range(2))
     Cv = Image.new("RGB", (1000, H), (22, 22, 22)); d = ImageDraw.Draw(Cv)
     d.text((10, 8), "MUSTER duenne Wandsets 4 cm - Vorschau, kein Spielbild (Blender Cycles) - nicht ausgerollt", font=F, fill=(255, 220, 80))
     y = 40
@@ -699,6 +827,11 @@ def tafel_bild(ziel, arbeit, alle):
         for i, z in enumerate(ZUST):
             Cv.paste(lade(J[art + "_" + z]).resize((250, 250), Image.LANCZOS), (i * 250, y + 34)); d.text((i * 250 + 8, y + 38), J[art + "_" + z]["titel"], font=FK, fill=(0, 0, 0))
         y += 34 + 250
+        for text, keys in (("Varianten voll (Grundform, _v2, _v3, _v4):", [art + "_v%d" % n for n in (1, 2, 3, 4)]),
+                           ("Charaktervorlage: ALT heil / ALT verwittert  ->  NEU heil / NEU verwittert:", [art + "_alt_heil", art + "_alt_verwittert", art + "_heil", art + "_verwittert"])):
+            d.text((10, y + 5), text, font=F, fill=(255, 255, 255))
+            for i, k in enumerate(keys): Cv.paste(lade(J[k]).resize((250, 250), Image.LANCZOS), (i * 250, y + 34))
+            y += 34 + 250
         key = art + "_hinten"; d.text((10, y + 5), J[key]["titel"] + " (links heil, rechts beschaedigt)", font=F, fill=(255, 255, 255)); Cv.paste(lade(J[key]), (0, y + 34)); y += 34 + 500
     Cv.crop((0, 0, 1000, y)).save(ziel, quality=88)
 
