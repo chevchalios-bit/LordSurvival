@@ -31,8 +31,9 @@ BH, BT = 0.09, 0.06    # Kastenbaum Hoehe/Breite
 _C = {}
 
 
+AUSGEBLICHEN = {(176, 30, 26): (196, 104, 96), (238, 238, 234): (214, 212, 204), (44, 46, 48): (78, 78, 76)}
 def lack(name, rgb, st, scan="blue_metal_plate", k=2.5):
-    return PH.mat(scan, k, name=name + ["", "_alt", "_kaputt"][st], tint=rgb if st == 0 else tuple(int(c * 0.82 + 120 * 0.18) for c in rgb),
+    return PH.mat(scan, k, name=name + ["", "_alt2", "_kaputt2"][st], tint=rgb if st == 0 else AUSGEBLICHEN.get(rgb, rgb), dunkel=1.12 if rgb[0] > 200 and st == 0 else 1.0,
                   ruhig=(0.55, 0.15, 0.1)[st], n=512, metal=0.0, flach=(0.3, 0.1, 0.05)[st], rough_add=0.15,
                   rost_von="rusty_metal_02", rost=(0.06, 0.25, 0.35)[st], rost_fein=4, rost_ton=0.6, rost_farbe=(0.3, 0.22, 0.18))
 
@@ -76,16 +77,22 @@ def typenschild(st):
 
 def mats(zust):
     st = ST[zust]
-    return dict(st=st, rot=lack("ls_schranke_alt_rot", (176, 30, 26), st), weiss=lack("ls_schranke_alt_weiss", (230, 230, 224), st),
+    return dict(st=st, rot=lack("ls_schranke_alt_rot", (176, 30, 26), st), weiss=lack("ls_schranke_alt_weiss", (238, 238, 234), st),
                 alu=PH.mat("metal_plate_02", 1.5, name="ls_schranke_alt_alu2" + ["", "_alt", "_kaputt"][st], n=512, tint=((178, 181, 183), (160, 162, 160), (146, 146, 142))[st],
                            metal=0.25, rough_add=0.1 + 0.1 * st, flach=0.2),
                 anth=lack("ls_schranke_alt_anth", (44, 46, 48), st), gummi=PH.farbe("ls_schranke_gummi", (22, 22, 22), rough=0.85),
-                reflex_w=PH.farbe("ls_schranke_reflex_w%d" % st, (246, 246, 240) if st == 0 else (214, 212, 204), rough=0.35),
-                reflex_r=PH.farbe("ls_schranke_reflex_r%d" % st, (204, 36, 30) if st == 0 else (170, 60, 50), rough=0.35),
+                reflex_w=PH.farbe("ls_schranke_reflex_w%d" % st, (246, 246, 240) if st == 0 else (172, 172, 166), rough=0.35 if st == 0 else 0.7),
+                reflex_r=PH.farbe("ls_schranke_reflex_r%d" % st, (204, 36, 30) if st == 0 else (168, 120, 112), rough=0.35 if st == 0 else 0.7),
                 beton=PH.mat("concrete_wall_006", 2.0, name="ls_schranke_alt_beton" + ["", "_alt", "_kaputt"][st], n=512, metal=0.0, dunkel=(1.15, 1.02, 0.95)[st]),
                 stahl=PH.mat("rusty_metal_02", 1.0, name="ls_schranke_alt_rost", n=512, tint=(110, 58, 40), metal=0.5, rough_add=0.15),
                 guss=PH.mat("rusty_metal_02", 1.0, name="ls_schranke_alt_guss", n=512, tint=(92, 52, 36), metal=0.5, rough_add=0.2, flach=0.2),
-                rostrot=PH.mat("rusty_metal_02", 1.0, name="ls_schranke_alt_rostrot", n=512, tint=(150, 52, 34), metal=0.3, rough_add=0.1),
+                rostrot=PH.mat("blue_metal_plate", 1.2, name="ls_schranke_sockel_rot%d" % st, n=512, tint=((168, 44, 30), (170, 74, 58), (160, 70, 56))[st], metal=0.0,
+                               rough_add=0.15, rost_von="rusty_metal_02", rost=(0.35, 0.6, 0.7)[st], rost_flecken=(0.3, 0.5, 0.6)[st], saat=3 + st,
+                               rost_farbe=(0.36, 0.2, 0.12)),
+                sweiss=PH.mat("blue_metal_plate", 1.2, name="ls_schranke_sockel_weiss%d" % st, n=512, tint=((226, 224, 216), (206, 200, 186), (196, 190, 176))[st], metal=0.0,
+                              rough_add=0.15, rost_von="rusty_metal_02", rost=(0.3, 0.55, 0.65)[st], rost_flecken=(0.25, 0.45, 0.55)[st], saat=7 + st,
+                              rost_farbe=(0.36, 0.2, 0.12)),
+                moos=PH.farbe("ls_zi_moos", (46, 54, 26), 1.0, 0.0), laeuf=PH.farbe("ls_schranke_laeufer", (84, 46, 28), 0.9, 0.1),
                 ringel=ringel(st), schild=typenschild(st), gras=PH.farbe("ls_zaunholz_gras", (70, 88, 40), 0.9, 0.0))
 
 
@@ -132,11 +139,11 @@ def baum(B, m, L, rng, knick=None, bruch=None, x_start=0.1):
 
 
 def gegengewicht(B, m, x0, x1):
-    """dunkles geripptes Gegengewicht hinter dem Lagerkopf (Achse x, quer liegend)."""
-    B.tube(m["anth"], (x0, 0.0, 0.0), (x1, 0.0, 0.0), 0.062, segs=18, caps=True, col=False)
-    for xx in np.linspace(x0 + 0.02, x1 - 0.02, 7):
-        B.tube(m["anth"], (xx - 0.006, 0.0, 0.0), (xx + 0.006, 0.0, 0.0), 0.068, segs=18, caps=True, col=False)
-    B.box(m["anth"], x1, 0.1, -0.03, 0.03, -0.025, 0.025, ch=0.003, col=False)
+    """wie alt (Nahbild): kurzer grauer Kopfblock am Baumansatz, dahinter kurzes dunkles geripptes Gewicht."""
+    B.box(m["alu"], x0 + 0.1, 0.1, -BH / 2 - 0.01, BH / 2 + 0.01, -BT / 2 - 0.012, BT / 2 + 0.012, ch=0.006, col=False)
+    B.tube(m["anth"], (x0, 0.0, 0.0), (x0 + 0.1, 0.0, 0.0), 0.05, segs=18, caps=True, col=False)
+    for xx in np.linspace(x0 + 0.012, x0 + 0.088, 4):
+        B.tube(m["anth"], (xx - 0.005, 0.0, 0.0), (xx + 0.005, 0.0, 0.0), 0.056, segs=18, caps=True, col=False)
 
 
 def gehaeuse(M, m, x, zf, rng, delle=False):
@@ -153,8 +160,15 @@ def gehaeuse(M, m, x, zf, rng, delle=False):
     M.tri(sch, (x - 0.1, 0.22, z), (x + 0.1, 0.62, z), (x - 0.1, 0.62, z), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
     M.tube(m["alu"], (x - 0.07, 0.69, zf + 0.15), (x - 0.07, 0.69, zf + 0.162), 0.012, segs=10, col=False)
     M.box(m["anth"], x + 0.02, x + 0.09, 0.66, 0.72, zf + 0.15, zf + 0.158, ch=0.002, col=False)                   # Lueftungsgitter
-    for yy in (0.10, 0.75):                                              # Fussschrauben Gehaeuse
-        pass
+    if st:                                                                # Rostlaeufer von Deckel/Schloss, Gruenbelag an der Platte
+        for _ in range(4 + 3 * st):
+            xx = x + rng.uniform(-0.13, 0.13); y0 = rng.choice([0.8, 0.69, 0.22]); L = rng.uniform(0.05, 0.18) * (1 + 0.5 * st)
+            s_ = rng.choice([-1, 1]); M.box(m["laeuf"], xx - 0.004, xx + 0.004, y0 - L, y0, zf + s_ * 0.1506 - 0.0004, zf + s_ * 0.1506 + 0.0004, ch=0.0, col=False)
+        for (nx_, nz_) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if rng.random() < 0.85:
+                w_ = rng.uniform(0.15, 0.4); hh = rng.uniform(0.02, 0.045); ox = rng.uniform(-0.27 + w_ / 2, 0.27 - w_ / 2)
+                if nx_: M.box(m["moos"], x + nx_ * 0.2706 - 0.0005, x + nx_ * 0.2706 + 0.0005, 0.0, hh, zf + ox - w_ / 2, zf + ox + w_ / 2, ch=0.0, col=False)
+                else: M.box(m["moos"], x + ox - w_ / 2, x + ox + w_ / 2, 0.0, hh, zf + nz_ * 0.2706 - 0.0005, zf + nz_ * 0.2706 + 0.0005, ch=0.0, col=False)
     for (dx, dz) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
         M.tube(m["stahl"], (x + dx * 0.2, 0.05, zf + dz * 0.2), (x + dx * 0.2, 0.065, zf + dz * 0.2), 0.012, segs=6, col=False)
     if delle:
@@ -189,25 +203,55 @@ def sockel(M, m, zf, rng, zust):
     M.box(m["stahl"], -0.17, 0.17, 0.1, 0.112, zf - 0.17, zf + 0.17, ch=0.003, col=False)
     for (dx, dz) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
         M.tube(m["guss"], (dx * 0.13, 0.112, zf + dz * 0.13), (dx * 0.13, 0.13, zf + dz * 0.13), 0.014, segs=6, col=False)
-    mk = M.mark()
-    y = 0.112; k = 0
-    while y < 0.74 - 1e-3:                                               # Rohr 0,1 m im Quadrat, Bandagen rot/weiss
-        y1 = min(0.74, y + 0.13); M.box(m["rostrot"] if k % 2 == 0 else m["weiss"], -0.05, 0.05, y, y1, zf - 0.05, zf + 0.05, ch=0.006, col=False); y = y1; k += 1
-    yk = 0.74
-    M.box(m["guss"], -0.07, 0.07, yk, yk + 0.14, zf - 0.07, zf + 0.07, ch=0.008, col=False)                      # Gusskopf
-    M.tube(m["guss"], (0, yk + 0.07, zf + 0.07), (0, yk + 0.07, zf + 0.1), 0.032, segs=6, col=False)              # Sechskant-Achsmutter
-    M.tube(m["stahl"], (0, yk + 0.07, zf + 0.1), (0, yk + 0.07, zf + 0.115), 0.012, segs=8, col=False)
-    M.tube(m["stahl"], (-0.07, yk + 0.08, zf), (-0.25, yk + 0.08, zf), 0.016, segs=10, col=False)                # Hebel zum Gegengewicht
-    M.box(m["rostrot"], -0.4, -0.25, yk + 0.01, yk + 0.15, zf - 0.07, zf + 0.07, ch=0.008, col=False)            # Gegengewicht
-    M.box(m["rostrot"], 0.07, 0.3, yk + 0.025, yk + 0.135, zf - 0.055, zf + 0.055, ch=0.006, col=False)          # Baumaufnahme
-    M.box(m["stahl"], 0.3, 0.42, yk + 0.01, yk + 0.15, zf - 0.07, zf + 0.07, ch=0.008, col=False)               # Klemmkasten (leer, Baum fehlt)
+    def rohr(T, y0, y1, k0):
+        y = y0; k = k0
+        while y < y1 - 1e-3:                                             # Rohr 0,1 m im Quadrat, Bandagen rot/weiss je 0,13 m
+            yb = min(y1, (math.floor((y - 0.112) / 0.13 + 1e-6) + 1) * 0.13 + 0.112)
+            T.box(m["rostrot"] if k % 2 == 0 else m["sweiss"], -0.05, 0.05, y, yb, zf - 0.05, zf + 0.05, ch=0.006, col=False); y = yb; k += 1
+    yk = 0.74; YKN = 0.45
+    rohr(M, 0.112, YKN, 0)
+    O = Mesh(); rohr(O, YKN, yk, int((YKN - 0.112) / 0.13))
+    H = Mesh(); A = Mesh()                                               # Kopf (H) und Baumarm (A)
+    H.box(m["guss"], -0.07, 0.07, yk, yk + 0.14, zf - 0.07, zf + 0.07, ch=0.008, col=False)                      # Gusskopf
+    H.tube(m["guss"], (0, yk + 0.07, zf + 0.07), (0, yk + 0.07, zf + 0.1), 0.032, segs=6, col=False)              # Sechskant-Achsmutter
+    H.tube(m["stahl"], (0, yk + 0.07, zf + 0.1), (0, yk + 0.07, zf + 0.115), 0.012, segs=8, col=False)
+    H.tube(m["stahl"], (-0.07, yk + 0.08, zf), (-0.25, yk + 0.08, zf), 0.016, segs=10, col=False)                # Hebel zum Gegengewicht
+    H.box(m["rostrot"], -0.4, -0.25, yk + 0.01, yk + 0.15, zf - 0.07, zf + 0.07, ch=0.008, col=False)            # Gegengewicht
+    A.box(m["rostrot"], 0.07, 0.3, yk + 0.025, yk + 0.135, zf - 0.055, zf + 0.055, ch=0.006, col=False)          # Baumaufnahme
+    A.box(m["stahl"], 0.3, 0.42, yk + 0.01, yk + 0.15, zf - 0.07, zf + 0.07, ch=0.008, col=False)               # Klemmkasten (leer, Baum fehlt)
     for xx in (0.12, 0.25):
-        M.tube(m["guss"], (xx, yk + 0.135, zf), (xx, yk + 0.15, zf), 0.01, segs=6, col=False)
-    if zust == "zerstoert":                                              # Pfosten angefahren: schief, Kopf verdreht
-        a = math.radians(rng.uniform(7, 10)) * (1 if rng.random() < 0.5 else -1)
-        M.xform(mk, None, (0, -0.112, -zf)); M.xform(mk, np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]), (0, 0.112, zf))
-    elif zust == "beschaedigt":
-        a = math.radians(rng.uniform(3, 5)); M.xform(mk, None, (0, -0.112, -zf)); M.xform(mk, np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]), (0, 0.112, zf))
+        A.tube(m["guss"], (xx, yk + 0.135, zf), (xx, yk + 0.15, zf), 0.01, segs=6, col=False)
+    if st:                                                               # Rostlaeufer unter Kopf/Muttern, Gruenbelag am Beton
+        for _ in range(3 + 3 * st):
+            xx = rng.uniform(-0.04, 0.04); L = rng.uniform(0.06, 0.2) * (1 + 0.4 * st); sz = rng.choice([-1, 1])
+            O.box(m["laeuf"], xx - 0.005, xx + 0.005, yk - L, yk, zf + sz * 0.0505 - 0.0004, zf + sz * 0.0505 + 0.0004, ch=0.0, col=False)
+        for (nx_, nz_) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            w_ = rng.uniform(0.2, 0.45); hh = rng.uniform(0.03, 0.07); ox = rng.uniform(-0.27 + w_ / 2, 0.27 - w_ / 2)
+            if nx_: M.box(m["moos"], nx_ * 0.2706 - 0.0005, nx_ * 0.2706 + 0.0005, 0.0, hh, zf + ox - w_ / 2, zf + ox + w_ / 2, ch=0.0, col=False)
+            else: M.box(m["moos"], ox - w_ / 2, ox + w_ / 2, 0.0, hh, zf + nz_ * 0.2706 - 0.0005, zf + nz_ * 0.2706 + 0.0005, ch=0.0, col=False)
+    def rot_z(T, a, px, py):
+        T.xform(({}, 0), None, (-px, -py, 0)); T.xform(({}, 0), np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]), (px, py, 0))
+    if zust == "beschaedigt":                                            # Arm nach unten verbogen, Kopf schief
+        rot_z(A, -math.radians(rng.uniform(12, 16)), 0.07, yk + 0.08); merge(H, A); rot_z(H, math.radians(rng.uniform(4, 6)), 0.0, yk)
+        merge(O, H)
+    elif zust == "zerstoert":                                            # Pfosten bei 0,45 geknickt, Kopf abgebrochen liegt am Boden
+        a = math.radians(rng.uniform(16, 22)) * (1 if rng.random() < 0.5 else -1)
+        Rk = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, math.cos(0.12), -math.sin(0.12)], [0, math.sin(0.12), math.cos(0.12)]])
+        O.xform(({}, 0), None, (0, -YKN, -zf)); O.xform(({}, 0), Rk, (0, YKN, zf))                       # seitlich geknickt
+        for j in range(6):                                               # Knickfalte: gezackte Blechlappen
+            xx = rng.uniform(-0.05, 0.05); zz = zf + rng.choice([-1, 1]) * 0.05
+            p0 = np.array([xx, YKN, zz]); M.tri(m["rostrot"], p0, p0 + np.array([0.02, rng.uniform(0.01, 0.04), 0.0]), p0 + np.array([-0.02, rng.uniform(0.01, 0.03), 0.0]))
+            M.tri(m["rostrot"], p0 + np.array([-0.02, rng.uniform(0.01, 0.03), 0.0]), p0 + np.array([0.02, rng.uniform(0.01, 0.04), 0.0]), p0)
+        rot_z(A, -math.radians(rng.uniform(20, 30)), 0.07, yk + 0.08); merge(H, A)
+        H.xform(({}, 0), None, (0, -(yk + 0.07), -zf))
+        H.xform(({}, 0), np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]]), (0, 0, 0))          # auf die Seite gekippt (Hebel bleibt waagerecht)
+        ga = math.radians(rng.uniform(10, 25)); H.xform(({}, 0), np.array([[math.cos(ga), 0, math.sin(ga)], [0, 1, 0], [-math.sin(ga), 0, math.cos(ga)]]), (0, 0, 0))
+        lo, hi = bounds(H); dz = -0.37 if zf > 0.01 else 0.37
+        H.xform(({}, 0), None, (-(lo[0] + hi[0]) / 2 + rng.uniform(-0.05, 0.05), -lo[1] + 0.1 + 0.002 if False else -lo[1] + 0.002, zf + dz - (lo[2] + hi[2]) / 2))
+        merge(M, H)
+    else:
+        merge(H, A); merge(O, H)
+    merge(M, O)
     for _ in range(2 + st):
         cx = rng.choice([-1, 1]) * rng.uniform(0.28, 0.4); cz = float(np.clip(zf + rng.uniform(-0.2, 0.2), -0.45, 0.45))
         for _k in range(int(rng.integers(4, 8))):
@@ -247,7 +291,7 @@ def baue(form, lage, zust, out, grund=False):
     knick = (rng.uniform(0.55, 0.7) * L, math.radians(rng.uniform(11, 14)) * (1 if zf <= 0 else -1)) if zust == "beschaedigt" else None
     bruch = rng.uniform(0.38, 0.5) * L if zust == "zerstoert" else None
     baum(B, m, L, rng, knick=knick, bruch=bruch)
-    gegengewicht(B, m, -0.36, -0.14)
+    gegengewicht(B, m, -0.3, -0.1)
     extras.update(schwenkraum_m=round(YB + L, 2))
     if zust == "zerstoert":                                              # Stumpf haengt, Reststueck liegt in der Zelle vor dem Gehaeuse
         a = math.radians(rng.uniform(5, 8)); Rz = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1]])
