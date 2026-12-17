@@ -10,8 +10,14 @@ from PIL import Image
 
 S = 0.1            # m je FBX-Einheit
 DY = 0.666 * S     # Knoten-Verschiebung der Meshes (Lcl Translation)
-RADIUS, BREITE = 0.33, 0.24
-SPUR, ACHS_V, ACHS_H = 0.7556, 1.6556, -1.2111    # aus dem Skript des Mods (Radmitten), nur als Maß
+RADIUS, BREITE = 0.36, 0.24
+# Maße (Lord 17.12.: Auto muss zur Spielergröße 1,80 m passen). Das Mod-Auto ist nur ca. 1,07 m hoch (Sitzhöhe zu niedrig für einen 1,80-m-Fahrer),
+# darum: Höhe um KY gestreckt, Bezug = tiefster Punkt der Karosserie (YG, wird zu y=0). Ergebnis: Höhe ca. 1,34 m (Cutlass real 1,34), Länge 4,9, Breite 1,87.
+YG, KY = -0.396, 1.18
+SPUR = 0.7556                      # Radmitte seitlich (Skript des Mods)
+RADMITTE_Z_V, RADMITTE_Z_H = -1.65, 1.25   # aus den Radlauföffnungen der Karosserie gemessen (Godot-Z, vorn = -Z)
+HUEFTE = (-0.435, 0.05)            # Fahrersitz: x (links = -X), z der Sitzfläche (Mitte des Schalensitzes, Modellmaß)
+SITZ_AUGE = 0.74                   # Augenhöhe über der Sitzfläche für 1,80-m-Spieler (Sitzhöhe Auge ca. 0,74 m)
 
 # Teilname im FBX -> (Teil im Spiel, Material)
 TEILE = [
@@ -28,7 +34,7 @@ TEILE = [
 SCHARNIER = {'Haube': (0.0, 9.42, 2.79), 'Kofferraumdeckel': (0.0, -16.93, 2.86), 'Tuer_VR': (9.07, 9.34, -0.57), 'Tuer_VL': (-9.07, 9.34, -0.57)}
 
 def umr(p):  # FBX (x,y,z) -> Godot (x, z, -y), Meter
-    return (p[0]*S, p[2]*S + DY, -p[1]*S)
+    return (p[0]*S, (p[2]*S + DY - YG)*KY, -p[1]*S)
 
 def geometrie(g):
     V = F.find(g, 'Vertices')[0][1][0]; P = F.find(g, 'PolygonVertexIndex')[0][1][0]
@@ -54,8 +60,8 @@ def geometrie(g):
                 N_.append(N[k] if N is not None and len(N) == len(P) else (N[v] if N is not None else (0, 1, 0)))
                 U_.append(U[UI[k]] if UI is not None else U[k])
     P_ = np.array(P_); N_ = np.array(N_); U_ = np.array(U_)
-    p2 = np.stack([P_[:, 0]*S, P_[:, 2]*S + DY, -P_[:, 1]*S], 1)
-    n2 = np.stack([N_[:, 0], N_[:, 2], -N_[:, 1]], 1)
+    p2 = np.stack([P_[:, 0]*S, (P_[:, 2]*S + DY - YG)*KY, -P_[:, 1]*S], 1)
+    n2 = np.stack([N_[:, 0], N_[:, 2]/KY, -N_[:, 1]], 1); n2 /= np.maximum(np.linalg.norm(n2, axis=1, keepdims=True), 1e-9)
     uv = np.stack([U_[:, 0], 1.0 - U_[:, 1]], 1)
     return p2.astype(np.float32), n2.astype(np.float32), uv.astype(np.float32)
 
@@ -149,16 +155,17 @@ def main(mod, out):
     # Räder (eigener Bau, Maße wie im Skript)
     rp, rn, ruv, ri = rad_mesh()
     rm = G.mesh(rp, rn, ruv, [(3, ri[0]), (4, ri[1])])
-    # Bodenhöhe: Unterkante Karosserie minus Bodenfreiheit
-    # Radmitte aus der Radhausöffnung der Karosserie gemessen (Oberkante Radlauf y=+0,30, Radmitte etwas darunter, Reifen füllen den Radlauf)
-    radmitte = 0.0; boden = radmitte - RADIUS
-    for nm, x, z in (('Rad_VL', SPUR, -ACHS_V), ('Rad_VR', -SPUR, -ACHS_V), ('Rad_HL', SPUR, -ACHS_H), ('Rad_HR', -SPUR, -ACHS_H)):
-        # FBX links = +X im Skript (Zomboid), im Modell liegt die Fahrertür "fl" bei x<0 -> Seiten passend zum Modell tauschen
-        G.nodes.append({'name': nm, 'mesh': rm, 'translation': [(-x), radmitte, z], **({'rotation': [0, 1, 0, 0]} if x < 0 else {})})
+    # Räder: Reifen stehen auf y=0 (Radmitte = RADIUS), Position aus den Radläufen
+    for nm, x, z in (('Rad_VL', -SPUR, RADMITTE_Z_V), ('Rad_VR', SPUR, RADMITTE_Z_V), ('Rad_HL', -SPUR, RADMITTE_Z_H), ('Rad_HR', SPUR, RADMITTE_Z_H)):
+        G.nodes.append({'name': nm, 'mesh': rm, 'translation': [x, RADIUS, z], **({'rotation': [0, 1, 0, 0]} if x > 0 else {})})
         G.nodes[0]['children'].append(len(G.nodes)-1)
-    # Wurzel hebt das Fahrzeug so an, dass die Reifen den Boden bei y=0 berühren
-    G.nodes[0]['translation'] = [0, -boden, 0]
+    # Fahrersitz-Marker (leere Knoten): Hüftpunkt auf der Sitzfläche, Auge darüber (für den Spieler beim Fahren)
+    sitzflaeche = (-0.05 - YG)*KY   # Sitzfläche liegt im Mod bei Modell-y -0,05 (aus dem Sitznetz gemessen)
+    G.nodes.append({'name': 'Fahrersitz_Huefte', 'translation': [HUEFTE[0], round(sitzflaeche, 4), HUEFTE[1]]})
+    G.nodes.append({'name': 'Fahrersitz_Auge', 'translation': [HUEFTE[0], round(sitzflaeche + SITZ_AUGE, 4), HUEFTE[1] - 0.10]})
+    G.nodes[0]['children'] += [len(G.nodes)-2, len(G.nodes)-1]
+    info['_huefte_y'] = round(sitzflaeche, 3); info['_auge_y'] = round(sitzflaeche + SITZ_AUGE, 3)
     G.save(out, None)
-    print(json.dumps({'dreiecke': info, 'gesamt': sum(info.values()), 'boden_y': boden, 'datei': out, 'bytes': os.path.getsize(out)}, indent=1))
+    print(json.dumps({'dreiecke': info, 'gesamt': sum(v for k, v in info.items() if not k.startswith('_')), 'datei': out, 'bytes': os.path.getsize(out)}, indent=1))
 
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2])

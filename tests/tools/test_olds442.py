@@ -16,15 +16,26 @@ class Olds442(unittest.TestCase):
 
     def test_masse_und_raeder(self):
         j = laden(); n = {x['name']: x for x in j['nodes']}
-        a = j['accessors'][j['meshes'][n['Karosserie']['mesh']]['primitives'][0]['attributes']['POSITION']]
-        laenge = a['max'][2] - a['min'][2]; breite = a['max'][0] - a['min'][0]
-        self.assertTrue(4.6 < laenge < 5.2, laenge); self.assertTrue(1.7 < breite < 2.1, breite)   # Cutlass real ca. 5,0 x 1,9 m
+        mn = [9, 9, 9]; mx = [-9, -9, -9]
+        for x in j['nodes']:
+            if 'mesh' in x and not x['name'].startswith('Rad'):
+                a = j['accessors'][j['meshes'][x['mesh']]['primitives'][0]['attributes']['POSITION']]
+                for i in range(3): mn[i] = min(mn[i], a['min'][i]); mx[i] = max(mx[i], a['max'][i])
+        laenge, breite, hoehe = mx[2] - mn[2], mx[0] - mn[0], mx[1] - mn[1]
+        self.assertTrue(4.8 < laenge < 5.2, laenge); self.assertTrue(1.8 < breite < 2.0, breite); self.assertTrue(1.28 < hoehe < 1.42, hoehe)   # Cutlass real 5,1 x 1,92 x 1,34
+        self.assertGreater(mn[1], -0.06)                          # Karosserie nicht im Boden
         radstand = n['Rad_HL']['translation'][2] - n['Rad_VL']['translation'][2]
-        self.assertAlmostEqual(radstand, 2.8667, places=3)
-        self.assertLess(n['Rad_VL']['translation'][0], 0)       # links = -X
+        self.assertTrue(2.7 < radstand < 3.0, radstand)           # real 2,84
+        self.assertLess(n['Rad_VL']['translation'][0], 0)         # links = -X
         self.assertGreater(n['Rad_VR']['translation'][0], 0)
-        boden = n['Olds442']['translation'][1] + n['Rad_VL']['translation'][1] - 0.33
-        self.assertAlmostEqual(boden, 0.0, places=3)            # Reifen berühren y=0
+        for r in ('Rad_VL', 'Rad_VR', 'Rad_HL', 'Rad_HR'): self.assertAlmostEqual(n[r]['translation'][1], 0.36, places=3)   # Reifen berühren y=0
+
+    def test_fahrersitz(self):
+        n = {x['name']: x for x in laden()['nodes']}
+        h, a = n['Fahrersitz_Huefte']['translation'], n['Fahrersitz_Auge']['translation']
+        self.assertLess(h[0], 0)                                  # Fahrer links (-X)
+        self.assertTrue(0.30 < h[1] < 0.50, h)                    # Sitzhöhe ü. Boden (real 0,35-0,45)
+        self.assertTrue(1.05 < a[1] < 1.22, a)                    # Augenhöhe sitzend, Kopf bleibt unter dem Dach (1,34 m außen)
 
     def test_dreiecke_klein(self):
         j = laden(); tri = 0
