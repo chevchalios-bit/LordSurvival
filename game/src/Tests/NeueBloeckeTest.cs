@@ -171,9 +171,10 @@ public static class NeueBloeckeTest
         Try("Dünne Wandsets: Material ls_wandduenn_* bekommt den Welt-Shader (Holz/Wellblech, Zustand)", () =>
         {
             var errs = new List<string>();
-            var tex = Godot.ImageTexture.CreateFromImage(Godot.Image.CreateEmpty(4, 4, false, Godot.Image.Format.Rgb8));
             foreach (var (name, holz, zustand) in new[] { ("ls_wandduenn_holz_heil_t1.seite_pz", true, 0), ("ls_wandduenn_wellblech_zerstoert_t1.seite_nz", false, 3) })
             {
+                // je Material eigene Textur: der Zwischenspeicher in WandsetStein.Duenn geht nach Albedo-RID (Lauf 18.12.)
+                var tex = Godot.ImageTexture.CreateFromImage(Godot.Image.CreateEmpty(4, 4, false, Godot.Image.Format.Rgb8));
                 var mesh = new Godot.BoxMesh { Material = new Godot.StandardMaterial3D { ResourceName = name, AlbedoTexture = tex } };
                 var root = new Godot.Node3D(); var mi = new Godot.MeshInstance3D { Mesh = mesh }; root.AddChild(mi);
                 WandsetStein.Anwenden(root);
