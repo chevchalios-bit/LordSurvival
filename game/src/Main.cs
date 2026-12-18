@@ -3931,6 +3931,9 @@ public partial class Main : Node3D
 
     /// <summary>Herstellungsdialog: Hand (idx -1) oder aufgestellte Station.</summary>
     private string _craftFilter;
+    /// <summary>Rezepte im Stationsdialog (OpenCraft) – auch vom Test FahrzeugeBeta0431 aufgerufen.</summary>
+    public static IEnumerable<Recipe> StationsRezepte(StationKind kind) => Craft.Angebot(Craft.RecipeKind(kind));
+
     private void OpenCraft(int idx, string note = null)
     {
         var st = StationOf(idx);
@@ -3995,14 +3998,14 @@ public partial class Main : Node3D
             sb.Append("Herstellen aus dem Rucksack. Läuft nebenbei weiter, auch unterwegs.\n");
         }
         sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Capacity:0} kg");
-        var cats = Craft.Angebot(Craft.RecipeKind(st.Kind)).Where(r => (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
+        var cats = StationsRezepte(st.Kind).Where(r => (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
         if (_craftFilter != null && !cats.Contains(_craftFilter)) _craftFilter = null;
         if (cats.Count > 1)
         {
             buttons.Add(((_craftFilter == null ? "▸ " : "") + "Filter: alle", () => { _craftFilter = null; OpenCraft(idx); }));
             foreach (var c in cats) { string cc = c; buttons.Add(((_craftFilter == c ? "▸ " : "") + $"Filter: {c}", () => { _craftFilter = cc; OpenCraft(idx); })); }
         }
-        foreach (var r in Craft.Angebot(Craft.RecipeKind(st.Kind)).Where(r => (_craftFilter == null || r.Category == _craftFilter)))
+        foreach (var r in StationsRezepte(st.Kind).Where(r => (_craftFilter == null || r.Category == _craftFilter)))
         {
             var miss = Craft.Missing(r, inv, _known, 1, st);
             var rr = r;

@@ -3,6 +3,7 @@ using System.Linq;
 using Godot;
 using LordSurvival.Actors;
 using LordSurvival.Vehicles;
+using LordSurvival.UI;
 
 namespace LordSurvival.Tests;
 
@@ -17,11 +18,16 @@ public static partial class TestRunner
         string[] aus = { "fahrrad", "fahrradrahmen", "fahrradlenker", "fahrradrad", "fahrradkette", "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor", "motorrad", "motorradrahmen", "motorradlenker", "motorradrad", "motorradmotor", "aufkleber_rabe", "aufkleber_rabenmark" };
         string[] an = { "quad", "quadrahmen", "quadrad" };
         bool alle = System.Environment.GetEnvironmentVariable("LS_ALLE_FAHRZEUGE") == "1";
-        // über denselben Weg wie Werkbank-/Schmiede-/Handfenster (Craft.Angebot), nicht über die Liste allein (Code-QS 18.12.)
-        var orte = Enum.GetValues<StationKind>().Select(k => (StationKind?)k).Append(null).ToList();
-        var angeboten = orte.SelectMany(o => Craft.Angebot(o)).Select(r => r.Id).ToHashSet();
-        var fehltAus = aus.Where(i => angeboten.Contains(i) != alle).ToList();
-        var fehltAn = an.Where(i => !angeboten.Contains(i)).ToList();
+        // über die Methoden, die die Fenster wirklich aufrufen (CraftWindow.Rezepte, Main.StationsRezepte), jeder Weg einzeln (Code-QS 18.12., Gegenprobe B)
+        var arten = Enum.GetValues<StationKind>();
+        var wege = new (string name, System.Collections.Generic.HashSet<string> ids)[]
+        {
+            ("Handfenster", CraftWindow.Rezepte(true, StationKind.Werkbank).Select(r => r.Id).ToHashSet()),
+            ("Stationsfenster", arten.SelectMany(k => CraftWindow.Rezepte(false, k)).Select(r => r.Id).ToHashSet()),
+            ("Stationsdialog", arten.SelectMany(k => LordSurvival.Main.StationsRezepte(k)).Select(r => r.Id).ToHashSet()),
+        };
+        var fehltAus = wege.SelectMany(w => aus.Where(i => w.ids.Contains(i) && !alle).Select(i => $"{w.name}:{i}")).ToList();
+        var fehltAn = wege.Skip(1).SelectMany(w => an.Where(i => !w.ids.Contains(i)).Select(i => $"{w.name}:{i}")).ToList();
         bool vorhanden = aus.All(i => Craft.All.Any(r => r.Id == i));
         bool fundrad = Craft.FundradAktiv == alle;
         Check("Fahrzeuge: Beta 0.43.1 bietet nur das Quad an (Fahrrad/Geländewagen/Motorrad in 0.43.2, Rezepte bleiben)", fehltAus.Count == 0 && fehltAn.Count == 0 && vorhanden && fundrad,

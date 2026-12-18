@@ -58,6 +58,8 @@ public partial class CraftWindow : Control
     }
 
     private bool Hand => _idx < 0;
+    /// <summary>Rezepte, die dieses Fenster anbietet (Handfenster oder Station) – auch vom Test FahrzeugeBeta0431 aufgerufen.</summary>
+    public static IEnumerable<Recipe> Rezepte(bool hand, StationKind station) => Craft.Angebot(hand ? null : station);
     private Inventory Inv => _host.Inv;
     private int _page, _rows = 7;
     private Label _pageLabel, _total;
@@ -408,7 +410,7 @@ public partial class CraftWindow : Control
         if (_recipesKnown == _host.Known.Count && _recipes.Count > 0) return _recipes;
         _recipesKnown = _host.Known.Count;
         _recipes.Clear();
-        _recipes.AddRange(Craft.Angebot(Hand ? null : _st.Kind)
+        _recipes.AddRange(Rezepte(Hand, _st.Kind)
             .OrderBy(r => r.Station == _st.Kind ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1));
         return _recipes;
     }
