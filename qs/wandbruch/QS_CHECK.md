@@ -93,3 +93,8 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - Gen0-Budget (DOTNET_GCgen0size, System.GC.Gen0Size) wirkt in .NET 8 nicht (Kleintest: gleiche Zahl Läufe). Große Felder > 85 KB (LOH) lösen volle Bereinigungen aus.
 - MeshBuilder-Vorrat für V/N/C (nach Vorbereiten, max. 96 MB), keine Delegaten/LINQ je Punkt in Fracture (Einfügesortierung wie List.Sort ≤ 16, erstes Minimum wie OrderBy.First).
 - Cloud: ~32 MB je Rakete. Netz bit-gleich. WandBruchTest 49/49, Suite 345/346 (nur Blutmond-Pulk, bekanntes Cloud-Rauschen), Rauchtest ok. PC-Messung über BB1 ~06:20 Berlin.
+
+## Runde 4 – 832eb561 (nach PC-Messung bfbbf2cf)
+- PC bfbbf2cf: Belegung Ø 270 → 126 KB/Bild, Spitze ~350 → ~152 MB, gc2 34 → 12, wand_ms max 3132 → 231 ms (Hänger weg); P1 bleibt: je Rakete ein Bild 42–57 ms (meist gc1). Ohne Raketen jetzt auch ein ~20-ms-gc1-Bild je Lauf (nicht Wandbruch).
+- Cloud-Aufteilung je Rakete: Einschlag-Rechnung ~4 MB, Neuaufbau-Task 28–57 MB, Upload im Hauptfaden 0,8 MB.
+- Abhilfe: KraterGitter als flacher Index (keine Liste/kein Feld je Zelle), Zwischenspeicher + Lochkollision im Pinned Object Heap (nie umkopiert). Neuaufbau-Task 19–34 MB. Netz bit-gleich, WandBruchTest 50/50, Suite 345/346 (Blutmond), Rauchtest ok.
