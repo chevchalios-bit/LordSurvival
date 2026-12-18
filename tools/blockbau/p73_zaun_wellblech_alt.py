@@ -40,7 +40,7 @@ HP, HB = 2.0, 1.95                          # Pfostenkopf (mit Kappe), Blechober
 RIEGEL = (0.32, 1.56)
 TQ = ("fab-angeglichen:rusty_corrugated_iron (ls_wellblech_verzinkt Herkunft unbelegt, Ton auf Messwert 70/63/51), "
       "cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit), cc0:ls_beton (= ls_beton_grau), "
-      "fab-angeglichen:weathered_planks (ls_holz_alt unbelegt, Farbreste auf Messwert 76/47/39), cc0:stahl_verzinkt_rostadern")
+      "fab-angeglichen:weathered_planks (ls_holz_alt unbelegt, Anstrich auf Messwert 76/47/39), cc0:stahl_verzinkt_rostadern")
 
 
 def mats(zust):
@@ -182,8 +182,8 @@ def feld(M, m, x0, x1, zf, rng, zust, mitte=True, flick=False, riss=None):
 
 
 def flickholz(st):
-    """Altholz der Brettflicken: Scan weathered_planks (Risse, Maserung), Ton grau mit Resten rotbrauner Farbe (alt 76/47/39),
-    dunkle Trockenrisse laengs, ausgewaschene Stellen; verwittert grauer."""
+    """Brettflicken: Scan weathered_planks (Maserung) unter rotbraunem Anstrich wie alt (76/47/39), matt/kreidig,
+    an Rissen und in Feldern abgeplatzt (graues Holz), dunkle Trockenrisse; verwittert ausgeblichen und mehr Abplatzer."""
     key = ("flickholz", st)
     if key in _C: return _C[key]
     al, nm, arm = PH.lade("weathered_planks"); N = 1024
@@ -193,21 +193,30 @@ def flickholz(st):
     rng = np.random.default_rng(zlib.crc32(("p73holz%d" % st).encode()))
     def rausch(c):
         return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
-    ton = np.array(((100, 90, 82), (112, 106, 98))[min(st, 1)], np.float32)
-    col = ton * lum[..., None] * (1 + (rausch((4, 12)) - 0.5) * 0.18)[..., None]
-    farbe = np.clip(rausch((5, 16)) * 1.25 - 0.35, 0, 1) ** 1.3 * (0.75, 0.5)[min(st, 1)]          # Reste der rotbraunen Farbe, laengs ausgewaschen
-    col = col * (1 - farbe[..., None]) + np.array((118, 58, 42), np.float32) * lum[..., None] * farbe[..., None]
-    lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    holz = np.array((88, 82, 76), np.float32) * lum[..., None] * (1 + (rausch((4, 12)) - 0.5) * 0.18)[..., None]     # graues Holz unter der Farbe
+    # rotbrauner Anstrich wie alt (Messwert 76/47/39 im Spielbild), matt und kreidig; verwittert ausgeblichen
+    ft = np.array(((100, 60, 49), (116, 82, 70))[min(st, 1)], np.float32)
+    kreide = 1 + (rausch((30, 90)) - 0.5) * 0.22 + (rausch((6, 20)) - 0.5) * 0.12
+    farbe_c = ft * (0.82 + 0.18 * lum[..., None]) * kreide[..., None]
+    # Abplatzer: Rauschfelder + entlang der Trockenrisse (unten gezeichnet) -> graues Holz sichtbar
+    chip = rausch((40, 120)) * 0.6 + rausch((12, 36)) * 0.4
+    deck = (chip < (0.66, 0.52)[min(st, 1)]).astype(np.float32)
+    rissm = Image.new("L", (N, N), 0); dr = ImageDraw.Draw(rissm)
+    risse = []
     for _ in range(int(150 + 80 * st)):
         x, y = rng.uniform(0, N), rng.uniform(0, N); L = rng.uniform(25, 140)
-        pts = [(x + rng.normal(0, 1.2) * j / 4, y + L * j / 4) for j in range(5)]
-        d.line(pts, fill=(30, 26, 22, int(rng.uniform(120, 230))), width=int(rng.integers(1, 3)))
-    for _ in range(30):
-        x, y, r = rng.uniform(0, N), rng.uniform(0, N), rng.uniform(6, 20)
-        d.ellipse((x - r * 0.5, y - r * 2, x + r * 0.5, y + r * 2), fill=(140, 134, 124, int(rng.uniform(25, 60))))
+        pts = [(x + rng.normal(0, 1.2) * j / 4, y + L * j / 4) for j in range(5)]; risse.append(pts)
+        dr.line(pts, fill=255, width=int(rng.integers(5, 11)))
+    rissm = np.asarray(rissm.filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255 * (rausch((20, 60)) > 0.35)
+    deck = np.clip(deck - rissm * 1.4, 0, 1)
+    deck = np.asarray(Image.fromarray((deck * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32)[..., None] / 255
+    col = holz * (1 - deck) + farbe_c * deck
+    lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for pts in risse:
+        d.line(pts, fill=(30, 24, 20, int(rng.uniform(120, 230))), width=int(rng.integers(1, 3)))
     c = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).convert("RGBA")
     c = Image.alpha_composite(c, lay.filter(ImageFilter.GaussianBlur(0.7))).convert("RGB")
-    rough = np.asarray(arm.resize((N, N)), np.uint8).copy(); rough[..., 2] = 0; rough[..., 1] = np.clip(rough[..., 1].astype(int) + 30, 0, 255)
+    rough = np.asarray(arm.resize((N, N)), np.uint8).copy(); rough[..., 2] = 0; rough[..., 1] = np.clip(rough[..., 1].astype(int) + 30, 0, 255); rough[..., 1] = np.maximum(rough[..., 1], (deck[..., 0] * 225).astype(np.uint8))
     m = Mat("ls_wbz_flickholz_%d" % min(st, 1), "x", custom=(PH._jpg(c, N, 90), PH._jpg(nm.resize((N, N)), N, 90), PH._jpg(Image.fromarray(rough), N, 88)),
             metal=1.0, rough=1.0, uv=1.0 / HK)
     m.noatlas = True; _C[key] = m
