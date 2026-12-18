@@ -59,3 +59,24 @@ Nicht angesehen (Tafel liegt vor): `schiebetor_3` (10 m), `hofzaun_*_2` (gerade/
 | Spind einzel/doppel | 2 | 8 | `spind_1`: zu und offen (Tuer 90 Grad, Kleiderstange, innen **tiefschwarz, ohne Inhalt/Boden lesbar**), Blau/Gruen, Lueftungsschlitze, Schildchen; zerstoert verbeult, schief und rostrot, bleibt auch im offen-Bild zu (gebogene Tuer, plausibel). Dreifach (`spind_2`): nicht angesehen. | Innenraum ohne Licht (kein Ambient im Schrank). |
 | Karton klein/mittel/Stapel | 2 | 8 | `karton_1/3`: zu und offen (Klappen oben) laufen, Beschriftung ("SCHRAUBEN M8", "KUECHE GLAS!", "LAGER 3"), Klebeband; zerstoert: feucht-dunkel, schief, Stapel als Banane verbogen (wirkt weich wie Gummi). Lang/Umzug (`karton_2`): nicht angesehen. | - |
 
+## P Leistung (Schritt 2: Release-Export und Messung)
+- Export: Release-Export (`Windows Desktop`, Shader-Baker aus) nach `E:\LordSurvival_bloecke_export\` (Cache auf E:), Dauer 4589 s, Exit 0, **PCK 21,7 GB** (alle Resourcen, darunter die rund 12 000 neuen Block-Importe und `_muster1812`). Das ist fuer ein Spiel nicht tragbar: die Anmeldung zieht alle Blockfamilien samt Texturen in den Export (Hinweis fuer das Verpacken: Muster/Quelltexturen vom Export ausschliessen).
+- Messklasse `Lauf1812Mess` (nur lokal, **nicht eingecheckt**): 60 s, 240 Warmlaufbilder, Fenster 1600x900, VSync aus, RTX 4080, Forward+, Build **RELEASE**. Dazu im Export nur lokal ein Szenenwechsel in `Main` (ebenfalls nicht eingecheckt, zurueckgenommen), weil Release keine Szenenpfade auf der Kommandozeile erlaubt.
+- Aufbau: 6 Fenster 1x1 (PVC/Holz, 5 Farben) in einer Klinkerwand 13x3, 5 m, gegen dieselbe Wand mit 6 Lochern **ohne** Fenster.
+
+| Messung (60 s) | mit Fenstern | ohne Fenster |
+|---|---|---|
+| Bilder | 40 150 (669 FPS) | 41 664 (694 FPS) |
+| Bildzeit Mittel / p99 / max | 1,49 / 2,0 / 8,0 ms (Zeitgeber 1 ms grob) | 1,44 / 2,0 / 2,0 ms |
+| **Bytes je Bild** (Haupt-Thread, `GC.GetAllocatedBytesForCurrentThread`) | Mittel 0,1, Median 0, **40 149 von 40 150 Bildern mit 0 B**, Spitze einmal 4600 B | gleich: 0 B in 41 663 von 41 664 |
+| **Drawcalls** | **196** konstant | **62** konstant |
+
+- Ergebnis: die Fensterbloecke kosten **+134 Drawcalls fuer 6 Fenster (rund 22 je Fenster, inkl. Schatten-/Tiefenpass)**. Hochgerechnet auf ein Haus mit 20 bis 30 Fenstern +450 bis 650 Drawcalls; das Ziel 5 B je Bild (Haupt-Thread, Szene steht) wird erreicht. Das Fenstermuster ist **nicht Hordennacht** (keine Zombies, kein Gras-Vollbetrieb, keine Endgrafik): die Prueflatte R (13,99 ms) und 144 FPS in der Hordennacht sind damit **nicht** nachgewiesen. Bytes nur Haupt-Thread, Godot-Hintergrundthreads nicht erfasst.
+- Ursachenvermutung 22 Drawcalls je Fenster: jedes Fenster besteht aus mehreren Flaechen (Rahmen, Glas, Fluegel, Sims, Dichtung) mit je eigenem Material, die nicht zusammengefasst sind (Merge je Familie waere moeglich).
+- Offen: Debug-Messungen zaehlen nicht; Messung in der Hordennacht mit Endgrafik fehlt weiter.
+
+## V / Master-Abgleich
+- 7-Days-Vergleich (Bild neben 7 Days) und Echtfoto-Referenz: **nicht gemacht** (nicht Teil dieses Laufs, kein 7-Days-Zugriff in der Nacht).
+- Master v19 Kap. 13d: BB1 bis BB3 als Spielbilder geliefert; **keine Familie "fertig"**. Beste Noten 2 (Schiebetor/Eisentor/Scheunentor/Spind/Karton), schwaechste: Markise zerstoert 2/8 bis Maschendraht Garten 4/4, Stahlbeton 4/4, Putz 4/4.
+- Hauptbefunde fuer die Nacharbeit: (1) Fernsicht 20 m: Maschendraht und Stahlbeton zerfallen in Punkte/Kacheln; (2) Rost/Zustaende sind vielfach nur Farbfleck-Kacheln ohne Verlauf (Schiebetor, Werkbank, Hofzaun); (3) Holzwand/Beton wiederholen im 1-m-Raster sichtbar; (4) Spindinnenraum tiefschwarz; (5) Rote Plattenflecken Werkbank; (6) 3 rote Tests (Modelle/Maasse, Lampen/Tore, Fluegel-/Tuerkanaele) mit Eigentuemern aus Commit 7871e3904.
+- Nicht angesehen: `stahlbeton_3`, `putz_varianten_2`, `schiebetor_3`, `hofzaun_*_2`, `eisentor_2`, `glastore_3`, `scheunentor_3`, `maschendraht` Bewegung, `spind_2`, `karton_2`. Volle Suite und Rauchtest nicht gelaufen.
