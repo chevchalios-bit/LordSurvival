@@ -262,8 +262,9 @@ public static class BaumScanTest
         // Walddichte wie im Spiel: WorldGen.Forest an einem Waldort > 0,5 und auf freier Wiese kleiner
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" }); float wmax = 0, wmin = 1;
         for (int i = 0; i < 400; i++) { float f = w.Forest(-1500 + i * 7.3f, 300 - i * 5.1f); wmax = MathF.Max(wmax, f); wmin = MathF.Min(wmin, f); }
-        bool ok = Art.StreuAktiv == an && an && lagen == 10 && wmax > 0.55f && wmin < 0.15f;
-        return (ok, $"aktiv {an}, Lagen {lagen}, Walddichte {wmin:0.00}–{wmax:0.00}");
+        int grund = Art.Terrain.GetShaderParameter("boden_alb").As<TextureLayered>()?.GetLayers() ?? 0;   // + 3 Waldgrund-Lagen (Lord 18.12. 11:19)
+        bool ok = Art.StreuAktiv == an && an && lagen == 10 && grund == 11 && Art.GroundTone.Length == 11 && wmax > 0.55f && wmin < 0.15f;
+        return (ok, $"aktiv {an}, Lagen {lagen}, Bodenlagen {grund}, Walddichte {wmin:0.00}–{wmax:0.00}");
     }
 
     private static (bool, string) BodenScans()
@@ -286,11 +287,11 @@ public static class BaumScanTest
         Node3D a;
         try { a = TreeModels.BirkenHalter(Liste(60), 0, new Vector3(32, 0, 32), 140f); }
         finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("bodenscans", false); }
-        // Bodenanschluss (Lord 18.12. „wie aus einem Guss“): Fichtenwald nimmt Bodenlage 2 (Waldboden), Birkenwald Lage 1 (Laub)
+        // Bodenanschluss (Lord 18.12. „wie aus einem Guss“): Fichtenwald nimmt Bodenlage 8 (Nadelboden), Birkenwald Lage 10 (Moosboden)
         int Lage(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => x.Name.ToString().StartsWith("BodenScan"))
             .Select(x => x.MaterialOverride is ShaderMaterial s ? (int)s.GetShaderParameter("boden_lage") : -1).DefaultIfEmpty(-1).Min();
         int ln = Lage(n0), lb = Lage(b0);
-        if (ln != 2 || lb != 1) fehler.Add($"Bodenlage Fichte {ln}, Birke {lb}");
+        if (ln != 8 || lb != 10) fehler.Add($"Bodenlage Fichte {ln}, Birke {lb}");
         int zn = Zahl(n0), zb = Zahl(b0), zf = Zahl(f1), za = Zahl(a);
         n0.Free(); b0.Free(); f1.Free(); a.Free();
         if (zn <= 0 || zb <= 0 || zf != 0 || za != 0) fehler.Add($"Fichte {zn}, Birke {zb}, fern {zf}, LS_AUS {za}");

@@ -236,7 +236,7 @@ public static class TreeModels
         sm.SetShaderParameter("orm_tex", GD.Load<Texture2D>(BodenPfad + name + "_orm.webp"));
         var t = BodenScanTon.TryGetValue(name, out var ton) ? ton : Colors.White;
         sm.SetShaderParameter("ton", new Vector3(t.R, t.G, t.B));
-        int lage = nadel ? 2 : 1;
+        int lage = nadel ? 8 : 10;   // Waldgrund-Lagen (Nadelboden / Moosboden), Lord 18.12. 11:19
         var boden = GD.Load<TextureLayered>("res://assets/materials/ground/boden_albedo.webp");
         if (boden != null) sm.SetShaderParameter("boden_alb", boden);
         else sm.SetShaderParameter("streu", 0f);

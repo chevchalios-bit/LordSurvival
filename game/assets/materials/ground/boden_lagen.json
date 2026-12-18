@@ -118,5 +118,50 @@
    70,
    54
   ]
+ },
+ {
+  "lage": 8,
+  "name": "wald_nadelboden_fallen_pine_needles",
+  "quelle": "Quixel Megascans über Fab (Lords Konto)",
+  "lizenz": "Fab Standard License, nur privat",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   77,
+   58,
+   41
+  ]
+ },
+ {
+  "lage": 9,
+  "name": "wald_moos_forest_moss",
+  "quelle": "Quixel Megascans über Fab (Lords Konto)",
+  "lizenz": "Fab Standard License, nur privat",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   54,
+   55,
+   5
+  ]
+ },
+ {
+  "lage": 10,
+  "name": "wald_moosboden_mossy_forest_floor",
+  "quelle": "Quixel Megascans über Fab (Lords Konto)",
+  "lizenz": "Fab Standard License, nur privat",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   48,
+   51,
+   12
+  ]
  }
 ]

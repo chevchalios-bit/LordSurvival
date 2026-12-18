@@ -30,7 +30,7 @@ uniform bool scans_aktiv = false;
 uniform sampler2DArray boden_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray boden_nrm : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float scan_meter = 2.4;            // Kachelgröße in m (Scan 2 m, etwas gestreckt)
-uniform vec3 lage_ton[8];                  // Farbabgleich je Lage (linear, mal Scanfarbe)
+uniform vec3 lage_ton[11];                  // Farbabgleich je Lage (linear, mal Scanfarbe)
 uniform float scan_nah = 70.0;             // bis hier volle Scanschärfe, danach Übergang in die Fernfarbe
 uniform float scan_fern = 160.0;
 
@@ -214,9 +214,21 @@ void fragment() {
 	// (Bild-QS R2: graue Tupfen im Laub / helle Kiesel im Hochgebirge in festen Abständen)
 	float t_mix = wr(pr * 0.75 + vec2(17.0, 4.0)) * 0.75 + g_fl * 0.25;
 	float scan_m = scans_aktiv ? 1.0 - smoothstep(scan_nah, scan_fern, dist) : 0.0;
+	// Waldzonen (Lord 18.12. 11:04 „zu gleichmäßig“): zone 15 m, feucht = Mulden dunkel/Moos, trocken = graue Nadelinseln.
+	// Werden vom Waldgrund (Lagen 8–10) und von der Streu benutzt. wf = Walddichte ohne Wege/Hochgebirge (LS_AUS=waldstreu = aus).
+	float wf = streu_aktiv ? smoothstep(0.15, 0.55, wald) * (1.0 - bb.g) : 0.0;
+	float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
+	float zone = wr(pr * 0.065 + vec2(13.0, 27.0));
+	float feucht = smoothstep(0.44, 0.6, zone * 0.85 + g_lo * 0.15);   // Wertrauschen liegt meist bei 0,3–0,7 → schmale Schwelle
+	float trocken_w = smoothstep(0.5, 0.68, wr(pr * 0.11 + vec2(7.0, 51.0))) * (1.0 - feucht);
 	if (scans_aktiv) {
 		// Gewichte je Lage aus Biomen, Feldwegen und Rauschen
-		float w[8];
+		float w[11];
+		// Waldgrund (Lord 18.12. 11:19 „maximal 5, natürlicher, organischer“): vollflächige Megascans-Waldböden als eigene Lagen
+		// 8 Nadelboden, 9 Waldmoos, 10 Moosboden; Zonen wie die Streu (feuchte Mulden Moos, trockene Inseln Nadeln), Höhenblende im Lagenpaar
+		w[8] = wf * (0.35 + nadel_k) * (1.0 - 0.8 * feucht) * (0.6 + 0.8 * trocken_w);
+		w[9] = wf * (feucht * 1.4 + 0.15 * g_fl);
+		w[10] = wf * (0.75 + 0.5 * (1.0 - nadel_k)) * (1.0 - trocken_w) * (0.7 + 0.6 * g_fl);
 		float trocken = smoothstep(0.55, 0.9, g_lo) * 0.5;
 		w[0] = wiese * (1.0 - trocken) + ba.g * 0.8;   // Aue: feuchte Wiese als Grund (Bau/Welt R40: war nackter schwarzer Schlamm)
 		w[4] = wiese * trocken + bb.g * 0.35 + bb.b * 0.45 * (1.0 - flecken_oed(g_fl) * buendel);
@@ -231,7 +243,9 @@ void fragment() {
 		w[6] += bb.b * (0.1 + 0.7 * flecken_oed(g_fl) * buendel);  // Ödland: offene, trockene Erde in Flecken
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
-		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
+		for (int i = 0; i < 8; i++) w[i] *= 1.0 - 0.92 * wf;
+		w[1] += ba.r * wf * (1.0 - nadel_k) * 0.9;   // Laubwald behält sein Buchenlaub (Lage 1)
+		for (int i = 0; i < 11; i++) w[i] *= 1.0 - dirt_m;
 		// Wegbelag: Erde (halb trockene Lage, heller), Kies/Schotter oder Laub je Abschnitt
 		float wb = dirt_m * weg_maske;
 		w[6] += dirt_m * (1.0 - weg_maske) + wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
@@ -242,7 +256,7 @@ void fragment() {
 		// zwei stärkste Lagen
 		int i1 = 0, i2 = 1;
 		if (w[1] > w[0]) { i1 = 1; i2 = 0; }
-		for (int i = 2; i < 8; i++) {
+		for (int i = 2; i < 11; i++) {
 			if (w[i] > w[i1]) { i2 = i1; i1 = i; } else if (w[i] > w[i2]) { i2 = i; }
 		}
 		vec4 a1, n1, a2, n2;
@@ -287,7 +301,7 @@ void fragment() {
 		vec3 a_mittel = max(mix(m1, m2, f), vec3(0.01));
 		float det_k = 1.0 - 0.75 * smoothstep(20.0, 90.0, dist);
 		vec3 scan_det = mix(vec3(1.0), clamp(a.rgb / a_mittel, vec3(0.25), vec3(2.5)), det_k);
-		vec3 a_makro = mix(c * scan_det, a.rgb, 0.4 * det_k);
+		vec3 a_makro = mix(c * scan_det, a.rgb, mix(0.4, 0.85, wf) * det_k);   // Waldgrund trägt seine eigene Farbe
 		c = mix(c, a_makro, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
 		// Ferne: Scan-Normale und -AO abschwächen; einzelne steile Kiesel im Normalbild glänzten von oben als Raster je Kachel
@@ -301,32 +315,19 @@ void fragment() {
 		st_m *= 1.0 - 0.75 * insel;
 		if (insel > 0.0) c = mix(c, c * 0.4 + grass * 0.9, 0.6 * insel * smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m));   // grüne Grasnarbe unter den Halmen
 		if (st_m > 0.01) {
-			float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
-			float la = 0.0;                                                                              // durchgehender Nadelteppich (keine Fleckwahl: harte Kanten)
-			if (wr(wpos.xz * 0.05 + vec2(19.0, 2.0)) > nadel_k) la = 5.0;                              // Laubstreu, wo Laubbäume überwiegen
-			// Lord 18.12. 11:04 „zu gleichmäßig, mehr Abwechslung“: Zonen ohne Zusatz-Abtastung. zone 15 m (Streu dicht/lückig),
-			// feucht = Mulden dunkel/kühl/mehr Moos, trocken = helle warme Nadelinseln; Verzerrung aus den 2–6-m-Flecken bricht die Kachel.
-			float zone = wr(pr * 0.065 + vec2(13.0, 27.0));
-			float feucht = smoothstep(0.44, 0.6, zone * 0.85 + g_lo * 0.15);   // Wertrauschen liegt meist bei 0,3–0,7 → schmale Schwelle
-			float trocken = smoothstep(0.5, 0.68, wr(pr * 0.11 + vec2(7.0, 51.0))) * (1.0 - feucht);
-			float deck_z = mix(0.12, 1.0, smoothstep(0.38, 0.58, (1.0 - zone) * 0.5 + g_fl * 0.5));
-			vec2 warp = vec2(fl - 0.5, g_fl - 0.5) * 0.9;
-			c *= mix(1.0, 0.55, feucht * st_m);   // Humus in Mulden dunkler, schaut in lückigen Zonen durch
-			vec4 sa = texture(streu_alb, vec3((wpos.xz + warp) / streu_meter, la));
+			// Nadelteppich (früher Lage A) kommt jetzt vollflächig aus dem Waldgrund (Bodenscan-Lagen 8–10): eine Abtastung weniger
+			vec2 warp = vec2(fl - 0.5, g_fl - 0.5) * 0.9;   // Fleckenrauschen verzerrt die Kachel
 			float wb = wr(wpos.xz * 0.11 + vec2(11.0, 3.0));
 			float lb = wb < 0.2 ? 3.0 : (wb < 0.38 ? 4.0 : (wb < 0.56 ? 1.0 : (wb < 0.72 ? 7.0 : (wb < 0.86 ? 2.0 : 6.0))));   // Zweige, Nadelhaufen, Stöcke, Zapfen
 			vec2 q = mat2(vec2(0.6, 0.8), vec2(-0.8, 0.6)) * wpos.xz;
 			vec4 sb = texture(streu_alb, vec3((q + warp * 0.8) / (streu_meter * 1.15) + vec2(0.37, 0.71), lb));
-			float dA = clamp(sa.a * streu_deck * deck_z, 0.0, 1.0) * st_m * (0.8 + 0.2 * g_hi);
 			float dB = sb.a * st_m * smoothstep(0.25, 0.6, wr(wpos.xz * 0.27 + vec2(5.0, 61.0))) * mix(1.25, 0.6, feucht);       // Zweige nicht überall gleich dicht
 			const vec3 LW = vec3(0.2126, 0.7152, 0.0722);
-			vec3 fa = mix(vec3(dot(sa.rgb, LW)), sa.rgb, streu_saett) * streu_ton;
 			vec3 fb = mix(vec3(dot(sb.rgb, LW)), sb.rgb, streu_saett + 0.2) * streu_ton;
-			vec3 zton = mix(vec3(1.0), vec3(0.52, 0.56, 0.6), feucht) * mix(vec3(1.0), vec3(1.2, 1.17, 1.12), trocken) * (0.78 + 0.44 * g_fl);   // trocken = graue tote Nadeln
-			fa *= zton; fb *= mix(vec3(1.0), zton, 0.6);
-			c = mix(c, fa, dA);
+			vec3 zton = mix(vec3(1.0), vec3(0.52, 0.56, 0.6), feucht) * mix(vec3(1.0), vec3(1.2, 1.17, 1.12), trocken_w) * (0.78 + 0.44 * g_fl);   // trocken = graue tote Nadeln
+			fb *= mix(vec3(1.0), zton, 0.6);
 			// Moosflecken (Referenz 02/04): eigene Abtastung nur in Moosregionen (2–6 m Flecken), unter den Zweigen
-			float mo = smoothstep(0.58, 0.78, wr(wpos.xz * 0.21 + vec2(43.0, 17.0)) * 0.7 + g_fl * 0.3 + feucht * 0.5 - trocken * 0.3) * st_m;
+			float mo = smoothstep(0.58, 0.78, wr(wpos.xz * 0.21 + vec2(43.0, 17.0)) * 0.7 + g_fl * 0.3 + feucht * 0.5 - trocken_w * 0.3) * st_m;
 			if (mo > 0.01) {
 				vec2 qm = mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * wpos.xz;
 				vec4 sm = texture(streu_alb, vec3(qm / (streu_meter * 1.3) + vec2(0.13, 0.52), wr(wpos.xz * 0.09 + vec2(2.0, 9.0)) > 0.5 ? 8.0 : 9.0));
@@ -337,7 +338,7 @@ void fragment() {
 			c = mix(c, fb, dB);
 			// Relief (Lord-Referenz 01/02: Zweige liegen erhaben): Höhe = Helligkeit der Streu, Oberflächengradient nach Mikkelsen
 			if (fern_k < 0.999) {   // Liste P: Relief nur nah (ab 45 m ohnehin null)
-			float hs = (dot(fa, LW) * dA + dot(fb, LW) * dB * 1.5) * (1.0 - fern_k);
+			float hs = dot(fb, LW) * dB * 1.5 * (1.0 - fern_k);
 			vec3 dpx = dFdx(wpos), dpy = dFdy(wpos);
 			vec3 r1 = cross(dpy, wnrm), r2 = cross(wnrm, dpx);
 			float det = dot(dpx, r1);
@@ -345,8 +346,7 @@ void fragment() {
 			vec2 rel = -sg.xz * streu_relief;
 			s_n.xy += rel / max(1.0, length(rel) / 0.6);
 			}
-			s_rough = mix(s_rough, mix(0.9, 0.72, feucht), max(dA, dB));
-			s_n.xy *= 1.0 - 0.6 * dA;            // Streu deckt Kiesel/Steine des Scans zu
+			s_rough = mix(s_rough, mix(0.9, 0.72, feucht), dB);
 			s_ao *= mix(1.0, 0.8, dB);            // unter Zweigen dunkler (Kontakt)
 		}
 	}

@@ -86,6 +86,8 @@ public static class Art
     {
         new(0.30f, 0.52f, 0.36f), new(0.37f, 0.44f, 0.80f), new(0.59f, 0.70f, 0.78f), new(0.55f, 0.60f, 0.62f),
         new(0.40f, 0.50f, 0.40f), new(0.80f, 0.80f, 0.80f), new(0.70f, 0.70f, 0.70f), new(0.42f, 0.40f, 0.40f),
+        // Waldgrund (Lord 18.12. 11:19, Megascans über Fab): 8 Nadelboden, 9 Waldmoos (Scan sehr gelbgrün → entsättigt), 10 Moosboden
+        new(0.85f, 0.88f, 0.95f), new(0.75f, 0.85f, 2.4f), new(0.9f, 0.95f, 1.9f),
     };
 
     /// <summary>
