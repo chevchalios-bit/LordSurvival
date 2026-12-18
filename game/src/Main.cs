@@ -136,6 +136,8 @@ public partial class Main : Node3D
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         LoadBalance(args.Contains("--test"));
         LoadSettings(args.Contains("--test"));
+        if (LordSurvival.World.PoiCli.Handle(args) is int poiCode) { GetTree().Quit(poiCode); return; }   // --poi-katalog / --poi-pruefen (World/Poi/PoiCli.cs)
+        if (LordSurvival.Tools.PoiEditor.PoiEditorScene.Starten(this, args)) return;   // --poi-editor [datei] (Tools/PoiEditor, scenes/poi_editor.tscn)
         if (args.Contains("--test"))
         {
             string outDir = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
