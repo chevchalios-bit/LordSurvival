@@ -33,6 +33,7 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
+        Try("Stufe 5b R16: Waldabschnitt im Hauptfaden bauen (60 Bäume nah) unter 1,5 ms je Abschnitt, Fichte und Birke", HalterZeit);
         Try("Stufe 5b R11: Strauchschicht Robinie + Weide (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
         Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
         Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
@@ -227,6 +228,26 @@ public static class BaumScanTest
         if (za <= 0 || zf != 0 || zb != 0) fehler.Add($"Unterholz nah {za}, fern {zf}, LS_AUS {zb}");
         info.Add($"30 Fichten → {za} Jungfichten nah, fern {zf}, LS_AUS {zb}");
         return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
+    }
+
+    private static (bool, string) HalterZeit()
+    {
+        var l = Liste(60);
+        TreeModels.NadelHalter(l, 0, new Vector3(32, 0, 32), 110f).Free(); TreeModels.BirkenHalter(l, 0, new Vector3(32, 0, 32), 140f).Free();   // warm
+        double Mess(Func<Node3D> bau)
+        {
+            var best = double.MaxValue;
+            for (int i = 0; i < 5; i++)
+            {
+                var sw = System.Diagnostics.Stopwatch.StartNew(); var h = bau(); sw.Stop(); h.Free();
+                best = Math.Min(best, sw.Elapsed.TotalMilliseconds);
+            }
+            return best;
+        }
+        double n0 = Mess(() => TreeModels.NadelHalter(l, 0, new Vector3(32, 0, 32), 110f)), n1 = Mess(() => TreeModels.NadelHalter(l, 1, new Vector3(32, 0, 32), 110f));
+        double b0 = Mess(() => TreeModels.BirkenHalter(l, 0, new Vector3(32, 0, 32), 140f)), b1 = Mess(() => TreeModels.BirkenHalter(l, 1, new Vector3(32, 0, 32), 140f));
+        bool ok = n0 < 1.5 && b0 < 1.5 && n1 < 1.5 && b1 < 1.5;
+        return (ok, $"Fichte nah {n0:0.00} / fern {n1:0.00} ms, Birke nah {b0:0.00} / fern {b1:0.00} ms (bestes von 5, Cloud-CPU, headless: nur CPU-Seite)");
     }
 
     private static (bool, string) Straeucher()

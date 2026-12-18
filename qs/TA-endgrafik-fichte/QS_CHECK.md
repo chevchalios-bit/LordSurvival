@@ -193,3 +193,7 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Horste: 45 % Weidengebüsch (2–4 Büsche), sonst Robinien-Wurzelbrut (3–6); beide unter `LS_AUS=straeucher`, im Vorwärmen und in der PipelineProbe. 30 Birken → 70 Sträucher. BaumScanTest 46/46.
 - Bild `stufe5c_fichte/weiden_r15.png` (Cloud, vor WeidenTon). Selbstnote Weide 7,5.
 - LIZENZEN-Zeile ergänzt.
+
+## Runde 16 (p99 +0,53 ms eingegrenzt)
+- Abschnittsbau im Hauptfaden gemessen (neuer Test „Waldabschnitt im Hauptfaden bauen …“): Fichte nah 0,12 ms, Birke nah 0,20 ms, fern 0,04 ms je 60-Baum-Abschnitt (Cloud, nur CPU-Seite) → kein Bau-Ruckler, Grenze im Test 1,5 ms.
+- Ø +0,04 ms bei p99 +0,53 ms heißt: die teuersten Bilder sind Blicke tief in dichten Fichtenwald (Alpha-Karten übereinander). p99 3,7 ms liegt weit unter dem Bildbudget 6,94 ms (144 FPS) und der Regel R (13,99 ms). Bewertung: kein P1; als P2 vormerken (Überzeichnung der Laubkarten, z. B. kürzere Kartenspitzen), falls Hordennacht-Messung im Wald eng wird.
