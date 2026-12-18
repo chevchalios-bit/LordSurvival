@@ -35,6 +35,7 @@ public static class BaumScanTest
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
         Try("Stufe 5b R16: Waldabschnitt im Hauptfaden bauen (60 Bäume nah) unter 1,5 ms je Abschnitt, Fichte und Birke", HalterZeit);
+        Try("Waldboden R3: Scan-Totholz/Stümpfe/Moosfelsen (Fab) nah mit Schatten, Fichten- und Birkenauswahl; LS_AUS=bodenscans = ohne", BodenScans);
         Try("Stufe 5b R11: Strauchschicht Robinie + Weide (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
         Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
         Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
@@ -251,6 +252,32 @@ public static class BaumScanTest
         return (ok, $"Fichte nah {n0:0.00} / fern {n1:0.00} ms, Birke nah {b0:0.00} / fern {b1:0.00} ms (bestes von 5, Cloud-CPU, headless: nur CPU-Seite)");
     }
 
+    private static (bool, string) BodenScans()
+    {
+        var fehler = new List<string>(); var info = new List<string>();
+        foreach (var n in TreeModels.BodenScanNamen)
+        {
+            var m = TreeModels.BodenScan(n);
+            if (m == null) { fehler.Add(n + " fehlt"); continue; }
+            int tri = ((int[])m.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Index]).Length / 3;
+            if (tri > 9500 || m.SurfaceGetMaterial(0) is not OrmMaterial3D) fehler.Add($"{n}: {tri} Dreiecke/Material");
+        }
+        int Zahl(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => x.Name.ToString().StartsWith("BodenScan"))
+            .Sum(x => x.CastShadow == GeometryInstance3D.ShadowCastingSetting.On && x.VisibilityRangeEnd > 0 ? x.Multimesh.InstanceCount : -1000);
+        var n0 = TreeModels.NadelHalter(Liste(60), 0, new Vector3(32, 0, 32), 110f);
+        var b0 = TreeModels.BirkenHalter(Liste(60), 0, new Vector3(32, 0, 32), 140f);
+        var f1 = TreeModels.NadelHalter(Liste(60), 1, new Vector3(32, 0, 32), 110f);
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("bodenscans", true);
+        Node3D a;
+        try { a = TreeModels.BirkenHalter(Liste(60), 0, new Vector3(32, 0, 32), 140f); }
+        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("bodenscans", false); }
+        int zn = Zahl(n0), zb = Zahl(b0), zf = Zahl(f1), za = Zahl(a);
+        n0.Free(); b0.Free(); f1.Free(); a.Free();
+        if (zn <= 0 || zb <= 0 || zf != 0 || za != 0) fehler.Add($"Fichte {zn}, Birke {zb}, fern {zf}, LS_AUS {za}");
+        info.Add($"{TreeModels.BodenScanNamen.Count()} Scans, je 60 Bäume: Fichtenwald {zn}, Birkenwald {zb}, fern {zf}, LS_AUS {za}");
+        return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
+    }
+
     private static (bool, string) Straeucher()
     {
         var fehler = new List<string>(); var info = new List<string>();
@@ -351,7 +378,7 @@ public static class BaumScanTest
         {
             var mmN = nah.GetChildren().OfType<MultiMeshInstance3D>().ToList();
             bool Boden(MultiMeshInstance3D m) { var nm = m.Name.ToString(); return nm.StartsWith("Farn") || nm.StartsWith("Totast"); }
-            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz") && !m.Name.ToString().StartsWith("Strauch") && !Boden(m)).ToList();
+            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz") && !m.Name.ToString().StartsWith("Strauch") && !m.Name.ToString().StartsWith("BodenScan") && !Boden(m)).ToList();
             var boden = mmN.Where(Boden).ToList();
             int farne = boden.Where(m => m.Name.ToString().StartsWith("Farn")).Sum(m => m.Multimesh.InstanceCount);
             int aeste = boden.Where(m => m.Name.ToString().StartsWith("Totast")).Sum(m => m.Multimesh.InstanceCount);

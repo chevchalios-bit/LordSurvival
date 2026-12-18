@@ -207,6 +207,58 @@ public static class TreeModels
     public static int FarneGesetzt;
     private static readonly Dictionary<string, Mesh> _boden = new();
 
+    /// <summary>Waldboden-Scans (Quixel Megascans über Fab, Fab Standard License, nur privat): Totholz, Stümpfe, Moosfelsen,
+    /// vereinfacht mit tools/baeume/waldboden_scans_blender.py; Material setzt <see cref="BodenScanMat"/>. LS_AUS=bodenscans = ohne.</summary>
+    public static readonly string[] BodenScanNadel = { "stumpf_fichte_01", "stumpf_fichte_02", "stamm_01", "stamm_02", "stamm_tot_01", "aeste_fichte_01", "fels_01", "fels_moos_01" };
+    public static readonly string[] BodenScanLaub = { "stamm_birke_01", "stumpf_moos_01", "stumpf_moos_02", "stamm_01", "fels_moos_01", "fels_moos_02" };
+    public static bool BodenScansAktiv => !LordSurvival.Env.EnvController.Aus("bodenscans");
+    public static IEnumerable<string> BodenScanNamen => BodenScanNadel.Concat(BodenScanLaub).Distinct();
+    /// <summary>Spielnachweis: im Spiel gesetzte Boden-Scans seit Start.</summary>
+    public static int BodenScansGesetzt;
+
+    private static Material BodenScanMat(string name) => new OrmMaterial3D
+    {
+        AlbedoTexture = GD.Load<Texture2D>(BodenPfad + name + "_albedo.webp"),
+        NormalEnabled = true, NormalTexture = GD.Load<Texture2D>(BodenPfad + name + "_normal.webp"),
+        OrmTexture = GD.Load<Texture2D>(BodenPfad + name + "_orm.webp"), Metallic = 0f, Roughness = 1f,
+    };
+
+    /// <summary>Je Baum mit 16 % ein Scan-Stück 2–9 m vom Stamm (Stämme liegen, Stümpfe stehen), leicht gekippt und 4 cm eingesunken;
+    /// mit Schatten bis 0,45 × nahM (große Stücke schweben sonst).</summary>
+    private static void BodenScansStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, string[] namen)
+    {
+        var r = new Rng((ulong)(Math.Abs(center.X * 11f + center.Z * 23f)) + 777);
+        var listen = new List<Transform3D>[namen.Length];
+        for (int i = 0; i < listen.Length; i++) listen[i] = new();
+        foreach (var gr in groups)
+            foreach (var (t, _) in gr)
+            {
+                if (!r.Chance(0.16)) continue;
+                float a = r.Range(0, MathF.Tau), d = r.Range(2f, 9f), sk = r.Range(0.85f, 1.2f);
+                var b = new Basis(Vector3.Up, r.Range(0, MathF.Tau)) * new Basis(Vector3.Right, r.Range(-0.05f, 0.05f));
+                listen[(int)r.Range(0f, namen.Length - 0.001f)].Add(new Transform3D(b.Scaled(new Vector3(sk, sk, sk)), t.Origin + new Vector3(MathF.Cos(a) * d, -0.04f, MathF.Sin(a) * d)));
+            }
+        for (int i = 0; i < namen.Length; i++)
+        {
+            var m = BodenScan(namen[i]);
+            if (m == null) { if (listen[i].Count > 0) GD.PushError($"WALD Boden: {BodenPfad}{namen[i]}.glb fehlt"); continue; }
+            if (listen[i].Count == 0) continue;
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = m, InstanceCount = listen[i].Count };
+            for (int k = 0; k < listen[i].Count; k++) mm.SetInstanceTransform(k, listen[i][k]);
+            holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM * 0.45f, Name = "BodenScan_" + i });
+            BodenScansGesetzt += listen[i].Count;
+        }
+    }
+
+    /// <summary>Netz eines Waldboden-Scans mit Material, null wenn es fehlt.</summary>
+    public static Mesh BodenScan(string name)
+    {
+        bool neu = !_boden.ContainsKey(name);
+        var m = Bodenstueck(name);
+        if (neu && m != null) for (int f = 0; f < m.GetSurfaceCount(); f++) m.SurfaceSetMaterial(f, BodenScanMat(name));
+        return m;
+    }
+
     /// <summary>Netz eines Waldboden-Stücks (Material aus dem glb), null wenn es fehlt.</summary>
     public static Mesh Bodenstueck(string name)
     {
@@ -220,8 +272,9 @@ public static class TreeModels
     }
 
     /// <summary>Je Baum 0–4 Farne (0,8–3,2 m vom Stamm, Maß 1,3–2,3) und mit 35 % ein Totast; feste Saat je Abschnitt.</summary>
-    private static void WaldbodenStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM)
+    private static void WaldbodenStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, bool nadel)
     {
+        if (BodenScansAktiv) BodenScansStreuen(holder, groups, center, nahM, nadel ? BodenScanNadel : BodenScanLaub);
         var r = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 4242);
         var farn = new List<Transform3D>[FarnNamen.Length]; var ast = new List<Transform3D>[TotastNamen.Length];
         for (int i = 0; i < farn.Length; i++) farn[i] = new();
@@ -495,7 +548,7 @@ public static class TreeModels
         }
         // Waldboden (Stufe 5b): Farne und Totäste um jeden Baum, nur nah, ohne Schatten (LS_AUS=waldboden)
         if (lod == 0 && list.Count > 0 && !LordSurvival.Env.EnvController.Aus("waldboden"))
-            WaldbodenStreuen(holder, groups, center, nahM);
+            WaldbodenStreuen(holder, groups, center, nahM, names == NadelNamen);
         // Strauchschicht nur im Laubwald (Robinien wachsen nicht im Fichtenschatten): Horste 2–6 m neben der Birke,
         // Maß 1,1–2,1 (0,6–3,1 m hoch), ohne Schatten, bis 0,4 × nahM.
         if (names == BirkenNamen && StraeucherAktiv && lod == 0 && list.Count > 0)
@@ -569,6 +622,7 @@ public static class TreeModels
         int bodenDa = 0;   // Waldboden (Stufe 5b) ebenfalls im Ladebild; fehlende Netze laut melden (PC 15.12.: still ohne Farne)
         foreach (var n in FarnNamen.Concat(TotastNamen)) { if (Bodenstueck(n) != null) bodenDa++; else GD.PushError($"WALD Boden: {BodenPfad}{n}.glb fehlt (Import/Export?)"); }
         GD.Print($"WALD Boden: {bodenDa}/{FarnNamen.Length + TotastNamen.Length} Netze geladen");
+        if (BodenScansAktiv) { int sc = BodenScanNamen.Count(n => BodenScan(n) != null); GD.Print($"WALD Boden-Scans: {sc}/{BodenScanNamen.Count()} geladen"); }
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
         if (StraeucherAktiv) foreach (var n in StrauchNamen.Concat(WeidenNamen)) Birke(n);
@@ -612,6 +666,12 @@ public static class TreeModels
                 n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = ende,
                     VisibilityRangeEndMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
         }
+        if (BodenScansAktiv)   // Waldboden-Scans (ORM-Material mit Normalkarte, Schatten) wie im Spiel einmal zeichnen
+            foreach (var name in BodenScanNamen)
+            {
+                var mesh = BodenScan(name);
+                if (mesh != null) n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
+            }
         n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten });
         foreach (float ende in ProbeBlendEnden)
             n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten, VisibilityRangeBegin = ende,

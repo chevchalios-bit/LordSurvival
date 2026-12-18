@@ -176,9 +176,10 @@ public partial class SpielVorschau : Node3D
             {
                 var c = e.Split(',');
                 float P(int i, float d) => c.Length > i ? float.Parse(c[i], System.Globalization.CultureInfo.InvariantCulture) : d;
-                var mesh = TreeModels.Birke(c[0]);
+                bool scan = TreeModels.BodenScanNamen.Contains(c[0]);   // Waldboden-Scan in echter Größe
+                var mesh = scan ? TreeModels.BodenScan(c[0]) : TreeModels.Birke(c[0]);
                 if (mesh == null) { GD.PrintErr($"VORSCHAU: Baum {c[0]} fehlt"); continue; }
-                float s5 = 0.7f * P(3, 1f);
+                float s5 = (scan ? 1f : 0.7f) * P(3, 1f);
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh, InstanceCount = 1 };
                 mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), -0.15f, P(2, 0f))));
                 mm.SetInstanceColor(0, Colors.White);

@@ -36,3 +36,11 @@ Lord 15.12. 16:34 Berlin: Waldbild Vorher/Nachher auf seinem PC (Cloud-Software-
 
 ## P (Schätzung, Beleg PC)
 Je Abschnitt nah ~80 Farne + ~14 Äste ≈ 0,2 Mio. Dreiecke ohne Schatten, Alpha-Test → ≈ +0,05–0,15 ms GPU im dichten Wald. Beleg: Wald 120 s je 2× main gegen Branch, dazu LS_AUS=waldboden.
+
+## Runde 3 (18.12.: Scan-Totholz, Stümpfe, Moosfelsen; Fichtenstand eingemischt)
+- **Quellenprüfung:** Fab-Natur Runde 2 (Lords Fab-Konto, `fab_gratis\natur\Wald`, Liste funde/natur_liste_17-12.md): 12 Megascans mit A-Eignung genommen (Stümpfe moosig/Fichte, Stämme nordisch/Birke, Totholz Kiefer, Fichtenäste, Moosfelsen, Fels). Kein Eigenbau.
+- `claude/endgrafik-fichte` (Jungfichten, Sträucher, Bilder fichte_nah/birke_strauch) per Merge eingemischt (b43ae30), Konflikte beide Seiten behalten.
+- Werkzeuge: `tools/baeume/waldboden_scans_blender.py` (Netz vereinfacht auf 3,5–9 Tsd. Dreiecke, Ursprung unten mittig, ohne Material) + `waldboden_scans_texturen.py` (Albedo 2k, Normal/ORM 1k, BC7/BC5). FALLE: Bilder nicht mit Blender `save_render` schreiben (Farbverwaltung verdirbt Normalen/ORM) → Rohbytes.
+- Einbau: `TreeModels.BodenScanNadel`/`BodenScanLaub`, je Baum mit 16 % ein Stück 2–9 m vom Stamm, leicht gekippt, 4 cm eingesunken, mit Schatten bis 0,45 × nahM; Material `OrmMaterial3D` aus Code; Vorwärmen (Logzeile „WALD Boden-Scans n/12“) und PipelineProbe. `LS_AUS=bodenscans`. Vorschau `--baum <scan>,x,z` in echter Größe.
+- Test „Waldboden R3 …“: 12 Scans, je 60 Bäume Fichtenwald 7 / Birkenwald 7, fern 0, LS_AUS 0. BaumScanTest 49/49.
+- Optik: nur Cloud-Reihenbild vor dem Texturfix (zu dunkel, Ursache behoben); wegen Lords Sparmodus keine weitere Cloud-Bildrunde → Spielbild + Liste P im nächsten gebündelten PC-Lauf. Selbstnote offen.
