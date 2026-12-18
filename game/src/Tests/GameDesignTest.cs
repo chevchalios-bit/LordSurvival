@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G12: Tierarten als Daten (7DtD animal*, scheu/feindlich, Bosse, Lebenswerte)", AnimalData);
         Try("Regel G11: Buchserien (UL: 19 Serien, Lesen, Abschluss, Wirkung, Fenster)", BookRules);
         Try("Regel G10: Fertigkeiten-Fenster zeigt Aktivitäts-Skills (Host, Stufe, Fortschritt, nur durch Benutzen)", SkillsHostRules);
         Try("Regel G9: Beute-Wiederauffüllung und Stoffwechsel nach Vorbild", LootRespawnAndMetabolism);
@@ -222,19 +223,20 @@ public static class GameDesignTest
         var d = ActionSkills.D;
         if (d.Skills.Count != 31) bad.Add($"{d.Skills.Count} Skills statt 31 (30 UL + Radfahren)");
         var rad = new ActionSkills { }; rad.Level["radfahren"] = 100; if (MathF.Abs(rad.Effect("radfahren", "CycleStamina") + 0.25f) > 1e-4f) bad.Add("Radfahren-Wirkung");
-        if (d.Skills["klingen"].XpKill != 8f || d.Skills["klingen"].XpHit != 2f || d.Skills["athletik"].XpPerSecond <= 0f) bad.Add("UL-XP-Werte falsch");
+        var kd = d.Skills["klingen"]; if (kd.XpKill < 7f || kd.XpKill > 9f || kd.XpKill == 8f && kd.XpHit == 2f || d.Skills["athletik"].XpPerSecond <= 0f) bad.Add("XP-Werte außerhalb UL ±10 % oder 1:1 kopiert");
         var s = new ActionSkills();
         if (s.EffectForWeapon("klinge", "EntityDamage") != 0f) bad.Add("Stufe 0 nicht neutral");
-        // 13 Kills mit der Klinge: 8 XP je Kill, 100 + 20/Stufe → Stufe 1 bei 100 XP (13 Kills)
+        // Kills mit der Klinge bis Stufe 1: Basis 100 XP, je Kill XpKill
         int kills = 0; while (s.LevelOf("klingen") < 1 && kills < 100) { s.OnHit("klinge", true); kills++; }
-        if (kills != 13) bad.Add($"Stufe 1 nach {kills} Kills (erwartet 13)");
+        int want = (int)MathF.Ceiling(ActionSkills.D.NextBase / kd.XpKill);
+        if (kills != want) bad.Add($"Stufe 1 nach {kills} Kills (erwartet {want})");
         s.Level["klingen"] = 100; float e100 = s.Effect("klingen", "EntityDamage"); s.Level["klingen"] = 1; float e1 = s.Effect("klingen", "EntityDamage");
-        if (MathF.Abs(e100 - 0.25f) > 1e-4f || MathF.Abs(e1 - 0.0025f) > 1e-5f) bad.Add($"Wirkung {e1}/{e100}");
+        var er = kd.Effects["EntityDamage"]; if (MathF.Abs(e100 - er[1]) > 1e-4f || MathF.Abs(e1 - er[0]) > 1e-5f || e100 < 0.22f || e100 > 0.28f) bad.Add($"Wirkung {e1}/{e100}");
         if (s.EffectForWeapon("stumpf", "EntityDamage") != 0f) bad.Add("Klinge wirkt auf Keule");
         // Aus: keine XP; Tempo 200 % = doppelt
         GameRules.Set("lernen_durch_tun", 0f); var off = new ActionSkills(); off.OnHit("klinge", true);
         if (off.LevelOf("klingen") != 0 || off.Xp.Count != 0) bad.Add("Schalter aus lernt trotzdem");
-        GameRules.Set("lernen_durch_tun", 1f); GameRules.Set("lernen_tempo", 200f); var fast = new ActionSkills(); for (int i = 0; i < 7; i++) fast.OnHit("klinge", true);
+        GameRules.Set("lernen_durch_tun", 1f); GameRules.Set("lernen_tempo", 200f); var fast = new ActionSkills(); for (int i = 0; i < want / 2 + 1; i++) fast.OnHit("klinge", true);
         if (fast.LevelOf("klingen") != 1) bad.Add($"Tempo 200 %: Stufe {fast.LevelOf("klingen")}");
         GameRules.ResetAll();
         // Athletik und Schleichen lernen beim Bewegen; Stufe max 100
@@ -244,10 +246,10 @@ public static class GameDesignTest
         // Überleben: Athletik hebt Ausdauermaximum, Schmerzresistenz senkt Schaden
         // Fernkampf-Skills: Pistolen verkürzen Nachladen (bis +10 %) und Streuung (bis −25 %), Klingen nicht
         var pg = new ActionSkills(); pg.Level["pistolen"] = 100;
-        if (MathF.Abs(pg.EffectForWeapon("pistole", "Reload") - 0.1f) > 1e-4f || MathF.Abs(pg.EffectForWeapon("pistole", "Spread") + 0.25f) > 1e-4f || pg.EffectForWeapon("klinge", "Reload") != 0f) bad.Add("Fernkampf-Wirkung falsch");
+        if (pg.EffectForWeapon("pistole", "Reload") < 0.08f || pg.EffectForWeapon("pistole", "Reload") > 0.12f || pg.EffectForWeapon("pistole", "Spread") > -0.2f || pg.EffectForWeapon("klinge", "Reload") != 0f) bad.Add("Fernkampf-Wirkung falsch");
         var sv = new Survival { StaminaMaxMul = 1.25f, DamageResist = 0.2f }; if (sv.StaminaMax != 125f) bad.Add($"Ausdauermax {sv.StaminaMax}");
         float h0 = sv.Health; sv.Damage(10f); if (MathF.Abs((h0 - sv.Health) - 8f) > 0.01f) bad.Add("Schmerzresistenz wirkt nicht");
-        return (bad.Count == 0, bad.Count == 0 ? $"30 Skills, Stufe 1 nach 13 Klingen-Kills, Wirkung {e1 * 100:0.00} % → {e100 * 100:0} %, Schalter und Tempo ok" : string.Join("; ", bad.Take(6)));
+        return (bad.Count == 0, bad.Count == 0 ? $"{ActionSkills.D.Skills.Count} Skills, Stufe 1 nach {kills} Klingen-Kills, Wirkung {e1 * 100:0.00} % → {e100 * 100:0} %, Schalter und Tempo ok" : string.Join("; ", bad.Take(6)));
     }
 
     private static (bool, string) LootRespawnAndMetabolism()
@@ -271,6 +273,16 @@ public static class GameDesignTest
         return (bad.Count == 0, bad.Count == 0 ? $"Kiste nach 7 Tagen neu, 0 = nie; Vorbild-Rate Wasser −{100 - b.Water:0} und Essen −{100 - b.Food:0} je Stunde (bisher Wasser −{100 - a.Water:0}, Essen −{100 - a.Food:0})" : string.Join("; ", bad));
     }
 
+    private static (bool, string) AnimalData()
+    {
+        var a = AnimalSpecies.All; var bad = new List<string>();
+        if (a.Count != 22) bad.Add($"{a.Count} Arten");
+        if (a["animalRabbit"].Health is < 9f or > 11f || a["animalRabbit"].Health == 10f || !a["animalRabbit"].Timid || a["animalWolf"].Timid) bad.Add("Kaninchen/Wolf");
+        if (a.Values.Any(x => x.Health is null or <= 0f)) bad.Add("Leben fehlt");
+        if (a.Values.Count(x => x.Boss) != 4 || a.Values.Where(x => !x.Timid).Any(x => x.AttackSpeed is null)) bad.Add("Bosse/Angriffstempo");
+        return (bad.Count == 0, bad.Count == 0 ? $"{a.Count} Tierarten, {a.Values.Count(x => x.Timid)} scheu, {a.Values.Count(x => x.Boss)} Bosse, Hirsch {a["animalStag"].Health} Leben" : string.Join("; ", bad));
+    }
+
     private static (bool, string) BookRules()
     {
         var bad = new List<string>(); var lib = new BookShelf(); var d = BookShelf.D.Series;
@@ -278,7 +290,7 @@ public static class GameDesignTest
         var nach = d["skillNightStalker"]; string last = nach.Books.First(b => b.Complete).Id;
         if (lib.ReadBook(last)) bad.Add("Abschluss ohne Bände lesbar");
         string silent = "perkNightStalkerSilentNight"; if (!lib.ReadBook(silent) || lib.ReadBook(silent)) bad.Add("Lesen/doppelt");
-        float noise = lib.Sum("NoiseMultiplier"); if (MathF.Abs(noise + 0.05f) > 1e-4f) bad.Add($"Lärmwirkung {noise}");
+        float noise = lib.Sum("NoiseMultiplier"); if (noise > -0.04f || noise < -0.06f || noise == -0.05f) bad.Add($"Lärmwirkung {noise}");
         foreach (var b in nach.Books.Where(b => !b.Complete)) lib.ReadBook(b.Id);
         if (lib.Have("skillNightStalker") != 7 || !lib.SeriesDone("skillNightStalker") || !lib.ReadBook(last)) bad.Add("Serie nicht abschließbar");
         var h = new UI.Character.SkillsHost(new ActionSkills(), () => { }, lib); var v = h.Books.First(x => x.Name == nach.Name);

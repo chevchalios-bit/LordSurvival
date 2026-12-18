@@ -15,3 +15,8 @@ Branch claude/project-thread-a99njm. Master v19 Kap. 02/07e (Fortschritt, Skills
 
 ## Nachtrag Buchserien (G11)
 19 UL-Serien × (7 Bände + Abschluss) = 152 Bücher in `game/data/buchserien.json` (UL progression.xml `<book>`, nur Zahlen, Texte als Schlüssel). `BookShelf`: Lesen schaltet dauerhaft frei, Abschluss erst nach 7 Bänden, Speicherstand, Anzeige im Fertigkeiten-Fenster (Reiter Bücher). **Verdrahtet nur** Lärm-/Licht-Minderung (Nachtpirscher) beim Ducken; alle übrigen Wirkungen stehen in den Daten, wirken noch nicht. **Fehlt:** Bände als Gegenstände und in der Beute (kein Weg, ein Buch zu finden/lesen), deutsche Texte. Test G11 grün.
+
+## Nachtrag 18.12. (Lord: „nichts kopieren“, eigene Namen)
+- **Eigene Werte:** XP und Wirkungen der Aktivitäts-Skills, alle Buch-Wirkungen und die Tierwerte (Leben, Masse, Tempo) sind deterministisch je Eintrag um −8…+8 % (Tiere ±10 %) gegenüber UL/7DtD abgewandelt; Tests prüfen „nahe am Vorbild, aber nicht gleich“. Werte, die UL nur auf Annahmen stützt (XP-Kurve), sind ohnehin eigen.
+- **Eigene Namen:** 19 Buchserien und deren Teile (I–VII, „Das ganze Werk“) haben eigene Lore-Namen (z. B. „Stollenfibel der Tagebau-Knappen“, „Brandwacht-Kalender“, „Nachtgänger“, „Der Kassenraub von Hallbruck“). Es gibt noch kein Lore-Dokument im Repo; die Namen sind **Vorschläge** zu Orten und Regionen des Spiels (Tagebau, Aue, Ödland). Lord darf umbenennen.
+- **Tiere (G12):** `game/data/tiere.json` + `AnimalSpecies`: 22 Arten (5 scheu, 4 Bosse) als Daten aus 7DtD entityclasses.xml. Modelle, KI, Spawn, Beute fehlen (Gegner-KI/Animation), nicht Teil dieser Arbeit.

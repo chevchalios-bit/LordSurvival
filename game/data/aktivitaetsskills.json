@@ -1,5 +1,5 @@
 {
- "_info": "Aktivitäts-Skills (Learning by doing) nach Undead Legacy progression.xml, Perks actionPerk* (gelesen 18.12.2026, nur Zahlen, nichts kopiert). Stufe 0–100, Wirkung linear von Stufe 1 (erster Wert) bis Stufe 100 (zweiter Wert). XP je Kill/Treffer/Sekunde aus UL. ANNAHMEN (Formel steckt in UndeadLegacy.dll, ULM_SkillUp): XP bis zur nächsten Stufe = 100 + 20 je Stufe; Waffenklassen-Zuordnung auf LordSurvival-Klassen (klinge, stumpf, faust, pistole …); Skills ohne Gegenstück im Spiel (Bogen, Schrot, …) sind angelegt, wirken erst mit der Waffe. Aus-/Einschalter: Einstellung lernen_durch_tun, Tempo lernen_tempo. EIGENER Skill (nicht UL, Lord 17.12. 19:02): radfahren, XP 0,25/s beim Treten (Annahme); CycleStamina = Ausdauerverbrauch beim Sprint auf dem Rad (bis −25 %), CycleLoad = weniger Tempoverlust bei Beladung (Daten da, Beladung am Rad noch nicht gebaut).",
+ "_info": "Aktivitäts-Skills (Learning by doing) nach Undead Legacy progression.xml, Perks actionPerk* (gelesen 18.12.2026, nur Zahlen, nichts kopiert). Stufe 0–100, Wirkung linear von Stufe 1 (erster Wert) bis Stufe 100 (zweiter Wert). XP je Kill/Treffer/Sekunde aus UL. ANNAHMEN (Formel steckt in UndeadLegacy.dll, ULM_SkillUp): XP bis zur nächsten Stufe = 100 + 20 je Stufe; Waffenklassen-Zuordnung auf LordSurvival-Klassen (klinge, stumpf, faust, pistole …); Skills ohne Gegenstück im Spiel (Bogen, Schrot, …) sind angelegt, wirken erst mit der Waffe. Aus-/Einschalter: Einstellung lernen_durch_tun, Tempo lernen_tempo. EIGENER Skill (nicht UL, Lord 17.12. 19:02): radfahren, XP 0,25/s beim Treten (Annahme); CycleStamina = Ausdauerverbrauch beim Sprint auf dem Rad (bis −25 %), CycleLoad = weniger Tempoverlust bei Beladung (Daten da, Beladung am Rad noch nicht gebaut). EIGENE WERTE (Lord 18.12.): XP und Wirkungen gegenüber UL um −8…+8 % abgewandelt (nichts 1:1), Radfahren ist ohnehin eigen.",
  "xp_naechste_basis": 100,
  "xp_naechste_je_stufe": 20,
  "stufe_max": 100,
@@ -10,25 +10,25 @@
    "waffenklassen": [
     "gewehr"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 7.44,
+   "xp_treffer": 2.12,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00261,
+     0.261
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00515,
+     0.515
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00257,
+     0.257
     ],
     "Reload": [
-     0.001,
-     0.1
+     0.000958,
+     0.0958
     ]
    }
   },
@@ -38,21 +38,21 @@
    "waffenklassen": [
     "bogen"
    ],
-   "xp_kill": 12,
-   "xp_treffer": 4,
+   "xp_kill": 11.3,
+   "xp_treffer": 4.3,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00262,
+     0.262
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00499,
+     0.499
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00259,
+     0.259
     ]
    }
   },
@@ -62,21 +62,21 @@
    "waffenklassen": [
     "speer"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 8.22,
+   "xp_treffer": 2.1,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.005,
-     0.25
+     0.00484,
+     0.242
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00476,
+     0.476
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00236,
+     0.236
     ]
    }
   },
@@ -89,12 +89,12 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "LootStage": [
-     0.005,
-     0.25
+     0.00477,
+     0.239
     ],
     "ScavengingTime": [
-     -0.005,
-     -0.5
+     -0.00512,
+     -0.512
     ]
    }
   },
@@ -103,12 +103,12 @@
    "attribut": "Wahrnehmung",
    "waffenklassen": [],
    "xp_kill": 0,
-   "xp_treffer": 10,
+   "xp_treffer": 10.8,
    "xp_je_sekunde": 0,
    "wirkung": {
     "HarvestCount": [
-     0.005,
-     0.5
+     0.00512,
+     0.512
     ]
    }
   },
@@ -121,8 +121,8 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "CarryCapacity": [
-     1,
-     100
+     0.982,
+     98.2
     ]
    }
   },
@@ -132,29 +132,29 @@
    "waffenklassen": [
     "maschinengewehr"
    ],
-   "xp_kill": 4,
-   "xp_treffer": 1,
+   "xp_kill": 4.3,
+   "xp_treffer": 1.06,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00231,
+     0.231
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00529,
+     0.529
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00247,
+     0.247
     ],
     "Recoil": [
-     -0.0005,
-     -0.05
+     -0.000499,
+     -0.0499
     ],
     "Spread": [
-     -0.0005,
-     -0.05
+     -0.00049,
+     -0.049
     ]
    }
   },
@@ -164,25 +164,25 @@
    "waffenklassen": [
     "stumpf"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 8.39,
+   "xp_treffer": 1.93,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0075,
-     0.75
+     0.00743,
+     0.743
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00502,
+     0.502
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00267,
+     0.267
     ],
     "StaminaLoss": [
-     -0.002,
-     -0.2
+     -0.00188,
+     -0.188
     ]
    }
   },
@@ -192,25 +192,25 @@
    "waffenklassen": [
     "vorschlag"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 8.43,
+   "xp_treffer": 2.07,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00263,
+     0.263
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00487,
+     0.487
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00256,
+     0.256
     ],
     "StaminaLoss": [
-     -0.002,
-     -0.2
+     -0.00214,
+     -0.214
     ]
    }
   },
@@ -220,21 +220,21 @@
    "waffenklassen": [
     "axt"
    ],
-   "xp_kill": 4,
-   "xp_treffer": 1,
+   "xp_kill": 4.1,
+   "xp_treffer": 0.93,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.005,
-     0.5
+     0.0049,
+     0.49
     ],
     "BlockDamage": [
-     0.005,
-     0.5
+     0.00539,
+     0.539
     ],
     "HarvestCount": [
-     0.005,
-     0.5
+     0.00509,
+     0.509
     ]
    }
   },
@@ -253,12 +253,12 @@
      0.5
     ],
     "BlockDamage": [
-     0.005,
-     0.5
+     0.00467,
+     0.467
     ],
     "HarvestCount": [
-     0.005,
-     0.5
+     0.00529,
+     0.529
     ]
    }
   },
@@ -273,12 +273,12 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "BlockDamage": [
-     0.005,
-     0.5
+     0.00515,
+     0.515
     ],
     "HarvestCount": [
-     0.005,
-     0.5
+     0.00497,
+     0.497
     ]
    }
   },
@@ -288,25 +288,25 @@
    "waffenklassen": [
     "schrot"
    ],
-   "xp_kill": 6,
-   "xp_treffer": 0.5,
+   "xp_kill": 6.1,
+   "xp_treffer": 0.512,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00265,
+     0.265
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00539,
+     0.539
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00241,
+     0.241
     ],
     "Reload": [
-     0.001,
-     0.1
+     0.00108,
+     0.108
     ]
    }
   },
@@ -316,21 +316,21 @@
    "waffenklassen": [
     "faust"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 8.19,
+   "xp_treffer": 2.03,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00255,
+     0.255
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00485,
+     0.485
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00238,
+     0.238
     ]
    }
   },
@@ -340,11 +340,11 @@
    "waffenklassen": [],
    "xp_kill": 0,
    "xp_treffer": 0,
-   "xp_je_sekunde": 0.1,
+   "xp_je_sekunde": 0.106,
    "wirkung": {
     "ResistHeat": [
-     0.025,
-     2.5
+     0.0264,
+     2.64
     ]
    }
   },
@@ -354,11 +354,11 @@
    "waffenklassen": [],
    "xp_kill": 0,
    "xp_treffer": 0,
-   "xp_je_sekunde": 0.1,
+   "xp_je_sekunde": 0.101,
    "wirkung": {
     "ResistCold": [
-     0.025,
-     2.5
+     0.0258,
+     2.58
     ]
    }
   },
@@ -382,29 +382,29 @@
    "waffenklassen": [
     "pistole"
    ],
-   "xp_kill": 7,
-   "xp_treffer": 1,
+   "xp_kill": 6.98,
+   "xp_treffer": 1.01,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00269,
+     0.269
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00512,
+     0.512
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.00235,
+     0.235
     ],
     "Spread": [
      -0.0025,
      -0.25
     ],
     "Reload": [
-     0.001,
-     0.1
+     0.00106,
+     0.106
     ]
    }
   },
@@ -414,21 +414,21 @@
    "waffenklassen": [
     "klinge"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 7.77,
+   "xp_treffer": 1.88,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00255,
+     0.255
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00478,
+     0.478
     ],
     "Dismember": [
-     0.0025,
-     0.25
+     0.0024,
+     0.24
     ]
    }
   },
@@ -438,15 +438,15 @@
    "waffenklassen": [],
    "xp_kill": 0,
    "xp_treffer": 0,
-   "xp_je_sekunde": 0.15,
+   "xp_je_sekunde": 0.145,
    "wirkung": {
     "StaminaMax": [
-     0.0025,
-     0.25
+     0.00232,
+     0.232
     ],
     "RunRegen": [
-     0.0025,
-     0.25
+     0.00234,
+     0.234
     ]
    }
   },
@@ -456,19 +456,19 @@
    "waffenklassen": [],
    "xp_kill": 0,
    "xp_treffer": 0,
-   "xp_je_sekunde": 0.6,
+   "xp_je_sekunde": 0.624,
    "wirkung": {
     "CrouchSpeed": [
-     0.0025,
-     0.25
+     0.00238,
+     0.238
     ],
     "Light": [
-     -0.0025,
-     -0.25
+     -0.00264,
+     -0.264
     ],
     "Noise": [
-     -0.0025,
-     -0.25
+     -0.00265,
+     -0.265
     ]
    }
   },
@@ -478,13 +478,13 @@
    "waffenklassen": [
     "vorschlag"
    ],
-   "xp_kill": 20,
-   "xp_treffer": 8,
+   "xp_kill": 18.9,
+   "xp_treffer": 8.21,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.01,
-     1.0
+     0.0106,
+     1.06
     ]
    }
   },
@@ -494,21 +494,21 @@
    "waffenklassen": [
     "mp"
    ],
-   "xp_kill": 7,
-   "xp_treffer": 1,
+   "xp_kill": 7.06,
+   "xp_treffer": 0.971,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00267,
+     0.267
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00488,
+     0.488
     ],
     "Spread": [
-     -0.0025,
-     -0.25
+     -0.00253,
+     -0.253
     ]
    }
   },
@@ -523,12 +523,12 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.005,
-     0.5
+     0.00509,
+     0.509
     ],
     "BlockDamage": [
-     0.005,
-     0.5
+     0.00507,
+     0.507
     ]
    }
   },
@@ -538,17 +538,17 @@
    "waffenklassen": [
     "schocker"
    ],
-   "xp_kill": 8,
-   "xp_treffer": 2,
+   "xp_kill": 8.09,
+   "xp_treffer": 1.98,
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00254,
+     0.254
     ],
     "HeadDamage": [
-     0.005,
-     0.5
+     0.00533,
+     0.533
     ]
    }
   },
@@ -561,8 +561,8 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "EntityDamage": [
-     0.0025,
-     0.25
+     0.00258,
+     0.258
     ]
    }
   },
@@ -575,8 +575,8 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "BarterSelling": [
-     0.0025,
-     0.25
+     0.00232,
+     0.232
     ]
    }
   },
@@ -589,8 +589,8 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "QuestReward": [
-     0.0025,
-     0.25
+     0.00251,
+     0.251
     ]
    }
   },
@@ -598,17 +598,17 @@
    "name": "Bergen",
    "attribut": "Intelligenz",
    "waffenklassen": [],
-   "xp_kill": 5,
-   "xp_treffer": 1,
+   "xp_kill": 4.93,
+   "xp_treffer": 1.03,
    "xp_je_sekunde": 0,
    "wirkung": {
     "BlockDamage": [
-     0.005,
-     0.5
+     0.00491,
+     0.491
     ],
     "HarvestCount": [
-     0.005,
-     0.5
+     0.00496,
+     0.496
     ]
    }
   },
@@ -621,8 +621,8 @@
    "xp_je_sekunde": 0,
    "wirkung": {
     "LockPickDurability": [
-     0.01,
-     1.0
+     0.0105,
+     1.05
     ]
    }
   },

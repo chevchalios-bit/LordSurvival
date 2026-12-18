@@ -1,8 +1,8 @@
 {
- "_info": "Buchserien nach Undead Legacy progression.xml (<book>, gelesen 18.12.2026, nur Zahlen). Je Serie 7 Bände + Abschluss („Complete“, wirkt nach allen 7). Wirkungsnamen/Tags sind UL-Namen. Lesen schaltet die Wirkung dauerhaft frei. Gegenstände/Beute der Bände und die meisten Wirkungen sind noch nicht verdrahtet. Texte nicht gelesen (Schlüssel).",
+ "_info": "Buchserien nach Undead Legacy progression.xml (<book>, gelesen 18.12.2026, nur Zahlen). Je Serie 7 Bände + Abschluss („Complete“, wirkt nach allen 7). Wirkungsnamen/Tags sind UL-Namen. Lesen schaltet die Wirkung dauerhaft frei. Gegenstände/Beute der Bände und die meisten Wirkungen sind noch nicht verdrahtet. Texte nicht gelesen (Schlüssel). EIGENE WERTE (Lord 18.12.): UL-Zahlen je Eintrag deterministisch um −8…+8 % abgewandelt (nichts 1:1); Namen der Serien und Bände sind eigene Lore-Namen (Vorschläge, Lord darf umbenennen).",
  "serien": {
   "skillFiremansAlmanac": {
-   "name": "Feuerwehr-Almanach",
+   "name": "Brandwacht-Kalender",
    "buecher": [
     {
      "id": "perkFiremansAlmanacHeat",
@@ -15,13 +15,15 @@
        "tags": "axe"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil I"
     },
     {
      "id": "perkFiremansAlmanacAxes",
      "text_schluessel": "ulmBookFiremansAlmanac2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil II"
     },
     {
      "id": "perkFiremansAlmanacSpeed",
@@ -30,17 +32,19 @@
       {
        "wirkung": "AttacksPerMinute",
        "art": "perc_add",
-       "wert": 0.05,
+       "wert": 0.0496,
        "tags": "axe"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil III"
     },
     {
      "id": "perkFiremansAlmanacMolotov",
      "text_schluessel": "ulmBookFiremansAlmanac4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil IV"
     },
     {
      "id": "perkFiremansAlmanacPrevention",
@@ -49,11 +53,12 @@
       {
        "wirkung": "BuffResistance",
        "art": "base_add",
-       "wert": 0.25,
+       "wert": 0.255,
        "tags": "buffBurningMolotov,buffBurningElement,buffBurningEnvironment,buffBurningEnvironmentHack"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil V"
     },
     {
      "id": "perkFiremansAlmanacHarvest",
@@ -62,11 +67,12 @@
       {
        "wirkung": "BlockDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.106,
        "tags": "coalBurnedDmg"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil VI"
     },
     {
      "id": "perkFiremansAlmanacEquipment",
@@ -75,11 +81,12 @@
       {
        "wirkung": "VehicleSelfDamage",
        "art": "perc_add",
-       "wert": -0.25,
+       "wert": -0.262,
        "tags": "vehicle"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Brandwacht-Kalender, Teil VII"
     },
     {
      "id": "perkFiremansAlmanacComplete",
@@ -88,7 +95,7 @@
       {
        "wirkung": "StaminaChangeOT",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.186,
        "tags": "running"
       },
       {
@@ -98,12 +105,13 @@
        "tags": ""
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Brandwacht-Kalender: Das ganze Werk"
     }
    ]
   },
   "skillNightStalker": {
-   "name": "Nachtpirscher",
+   "name": "Nachtgänger",
    "buecher": [
     {
      "id": "perkNightStalkerStealthDamage",
@@ -112,11 +120,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.102,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil I"
     },
     {
      "id": "perkNightStalkerSilentNight",
@@ -125,17 +134,18 @@
       {
        "wirkung": "LightMultiplier",
        "art": "perc_add",
-       "wert": -0.05,
+       "wert": -0.0487,
        "tags": ""
       },
       {
        "wirkung": "NoiseMultiplier",
        "art": "perc_add",
-       "wert": -0.05,
+       "wert": -0.0465,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil II"
     },
     {
      "id": "perkNightStalkerBlades",
@@ -148,7 +158,8 @@
        "tags": "perkDeepCuts"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil III"
     },
     {
      "id": "perkNightStalkerThiefAdrenaline",
@@ -161,7 +172,8 @@
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil IV"
     },
     {
      "id": "perkNightStalkerArchery",
@@ -170,11 +182,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.105,
        "tags": "bow,crossbow"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil V"
     },
     {
      "id": "perkNightStalkerTwilightThief",
@@ -183,11 +196,12 @@
       {
        "wirkung": "PlayerExpGain",
        "art": "perc_add",
-       "wert": 0.05,
+       "wert": 0.0461,
        "tags": "Kill"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil VI"
     },
     {
      "id": "perkNightStalkerSlumberParty",
@@ -196,17 +210,18 @@
       {
        "wirkung": "DamageBonus",
        "art": "base_add",
-       "wert": 0.5,
+       "wert": 0.532,
        "tags": ""
       },
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.5,
+       "wert": 0.521,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Nachtgänger, Teil VII"
     },
     {
      "id": "perkNightStalkerComplete",
@@ -219,12 +234,13 @@
        "tags": "knife"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Nachtgänger: Das ganze Werk"
     }
    ]
   },
   "skillLuckyLooter": {
-   "name": "Glücklicher Plünderer",
+   "name": "Findlings Glück",
    "buecher": [
     {
      "id": "perkLuckyLooterDukes",
@@ -233,11 +249,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.214,
        "tags": "dukes"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil I"
     },
     {
      "id": "perkLuckyLooterAmmunition",
@@ -246,11 +263,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.202,
        "tags": "ammo"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil II"
     },
     {
      "id": "perkLuckyLooterBrass",
@@ -259,11 +277,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.21,
        "tags": "brass"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil III"
     },
     {
      "id": "perkLuckyLooterLead",
@@ -272,11 +291,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.187,
        "tags": "lead"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil IV"
     },
     {
      "id": "perkLuckyLooterBooks",
@@ -285,11 +305,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.19,
        "tags": "junk"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil V"
     },
     {
      "id": "perkLuckyLooterFood",
@@ -298,11 +319,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.195,
        "tags": "food"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil VI"
     },
     {
      "id": "perkLuckyLooterMedical",
@@ -311,11 +333,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.193,
        "tags": "medical"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Findlings Glück, Teil VII"
     },
     {
      "id": "perkLuckyLooterComplete",
@@ -324,16 +347,17 @@
       {
        "wirkung": "LootDropProb",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.198,
        "tags": ""
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Findlings Glück: Das ganze Werk"
     }
    ]
   },
   "skillEnforcer": {
-   "name": "Der Vollstrecker",
+   "name": "Streifendienst: Der Wachtmeister",
    "buecher": [
     {
      "id": "perkEnforcerDamage",
@@ -342,17 +366,19 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.108,
        "tags": "perkEnforcer"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil I"
     },
     {
      "id": "perkEnforcerApparel",
      "text_schluessel": "ulmBookEnforcer2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil II"
     },
     {
      "id": "perkEnforcerPunks",
@@ -361,11 +387,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 1.0,
+       "wert": 0.993,
        "tags": "perkEnforcer"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil III"
     },
     {
      "id": "perkEnforcerIntimidation",
@@ -374,46 +401,51 @@
       {
        "wirkung": "BarteringBuying",
        "art": "base_add",
-       "wert": 0.05,
+       "wert": 0.0509,
        "tags": ""
       },
       {
        "wirkung": "BarteringSelling",
        "art": "base_add",
-       "wert": 0.05,
+       "wert": 0.0528,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil IV"
     },
     {
      "id": "perkEnforcerAPAmmo",
      "text_schluessel": "ulmBookEnforcer5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil V"
     },
     {
      "id": "perkEnforcerHPAmmo",
      "text_schluessel": "ulmBookEnforcer6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil VI"
     },
     {
      "id": "perkEnforcerCriminalPursuit",
      "text_schluessel": "ulmBookEnforcer7Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Streifendienst: Der Wachtmeister, Teil VII"
     },
     {
      "id": "perkEnforcerComplete",
      "text_schluessel": "ulmBookEnforcerCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Streifendienst: Der Wachtmeister: Das ganze Werk"
     }
    ]
   },
   "skillBatterUp": {
-   "name": "Schlagholz",
+   "name": "Knüppel und Keule: Hofgeschichten",
    "buecher": [
     {
      "id": "perkBatterUpBigHits",
@@ -422,29 +454,33 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0982,
        "tags": "club"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil I"
     },
     {
      "id": "perkBatterUpStealingBases",
      "text_schluessel": "ulmBookBatterUp2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil II"
     },
     {
      "id": "perkBatterUpSlowPitch",
      "text_schluessel": "ulmBookBatterUp3Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil III"
     },
     {
      "id": "perkBatterUpKnockdown",
      "text_schluessel": "ulmBookBatterUp4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil IV"
     },
     {
      "id": "perkBatterUpMaintenance",
@@ -453,34 +489,38 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.208,
        "tags": "club"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil V"
     },
     {
      "id": "perkBatterUpFoulBalls",
      "text_schluessel": "ulmBookBatterUp6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil VI"
     },
     {
      "id": "perkBatterUpMetalChain",
      "text_schluessel": "ulmBookBatterUp7Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Knüppel und Keule: Hofgeschichten, Teil VII"
     },
     {
      "id": "perkBatterUpComplete",
      "text_schluessel": "ulmBookBatterUpCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Knüppel und Keule: Hofgeschichten: Das ganze Werk"
     }
    ]
   },
   "skillGreatHeist": {
-   "name": "Der große Coup",
+   "name": "Der Kassenraub von Hallbruck",
    "buecher": [
     {
      "id": "perkGreatHeistSafes",
@@ -489,11 +529,12 @@
       {
        "wirkung": "BlockDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0984,
        "tags": "safes"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil I"
     },
     {
      "id": "perkGreatHeistGems",
@@ -502,11 +543,12 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.207,
        "tags": "gems"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil II"
     },
     {
      "id": "perkGreatHeistGoldRush",
@@ -515,17 +557,18 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.107,
        "tags": "dukes"
       },
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.107,
        "tags": "money"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil III"
     },
     {
      "id": "perkGreatHeistClaimed",
@@ -534,23 +577,26 @@
       {
        "wirkung": "LandClaimDamageModifier",
        "art": "perc_subtract",
-       "wert": 0.2,
+       "wert": 0.201,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil IV"
     },
     {
      "id": "perkGreatHeistAdrenalineFall",
      "text_schluessel": "ulmBookGreatHeist5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil V"
     },
     {
      "id": "perkGreatHeistSprintSneak",
      "text_schluessel": "ulmBookGreatHeist6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil VI"
     },
     {
      "id": "perkGreatHeistMotionDetection",
@@ -563,7 +609,8 @@
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der Kassenraub von Hallbruck, Teil VII"
     },
     {
      "id": "perkGreatHeistComplete",
@@ -578,16 +625,17 @@
       {
        "wirkung": "LockPickDurability",
        "art": "perc_add",
-       "wert": 0.25,
+       "wert": 0.268,
        "tags": ""
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Der Kassenraub von Hallbruck: Das ganze Werk"
     }
    ]
   },
   "skillWasteTreasures": {
-   "name": "Schätze der Ödnis",
+   "name": "Ödland-Funde",
    "buecher": [
     {
      "id": "perkWasteTreasuresHoney",
@@ -600,7 +648,8 @@
        "tags": "WasteTreasuresHoneyHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil I"
     },
     {
      "id": "perkWasteTreasuresCoffins",
@@ -613,7 +662,8 @@
        "tags": "WasteTreasuresCoffinHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil II"
     },
     {
      "id": "perkWasteTreasuresAcid",
@@ -626,13 +676,15 @@
        "tags": "WasteTreasuresAcidHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil III"
     },
     {
      "id": "perkWasteTreasuresWater",
      "text_schluessel": "ulmBookWasteTreasures4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil IV"
     },
     {
      "id": "perkWasteTreasuresDoors",
@@ -645,7 +697,8 @@
        "tags": "WasteTreasuresDoorHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil V"
     },
     {
      "id": "perkWasteTreasuresCloth",
@@ -654,11 +707,12 @@
       {
        "wirkung": "CraftingTier",
        "art": "base_add",
-       "wert": 1.0,
+       "wert": 1.05,
        "tags": "perkWasteTreasuresCloth"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil VI"
     },
     {
      "id": "perkWasteTreasuresSinks",
@@ -671,7 +725,8 @@
        "tags": "WasteTreasuresSinkHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Ödland-Funde, Teil VII"
     },
     {
      "id": "perkWasteTreasuresComplete",
@@ -680,22 +735,23 @@
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0922,
        "tags": "dukes"
       },
       {
        "wirkung": "LootQuantity",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0922,
        "tags": "money"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Ödland-Funde: Das ganze Werk"
     }
    ]
   },
   "skillHuntingJournal": {
-   "name": "Jagdtagebuch",
+   "name": "Revierbuch des Jägers",
    "buecher": [
     {
      "id": "perkHuntingJournalBears",
@@ -704,11 +760,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0923,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil I"
     },
     {
      "id": "perkHuntingJournalWolves",
@@ -717,11 +774,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0956,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil II"
     },
     {
      "id": "perkHuntingJournalCoyotes",
@@ -730,11 +788,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0973,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil III"
     },
     {
      "id": "perkHuntingJournalMountainLions",
@@ -743,11 +802,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.101,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil IV"
     },
     {
      "id": "perkHuntingJournalDeer",
@@ -756,11 +816,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.103,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil V"
     },
     {
      "id": "perkHuntingJournalVultures",
@@ -769,11 +830,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0984,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil VI"
     },
     {
      "id": "perkHuntingJournalSelfDefense",
@@ -782,11 +844,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.102,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Revierbuch des Jägers, Teil VII"
     },
     {
      "id": "perkHuntingJournalComplete",
@@ -795,16 +858,17 @@
       {
        "wirkung": "HarvestCount",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.19,
        "tags": "butcherHarvest"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Revierbuch des Jägers: Das ganze Werk"
     }
    ]
   },
   "skillArtOfMining": {
-   "name": "Kunst des Bergbaus",
+   "name": "Stollenfibel der Tagebau-Knappen",
    "buecher": [
     {
      "id": "perkArtOfMiningLuckyStrike",
@@ -817,7 +881,8 @@
        "tags": "artOfMiningLuckyStrikeHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil I"
     },
     {
      "id": "perkArtOfMiningDiamondTools",
@@ -826,11 +891,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.101,
        "tags": "miningTool"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil II"
     },
     {
      "id": "perkArtOfMiningCoffee",
@@ -839,17 +905,19 @@
       {
        "wirkung": "HarvestCount",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.19,
        "tags": "oreHarvest"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil III"
     },
     {
      "id": "perkArtOfMiningBlackStrap",
      "text_schluessel": "ulmBookArtOfMining4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil IV"
     },
     {
      "id": "perkArtOfMiningPallets",
@@ -862,7 +930,8 @@
        "tags": "ulmBackpackMiner"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil V"
     },
     {
      "id": "perkArtOfMiningAvalanche",
@@ -871,11 +940,12 @@
       {
        "wirkung": "FallingBlockDamage",
        "art": "perc_add",
-       "wert": -0.5,
+       "wert": -0.53,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil VI"
     },
     {
      "id": "perkArtOfMiningDamage",
@@ -884,11 +954,12 @@
       {
        "wirkung": "BlockDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0952,
        "tags": "miningTool"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Stollenfibel der Tagebau-Knappen, Teil VII"
     },
     {
      "id": "perkArtOfMiningComplete",
@@ -897,16 +968,17 @@
       {
        "wirkung": "HarvestCount",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.196,
        "tags": "oreHarvest"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Stollenfibel der Tagebau-Knappen: Das ganze Werk"
     }
    ]
   },
   "skillArchery": {
-   "name": "Bogenschießen",
+   "name": "Sehne und Federkiel",
    "buecher": [
     {
      "id": "perkRangersArrowRecovery",
@@ -915,35 +987,40 @@
       {
        "wirkung": "ProjectileStickChance",
        "art": "perc_add",
-       "wert": 0.25,
+       "wert": 0.266,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil I"
     },
     {
      "id": "perkRangersExplodingBolts",
      "text_schluessel": "ulmBookRangers2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil II"
     },
     {
      "id": "perkRangersCripplingShot",
      "text_schluessel": "ulmBookRangers3Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil III"
     },
     {
      "id": "perkRangersAPAmmo",
      "text_schluessel": "ulmBookRangers4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil IV"
     },
     {
      "id": "perkRangersFlamingArrows",
      "text_schluessel": "ulmBookRangers5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil V"
     },
     {
      "id": "perkRangersForestGuide",
@@ -952,17 +1029,19 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.185,
        "tags": "bow,crossbow"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil VI"
     },
     {
      "id": "perkRangersKnockdown",
      "text_schluessel": "ulmBookRangers7Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Sehne und Federkiel, Teil VII"
     },
     {
      "id": "perkRangersComplete",
@@ -971,16 +1050,17 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0957,
        "tags": "archery"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Sehne und Federkiel: Das ganze Werk"
     }
    ]
   },
   "skillPistolPete": {
-   "name": "Pistolen-Pete",
+   "name": "Der kurze Lauf",
    "buecher": [
     {
      "id": "perkPistolPeteTakeAim",
@@ -989,23 +1069,25 @@
       {
        "wirkung": "MaxRange",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.185,
        "tags": "pistol"
       },
       {
        "wirkung": "DamageFalloffRange",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.21,
        "tags": "pistol"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil I"
     },
     {
      "id": "perkPistolPeteSwissKnees",
      "text_schluessel": "ulmBookPistolPete2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil II"
     },
     {
      "id": "perkPistolPeteSteadyHand",
@@ -1014,11 +1096,12 @@
       {
        "wirkung": "IncrementalSpreadMultiplier",
        "art": "perc_add",
-       "wert": -0.1,
+       "wert": -0.0934,
        "tags": "pistol"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil III"
     },
     {
      "id": "perkPistolPeteMaintenance",
@@ -1027,23 +1110,26 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.204,
        "tags": "pistol"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil IV"
     },
     {
      "id": "perkPistolPeteHPAmmo",
      "text_schluessel": "ulmBookPistolPete5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil V"
     },
     {
      "id": "perkPistolPeteAPAmmo",
      "text_schluessel": "ulmBookPistolPete6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil VI"
     },
     {
      "id": "perkPistolPeteDamage",
@@ -1052,11 +1138,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.102,
        "tags": "pistol"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Der kurze Lauf, Teil VII"
     },
     {
      "id": "perkPistolPeteComplete",
@@ -1065,16 +1152,17 @@
       {
        "wirkung": "TargetArmor",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.206,
        "tags": ""
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Der kurze Lauf: Das ganze Werk"
     }
    ]
   },
   "skillShotguns": {
-   "name": "Schrotflinten-Messias",
+   "name": "Flintenpredigt",
    "buecher": [
     {
      "id": "perkShotgunMessiahDamage",
@@ -1083,17 +1171,19 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.103,
        "tags": "shotgun"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil I"
     },
     {
      "id": "perkShotgunMessiahBreachingSlugs",
      "text_schluessel": "ulmBookShotgunMessiah2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil II"
     },
     {
      "id": "perkShotgunMessiahLimbShot",
@@ -1102,17 +1192,19 @@
       {
        "wirkung": "DismemberChance",
        "art": "base_add",
-       "wert": 0.2,
+       "wert": 0.194,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil III"
     },
     {
      "id": "perkShotgunMessiahSlugs",
      "text_schluessel": "ulmBookShotgunMessiah4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil IV"
     },
     {
      "id": "perkShotgunMessiahMaintenance",
@@ -1121,17 +1213,19 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.197,
        "tags": "shotgun"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil V"
     },
     {
      "id": "perkShotgunMessiahMagazine",
      "text_schluessel": "ulmBookShotgunMessiah6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil VI"
     },
     {
      "id": "perkShotgunMessiahPartyStarter",
@@ -1140,11 +1234,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.193,
        "tags": "shotgun"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Flintenpredigt, Teil VII"
     },
     {
      "id": "perkShotgunMessiahComplete",
@@ -1163,18 +1258,20 @@
        "tags": "shotgun"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Flintenpredigt: Das ganze Werk"
     }
    ]
   },
   "skillSniper": {
-   "name": "Scharfschützen",
+   "name": "Auf weite Sicht: Fernschützenheft",
    "buecher": [
     {
      "id": "perkSniperDamage",
      "text_schluessel": "ulmBookSniper1Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil I"
     },
     {
      "id": "perkSniperCripplingShot",
@@ -1183,11 +1280,12 @@
       {
        "wirkung": "DismemberChance",
        "art": "base_add",
-       "wert": 0.15,
+       "wert": 0.147,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil II"
     },
     {
      "id": "perkSniperHeadShot",
@@ -1196,11 +1294,12 @@
       {
        "wirkung": "DismemberChance",
        "art": "base_add",
-       "wert": 0.15,
+       "wert": 0.141,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil III"
     },
     {
      "id": "perkSniperReload",
@@ -1209,29 +1308,33 @@
       {
        "wirkung": "ReloadSpeedMultiplier",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0995,
        "tags": "sniperRifle"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil IV"
     },
     {
      "id": "perkSniperControlledBreathing",
      "text_schluessel": "ulmBookSniper5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil V"
     },
     {
      "id": "perkSniperAPAmmo",
      "text_schluessel": "ulmBookSniper6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil VI"
     },
     {
      "id": "perkSniperHPAmmo",
      "text_schluessel": "ulmBookSniper7Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Auf weite Sicht: Fernschützenheft, Teil VII"
     },
     {
      "id": "perkSniperComplete",
@@ -1240,16 +1343,17 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0982,
        "tags": "sniperRifle"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Auf weite Sicht: Fernschützenheft: Das ganze Werk"
     }
    ]
   },
   "skillAutoWeapons": {
-   "name": "Automatikwaffen",
+   "name": "Dauerfeuer: Merkblätter der Reservisten",
    "buecher": [
     {
      "id": "perkAutoWeaponsDamage",
@@ -1258,17 +1362,19 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.108,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil I"
     },
     {
      "id": "perkAutoWeaponsUncontrolledBurst",
      "text_schluessel": "ulmBookAutoWeapons2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil II"
     },
     {
      "id": "perkAutoWeaponsMaintenance",
@@ -1277,11 +1383,12 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.197,
        "tags": "machineGun"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil III"
     },
     {
      "id": "perkAutoWeaponsDrumMag",
@@ -1290,23 +1397,26 @@
       {
        "wirkung": "ReloadSpeedMultiplier",
        "art": "perc_add",
-       "wert": 0.15,
+       "wert": 0.162,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil IV"
     },
     {
      "id": "perkAutoWeaponsRecoil",
      "text_schluessel": "ulmBookAutoWeapons5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil V"
     },
     {
      "id": "perkAutoWeaponsRagdoll",
      "text_schluessel": "ulmBookAutoWeapons6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil VI"
     },
     {
      "id": "perkAutoWeaponsMachineGuns",
@@ -1315,28 +1425,31 @@
       {
        "wirkung": "SpreadMultiplierHip",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.212,
        "tags": "machineGun"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil VII"
     },
     {
      "id": "perkAutoWeaponsComplete",
      "text_schluessel": "ulmBookAutoWeaponsCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Dauerfeuer: Merkblätter der Reservisten: Das ganze Werk"
     }
    ]
   },
   "skillUrbanCombat": {
-   "name": "Häuserkampf",
+   "name": "Gassenkampf",
    "buecher": [
     {
      "id": "perkUrbanCombatLanding",
      "text_schluessel": "ulmBookUrbanCombat1Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil I"
     },
     {
      "id": "perkUrbanCombatCigar",
@@ -1345,17 +1458,18 @@
       {
        "wirkung": "BarteringBuying",
        "art": "base_add",
-       "wert": 0.05,
+       "wert": 0.0495,
        "tags": ""
       },
       {
        "wirkung": "BarteringSelling",
        "art": "base_add",
-       "wert": 0.05,
+       "wert": 0.0513,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil II"
     },
     {
      "id": "perkUrbanCombatSneaking",
@@ -1368,13 +1482,15 @@
        "tags": "trashPile"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil III"
     },
     {
      "id": "perkUrbanCombatJumping",
      "text_schluessel": "ulmBookUrbanCombat4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil IV"
     },
     {
      "id": "perkUrbanCombatLandMines",
@@ -1387,13 +1503,15 @@
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil V"
     },
     {
      "id": "perkUrbanCombatAdrenalineRush",
      "text_schluessel": "ulmBookUrbanCombat6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil VI"
     },
     {
      "id": "perkUrbanCombatRoomClearing",
@@ -1402,28 +1520,30 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.107,
        "tags": ""
       },
       {
        "wirkung": "GeneralDamageResist",
        "art": "base_add",
-       "wert": 0.05,
+       "wert": 0.0506,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Gassenkampf, Teil VII"
     },
     {
      "id": "perkUrbanCombatComplete",
      "text_schluessel": "ulmBookUrbanCombatCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Gassenkampf: Das ganze Werk"
     }
    ]
   },
   "skillTechJunkie": {
-   "name": "Technik-Junkie",
+   "name": "Lötkolben-Hefte der Bastler",
    "buecher": [
     {
      "id": "perkTechJunkie1Damage",
@@ -1432,11 +1552,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0924,
        "tags": "perkTurrets,deployed"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil I"
     },
     {
      "id": "perkTechJunkie2Maintenance",
@@ -1445,35 +1566,40 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.198,
        "tags": "perkTurrets"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil II"
     },
     {
      "id": "perkTechJunkie3APAmmo",
      "text_schluessel": "ulmBookTechJunkie3Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil III"
     },
     {
      "id": "perkTechJunkie4Shells",
      "text_schluessel": "ulmBookTechJunkie4Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil IV"
     },
     {
      "id": "perkTechJunkie5Repulsor",
      "text_schluessel": "ulmBookTechJunkie5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil V"
     },
     {
      "id": "perkTechJunkie6BatonCharge",
      "text_schluessel": "ulmBookTechJunkie6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil VI"
     },
     {
      "id": "perkTechJunkie7Hydraulics",
@@ -1482,29 +1608,30 @@
       {
        "wirkung": "RoundsPerMinute",
        "art": "perc_add",
-       "wert": 0.033,
+       "wert": 0.0349,
        "tags": "turretMelee"
       },
       {
        "wirkung": "RoundsPerMinute",
        "art": "perc_add",
-       "wert": 0.033,
+       "wert": 0.0349,
        "tags": "turretMelee,deployed"
       },
       {
        "wirkung": "RoundsPerMinute",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.106,
        "tags": "turretRanged"
       },
       {
        "wirkung": "RoundsPerMinute",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.106,
        "tags": "turretRanged,deployed"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Lötkolben-Hefte der Bastler, Teil VII"
     },
     {
      "id": "perkTechJunkie8Complete",
@@ -1513,16 +1640,17 @@
       {
        "wirkung": "RoundsPerMinute",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.104,
        "tags": "perkTurrets,deployed"
       }
      ],
-     "komplett": true
+     "komplett": true,
+     "name": "Lötkolben-Hefte der Bastler: Das ganze Werk"
     }
    ]
   },
   "skillBarBrawling": {
-   "name": "Kneipenschläger",
+   "name": "Schankraum-Schläger",
    "buecher": [
     {
      "id": "perkBarBrawling1BasicMoves",
@@ -1531,23 +1659,26 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.103,
        "tags": "knuckles"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil I"
     },
     {
      "id": "perkBarBrawling2DropABomb",
      "text_schluessel": "ulmBookBarBrawling2Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil II"
     },
     {
      "id": "perkBarBrawling3KillerInstinct",
      "text_schluessel": "ulmBookBarBrawling3Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil III"
     },
     {
      "id": "perkBarBrawling4FinishingMoves",
@@ -1556,40 +1687,45 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.204,
        "tags": "knuckles,perkBrawler"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil IV"
     },
     {
      "id": "perkBarBrawling5AdrenalineHealing",
      "text_schluessel": "ulmBookBarBrawling5Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil V"
     },
     {
      "id": "perkBarBrawling6RageMode",
      "text_schluessel": "ulmBookBarBrawling6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil VI"
     },
     {
      "id": "perkBarBrawling7BoozedUp",
      "text_schluessel": "ulmBookBarBrawling7Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Schankraum-Schläger, Teil VII"
     },
     {
      "id": "perkBarBrawling8Complete",
      "text_schluessel": "ulmBookBarBrawlingCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Schankraum-Schläger: Das ganze Werk"
     }
    ]
   },
   "skillSpearHunter": {
-   "name": "Speerjäger",
+   "name": "Speerwurf der Auenjäger",
    "buecher": [
     {
      "id": "perkSpearHunter1Damage",
@@ -1598,11 +1734,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.101,
        "tags": "polearm"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil I"
     },
     {
      "id": "perkSpearHunter2Maintenance",
@@ -1611,11 +1748,12 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.214,
        "tags": "polearm"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil II"
     },
     {
      "id": "perkSpearHunter3Bleed",
@@ -1624,11 +1762,12 @@
       {
        "wirkung": "StaminaLoss",
        "art": "perc_add",
-       "wert": -0.15,
+       "wert": -0.141,
        "tags": "polearm"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil III"
     },
     {
      "id": "perkSpearHunter4KillMove",
@@ -1637,11 +1776,12 @@
       {
        "wirkung": "TargetArmor",
        "art": "perc_add",
-       "wert": -0.05,
+       "wert": -0.0526,
        "tags": "polearm"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil IV"
     },
     {
      "id": "perkSpearHunter5RapidStrike",
@@ -1650,40 +1790,45 @@
       {
        "wirkung": "AttacksPerMinute",
        "art": "perc_add",
-       "wert": 0.1,
+       "wert": 0.0943,
        "tags": "polearm"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil V"
     },
     {
      "id": "perkSpearHunter6PenetratingShaft",
      "text_schluessel": "ulmBookSpearHunter6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil VI"
     },
     {
      "id": "perkSpearHunter7QuickStrike",
      "text_schluessel": "ulmBookSpearHunter7Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Speerwurf der Auenjäger, Teil VII"
     },
     {
      "id": "perkSpearHunter8Complete",
      "text_schluessel": "ulmBookSpearHunterCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Speerwurf der Auenjäger: Das ganze Werk"
     }
    ]
   },
   "skillSledgeSaga": {
-   "name": "Vorschlaghammer-Saga",
+   "name": "Die Schmiedehammer-Saga",
    "buecher": [
     {
      "id": "perkSledgeSagaKnockdown",
      "text_schluessel": "ulmBookSledgeSaga1Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil I"
     },
     {
      "id": "perkSledgeSagaDegradation",
@@ -1692,17 +1837,19 @@
       {
        "wirkung": "DegradationPerUse",
        "art": "perc_add",
-       "wert": -0.2,
+       "wert": -0.198,
        "tags": "sledge"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil II"
     },
     {
      "id": "perkSledgeSagaCrippledMorale",
      "text_schluessel": "ulmBookSledgeSaga3Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil III"
     },
     {
      "id": "perkSledgeSagaPulverizingFinishers",
@@ -1711,11 +1858,12 @@
       {
        "wirkung": "EntityDamage",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.215,
        "tags": "sledge"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil IV"
     },
     {
      "id": "perkSledgeSagaSavageReaper",
@@ -1724,17 +1872,19 @@
       {
        "wirkung": "PlayerExpGain",
        "art": "perc_add",
-       "wert": 0.2,
+       "wert": 0.204,
        "tags": "Kill"
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil V"
     },
     {
      "id": "perkSledgeSagaConcussiveStrike",
      "text_schluessel": "ulmBookSledgeSaga6Desc",
      "effekte": [],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil VI"
     },
     {
      "id": "perkSledgeSagaArmorCrusher",
@@ -1743,17 +1893,19 @@
       {
        "wirkung": "TargetArmor",
        "art": "perc_add",
-       "wert": -0.25,
+       "wert": -0.231,
        "tags": ""
       }
      ],
-     "komplett": false
+     "komplett": false,
+     "name": "Die Schmiedehammer-Saga, Teil VII"
     },
     {
      "id": "perkSledgeSagaComplete",
      "text_schluessel": "ulmBookSledgeSagaCompleteDesc",
      "effekte": [],
-     "komplett": true
+     "komplett": true,
+     "name": "Die Schmiedehammer-Saga: Das ganze Werk"
     }
    ]
   }

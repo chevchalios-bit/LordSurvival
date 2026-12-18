@@ -22,6 +22,7 @@ public sealed class BookShelf
     public sealed class Book
     {
         [JsonPropertyName("id")] public string Id { get; set; } = "";
+        [JsonPropertyName("name")] public string Name { get; set; } = "";
         [JsonPropertyName("effekte")] public List<Effect> Effects { get; set; } = new();
         [JsonPropertyName("komplett")] public bool Complete { get; set; }
     }
