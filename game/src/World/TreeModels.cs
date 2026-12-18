@@ -203,7 +203,11 @@ public static class TreeModels
     /// Alle teilen fichte_laub_* (Zweigatlas) und fichte_rinde_* (Poly Haven knotted_pine_bark, CC0).</summary>
     public static readonly string[] NadelNamen = { "fichte_01", "fichte_02", "fichte_03" };
     private const string NadelPfad = "res://assets/baeume/nadel/";
-    public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0;
+    /// <summary>Jungwuchs im Nadelwald (Naturverjüngung): junge Fichten 4–8 m und Setzlinge 1,3–1,5 m aus dem Fab-Paket
+    /// „Fir trees pack“ (Fab Standard License, nur privat), umgewandelt mit tools/baeume/jungfichten_*.py. LS_AUS=jungfichten = ohne.</summary>
+    public static readonly string[] JungfichtenNamen = { "jungfichte_01", "jungfichte_02", "jungfichte_03", "jungfichte_04", "jungfichte_s1", "jungfichte_s2", "jungfichte_s3" };
+    public static bool JungfichtenAktiv => TerrainManager.NadelAktiv && !LordSurvival.Env.EnvController.Aus("jungfichten");
+    public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
     private static ShaderMaterial _laub;
@@ -345,14 +349,15 @@ public static class TreeModels
     /// für alle Bäume ab nahM (ohne Schatten). Ferne Abschnitte: nur Impostor.
     /// </summary>
     public static Node3D BirkenHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
-        => ScanHalter(list, lod, center, nahM, BirkenNamen, true);
+        => ScanHalter(list, lod, center, nahM, BirkenNamen, JungbirkenNamen);
 
     /// <summary>Stufe 5b: Scan-Nadelbäume eines Abschnitts (Fichte/Kiefer), wie Birken nah voll + fern Impostor, ohne Jungbirken.</summary>
     public static Node3D NadelHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
-        => ScanHalter(list, lod, center, nahM, NadelNamen, false);
+        => ScanHalter(list, lod, center, nahM, NadelNamen, JungfichtenAktiv ? JungfichtenNamen : null);
 
-    private static Node3D ScanHalter(List<Transform3D> list, int lod, Vector3 center, float nahM, string[] names, bool unterholz)
+    private static Node3D ScanHalter(List<Transform3D> list, int lod, Vector3 center, float nahM, string[] names, string[] jung)
     {
+        bool unterholz = jung == JungbirkenNamen;   // Farbstreuung: Laubbaum-Farben nur bei Birken
         var holder = new Node3D { Position = center };
         var r = new Rng((ulong)list.Count * 31 + 7);
         var groups = new List<(Transform3D t, Color c)>[names.Length];
@@ -381,9 +386,9 @@ public static class TreeModels
                 });
             }
         // Unterholz: Jungbirken um die Bäume (je Baum 0–2, 2–6 m entfernt), nur nah, ohne Schatten, bis nahM/2
-        if (unterholz && lod == 0 && list.Count > 0)
+        if (jung != null && lod == 0 && list.Count > 0)
         {
-            var jung = JungbirkenNamen;
+            bool fi = jung == JungfichtenNamen;
             var jg = new List<Transform3D>[jung.Length];
             for (int g = 0; g < jung.Length; g++) jg[g] = new();
             var rj = new Rng((ulong)(Math.Abs(center.X * 13f + center.Z * 7f)) + 99);
@@ -391,11 +396,13 @@ public static class TreeModels
                 foreach (var (t, _) in groups[g])
                 {
                     int anz = rj.Chance(0.35) ? 2 : rj.Chance(0.5) ? 1 : 0;
+                    if (fi) anz += rj.Chance(0.5) ? 1 : 0;   // Fichten-Naturverjüngung dichter, vor allem Setzlinge
                     for (int q = 0; q < anz; q++)
                     {
-                        float a = rj.Range(0, MathF.Tau), d = rj.Range(2f, 6f), sk = rj.Range(0.7f, 1.25f);
-                        var o = t.Origin + new Vector3(MathF.Cos(a) * d, 0.1f, MathF.Sin(a) * d);
-                        int v = rj.Chance(0.5) ? 2 : rj.Chance(0.5) ? 1 : 0;   // jung_03 (7 m) am häufigsten
+                        float a = rj.Range(0, MathF.Tau), d = rj.Range(2f, fi ? 8f : 6f), sk = rj.Range(0.7f, 1.25f);
+                        var o = t.Origin + new Vector3(MathF.Cos(a) * d, fi ? 0f : 0.1f, MathF.Sin(a) * d);
+                        int v = fi ? (rj.Chance(0.45) ? 4 + (int)rj.Range(0f, 2.99f) : (int)rj.Range(0f, 3.99f))   // 45 % Setzlinge, sonst junge Fichten 4–8 m
+                                   : rj.Chance(0.5) ? 2 : rj.Chance(0.5) ? 1 : 0;   // jung_03 (7 m) am häufigsten
                         jg[v].Add(new Transform3D(new Basis(Vector3.Up, rj.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), o));
                     }
                 }
@@ -445,6 +452,7 @@ public static class TreeModels
         foreach (var n in BirkenNamen) Birke(n);
         foreach (var n in JungbirkenNamen) Birke(n);
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
+        if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -475,7 +483,7 @@ public static class TreeModels
             if (custom) mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
             return mm;
         }
-        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()))
+        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()).Concat(JungfichtenAktiv ? JungfichtenNamen : Array.Empty<string>()))
         {
             var mesh = Birke(name);
             if (mesh == null) continue;

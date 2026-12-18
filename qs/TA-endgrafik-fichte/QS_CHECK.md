@@ -148,3 +148,12 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - **Nachmessung R9 ef0412c (Leistungsprüfer 18.12., je 2× im Wechsel gegen main c7d77c45):** GPU Ø +0,03 ms (vorher +0,14) → innerhalb +0,05; gegen LS_AUS=nadelnah −0,10 ms.
   p99 +0,57 ms (3,71 vs 3,14) bleibt, auch mit 140 m gleich → nicht die Entfernung; Verdacht Schattenpass der Laubkarten (offen). VRAM +~55 MB, Draw-Calls −90.
   Regel R: alle 6 Läufe 0 echte Bilder >13,99 ms (nur Aufnahme-Artefakte) → **grün**.
+
+## Runde 10 (Jungfichten-Unterholz im Fichtenwald)
+- **Quellenprüfung:** Fab-Lieferung 17.12. (`_quellen\texturen\fab_gratis\natur\Neu_17-12`, Liste LISTE_TA.txt) gesichtet: Fir trees pack (9 Jungtannen/Setzlinge 1,3–9,3 m, LOD0–3, 4k-Atlanten) → genommen; Black Locust (Sträucher, bis 144k Dreiecke) und Dwarf Birch für spätere Strauchschicht vorgemerkt; Quercus rubra (400k Dreiecke) zu schwer. Kein Eigenbau nötig.
+- Umwandlung: `tools/baeume/jungfichten_export_blender.py` (bpy, LOD1 für 4 Jungbäume, LOD0 für 3 Setzlinge, Y-up → Z-up, Fuß auf 0, Vertex-Alpha = Abstand zur Achse) und `tools/baeume/jungfichten_umwandeln.py` (Laub 2k RGBA, Normal/SMRA 1k, Rinde 1k/512).
+- Einbau: `TreeModels.JungfichtenNamen` (jungfichte_01–04, _s1–s3), streut im `NadelHalter` wie die Jungbirken um volle Fichten (2–8 m, ~1,5 je Fichte, 45 % Setzlinge), nur bis nahM/2, ohne Schatten. Schalter `LS_AUS=jungfichten`. Vorwärmen + PipelineProbe enthalten sie.
+- Test „Jungfichten …“ in BaumScanTest: Höhen 1,3–8,1 m, Dreiecke 501–6.019 (≤8.000), Laubmaterial; 30 Fichten → 45 Jungfichten nah, fern 0, mit LS_AUS 0. BaumScanTest 45/45.
+- Tafel `stufe5c_fichte/jungfichten_r10_tafel.jpg` (links Quelle Blender, rechts Spielvorschau 10 Uhr).
+- Selbstnote (streng): Einzelbaum 7 (Form glaubwürdig, Krone im Spiel lichter und dunkler als in der Quelle, Laubton prüfen). Wirkung im Wald erst mit PC-Bild bewertbar.
+- **Spielnachweis/Liste P:** beim Leistungsprüfer angemeldet (nächster gebündelter Lauf): LS_BILD =wald, =wald_nah mit/ohne LS_AUS=jungfichten, Wald 120 s GPU/p99/VRAM/Regel R. Offen.

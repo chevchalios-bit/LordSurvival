@@ -33,6 +33,7 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
+        Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
         Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
         Try("Stufe 5b R7: Fichtenkrone von unten: Durchlicht 0,35, flache Karten ausblenden, Kartenrückseite dunkler, dürre Äste dunkel; Birke unverändert", KroneUnten);
         Try("Stufe 5b: Abschnitt-Nadelbäume = Scan-Fichten ohne Jungbirken, mit LS_AUS=nadel alte Fichten (MakeNadel-Verdrahtung)", NadelVerdrahtung);
@@ -196,6 +197,35 @@ public static class BaumScanTest
         bool code = mat.Shader.Code.Contains("nur_waagerecht") && mat.Shader.Code.Contains("ring_grad");
         bool ok = ringe == 3f && hoehe && code && aus == LordSurvival.Env.EnvController.Aus("impostorringe");
         return (ok, $"Ringe {ringe}, Formen {zeilen}, Atlas {tex.GetWidth()}×{tex.GetHeight()}, Rahmen {mat.GetShaderParameter("rahmen")}, nur waagerecht {aus}");
+    }
+
+    private static (bool, string) Jungfichten()
+    {
+        var fehler = new List<string>(); var info = new List<string>();
+        foreach (var n in TreeModels.JungfichtenNamen)
+        {
+            var m = TreeModels.Birke(n);
+            if (m == null || m.GetSurfaceCount() != 2) { fehler.Add(n + " fehlt/Flächen"); continue; }
+            float h = m.GetAabb().End.Y; int tri = 0;
+            for (int s = 0; s < 2; s++) tri += ((int[])m.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Index]).Length / 3;
+            bool laub = m.SurfaceGetMaterial(1) is ShaderMaterial l && (bool)l.GetShaderParameter("is_laub");
+            if (h < 1f || h > 9f || tri > 8000 || !laub) fehler.Add($"{n}: {h:0.0} m, {tri} Dreiecke, Laub {laub}");
+            info.Add($"{n} {h:0.0} m/{tri}");
+        }
+        var jf = TreeModels.JungfichtenNamen.Select(TreeModels.Birke).ToHashSet();
+        int Zahl(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => jf.Contains(x.Multimesh.Mesh))
+            .Sum(x => x.CastShadow == GeometryInstance3D.ShadowCastingSetting.Off && x.VisibilityRangeEnd > 0 ? x.Multimesh.InstanceCount : -1000);
+        var a = TreeModels.NadelHalter(Liste(30), 0, new Vector3(32, 0, 32), 110f);
+        var f = TreeModels.NadelHalter(Liste(30), 1, new Vector3(32, 0, 32), 110f);
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("jungfichten", true);
+        Node3D b;
+        try { b = TreeModels.NadelHalter(Liste(30), 0, new Vector3(32, 0, 32), 110f); }
+        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("jungfichten", false); }
+        int za = Zahl(a), zf = Zahl(f), zb = Zahl(b);
+        a.Free(); f.Free(); b.Free();
+        if (za <= 0 || zf != 0 || zb != 0) fehler.Add($"Unterholz nah {za}, fern {zf}, LS_AUS {zb}");
+        info.Add($"30 Fichten → {za} Jungfichten nah, fern {zf}, LS_AUS {zb}");
+        return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
     }
 
     private static (bool, string) NadelNah()
