@@ -26,6 +26,7 @@ public sealed class GameSettings
     public int Farbabstimmung = 1;    // 0 neutral (ACES, wie bisher), 1 natürlich (AgX + Farb-LUT + Sonnenfarbe nach Kelvin)
     public int Wolken = 1;            // 0 einfach, 1 geschichtet
     public int Schwaden = 1;          // Nebelschwaden: 0 aus, 1 niedrig, 2 hoch
+    public int Koerperphysik = 1;     // Leichen- und Trümmerphysik: Index in KoerperLeichen/KoerperTruemmer (aus/niedrig/mittel/hoch); Standard niedrig (8/8) bis zur PC-Messung (Ober-QS 15.12.), Ziel hoch = Master v19 10f „Startwert 32 gleichzeitig“
     public int ZombieShadows = 3;     // Index in ZombieShadowCounts: aus/12/24/50/alle; Standard 50 (Leistungsprüfer 8.12.: +0,19 ms p99 gegenüber 24)
     // Anzeige
     public int Resolution = 1;        // Index in Resolutions
@@ -48,6 +49,7 @@ public sealed class GameSettings
 
     public static readonly Vector2I[] Resolutions = { new(1920, 1080), new(2560, 1440), new(3840, 2160) };
     public static readonly int[] FpsCaps = { 0, 60, 120, 141, 144, 165 };
+    public static readonly int[] KoerperLeichen = { 0, 8, 16, 32 }, KoerperTruemmer = { 0, 8, 16, 24 };
     public static readonly int[] ZombieShadowCounts = { 0, 12, 24, 50, int.MaxValue };
     public static readonly float[] TextScales = { 0.9f, 1f, 1.25f, 1.5f };
     public float TextScale => TextScales[Math.Clamp(TextSize, 0, TextScales.Length - 1)];

@@ -15,6 +15,9 @@ uniform float wind_strength = 1.0;
 uniform vec2 wind_dir = vec2(0.8, 0.6);
 uniform float uv_kachel = 1.0;
 uniform vec3 laub_ton = vec3(1.0);
+uniform float mip_deckung = 0.25;
+uniform float durchlicht = 1.0;     // Anteil Durchlicht (Birkenblatt 1; Fichtennadeln dick → weniger)
+uniform float kante_aus = 0.0;      // >0: Karten, die fast kantig zur Kamera stehen, ausblenden (keine Schmierstreifen)   // Alpha-Zuschlag je Mip-Stufe (Birkenlaub 0,25; Astkarten weniger, sonst Kleckse)
 
 varying float reach;
 varying vec3 var_col;
@@ -50,10 +53,15 @@ void fragment() {
 		// Alpha in kleinen Mips bleibt erhalten (sonst verschwinden die Blätter ab ~80 m, Bild-QS R2):
 		// je Mip-Stufe +25 % Deckung, dazu am Kronenrand die Kante scharf halten
 		float mip = max(0.0, textureQueryLod(albedo_tex, uv).x);
-		ALPHA = a.a * (1.0 + mip * 0.25);
+		ALPHA = a.a * (1.0 + mip * mip_deckung);
 		ALPHA_SCISSOR_THRESHOLD = alpha_schwelle;
 		ALPHA_ANTIALIASING_EDGE = alpha_schwelle;
-		BACKLIGHT = a.rgb * vec3(0.55, 0.65, 0.3) * (0.4 + 0.6 * reach);   // Licht scheint durch die Blätter
+		if (kante_aus > 0.0) {
+			// Flächennormale aus der Geometrie (die Eckennormale ist nach außen gebogen): flach angesehene Karten blenden aus
+			vec3 ng = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+			ALPHA *= smoothstep(0.02, kante_aus, abs(dot(ng, VIEW)));
+		}
+		BACKLIGHT = a.rgb * vec3(0.55, 0.65, 0.3) * (0.4 + 0.6 * reach) * durchlicht;   // Licht scheint durch die Blätter
 		AO = mix(0.55, 1.0, reach) * s.a;
 	}
 }

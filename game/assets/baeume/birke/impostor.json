@@ -1,5 +1,12 @@
 {
  "ansichten": 8,
+ "ringe": 3,
+ "ring_grad": [
+  0,
+  25,
+  50
+ ],
+ "rahmen": 1.2,
  "baeume": {
   "birke_01": {
    "zeile": 0,
@@ -40,6 +47,21 @@
    "zeile": 7,
    "breite_m": 12.761052,
    "hoehe_m": 19.141579
+  },
+  "fichte_01": {
+   "zeile": 8,
+   "breite_m": 16.368494,
+   "hoehe_m": 24.55274
+  },
+  "fichte_02": {
+   "zeile": 9,
+   "breite_m": 14.313999,
+   "hoehe_m": 21.470999
+  },
+  "fichte_03": {
+   "zeile": 10,
+   "breite_m": 17.723452,
+   "hoehe_m": 26.585176
   }
  }
 }

@@ -259,10 +259,29 @@ public static class TreeModels
         Setzen(TotastNamen, ast, nahM * 0.25f, "Totast");
     }
 
-    /// <summary>In Arbeit (nicht aktiv): Fichten aus dem Poly-Haven-Scan fir_tree_01 (CC0), Krone als Astkarten
-    /// (tools/baeume/nadel_karten.py, Backen NadelKartenBacken); wirkt noch fleckig/dünn. Texturen fichte_laub_* / fichte_rinde_*.</summary>
-    public static readonly string[] FichtenNamen = { "fichte_01", "fichte_02", "fichte_03" };
+    /// <summary>Stufe 5b: Fichten (Picea abies) aus Megascans-Zweigscans „Norway Spruce“ (Fab, Standardlizenz) mit Astkarten,
+    /// gebaut von tools/baeume/fichte_scan.py (Formen mittel/schmal/breit, Modell 21–26 m, im Spiel × 0,7).
+    /// Alle teilen fichte_laub_* (Zweigatlas) und fichte_rinde_* (Poly Haven knotted_pine_bark, CC0).</summary>
+    public static readonly string[] NadelNamen = { "fichte_01", "fichte_02", "fichte_03" };
     private const string NadelPfad = "res://assets/baeume/nadel/";
+    /// <summary>Jungwuchs im Nadelwald (Naturverjüngung): junge Fichten 4–8 m und Setzlinge 1,3–1,5 m aus dem Fab-Paket
+    /// „Fir trees pack“ (Fab Standard License, nur privat), umgewandelt mit tools/baeume/jungfichten_*.py. LS_AUS=jungfichten = ohne.</summary>
+    public static readonly string[] JungfichtenNamen = { "jungfichte_01", "jungfichte_02", "jungfichte_03", "jungfichte_04", "jungfichte_s1", "jungfichte_s2", "jungfichte_s3" };
+    public static bool JungfichtenAktiv => TerrainManager.NadelAktiv && !LordSurvival.Env.EnvController.Aus("jungfichten");
+    /// <summary>Strauchschicht im Laubwald: junge Robinien (Megascans „Black Locust“ über Fab, Fab Standard License, nur privat),
+    /// 0,5–1,5 m im Modell, umgewandelt mit tools/baeume/straeucher_*.py. Eine Fläche (Laub und Zweige im selben Atlas). LS_AUS=straeucher = ohne.</summary>
+    public static readonly string[] StrauchNamen = { "strauch_01", "strauch_02", "strauch_03", "strauch_04", "strauch_05" };
+    private const string StrauchPfad = "res://assets/baeume/strauch/";
+    /// <summary>Robinien-Atlas ist dunkler als die Birken-Blätter (Median 39/55/5 gegen 56/86/17) → aufhellen, damit Strauch und Birke zusammenpassen.</summary>
+    public static readonly Vector3 StrauchTon = new(1.35f, 1.45f, 1.7f);
+    /// <summary>Silberweide ist von Natur aus graugrün (Median 60/72/48) → nur leicht ins Grüne ziehen.</summary>
+    public static readonly Vector3 WeidenTon = new(1.0f, 1.08f, 0.92f);
+    public static bool StraeucherAktiv => !LordSurvival.Env.EnvController.Aus("straeucher");
+    /// <summary>Weidengebüsch im Birkenwald (Megascans „Silver Downy Willow“ über Fab, Fab Standard License, nur privat), 0,9–2,7 m,
+    /// gleicher Weg wie die Robinien (tools/baeume/straeucher_*.py), gleicher Schalter LS_AUS=straeucher.</summary>
+    public static readonly string[] WeidenNamen = { "weide_01", "weide_02", "weide_03", "weide_04" };
+    public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0;
+    public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
     private static ShaderMaterial _laub;
@@ -273,7 +292,7 @@ public static class TreeModels
 
     private static ShaderMaterial ScanMat(bool laub, int rinde)
     {
-        var sh = GD.Load<Shader>("res://shaders/baum_scan.gdshader");
+        var sh = GD.Load<Shader>(laub ? "res://shaders/baum_scan.gdshader" : "res://shaders/baum_rinde.gdshader");   // Rinde ohne Alpha-Pfad
         var m = new ShaderMaterial { Shader = sh };
         string k = laub ? "laub" : "rinde" + rinde;
         m.SetShaderParameter("is_laub", laub);
@@ -284,20 +303,51 @@ public static class TreeModels
         return m;
     }
 
-    /// <summary>Netz einer Scan-Birke mit Rinde (Fläche 0) und Laub (Fläche 1); null, wenn das Modell fehlt.</summary>
+    /// <summary>Material eines Scan-Nadelbaums: Texturen &lt;art&gt;_laub_* / &lt;art&gt;_rinde_* (fichte_01 → fichte_*).</summary>
+    /// <summary>Fichtenkrone von unten (R7): Nadeln dick → wenig Durchlicht; flach angesehene Karten ausblenden. LS_AUS=kronenunten = R6.</summary>
+    public const float DurchlichtFichte = 0.35f, KanteAusFichte = 0.22f;
+    private static ShaderMaterial NadelMat(string name, bool laub, string pfad = NadelPfad)
+    {
+        int us = name.LastIndexOf('_');
+        string k = (us > 0 ? name[..us] : name) + (laub ? "_laub" : "_rinde");
+        if (_nadelMat.TryGetValue(k, out var m)) return m;
+        m = new ShaderMaterial { Shader = GD.Load<Shader>(laub ? "res://shaders/baum_scan.gdshader" : "res://shaders/baum_rinde.gdshader") };   // Rinde ohne Alpha-Pfad
+        m.SetShaderParameter("is_laub", laub);
+        m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(pfad + k + "_albedo.webp"));
+        m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(pfad + k + "_normal.webp"));
+        m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(pfad + k + "_smra.webp"));
+        bool strauch = pfad == StrauchPfad;   // Laubstrauch: volles Durchlicht wie die Birken
+        bool jung = strauch || k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", strauch ? (k.StartsWith("weide") ? WeidenTon : StrauchTon) : jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
+            if (!strauch && !LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
+        else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
+        _nadelMat[k] = m;
+        return m;
+    }
+
+    /// <summary>Netz einer Scan-Birke oder eines Scan-Nadelbaums mit Rinde (Fläche 0) und Laub (Fläche 1); null, wenn das Modell fehlt.</summary>
     public static Mesh Birke(string name)
     {
         if (_birken.TryGetValue(name, out var cached)) return cached;
         KaltLadungen++;
         Mesh mesh = null;
-        var scene = ResourceLoader.Exists(BirkenPfad + name + ".glb") ? GD.Load<PackedScene>(BirkenPfad + name + ".glb") : null;
+        bool nadel = IstNadel(name), strauch = IstStrauch(name);
+        string pfad = (nadel ? NadelPfad : strauch ? StrauchPfad : BirkenPfad) + name + ".glb";
+        var scene = ResourceLoader.Exists(pfad) ? GD.Load<PackedScene>(pfad) : null;
         if (scene != null)
         {
             var root = scene.Instantiate();
             mesh = FindMesh(root);
             root.Free();
         }
-        if (mesh != null)
+        if (mesh != null && strauch)
+            for (int f = 0; f < mesh.GetSurfaceCount(); f++) mesh.SurfaceSetMaterial(f, NadelMat(name, true, StrauchPfad));
+        else if (mesh != null && nadel)
+        {
+            mesh.SurfaceSetMaterial(0, NadelMat(name, false));
+            if (mesh.GetSurfaceCount() > 1) mesh.SurfaceSetMaterial(1, NadelMat(name, true));
+        }
+        else if (mesh != null)
         {
             int r = RindeVon(name);
             _rinde[r] ??= ScanMat(false, r);
@@ -316,7 +366,9 @@ public static class TreeModels
         return null;
     }
 
-    // ---------------- Impostor (Fernstufe der Scan-Birken) ----------------
+    // ---------------- Impostor (Fernstufe der Scan-Bäume: Birken Zeile 0–7, Nadelbäume dahinter) ----------------
+    /// <summary>Größte Zeilenzahl im Atlas (baum_impostor.gdshader masse[16]).</summary>
+    public const int ImpostorZeilenMax = 16;
     private static ArrayMesh _impostorMesh;
     private static readonly Dictionary<string, int> _impostorZeile = new();
 
@@ -328,18 +380,23 @@ public static class TreeModels
     {
         if (_impostorMesh != null) return _impostorMesh;
         KaltLadungen++;
-        var masse = new Vector2[8];
+        var masse = new Vector2[ImpostorZeilenMax];
+        int zeilen = 1; float ringe = 1f, ringGrad = 25f, rahmen = 1f;
         float maxH = 1f, maxW = 1f;
         using (var f = FileAccess.Open(BirkenPfad + "impostor.json", FileAccess.ModeFlags.Read))
         {
             var d = Json.ParseString(f?.GetAsText() ?? "{}").AsGodotDictionary();
+            if (d.TryGetValue("ringe", out var rg)) ringe = (float)rg;
+            if (d.TryGetValue("rahmen", out var rh)) rahmen = (float)rh;
+            if (d.TryGetValue("ring_grad", out var gr) && gr.AsGodotArray().Count > 1) ringGrad = (float)gr.AsGodotArray()[1];
             if (d.TryGetValue("baeume", out var b))
                 foreach (var (k, v) in b.AsGodotDictionary())
                 {
                     var e = v.AsGodotDictionary();
                     int z = (int)e["zeile"]; float w = (float)e["breite_m"], h = (float)e["hoehe_m"];
                     _impostorZeile[k.AsString()] = z;
-                    if (z < 8) masse[z] = new Vector2(w, h);
+                    if (z < ImpostorZeilenMax) masse[z] = new Vector2(w, h);
+                    zeilen = Math.Max(zeilen, z + 1);
                     maxH = MathF.Max(maxH, h); maxW = MathF.Max(maxW, w);
                 }
         }
@@ -349,12 +406,17 @@ public static class TreeModels
             st.AddVertex(p);
         _impostorMesh = st.Commit();
         // Der Shader verschiebt die Ecken: Begrenzungsquader auf das größte Baummaß setzen, sonst falsches Wegschneiden
-        _impostorMesh.CustomAabb = new Aabb(new Vector3(-maxW * 0.5f, 0, -maxW * 0.5f), new Vector3(maxW, maxH, maxW));
+        float ext = MathF.Max(maxW, maxH) * rahmen;   // gekipptes Rechteck um die halbe Höhe: Würfel um die Baummitte
+        _impostorMesh.CustomAabb = new Aabb(new Vector3(-ext * 0.5f, maxH * 0.5f - ext * 0.5f, -ext * 0.5f), new Vector3(ext, ext, ext));
         var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/baum_impostor.gdshader") };
         mat.SetShaderParameter("albedo_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_albedo.webp"));
         mat.SetShaderParameter("normal_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_normal.webp"));
         mat.SetShaderParameter("masse", masse);
-        mat.SetShaderParameter("zeilen", 8f);
+        mat.SetShaderParameter("zeilen", (float)zeilen);
+        mat.SetShaderParameter("ringe", ringe);
+        mat.SetShaderParameter("ring_grad", ringGrad);
+        mat.SetShaderParameter("rahmen", rahmen);
+        mat.SetShaderParameter("nur_waagerecht", LordSurvival.Env.EnvController.Aus("impostorringe"));
         _impostorMesh.SurfaceSetMaterial(0, mat);
         return _impostorMesh;
     }
@@ -365,17 +427,25 @@ public static class TreeModels
     /// für alle Bäume ab nahM (ohne Schatten). Ferne Abschnitte: nur Impostor.
     /// </summary>
     public static Node3D BirkenHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
+        => ScanHalter(list, lod, center, nahM, BirkenNamen, JungbirkenNamen);
+
+    /// <summary>Stufe 5b: Scan-Nadelbäume eines Abschnitts (Fichte/Kiefer), wie Birken nah voll + fern Impostor, ohne Jungbirken.</summary>
+    public static Node3D NadelHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
+        => ScanHalter(list, lod, center, nahM, NadelNamen, JungfichtenAktiv ? JungfichtenNamen : null);
+
+    private static Node3D ScanHalter(List<Transform3D> list, int lod, Vector3 center, float nahM, string[] names, string[] jung)
     {
+        bool unterholz = jung == JungbirkenNamen;   // Farbstreuung: Laubbaum-Farben nur bei Birken
         var holder = new Node3D { Position = center };
         var r = new Rng((ulong)list.Count * 31 + 7);
-        var names = BirkenNamen;
         var groups = new List<(Transform3D t, Color c)>[names.Length];
         for (int g = 0; g < names.Length; g++) groups[g] = new();
         for (int k = 0; k < list.Count; k++)
         {
             // Farbstreuung je Baum (Bild-QS S15): Helligkeit ±15 %, Laub von sattgrün bis gelbgrün (Rot +0–18 %), Blau −0–15 %
             float v = r.Range(0.85f, 1.15f), gelb = r.Range(0f, 1f);
-            var col = new Color(v * (0.94f + 0.24f * gelb * gelb), v, v * r.Range(0.85f, 1f));
+            var col = unterholz ? new Color(v * (0.94f + 0.24f * gelb * gelb), v, v * r.Range(0.85f, 1f))
+                                : new Color(v * r.Range(0.8f, 1.0f) * (0.95f + 0.1f * gelb), v * r.Range(0.92f, 1.04f), v * r.Range(0.9f, 1.12f));   // Nadeln: je Baum olivgrün bis blaugrün, kein Gelb
             int g = (int)(Math.Abs(list[k].Origin.X * 7.3f + list[k].Origin.Z * 3.1f) % names.Length);
             var t = list[k];
             t = new Transform3D(t.Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), t.Origin - center);
@@ -394,9 +464,9 @@ public static class TreeModels
                 });
             }
         // Unterholz: Jungbirken um die Bäume (je Baum 0–2, 2–6 m entfernt), nur nah, ohne Schatten, bis nahM/2
-        if (lod == 0 && list.Count > 0)
+        if (jung != null && lod == 0 && list.Count > 0)
         {
-            var jung = JungbirkenNamen;
+            bool fi = jung == JungfichtenNamen;
             var jg = new List<Transform3D>[jung.Length];
             for (int g = 0; g < jung.Length; g++) jg[g] = new();
             var rj = new Rng((ulong)(Math.Abs(center.X * 13f + center.Z * 7f)) + 99);
@@ -404,11 +474,13 @@ public static class TreeModels
                 foreach (var (t, _) in groups[g])
                 {
                     int anz = rj.Chance(0.35) ? 2 : rj.Chance(0.5) ? 1 : 0;
+                    if (fi) anz += rj.Chance(0.5) ? 1 : 0;   // Fichten-Naturverjüngung dichter, vor allem Setzlinge
                     for (int q = 0; q < anz; q++)
                     {
-                        float a = rj.Range(0, MathF.Tau), d = rj.Range(2f, 6f), sk = rj.Range(0.7f, 1.25f);
-                        var o = t.Origin + new Vector3(MathF.Cos(a) * d, 0.1f, MathF.Sin(a) * d);
-                        int v = rj.Chance(0.5) ? 2 : rj.Chance(0.5) ? 1 : 0;   // jung_03 (7 m) am häufigsten
+                        float a = rj.Range(0, MathF.Tau), d = rj.Range(2f, fi ? 8f : 6f), sk = rj.Range(0.7f, 1.25f);
+                        var o = t.Origin + new Vector3(MathF.Cos(a) * d, fi ? 0f : 0.1f, MathF.Sin(a) * d);
+                        int v = fi ? (rj.Chance(0.45) ? 4 + (int)rj.Range(0f, 2.99f) : (int)rj.Range(0f, 3.99f))   // 45 % Setzlinge, sonst junge Fichten 4–8 m
+                                   : rj.Chance(0.5) ? 2 : rj.Chance(0.5) ? 1 : 0;   // jung_03 (7 m) am häufigsten
                         jg[v].Add(new Transform3D(new Basis(Vector3.Up, rj.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), o));
                     }
                 }
@@ -424,6 +496,40 @@ public static class TreeModels
         // Waldboden (Stufe 5b): Farne und Totäste um jeden Baum, nur nah, ohne Schatten (LS_AUS=waldboden)
         if (lod == 0 && list.Count > 0 && !LordSurvival.Env.EnvController.Aus("waldboden"))
             WaldbodenStreuen(holder, groups, center, nahM);
+        // Strauchschicht nur im Laubwald (Robinien wachsen nicht im Fichtenschatten): Horste 2–6 m neben der Birke,
+        // Maß 1,1–2,1 (0,6–3,1 m hoch), ohne Schatten, bis 0,4 × nahM.
+        if (names == BirkenNamen && StraeucherAktiv && lod == 0 && list.Count > 0)
+        {
+            var arten = StrauchNamen.Concat(WeidenNamen).ToArray();   // Horst je Art: Robinie (Wurzelbrut) oder Weidengebüsch
+            var sg = new List<(Transform3D t, Color c)>[arten.Length];
+            for (int g = 0; g < sg.Length; g++) sg[g] = new();
+            var rs = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 313);
+            for (int g = 0; g < names.Length; g++)
+                foreach (var (t, _) in groups[g])
+                {
+                    // Robinien treiben in Horsten aus (Wurzelbrut): je Birke mit 60 % ein Horst aus 3–6 Sträuchern dicht beieinander
+                    if (!rs.Chance(0.6)) continue;
+                    float ha = rs.Range(0, MathF.Tau), hd = rs.Range(2f, 6f);
+                    var horst = t.Origin + new Vector3(MathF.Cos(ha) * hd, 0f, MathF.Sin(ha) * hd);
+                    bool weide = rs.Chance(0.45);
+                    int anz = weide ? 2 + (int)rs.Range(0f, 2.99f) : 3 + (int)rs.Range(0f, 3.99f);
+                    for (int q = 0; q < anz; q++)
+                    {
+                        float a = rs.Range(0, MathF.Tau), d = rs.Range(0f, 1.8f), sk = rs.Range(1.1f, 2.1f), hv = rs.Range(0.85f, 1.1f);
+                        int v = weide ? StrauchNamen.Length + (int)rs.Range(0f, WeidenNamen.Length - 0.01f) : (int)rs.Range(0f, StrauchNamen.Length - 0.01f);
+                        sg[v].Add((new Transform3D(new Basis(Vector3.Up, rs.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)),
+                            horst + new Vector3(MathF.Cos(a) * d, 0f, MathF.Sin(a) * d)), new Color(hv * rs.Range(0.95f, 1.08f), hv, hv * rs.Range(0.9f, 1f))));
+                    }
+                }
+            for (int g = 0; g < sg.Length; g++)
+            {
+                var m = Birke(arten[g]);
+                if (m == null || sg[g].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = m, InstanceCount = sg[g].Count };
+                for (int k = 0; k < sg[g].Count; k++) { mm.SetInstanceTransform(k, sg[g][k].t); mm.SetInstanceColor(k, sg[g][k].c); }
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.4f, Name = "Strauch_" + g });
+            }
+        }
         int n = list.Count;
         if (n > 0)
         {
@@ -438,7 +544,7 @@ public static class TreeModels
                 }
             holder.AddChild(new MultiMeshInstance3D
             {
-                Multimesh = mi, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = lod == 0 ? nahM : 0f,
+                Multimesh = mi, CastShadow = ImpostorSchatten, VisibilityRangeBegin = lod == 0 ? nahM : 0f,
                 VisibilityRangeBeginMargin = lod == 0 ? UeberblendM : 0f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self,
                 Name = "Impostor",
             });
@@ -463,6 +569,9 @@ public static class TreeModels
         int bodenDa = 0;   // Waldboden (Stufe 5b) ebenfalls im Ladebild; fehlende Netze laut melden (PC 15.12.: still ohne Farne)
         foreach (var n in FarnNamen.Concat(TotastNamen)) { if (Bodenstueck(n) != null) bodenDa++; else GD.PushError($"WALD Boden: {BodenPfad}{n}.glb fehlt (Import/Export?)"); }
         GD.Print($"WALD Boden: {bodenDa}/{FarnNamen.Length + TotastNamen.Length} Netze geladen");
+        if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
+        if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
+        if (StraeucherAktiv) foreach (var n in StrauchNamen.Concat(WeidenNamen)) Birke(n);
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -470,24 +579,51 @@ public static class TreeModels
     /// <summary>Nur für Tests: Zwischenspeicher leeren (Gegenprobe kalt).</summary>
     internal static void CacheLeerenFuerTest()
     {
-        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null; _boden.Clear();
+        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null; _boden.Clear(); _nadelMat.Clear();
         for (int i = 0; i < _rinde.Length; i++) _rinde[i] = null;
     }
 
     /// <summary>
-    /// Je Baumform ein Exemplar (voll + Impostor) vor der Kamera, damit Godot die Pipelines im Ladebild anlegt
-    /// (Main.PreloadAround, gleiche 3 Bilder wie das Effekt-Vorwärmen). Rückgabe: Knoten zum Entfernen.
+    /// Je Baumform Exemplare vor der Kamera, damit Godot die Pipelines im Ladebild anlegt (Main.PreloadAround, gleiche 3 Bilder wie
+    /// das Effekt-Vorwärmen). Wie im Spiel als MultiMesh mit Farbe, Schatten und Überblendung: je Form ein Exemplar ohne Blende und
+    /// zwei mitten im Blendband (Ende 2 m und 4 m, Rand 2 m, die Probe steht 3 m vor der Kamera), Impostor genauso (Leistungsprüfer
+    /// 17.12.: 18–21 ms Shader-Ruckler beim ersten Sehen der Fichten, weil die Probe vorher nur MeshInstance3D ohne Blende war).
+    /// Rückgabe: Knoten zum Entfernen.
     /// </summary>
     public static Node3D PipelineProbe(Vector3 at)
     {
         var n = new Node3D { Name = "BaumProbe", Position = at };
         if (Birke(BirkenNamen[0]) == null) return n;
-        var liste = new List<Transform3D> { new(Basis.Identity.Scaled(new Vector3(0.02f, 0.02f, 0.02f)), Vector3.Zero) };
-        foreach (var name in BirkenNamen.Concat(JungbirkenNamen))
-            n.AddChild(new MeshInstance3D { Mesh = Birke(name), Scale = new Vector3(0.02f, 0.02f, 0.02f), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
-        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = true, Mesh = ImpostorMesh(), InstanceCount = 1 };
-        mm.SetInstanceTransform(0, liste[0]); mm.SetInstanceColor(0, Colors.White); mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
-        n.AddChild(new MultiMeshInstance3D { Multimesh = mm });
+        var klein = new Transform3D(Basis.Identity.Scaled(new Vector3(0.02f, 0.02f, 0.02f)), Vector3.Zero);
+        MultiMesh Mm(Mesh mesh, bool custom)
+        {
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = custom, Mesh = mesh, InstanceCount = 1 };
+            mm.SetInstanceTransform(0, klein); mm.SetInstanceColor(0, Colors.White);
+            if (custom) mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
+            return mm;
+        }
+        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()).Concat(JungfichtenAktiv ? JungfichtenNamen : Array.Empty<string>())
+                                          .Concat(StraeucherAktiv ? StrauchNamen.Concat(WeidenNamen) : Array.Empty<string>()))
+        {
+            var mesh = Birke(name);
+            if (mesh == null) continue;
+            n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
+            foreach (float ende in ProbeBlendEnden)
+                n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = ende,
+                    VisibilityRangeEndMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
+        }
+        n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten });
+        foreach (float ende in ProbeBlendEnden)
+            n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten, VisibilityRangeBegin = ende,
+                VisibilityRangeBeginMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
         return n;
     }
+
+    /// <summary>Impostoren werfen Schatten (Schattenweite 220 m > Wechsel bei 140 m: sonst verschwindet der Baumschatten beim Wechsel,
+    /// Bildfolge 17.12.). Im Schattenpass zeigt das Rechteck zur Sonne und wählt den Ring nach Sonnenhöhe. LS_AUS=impostorschatten = ohne.</summary>
+    public static GeometryInstance3D.ShadowCastingSetting ImpostorSchatten => LordSurvival.Env.EnvController.Aus("impostorschatten")
+        ? GeometryInstance3D.ShadowCastingSetting.Off : GeometryInstance3D.ShadowCastingSetting.On;
+
+    /// <summary>Blendgrenzen der Probe (3 m vor der Kamera liegt bei Rand 2 m in beiden Fällen im Blendband).</summary>
+    public static readonly float[] ProbeBlendEnden = { 2f, 4f };
 }

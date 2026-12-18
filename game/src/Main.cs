@@ -29,6 +29,7 @@ public partial class Main : Node3D
     private HordeDirector _hordes;
     private Population _pop;
     private ZombieRenderer _zr;
+    private LordSurvival.Physics.CorpsePhysics _corpsePhys;
     private Player _player;
     private SaveSystem _saves;
     private readonly WorldClock _clock = new();
@@ -127,6 +128,9 @@ public partial class Main : Node3D
             return pid >= 0 ? LordSurvival.Vfx.VfxCatalog.FromMat(st.Pieces[pid].Mat) : null;
         };
         var args = OS.GetCmdlineUserArgs();
+        // Klang (Sound-Designer 15.12.): AudioHub war noch nirgends im Spiel eingehängt, ohne ihn bleiben Schuss, Fahrzeuge, Hülsen und UI stumm.
+        // Nicht im Testlauf (Dummy-Treiber, Messläufe wie bisher) und mit --ohne-klang abschaltbar.
+        if (!args.Contains("--test") && !args.Contains("--ohne-klang") && LordSurvival.Audio.AudioHub.Instance == null) AddChild(new LordSurvival.Audio.AudioHub { Name = "AudioHub" });
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         LoadBalance(args.Contains("--test"));
@@ -918,6 +922,40 @@ public partial class Main : Node3D
                 GD.Print($"BILD Waldboden: {TreeModels.FarneGesetzt} Farne gesetzt seit Start (Gegenprobe LS_AUS=waldboden → 0)");
             }
             else GD.Print("BILD Waldinnen: keine Stelle gefunden");
+        }
+        // Unterholz-Nahbilder (Leistungsprüfer 18.12.: wald_nah steht in LORD-16 auf freier Wiese): echte Baumstellen aus
+        // TerrainManager.BaumOrte (gleiche Orte wie PlaceTrees), Kamera 6 m vor dem Stamm. fichte_nah = Fichte mit Jungfichten,
+        // birke_strauch = Birke mit Robinien-Sträuchern; Gegenproben LS_AUS=jungfichten / LS_AUS=straeucher.
+        foreach (var (bild, nadel) in new[] { ("fichte_nah", true), ("birke_strauch", false) })
+        {
+            var orte = new List<(Transform3D tr, bool pine, int t)>();
+            Vector2? stamm = null, auge = null;
+            for (int k = 0; k < 4000 && stamm == null; k++)
+            {
+                float x = -1500 + (k % 61) * 50f, z = -1500 + (k / 61) * 50f;
+                if (_w.Forest(x, z) < 0.6f || _w.Slope(x, z) > 0.2f || _w.SettlementAt(x, z, 40f) != null) continue;
+                int cx0 = (int)MathF.Floor((x + _w.Half) / TerrainManager.ChunkSize), cz0 = (int)MathF.Floor((z + _w.Half) / TerrainManager.ChunkSize);
+                orte.Clear(); TerrainManager.BaumOrte(_w, cx0, cz0, orte);
+                foreach (var (tr, pine, _) in orte)
+                {
+                    if (pine != nadel) continue;
+                    var p = new Vector2(tr.Origin.X, tr.Origin.Z);
+                    for (int q = 0; q < 8 && auge == null; q++)
+                    {
+                        var e = p + new Vector2(MathF.Cos(q * MathF.Tau / 8), MathF.Sin(q * MathF.Tau / 8)) * (nadel ? 6f : 8f);   // Birke: 8 m, damit Strauchhorste 2–6 m neben dem Stamm im Bild sind
+                        bool frei = orte.All(o => o.tr.Origin == tr.Origin || new Vector2(o.tr.Origin.X, o.tr.Origin.Z).DistanceTo(e) > 2.5f)
+                                    && _w.Obstacles.Find(e.X, e.Y, 1.5f) < 0 && _w.Slope(e.X, e.Y) < 0.25f;
+                        if (frei) auge = e;
+                    }
+                    if (auge != null) { stamm = p; break; }
+                }
+            }
+            if (stamm != null)
+            {
+                GD.Print($"BILD Unterholz {bild}: Stamm {stamm.Value.X:0},{stamm.Value.Y:0}, Kamera {auge.Value.X:0},{auge.Value.Y:0}, Jungfichten {(TreeModels.JungfichtenAktiv ? "an" : "aus")}, Sträucher {(TreeModels.StraeucherAktiv ? "an" : "aus")}");
+                await Shot(bild, auge.Value, 1.7f, stamm.Value, nadel ? -0.05f : -0.12f, hour: 10.5);
+            }
+            else GD.PushWarning($"BILD Unterholz {bild}: keine Stelle gefunden");
         }
         // Handelsposten (M5): Stand mit Theke, Schild und Händler
         if (_w.Traders.Count > 0)
@@ -2085,6 +2123,18 @@ public partial class Main : Node3D
         _vehicles.Clear(); _riderArms = null; _vehHold = null; _starterBike = load?.Data == null;   // Fahrzeuge hingen an der alten Welt
         _player.OnPlace = PlaceVehicle;
         _player.OnSticker = ApplySticker;
+        // Leichen- und Trümmerphysik (Master v19 Kap. 10f/04d): feste Pools, Größe nach Einstellung, gilt ab Laden der Welt
+        {
+            var gs = LordSurvival.UI.Menu.GameSettings.Current;
+            int kp = Math.Clamp(gs.Koerperphysik, 0, LordSurvival.UI.Menu.GameSettings.KoerperLeichen.Length - 1);
+            int nl = LordSurvival.UI.Menu.GameSettings.KoerperLeichen[kp], nt = LordSurvival.UI.Menu.GameSettings.KoerperTruemmer[kp];
+            if (nl > 0 || nt > 0)
+            {
+                _corpsePhys = LordSurvival.Physics.CorpsePhysics.Create(_sim, nl, nt);
+                _corpsePhys.Player = _player;
+                _worldRoot.AddChild(_corpsePhys);
+            }
+        }
         // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
         // Neue Welt nach Laden/Neustart: das Effektsystem der alten Welt ist erst am Bildende frei (QueueFree) → nicht wiederverwenden (sonst ohne Effekte)
         if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I) || !_worldRoot.IsAncestorOf(LordSurvival.Vfx.VfxSystem.I))

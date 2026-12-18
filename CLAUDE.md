@@ -11,6 +11,8 @@ Stand 11.12.2026. Gilt für jede Arbeit in diesem Ordner. Was Lord im Gespräch 
 3. `docs/ROADMAP.md`
 4. `docs/BAUANLEITUNG.md` – für alles an Gebäuden und POIs (Musterhaus ist das Muster)
 
+**Suchen statt ganze Dateien lesen:** erst `grep -i <stichwort> docs/REGISTER.md` (Stichwort → `Datei:Zeile`, auch ohne Umlaute, z. B. „Wandstaerke“), dann nur diese Stelle lesen. Das Register ist erzeugt (`python tools/register.py`, prüfen mit `--check`), nur ein Wegweiser; es gilt weiter der Quelltext der Regel.
+
 Danach **selbstständig** mit dem obersten offenen Punkt aus `STAND_11-12.md` Abschnitt 4 weitermachen. Lord nur fragen, wenn eine Entscheidung sein Ziel ändert oder ein Schritt nicht rückgängig zu machen ist (Löschen, Kauf, Nachricht nach außen).
 
 ## Grundregeln

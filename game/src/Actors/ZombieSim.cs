@@ -71,6 +71,7 @@ public sealed partial class ZombieSim
 
     public int Active { get; private set; }
     public int CountNear, CountMid, CountFar, CountChasing;
+    private int CountChasingPrev, _obsVersion;
 
     // Spatial Hash für Abstand untereinander (nur nahe Figuren)
     // Gedränge-Raster als festes Feld um den Spieler (LP-14): Zählsortierung statt Wörterbuch mit Listen
@@ -104,9 +105,25 @@ public sealed partial class ZombieSim
     /// <summary>Ende der Nacht: alle Ruhenden übernehmen wieder ihren alten Zustand.</summary>
     public void WakeRested() { for (int i = 0; i < Capacity; i++) Rest[i] = 0; }
 
+    /// <summary>Gemeinsames Flussfeld der Verfolger (Master v19 Kap. 10, 10c): ein Feld auf dem 1-m-Raster, Ziel = Spieler.</summary>
+    public readonly FlowField Flow = new(192);
+    public bool UseFlow = true;
+    public int FlowSteered;   // Figuren, die im letzten Takt dem Feld folgten (Messung)
+
+    /// <summary>Zelle fürs Flussfeld: feste Hindernisse gesperrt, eigene Bauten (zerstörbar) mit Zuschlag, tiefes Wasser gesperrt.</summary>
+    private byte FlowCell(int cx, int cz)
+    {
+        float x = cx + 0.5f, z = cz + 0.5f;
+        int box = _w.Obstacles.Find(x, z, 0.3f);
+        if (box >= 0) return IsBuildBox != null && IsBuildBox(box) ? FlowField.Soft : FlowField.Blocked;
+        if (_w.HasWater && _w.WaterDepth(x, z) > 1.3f) return FlowField.Blocked;
+        return FlowField.Free;
+    }
+
     public ZombieSim(WorldGen w, HordeDirector hordes)
     {
         _w = w; _hordes = hordes;
+        Flow.Sampler = FlowCell;
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
     }
 
@@ -147,17 +164,33 @@ public sealed partial class ZombieSim
     }
 
     /// <summary>Gefallene Figur: liegt nach dem Tod noch eine Weile (Darstellung), Umfallen in den ersten 0,9 s.</summary>
-    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; }
+    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; /// <summary>Platz im Körperpool + 1 (Physics.CorpsePhysics); 0 = liegt fest (auch bei geladenen Leichen).</summary>
+        public short Body; }
     public const int CorpseCap = 256;
     public const float CorpseLife = 150f;
     public readonly Corpse[] Corpses = new Corpse[CorpseCap];
     public int CorpseCount { get; private set; }
     private int _corpseNext;
 
+    /// <summary>Körperpool für die nächsten Leichen (Master v19 Kap. 10f, gesetzt von Physics.CorpsePhysics); null = Leichen liegen fest.</summary>
+    public LordSurvival.Physics.ICorpseBodies CorpseBodies;
+
+    /// <summary>Stoß der Leiche aus dem letzten Treffer (Richtung × Wucht, Impulse ≈ 1 bei kräftigem Schlag); ohne Treffer vom Angreifer weg.</summary>
+    public Vector2 KickOf(int i)
+    {
+        var k = new Vector2(_kickX[i], _kickZ[i]);
+        if (k.LengthSquared() > 1e-6f) return k;
+        var d = new Vector2(X[i] - TX[i], Z[i] - TZ[i]);
+        return d.LengthSquared() > 1e-4f ? d.Normalized() * 0.5f : Vector2.Zero;
+    }
+
     public void Kill(int i)
     {
         if (State[i] == ZState.Free) return;
+        ref var old = ref Corpses[_corpseNext];
+        if (CorpseCount == CorpseCap && old.Body > 0) CorpseBodies?.Free(old.Body - 1, _corpseNext);   // Ring überschreibt eine Leiche mit Körper
         Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0, Gore = LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f };   // Leiche behält Blut und Wunden
+        if (CorpseBodies != null) Corpses[_corpseNext].Body = (short)(CorpseBodies.Take(_corpseNext, X[i], Y[i], Z[i], Heading[i], KickOf(i)) + 1);
         _corpseNext = (_corpseNext + 1) % CorpseCap; CorpseCount = Math.Min(CorpseCount + 1, CorpseCap);
         OnDied?.Invoke(i);
         if (HordeId[i] >= 0) _hordes.ReportLoss(HordeId[i]);
@@ -175,6 +208,7 @@ public sealed partial class ZombieSim
     public void Clear()
     {
         for (int i = 0; i < Capacity; i++) if (State[i] != ZState.Free) { State[i] = ZState.Free; }
+        for (int c = 0; c < CorpseCount; c++) if (Corpses[c].Body > 0) { CorpseBodies?.Free(Corpses[c].Body - 1, c); Corpses[c].Body = 0; }
         CorpseCount = 0; _corpseNext = 0;
         _free.Clear();
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
@@ -216,9 +250,13 @@ public sealed partial class ZombieSim
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();
+        CountChasingPrev = CountChasing;
         CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
         _pDeck = _w.Bridges.Count > 0 && p.Valid ? _w.DeckAt(p.Pos.X, p.Pos.Z) : null;
         BuildHash(p.Pos);
+        FlowSteered = 0;
+        if (_obsVersion != _w.Obstacles.Version) { _obsVersion = _w.Obstacles.Version; Flow.MarkDirty(); }
+        if (UseFlow && p.Valid && CountChasingPrev > 0) Flow.Update(p.Pos.X, p.Pos.Z, dt);
         for (int i = 0; i < Capacity; i++)
         {
             if (State[i] == ZState.Free) continue;
@@ -408,6 +446,13 @@ public sealed partial class ZombieSim
                 var e = end + perp * side * (nb.Width / 2 + 10f);
                 if (me.DistanceTo(e) > 2f) { gx = e.X; gz = e.Y; } else _deckLeg[i] = 1;
             }
+        }
+        // Flussfeld (Kap. 10/10c): Verfolger draußen folgen dem gemeinsamen Feld um Hindernisse herum; Bauten schlagen sie ein
+        if (speed > 0 && UseFlow && Flow.Valid && State[i] == ZState.Chase && p.Valid && p.House < 0 && p.Bunker < 0 && House[i] < 0 && lod < 2
+            && OnDeck[i] == 0 && gx == TX[i] && gz == TZ[i] && dist > 2.5f && MathF.Abs(p.Pos.Y - Y[i]) < 4f
+            && Flow.TryDir(X[i], Z[i], out float fdx, out float fdz))
+        {
+            gx = X[i] + fdx * 4f; gz = Z[i] + fdz * 4f; FlowSteered++;
         }
         // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
         if (speed > 0 && lod < 2 && House[i] < 0 && _w.HasWater)

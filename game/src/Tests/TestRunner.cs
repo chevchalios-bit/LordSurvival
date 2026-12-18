@@ -75,6 +75,12 @@ public static partial class TestRunner
         Run(PhysicsCapRestore);
         Run(VfxAtlasWarm);
         Run(ObstaclePushOutCells);
+        Run(FlowFieldTest);
+        Run(FlowFieldSampleBudget);
+        Run(BodyPoolPolicyTest);
+        Run(CorpseBodyLink);
+        Run(BodyPoolLive);
+        Run(CorpseDeathInTick);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);

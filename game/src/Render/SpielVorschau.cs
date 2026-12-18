@@ -37,6 +37,10 @@ public partial class SpielVorschau : Node3D
     private string A(string k, string d) => _a.TryGetValue(k, out var v) && v.Count > 0 ? v[^1] : d;
     private float F(string k, float d) => float.TryParse(A(k, ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : d;
 
+    /// <summary>Inhalt, der selbst eine Bildfolge aufnimmt (z. B. LeichenVorschau), hält das Beenden auf, solange dies true liefert.</summary>
+    public static Func<bool> Halten;
+    private bool _halt, _ende;
+
     public override void _Ready()
     {
         // Argumente nach "--": --schluessel wert (mehrfach erlaubt bei --inhalt)
@@ -68,6 +72,8 @@ public partial class SpielVorschau : Node3D
             "bewoelkt" => WeatherKind.Bewoelkt, "regen" => WeatherKind.Regen, "nebel" => WeatherKind.Nebel, "gewitter" => WeatherKind.Gewitter, _ => WeatherKind.Klar,
         };
         _env.Weather = wx; _env.Target = wx; _env.NextChangeHours = 1e9;
+        // --schatten m: Schattenweite wie Grafikstufe (Spiel hoch 160 m, max 220 m), z. B. für Impostor-Schatten am Wechsel 140 m
+        if (_a.TryGetValue("schatten", out var sw)) { _env.QualityShadowDistance = float.Parse(sw[^1], System.Globalization.CultureInfo.InvariantCulture); _env.Sun.DirectionalShadowMaxDistance = _env.QualityShadowDistance; }
         (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx);
         _env.Wetness = wx == WeatherKind.Regen || wx == WeatherKind.Gewitter ? 1f : 0f;
         var vp = GetViewport();
@@ -183,7 +189,7 @@ public partial class SpielVorschau : Node3D
             foreach (var e in wd)
             {
                 var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
-                float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM;
+                float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM, nadelNahM = c.Length > 5 ? c[5] : TerrainManager.NadelNahM;
                 var rw = new Rng(4711);
                 bool alt = LordSurvival.Env.EnvController.Aus("birken");   // Vorher-Bild: alte Laubbäume wie im Spiel
                 var altNetze = alt ? new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) } : null;
@@ -204,8 +210,9 @@ public partial class SpielVorschau : Node3D
                         // wie PlaceTrees unter 95 m Höhe: 45 % Fichten (eigene Modelle, Maß 0,7), Rest Laubbäume
                         var fichten = liste.Where((t, i) => (i * 7919 + 13) % 100 < 45).ToList();
                         liste = liste.Where((t, i) => (i * 7919 + 13) % 100 >= 45).ToList();
+                        if (TerrainManager.NadelAktiv && fichten.Count > 0) AddChild(TreeModels.NadelHalter(fichten, 0, mitte, nadelNahM));   // Stufe 5b
                         _fichtenNetze ??= new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
-                        for (int g = 0; g < 3; g++)
+                        for (int g = 0; g < 3 && !TerrainManager.NadelAktiv; g++)
                         {
                             var teil = fichten.Where((t, i) => i % 3 == g).ToList();
                             if (teil.Count == 0) continue;
@@ -450,6 +457,8 @@ public partial class SpielVorschau : Node3D
     {
         var camPos = _cam.GlobalPosition;
         _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
+        if (_a.ContainsKey("pipeprobe")) { PipeProbe(); return; }
+        if (_halt) { if (!_ende && !Halten()) { _ende = true; Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); } return; }
         if (--_wait > 0) return;
         if (_shot >= 0)
         {
@@ -459,10 +468,47 @@ public partial class SpielVorschau : Node3D
         }
         else Kameras();
         _shot++;
+        if (_shot >= _shots.Count && Halten != null && Halten()) { _halt = true; return; }   // Bildfolge eines Inhalts läuft noch
         if (_shot >= _shots.Count) { Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); return; }
         var s = _shots[_shot];
         _cam.LookAtFromPosition(s.pos, s.ziel, Vector3.Up);
         _wait = 12;   // Schatten, Himmelsreflexion und Volumennebel einschwingen lassen
+    }
+
+    // --pipeprobe: Beleg Shader-Vorwärmen der Bäume (Leistungsprüfer 17.12., Regel R). Erst TreeModels.PipelineProbe 3 m vor der Kamera
+    // (wie Main.PreloadAround), dann ein Wald wie im Spiel (Birken + Fichten, nah voll, Überblendband bei 10–22 m, dahinter Impostor).
+    // Logzeile „PIPE Probe +a, Wald danach +b“: b muss 0 sein. Gegenprobe LS_AUS=baumprobe (keine Probe) → b > 0.
+    private int _pp; private double _pp0, _pp1; private Node3D _ppProbe;
+    private static double PipeSumme() => Performance.GetMonitor(Performance.Monitor.PipelineCompilationsMesh) + Performance.GetMonitor(Performance.Monitor.PipelineCompilationsSurface)
+        + Performance.GetMonitor(Performance.Monitor.PipelineCompilationsDraw) + Performance.GetMonitor(Performance.Monitor.PipelineCompilationsSpecialization);
+    private void PipeProbe()
+    {
+        _pp++;
+        if (_pp == 3)
+        {
+            _cam.LookAtFromPosition(new Vector3(0, 2, -6), new Vector3(0, 3, 30), Vector3.Up);
+            TreeModels.Vorwaermen();
+            _pp0 = PipeSumme();
+            if (!LordSurvival.Env.EnvController.Aus("baumprobe")) { _ppProbe = TreeModels.PipelineProbe(new Vector3(0, 2, -3)); AddChild(_ppProbe); }
+        }
+        else if (_pp == 10)
+        {
+            _pp1 = PipeSumme();
+            _ppProbe?.QueueFree();
+            var rw = new Rng(17); var fi = new List<Transform3D>(); var bi = new List<Transform3D>();
+            for (float x = -20; x <= 20; x += 5)
+                for (float z = 2; z <= 60; z += 5)
+                    ((((int)x + (int)z) & 1) == 0 ? fi : bi).Add(new Transform3D(new Basis(Vector3.Up, rw.Range(0, MathF.Tau)), new Vector3(x + rw.Range(-1, 1), -0.15f, z)));
+            var mitte = new Vector3(0, 0, 30);
+            if (TerrainManager.NadelAktiv) AddChild(TreeModels.NadelHalter(fi, 0, mitte, 10f));
+            AddChild(TreeModels.BirkenHalter(bi, 0, mitte, 10f));
+        }
+        else if (_pp == 20)
+        {
+            double p2 = PipeSumme();
+            GD.Print($"PIPE Probe +{_pp1 - _pp0:0}, Wald danach +{p2 - _pp1:0} (Bäume {(LordSurvival.Env.EnvController.Aus("baumprobe") ? "ohne" : "mit")} Probe), Texturspeicher {Performance.GetMonitor(Performance.Monitor.RenderTextureMemUsed) / 1048576:0} MB, Puffer {Performance.GetMonitor(Performance.Monitor.RenderBufferMemUsed) / 1048576:0} MB, Fichten {(TerrainManager.NadelAktiv ? "an" : "aus")}");
+            GetTree().Quit();
+        }
     }
 
     private void Tafel()
