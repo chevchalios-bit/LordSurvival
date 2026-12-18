@@ -1,0 +1,344 @@
+{
+ "_info": "Ladebildschirme (Lord 18.12.). Nur Deutsch. Lore nach Master v19 S19; Sätze ohne Quelle im Master vor Einbau von Lord absegnen lassen. Motive: eigene Spielrenderbilder, bis dahin ohne Bild (Platzhalter).",
+ "tipp_sekunden": 8,
+ "schritte": [
+  "Welt wird erzeugt",
+  "Gelände wird geformt",
+  "Gebäude werden gesetzt",
+  "Straßen werden gelegt",
+  "Vegetation wird gepflanzt",
+  "Zombies werden geweckt",
+  "Letzte Handgriffe"
+ ],
+ "tipps": [
+  {
+   "id": "tipp_01",
+   "kategorie": "Überleben",
+   "text": "Wasser aus der Natur immer abkochen, bevor du es trinkst."
+  },
+  {
+   "id": "tipp_02",
+   "kategorie": "Überleben",
+   "text": "Hunger und Durst sinken langsam, aber stetig. Plane Vorräte für die ganze Nacht ein."
+  },
+  {
+   "id": "tipp_03",
+   "kategorie": "Überleben",
+   "text": "Satt zu sein beschleunigt die Heilung. Ein warmer Eintopf lohnt sich vor jedem Kampf."
+  },
+  {
+   "id": "tipp_04",
+   "kategorie": "Überleben",
+   "text": "Verbandszeug gehört in die Schnellleiste, nicht in die Kiste im Lager."
+  },
+  {
+   "id": "tipp_05",
+   "kategorie": "Überleben",
+   "text": "Vor der Hordennacht Munition, Verbandszeug und Wasser zählen."
+  },
+  {
+   "id": "tipp_06",
+   "kategorie": "Überleben",
+   "text": "Häuser sind voller Behälter. Schränke, Kisten und Kommoden können Beute enthalten."
+  },
+  {
+   "id": "tipp_07",
+   "kategorie": "Überleben",
+   "text": "Gut erhaltene Gebäude bergen mehr Beute als zerstörte."
+  },
+  {
+   "id": "tipp_08",
+   "kategorie": "Überleben",
+   "text": "Ein Fahrrad ist leise und trägt Gepäck. Ein Motor lockt Zombies an."
+  },
+  {
+   "id": "tipp_09",
+   "kategorie": "Crafting",
+   "text": "Eine Werkbank spart Material. Wer nicht improvisiert, baut besser."
+  },
+  {
+   "id": "tipp_10",
+   "kategorie": "Crafting",
+   "text": "Teile für Waffen findest du in der Welt und beim Händler. Am Ballistiktisch setzt du sie zusammen."
+  },
+  {
+   "id": "tipp_11",
+   "kategorie": "Crafting",
+   "text": "Den Wert eines Gegenstands bestimmt sein Rezept. Selbst herstellen lohnt sich meist mehr als kaufen."
+  },
+  {
+   "id": "tipp_12",
+   "kategorie": "Crafting",
+   "text": "Kochen macht Essen nahrhafter. Abkochen reinigt nur das Wasser."
+  },
+  {
+   "id": "tipp_13",
+   "kategorie": "Crafting",
+   "text": "Sortiere dein Inventar, bevor du losziehst. Jedes Kilo zählt auf dem Rückweg."
+  },
+  {
+   "id": "tipp_14",
+   "kategorie": "Crafting",
+   "text": "Gegenstände mit hoher Qualität halten länger und wirken stärker."
+  },
+  {
+   "id": "tipp_15",
+   "kategorie": "Zombies",
+   "text": "Zombies hören Schüsse und Motoren. Wer leise bleibt, bleibt unbemerkt."
+  },
+  {
+   "id": "tipp_16",
+   "kategorie": "Zombies",
+   "text": "Nicht jeder Zombie ist ein Schlurfer. Manche sind schneller, zäher oder härter gepanzert."
+  },
+  {
+   "id": "tipp_17",
+   "kategorie": "Zombies",
+   "text": "In der Hordennacht kommen sie in Wellen. Eine gute Stellung schlägt jede Flucht."
+  },
+  {
+   "id": "tipp_18",
+   "kategorie": "Zombies",
+   "text": "Ein Treffer in den Kopf wirkt stärker als einer in den Körper."
+  },
+  {
+   "id": "tipp_19",
+   "kategorie": "Zombies",
+   "text": "Gehen im Dunkeln ohne Licht ist leise, aber du siehst auch selbst kaum etwas."
+  },
+  {
+   "id": "tipp_20",
+   "kategorie": "Zombies",
+   "text": "Zombies folgen Geräuschen. Wirf etwas, um sie wegzulocken."
+  },
+  {
+   "id": "tipp_21",
+   "kategorie": "Steuerung",
+   "text": "Ducken macht dich langsamer, aber leiser und schwerer zu entdecken."
+  },
+  {
+   "id": "tipp_22",
+   "kategorie": "Steuerung",
+   "text": "Sprinten verbraucht Ausdauer. Lass sie sich erholen, bevor du kämpfst."
+  },
+  {
+   "id": "tipp_23",
+   "kategorie": "Steuerung",
+   "text": "Die Schnellleiste erreichst du mit den Zifferntasten."
+  },
+  {
+   "id": "tipp_24",
+   "kategorie": "Steuerung",
+   "text": "Rechtsklick auf einen Gegenstand öffnet sein Menü mit allen möglichen Aktionen."
+  },
+  {
+   "id": "tipp_25",
+   "kategorie": "Steuerung",
+   "text": "Alle Tasten lassen sich in den Einstellungen unter Steuerung ändern."
+  },
+  {
+   "id": "tipp_26",
+   "kategorie": "Steuerung",
+   "text": "Die Karte zeigt dir Orte, die du schon besucht hast."
+  },
+  {
+   "id": "tipp_27",
+   "kategorie": "Strom",
+   "text": "Strom braucht Quelle, Kabel und Verbraucher. Fehlt eins davon, bleibt es dunkel."
+  },
+  {
+   "id": "tipp_28",
+   "kategorie": "Strom",
+   "text": "Prüfe Kabel und Schalter, bevor du den Generator verdächtigst."
+  },
+  {
+   "id": "tipp_29",
+   "kategorie": "Strom",
+   "text": "Ein Generator verbraucht Treibstoff. Halte immer Reserve bereit."
+  },
+  {
+   "id": "tipp_30",
+   "kategorie": "Strom",
+   "text": "Fallen und Geschütze brauchen eigene Stromleitungen. Plane sie vor dem Ausbau der Basis."
+  },
+  {
+   "id": "tipp_31",
+   "kategorie": "Bau",
+   "text": "Stahlbeton hält mehr aus als Holz. Für die Basis lohnt sich der Aufwand."
+  },
+  {
+   "id": "tipp_32",
+   "kategorie": "Bau",
+   "text": "Fenster und Türen sind eigene Bauteile. Wer sie verbarrikadiert, gewinnt Zeit."
+  },
+  {
+   "id": "tipp_33",
+   "kategorie": "Bau",
+   "text": "Baue auf ebenem Grund. Das Gelände bildet von selbst Böschungen aus."
+  },
+  {
+   "id": "tipp_34",
+   "kategorie": "Bau",
+   "text": "Ziegel und Beton sind Vollblöcke. Dünne Holz- und Blechwände geben schneller nach."
+  },
+  {
+   "id": "tipp_35",
+   "kategorie": "Bau",
+   "text": "Eine Wand ist nur so stark wie ihr schwächster Block. Prüfe die Ecken."
+  },
+  {
+   "id": "tipp_36",
+   "kategorie": "Bau",
+   "text": "Plane einen zweiten Ausgang. Wer eingeschlossen ist, hat verloren."
+  }
+ ],
+ "lore": [
+  {
+   "id": "lore_01",
+   "text": "Landkreis Rabenmark: Kaltenbach, Lindenau, Birkenheim, Aschendorf und Krähenau. Kennzeichen RBM, Vorwahl 05341.",
+   "quelle": "Kreisinformation"
+  },
+  {
+   "id": "lore_02",
+   "text": "B47, L312 und K8 verbinden die Orte des Kreises. Auf der B47 stehen die Wagen noch.",
+   "quelle": "Verkehrsfunk Rabenmark"
+  },
+  {
+   "id": "lore_03",
+   "text": "Das Rabenmärker Tageblatt hat seine letzte Ausgabe nie fertig gedruckt.",
+   "quelle": "Rabenmärker Tageblatt"
+  },
+  {
+   "id": "lore_04",
+   "text": "Radio Rabenmark 94,7 sendet nur noch Rauschen aus dem Funkhaus.",
+   "quelle": "Radio Rabenmark 94,7"
+  },
+  {
+   "id": "lore_05",
+   "text": "Das Rabenmark-Klinikum in Kaltenbach war das größte Haus im Kreis, mit eigenem Heli-Pad.",
+   "quelle": "Kreisinformation"
+  },
+  {
+   "id": "lore_06",
+   "text": "Die Schachtanlage Glückauf in Aschendorf wurde nie ganz stillgelegt.",
+   "quelle": "Aschendorf"
+  },
+  {
+   "id": "lore_07",
+   "text": "In der Rabenpost in Kaltenbach liegen noch Pakete, die niemand abgeholt hat.",
+   "quelle": "Rabenpost"
+  },
+  {
+   "id": "lore_08",
+   "text": "Die Kreisbank am Marktplatz 1 in Kaltenbach stand als Letzte noch offen.",
+   "quelle": "Kreisbank Rabenmark"
+  },
+  {
+   "id": "lore_09",
+   "text": "Das Kraftwerk Süd lieferte den Strom für den ganzen Landkreis.",
+   "quelle": "Energieverbund Rabenmark"
+  },
+  {
+   "id": "lore_10",
+   "text": "Die Rabenmark-Therme in Lindenau war im Sommer das Ziel des halben Kreises.",
+   "quelle": "Lindenau"
+  },
+  {
+   "id": "lore_11",
+   "text": "Das Waldhotel Zur Alten Eiche liegt abseits der Straße und wurde zuletzt vom Wald zurückgeholt.",
+   "quelle": "Waldhotel Zur Alten Eiche"
+  },
+  {
+   "id": "lore_12",
+   "text": "Das Basaltwerk bei Kaltenbach hat den Schotter für die Straßen des Kreises geliefert.",
+   "quelle": "Kaltenbacher Basalt- und Schotterwerk"
+  },
+  {
+   "id": "lore_13",
+   "text": "Die Rabenmark-Bahn fuhr zuletzt vom Hauptbahnhof Kaltenbach. Im Güterschuppen stehen noch Wagen.",
+   "quelle": "Rabenmark-Bahn"
+  },
+  {
+   "id": "lore_14",
+   "text": "Die Kirche St. Jakob in Kaltenbach hat den Kreis überdauert. Der Stadtfriedhof liegt gleich daneben.",
+   "quelle": "St.-Jakobus-Kirche"
+  },
+  {
+   "id": "lore_15",
+   "text": "In Birkenheim gibt es den Frisch-und-Nah-Markt, den letzten Laden im Dorf.",
+   "quelle": "Birkenheim"
+  },
+  {
+   "id": "lore_16",
+   "text": "Der Landgasthof Goldener Hirsch war über Jahrzehnte der Treffpunkt der Gegend.",
+   "quelle": "Landgasthof Goldener Hirsch"
+  },
+  {
+   "id": "lore_17",
+   "text": "Zwischen Krähenau und dem Landhandel ragt das Getreidesilo über die Felder.",
+   "quelle": "Krähenau"
+  }
+ ],
+ "motive": [
+  {
+   "id": "kaltenbach_marktplatz",
+   "titel": "Kaltenbach, Marktplatz",
+   "bild": "res://assets/ui/laden/kaltenbach_marktplatz.jpg"
+  },
+  {
+   "id": "b47_wrack",
+   "titel": "B47 mit Wrack",
+   "bild": "res://assets/ui/laden/b47_wrack.jpg"
+  },
+  {
+   "id": "tankstelle_nacht",
+   "titel": "Tankstelle bei Nacht",
+   "bild": "res://assets/ui/laden/tankstelle_nacht.jpg"
+  },
+  {
+   "id": "kirche_nebel",
+   "titel": "St. Jakob im Nebel",
+   "bild": "res://assets/ui/laden/kirche_nebel.jpg"
+  },
+  {
+   "id": "birkenheim_markt",
+   "titel": "Birkenheim",
+   "bild": "res://assets/ui/laden/birkenheim_markt.jpg"
+  },
+  {
+   "id": "aschendorf_schacht",
+   "titel": "Schachtanlage Aschendorf",
+   "bild": "res://assets/ui/laden/aschendorf_schacht.jpg"
+  },
+  {
+   "id": "kraftwerk_sued",
+   "titel": "Kraftwerk Süd",
+   "bild": "res://assets/ui/laden/kraftwerk_sued.jpg"
+  },
+  {
+   "id": "bauernhof_morgen",
+   "titel": "Bauernhof im Morgengrauen",
+   "bild": "res://assets/ui/laden/bauernhof_morgen.jpg"
+  },
+  {
+   "id": "klinikum_kaltenbach",
+   "titel": "Klinikum Kaltenbach",
+   "bild": "res://assets/ui/laden/klinikum_kaltenbach.jpg"
+  },
+  {
+   "id": "wald_rabenbach",
+   "titel": "Wald am Rabenbach",
+   "bild": "res://assets/ui/laden/wald_rabenbach.jpg"
+  },
+  {
+   "id": "blutmond_stadt",
+   "titel": "Blutmond über der Stadt",
+   "bild": "res://assets/ui/laden/blutmond_stadt.jpg"
+  },
+  {
+   "id": "basis_barrikaden",
+   "titel": "Basis mit Barrikaden",
+   "bild": "res://assets/ui/laden/basis_barrikaden.jpg"
+  }
+ ]
+}
