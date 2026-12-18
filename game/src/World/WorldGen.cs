@@ -702,6 +702,26 @@ public sealed partial class WorldGen
         return DigResult.Dug;
     }
 
+    public enum FillResult { Filled, TooHigh, Building, Hole }
+
+    /// <summary>
+    /// Aufschütten am nächsten Stützpunkt (Plan Graben G2, Vorbild 7 Days: Erde setzen). Höchstens 6 m über dem Ursprung, nicht auf Gebäudeflächen
+    /// und nicht über Bunkerlöchern. Ändert nur das Delta (Edits) wie Dig; der Generator bleibt unberührt.
+    /// </summary>
+    public FillResult Fill(float x, float z, float amount, out int vi, out int vj)
+    {
+        (vi, vj) = VertexOf(x, z);
+        float vx = -Half + vi * Cell, vz = -Half + vj * Cell;
+        if (Obstacles.Inside(vx, vz, 1.0f)) return FillResult.Building;
+        if (IsHole(vi, vj) || IsHole(vi - 1, vj - 1) || IsHole(vi - 1, vj) || IsHole(vi, vj - 1)) return FillResult.Hole;
+        int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
+        float orig = _original.TryGetValue(k, out var o) ? o : _h[k];
+        float nh = _h[k] + amount;
+        if (nh > orig + 6f) return FillResult.TooHigh;
+        SetHeightAtIndex(vi, vj, nh);
+        return FillResult.Filled;
+    }
+
     public Bunker BunkerAt(Vector3 p)
     {
         foreach (var b in Bunkers) if (b.Inside(p)) return b;

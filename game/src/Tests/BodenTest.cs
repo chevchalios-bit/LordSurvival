@@ -56,4 +56,21 @@ public static partial class TestRunner
         Check("Boden: Tabelle Humus/Lehm/Sand/Fels, Profil deterministisch, Graben speichern und laden, Seed bit-gleich", tabelle && profil && laden && bitgleich,
             $"Tabelle {tabelle}, Profil {profil} ({seen.Count} Arten in {n} Proben), Laden {laden} (Tiefe {tiefe:0.0} m, {w.Edits.Count} Punkte), bit-gleich {bitgleich}");
     }
+
+    // Plan Graben G2: Aufschütten (Delta wie Graben), Grenzen, Items vorhanden
+    private static void ErdeAufschuetten()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        float fx = 150f, fz = 60f;
+        var (vi, vj) = w.VertexOf(fx, fz);
+        float h0 = w.HeightAtIndex(vi, vj);
+        for (int k = 0; k < 4; k++) w.Dig(fx, fz, 0.4f, out _, out _);
+        float tief = w.HeightAtIndex(vi, vj);
+        int f = 0; var res = WorldGen.FillResult.Filled;
+        while (f < 100 && res == WorldGen.FillResult.Filled) { res = w.Fill(fx, fz, 0.25f, out _, out _); f++; }
+        float oben = w.HeightAtIndex(vi, vj);
+        bool zurueck = tief < h0 - 1.5f && res == WorldGen.FillResult.TooHigh && MathF.Abs(oben - (h0 + 6f)) < 0.3f && w.Edits.ContainsKey(vj * w.N + vi);
+        bool items = LordSurvival.Actors.Inventory.Defs.ContainsKey("erde") && LordSurvival.Actors.Inventory.Defs.ContainsKey("sand") && LordSurvival.Actors.Inventory.Defs.ContainsKey("lehm");
+        Check("Aufschütten: Delta wie Graben, Grenze +6 m, Items Erde/Sand/Lehm", zurueck && items, $"Ursprung {h0:0.00}, gegraben {tief:0.00}, aufgeschüttet bis {oben:0.00} nach {f} Schüben ({res}), Items {items}");
+    }
 }

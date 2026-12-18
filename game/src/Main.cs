@@ -1933,6 +1933,7 @@ public partial class Main : Node3D
         Key("nachladen", Godot.Key.R);   // Schusswaffe nachladen (außerhalb des Baumodus)
         Key("bau_rueckbau", Godot.Key.X);
         Key("bau_reparieren", Godot.Key.G);
+        Key("erde_schuetten", Godot.Key.Z);
         Key("bau_aufwerten", Godot.Key.U);
         Key("bau_kippen", Godot.Key.H);
         Key("bau_spiegeln", Godot.Key.N);
@@ -2337,6 +2338,7 @@ public partial class Main : Node3D
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_reparieren"))) { BuildAction(false); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_aufwerten"))) { UpgradeBuild(); return; }
         }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("erde_schuetten")) && !_dialogOpen) { FillTerrain(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("ausruestung")) && !_dialogOpen) { OpenCharacterWindow(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
@@ -3384,12 +3386,13 @@ public partial class Main : Node3D
             _build.MarkDirty(at);   // Bauten am Grabloch verlieren vielleicht den Boden
             _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
             _player.Noise(10f, 0.5f);
-            // Ertrag (Kap. 08: Rohstoffe aus dem Boden): Spitzhacke bricht Stein, Schaufel fördert Lehm
-            // Ertrag: Spitzhacke bricht Stein, Schaufel fördert Lehm und lose Steine, von Hand nur lose Steine und etwas Lehm
-            bool pick = inv.Count("spitzhacke") > 0, shovel = inv.Count("schaufel") > 0;
-            float roll = GD.Randf();
-            string got = pick ? (roll < 0.55f ? "stein" : null) : shovel ? (roll < 0.45f ? "lehm" : roll < 0.7f ? "stein" : null) : (roll < 0.35f ? "stein" : roll < 0.5f ? "lehm" : null);
-            if (got != null) { inv.Add(got, 1); _hud.Message($"+1 {Inventory.Defs[got].Name}", _now, 1.2f); }
+            // Ertrag nach Bodenart (Plan Graben G2): Humus→Erde, Lehm→Lehm, Sand→Sand, Fels→Stein (Fels nur mit Spitzhacke), Menge nach abgetragenem Volumen (1 m² je Schlag)
+            bool pick = inv.Count("spitzhacke") > 0;
+            var art = LordSurvival.World.Boden.An(_w, at.X, at.Z);
+            float menge = LordSurvival.World.Boden.ItemMenge(art, amount);
+            int n = (int)menge + (GD.Randf() < menge - (int)menge ? 1 : 0);
+            string got = art == LordSurvival.World.BodenArt.Fels && !pick ? null : LordSurvival.World.Boden.ItemId(art);
+            if (got != null && n > 0) { inv.Add(got, n); _hud.Message($"+{n} {Inventory.Defs[got].Name}", _now, 1.2f); }
             DigForTreasure(new Vector2(at.X, at.Z), vi, vj);
         }
     }
@@ -3876,6 +3879,30 @@ public partial class Main : Node3D
 
     /// <summary>Öffnungsblock zum Bauen wählen (Formenmenü, M2-27h); null = zurück zur Form.</summary>
     public void ChooseDoor(string key, BMat m) { _bDoor = BuildDoors.Find(key)?.Key; _bMat = m; _ghostKey = -2; }
+
+    /// <summary>Erde aufschütten (Taste Z, Plan Graben G2): verbraucht 1 Erde/Lehm/Sand je 0,25 m Aufschüttung wie das Vorbild; Bodenart = gewähltes Material.</summary>
+    private void FillTerrain()
+    {
+        var inv = _player.Inv;
+        string id = new[] { "erde", "lehm", "sand" }.FirstOrDefault(i => inv.Count(i) > 0);
+        if (id == null) { _hud.Message("Kein Material zum Aufschütten (Erde, Lehm oder Sand).", _now, 2); return; }
+        var cam = _player.Cam;
+        var from = cam.GlobalPosition; var dir = -cam.GlobalTransform.Basis.Z;
+        var r = Ray(from, from + dir * 4f);
+        if (r.Count == 0 || !(r["collider"].AsGodotObject() is Node c) || !c.HasMeta("terrain")) { _hud.Message("Hier lässt sich nichts aufschütten.", _now, 2); return; }
+        var at = (Vector3)r["position"];
+        switch (_w.Fill(at.X, at.Z, 0.25f, out int vi, out int vj))
+        {
+            case WorldGen.FillResult.Building: _hud.Message("Hier steht ein Fundament im Weg.", _now, 2); return;
+            case WorldGen.FillResult.Hole: _hud.Message("Über einer Öffnung lässt sich nichts aufschütten.", _now, 2); return;
+            case WorldGen.FillResult.TooHigh: _hud.Message("Höher geht es hier nicht.", _now, 2); return;
+        }
+        inv.Take(id, 1);
+        _terrain.Invalidate(vi, vj);
+        _build.MarkDirty(at);
+        _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
+        _player.Noise(8f, 0.4f);
+    }
 
     private void BuildAction(bool dismantle)
     {
