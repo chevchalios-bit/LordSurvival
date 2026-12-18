@@ -49,11 +49,13 @@ def blattbild(st, bw, hb, dl, seite):
         return np.asarray(Image.fromarray((rng.random((cy, cx)) * 255).astype(np.uint8)).resize((W, Hh), mode), np.float32) / 255
     xs = np.arange(W)[None, :] / W * bw; ys = (1 - np.arange(Hh)[:, None] / Hh) * hb      # Meter: x ab Band, y ab Blattunterkante
     v = min(st, 2)
-    base = np.array(((198, 188, 160), (192, 180, 150), (188, 176, 146))[v], np.float32)
+    base = np.array(((172, 160, 132), (162, 148, 120), (158, 144, 116))[v], np.float32)   # Altbild gemessen (warm, schmutzig), Pruefstelle 18.12.
     wolke = 0.5 * r(14, 7) + 0.3 * r(60, 30) + 0.2 * r(240, 120)
     korn = np.asarray(Image.open(os.path.join(PH.ROOT, "blue_metal_plate_diff_2k.jpg")).convert("L").resize((W, Hh)), np.float32)
     hp = korn - np.asarray(Image.fromarray(korn.astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), np.float32); hp /= max(hp.std(), 1e-3)
-    col = base[None, None] * (1 + (wolke - 0.5) * 0.14 + hp * 0.025)[..., None]
+    col = base[None, None] * (1 + (wolke - 0.5) * 0.22 + hp * 0.025)[..., None]
+    schleier = np.clip(r(12, 6) * 0.65 + r(48, 24) * 0.35 - (0.5 - 0.07 * v), 0, 1) * (1.6 + 0.5 * v)   # Schmutzschleier in Wolken
+    col = col * (1 - np.clip(schleier, 0, 1)[..., None] * 0.32) + np.array((104, 90, 66), np.float32) * np.clip(schleier, 0, 1)[..., None] * 0.32
     # Griff- und Handschmutz um Schloss (Schlossseite x ~ bw-0,15, y 1,0) und Klappe, Schmutzsaum unten
     hand = np.exp(-(((xs - (bw - 0.15)) / 0.14) ** 2 + ((ys - 1.05) / 0.28) ** 2)) * (0.5 + 0.5 * r(40, 20))
     hand += 0.6 * np.exp(-(((xs - bw * 0.5) / 0.16) ** 2 + ((ys - 1.0) / 0.1) ** 2)) * r(60, 30)
@@ -68,12 +70,12 @@ def blattbild(st, bw, hb, dl, seite):
     dicht = np.clip(r(10, 5) * 0.6 + r(40, 20) * 0.4 - (0.48 - 0.06 * v), 0, 1) * 2.2 + rand * 0.6
     lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     dichte_img = np.clip(dicht, 0, 1)
-    n = int((4300, 5600, 6400)[v] * (1 if seite == "vorn" else 0.6))
+    n = int((4300, 7500, 8500)[v] * (1 if seite == "vorn" else 0.6))
     px = rng.integers(0, W, n * 3); py = rng.integers(0, Hh, n * 3)
     keep = rng.random(n * 3) < dichte_img[py, px]
     for x, y in list(zip(px[keep], py[keep]))[:n]:
         s = rng.choice([1, 1, 1.5, 2, 2, 3, 4, 6], p=[0.3, 0.2, 0.15, 0.13, 0.08, 0.08, 0.04, 0.02]) * (1 + 0.15 * v)
-        c = (int(rng.uniform(96, 124)), int(rng.uniform(44, 58)), int(rng.uniform(32, 42)), int(rng.uniform(140, 225)))   # rotbraun, nicht blutrot
+        c = (int(rng.uniform(104, 128)), int(rng.uniform(60, 76)), int(rng.uniform(40, 52)), int(rng.uniform(110, 200)))   # rostbraun, weich (Pruefstelle: nie blutrot)
         if s <= 1.5: d.point((x, y), fill=c); d.point((x + 1, y), fill=c)
         else:
             pts = [(x + s * math.cos(a) * rng.uniform(0.6, 1.3), y + s * 1.15 * math.sin(a) * rng.uniform(0.6, 1.3)) for a in np.linspace(0, 2 * math.pi, 7)[:-1]]
@@ -92,7 +94,7 @@ def blattbild(st, bw, hb, dl, seite):
                 x0 = (bx + rng.uniform(-0.02, 0.02)) / bw * W; y0 = (1 - by / hb) * Hh; L = rng.uniform(0.1, 0.3) * (1 + 0.5 * (v - 1)) / hb * Hh
                 for k in range(14):
                     t = k / 14; t1 = (k + 1) / 14
-                    d.line([(x0 + 2 * math.sin(t * 7), y0 + L * t), (x0 + 2 * math.sin(t1 * 7), y0 + L * t1)], fill=(108, 60, 36, int(170 * (1 - t))), width=max(1, int(7 * (1 - t) + 1)))
+                    d.line([(x0 + 2 * math.sin(t * 7), y0 + L * t), (x0 + 2 * math.sin(t1 * 7), y0 + L * t1)], fill=(100, 62, 42, int(170 * (1 - t))), width=max(1, int(7 * (1 - t) + 1)))
     for (t, teile, wk, cx, cy) in dl:                                               # Dellen: Lack am Rand abgeplatzt, Rost im Grund
         u, vv = cx / bw * W, (1 - cy / hb) * Hh
         for k in range(24):
@@ -100,7 +102,9 @@ def blattbild(st, bw, hb, dl, seite):
             x, y = u + rr * math.cos(a), vv + rr * 1.2 * math.sin(a); s = rng.uniform(3, 9)
             d.polygon([(x + s * math.cos(b) * rng.uniform(0.5, 1.3), y + s * math.sin(b) * rng.uniform(0.5, 1.3)) for b in np.linspace(0, 6.28, 7)[:-1]], fill=(148, 148, 140, 220))
             d.ellipse((x - s * 0.4, y - s * 0.4, x + s * 0.4, y + s * 0.4), fill=(100, 56, 36, 220))
-    lay = lay.filter(ImageFilter.GaussianBlur(0.5))
+    lay = lay.filter(ImageFilter.GaussianBlur(1.1))
+    rw = np.clip(dichte_img * r(80, 40) * 1.6 - (0.55 - 0.12 * v), 0, 1) * (0.35 + 0.2 * v)              # weiche Rostwolken unter den Sprenkelgruppen
+    col = col * (1 - rw[..., None]) + np.array((116, 72, 48), np.float32) * rw[..., None]
     img = Image.alpha_composite(Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).convert("RGBA"), lay).convert("RGB")
     la = np.asarray(lay, np.float32)[..., 3] / 255
     hoehe = hp * 0.04 + la * 0.6 - fuge * 0.8 + wolke * 0.2
@@ -140,7 +144,7 @@ def mats(st):
     return dict(
         zarge=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_jva_zarge_%d" % min(st, 1), n=512, metal=0.7, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                      rough_add=0.15, **(dict(rost_von="rusty_metal_02", rost=0.25, rost_fein=2, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17)) if v else {})),
-        beschlag=PH.mat("metal_plate_02", 1.0, name="ls_jva_beschlag_%d" % min(st, 1), n=512, tint=(122, 130, 116), grau=0.4, metal=0.35, rough_add=0.15,
+        beschlag=PH.mat("metal_plate_02", 1.0, name="ls_jva_beschlag2_%d" % min(st, 1), n=512, tint=(84, 84, 70), grau=0.5, metal=0.25, rough_add=0.25,   # Altbild 77/77/68 braeunlich-oliv
                         **(dict(rost_von="rusty_metal_02", rost=0.3, rost_fein=2, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17)) if v else {})),
         zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_jva_zink", tint=(150, 152, 150), n=512, metal=1.0),
         band=PH.mat("metal_plate_02", 1.0, name="ls_jva_band_%d" % min(st, 1), n=256, tint=(110, 114, 112), grau=0.5, metal=0.6,
@@ -177,7 +181,10 @@ def blatt(m, st, rng):
     mv = blattbild(st, bw, hb, dl, "vorn")
     nu, nv = 44, 96
     xs_ = np.linspace(0.004, bw, nu); ys_ = np.linspace(y0, y1, nv)
-    def dz(x, y): return max(-0.032, P46.delle_z(x, y - y0, dl)) if dl else 0.0       # nie hinter den Kern
+    def dz(x, y):
+        z = max(-0.032, P46.delle_z(x, y - y0, dl)) if dl else 0.0       # nie hinter den Kern
+        if st == 3: z += 0.04 * math.exp(-((x / 0.11) ** 2 + ((y - 1.68) / 0.14) ** 2))   # Blech am ausgerissenen oberen Band aufgebogen
+        return z
     # Raster in Streifen um das Fenster: unten, oben, links, rechts
     def feld(xa, xb, ya, yb, nx, ny):
         P_ = []; UV_ = []
@@ -248,7 +255,11 @@ def blatt(m, st, rng):
     # schwere Bandbloecke auf dem Blatt (Bandseite)
     for y in (0.3, 1.0, 1.68):
         for sz in (1, -1):
-            B.box(m["band"], 0.004, 0.075, y - 0.08, y + 0.08, sz * zv, sz * (zv + 0.014), ch=0.003, col=False)
+            if st == 3 and y > 1.5:                                                        # ausgerissen: Bandlappen verbogen vom Blatt abstehend
+                mk = B.mark(); B.box(m["band"], 0.0, 0.07, -0.06, 0.06, *((0.0, 0.012) if sz > 0 else (-0.012, 0.0)), ch=0.002, col=False)
+                w = sz * math.radians(32); R = np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]])
+                B.xform(mk, R, (0.075, y - 0.01, sz * (zv + (0.03 if sz > 0 else 0.0))))
+                continue
             for yy in (y - 0.055, y, y + 0.055): A.kalotte(B, m["niet"], 0.045, yy, sz * (zv + 0.014), 0.005, sz)
     if st >= 2: P46.knick(B, bw, 0.03 if st == 2 else 0.06, rng)
     B.cols.append(("box", (0.0, bw, y0, y1, -FT / 2, FT / 2)))
@@ -271,6 +282,9 @@ def zarge(M, m, zf, st):
     # Bandrollen an der rechten Zarge (Bandachse)
     xb = 0.5 - ZB - 0.004
     for y in (0.3, 1.0, 1.68):
+        if st == 3 and y > 1.5:                                                           # Bandrolle oben abgerissen: Stumpf schraeg, Lasche verbogen
+            M.tube(m["band"], (xb + 0.004, y - 0.085, zf + FT / 2 + 0.02), (xb + 0.012, y - 0.01, zf + FT / 2 + 0.045), 0.019, segs=12, caps=True, col=False)
+            continue
         M.tube(m["band"], (xb + 0.004, y - 0.085, zf + FT / 2 + 0.02), (xb + 0.004, y + 0.085, zf + FT / 2 + 0.02), 0.019, segs=12, caps=True, col=False)
         M.box(m["band"], xb + 0.008, 0.5 - 0.008, y - 0.07, y + 0.07, zv, zv + 0.006, ch=0.002, col=False)
     # Gegensprechanlage mit Lochgitter an der rechten Zarge oben (vorn)
