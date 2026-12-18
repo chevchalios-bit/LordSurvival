@@ -427,8 +427,8 @@ public static class TreeModels
                 holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.5f, Name = "Unterholz_" + g });
             }
         }
-        // Strauchschicht nur im Laubwald (Robinien wachsen nicht im Fichtenschatten): je Birke 0–3 Sträucher 1,5–7 m entfernt,
-        // Maß 0,9–1,8 (0,5–2,7 m hoch), ohne Schatten, bis 0,4 × nahM.
+        // Strauchschicht nur im Laubwald (Robinien wachsen nicht im Fichtenschatten): Horste 2–6 m neben der Birke,
+        // Maß 1,1–2,1 (0,6–3,1 m hoch), ohne Schatten, bis 0,4 × nahM.
         if (names == BirkenNamen && StraeucherAktiv && lod == 0 && list.Count > 0)
         {
             var sg = new List<(Transform3D t, Color c)>[StrauchNamen.Length];
@@ -437,13 +437,17 @@ public static class TreeModels
             for (int g = 0; g < names.Length; g++)
                 foreach (var (t, _) in groups[g])
                 {
-                    int anz = rs.Chance(0.3) ? 3 : rs.Chance(0.5) ? 2 : rs.Chance(0.5) ? 1 : 0;
+                    // Robinien treiben in Horsten aus (Wurzelbrut): je Birke mit 60 % ein Horst aus 3–6 Sträuchern dicht beieinander
+                    if (!rs.Chance(0.6)) continue;
+                    float ha = rs.Range(0, MathF.Tau), hd = rs.Range(2f, 6f);
+                    var horst = t.Origin + new Vector3(MathF.Cos(ha) * hd, 0f, MathF.Sin(ha) * hd);
+                    int anz = 3 + (int)rs.Range(0f, 3.99f);
                     for (int q = 0; q < anz; q++)
                     {
-                        float a = rs.Range(0, MathF.Tau), d = rs.Range(1.5f, 7f), sk = rs.Range(0.9f, 1.8f), hv = rs.Range(0.85f, 1.1f);
+                        float a = rs.Range(0, MathF.Tau), d = rs.Range(0f, 1.8f), sk = rs.Range(1.1f, 2.1f), hv = rs.Range(0.85f, 1.1f);
                         int v = (int)rs.Range(0f, StrauchNamen.Length - 0.01f);
                         sg[v].Add((new Transform3D(new Basis(Vector3.Up, rs.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)),
-                            t.Origin + new Vector3(MathF.Cos(a) * d, 0f, MathF.Sin(a) * d)), new Color(hv * rs.Range(0.95f, 1.08f), hv, hv * rs.Range(0.9f, 1f))));
+                            horst + new Vector3(MathF.Cos(a) * d, 0f, MathF.Sin(a) * d)), new Color(hv * rs.Range(0.95f, 1.08f), hv, hv * rs.Range(0.9f, 1f))));
                     }
                 }
             for (int g = 0; g < sg.Length; g++)

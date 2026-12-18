@@ -893,7 +893,7 @@ public partial class Main : Node3D
                     var p = new Vector2(tr.Origin.X, tr.Origin.Z);
                     for (int q = 0; q < 8 && auge == null; q++)
                     {
-                        var e = p + new Vector2(MathF.Cos(q * MathF.Tau / 8), MathF.Sin(q * MathF.Tau / 8)) * 6f;
+                        var e = p + new Vector2(MathF.Cos(q * MathF.Tau / 8), MathF.Sin(q * MathF.Tau / 8)) * (nadel ? 6f : 8f);   // Birke: 8 m, damit Strauchhorste 2–6 m neben dem Stamm im Bild sind
                         bool frei = orte.All(o => o.tr.Origin == tr.Origin || new Vector2(o.tr.Origin.X, o.tr.Origin.Z).DistanceTo(e) > 2.5f)
                                     && _w.Obstacles.Find(e.X, e.Y, 1.5f) < 0 && _w.Slope(e.X, e.Y) < 0.25f;
                         if (frei) auge = e;
@@ -904,7 +904,7 @@ public partial class Main : Node3D
             if (stamm != null)
             {
                 GD.Print($"BILD Unterholz {bild}: Stamm {stamm.Value.X:0},{stamm.Value.Y:0}, Kamera {auge.Value.X:0},{auge.Value.Y:0}, Jungfichten {(TreeModels.JungfichtenAktiv ? "an" : "aus")}, Sträucher {(TreeModels.StraeucherAktiv ? "an" : "aus")}");
-                await Shot(bild, auge.Value, 1.7f, stamm.Value, -0.05f, hour: 10.5);
+                await Shot(bild, auge.Value, 1.7f, stamm.Value, nadel ? -0.05f : -0.12f, hour: 10.5);
             }
             else GD.PushWarning($"BILD Unterholz {bild}: keine Stelle gefunden");
         }

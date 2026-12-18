@@ -178,3 +178,9 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Sträucher: Robinien-Atlas dunkler als Birkenlaub (Median 39/55/5 gegen 56/86/17) → `TreeModels.StrauchTon` 1,35/1,45/1,7.
 - Tafel `stufe5c_fichte/unterholz_r12_vorher_nachher.jpg` (oben Sträucher R11 → R12, unten Jungfichten R10b → R12). BaumScanTest 46/46.
 - Selbstnote (streng): Sträucher 7,5, Jungfichten 8. Kosten neu messen (doppelte Dreiecke der Jungfichten, erwartet klein: R11 ±0,00 ms).
+- **Ergebnis PC d043786 (Leistungsprüfer 18.12. früh, Wald 120 s je 2×):** Fichtenschatten-Stufe ohne messbaren Gewinn (Ø −0,02 ms, p99 nicht besser) → **zurückgenommen** (Revert e86b3b5). Jungfichten ±0,00 ms, +12 MB. Regel R: je erster Lauf ein Bild 15,3–16,7 ms mit gc0, logik 14,4 ms (Hauptfaden, nicht GPU), auch in jungfichten_aus → Gegenprobe gegen main im selben Lauf angefragt.
+
+## Runde 14 (Strauchschicht sichtbar machen)
+- PC-Bild birke_strauch zeigte keinen klaren Strauch (Einzelsträucher 0,5–1,5 m zu klein und verstreut).
+- Jetzt Horste wie echte Robinien-Wurzelbrut: je Birke mit 60 % ein Horst aus 3–6 Sträuchern (Maß 1,1–2,1 → 0,6–3,1 m), 2–6 m neben dem Stamm. Kamera birke_strauch 8 m vom Stamm, Blick etwas tiefer. 30 Birken → 75 Sträucher. BaumScanTest 46/46.
+- Bild `stufe5c_fichte/strauchhorst_r14.png` (Cloud). Selbstnote Strauchschicht 7,5.
