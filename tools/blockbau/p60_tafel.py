@@ -64,7 +64,7 @@ if "--render" in sys.argv:
                     if o.type == "MESH":
                         for s in o.material_slots: glas(s.material)
                 bpy.context.view_layer.update()
-                M = mathutils.Matrix.Translation((g[2] if len(g) > 2 else 0, 0, 0)) @ mathutils.Matrix.Rotation(math.radians(g[1] if len(g) > 1 else 0), 4, "Z")
+                M = mathutils.Matrix.Translation((g[2] if len(g) > 2 else 0, 0, g[3] if len(g) > 3 else 0)) @ mathutils.Matrix.Rotation(math.radians(g[1] if len(g) > 1 else 0), 4, "Z")
                 for o in neu:
                     if o.parent is None: o.matrix_world = M @ o.matrix_world
             t = f["blick"]; t = mathutils.Vector((t[0], -t[2], t[1])); wi, e = math.radians(f["winkel"]), math.radians(f["elev"])

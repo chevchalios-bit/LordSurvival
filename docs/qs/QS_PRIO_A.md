@@ -721,6 +721,13 @@ Muster neu, **nicht ausgerollt**, kein Spielbild, keine Note. Bild `bilder_prio_
 - Glas heller: Deckkraft 0,14 (+0,05 je Stufe) statt 0,20, Albedo klar hell (208,212,212), Schmutz nur in der Maske. Schmutzrand: Band an der Traufe, Seitenholme, Staub an der Wandschiene, dunkle Blattabdruecke. Laub: einzelne Blaetter als flache Geometrie auf dem Glas (heil 5, verwittert 16, beschaedigt 20; zerstoert keine), gehaeuft an der Traufe, nicht auf der Bruchstelle.
 - Offen: im Spiel nichts geprueft (Glas-Shader, Sortierung der Blaetter); Blender-Vorschau erzwingt Glasalpha 0,3.
 
+### Beton/Stahlbeton v2 und Holzwand v2 (18.12., Master v19 Kap. 04d/13d)
+
+Muster nacharbeitet, **nicht ausgerollt**, kein Spielbild, keine Note. Bilder `bilder_prio_a/beton_charakter_v2.jpg` und `holz_wiederholung_v2.jpg` (Blender-Vorschau, Wand 5 x 3 m, Vorher = Muster vom 17.12. / Nachher, je aus 5 m und 20 m). Generatoren `p48_beton_muster.py` (Schalter `LS_BETON_ALT=1` = alter Stand) und `p47_wandset_duenn_muster.py`.
+- Beton/Stahlbeton: Regenlaeufer unter der Oberkante (dunkle Bahn mit hellem Kalksaum, 4 bis 7 je Block) und unter jedem Ausbruch; Fleckung aus dem CC0-Scan (Poly Haven, anderer Ausschnitt tiefpassgefiltert als Tonflecken); mehr Ankerloecher (Beton _v2 2, _v3 2, _v4 1 statt 0/1/0, echte 3-cm-Trichter); Kantenabplatzer jetzt auch an Vollbloecken; Spritzwassersockel (Nasszone, Moos, Salz) auch an allen Ecken. Spritzwasser an Vollbloecken wurde verworfen (Streifen mitten in der Wand).
+- Holz: Brettwahl je Variante versetzt (Brettfolge je Block anders, voll _v1 bis _v4 und _v5 bis _v8 verschieden); Vergrauung nur am Wandfuss (Sockelform Reihen ueber dem Steinsockel, halb_unten, viertel_ul, Fussvariante voll _v4), stufig stark/mild, damit in hohen Waenden kein Streifen je Block entsteht.
+- Offen: Wirkung auf 20 m bei Holz klein; Atlas/Materialzahl Holz gestiegen (neue Brett-Materialien lasur_g1/g2); nichts in Godot geprueft; Welt-Shader der Wandsets nicht gegen die neuen Namen getestet.
+
 ## Markise: Stoff, Gelenkarme, Zustände (17.12., Master v19 Kap. 04d/13d)
 
 Muster, **nicht ausgerollt**, nicht im Index, keine Note. Generator `tools/blockbau/p61_markise_muster.py`, GLBs `bilder_prio_a/markise_muster_glb/` (12: gerade 2x1, Ecke, Ende; je 4 Zustände), Bild `bilder_prio_a/markise_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).

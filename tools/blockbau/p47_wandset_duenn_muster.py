@@ -97,6 +97,8 @@ _HC = {}
 def _holz_felder(zust, k, sorte, tv):
     """Ein Brett 1,00 x 0,139 m (1024 x 144 px): Farbe, Hoehe, Rauheit. Ton nach den alten Wandsets (gedecktes Dunkelbraun)."""
     w, h = 1024, 144; rng = np.random.default_rng(zlib.crc32(("h%d%s%d" % (k, sorte, tv)).encode())); st = STUFE[zust]
+    vg = 0                                                      # v2 18.12.: Vergrauung der untersten Bretter (lasur_g1 mild, lasur_g2 stark): Spritzwasser, UV
+    if sorte.startswith("lasur_g"): vg = int(sorte[-1]); sorte = "lasur"; st = min(st + 0.45 * vg, 1.3)
     X, Y = np.meshgrid(np.arange(w), np.arange(h))
     warp = rauschen(rng, h, w, 420, 50)
     d2 = np.zeros((h, w)); ast = np.zeros((h, w))
@@ -117,7 +119,7 @@ def _holz_felder(zust, k, sorte, tv):
     a = mix(a, (46, 32, 22), ast * 0.85)
     silber = stufe(rauschen(rng, h, w, 260, 34) * 0.75 + faser * 0.25 + Y / h * 0.10, 0.80 - 0.40 * st, 0.98 - 0.30 * st) * (0.25 if sorte == "eck" else 1.0)
     grau = np.array((124, 121, 113), np.float32) * (1.0 - 0.14 * jahr + 0.5 * (faser - 0.5) + 0.2 * (fein - 0.5))[..., None]
-    if zust == "heil" and sorte != "eck": silber = silber * 0.5
+    if zust == "heil" and sorte != "eck": silber = silber * (0.5 + 0.25 * vg)
     a = a * (1 - silber[..., None] * 0.85) + grau * silber[..., None] * 0.85
     if sorte == "rot":                                           # Handschrift: Rest vom alten Scheunenrot, blaettert ab
         lack = stufe(rauschen(rng, h, w, 70, 16) * 0.7 + rauschen(rng, h, w, 14, 5) * 0.3, 0.55 + 0.07 * st, 0.60 + 0.07 * st)
@@ -309,7 +311,7 @@ def fussrand(art, zust):
     kf = fuss_kante(art, zust); oben = np.array([kf(i / w) for i in range(w)], np.float32)[None, :]
     if art == "holz":
         voll = BH + 0.014
-        ba, bh, _ = _holz_felder(zust, 2, "lasur", TEXVAR["sockel"])                     # genau das Brett darunter (Reihe 2)
+        ba, bh, _ = _holz_felder(zust, 2, "lasur_g2", TEXVAR["sockel"])                     # genau das Brett darunter (Reihe 2)
         zeile = np.clip(((2 * BH + voll - y) / voll * ba.shape[0]).astype(int), 0, ba.shape[0] - 1)
         a = ba[zeile].astype(np.float32); hoehe = bh[zeile].astype(np.float32)
         faser = rauschen(rng, h, w, 80, 2.6); zug = rauschen(rng, h, w, 45, 2.0); wolke = rauschen(rng, h, w, 40, 26)
@@ -452,7 +454,10 @@ def holz_front(m, form, zust, rng):
     for i in range(NPF):
         ya, yb = max(i * BH, y0), min((i + 1) * BH + 0.014, y1)          # 14 mm Ueberdeckung
         if yb - ya < 0.02 or i * BH >= y1 - 0.005: continue
-        k = (i * 3 + 1) % 5; sorte = "lasur"
+        k = (i * 3 + 1 + (_TV[0] * 2 if form == "voll" else 0)) % 5; sorte = "lasur"     # v2: Brettwahl je Variante versetzt (5-m-Wiederholung brechen)
+        # v2: Vergrauung nur am Wandfuss: Sockelform (Reihen ueber dem Steinsockel), halb_unten/viertel_ul und die Fussvariante voll _v4 (nicht in Mittel-/Obergeschossbloecken, sonst Streifen je Block)
+        if form == "sockel" and i in (2, 3): sorte = "lasur_g2" if i == 2 else "lasur_g1"
+        elif i < 2 and (form in ("halb_unten", "viertel_ul") or (form == "voll" and _TV[0] == 14)): sorte = "lasur_g2" if i == 0 else "lasur_g1"
         if form == "halb_unten" and i == 2: sorte = "ersatz"
         if _PATCH[0] == 8 and i == 4: sorte = "rot"            # Rest vom Scheunenrot nur in _v8
         mat = holz(zust, k, sorte)

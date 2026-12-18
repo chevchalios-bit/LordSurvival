@@ -14,6 +14,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 SCANS = os.path.join(WURZEL, "game", "assets", "materials", "beton")
 N = 1024
 SCAN = {"beton": "concrete_wall_006", "stahlbeton": "concrete_layers_02"}
+CHARAKTER = os.environ.get("LS_BETON_ALT") != "1"      # v2 18.12.: Fleckung, Regenlaeufer, mehr Ankerloecher, Kantenabplatzer auch an Vollbloecken, Spritzwasser an Ecke/Voll v3
 ZUST = ("heil", "verwittert", "beschaedigt", "zerstoert")
 FENSTER = (-0.36, 0.36, 0.16, 0.84)            # wie die vorhandenen Fensterbloecke (Oeffnung 0,72 x 0,68 m)
 X = ((np.arange(N) + 0.5) / N - 0.5)[None, :].repeat(N, 0).astype(np.float32)
@@ -140,7 +141,7 @@ def abplatzer(cx, cy, rx, ry, tief, *k):
     return m * tief * (0.45 + 0.55 * stufe(1 - q, 0.0, 0.7) + 0.5 * (rauschen(30, 30, "sohle", *k) - 0.5)), m
 
 
-ANKER = {"beton": {1: [(-0.25, 0.72), (0.25, 0.72)], 2: [], 3: [(0.25, 0.28)], 4: []},
+ANKER = {"beton": ({1: [(-0.25, 0.72), (0.25, 0.72)], 2: [(-0.25, 0.28), (0.25, 0.28)], 3: [(0.25, 0.28), (-0.25, 0.72)], 4: [(0.0, 0.50)]} if CHARAKTER else {1: [(-0.25, 0.72), (0.25, 0.72)], 2: [], 3: [(0.25, 0.28)], 4: []}),
          "stahlbeton": {v: [(-0.25, 0.52), (0.25, 0.52)] for v in (1, 2, 3, 4)}}
 AR = {"beton": 0.022, "stahlbeton": 0.027}
 
@@ -206,6 +207,15 @@ def sichtflaeche(art, form, zust, var, fuge):
         t = np.clip(1 - (1 - Y) / 0.010, 0, 1); D = np.maximum(D, 0.009 * t)
         c *= (1 - 0.24 * stufe(t, 0.35, 1.0))[..., None]
         fahne(float(r.uniform(-0.3, 0.3)), 0.99, float(r.uniform(0.2, 0.5)), 0.022, (66, 61, 50), 0.12 + 0.4 * alt, 30)
+    if CHARAKTER:
+        # Fleckung aus dem CC0-Scan: anderer Ausschnitt des Scans, tiefpassgefiltert, als grosse Tonflecken ueber die Flaeche
+        L2 = _ausschnitt(art, var % 4 + 1, "diff").mean(2); bl = np.clip((weich(L2, 34) - L2.mean()) / max(float(L2.std()), 1.0), -2, 2)
+        c = c * (1 + (0.09 + 0.11 * alt) * bl)[..., None]
+        # Regenlaeufer unter der Oberkante: dunkle Bahnen mit hellem Auswaschungssaum (Kalk), ungleich lang
+        for i in range(4 + int(3 * alt)):
+            x0 = float(r.uniform(-0.42, 0.42)); ln = float(r.uniform(0.30, 0.85))
+            fahne(x0 + 0.022, 0.996, ln * 0.8, 0.007, (178, 174, 162), 0.16 + 0.12 * alt, 60 + 2 * i)
+            fahne(x0, 0.996, ln, float(r.uniform(0.012, 0.028)), (50, 47, 41), 0.26 + 0.30 * alt, 61 + 2 * i)
     # Haarrisse
     if zust != "heil":
         im = Image.new("L", (N, N), 0); d = ImageDraw.Draw(im); rr_ = rng_("riss", *k)
@@ -233,10 +243,15 @@ def sichtflaeche(art, form, zust, var, fuge):
         if art == "stahlbeton" and tief > 0.03:
             for dx in (-0.08, 0.05):
                 fahne(cx + dx, cy - ry * 0.75, float(r.uniform(0.15, 0.35)), 0.016, (124, 72, 38), 0.8, 40 + i * 3 + int(dx > 0))
+    if CHARAKTER:
+        for i, (cx, cy, rx, ry, tief) in enumerate(schadensliste(art, form, zust, var)):
+            if cy - ry > 0.12:
+                for dx in (-0.4, 0.3): fahne(cx + dx * rx, cy - ry * 0.9, float(r.uniform(0.15, 0.40)), 0.018, (48, 45, 39), 0.5, 80 + 2 * i + int(dx > 0))
     # Kleine Kantenabplatzer an freien Kanten
     kanten = []
     if form == "sockel": kanten = [(-0.31, 0.0, 0.07, 0.030), (0.18, 0.0, 0.045, 0.022), (0.41, 0.005, 0.03, 0.018)]
     if form == "fenster": kanten = [(FENSTER[0], 0.52, 0.030, 0.055), (FENSTER[1], 0.40, 0.022, 0.05), (0.11, FENSTER[2], 0.055, 0.026)]
+    if form == "voll" and CHARAKTER: kanten = [(-0.5 if var % 2 else 0.5, 0.25 + 0.12 * var, 0.035, 0.07), (-0.22 + 0.1 * var, 0.999, 0.07, 0.028)]
     if form == "ecke": kanten = [(0.5, 0.63, 0.05, 0.09), (0.5, 0.25, 0.04, 0.05), (0.49, 0.97, 0.06, 0.035)]
     for i, (cx, cy, rx, ry) in enumerate(kanten):
         d, m = abplatzer(cx, cy, rx * (1.0 + 0.5 * (zust != "heil")), ry * (1.0 + 0.5 * (zust != "heil")), 0.016 if zust == "heil" else 0.028, "k%d" % i, *k)
@@ -252,7 +267,7 @@ def sichtflaeche(art, form, zust, var, fuge):
         for i, x0 in enumerate((FENSTER[0] + 0.015, FENSTER[1] - 0.02, -0.05)):
             fahne(x0, FENSTER[2] - 0.012, (0.16, 0.15, 0.09)[i], (0.024, 0.028, 0.060)[i], (46, 42, 34), (0.92, 0.9, 0.5)[i], 50 + i)
     # Spritzwassersockel
-    if form == "sockel" or (form == "ecke" and var == 2):
+    if form == "sockel" or (form == "ecke" and var == 2) or (CHARAKTER and form == "ecke"):
         kante = 0.23 + 0.11 * (rauschen(150, 500, "sp", *k) - 0.5) + 0.07 * (rauschen(24, 24, "sp2", *k) - 0.5)
         nass = 1 - stufe(Y - kante, -0.025, 0.015)
         c = mix(c, c * np.array((0.66, 0.66, 0.56), np.float32), nass * (0.75 + 0.25 * mittel))
