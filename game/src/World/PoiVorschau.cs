@@ -127,6 +127,7 @@ public partial class PoiVorschau : Node3D
 
     public override void _Ready()
     {
+        if (VorschauDatei()) return;   // LS_POI_DATEI: ls-poi-Prefab statt Generator-POI (PoiVorschauDatei.cs)
         var spec = (System.Environment.GetEnvironmentVariable("LS_POI") ?? "House:Intakt").Split(':');
         bool muster = spec[0] == "Muster";   // Musterhaus (Poi/Musterhaus.cs): ein Wohnhaus der Welt wird umgebaut
         var kind = muster ? BuildingKind.House : Enum.Parse<BuildingKind>(spec[0]);
