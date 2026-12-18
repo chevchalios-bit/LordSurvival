@@ -13,7 +13,7 @@ Zustaende: heil (benutzt: Laeufer, Spritzsaum), verwittert (mehr/dunklere Laeufe
   liegen in der Zelle, Draehte gerissen) - nichts kippt, alles bleibt in der Zelle (Lord 16.12. 14:07).
 IDs: alte <id> (Grundform = mitte heil) und neue Raster-IDs ..._gerade_2x3 / _ende_2x3 / _ecke_2x2 _<mitte|vorn|hinten>[_zustand]
 Aufruf: python p75_betonzaun_sockel_alt.py <ausgabe> [formen] [lagen] [zustaende]"""
-import zlib, os, sys, math
+import zlib, os, sys, math, io
 import numpy as np
 os.environ["LS_COLNAME"] = "-colonly"
 from glbbau import Mesh, Mat, write_glb
@@ -138,8 +138,8 @@ def tafel_mat(form, seite, st):
     rs = np.clip(rost, 0, 1)[..., None] * 0.6
     col = col * (1 - rs) + np.array((112, 64, 36), np.float32) * rs
     ab = abpl[..., None]
-    rauh = 1 + (_rausch(rng, (300, 300), N) - 0.5) * 0.25
-    col = col * (1 - ab) + np.array((150, 145, 128), np.float32) * rauh[..., None] * ab        # frischer Bruch heller, koernig
+    rauh = 1 + (_rausch(rng, (300, 300), N) - 0.5) * 0.5
+    col = col * (1 - ab) + np.array((116, 112, 100), np.float32) * rauh[..., None] * ab        # frischer Bruch heller, koernig
     col *= (1 - riss * 0.8)[..., None]
     img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
     if "nm" not in _C:
@@ -151,11 +151,84 @@ def tafel_mat(form, seite, st):
     return m
 
 
+def bruch_mat():
+    """Bruchflaeche: Zementstein grau mit sichtbarem Zuschlag (Kies 4-16 mm, grau/braun/hell), rau; Normal aus Kornhoehe."""
+    if "bruch" in _C: return _C["bruch"]
+    N = 1024; rng = np.random.default_rng(zlib.crc32(b"p75bruch"))
+    al, nm, arm = PH.lade("ls_beton")
+    base = np.asarray(al.resize((N, N)), np.float32).mean(2, keepdims=True) / 118.0 * np.array((112, 108, 98), np.float32)
+    hoehe = Image.new("L", (N, N), 0); dh = ImageDraw.Draw(hoehe); kies = Image.new("RGB", (N, N), (0, 0, 0)); dk = ImageDraw.Draw(kies)
+    maske = Image.new("L", (N, N), 0); dm = ImageDraw.Draw(maske)
+    for _ in range(900):                                                     # 1 m Kachel: 1 px = 1 mm
+        x, y = rng.uniform(0, N), rng.uniform(0, N); r = rng.choice([rng.uniform(2, 4), rng.uniform(4, 8)], p=[0.7, 0.3])
+        ton = [(96, 92, 86), (128, 118, 100), (150, 146, 136), (88, 74, 60), (116, 112, 108)][rng.integers(0, 5)]
+        e = (x - r, y - r * rng.uniform(0.6, 1.0), x + r, y + r * rng.uniform(0.6, 1.0))
+        dk.ellipse(e, fill=ton); dm.ellipse(e, fill=255); dh.ellipse(e, fill=int(rng.uniform(120, 255)))
+    m_ = np.asarray(maske.filter(ImageFilter.GaussianBlur(0.6)), np.float32)[..., None] / 255
+    col = base * (1 - m_) + np.asarray(kies, np.float32) * m_
+    col *= 0.78
+    col *= (1 + (np.asarray(Image.fromarray((rng.random((40, 40)) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255 - 0.5) * 0.15)[..., None]
+    h = np.asarray(hoehe.filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255 + rng.random((N, N)).astype(np.float32) * 0.15
+    gx = np.roll(h, -1, 1) - np.roll(h, 1, 1); gy = np.roll(h, -1, 0) - np.roll(h, 1, 0)
+    nrm = np.dstack([-gx * 2.5, gy * 2.5, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    nimg = Image.fromarray(((nrm * 0.5 + 0.5) * 255).astype(np.uint8))
+    orm = Image.new("RGB", (N, N), (255, 245, 0))
+    m = Mat("ls_bzs_bruch_kies2", "x", custom=(PH._jpg(Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)), N, 90), PH._jpg(nimg, N, 90), PH._jpg(orm, N, 88)),
+            metal=1.0, rough=1.0, uv=1.0)
+    m.noatlas = True; _C["bruch"] = m
+    return m
+
+
+def moos_mats(st):
+    """Moos-Aufleger (Alpha) fuer Sockel: vorn (2,02 x 0,4 m) an Oberkante und in den Fugen, oben (2,02 x 0,05) als Polster.
+    Weich auslaufend, dunkel oliv bis braun-gruen, Normal aus Polsterhoehe (wie Scheunentor v3)."""
+    key = ("moos", st)
+    if key in _C: return _C[key]
+    rng = np.random.default_rng(zlib.crc32(b"p75moos%d" % st)); k = min(st, 2)
+    out = []
+    for W, H, art in ((2048, 410, "vorn"), (2048, 96, "oben")):
+        def rausch(c):
+            return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+        xs = np.linspace(-XE, XE, W)[None, :] * np.ones((H, 1)); ys = np.linspace(1, 0, H)[:, None] * np.ones((1, W))
+        n1, n2, n3 = rausch((max(2, H // 60), 40)), rausch((max(3, H // 20), 140)), rausch((max(4, H // 6), 500))
+        if art == "vorn":
+            fuge = sum(np.exp(-((xs - xj) / 0.02) ** 2) for xj in (-0.5, 0.0, 0.5)) * np.clip(1.1 - ys * 0.6, 0, 1)
+            kante = np.exp(-((1 - ys) / 0.12) ** 2)                            # Oberkante Sockel (ys = 1 oben)
+            fuss = np.exp(-(ys / 0.15) ** 2) * 0.6
+            wuchs = (kante * (0.5 + 0.7 * n1) + fuge * (0.6 + 0.6 * n2) + fuss * n1) * (0.75 + 0.25 * k)
+        else:
+            innen = np.exp(-((ys) / 0.6) ** 2)                                 # ys 0 = an der Platte
+            wuchs = (0.55 + 0.6 * n1) * (0.5 + 0.6 * innen) * (0.8 + 0.2 * k)
+        moos = np.clip((wuchs * (0.55 + 0.6 * n2) - 0.3) * 2.4, 0, 1)
+        moos = np.asarray(Image.fromarray((moos * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0)), np.float32) / 255
+        fr = np.clip(moos * (0.6 + 0.8 * n3) - 0.12, 0, 1) * 1.3                 # ausgefranster Rand
+        mc = np.array((44, 52, 24), np.float32) * (1 - n2[..., None] * 0.3) + np.array((70, 60, 30), np.float32) * (n2[..., None] * 0.3)
+        mc *= (0.7 + 0.6 * n3[..., None])
+        al = np.clip(fr, 0, 0.95)
+        rgba = np.dstack([np.clip(mc, 0, 255), al * 255]).astype(np.uint8)
+        h = moos * (0.5 + 0.5 * n3)
+        gx = np.roll(h, -1, 1) - np.roll(h, 1, 1); gy = np.roll(h, -1, 0) - np.roll(h, 1, 0)
+        nrm = np.dstack([-gx * 6, gy * 6, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+        bio = io.BytesIO(); Image.fromarray(rgba, "RGBA").save(bio, "PNG")
+        nb = io.BytesIO(); Image.fromarray(((nrm * 0.5 + 0.5) * 255).astype(np.uint8)).save(nb, "JPEG", quality=88)
+        ob = io.BytesIO(); Image.new("RGB", (8, 8), (255, 245, 0)).save(ob, "JPEG")
+        m = Mat("ls_bzs_moos_%s_%d" % (art, k), "x", custom=(bio.getvalue(), nb.getvalue(), ob.getvalue()), metal=0.0, rough=1.0, alpha=1.0)
+        m.noatlas = True; out.append(m)
+    _C[key] = out
+    return out
+
+
+def decal(M, mat, p0, p1, p2, p3, n):
+    """Aufleger-Viereck mit UV 0..1 (p0 unten links, p1 unten rechts, p2 oben rechts, p3 oben links)."""
+    M.tri(mat, p0, p1, p2, hint=n, uvs=[(0, 1), (1, 1), (1, 0)]); M.tri(mat, p0, p2, p3, hint=n, uvs=[(0, 1), (1, 0), (0, 0)])
+
+
 def mats(form, zust):
     st = ST[zust]; v = st > 0
     m = dict(st=st,
              beton=PH.mat("ls_beton", 1.0, name="ls_bzs_beton_%d" % min(st, 2), n=1024, metal=0.0, dunkel=(1.0, 0.9, 0.88)[min(st, 2)]),
-             bruch=PH.mat("ls_beton", 1.0, name="ls_bzs_bruch", n=512, metal=0.0, tint=(132, 128, 116), rough_add=0.1),
+             bruch=bruch_mat(),
+             haut=PH.mat("concrete_wall_006", 2.0, name="ls_bzs_haut", n=512, metal=0.0, tint=(128, 122, 102), flach=0.3),
              draht=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_bzs_draht_%d" % min(st, 1), tint=(40, 42, 44), n=256, metal=0.6,
                           rost_von="rusty_metal_02" if v else None, rost=0.5, rost_fein=2, rost_ton=0.6),
              halter=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_bzs_halter_%d" % min(st, 1), tint=(44, 48, 52), n=512, metal=0.5,
@@ -248,9 +321,9 @@ def drahtzug(M, m, zf, st, rng, xl=-0.92, xr=0.92, kappe_r=XE):
                 t = j / 6
                 pts.append(np.array([xe + 0.06 * t + 0.02 * math.sin(t * 7 + i), ye - hang * t, zf + 0.13 + 0.03 * math.sin(t * 5 + i)]))
             c = pts[-1]
-            for j in range(1, 9):                                            # Schlaufe am Ende
-                a_ = j / 8 * 2 * math.pi
-                pts.append(c + np.array([0.05 * math.sin(a_), -0.05 + 0.05 * math.cos(a_), 0.015 * math.sin(2 * a_)]))
+            for j in range(1, 37):                                           # Schlaufe am Ende: glatt, unregelmaessiger Radius, 1,5 Windungen
+                a_ = j / 24 * 2 * math.pi; rr = 0.05 * (1 + 0.18 * math.sin(3 * a_ + i) + 0.1 * math.sin(7 * a_))
+                pts.append(c + np.array([rr * math.sin(a_), -0.05 + rr * math.cos(a_), 0.004 * j / 12 + 0.01 * math.sin(2 * a_)]))
             for a_, b_ in zip(pts[:-1], pts[1:]):
                 M.tube(m["draht"], tuple(a_), tuple(b_), 0.0035, segs=5, caps=False, col=False)
             continue
@@ -283,7 +356,7 @@ def brocken(M, m, x, z, rng, g=0.12, eisen=False):
     zent = np.array([0.0, h * 0.45, 0.0]); alt = rng.integers(0, nseg)
     def tri(p1, p2, p3, haut=False):
         n = np.cross(p2 - p1, p3 - p1); mid = (p1 + p2 + p3) / 3
-        M.tri(m["beton"] if haut else m["bruch"], T(p1), T(p2), T(p3), hint=R @ (mid - zent))
+        M.tri(m["haut"] if haut else m["bruch"], T(p1), T(p2), T(p3), hint=R @ (mid - zent))
     for r in range(2):
         for j in range(nseg):
             k = (j + 1) % nseg
@@ -306,7 +379,7 @@ def splitt(M, m, x0, x1, z0, z1, rng, n=40):
         M.tri(m["staub"], (cx, 0.003, cz), pts[i], pts[(i + 1) % 12], hint=np.array([0, 1.0, 0]))
     for _ in range(n):
         g = rng.uniform(0.012, 0.03); x = rng.uniform(x0, x1); z = rng.uniform(z0, z1)
-        mk = M.mark(); M.box(m["beton"], -g / 2, g / 2, 0, g * 0.6, -g / 2, g / 2, ch=0.0, col=False)
+        mk = M.mark(); M.box(m["bruch"], -g / 2, g / 2, 0, g * 0.6, -g / 2, g / 2, ch=0.0, col=False)
         w = rng.uniform(0, 6.28); M.xform(mk, np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]]), (x, -0.002, z))
 
 
@@ -322,21 +395,15 @@ def wand(M, m, form, zf, st, rng, sz):
         else:
             balken(M, m, a2, b2, 0.0, YS, TS, zf)
     # Moos auf der Sockeloberseite (Nordseite)
-    if st:
-        for _ in range(14 + 12 * min(st, 2)):                                     # Moospolster auf der Sockeloberseite
-            x = rng.uniform(-0.97, 0.95); s = rng.choice([-1, 1]); w = rng.uniform(0.05, 0.18)
-            z0 = zf + s * TP; z1 = zf + s * (TS - 0.004); y = YS + 0.003 + rng.uniform(0, 0.002)
-            pts = [(x + w * t, y, z0 + (z1 - z0) * rng.uniform(0.0, 0.15)) for t in (0.0, 0.5, 1.0)] + \
-                  [(x + w * t, y, z0 + (z1 - z0) * rng.uniform(0.6, 1.0)) for t in (1.0, 0.7, 0.3, 0.0)]
-            c = tuple(np.mean(np.array(pts), 0))
-            for i in range(len(pts)):
-                M.tri(m["moos"], c, pts[i], pts[(i + 1) % len(pts)], hint=np.array([0, 1, 0]))
-        for xj in (-0.5, 0.0, 0.5):                                               # Moos in den Sockelfugen (vorn/hinten)
-            for s in (1, -1):
-                if rng.random() < 0.25: continue
-                hj = rng.uniform(0.1, 0.32); wj = rng.uniform(0.012, 0.025)
-                M.quad(m["moos"], (xj - wj, 0.0, zf + s * (TS + 0.002)), (xj + wj, 0.0, zf + s * (TS + 0.002)), (xj + wj * 0.4, hj, zf + s * (TS + 0.002)), (xj - wj * 0.6, hj * 0.9, zf + s * (TS + 0.002)), hint=np.array([0, 0, s]))
-                M.quad(m["moos"], (xj - wj, YS + 0.003, zf + s * TP), (xj + wj, YS + 0.003, zf + s * TP), (xj + wj, YS + 0.003, zf + s * TS), (xj - wj, YS + 0.003, zf + s * TS), hint=np.array([0, 1, 0]))
+    if st:                                                                       # Moos-Aufleger vorn/hinten und auf der Sockeloberseite
+        mv, mo = moos_mats(st)
+        x1s = 0.85 if form == "ende" else XE
+        for sg in (1, -1):
+            z = zf + sg * (TS + 0.0015)
+            a0, a1 = (-XE, x1s) if sg > 0 else (x1s, -XE)
+            decal(M, mv, (a0, 0.0, z), (a1, 0.0, z), (a1, YS + 0.005, z), (a0, YS + 0.005, z), np.array([0, 0, sg]))
+            zi, za = zf + sg * TP, zf + sg * (TS + 0.0015)
+            decal(M, mo, (-XE, YS + 0.0015, za), (x1s, YS + 0.0015, za), (x1s, YS + 0.0015, zi), (-XE, YS + 0.0015, zi), np.array([0, 1.0, 0]))
     # Platte (zerstoert: oben rechts gezackt ausgebrochen)
     xr = 0.85 if form == "ende" else 0.99
     if st == 3:
@@ -363,9 +430,18 @@ def wand(M, m, form, zf, st, rng, sz):
             splitt(M, m, 0.55, 0.98, zf + sz * 0.17, zf + sz * 0.4, rng, n=25)
     drahtzug(M, m, zf, st, rng, xr=0.8 if form == "ende" else 0.92, kappe_r=kr)
     if st == 3:
-        mk = M.mark(); balken(M, m, -0.5, 0.0, 0, 0.1, TK, 0.0, ch=0.01)     # abgebrochenes Kappenstueck liegt flach im Feld
-        w = rng.uniform(-0.25, 0.25); R = np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]])
+        mk = M.mark()                                                            # abgebrochenes Kappenstueck: schraeg auf Brocken, ein Ende gebrochen
+        M.box(m["haut"], -0.42, 0.0, 0, 0.1, -TK, TK, ch=0.01, col=False)
+        zack = [(-TK + 2 * TK * t, 0.1 * rng.uniform(0.2, 1.0), 0.04 * rng.uniform(0.0, 1.0)) for t in np.linspace(0, 1, 7)]
+        for (z1_, h1, d1), (z2_, h2, d2) in zip(zack[:-1], zack[1:]):           # Bruchende gezackt (Bruchmaterial)
+            M.quad(m["bruch"], (0.0, 0.0, z1_), (0.0, 0.0, z2_), (d2, h2, z2_), (d1, h1, z1_), hint=np.array([1.0, 0, 0]))
+            M.quad(m["bruch"], (0.0, 0.1, z1_), (d1, h1, z1_), (d2, h2, z2_), (0.0, 0.1, z2_), hint=np.array([1.0, 1.0, 0]))
+        M.tube(m["eisen"], (-0.05, 0.05, -0.06), (0.12, 0.07, -0.05), 0.005, segs=6, caps=True, col=False)
+        M.tube(m["eisen"], (-0.05, 0.05, 0.06), (0.09, 0.02, 0.08), 0.005, segs=6, caps=True, col=False)
+        w = rng.uniform(-0.3, 0.3); t_ = math.radians(-9)
+        R = np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]]) @ np.array([[math.cos(t_), -math.sin(t_), 0], [math.sin(t_), math.cos(t_), 0], [0, 0, 1]])
         M.xform(mk, R, (0.45, 0.0, zf + sz * 0.3))
+        brocken(M, m, 0.08, zf + sz * 0.3, rng, g=0.1)
         for i in range(8): brocken(M, m, rng.uniform(-0.1, 0.9), zf + sz * rng.uniform(0.18, 0.34), rng, g=rng.uniform(0.06, 0.2), eisen=i < 3)
         splitt(M, m, -0.2, 0.95, zf + sz * 0.16, zf + sz * 0.42, rng, n=60)
     cols = [("box", (-XE, XE, 0.0, YS, zf - TS, zf + TS)), ("box", (-0.99, xr, YS, YP if st < 3 else YS + 0.9, zf - TP, zf + TP)),

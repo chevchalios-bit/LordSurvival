@@ -150673,10 +150673,10 @@
    ],
    "masse_m": [
     2.01,
-    2.516,
-    1.152
+    2.519,
+    1.151
    ],
-   "unterkante_y": -0.01,
+   "unterkante_y": -0.013,
    "funktion": "statisch",
    "form": "ecke",
    "variante": "alt",
@@ -150706,7 +150706,7 @@
    "masse_m": [
     2.01,
     2.506,
-    1.152
+    1.151
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -150737,10 +150737,10 @@
    ],
    "masse_m": [
     2.01,
-    2.526,
-    1.152
+    2.519,
+    1.151
    ],
-   "unterkante_y": -0.02,
+   "unterkante_y": -0.013,
    "funktion": "statisch",
    "form": "ecke",
    "variante": "alt",
@@ -150802,10 +150802,10 @@
    ],
    "masse_m": [
     2.01,
-    2.523,
+    2.519,
     1.152
    ],
-   "unterkante_y": -0.017,
+   "unterkante_y": -0.013,
    "funktion": "statisch",
    "form": "ecke",
    "variante": "alt",
@@ -150866,10 +150866,10 @@
    ],
    "masse_m": [
     2.01,
-    2.524,
+    2.52,
     1.152
    ],
-   "unterkante_y": -0.018,
+   "unterkante_y": -0.014,
    "funktion": "statisch",
    "form": "ecke",
    "variante": "alt",
@@ -150931,10 +150931,10 @@
    ],
    "masse_m": [
     2.01,
-    2.519,
+    2.518,
     1.152
    ],
-   "unterkante_y": -0.013,
+   "unterkante_y": -0.012,
    "funktion": "statisch",
    "form": "ecke",
    "variante": "alt",
@@ -150995,10 +150995,10 @@
    ],
    "masse_m": [
     2.01,
-    2.526,
+    2.525,
     1.152
    ],
-   "unterkante_y": -0.02,
+   "unterkante_y": -0.019,
    "funktion": "statisch",
    "form": "ecke",
    "variante": "alt",
@@ -151092,10 +151092,10 @@
    ],
    "masse_m": [
     2.01,
-    2.513,
-    0.551
+    2.525,
+    0.555
    ],
-   "unterkante_y": -0.007,
+   "unterkante_y": -0.019,
    "funktion": "statisch",
    "form": "ende",
    "variante": "alt",
@@ -151125,7 +151125,7 @@
    "masse_m": [
     2.01,
     2.506,
-    0.304
+    0.303
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -151156,10 +151156,10 @@
    ],
    "masse_m": [
     2.01,
-    2.518,
-    0.63
+    2.525,
+    0.602
    ],
-   "unterkante_y": -0.012,
+   "unterkante_y": -0.019,
    "funktion": "statisch",
    "form": "ende",
    "variante": "alt",
@@ -151221,10 +151221,10 @@
    ],
    "masse_m": [
     2.01,
-    2.515,
-    0.557
+    2.53,
+    0.556
    ],
-   "unterkante_y": -0.009,
+   "unterkante_y": -0.024,
    "funktion": "statisch",
    "form": "ende",
    "variante": "alt",
@@ -151254,7 +151254,7 @@
    "masse_m": [
     2.01,
     2.506,
-    0.304
+    0.303
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -151285,10 +151285,10 @@
    ],
    "masse_m": [
     2.01,
-    2.519,
-    0.657
+    2.517,
+    0.603
    ],
-   "unterkante_y": -0.013,
+   "unterkante_y": -0.011,
    "funktion": "statisch",
    "form": "ende",
    "variante": "alt",
@@ -151350,10 +151350,10 @@
    ],
    "masse_m": [
     2.01,
-    2.518,
+    2.528,
     0.57
    ],
-   "unterkante_y": -0.012,
+   "unterkante_y": -0.022,
    "funktion": "statisch",
    "form": "ende",
    "variante": "alt",
@@ -151383,7 +151383,7 @@
    "masse_m": [
     2.01,
     2.506,
-    0.304
+    0.303
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -151414,10 +151414,10 @@
    ],
    "masse_m": [
     2.01,
-    2.523,
-    0.706
+    2.524,
+    0.609
    ],
-   "unterkante_y": -0.017,
+   "unterkante_y": -0.018,
    "funktion": "statisch",
    "form": "ende",
    "variante": "alt",
@@ -151511,10 +151511,10 @@
    ],
    "masse_m": [
     2.01,
-    2.519,
-    0.576
+    2.52,
+    0.623
    ],
-   "unterkante_y": -0.013,
+   "unterkante_y": -0.014,
    "funktion": "statisch",
    "form": "gerade",
    "variante": "alt",
@@ -151576,7 +151576,7 @@
    "masse_m": [
     2.01,
     2.52,
-    0.603
+    0.671
    ],
    "unterkante_y": -0.014,
    "funktion": "statisch",
@@ -151640,10 +151640,10 @@
    ],
    "masse_m": [
     2.01,
-    2.517,
-    0.56
+    2.521,
+    0.656
    ],
-   "unterkante_y": -0.011,
+   "unterkante_y": -0.015,
    "funktion": "statisch",
    "form": "gerade",
    "variante": "alt",
@@ -151673,7 +151673,7 @@
    "masse_m": [
     2.01,
     2.506,
-    0.304
+    0.303
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -151705,7 +151705,7 @@
    "masse_m": [
     2.01,
     2.522,
-    0.628
+    0.605
    ],
    "unterkante_y": -0.016,
    "funktion": "statisch",
@@ -151769,10 +151769,10 @@
    ],
    "masse_m": [
     2.01,
-    2.521,
-    0.567
+    2.516,
+    0.555
    ],
-   "unterkante_y": -0.015,
+   "unterkante_y": -0.01,
    "funktion": "statisch",
    "form": "gerade",
    "variante": "alt",
@@ -151802,7 +151802,7 @@
    "masse_m": [
     2.01,
     2.506,
-    0.304
+    0.303
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -151833,10 +151833,10 @@
    ],
    "masse_m": [
     2.01,
-    2.524,
-    0.642
+    2.522,
+    0.612
    ],
-   "unterkante_y": -0.018,
+   "unterkante_y": -0.016,
    "funktion": "statisch",
    "form": "gerade",
    "variante": "alt",
