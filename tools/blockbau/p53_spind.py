@@ -17,15 +17,15 @@ import p44_kfz_werkbank as K
 VARIANTEN = [
     ("ls_block_spind_einzel_1x2", 0.50, 0.50, 1.80, 1, "spind_graublau", "kleid", True, "47"),
     ("ls_block_spind_doppel_1x2", 0.82, 0.50, 1.80, 2, "gruen_verblasst", "kleid", True, "12 | 13"),
-    ("ls_block_spind_dreifach_1x2", 0.93, 0.50, 1.80, 3, "taubenblau", "kleid", True, "BRANDT|KOWALSKI|"),
+    ("ls_block_spind_dreifach_1x2", 0.93, 0.50, 1.80, 3, "spind_taubenblau", "kleid", True, "BRANDT|KOWALSKI|"),
     ("ls_block_werkstattschrank_1x2", 0.95, 0.50, 1.90, 2, "anthrazit", "faecher", False, "NUR WERKZEUG"),
     ("ls_block_blechschrank_niedrig_1x1", 0.80, 0.40, 0.72, 2, "spind_creme", "faecher", False, ""),
 ]
 
 
-def spind(name, W, D, H, nt, farbe, innen, lueft, text, seed):
-    WB.RAL["spind_graublau"] = (0.28, 0.33, 0.37); WB.RAL["spind_creme"] = (0.56, 0.52, 0.41)
-    WB.RAL["gruen_verblasst"] = (0.27, 0.36, 0.28); WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43))
+def spind(name, W, D, H, nt, farbe, innen, lueft, text, seed, schaden=0):
+    WB.RAL["spind_graublau"] = (0.36, 0.39, 0.41); WB.RAL["spind_creme"] = (0.56, 0.52, 0.41)
+    WB.RAL["gruen_verblasst"] = (0.30, 0.36, 0.31); WB.RAL["spind_taubenblau"] = (0.33, 0.38, 0.43)   # Pruefstelle 18.12.: gedeckte Farben
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
     lack = WB.mat_lack(farbe); dunkel = WB.mat_einfach("innen_dunkel", (0.05, 0.05, 0.055), 0.8, 0.0)
@@ -93,7 +93,12 @@ def spind(name, W, D, H, nt, farbe, innen, lueft, text, seed):
         # Namensschild-Rahmen mit Papier
         if H > 1.0:
             B.box(stahl, (xa + xb) / 2 - 0.045, (xa + xb) / 2 + 0.045, yf - 0.004, yf, zb - 0.30, zb - 0.26, fase=0.001, name=n)
-            B.box(papier, (xa + xb) / 2 - 0.038, (xa + xb) / 2 + 0.038, yf - 0.0048, yf - 0.004, zb - 0.296, zb - 0.264, fase=0.0, name=n)
+            if not (schaden == 2 and k == 0):   # beschaedigt: Schild der ersten Tuer abgerissen, nur Rahmen bleibt
+                # Pruefstelle 18.12.: Papier vergilbt, je Tuer anders (Name, Nummer, leer, Kritzel)
+                pt = r.choice(("", "M. S.", "Nr. 4", "frei!", "Jansen", "X", "B-7"))
+                pb = r.choice(((196, 178, 128), (178, 160, 112), (205, 192, 150), (160, 146, 110)))
+                pm = K.aufkleber_mat(f"{name[9:]}_schild{k}", pt, pb, (58, 48, 40)) if pt else WB.mat_einfach(f"papier_vergilbt_{pb[0]}", tuple((c / 255.0) ** 2.2 for c in pb), 0.9, 0.0)
+                o = B.box(pm, (xa + xb) / 2 - 0.038, (xa + xb) / 2 + 0.038, yf - 0.0048, yf - 0.004, zb - 0.296, zb - 0.264, fase=0.0, name=n); K.flaeche_uv(o, 0, 2)
         # Baender (am Korpus fest, nicht an der Tuer)
         for bz in ((za + 0.12, (za + zb) / 2, zb - 0.12) if H > 1 else (za + 0.08, zb - 0.08)):
             B.box(stahl, bx - 0.006, bx + 0.006, yf - 0.006, y0, bz - 0.03, bz + 0.03, fase=0.002)
@@ -106,6 +111,40 @@ def spind(name, W, D, H, nt, farbe, innen, lueft, text, seed):
             mk = K.aufkleber_mat(f"{name[9:]}_{k}", t.strip(), (176, 164, 128) if H > 1 else (190, 60, 40), (30, 28, 24))
             zz = H - 0.37 if H > 1 and len(teile) > 1 else (H * 0.62 if H > 1 else H * 0.6)
             o = B.box(mk, xm - 0.06, xm + 0.06, yf - 0.0052, yf - 0.0046, zz, zz + 0.05, fase=0.0, name=f"tuer_{k + 1}"); K.flaeche_uv(o, 0, 2)
+    if schaden:   # Pruefstelle 18.12.: Stufen klar trennen -> echte Dellen im Tuerblech (Quelle fuer verwittert/beschaedigt)
+        rs = random.Random(name + str(schaden)); felder = []
+        for k in range(nt):
+            xa, xb = x0 + k * tb + 0.004, x0 + (k + 1) * tb - 0.004
+            for _ in range(1 if schaden == 1 else 2):
+                if schaden == 1 and rs.random() < 0.4: continue
+                felder.append((k, rs.uniform(xa + 0.08, xb - 0.08), rs.uniform(zs + 0.15, H * (0.55 if schaden == 1 else 0.8)),
+                               0.02 if schaden == 1 else rs.uniform(0.038, 0.05), rs.uniform(0.07, 0.10), rs.uniform(0.09, 0.14)))
+        def tief(k, x, z):
+            t = 0.0
+            for (kk, cx, cz, dd, sx, sz) in felder:
+                if kk != k: continue
+                g = math.exp(-((x - cx) / sx) ** 2 - ((z - cz) / sz) ** 2); t += dd * g
+                if schaden >= 2: t += 0.010 * math.exp(-((z - cz - 0.4 * (x - cx)) / 0.012) ** 2) * math.exp(-((x - cx) / (2.2 * sx)) ** 2)   # Knick
+            return min(t, 0.05)   # Mitte darf tiefer (dahinter Innenraum), Rand bleibt flach
+        for o in list(B.obs):
+            nm_ = o.name.split(".")[0]
+            if not nm_.startswith("tuer_"): continue
+            k = int(nm_.split("_")[1]) - 1
+            bm = bmesh.new(); bm.from_mesh(o.data); mw = o.matrix_world
+            dims = o.dimensions
+            lange = [e for e in bm.edges if e.calc_length() > 0.04]   # alle Tuerteile unterteilen (Sicke, Kiemen folgen der Delle statt zu schweben)
+            if lange: bmesh.ops.subdivide_edges(bm, edges=lange, cuts=14 if (dims.x > 0.2 and dims.z > 0.4) else 10, use_grid_fill=True)
+            for v in bm.verts:
+                w_ = mw @ v.co
+                if w_.y < y0 + 0.021: v.co.y += tief(k, w_.x, w_.z)
+            bm.to_mesh(o.data); bm.free(); o.data.update()
+            for pl in o.data.polygons: pl.use_smooth = pl.normal.y < -0.5   # Tuerblatt glatt schattiert (Lichtkante der Delle)
+            if schaden == 2 and k == 0:   # Tuer verzogen: obere Ecke auf der Oeffnungsseite steht 14 mm vor (Spalt mit Schatten)
+                xa_, xb_ = x0 + 0.004, x0 + tb - 0.004; auf_r = True if nt != 2 else True
+                for v in o.data.vertices:
+                    w_ = mw @ v.co; fx = (w_.x - xa_) / (xb_ - xa_); fz = max(0.0, (w_.z - zs) / (H - zs))
+                    v.co.y -= 0.014 * fz * fz * max(0.0, fx)
+        name = name + f"_bauschaden{schaden - 1}"
     # Zusammenfuehren, Clips, Kollision
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     teile = WB.BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
@@ -127,4 +166,6 @@ if __name__ == "__main__":
     for i, v in enumerate(VARIANTEN):
         if opt.get("nur") and opt["nur"] != v[0]: continue
         erg.update(spind(*v, seed=530 + i))
+        for sch in (1, 2):   # Quellen fuer verwittert (_bauschaden0) und beschaedigt (_bauschaden1)
+            spind(*v, seed=530 + i, schaden=sch)
     json.dump(erg, open(os.path.join(WB.AUS, "spind_ergebnis.json"), "w"), indent=1)

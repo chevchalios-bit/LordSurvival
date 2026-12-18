@@ -21,7 +21,7 @@ VARIANTEN = [
 ]
 
 
-def kiste(name, W, D, H, farbe, nv, text, seed):
+def kiste(name, W, D, H, farbe, nv, text, seed, schaden=0):
     WB.RAL["kiste_rotbraun"] = (0.30, 0.11, 0.08); WB.RAL["kiste_feuerrot"] = (0.48, 0.10, 0.07)
     WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43)); WB.RAL["militaer_oliv"] = (0.23, 0.22, 0.11)   # BB2-Regel: MILITAER_OLIV (84,78,40) x dunkel 0,7
     r = random.Random(seed)
@@ -79,6 +79,10 @@ def kiste(name, W, D, H, farbe, nv, text, seed):
         o = B.box(mk, -bw / 2, bw / 2, y0 - 0.0012, y0 - 0.0004, zf + 0.08, zf + 0.08 + bw / 4, fase=0.0); K.flaeche_uv(o, 0, 2)
     kr = K.aufkleber_mat(f"{name[9:]}_kreide", str(r.randint(2, 48)), (62, 62, 60), (200, 200, 190))
     o = B.box(kr, x1 - 0.20, x1 - 0.08, -0.04, 0.02, H + 0.0004, H + 0.0012, fase=0.0, name=n); K.flaeche_uv(o, 0, 1)
+    if schaden:   # Pruefstelle 18.12.: echte Dellen in der Vorderwand (Lichtkante), Quelle fuer verwittert/beschaedigt
+        import p58_dellen as DL
+        DL.eindruecken(B.obs, DL.felder_wuerfeln(name, schaden, x0, x1, zf + 0.04, zk - 0.04), schaden, y0, 0.012, 0.035, nur=lambda n: not n.startswith("tuer_"))
+        name = name + f"_bauschaden{schaden - 1}"
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     teile = WB.BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
     WB.BW.animieren(teile, name)
@@ -99,4 +103,6 @@ if __name__ == "__main__":
     for i, v in enumerate(VARIANTEN):
         if opt.get("nur") and opt["nur"] != v[0]: continue
         erg.update(kiste(*v, seed=550 + i))
+        for sch in (1, 2):   # Quellen fuer verwittert (_bauschaden0) und beschaedigt/zerstoert (_bauschaden1)
+            kiste(*v, seed=550 + i, schaden=sch)
     json.dump(erg, open(os.path.join(WB.AUS, "kiste_ergebnis.json"), "w"), indent=1)

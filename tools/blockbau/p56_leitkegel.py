@@ -7,6 +7,7 @@ Raster: alle 1x1, liegend B x T (Hoehe < 1 Zelle, Leitbake 1x2). Aufruf: python 
 import bpy, bmesh, os, sys, json, math, random
 from mathutils import Vector
 from PIL import Image, ImageDraw
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p32_werkbank as WB
 import p44_kfz_werkbank as K
@@ -71,9 +72,12 @@ def bild_mat(nm, grund, rau, art, seed, bleich=1.0):
     im = im.filter(ImageFilter.GaussianBlur(30)); d = ImageDraw.Draw(im)
     schmutz = (112, 104, 92)
     if art == "pvc":
-        for _ in range(22):   # Reifenabrieb: dunkle schraege Striche
-            x, y = r.randrange(S), r.randint(300, 980); l = r.randint(60, 220); a = r.uniform(-0.5, 0.5)
-            d.line((x, y, x + l * math.cos(a), y + l * math.sin(a)), fill=(46, 40, 36), width=r.randint(3, 9))
+        ab = Image.new("L", (S, S), 0); da = ImageDraw.Draw(ab)
+        for _ in range(9):   # Pruefstelle v5: Reifenabrieb breit und weich (keine Filzstift-Striche)
+            x, y = r.randrange(S), r.randint(500, 980); l = r.randint(120, 300); a = r.uniform(-0.35, 0.35)
+            da.line((x, y, x + l * math.cos(a), y + l * math.sin(a)), fill=r.randint(70, 130), width=r.randint(28, 55))
+        ab = ab.filter(ImageFilter.GaussianBlur(14))
+        im = Image.composite(Image.new("RGB", (S, S), (58, 50, 44)), im, ab); d = ImageDraw.Draw(im)
     for _ in range(420 if art != "gummi" else 120):   # Kratzer hell
         x, y = r.randrange(S), r.randrange(S); l = r.randint(8, 70); a = r.uniform(0, 3.14)
         d.line((x, y, x + l * math.cos(a), y + l * math.sin(a)), fill=tuple(min(255, int(c * 0.85 + a_)) for c, a_ in zip(grund, ((44, 34, 8) if art == "pvc" else (60, 60, 60)))), width=1)
@@ -112,13 +116,15 @@ def bild_reifenspur():
     return m
 
 
-def bake_mat(name):
-    """Leitbake-Tafel: rot-weiss schraeg gestreift (45 Grad, nach unten zur Fahrbahn), Folie bestossen, Rand schwarz verschmutzt."""
-    p = os.path.join(WB.AUS, name + "_tafel.png"); w, h = 256, 1024
-    im = Image.new("RGB", (w, h), (226, 222, 210)); d = ImageDraw.Draw(im); st = 128
+def bake_mat(name, alt=0.0):
+    """Leitbake-Tafel: rot-weiss schraeg gestreift (45 Grad, nach unten zur Fahrbahn), Folie bestossen, Rand schwarz verschmutzt.
+    alt 0,5 (verwittert): Weiss vergilbt, Rot blass, mehr Strassenschmutz; alt 1 (beschaedigt): dazu Folie an den Kanten abgeschabt."""
+    p = os.path.join(WB.AUS, name + f"_tafel{int(alt * 10)}.png"); w, h = 256, 1024
+    weiss_c = (226, 222, 210) if alt < 0.5 else (214, 204, 168); rot_c = (168, 28, 22) if alt < 0.5 else (172, 66, 54)
+    im = Image.new("RGB", (w, h), weiss_c); d = ImageDraw.Draw(im); st = 128
     for k in range(-12, 20):
         o = k * 2 * st
-        d.polygon([(0, o), (w, o - w), (w, o - w + st), (0, o + st)], fill=(168, 28, 22))
+        d.polygon([(0, o), (w, o - w), (w, o - w + st), (0, o + st)], fill=rot_c)
     r = random.Random(name)
     for _ in range(140):   # Abrieb, Kratzer, abgeplatzte Folie
         x, y = r.randrange(w), r.randrange(h)
@@ -126,15 +132,29 @@ def bake_mat(name):
     for _ in range(6):
         x, y = r.randrange(w), r.randrange(h); s = r.randint(8, 26)
         d.ellipse((x, y, x + s, y + s * 0.7), fill=(120, 118, 112))
-    d.rectangle((0, 0, w - 1, h - 1), outline=(226, 222, 210), width=12)   # Pruefstelle v4: duenner weisser Rand wie Foto
-    px = im.load()
-    for y in range(h - 220, h):   # Spritzwasserdreck unten, nach oben auslaufend und fleckig
-        t = (y - (h - 220)) / 220.0
+    d.rectangle((0, 0, w - 1, h - 1), outline=weiss_c, width=12)   # Pruefstelle v4: duenner weisser Rand wie Foto
+    if alt >= 1:   # Folie an den Kanten abgeschabt: graues Traegerblech schaut durch
+        for _ in range(26):
+            sx = r.choice((0, w)); y = r.randrange(h); l = r.randint(20, 90)
+            d.polygon([(sx, y), (sx + (1 if sx == 0 else -1) * r.randint(8, 30), y + l // 2), (sx, y + l)], fill=(150, 150, 146))
+        # Pruefstelle v5: Reifenspur weich in die Folie gerieben (kein dunkles Rechteck): schraeges Band mit Profilrillen, Raender auslaufend
+        from PIL import ImageFilter
+        ov = Image.new("L", (w, h), 0); od = ImageDraw.Draw(ov); y0s = int(h * 0.70)
+        for k in range(0, w + 60, 9):   # Profilrillen quer, leicht schraeg
+            od.line((k - 30, y0s + 10, k, y0s + 150), fill=215, width=4)
+        od.polygon([(0, y0s + 40), (w, y0s - 10), (w, y0s + 120), (0, y0s + 190)], fill=150)
+        ov = ov.filter(ImageFilter.GaussianBlur(5))
+        mk = Image.new("L", (w, h), 0); ImageDraw.Draw(mk).polygon([(0, y0s + 30), (w, y0s - 20), (w, y0s + 130), (0, y0s + 200)], fill=255)
+        mk = mk.filter(ImageFilter.GaussianBlur(22)); ov = Image.fromarray(((np.asarray(ov, np.uint16) * np.asarray(mk, np.uint16)) // 255).astype(np.uint8))
+        im = Image.composite(Image.new("RGB", (w, h), (52, 46, 40)), im, ov); d = ImageDraw.Draw(im)
+    px = im.load(); hd = 220 if alt < 0.5 else 380
+    for y in range(h - hd, h):   # Spritzwasserdreck unten, nach oben auslaufend und fleckig
+        t = (y - (h - hd)) / float(hd)
         for x in range(w):
             a = min(1.0, max(0.0, t * t * (0.75 + 0.5 * r.random())))
             c = px[x, y]; px[x, y] = tuple(int(c[i] * (1 - a * 0.7) + (88, 78, 62)[i] * a * 0.7) for i in range(3))
     im.save(p)
-    m = bpy.data.materials.new("schild_bake_" + name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    m = bpy.data.materials.new("schild_bake_" + name + f"_{int(alt * 10)}"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p)
     nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.4
     return m
@@ -258,28 +278,44 @@ def tafel_poly(B, mat, pts, y0, y1, z0, Hb, name="tafel"):
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); B.obs.append(o); return o
 
 
-def bake_bauen(B, r, name, leuchte, schaden):
-    """Leitbake nach Foto (Duelmen): flache Kunststofftafel 25 x 100 cm mit duennem weissem Rand, steckt in flachem schwarzem
-    Recycling-Gummifuss (40 x 80 cm) mit Mulden und abgeschraegten Kanten; Variante mit gelber Warnleuchte oben.
-    Zerstoert: Tafel bei ~0,6 m gezackt abgebrochen, Kopf liegt flach neben dem Fuss in der Zelle, Rest schief."""
+def bake_bauen(B, r, name, leuchte, schaden, stufe=0.0):
+    """Leitbake nach Foto (Duelmen, Pruefstelle v5): flache Kunststofftafel 25 x 100 cm mit duennem weissem Rand und Griffbuegel oben,
+    auf kurzem Rohrstiel mit Spalt ueber dem Fuss; Fuss lang und flach (80 cm quer zur Tafel) aus Recycling-Gummi mit schraegen
+    Seiten, Griffmulden und Kufen. Variante Warnleuchte: gelbes Kunststoffgehaeuse mit runder oranger Linse.
+    stufe 0,5 = verwittert (vergilbt, Schmutz), 1 = beschaedigt (Tafel verbogen, Folie abgeschabt, Reifenspur, Fuss verrutscht).
+    Zerstoert: Tafel gezackt abgebrochen, Kopf liegt flach neben dem Fuss in der Zelle."""
     from mathutils import Matrix
-    gummi = r["gummi"]; tm = bake_mat(name[9:].replace("_bauschaden", ""))
+    import p50_montiermaschine as MM
+    gummi = r["gummi"]; tm = bake_mat(name[9:].split("_bauschaden")[0].split("_stufe")[0], 1.0 if schaden else stufe)
     weiss = WB.mat_einfach("kunststoff_bake_weiss", (0.62, 0.61, 0.57), 0.5, 0.0)
-    # Fuss: Grundplatte mit Fase, drei Auflagepolster (Mulden dazwischen), Steckaufnahme
-    B.box(gummi, -0.20, 0.20, -0.40, 0.40, 0.0, 0.035, fase=0.012)
-    for y0_, y1_ in ((-0.38, -0.17), (-0.12, 0.12), (0.17, 0.38)):
-        B.box(gummi, -0.175, 0.175, y0_, y1_, 0.035, 0.068, fase=0.018)
-    B.box(gummi, -0.15, 0.15, -0.035, 0.035, 0.068, 0.13, fase=0.012)
-    z0, Hb, dk = 0.12, 1.0, 0.009
-    teile = []
+    schwarz = WB.mat_einfach("kunststoff_halter_schwarz", (0.03, 0.03, 0.03), 0.6, 0.0)
+    rohr = WB.mat_einfach("stahl_rohr_verzinkt", (0.45, 0.46, 0.46), 0.45, 0.6)
+    fuss = []
+    # Fuss: Trapezprofil (unten 0,36, oben 0,22 breit, 9 cm hoch) laengs y, Kufen darunter, Griffmulden an den Enden
+    pr = MM.profil(B, gummi, -0.40, 0.40, [(-0.18, 0.012), (0.18, 0.012), (0.11, 0.09), (-0.11, 0.09)], fase=0.02); pr.data.transform(Matrix.Rotation(math.radians(90), 4, "Z")); fuss.append(pr)
+    for sx in (-0.13, 0.13): fuss.append(B.box(gummi, sx - 0.03, sx + 0.03, -0.39, 0.39, 0.0, 0.014, fase=0.004))      # Kufen
+    for sy in (-0.31, 0.31): fuss.append(B.box(schwarz, -0.07, 0.07, sy - 0.045, sy + 0.045, 0.078, 0.0905, fase=0.004))   # Griffmulde (dunkel, vertieft wirkend)
+    fuss.append(B.box(gummi, -0.05, 0.05, -0.05, 0.05, 0.09, 0.115, fase=0.008))                                   # Steckdom
+    st = MM.zyl(B, rohr, (0, 0, 0.17), 0.021, 0.12, "Z", 16); teile_stiel = [st]                                   # Rohrstiel, Spalt Fuss-Tafel
+    z0, Hb, dk = 0.20, 1.0, 0.009
+    tafel = []
     if not schaden:
         um = [(-0.125, z0), (0.125, z0), (0.125, z0 + Hb), (-0.125, z0 + Hb)]
-        teile.append(tafel_poly(B, weiss, um, -dk, dk, z0, Hb, "tafel_koerper"))
-        for sg in (-1, 1): teile.append(tafel_poly(B, tm, um, sg * (dk + 0.0006), None, z0, Hb, "tafel_folie"))
-        top = z0 + Hb
+        tafel.append(tafel_poly(B, weiss, um, -dk, dk, z0, Hb, "tafel_koerper"))
+        for sg in (-1, 1): tafel.append(tafel_poly(B, tm, um, sg * (dk + 0.0006), None, z0, Hb, "tafel_folie"))
+        # Griffbuegel oben (schwarz): zwei Stege + Querholm
+        for sx in (-0.07, 0.07): tafel.append(B.box(schwarz, sx - 0.012, sx + 0.012, -0.012, 0.012, z0 + Hb - 0.01, z0 + Hb + 0.06, fase=0.003))
+        tafel.append(B.box(schwarz, -0.085, 0.085, -0.013, 0.013, z0 + Hb + 0.045, z0 + Hb + 0.07, fase=0.004))
+        top = z0 + Hb + 0.07
+        if stufe >= 1:   # beschaedigt: Tafel oben verbogen/verdreht, Reifenspur unten, Fuss verrutscht
+            for o in tafel:
+                for v in o.data.vertices:
+                    t = max(0.0, (v.co.z - z0) / Hb); v.co.y += 0.06 * t * t; v.co.x += 0.015 * t * t * (1 if v.co.y > 0 else 1)
+            for o in fuss + teile_stiel + tafel:
+                o.data.transform(Matrix.Translation((0.04, 0.06, 0)) @ Matrix.Rotation(math.radians(9), 4, "Z"))
     else:
         rr = random.Random(name); xs = [-0.125 + 0.25 * i / 10 for i in range(11)]
-        jag = [0.60 + 0.10 * (x + 0.125) + (0.0 if i in (0, 10) else rr.uniform(-0.035, 0.035)) for i, x in enumerate(xs)]
+        jag = [0.68 + 0.10 * (x + 0.125) + (0.0 if i in (0, 10) else rr.uniform(-0.035, 0.035)) for i, x in enumerate(xs)]
         unten = [(-0.125, z0), (0.125, z0)] + list(reversed(list(zip(xs, jag))))[0:11]
         oben = list(zip(xs, jag)) + [(0.125, z0 + Hb), (-0.125, z0 + Hb)]
         stueck = []
@@ -287,30 +323,34 @@ def bake_bauen(B, r, name, leuchte, schaden):
             g = [tafel_poly(B, weiss, um, -dk, dk, z0, Hb, nm + "_koerper")]
             for sg in (-1, 1): g.append(tafel_poly(B, tm, um, sg * (dk + 0.0006), None, z0, Hb, nm + "_folie"))
             stueck.append(g)
-        for o in stueck[0]:   # Stumpf schief im Fuss
-            o.data.transform(Matrix.Translation((0, 0, 0.13)) @ Matrix.Rotation(math.radians(-11), 4, "Y") @ Matrix.Translation((0, 0, -0.13)))
-        for o in stueck[1]:   # Kopf flach neben dem Fuss: um x auf den Boden kippen, laengs y, rechts neben dem Fuss
-            o.data.transform(Matrix.Translation((0.33, -0.05, 0.0105)) @ Matrix.Rotation(math.radians(8), 4, "Z") @ Matrix.Rotation(math.radians(-90), 4, "X") @ Matrix.Translation((0, 0, -0.62)))
+        for sx in (-0.07, 0.07): stueck[1].append(B.box(schwarz, sx - 0.012, sx + 0.012, -0.012, 0.012, z0 + Hb - 0.01, z0 + Hb + 0.06, fase=0.003))
+        stueck[1].append(B.box(schwarz, -0.085, 0.085, -0.013, 0.013, z0 + Hb + 0.045, z0 + Hb + 0.07, fase=0.004))
+        for o in stueck[0] + teile_stiel:   # Stumpf schief im Fuss
+            o.data.transform(Matrix.Translation((0, 0, 0.115)) @ Matrix.Rotation(math.radians(-11), 4, "Y") @ Matrix.Translation((0, 0, -0.115)))
+        for o in stueck[1]:   # Kopf flach neben dem Fuss
+            o.data.transform(Matrix.Translation((0.33, -0.08, 0.0105)) @ Matrix.Rotation(math.radians(8), 4, "Z") @ Matrix.Rotation(math.radians(-90), 4, "X") @ Matrix.Translation((0, 0, -0.70)))
         top = max(v.co.z for o in stueck[0] for v in o.data.vertices)
-    if leuchte:   # Warnleuchte: schwarzer Halter, gelbes Gehaeuse, orange Linse beidseitig
-        schwarz = WB.mat_einfach("kunststoff_halter_schwarz", (0.03, 0.03, 0.03), 0.6, 0.0)
-        gelb = WB.mat_einfach("kunststoff_warnleuchte_gelb", (0.80, 0.52, 0.02), 0.45, 0.0)
-        linse = WB.mat_einfach("glas_warnleuchte_orange", (0.85, 0.20, 0.005), 0.22, 0.0)
-        zl = (z0 + Hb if not schaden else 0.0)
+    if leuchte:   # Warnleuchte nach Foto: gelbes Gehaeuse (Batteriekasten + runder Kopf), orange Linse mit schwarzem Ring
+        gelb = WB.mat_einfach("kunststoff_warnleuchte_gelb", (0.86, 0.66, 0.03), 0.45, 0.0)
+        linse = WB.mat_einfach("glas_warnleuchte_orange", (0.85, 0.22, 0.005), 0.22, 0.0)
+        def lampe(M):
+            ob = [B.box(gelb, -0.07, 0.07, -0.05, 0.05, 0.0, 0.09, fase=0.012)]                   # Batteriekasten
+            ob.append(MM.zyl(B, gelb, (0, 0, 0.17), 0.105, 0.09, "Y", 32))                        # runder Kopf
+            for sg in (-1, 1):
+                ob.append(MM.zyl(B, schwarz, (0, sg * 0.047, 0.17), 0.088, 0.006, "Y", 32))
+                ob.append(MM.zyl(B, linse, (0, sg * 0.051, 0.17), 0.078, 0.008, "Y", 32))
+            for o in ob: o.data.transform(M)
         if not schaden:
-            B.box(schwarz, -0.03, 0.03, -0.02, 0.02, zl - 0.02, zl + 0.07, fase=0.006)
-            import p50_montiermaschine as MM
-            MM.zyl(B, gelb, (0, 0, zl + 0.16), 0.10, 0.075, "Y", 32)
-            for sg in (-1, 1): MM.zyl(B, linse, (0, sg * 0.040, zl + 0.16), 0.088, 0.008, "Y", 32)
-            top = zl + 0.26
+            B.box(schwarz, -0.02, 0.02, -0.015, 0.015, z0 + Hb + 0.06, z0 + Hb + 0.10, fase=0.003)
+            M = Matrix.Translation((0, 0, z0 + Hb + 0.10))
+            if stufe >= 1: M = Matrix.Translation((0.04, 0.06, 0)) @ Matrix.Rotation(math.radians(9), 4, "Z") @ Matrix.Translation((0, 0.06, z0 + Hb + 0.10))
+            lampe(M); top = z0 + Hb + 0.10 + 0.28
         else:   # Leuchte abgerissen, liegt vorn links in der Zelle
-            import p50_montiermaschine as MM
-            MM.zyl(B, gelb, (-0.34, -0.30, 0.10), 0.10, 0.075, "X", 32)
-            MM.zyl(B, linse, (-0.30, -0.30, 0.10), 0.088, 0.008, "X", 32)
+            lampe(Matrix.Translation((-0.32, -0.28, 0.0)) @ Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Translation((0, 0, -0.07)))
     return top + 0.002, 0.40, 0.80
 
 
-def leitkegel(name, H, fb, nman, art, seed, schaden=False):
+def leitkegel(name, H, fb, nman, art, seed, schaden=False, stufe=0.0):
     WB.reset(); B = WB.Bau(name); rnd = random.Random(seed)
     bleich = 0.80 if art == "geflickt" else 1.0   # PVC-Ton nach Foto 17.12. gemessen sRGB ~(207-215, 50-70, 30)
     # Pruefstelle v3: Heil auf Fotowert (207,50,31) im Bild gemessen -> Albedo sRGB (194,44,22), matt, gebraucht
@@ -321,7 +361,7 @@ def leitkegel(name, H, fb, nman, art, seed, schaden=False):
          "tape": WB.mat_einfach("gewebeband_grau", (0.22, 0.22, 0.21), 0.7, 0.0),
          "spur": bild_reifenspur()}
     if art.startswith("bake"):
-        Ht, W, D = bake_bauen(B, r, name, art == "bake_leuchte", schaden)
+        Ht, W, D = bake_bauen(B, r, name, art == "bake_leuchte", schaden, stufe)
     elif art == "stapel":
         for k in range(3):   # unten groesser: Fussplatten und Kegelkragen stufen sich sichtbar ab (Pruefstelle 17.12.)
             kegel_bauen(B, r, H, fb, name, z=k * 0.10, manschetten=nman, dr=0.008 * (2 - k))
@@ -350,4 +390,6 @@ if __name__ == "__main__":
         if opt.get("nur") and opt["nur"] != v[0]: continue
         erg.update(leitkegel(*v, seed=560 + i))
         leitkegel(v[0] + "_bauschaden", *v[1:], seed=560 + i, schaden=True)   # Quelle fuer _zerstoert, nicht selbst registriert
+        if v[4].startswith("bake"):   # Pruefstelle v5: Bake-Stufen eigene Quellen (verwittert / beschaedigt)
+            leitkegel(v[0] + "_stufe5", *v[1:], seed=560 + i, stufe=0.5); leitkegel(v[0] + "_stufe10", *v[1:], seed=560 + i, stufe=1.0)
     json.dump(erg, open(os.path.join(WB.AUS, "leitkegel_ergebnis.json"), "w"), indent=1)

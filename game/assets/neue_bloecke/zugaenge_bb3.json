@@ -3046,9 +3046,9 @@
   "ls_block_kassentheke_ecke_graphit_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_ecke_graphit_1x1.glb",
    "masse_m": [
-    1.0,
+    0.97,
     1.05,
-    0.82
+    0.97
    ],
    "zustand": "heil",
    "funktion": "container",

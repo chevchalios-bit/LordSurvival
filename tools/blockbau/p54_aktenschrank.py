@@ -22,7 +22,7 @@ VARIANTEN = [
 ]
 
 
-def schrank(name, W, D, H, ns, nz, farbe, etik, seed):
+def schrank(name, W, D, H, ns, nz, farbe, etik, seed, schaden=0):
     WB.RAL["akten_hellgrau"] = (0.50, 0.50, 0.47); WB.RAL["akten_beige"] = (0.55, 0.50, 0.40)
     WB.RAL["gruen_verblasst"] = (0.27, 0.36, 0.28); WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43))
     r = random.Random(seed)
@@ -83,6 +83,11 @@ def schrank(name, W, D, H, ns, nz, farbe, etik, seed):
                 for m in range(3):
                     yy = y0 + 0.03 + m * (D - 0.08) / 3
                     B.box(stahl, ka + 0.01, kb - 0.01, yy, yy + 0.002, kz0, kz0 + (kz1 - kz0) * 0.7, fase=0.0, name=n)   # Trennbleche
+    if schaden:   # Pruefstelle 18.12.: echte Dellen in den Schubladenfronten (Lichtkante), Quelle fuer verwittert/beschaedigt
+        import p58_dellen as DL
+        DL.eindruecken(B.obs, DL.felder_wuerfeln(name, schaden, x0, x1, zs + 0.06, H - 0.06), schaden, yf, (y0 - yf) + 0.003, 0.03,
+                       nur=lambda n: n.startswith("schublade_"))
+        name = name + f"_bauschaden{schaden - 1}"
     # Zusammenfuehren, Clips, Kollision
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     teile = WB.BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
@@ -104,4 +109,6 @@ if __name__ == "__main__":
     for i, v in enumerate(VARIANTEN):
         if opt.get("nur") and opt["nur"] != v[0]: continue
         erg.update(schrank(*v, seed=540 + i))
+        for sch in (1, 2):   # Quellen fuer verwittert (_bauschaden0) und beschaedigt/zerstoert (_bauschaden1)
+            schrank(*v, seed=540 + i, schaden=sch)
     json.dump(erg, open(os.path.join(WB.AUS, "akten_ergebnis.json"), "w"), indent=1)
