@@ -194,7 +194,9 @@ public static class GameDesignTest
             bool vorbild = MathF.Abs(spendNew - 3.5f) < 0.01f && MathF.Abs(spendOld - 13f) < 0.01f && axNew == 18f && axOld == wOld.Ausdauer && pNew == 6.5f && pOld == 8f && Survival.RespawnMin == 90f;
             var sl = new Survival(); bool slideOk = Player.SlideAllowed(0f) && !Player.SlideAllowed(0.5f) && sl.UseStamina(10f) && MathF.Abs(sl.Stamina - 90f) < 0.01f;
             GameRules.Set("rutschen_kosten", 0); bool slideFree = Player.SlideAllowed(0.5f); GameRules.Set("rutschen_kosten", 1);
-            bool loss0 = diff && mom && vorbild && slideOk && slideFree && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
+            bool rollOk = MathF.Abs(Player.RollDamageFactor - 0.30f) < 1e-4f && Player.RollStamina == 5f;
+            GameRules.Set("rutschen_kosten", 0); bool rollOld = MathF.Abs(Player.RollDamageFactor - 0.35f) < 1e-4f; GameRules.Set("rutschen_kosten", 1);
+            bool loss0 = diff && mom && vorbild && slideOk && slideFree && rollOk && rollOld && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
             GameRules.Set("spielerschaden_gegeben", 300); bool given = loss0 && loss1 && loss2 && MathF.Abs(GameRules.DamageGiven - 3f) < 0.001f;
             return (defaults && wired && given, $"Standard: 10 Schaden → {base10:0}, Verlust {lost0}, Wiedereinstieg {r0.Health:0}; 200 % Schaden → {s1.Health:0}, Infektion ×3 {i1.InfectionLevel:0.00} statt {inf0:0.00}, Wiedereinstieg {r1.Health:0}, 10 % Malus −{lost1}, Stufe bleibt {x2.Level}/{steps}, Schaden gegeben ×{GameRules.DamageGiven:0.0}");
         }

@@ -408,8 +408,8 @@ public partial class Player : CharacterBody3D
         Noise(Math.Clamp(impact * 1.5f, 6f, 22f), 0.5f);
         if (impact < 9.5f) return;
         float dmg = (impact - 9.5f) * 9f;
-        bool rolled = _rollWindow > 0 && new Vector2(Velocity.X, Velocity.Z).Length() > 1.5f;
-        if (rolled) { dmg *= 0.35f; Message?.Invoke("Abgerollt. Der Sturz war abgefangen."); _slideT = 0.4f; _slideDir = -GlobalTransform.Basis.Z; }
+        bool rolled = _rollWindow > 0 && new Vector2(Velocity.X, Velocity.Z).Length() > 1.5f && (!GameRules.SlideCosts || Surv.UseStamina(RollStamina));
+        if (rolled) { dmg *= RollDamageFactor; Message?.Invoke("Abgerollt. Der Sturz war abgefangen."); _slideT = 0.4f; _slideDir = -GlobalTransform.Basis.Z; }
         Surv.Damage(dmg);
         OnHit?.Invoke();
         if (!rolled && impact > 14f) { Surv.Add(EffectType.Fracture, -1, "Sturz aus großer Höhe", 1); Message?.Invoke("Bruch: Bein gebrochen. Eine Schiene hilft."); }
@@ -815,7 +815,9 @@ public partial class Player : CharacterBody3D
     private float _sprintT, _slidePause;
     /// <summary>Rutschen (LordParkour): 1,2 s Pause, 10 Ausdauer. Ohne den Schalter immer erlaubt und gratis.</summary>
     public static bool SlideAllowed(float pause) => !GameRules.SlideCosts || pause <= 0f;
-    public const float SlidePauseSeconds = 1.2f;
+    public const float SlidePauseSeconds = 1.2f, RollStamina = 5f;
+    /// <summary>Landerolle (LordParkour): Restschaden ca. 30 % (mit Schalter), sonst bisher 35 %.</summary>
+    public static float RollDamageFactor => GameRules.SlideCosts ? 0.30f : 0.35f;
     private static float SlideCost(Survival s) { if (!GameRules.SlideCosts) return 0f; return s.UseStamina(10f) ? SlidePauseSeconds : -1f; }
     public const float CrouchSpeed = 1.3f, WalkSpeed = 4.4f, SprintSpeed = 7.2f;
 

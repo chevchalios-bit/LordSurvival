@@ -409,7 +409,7 @@
   },
   {
    "schluessel": "rutschen_kosten",
-   "name": "Rutschen kostet Ausdauer (10) und hat 1,2 s Pause",
+   "name": "Parkour-Kosten: Rutschen 10 Ausdauer und 1,2 s Pause, Landerolle 5 Ausdauer und 30 % Restschaden",
    "kategorie": "Spieler",
    "typ": "schalter",
    "standard": true,
