@@ -242,8 +242,9 @@ public static class TreeModels
         m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(NadelPfad + k + "_albedo.webp"));
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(NadelPfad + k + "_normal.webp"));
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(NadelPfad + k + "_smra.webp"));
-        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", 0.1f);
-            if (!LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
+        bool jung = k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
+            if (!LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
         else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;
         return m;

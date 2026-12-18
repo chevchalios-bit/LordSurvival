@@ -157,3 +157,4 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Tafel `stufe5c_fichte/jungfichten_r10_tafel.jpg` (links Quelle Blender, rechts Spielvorschau 10 Uhr).
 - Selbstnote (streng): Einzelbaum 7 (Form glaubwürdig, Krone im Spiel lichter und dunkler als in der Quelle, Laubton prüfen). Wirkung im Wald erst mit PC-Bild bewertbar.
 - **Spielnachweis/Liste P:** beim Leistungsprüfer angemeldet (nächster gebündelter Lauf): LS_BILD =wald, =wald_nah mit/ohne LS_AUS=jungfichten, Wald 120 s GPU/p99/VRAM/Regel R. Offen.
+- **R10b Material:** Jungfichten-Laub ohne Nachtönung (laub_ton 1), alpha_schwelle 0,3 statt 0,4, mip_deckung 0,2, keine Kantenausblendung (Fab-Atlas ist feiner und schon grün) → Krone deutlich dichter (`stufe5c_fichte/jungfichten_r10b_nah.png`). Selbstnote Einzelbaum 7,5. BaumScanTest 45/45.
