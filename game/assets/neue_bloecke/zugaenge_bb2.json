@@ -161885,6 +161885,696 @@
    "clips": [],
    "zustand_info": "offen 90 Grad (statisch, schwenkt wie alt aus der Zelle)",
    "ruhelage": "offen"
+  },
+  "ls_block_glasfassade_showroom_gerade_3x4": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_gerade_3x4.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "alt_masse_m": [
+    3.08,
+    4.0,
+    0.2
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_glasfassade_showroom_gerade_3x4_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_gerade_3x4_beschaedigt.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.201
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_glasfassade_showroom_gerade_3x4_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_gerade_3x4_verwittert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_glasfassade_showroom_gerade_3x4_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_gerade_3x4_zerbrochen.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "alt_masse_m": [
+    3.08,
+    4.0,
+    0.2
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_glasfassade_showroom_gerade_3x4_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_gerade_3x4_zerstoert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.201
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "alt_masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_hinten.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "alt_masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.201
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_hinten_verwittert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.207
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Scheiben zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_mitte.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "alt_masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.201
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_mitte_verwittert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.314
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "innen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Scheiben zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_vorn.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "alt_masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "aussen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.201
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "aussen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_vorn_verwittert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.2
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "aussen",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.504
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glasfassade_alt/ls_block_glasfassade_showroom_tuer_3x4_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    4.0,
+    0.224
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "showroom",
+   "familie": "glasfassade_alt",
+   "bauart": "glasfassade_tuer_3x4",
+   "remaster_von_alt": true,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+ls_beton (Original aus alten GLB)",
+   "quellen": [
+    "alt_texturen_cc0 alu_profil_anthrazit_pulverlack, ls_beton; Glasspuren selbst gezeichnet (p37)"
+   ],
+   "oeffnung_licht": [
+    0.788,
+    2.346
+   ],
+   "aufschlag": "aussen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Scheiben zerbrochen, Fluegel abgesackt und verkantet"
   }
  }
 }
