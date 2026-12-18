@@ -38,7 +38,7 @@ def mats(zust):
                   dunkel=1.0 if st == 0 else 0.88, rost_von="rust_coarse_01" if st else None, rost=0.2 * st, rost_fein=3, rost_ton=0.7, rost_flecken=0.06 * st, saat=71)
     blech = blech_textur(zust)
     holz = PH.mat("weathered_planks", P.KACHEL, name="ls_swt_holz" + sfx, n=1024, metal=0.0,
-                  tint=(104, 82, 66) if st == 0 else (126, 118, 108), grau=0.0 if st == 0 else 0.35, flach=0.15)
+                  tint=(98, 88, 76) if st == 0 else (126, 118, 108), grau=0.0 if st == 0 else 0.35, flach=0.15)
     gummi = PH.farbe("ls_swt_gummi", (26, 26, 26), rough=0.85)
     P63._C["holz_akt"] = holz
     return dict(zink=zink, blech=blech, holz=holz, riegel=holz, eisen=zink, gummi=gummi, st=st, kante=kantenmat())
@@ -112,10 +112,14 @@ def blech_textur(zust):
     lf = np.asarray(Image.fromarray(A.astype(np.uint8)).filter(ImageFilter.GaussianBlur(60)), np.float32)
     grund = np.clip(A / np.maximum(lf, 1) * lf.mean((0, 1)), 0, 255)                       # Scan-Fleckenfelder herausnehmen, Feinstruktur bleibt
     gl = grund.mean(2, keepdims=True); grund = gl * np.array((0.9, 0.94, 0.99), np.float32) * (1.0 - 0.06 * st)   # blaugraues Blech
+    # BB1 1812d (Note 6: "flach und fleckig"): Feinsprenkel halbieren, dafuer grosse weiche Helligkeitswolken (Walzhaut/Verwitterung) +-9 %
+    gb = np.asarray(Image.fromarray(np.clip(grund, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), np.float32); gm = gb.mean((0, 1)); grund = gm + (gb - gm) * 0.55 + (grund - gb) * 0.35   # Sprenkel und Flecken des Scans im Kontrast gedaempft
     X = FX0 + (np.arange(W) + 0.5) / W * bw; Y = FY1 - (np.arange(H) + 0.5) / H * bh; X, Y = np.meshgrid(X, Y)
     def rausch(cx, cy, k=1.0):
         return np.asarray(Image.fromarray((rng.random((cy, cx)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
     n1 = rausch(int(bw * 6), int(bh * 6)) * 0.6 + rausch(int(bw * 25), int(bh * 25)) * 0.4
+    wolke = rausch(int(bw * 2) + 2, int(bh * 2) + 2) * 0.65 + rausch(int(bw * 5) + 2, int(bh * 5) + 2) * 0.35
+    grund = grund * (0.91 + 0.18 * wolke)[..., None] * (1.03 - 0.06 * np.clip((Y - FY0) / bh, 0, 1))[..., None]
     d_rand = np.minimum.reduce([X - FX0, FX1 - X, FY1 - Y, np.abs(X) + 0.01])
     m = np.clip(1 - d_rand / (0.025 + 0.035 * stf), 0, 1) ** 1.3 * 0.9
     m = np.maximum(m, np.clip(1 - (Y - FY0) / (0.05 + 0.12 * stf), 0, 1) ** 1.5)             # unterer Rand: Wasser steht auf dem Mittelriegel
@@ -153,7 +157,7 @@ def blech_textur(zust):
 def blechfeld(M, m, x0, x1, y0, y1, z, dellen, rng, riss=None):
     """Blechfuellung als Gitter (vorn + hinten 1,5 mm versetzt), Dellen als Mulden (x, y, rx, ry, tiefe[, kante]) mit Knickfalte,
     UV in Welt (Kachel 1,2 m). kante=True: Aufleger mit Schrammen/Rostrand folgt der Mulde. riss = (x, y, r): Ecke aufgebogen."""
-    sp = 0.045 if (dellen or riss is not None) else 1.0; nx, ny = max(2, int((x1 - x0) / sp)), max(2, int((y1 - y0) / sp))
+    sp = 0.045 if (dellen or riss is not None) else 0.15; nx, ny = max(2, int((x1 - x0) / sp)), max(2, int((y1 - y0) / sp))
     def Zf(X, Y):
         Z = np.zeros_like(X)
         for dl in dellen:
@@ -161,6 +165,7 @@ def blechfeld(M, m, x0, x1, y0, y1, z, dellen, rng, riss=None):
             Z -= t * np.exp(-q) * (1 + 0.15 * np.sin(X * 37 + Y * 23))
             Z -= 0.35 * t * np.exp(-((Y - cy - 0.2 * (X - cx)) / (0.08 * ry)) ** 2) * np.exp(-((X - cx) / (1.3 * rx)) ** 2)   # Knickfalte quer
         rand = np.minimum.reduce([X - x0, x1 - X, Y - y0, y1 - Y])
+        Z += 0.004 * np.sin(np.pi * np.clip((X - x0) / (x1 - x0), 0, 1)) * np.sin(np.pi * np.clip((Y - y0) / (y1 - y0), 0, 1)) * (0.8 + 0.2 * np.sin(X * 5.1 + Y * 3.3))   # Blech leicht gewoelbt (Lichtverlauf)
         return Z * np.clip(rand / 0.06, 0, 1) * np.clip(np.abs(X) / 0.07, 0.1, 1)   # Mittelstrebe (x=0) stuetzt das Blech
     def biege(Pv, X, Y):
         if riss is not None:                                             # aufgerissene Ecke: Punkte im Riss nach vorn gebogen
