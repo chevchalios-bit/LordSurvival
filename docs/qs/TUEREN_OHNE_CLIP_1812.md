@@ -1,0 +1,14 @@
+# Türen ohne passenden Clip/Flügelknoten (Test „Flügeltore/Gaskäfig/Türen“, 18.12.2026)
+
+Test: `NeueBloeckeTest.cs` Zeile 251 („Clip open/close hat einen Kanal für JEDEN Flügel `blatt`, `blatt2` …“). Er nimmt jede ID mit `tor|gaskaefig|zaun|tuer|luke|schachtdeckel`, die einen AnimationPlayer mit Clip `open` hat, und verlangt Knoten `^blatt[0-9]*$`, Clip `close` und Kanäle je Flügel. Geprüft von Hand an den GLB-Knoten und Index-Einträgen (ohne Godot, ungetestet).
+
+**Ergebnis: Keine der drei Familien ist ein statischer Altblock.** Alle haben einen gewollten `open`-Clip, deshalb keine Testausnahme (sie würde echte Türen verstecken). Die Befunde sind Namens- und Clip-Lücken im Bau; an die Eigner:
+
+| ID (Zustände/Lagen) | Eigner | Einstufung | Befund | Nötig |
+|---|---|---|---|---|
+| `ls_block_haustuer_holz_1x2_mitte` / `_vorn` / `_hinten` (Wurzel `ls_block_haustuer_holz_1x2.glb` fehlt, Index-Eintrag ohne Modell) | Welle 4 „Animierte Türen“ (`_neue_bloecke\welle4_animierte_tueren`, Lagen per `p27_lagen.py`), Block-Bauer 1 | Tür mit gewolltem Clip | Clips `open` + `close` vorhanden (Kanal auf `Fluegel`), aber kein Knoten `blatt*`: Welle-4-Namensschema `Fluegel`/`Rahmen` (siehe `INTEGRATION_FUER_CLAUDE.md`) statt BB2-Spielvertrag `blatt`. GLB je 22 MB, untracked und lokal (Fab-Texturen, nicht einchecken) | Knoten `Fluegel` nach `blatt` umbenennen (Clip-Kanal mit) **oder** Test akzeptiert zusätzlich `Fluegel[0-9]*` (Entscheidung Ober-QS/Spiel-Programmierung) |
+| `ls_block_kuehlraum_tuer_2x2` (+ `_offen` statisch, kein Befund) | Block-Bauer P2-P7 (Commit `1628781d6`/`95778e071`, 15.12., Wurzelordner, Familie Kühlraum SM-13) | Tür mit gewolltem Clip | Knoten `blatt` vorhanden, Clip `open` vorhanden, Clip `close` **fehlt** (Test: „Clip close fehlt“) | Clip `close` (zeitgespiegeltes `open`) ergänzen |
+| `ls_block_kuehlraum_tuer_2x2_mitte/_vorn/_hinten(+_offen)` | Welle 47 (`welle47_tueren_lagen`) | nicht im Projekt | Index-Einträge ohne GLB (`INDEX_OHNE_MODELL_1812.md`), vom Test nicht erfasst | Modelle kopieren; dann gleiche Prüfung wie oben (bei Bau mit `blatt` + `open`/`close`) |
+| `ls_block_kuehlschrank_glastuer_1x1` (heil, `_verwittert`, `_beschaedigt`; `_zerstoert` statisch ohne Clip, kein Befund) | Block-Bauer 3 (`bb3/kuehlung/`, p32-p35) | Container mit Tür, Clip gewollt (`extras.animiert`: Clips open/close, Knoten `tuer_1`) | Clips `open` + `close` vorhanden, Türknoten heißt `tuer_1`, nicht `blatt` | `tuer_1` nach `blatt` umbenennen (Clip, `extras.animiert.knoten` und Index mit) **oder** Test akzeptiert `tuer_[0-9]+` für Container-Türen |
+
+Hinweis: Der Test fasst `tuer` auch als Teil von `glastuer`, `haustuer` usw. auf; eine neue Ausnahmeliste `statisch` im Index ist nicht nötig, weil kein Befund auf einen Block ohne Animation zurückgeht (Blöcke ohne `open`-Clip überspringt der Test bereits).
