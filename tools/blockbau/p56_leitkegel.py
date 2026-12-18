@@ -18,7 +18,7 @@ VARIANTEN = [
     ("ls_block_leitkegel_geflickt_1x1", 0.70, 0.38, 2, "geflickt"),
     ("ls_block_leitkegel_stapel_1x1", 0.75, 0.40, 2, "stapel"),
     ("ls_block_leitbake_1x2", 1.00, 0.40, 0, "bake"),
-    ("ls_block_leitbake_leuchte_1x2", 1.00, 0.40, 0, "bake_leuchte"),   # Pruefstelle v4: Warnleuchte als Variante
+    ("ls_block_leitbake_blinker_1x2", 1.00, 0.40, 0, "bake_leuchte"),   # Pruefstelle v4: Warnleuchte als Variante (ID ohne "leuchte": batteriebetrieben, kein Netzstrom-Licht)
 ]
 
 
