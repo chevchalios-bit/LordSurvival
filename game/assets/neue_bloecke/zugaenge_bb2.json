@@ -157924,6 +157924,192 @@
    "dauer_s": 2.0,
    "oeffnet": "rollen",
    "schwenkraum_m": 0.0
+  },
+  "ls_block_tor_handkurbel_gross_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/handkurbel_alt/ls_block_tor_handkurbel_gross_1x1.glb",
+   "masse_m": [
+    0.592,
+    0.588,
+    0.34
+   ],
+   "unterkante_y": 0.85,
+   "art": "tor_handkurbel",
+   "wellen_achse": "+Z",
+   "mittelpunkt_hoehe_m": 1.1,
+   "griff_radius_m": 0.25,
+   "drehrichtung_auf": "uhrzeigersinn",
+   "zustand": "intakt",
+   "clip": "crank_turn",
+   "clip_dauer_s": 1.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "crank_turn"
+   ],
+   "anbauteil": true,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:polyhaven metal_plate_02 + rusty_metal_02 (Original: eigene Schmutztextur)",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02"
+   ],
+   "schwenkraum_m": 0.307
+  },
+  "ls_block_tor_handkurbel_gross_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/handkurbel_alt/ls_block_tor_handkurbel_gross_1x1_verwittert.glb",
+   "masse_m": [
+    0.592,
+    0.588,
+    0.34
+   ],
+   "unterkante_y": 0.85,
+   "art": "tor_handkurbel",
+   "wellen_achse": "+Z",
+   "mittelpunkt_hoehe_m": 1.1,
+   "griff_radius_m": 0.25,
+   "drehrichtung_auf": "uhrzeigersinn",
+   "zustand": "verwittert",
+   "clip": "crank_turn",
+   "clip_dauer_s": 1.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "crank_turn"
+   ],
+   "anbauteil": true,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:polyhaven metal_plate_02 + rusty_metal_02 (Original: eigene Schmutztextur)",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02"
+   ],
+   "schwenkraum_m": 0.307
+  },
+  "ls_block_tor_handkurbel_gross_verbogen_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/handkurbel_alt/ls_block_tor_handkurbel_gross_verbogen_1x1.glb",
+   "masse_m": [
+    0.613,
+    0.588,
+    0.34
+   ],
+   "unterkante_y": 0.85,
+   "art": "tor_handkurbel",
+   "wellen_achse": "+Z",
+   "mittelpunkt_hoehe_m": 1.1,
+   "griff_radius_m": 0.25,
+   "drehrichtung_auf": "uhrzeigersinn",
+   "zustand": "verbogen",
+   "clip": "crank_turn",
+   "clip_dauer_s": 1.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "crank_turn"
+   ],
+   "anbauteil": true,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:polyhaven metal_plate_02 + rusty_metal_02 (Original: eigene Schmutztextur)",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02"
+   ],
+   "schwenkraum_m": 0.308
+  },
+  "ls_block_tor_handkurbel_klein_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/handkurbel_alt/ls_block_tor_handkurbel_klein_1x1.glb",
+   "masse_m": [
+    0.522,
+    0.4,
+    0.315
+   ],
+   "unterkante_y": 0.9,
+   "art": "tor_handkurbel",
+   "wellen_achse": "+Z",
+   "mittelpunkt_hoehe_m": 1.1,
+   "griff_radius_m": 0.25,
+   "drehrichtung_auf": "uhrzeigersinn",
+   "zustand": "intakt",
+   "clip": "crank_turn",
+   "clip_dauer_s": 1.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "crank_turn"
+   ],
+   "anbauteil": true,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:polyhaven metal_plate_02 + rusty_metal_02 (Original: eigene Schmutztextur)",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02"
+   ],
+   "schwenkraum_m": 0.307
+  },
+  "ls_block_tor_handkurbel_klein_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/handkurbel_alt/ls_block_tor_handkurbel_klein_1x1_verwittert.glb",
+   "masse_m": [
+    0.522,
+    0.4,
+    0.315
+   ],
+   "unterkante_y": 0.9,
+   "art": "tor_handkurbel",
+   "wellen_achse": "+Z",
+   "mittelpunkt_hoehe_m": 1.1,
+   "griff_radius_m": 0.25,
+   "drehrichtung_auf": "uhrzeigersinn",
+   "zustand": "verwittert",
+   "clip": "crank_turn",
+   "clip_dauer_s": 1.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "crank_turn"
+   ],
+   "anbauteil": true,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:polyhaven metal_plate_02 + rusty_metal_02 (Original: eigene Schmutztextur)",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02"
+   ],
+   "schwenkraum_m": 0.307
+  },
+  "ls_block_tor_handkurbel_klein_verbogen_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/handkurbel_alt/ls_block_tor_handkurbel_klein_verbogen_1x1.glb",
+   "masse_m": [
+    0.543,
+    0.4,
+    0.315
+   ],
+   "unterkante_y": 0.9,
+   "art": "tor_handkurbel",
+   "wellen_achse": "+Z",
+   "mittelpunkt_hoehe_m": 1.1,
+   "griff_radius_m": 0.25,
+   "drehrichtung_auf": "uhrzeigersinn",
+   "zustand": "verbogen",
+   "clip": "crank_turn",
+   "clip_dauer_s": 1.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "crank_turn"
+   ],
+   "anbauteil": true,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:polyhaven metal_plate_02 + rusty_metal_02 (Original: eigene Schmutztextur)",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02"
+   ],
+   "schwenkraum_m": 0.308
   }
  }
 }
