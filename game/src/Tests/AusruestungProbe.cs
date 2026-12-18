@@ -22,7 +22,7 @@ public partial class Main
 
     private void ApLine(string s)
     {
-        GD.Print("AUSRUESTUNGSPROBE " + s);
+        GD.Print("AUSRUESTUNGSPROBE " + LordSurvival.Tests.AusruestungTest.Ascii(s));   // stdout ist unter Windows nicht UTF-8: nur ASCII ausgeben, sonst gehen Umlaute verloren (PC 18.12.)
         _ap.AppendLine(s);
         if (s.Contains("FEHLER", StringComparison.Ordinal)) _apFails++;
     }
