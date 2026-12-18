@@ -57,6 +57,7 @@ def mats(zust):
              scheibe=PH.farbe("ls_wbz_dichtscheibe", (30, 30, 29), rough=0.8, metal=0.0),
              nagel=PH.farbe("ls_wbz_nagel", (64, 52, 43), rough=0.7, metal=0.5),
              rostlauf=PH.farbe("ls_wbz_rostlaeufer", (84, 48, 30), rough=0.85, metal=0.1),
+             rostflach=PH.farbe("ls_wbz_rostflach", (62, 44, 32), rough=0.9, metal=0.05),
              moos=PH.farbe("ls_wbz_moos", (62, 74, 36), rough=0.95, metal=0.0),
              loch=PH.farbe("ls_wbz_loch", (14, 12, 11), rough=0.9, metal=0.0))
     m["moos"].double = True
@@ -70,9 +71,9 @@ def pfosten(M, m, x, z, y1=HP, kappe=True):
     if kappe: M.box(m["pf"], x - h - 0.003, x + h + 0.003, y1 - 0.006, y1, z - h - 0.003, z + h + 0.003, ch=0.002, col=False)
 
 
-def laeufer(M, m, x, y, z, L, rng, breit=1.0):
+def laeufer(M, m, x, y, z, L, rng, breit=1.0, mat="rostlauf"):
     bw = rng.uniform(0.003, 0.006) * breit; dx = rng.uniform(-0.004, 0.004)
-    M.tri(m["rostlauf"], (x - bw, y, z), (x + bw, y, z), (x + dx, y - L, z), uvs=((0.45, 0.0), (0.55, 0.0), (0.5, L / 0.4)), hint=np.array([0, 0, 1.0]))
+    M.tri(m[mat], (x - bw, y, z), (x + bw, y, z), (x + dx, y - L, z), uvs=((0.45, 0.0), (0.55, 0.0), (0.5, L / 0.4)), hint=np.array([0, 0, 1.0]))
 
 
 def blech2(M, m, x0, x1, y0, y1, z, rng, delle, rau, schmutz, zack="", ny=None):
@@ -252,7 +253,7 @@ def flicken(M, m, rng, zb):
                         if rng.random() < (0.55, 0.75)[min(st, 1)]:
                             laeufer(M, m, xn, yc - 0.006, zb + LT + 0.0003, rng.uniform(0.015, 0.035), rng)
                     if rng.random() < (0.6, 0.85)[min(st, 1)]:                  # Rost vom Nagel laeuft unter dem Brett aufs Blech
-                        laeufer(M, m, xn + rng.uniform(-0.01, 0.01), y + math.tan(a) * (xn - p) - 0.002, zb - 0.0012, rng.uniform(0.05, 0.16), rng, breit=1.8)
+                        laeufer(M, m, xn + rng.uniform(-0.01, 0.01), y + math.tan(a) * (xn - p) + 0.004, zb - 0.0012, rng.uniform(0.03, 0.07), rng, breit=1.3, mat="rostflach")
 
 
 def strebe(M, m, x, zf, sz, rng, zust):

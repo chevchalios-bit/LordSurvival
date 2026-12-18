@@ -150219,6 +150219,386 @@
     "Poly Haven CC0 rusty_corrugated_iron, rusty_metal_02, weathered_planks; CC0 alu_profil_anthrazit_pulverlack, ls_beton (aus alten GLBs)"
    ],
    "zustand_info": "eingedrueckt und schief zur Zellmitte, oberes Blechstueck abgerissen und liegt im Feld"
+  },
+  "ls_block_stacheldrahtzaun_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.009,
+    0.132
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.009,
+    0.132
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.013,
+    0.222
+   ],
+   "unterkante_y": -0.008,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.009,
+    0.158
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.01,
+    1.015,
+    0.503
+   ],
+   "unterkante_y": -0.013,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Kragen gebrochen, Draehte gerissen und am Boden aufgerollt, Strebe liegt im Feld"
+  },
+  "ls_block_stacheldrahtzaun_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.009,
+    0.132
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.014,
+    0.251
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.01,
+    1.009,
+    0.174
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.01,
+    1.016,
+    0.536
+   ],
+   "unterkante_y": -0.015,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Kragen gebrochen, Draehte gerissen und am Boden aufgerollt, Strebe liegt im Feld"
+  },
+  "ls_block_stacheldrahtzaun_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.009,
+    0.132
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.01,
+    1.013,
+    0.191
+   ],
+   "unterkante_y": -0.008,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.009,
+    1.009,
+    0.174
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ]
+  },
+  "ls_block_stacheldrahtzaun_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stacheldrahtzaun_alt/ls_block_stacheldrahtzaun_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.01,
+    1.016,
+    0.429
+   ],
+   "unterkante_y": -0.015,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.02,
+    1.12,
+    0.15
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (mat_pfosten_* unbelegt, Ton auf Messwert 86/70/60 Pfosten bzw. rotbraune Strebe), cc0:ls_beton (= ls_beton_grau, aufgehellt auf 132/119/96)",
+   "schaden_beim_beruehren": true,
+   "quellen": [
+    "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
+   ],
+   "zustand_info": "Pfosten schief zur Zellmitte, Kragen gebrochen, Draehte gerissen und am Boden aufgerollt, Strebe liegt im Feld"
   }
  }
 }
