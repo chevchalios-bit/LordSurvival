@@ -216,17 +216,40 @@ public static class TreeModels
     /// <summary>Spielnachweis: im Spiel gesetzte Boden-Scans seit Start.</summary>
     public static int BodenScansGesetzt;
 
-    private static Material BodenScanMat(string name) => new OrmMaterial3D
+    /// <summary>Tonangleich je Scan (Cloud-Bild R3: Moosfelsen fast schwarz, Fichtenast-Haufen zu orange).</summary>
+    private static readonly Dictionary<string, Color> BodenScanTon = new()
     {
-        AlbedoTexture = GD.Load<Texture2D>(BodenPfad + name + "_albedo.webp"),
-        NormalEnabled = true, NormalTexture = GD.Load<Texture2D>(BodenPfad + name + "_normal.webp"),
-        OrmTexture = GD.Load<Texture2D>(BodenPfad + name + "_orm.webp"), Metallic = 0f, Roughness = 1f,
+        ["fels_moos_01"] = new Color(1.35f, 1.55f, 1.3f), ["fels_moos_02"] = new Color(1.35f, 1.55f, 1.3f),
+        ["aeste_fichte_01"] = new Color(0.78f, 0.92f, 1.15f),
     };
+
+    private static readonly Dictionary<string, Material> _bodenMat = new();
+    /// <summary>Scan-Material mit Bodenanschluss (shaders/boden_scan.gdshader): Fuß geht in den Geländeboden über,
+    /// Oberseiten tragen Streu (Nadelwald Lage 2 Waldboden, Laubwald Lage 1 Buchenlaub, Ton wie Art.GroundTone).</summary>
+    private static Material BodenScanMat(string name, bool nadel = true)
+    {
+        string key = name + (nadel ? "|n" : "|l");
+        if (_bodenMat.TryGetValue(key, out var vorh)) return vorh;
+        var sm = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/boden_scan.gdshader") };
+        sm.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(BodenPfad + name + "_albedo.webp"));
+        sm.SetShaderParameter("normal_tex", GD.Load<Texture2D>(BodenPfad + name + "_normal.webp"));
+        sm.SetShaderParameter("orm_tex", GD.Load<Texture2D>(BodenPfad + name + "_orm.webp"));
+        var t = BodenScanTon.TryGetValue(name, out var ton) ? ton : Colors.White;
+        sm.SetShaderParameter("ton", new Vector3(t.R, t.G, t.B));
+        int lage = nadel ? 2 : 1;
+        var boden = GD.Load<TextureLayered>("res://assets/materials/ground/boden_albedo.webp");
+        if (boden != null) sm.SetShaderParameter("boden_alb", boden);
+        else sm.SetShaderParameter("streu", 0f);
+        sm.SetShaderParameter("boden_lage", lage);
+        sm.SetShaderParameter("boden_ton", Art.GroundTone[lage]);
+        return _bodenMat[key] = sm;
+    }
 
     /// <summary>Je Baum mit 16 % ein Scan-Stück 2–9 m vom Stamm (Stämme liegen, Stümpfe stehen), leicht gekippt und 4 cm eingesunken;
     /// mit Schatten bis 0,45 × nahM (große Stücke schweben sonst).</summary>
-    private static void BodenScansStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, string[] namen)
+    private static List<Vector3> BodenScansStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, string[] namen, bool nadel)
     {
+        var orte = new List<Vector3>();
         var r = new Rng((ulong)(Math.Abs(center.X * 11f + center.Z * 23f)) + 777);
         var listen = new List<Transform3D>[namen.Length];
         for (int i = 0; i < listen.Length; i++) listen[i] = new();
@@ -236,7 +259,7 @@ public static class TreeModels
                 if (!r.Chance(0.16)) continue;
                 float a = r.Range(0, MathF.Tau), d = r.Range(2f, 9f), sk = r.Range(0.85f, 1.2f);
                 var b = new Basis(Vector3.Up, r.Range(0, MathF.Tau)) * new Basis(Vector3.Right, r.Range(-0.05f, 0.05f));
-                listen[(int)r.Range(0f, namen.Length - 0.001f)].Add(new Transform3D(b.Scaled(new Vector3(sk, sk, sk)), t.Origin + new Vector3(MathF.Cos(a) * d, -0.04f, MathF.Sin(a) * d)));
+                listen[(int)r.Range(0f, namen.Length - 0.001f)].Add(new Transform3D(b.Scaled(new Vector3(sk, sk, sk)), t.Origin + new Vector3(MathF.Cos(a) * d, -0.09f, MathF.Sin(a) * d)));
             }
         for (int i = 0; i < namen.Length; i++)
         {
@@ -245,9 +268,11 @@ public static class TreeModels
             if (listen[i].Count == 0) continue;
             var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = m, InstanceCount = listen[i].Count };
             for (int k = 0; k < listen[i].Count; k++) mm.SetInstanceTransform(k, listen[i][k]);
-            holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM * 0.45f, Name = "BodenScan_" + i });
+            holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = BodenScanMat(namen[i], nadel), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM * 0.45f, Name = "BodenScan_" + i });
             BodenScansGesetzt += listen[i].Count;
+            foreach (var tr in listen[i]) orte.Add(tr.Origin);
         }
+        return orte;
     }
 
     /// <summary>Netz eines Waldboden-Scans mit Material, null wenn es fehlt.</summary>
@@ -274,7 +299,7 @@ public static class TreeModels
     /// <summary>Je Baum 0–4 Farne (0,8–3,2 m vom Stamm, Maß 1,3–2,3) und mit 35 % ein Totast; feste Saat je Abschnitt.</summary>
     private static void WaldbodenStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, bool nadel)
     {
-        if (BodenScansAktiv) BodenScansStreuen(holder, groups, center, nahM, nadel ? BodenScanNadel : BodenScanLaub);
+        var scanOrte = BodenScansAktiv ? BodenScansStreuen(holder, groups, center, nahM, nadel ? BodenScanNadel : BodenScanLaub, nadel) : new List<Vector3>();
         var r = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 4242);
         var farn = new List<Transform3D>[FarnNamen.Length]; var ast = new List<Transform3D>[TotastNamen.Length];
         for (int i = 0; i < farn.Length; i++) farn[i] = new();
@@ -296,6 +321,21 @@ public static class TreeModels
                     ast[(int)r.Range(0f, TotastNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), o));
                 }
             }
+        // Lord 18.12. „aufgesetzt“: jedes Scan-Stück wächst ein (2–4 Farne + Totast dicht am Fuß)
+        foreach (var o0 in scanOrte)
+        {
+            int anz = 2 + (int)r.Range(0f, 2.99f);
+            for (int q = 0; q < anz; q++)
+            {
+                float a = r.Range(0, MathF.Tau), d = r.Range(0.5f, 1.6f), sk = r.Range(1.0f, 1.8f);
+                farn[(int)r.Range(0f, FarnNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), o0 + new Vector3(MathF.Cos(a) * d, 0.01f, MathF.Sin(a) * d)));
+            }
+            if (r.Chance(0.6))
+            {
+                float a = r.Range(0, MathF.Tau), d = r.Range(0.3f, 1.2f);
+                ast[(int)r.Range(0f, TotastNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)), o0 + new Vector3(MathF.Cos(a) * d, 0.06f, MathF.Sin(a) * d)));
+            }
+        }
         void Setzen(string[] namen, List<Transform3D>[] listen, float weite, string art)
         {
             for (int i = 0; i < namen.Length; i++)

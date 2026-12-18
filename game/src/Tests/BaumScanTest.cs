@@ -260,7 +260,8 @@ public static class BaumScanTest
             var m = TreeModels.BodenScan(n);
             if (m == null) { fehler.Add(n + " fehlt"); continue; }
             int tri = ((int[])m.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Index]).Length / 3;
-            if (tri > 9500 || m.SurfaceGetMaterial(0) is not OrmMaterial3D) fehler.Add($"{n}: {tri} Dreiecke/Material");
+            bool bodenSh = m.SurfaceGetMaterial(0) is ShaderMaterial sm && sm.Shader?.ResourcePath == "res://shaders/boden_scan.gdshader";
+            if (tri > 9500 || !bodenSh) fehler.Add($"{n}: {tri} Dreiecke/Material");
         }
         int Zahl(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => x.Name.ToString().StartsWith("BodenScan"))
             .Sum(x => x.CastShadow == GeometryInstance3D.ShadowCastingSetting.On && x.VisibilityRangeEnd > 0 ? x.Multimesh.InstanceCount : -1000);
@@ -271,10 +272,15 @@ public static class BaumScanTest
         Node3D a;
         try { a = TreeModels.BirkenHalter(Liste(60), 0, new Vector3(32, 0, 32), 140f); }
         finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("bodenscans", false); }
+        // Bodenanschluss (Lord 18.12. „wie aus einem Guss“): Fichtenwald nimmt Bodenlage 2 (Waldboden), Birkenwald Lage 1 (Laub)
+        int Lage(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => x.Name.ToString().StartsWith("BodenScan"))
+            .Select(x => x.MaterialOverride is ShaderMaterial s ? (int)s.GetShaderParameter("boden_lage") : -1).DefaultIfEmpty(-1).Min();
+        int ln = Lage(n0), lb = Lage(b0);
+        if (ln != 2 || lb != 1) fehler.Add($"Bodenlage Fichte {ln}, Birke {lb}");
         int zn = Zahl(n0), zb = Zahl(b0), zf = Zahl(f1), za = Zahl(a);
         n0.Free(); b0.Free(); f1.Free(); a.Free();
         if (zn <= 0 || zb <= 0 || zf != 0 || za != 0) fehler.Add($"Fichte {zn}, Birke {zb}, fern {zf}, LS_AUS {za}");
-        info.Add($"{TreeModels.BodenScanNamen.Count()} Scans, je 60 Bäume: Fichtenwald {zn}, Birkenwald {zb}, fern {zf}, LS_AUS {za}");
+        info.Add($"{TreeModels.BodenScanNamen.Count()} Scans mit Bodenanschluss (Lage Fichte {ln}/Birke {lb}), je 60 Bäume: Fichtenwald {zn}, Birkenwald {zb}, fern {zf}, LS_AUS {za}");
         return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
     }
 
