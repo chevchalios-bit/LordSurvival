@@ -24,6 +24,7 @@ public partial class RiderBody : Node3D
     public float FussFehlerL, FussFehlerR, SchulterFehler;
     /// <summary>Größte Fehler seit dem letzten Zurücksetzen (Probe: ganze Pedalumdrehung, Kurven).</summary>
     public float FussMax, SchulterMax; public int MaxBilder;
+    public static string ProbePhase = ""; public string SchulterMaxPhase = "";   // Diagnose: in welcher Probe-Phase liegt die Schulterspitze
     /// <summary>Diagnose: Bildzeit (s) und Bildnummer der größten Schulterabweichung, Zahl der Bilder über 3 cm.</summary>
     public float SchulterMaxDt; public int SchulterMaxBild, SchulterUeber;
 
@@ -46,7 +47,7 @@ public partial class RiderBody : Node3D
         if (_sk == null) return;
         int B(string n) => _sk.FindBone(n);
         _pelvis = B("pelvis"); _sp1 = B("spine_01"); _sp2 = B("spine_02"); _sp3 = B("spine_03"); _neck = B("neck_01"); _head = B("head"); _auge = B("Augen"); _laL = B("lowerarm_l"); _laR = B("lowerarm_r");
-        _uaL = B("upperarm_l"); _uaR = B("upperarm_r");
+        _uaL = B("upperarm_l"); _uaR = B("upperarm_r"); _clL = B("clavicle_l"); _clR = B("clavicle_r");
         _thL = B("thigh_l"); _caL = B("calf_l"); _ftL = B("foot_l"); _baL = B("ball_l");
         _thR = B("thigh_r"); _caR = B("calf_r"); _ftR = B("foot_r"); _baR = B("ball_r");
         _ok = _pelvis >= 0 && _thL >= 0 && _thR >= 0 && _uaL >= 0;
@@ -94,6 +95,7 @@ public partial class RiderBody : Node3D
         Neige(quer, w0);
         Neigung = w0;
         // Oberkörper dreht mit dem Lenker wie die Fahrer-Arme (um die Hochachse des Fahrzeugs)
+        Mitdrehung = mitdrehung;
         if (mitdrehung != 0f)
         {
             var hoch = (skwGez.Basis.Inverse() * GetParent<Node3D>().GlobalTransform.Basis.Y).Normalized();
@@ -111,7 +113,7 @@ public partial class RiderBody : Node3D
         _invGez = invGez;
     }
 
-    private Transform3D _invGez;
+    private Transform3D _invGez; private int _clL = -1, _clR = -1; private float Mitdrehung;
     /// <summary>Schultermitte der Figur (Welt, gezeichnet): Ansatz der Fahrer-Arme.</summary>
     public Vector3 SchulterMitte => (SchulterWeltL + SchulterWeltR) * 0.5f;
 
@@ -121,6 +123,8 @@ public partial class RiderBody : Node3D
         if (!_ok || arme == null) return;
         var invGez = _invGez;
         {
+            // Schlüsselbein schiebt die Schulter dorthin, wo die Fahrer-Arme ansetzen (Arme strecken die Schulter bis 12 cm vor, wenn der Griff weit weg ist – PC 0431h: Lenkeinschlag linke Schulter 4 cm neben dem Körper)
+            Schluesselbein(_clL, _uaL, invGez * arme.SchulterL); Schluesselbein(_clR, _uaR, invGez * arme.SchulterR);
             Richte(_uaL, invGez * arme.EllbogenL); Richte(_uaR, invGez * arme.EllbogenR);
             // Oberarm der Figur auf die Länge des Fahrer-Arms (Ellbogen deckungsgleich)
             float oa = _sk.GetBoneRest(_laL).Origin.Length();
@@ -130,9 +134,10 @@ public partial class RiderBody : Node3D
                 _sk.SetBonePoseScale(_uaR, new Vector3(1f, Math.Clamp(G(_uaR).Origin.DistanceTo(invGez * arme.EllbogenR) / oa, 0.6f, 1.3f), 1f));
             }
             SchulterFehler = MathF.Max(G(_uaL).Origin.DistanceTo(invGez * arme.SchulterL), G(_uaR).Origin.DistanceTo(invGez * arme.SchulterR));
-            if (SchulterFehler > SchulterMax) { SchulterMaxDt = (float)GetProcessDeltaTime(); SchulterMaxBild = MaxBilder; }   // Diagnose PC 0431g: Spitze nur bei langen Bildern?
+            if (SchulterFehler > SchulterMax) { SchulterMaxDt = (float)GetProcessDeltaTime(); SchulterMaxBild = MaxBilder; SchulterMaxPhase = ProbePhase; }   // Diagnose PC 0431g: Spitze nur bei langen Bildern?
             SchulterMax = MathF.Max(SchulterMax, SchulterFehler);
             if (SchulterFehler > 0.03f) SchulterUeber++;
+            if (SchulterFehler > 0.012f && System.Environment.GetEnvironmentVariable("LS_SCHULTER_LOG") == "1") GD.Print($"SCHULTER bild={MaxBilder} f={SchulterFehler * 100f:0.00} L={G(_uaL).Origin.DistanceTo(invGez * arme.SchulterL) * 100f:0.00} R={G(_uaR).Origin.DistanceTo(invGez * arme.SchulterR) * 100f:0.00} dL={(invGez * arme.SchulterL) - G(_uaL).Origin} kL={G(_uaR).Origin - G(_uaL).Origin} aL={(invGez * arme.SchulterR) - (invGez * arme.SchulterL)} mit={Mitdrehung:0.000} phase={ProbePhase}");
         }
     }
 
@@ -190,6 +195,19 @@ public partial class RiderBody : Node3D
         float s = ax.Length(), c = ist.Dot(soll);
         if (s < 1e-6f) return;
         SetzeGlobal(b, new Basis(ax / s, MathF.Atan2(s, c)) * g.Basis);
+    }
+
+    /// <summary>Schlüsselbein cl so drehen (kürzester Bogen um sein Gelenk), dass das Schultergelenk ua auf ziel zu liegt; höchstens 25°.</summary>
+    private void Schluesselbein(int cl, int ua, Vector3 ziel)
+    {
+        if (cl < 0 || ua < 0) return;
+        var g = G(cl);
+        var ist = G(ua).Origin - g.Origin; var soll = ziel - g.Origin;
+        if (ist.LengthSquared() < 1e-8f || soll.LengthSquared() < 1e-8f) return;
+        ist = ist.Normalized(); soll = soll.Normalized();
+        var ax = ist.Cross(soll); float sn = ax.Length(), c = ist.Dot(soll);
+        if (sn < 1e-6f) return;
+        SetzeGlobal(cl, new Basis(ax / sn, MathF.Min(MathF.Atan2(sn, c), Mathf.DegToRad(25f))) * g.Basis);
     }
 
     /// <summary>Zwei-Knochen-IK Oberschenkel/Unterschenkel: Knie nach vorn und leicht nach außen, Fuß zeigt zum Ballen-Ziel. Rückgabe Restabstand.</summary>

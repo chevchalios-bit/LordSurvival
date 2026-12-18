@@ -57,7 +57,7 @@ public partial class Main
     private void FpLine(string s)
     {
         GD.Print("FAHRRADPROBE " + s);
-        _fpPhase = s.Length > 60 ? s[..60] : s;
+        _fpPhase = s.Length > 60 ? s[..60] : s; RiderBody.ProbePhase = _fpPhase;
         _fp.AppendLine(s);
         if (s.Contains("FEHLER", StringComparison.Ordinal)) _fpFails++;
     }
@@ -79,7 +79,7 @@ public partial class Main
     private async Task FpFrames(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
 
     /// <summary>Ohne Fenster (--headless) keine Bilder: nur Messwerte (schnell in der Cloud).</summary>
-    private static bool FpOhneBild => DisplayServer.GetName() == "headless";
+    private static bool FpOhneBild => DisplayServer.GetName() == "headless" || System.Environment.GetEnvironmentVariable("LS_FP_OHNEBILD") == "1";   // LS_FP_OHNEBILD=1: Leistungslauf ohne Bildaufnahmen/Außenkamera (Ober-QS 18.12.: Regel R in freier Fahrt belegen)
 
     private async Task FpShot(string name)
     {
@@ -255,14 +255,14 @@ public partial class Main
         inp.Lenken = 0f;
         // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts – Vierrad vom freien Platz aus (sonst hängt das Ergebnis am Baum hinter der Kurve)
         if (v.Vierrad) { float g = inp.Gas; await FpFreierPlatz(v); inp.Gas = g; await FpTicks(120 * 3); }
-        float look = v.Sim.Yaw - Mathf.DegToRad(60f); inp.BlickYaw = look;
+        float look = v.Sim.Yaw - Mathf.DegToRad(60f); inp.BlickYaw = look; _player.SetLook(look, _player.Pitch);   // wie im Spiel (BlickYaw = Rider.Yaw): Kamera dreht mit, sonst Kamera ≠ Blick und die Arme lösen sich vom Körper (Schulterspitze PC 0431h)
         await FpTicks(120 * 3);
         float err = MathF.Abs(Mathf.RadToDeg(Mathf.Wrap(look - v.Sim.Yaw, -Mathf.Pi, Mathf.Pi)));
         FpLine($"Blicklenkung: Abweichung nach 3 s {err:0} ° {(err < 10f ? "ok" : "FEHLER")}");
         if (_fpMesser != null && _fpMesser.Bilder > 0 && !float.IsNaN(_riderArms?.LetzteFaustL ?? float.NaN))
             FpLine($"Hände am Griff (gezeichnet, jedes Bild nach Kamera, {_fpMesser.Bilder} Bilder in Fahrt/Kurve): max {_fpMesser.Max * 100f:0.00} cm, Mittel {_fpMesser.Summe / _fpMesser.Bilder * 100f:0.00} cm {(_fpMesser.Max < 0.015f ? "ok" : "FEHLER")}");
         if (v.Def.Sattel != null && _riderBody != null && GodotObject.IsInstanceValid(_riderBody) && _riderBody.MaxBilder > 0)
-            FpLine($"Körper in Fahrt/Kurve ({_riderBody.MaxBilder} Bilder, Pedale ganz herum): Füße max {_riderBody.FussMax * 100f:0.0} cm, Schultern max {_riderBody.SchulterMax * 100f:0.0} cm (Bild {_riderBody.SchulterMaxBild}, Bildzeit {_riderBody.SchulterMaxDt * 1000f:0} ms, {_riderBody.SchulterUeber} Bilder über 3 cm) {(_riderBody.FussMax < 0.03f && _riderBody.SchulterMax < 0.03f ? "ok" : "FEHLER")}");
+            FpLine($"Körper in Fahrt/Kurve ({_riderBody.MaxBilder} Bilder, Pedale ganz herum): Füße max {_riderBody.FussMax * 100f:0.0} cm, Schultern max {_riderBody.SchulterMax * 100f:0.0} cm (Bild {_riderBody.SchulterMaxBild}, Bildzeit {_riderBody.SchulterMaxDt * 1000f:0} ms, {_riderBody.SchulterUeber} Bilder über 3 cm, nach „{_riderBody.SchulterMaxPhase}“) {(_riderBody.FussMax < 0.03f && _riderBody.SchulterMax < 0.03f ? "ok" : "FEHLER")}");
         inp.BlickYaw = float.NaN;
         // 7) Bremsen aus Reisetempo
         await FpTicks(120 * 2);
@@ -340,6 +340,8 @@ public partial class Main
         float gripLenk = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
         string lenkInfo = _riderArms?.Info ?? "";
         FpLine(float.IsNaN(gripLenk) ? "Arme bei Lenkeinschlag: nicht geladen" : $"Arme bei Lenkeinschlag {Mathf.RadToDeg(v.Sim.Steer):0}°{(v.HatLenkrad ? $" (Lenkrad {Mathf.RadToDeg(v.Sim.Steer * v.Def.LenkradFaktor):0}°, Hände bis {v.Def.HandMitdrehen:0}°)" : "")}: {gripLenk * 100f:0.0} cm ({lenkInfo}) {(gripLenk < 0.015f && _riderArms.LetzteFaustL < 0.015f && _riderArms.LetztesHandgelenk < (v.HatLenkrad ? 45f : 65f) ? "ok" : "FEHLER")}");
+        if (v.Def.Sattel != null && _riderBody != null && GodotObject.IsInstanceValid(_riderBody))
+            FpLine($"Schultern bei Lenkeinschlag: Körper {_riderBody.SchulterFehler * 100f:0.0} cm an den Armen {(_riderBody.SchulterFehler < 0.03f ? "ok" : "FEHLER")}");   // PC 0431h: Arme schoben die Schulter vor, Körper nicht (4 cm)
         await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"NACH07 v={v.Sim.Speed:0.0} z={v.Zustand:0}");
 
