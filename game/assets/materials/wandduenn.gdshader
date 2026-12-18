@@ -9,6 +9,8 @@ uniform sampler2D orm : filter_linear_mipmap_anisotropic, repeat_enable;
 #include "res://assets/materials/welt_makro.gdshaderinc"
 uniform bool holz = true;
 uniform int zustand = 0;
+// Stoßwahrscheinlichkeit je Ständer (0,5 m): Bretter im Mittel ~4 m lang statt Holzziegel
+const float STOSS = 0.12;
 varying vec3 lokal;            // Blockkoordinaten
 varying vec3 lokn;
 varying vec3 welt;
@@ -64,8 +66,8 @@ void fragment() {
 		float st = floor(u * 2.0 + 0.5);                 // naechster Staender
 		float teil = floor(u * 2.0);
 		float anfang = teil;
-		for (int i = 0; i < 4; i++) {
-			if (hash1(vec3(anfang, zeile, wand)) < 0.38) { break; }
+		for (int i = 0; i < 12; i++) {
+			if (hash1(vec3(anfang, zeile, wand)) < STOSS) { break; }
 			anfang -= 1.0;
 		}
 		float r1 = hash1(vec3(anfang + 11.0, zeile, wand)), r2 = hash1(vec3(anfang, zeile + 23.0, wand)), r3 = hash1(vec3(anfang + 5.0, zeile + 3.0, wand));
@@ -73,14 +75,14 @@ void fragment() {
 		float richtung = r2 < 0.5 ? -1.0 : 1.0;
 		uv.x = u * 0.8 * richtung + r1 + 0.04 * rausch(vec2(u * 1.3, zeile));
 		dx = vec2(dx.x * 0.8 * richtung, dx.y); dy = vec2(dy.x * 0.8 * richtung, dy.y);
-		ton *= 0.84 + 0.30 * r3;
+		ton *= 0.93 + 0.13 * r3;
 		{   // Weltmakro (2 bis 8 m): Helligkeit und Waerme wandern grossflaechig, die Bretter springen nicht je Zelle; aus der Ferne etwas staerker, damit der Farbsprung je Block verschwimmt
 			float mk = wmk_mak(u, h, wand + 5.0);
 			ton *= 1.0 + (mk - 0.5) * 0.34;
 			ton *= mix(vec3(1.0), vec3(1.06, 0.99, 0.92), smoothstep(0.45, 0.8, wmk_mak(u + 11.0, h, wand)) * 0.8);
 		}
 		if (zustand >= 1 && r2 > 0.80) { ton *= vec3(0.92, 0.98, 1.07) * 1.12; }        // einzelne vergraute Bretter
-		float stoss_da = hash1(vec3(st, zeile, wand)) < 0.38 ? 1.0 : 0.0;
+		float stoss_da = hash1(vec3(st, zeile, wand)) < STOSS ? 1.0 : 0.0;
 		float fuge = abs(u - st * 0.5);
 		dunkel = stoss_da * (1.0 - smoothstep(0.0015, 0.0015 + px, fuge)) * 0.8;
 		// Naegel auf jedem Staender, je Brett etwas versetzt, mit Rostfahne
