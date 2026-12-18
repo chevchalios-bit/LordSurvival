@@ -77,33 +77,48 @@ public static class Fracture
     internal sealed class KraterGitter
     {
         public readonly Vector3 O; public readonly float H, Rand; public readonly int X, Y, Z;
-        public readonly int[][] Zellen;
-        private static readonly int[] Leer = Array.Empty<int>();
+        // Zellen als eine Liste mit Startindex je Zelle (vorher eine Liste und ein Feld je Zelle: tausende kleine Felder je Block,
+        // Leistungsprüfer 18.12.); Reihenfolge je Zelle unverändert (aufsteigend nach Krater).
+        private readonly int[] _start, _ids;
         public KraterGitter(List<Solid> k, Vector3 mn, Vector3 mx, float rand, float h = 0.12f)
         {
             Rand = rand; H = h; O = mn - Vector3.One * (rand + h);
             var sz = mx - mn + Vector3.One * 2 * (rand + h);
             if (!(sz.X < 60f && sz.Y < 60f && sz.Z < 60f)) { h = MathF.Max(h, MathF.Max(sz.X, MathF.Max(sz.Y, sz.Z)) / 300f); H = h; }   // unbegrenzte Hülle: grob bleiben
             X = Math.Clamp((int)MathF.Ceiling(sz.X / h), 1, 400); Y = Math.Clamp((int)MathF.Ceiling(sz.Y / h), 1, 400); Z = Math.Clamp((int)MathF.Ceiling(sz.Z / h), 1, 400);
-            var l = new List<int>[X * Y * Z];
-            for (int i = 0; i < k.Count; i++)
+            _start = new int[X * Y * Z + 1];
+            for (int pass = 0; pass < 2; pass++)
             {
-                var a = k[i].BMin - Vector3.One * rand; var b = k[i].BMax + Vector3.One * rand;
-                int x0 = Math.Clamp((int)MathF.Floor((a.X - O.X) / h), 0, X - 1), x1 = Math.Clamp((int)MathF.Floor((b.X - O.X) / h), 0, X - 1);
-                int y0 = Math.Clamp((int)MathF.Floor((a.Y - O.Y) / h), 0, Y - 1), y1 = Math.Clamp((int)MathF.Floor((b.Y - O.Y) / h), 0, Y - 1);
-                int z0 = Math.Clamp((int)MathF.Floor((a.Z - O.Z) / h), 0, Z - 1), z1 = Math.Clamp((int)MathF.Floor((b.Z - O.Z) / h), 0, Z - 1);
-                if (b.X < O.X || b.Y < O.Y || b.Z < O.Z || a.X > O.X + X * h || a.Y > O.Y + Y * h || a.Z > O.Z + Z * h) continue;
-                for (int z = z0; z <= z1; z++) for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) (l[(z * Y + y) * X + x] ??= new List<int>()).Add(i);
+                if (pass == 1)
+                {
+                    int sum = 0;
+                    for (int c = 0; c < _start.Length; c++) { int n = _start[c]; _start[c] = sum; sum += n; }
+                    _ids = new int[sum];
+                }
+                var fuell = pass == 1 ? (int[])_start.Clone() : null;
+                for (int i = 0; i < k.Count; i++)
+                {
+                    var a = k[i].BMin - Vector3.One * rand; var b = k[i].BMax + Vector3.One * rand;
+                    int x0 = Math.Clamp((int)MathF.Floor((a.X - O.X) / h), 0, X - 1), x1 = Math.Clamp((int)MathF.Floor((b.X - O.X) / h), 0, X - 1);
+                    int y0 = Math.Clamp((int)MathF.Floor((a.Y - O.Y) / h), 0, Y - 1), y1 = Math.Clamp((int)MathF.Floor((b.Y - O.Y) / h), 0, Y - 1);
+                    int z0 = Math.Clamp((int)MathF.Floor((a.Z - O.Z) / h), 0, Z - 1), z1 = Math.Clamp((int)MathF.Floor((b.Z - O.Z) / h), 0, Z - 1);
+                    if (b.X < O.X || b.Y < O.Y || b.Z < O.Z || a.X > O.X + X * h || a.Y > O.Y + Y * h || a.Z > O.Z + Z * h) continue;
+                    for (int z = z0; z <= z1; z++) for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
+                    {
+                        int c = (z * Y + y) * X + x;
+                        if (pass == 0) _start[c]++; else _ids[fuell[c]++] = i;
+                    }
+                }
             }
-            Zellen = new int[l.Length][];
-            for (int i = 0; i < l.Length; i++) Zellen[i] = l[i]?.ToArray() ?? Leer;
         }
-        /// <summary>Kandidaten am Punkt; null = außerhalb des Gitters (kein Krater näher als Rand).</summary>
-        public int[] An(Vector3 q)
+        /// <summary>Kandidaten am Punkt; false = außerhalb des Gitters (kein Krater näher als Rand).</summary>
+        public bool An(Vector3 q, out ReadOnlySpan<int> ks)
         {
             int x = (int)MathF.Floor((q.X - O.X) / H), y = (int)MathF.Floor((q.Y - O.Y) / H), z = (int)MathF.Floor((q.Z - O.Z) / H);
-            if (x < 0 || y < 0 || z < 0 || x >= X || y >= Y || z >= Z) return null;
-            return Zellen[(z * Y + y) * X + x];
+            if (x < 0 || y < 0 || z < 0 || x >= X || y >= Y || z >= Z) { ks = default; return false; }
+            int c = (z * Y + y) * X + x;
+            ks = new ReadOnlySpan<int>(_ids, _start[c], _start[c + 1] - _start[c]);
+            return true;
         }
     }
 
@@ -154,8 +169,7 @@ public static class Fracture
             float best = float.MaxValue;
             if (Gitter != null)
             {
-                var ks = Gitter.An(q);
-                if (ks == null) return Gitter.Rand;
+                if (!Gitter.An(q, out var ks)) return Gitter.Rand;
                 best = Gitter.Rand;
                 foreach (int i in ks)
                 {
@@ -894,8 +908,7 @@ public static class Fracture
                 }
                 if (f.Gitter != null)
                 {
-                    var ks = f.Gitter.An(q);
-                    if (ks != null) foreach (int kc in ks) for (int pi2 = planeStart[kc]; pi2 < planeStart[kc + 1]; pi2++) { var (n, d, _) = cplanes[pi2]; Ebene(n, d, kc); }
+                    if (f.Gitter.An(q, out var ks)) foreach (int kc in ks) for (int pi2 = planeStart[kc]; pi2 < planeStart[kc + 1]; pi2++) { var (n, d, _) = cplanes[pi2]; Ebene(n, d, kc); }
                 }
                 else foreach (var (n, d, kc) in cplanes) Ebene(n, d, kc);
                 if (bc.Count == 0) return;

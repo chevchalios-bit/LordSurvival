@@ -308,8 +308,8 @@ public sealed partial class Structure
         if (fern != null) Kopiere(b, end, fern);   // Bewehrung, Splitter: auch in der Ferne
         // Kollision aus dem Fern-Netz (≤ 1,5 cm von der Sicht, 24–66 % der Dreiecke): Form-Aufbau auf dem Hauptfaden und Jolt-Abfragen billiger
         Vector3[] kol;
-        if (fern != null && fEnd > fs) { kol = new Vector3[fEnd - fs]; fern.V.CopyTo(fs, kol, 0, kol.Length); }
-        else { kol = new Vector3[end - before]; b.V.CopyTo(before, kol, 0, kol.Length); }
+        if (fern != null && fEnd > fs) { kol = Bleibend<Vector3>(fEnd - fs); fern.V.CopyTo(fs, kol, 0, kol.Length); }
+        else { kol = Bleibend<Vector3>(end - before); b.V.CopyTo(before, kol, 0, kol.Length); }
         p.BruchKollision = kol;
         p.KollisionNeu = true;
         // gelockerte Randsteine (nur Sicht; Mitte in diesem Teil, sonst baut sie der Nachbar). Oberfläche = Wandtextur (UV2 0).
@@ -345,12 +345,16 @@ public sealed partial class Structure
         int n = b.V.Count - before, fn = fern != null ? fern.Count - fs : 0;
         if (fern != null) { fern.U2 ??= new List<Vector2>(); while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero); }
         p.LochCache = new LochNetzSpeicher(loecher, sig, colEin, Stueck(b.V, before, n), Stueck(b.N, before, n),
-            Stueck(b.C, before, n), b.U2 != null ? Stueck(b.U2, before, n) : new Vector2[n],
+            Stueck(b.C, before, n), b.U2 != null ? Stueck(b.U2, before, n) : Leer2(n),
             fern != null ? Stueck(fern.V, fs, fn) : null, fern != null ? Stueck(fern.N, fs, fn) : null, fern != null ? Stueck(fern.C, fs, fn) : null, fern != null ? Stueck(fern.U2, fs, fn) : null);
             }
 
     /// <summary>Ausschnitt einer Liste als Feld, eine Kopie (GetRange + ToArray waren zwei).</summary>
-    private static T[] Stueck<T>(List<T> l, int von, int n) => System.Runtime.InteropServices.CollectionsMarshal.AsSpan(l).Slice(von, n).ToArray();
+    /// Bleibende Daten (Zwischenspeicher, Kollision) liegen im Pinned Object Heap: die Speicherbereinigung kopiert sie nie um
+    /// (vorher wanderten MB je Rakete durch Gen0/Gen1, Leistungsprüfer 18.12.: Gen1-Pausen 42–57 ms).
+    private static T[] Stueck<T>(List<T> l, int von, int n) { var a = Bleibend<T>(n); System.Runtime.InteropServices.CollectionsMarshal.AsSpan(l).Slice(von, n).CopyTo(a); return a; }
+    private static Vector2[] Leer2(int n) { var a = Bleibend<Vector2>(n); Array.Clear(a); return a; }
+    private static T[] Bleibend<T>(int n) => n == 0 ? Array.Empty<T>() : GC.AllocateUninitializedArray<T>(n, pinned: true);
     /// <summary>Punkte ab <paramref name="von"/> (mit UV2) in einen zweiten Baukasten anhängen.</summary>
     internal static void Kopiere(MeshBuilder a, int von, MeshBuilder ziel)
     {

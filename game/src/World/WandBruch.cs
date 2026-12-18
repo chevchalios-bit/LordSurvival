@@ -172,8 +172,7 @@ public static class WandBruch
             {
                 var g = _gitter;
                 if (g == null) _gitter = g = new Fracture.KraterGitter(Krater, Min, Max, 0f, 0.1f);
-                var ks = g.An(q);
-                if (ks == null) return false;
+                if (!g.An(q, out var ks)) return false;
                 foreach (int i in ks) { var c = Krater[i]; if (c.BoxDist(q) < 0 && c.Sdf(q) < 0) return true; }
                 return false;
             }
