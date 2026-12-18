@@ -15,6 +15,7 @@ import numpy as np
 os.environ.setdefault("LS_COLNAME", "-col")
 from PIL import Image, ImageDraw, ImageFilter
 from glbbau import Mesh, Mat, write_glb
+import phmat as PH
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p82"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
@@ -57,7 +58,7 @@ def material(var, zust):
         pl = np.asarray(Image.open(os.path.join(Q, "textures", "rollershutter_door_diff_2k.jpg")).convert("RGB"), np.float32)
         pl = pl.mean(2, keepdims=True) + (pl - pl.mean(2, keepdims=True)) * 0.35
         fl = np.asarray(Image.fromarray((np.random.default_rng(st).random((24, 24)) * 255).astype(np.uint8)).resize(al.size, Image.BICUBIC), np.float32)[..., None] / 255
-        k = np.clip((0.22, 0.32, 0.45)[st - 1] + 0.35 * (fl - 0.5), 0, 1)
+        k = np.clip((0.42, 0.5, 0.6)[st - 1] + 0.35 * (fl - 0.5), 0, 1)
         A = A * (1 - k) + pl * k
     if st:
         f = np.array(((1, 1, 1), (0.92, 0.9, 0.84), (0.9, 0.88, 0.81), (0.84, 0.81, 0.74))[st], np.float32)
@@ -67,6 +68,17 @@ def material(var, zust):
     m = Mat("ls_rsd_%s_%s" % (var, zust), "x", custom=(jb(A), nm, jb(O)), metal=1.0, rough=1.0, uv=1.0); m.noatlas = True
     _MC[key] = m
     return m
+
+
+_BM = {}
+def blende_mat(zust):
+    """Sturzblende: Blech im Weissgrau des Kastens (gemessen an der Originaltextur), je Zustand vergilbt und mit Rostflecken."""
+    st = ZUSTAENDE.index(zust)
+    if st not in _BM:
+        f = ((1, 1, 1), (0.92, 0.9, 0.84), (0.9, 0.88, 0.81), (0.84, 0.81, 0.74))[st]
+        _BM[st] = PH.mat("metal_plate_02", 1.0, name="ls_rsd_blende_%d" % st, tint=tuple(int(c * k) for c, k in zip((196, 194, 190), f)), metal=0.0,
+                         rough_add=0.1 * st, rost_von="rusty_metal_02" if st else None, rost=(0, 0.1, 0.18, 0.3)[st], rost_flecken=(0, 0.12, 0.2, 0.3)[st], saat=st, flach=0.3)
+    return _BM[st]
 
 
 _OV = {}
@@ -219,6 +231,11 @@ def baue(var, lage, zust, out, grund=False):
             rowp.append((x, y - (0 if statisch else YTOP), ZF + 0.0008 + dz(x, y) + (zoff if statisch else 0.0))); rowu.append((i / nx, j / ny))
         PP.append(rowp); UV.append(rowu)
     (root if statisch else pz).gitter(ov, PP, UV, hint=np.array([0, 0, 1.0]))
+    if not grund:                                                # Pruefstelle 18.12.: 1x3 schliesst oben buendig -> Sturzblende 2,4..3,0 m (alte nackte ID bleibt 2,4 m)
+        bm = blende_mat(zust); x0, x1 = -0.54 * SX, 0.54 * SX
+        root.box(bm, x0, x1, 2.4, 3.0, zoff + 0.006, zoff + 0.293, ch=0.004, col=False)       # Blende 6 mm hinter der Kastenfront = Schattenfuge
+        root.box(bm, x0, x1, 2.4, 2.418, zoff - 0.004, zoff + 0.299, ch=0.003, col=False)      # Abschlussprofil auf dem Kasten
+        root.cols.append(("box", (x0, x1, 2.4, 3.0, zoff, zoff + 0.299)))
     # Kollision: Kasten + Schienen fest, Blatt (ganze Hoehe) faehrt hoch
     root.cols.append(("box", (-0.54 * SX, 0.54 * SX, YTOP, 2.4, zoff, zoff + 0.299)))
     for sg in (-1, 1):
