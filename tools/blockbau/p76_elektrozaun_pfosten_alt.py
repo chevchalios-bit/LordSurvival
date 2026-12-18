@@ -130,7 +130,7 @@ def pfosten_mat(st):
     fuss = np.clip((yy - 0.9) / 0.1, 0, 1) ** 1.3 * (0.5 + 0.5 * r(30, 40))
     rmask = np.zeros((H, W), np.float32); lauf = np.zeros((H, W), np.float32)
     if v:
-        rmask = np.clip(kante * cl * speck * (0.9 + 0.4 * (v - 1)), 0, 1)
+        rmask = np.clip(kante * cl * speck * (1.5 + 0.4 * (v - 1)), 0, 1)
         for y in ISO:                                                                           # unter dem Halter: Nest + Laeufer (vorn links / Seite links vorn)
             for k_, sc in ((0, 0.012), (3, 0.068)):
                 xc = (k_ * 0.1 + 0.01 + sc) / 0.4 * W; yc = (2.0 - (y - 0.016)) / 2.0 * H
@@ -142,7 +142,7 @@ def pfosten_mat(st):
                 lauf = np.maximum(lauf, prof * 0.92)
                 nest = np.exp(-(((np.arange(W)[None, :] - xc) / 34) ** 2 + ((np.arange(H)[:, None] - yc + 10) / 60) ** 2))
                 rmask = np.maximum(rmask, np.clip(nest * speck * 1.4, 0, 1))
-    rmask = np.clip(rmask + fuss * (0.3 + 0.35 * v) * speck, 0, 1)
+    rmask = np.clip(rmask + fuss * (0.45 + 0.45 * v) * speck, 0, 1)
     rost = np.array((70, 44, 30), np.float32) * (0.8 + 0.45 * r(200, 50))[..., None]       # dunkelbraun, nie orange
     col = col * (1 - rmask[..., None]) + rost * rmask[..., None]
     col = col * (1 - lauf[..., None]) + np.array((100, 62, 40), np.float32) * lauf[..., None]

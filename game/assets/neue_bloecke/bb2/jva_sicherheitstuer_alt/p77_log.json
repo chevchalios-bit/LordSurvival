@@ -1,0 +1,67 @@
+[
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_mitte",
+  "dreiecke": 1320,
+  "bytes": 352800
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_mitte_verwittert",
+  "dreiecke": 1320,
+  "bytes": 352860
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_mitte_beschaedigt",
+  "dreiecke": 1320,
+  "bytes": 349604
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_mitte_zerstoert",
+  "dreiecke": 10866,
+  "bytes": 359840
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_vorn",
+  "dreiecke": 1320,
+  "bytes": 352780
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_vorn_verwittert",
+  "dreiecke": 1320,
+  "bytes": 352840
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_vorn_beschaedigt",
+  "dreiecke": 1320,
+  "bytes": 349584
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_vorn_zerstoert",
+  "dreiecke": 10866,
+  "bytes": 359808
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_hinten",
+  "dreiecke": 1320,
+  "bytes": 352804
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_hinten_verwittert",
+  "dreiecke": 1320,
+  "bytes": 352868
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_hinten_beschaedigt",
+  "dreiecke": 1320,
+  "bytes": 349604
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2_hinten_zerstoert",
+  "dreiecke": 10866,
+  "bytes": 359840
+ },
+ {
+  "name": "ls_block_jva_sicherheitstuer_1x2",
+  "dreiecke": 1320,
+  "bytes": 352768
+ }
+]

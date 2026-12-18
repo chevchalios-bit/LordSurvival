@@ -152288,6 +152288,586 @@
     "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ],
    "zustand_info": "Pfosten bei 1,1 m zur Zellmitte geknickt, Draehte gerissen am Boden, Schild verbogen am Pfosten, Geraet zerschlagen"
+  },
+  "ls_block_jva_sicherheitstuer_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "vorn",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "vorn",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "vorn",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.42
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "vorn",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Fensterglas raus, Staebe verbogen"
+  },
+  "ls_block_jva_sicherheitstuer_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.413
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Fensterglas raus, Staebe verbogen"
+  },
+  "ls_block_jva_sicherheitstuer_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.235
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": true,
+   "verbrauch_w": 20,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.4,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.855
+  },
+  "ls_block_jva_sicherheitstuer_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/jva_sicherheitstuer_alt/ls_block_jva_sicherheitstuer_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.384
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jva",
+   "bauart": "sicherheitstuer_1x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "oeffnung_licht": [
+    0.842,
+    1.91
+   ],
+   "band": "rechts",
+   "aufschlag": "hinten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_rahmen_* unbelegt; Blatt eigenes Lackbild cremebeige mit Rostsprenkeln, Ton aus Altbild), cc0:ls_stahl_anthrazit (Zarge), cc0:metal_plate_02 (Beschlaege), cc0:stahl_verzinkt_rostadern (Fensterrahmen)",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, metal_plate_02, rusty_metal_02; CC0 ls_stahl_anthrazit, stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Fensterglas raus, Staebe verbogen"
   }
  }
 }
