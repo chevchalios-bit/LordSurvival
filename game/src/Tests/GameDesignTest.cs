@@ -239,6 +239,9 @@ public static class GameDesignTest
         if (m.LevelOf("athletik") < 1 || m.LevelOf("schleichen") < 1) bad.Add($"Bewegung lernt nicht: {m.LevelOf("athletik")}/{m.LevelOf("schleichen")}");
         var mx = new ActionSkills(); for (int i = 0; i < 20000; i++) mx.AddXp("klingen", 50f); if (mx.LevelOf("klingen") != 100) bad.Add("Maximum nicht 100");
         // Überleben: Athletik hebt Ausdauermaximum, Schmerzresistenz senkt Schaden
+        // Fernkampf-Skills: Pistolen verkürzen Nachladen (bis +10 %) und Streuung (bis −25 %), Klingen nicht
+        var pg = new ActionSkills(); pg.Level["pistolen"] = 100;
+        if (MathF.Abs(pg.EffectForWeapon("pistole", "Reload") - 0.1f) > 1e-4f || MathF.Abs(pg.EffectForWeapon("pistole", "Spread") + 0.25f) > 1e-4f || pg.EffectForWeapon("klinge", "Reload") != 0f) bad.Add("Fernkampf-Wirkung falsch");
         var sv = new Survival { StaminaMaxMul = 1.25f, DamageResist = 0.2f }; if (sv.StaminaMax != 125f) bad.Add($"Ausdauermax {sv.StaminaMax}");
         float h0 = sv.Health; sv.Damage(10f); if (MathF.Abs((h0 - sv.Health) - 8f) > 0.01f) bad.Add("Schmerzresistenz wirkt nicht");
         return (bad.Count == 0, bad.Count == 0 ? $"30 Skills, Stufe 1 nach 13 Klingen-Kills, Wirkung {e1 * 100:0.00} % → {e100 * 100:0} %, Schalter und Tempo ok" : string.Join("; ", bad.Take(6)));

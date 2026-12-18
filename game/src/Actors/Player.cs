@@ -155,6 +155,9 @@ public partial class Player : CharacterBody3D
         return s;
     }
 
+    /// <summary>Nachladezeit mit Skill-Zuschlag (UL ReloadSpeedMultiplier, bis +10 % auf Stufe 100).</summary>
+    public float ReloadTime(Weapons.WeaponDef d) => d.Nachladen / (1f + MathF.Max(0f, Skills.EffectForWeapon(d.Klasse, "Reload")));
+
     private void SyncSkills()
     {
         if (!Skills.Dirty) return;
@@ -561,7 +564,7 @@ public partial class Player : CharacterBody3D
         Noise(90f, 3f);   // Schuss lockt weit an (Kapitel 10)
         var o = Cam.GlobalPosition; var fwd = -Cam.GlobalTransform.Basis.Z;
         var hv = new Vector2(Velocity.X, Velocity.Z).Length();
-        float deg = Weapons.Ballistik.Spread(def, hv > 0.5f, _sprinting, _crouch, Aim > 0.8f, _serie);
+        float deg = Weapons.Ballistik.Spread(def, hv > 0.5f, _sprinting, _crouch, Aim > 0.8f, _serie) * MathF.Max(0.5f, 1f + Skills.EffectForWeapon(def.Klasse, "Spread"));
         _serie = MathF.Min(1f, _serie + 0.35f);
         var dir = Weapons.Ballistik.Scatter(fwd, deg, Random.Shared.NextSingle(), Random.Shared.NextSingle());
         // Wand oder Boden zuerst? Physik-Strahl gegen die Welt, Zombies über die Simulation
@@ -623,8 +626,8 @@ public partial class Player : CharacterBody3D
         if (!def.Fern || _reloadLeft >= 0f || def.Munition == null) return;
         int r = RoundsOf(id);
         if (Weapons.Ballistik.ReloadCount(r, def.Magazin, Inv.Count(def.Munition)) <= 0) { if (Inv.Count(def.Munition) == 0) Message?.Invoke("Keine passende Munition."); return; }
-        _reloadLeft = def.Nachladen; _reloadId = id; _reloadStage = 0; _reloadFromEmpty = r == 0;
-        Rig?.Reload(def.Nachladen, r == 0);
+        _reloadLeft = ReloadTime(def); _reloadId = id; _reloadStage = 0; _reloadFromEmpty = r == 0;
+        Rig?.Reload(ReloadTime(def), r == 0);
         KlangNachladen(def, id, 0f);
     }
 
@@ -634,7 +637,7 @@ public partial class Player : CharacterBody3D
         if (_reloadLeft < 0f) return;
         _reloadLeft -= dt;
         if (Craft.WeaponOf(Inv, Held) != _reloadId) { _reloadLeft = -1f; return; }   // Waffe gewechselt: abgebrochen
-        { var dn = Weapons.WeaponDefs.Get(_reloadId); if (dn.Nachladen > 0f) KlangNachladen(dn, _reloadId, 1f - _reloadLeft / dn.Nachladen); }
+        { var dn = Weapons.WeaponDefs.Get(_reloadId); if (dn.Nachladen > 0f) KlangNachladen(dn, _reloadId, 1f - _reloadLeft / ReloadTime(dn)); }
         if (_reloadLeft > 0f) return;
         _reloadLeft = -1f;
         var def = Weapons.WeaponDefs.Get(_reloadId);
