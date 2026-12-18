@@ -18,8 +18,8 @@ float n21(vec2 p) {
 float ring(vec2 p, vec2 c, float a, float amp) {
 	float d = length(p - c);
 	float front = a * 0.55;
-	float w = exp(-pow((d - front) * 9.0, 2.0));
-	return sin((d - front) * 38.0) * w * amp * exp(-a * 1.1) * step(0.0, a);
+	float w = exp(-pow((d - front) * 6.0, 2.0));
+	return sin((d - front) * 24.0) * w * amp * exp(-a * 1.1) * step(0.0, a);
 }
 
 void fragment() {
@@ -41,7 +41,7 @@ void fragment() {
 			h += ring(p, c, fract(TIME / per + float(i) * 3.0) * per, 0.8);
 		}
 	}
-	vec2 gr = vec2(dFdx(h), dFdy(h)) * 40.0;
+	vec2 gr = vec2(dFdx(h), dFdy(h)) * 14.0;
 	NORMAL = normalize(mat3(VIEW_MATRIX) * normalize(vec3(-gr.x * 0.5, 1.0, -gr.y * 0.5)));
 	// Schaumring am Aufprall (nur stark): weiß, körnig, pulsierend
 	float fr = 0.0;

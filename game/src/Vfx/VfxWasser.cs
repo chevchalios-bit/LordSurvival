@@ -212,8 +212,8 @@ public partial class VfxWasser : Node3D
             _pf = new ParticleProcessMaterial
             {
                 EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere, EmissionSphereRadius = strong ? 0.03f : 0.01f,
-                Spread = strong ? 5f : 25f, Gravity = new Vector3(0, -Gravity, 0), ScaleMin = strong ? 0.35f : 0.6f, ScaleMax = strong ? 1.1f : 1.3f,
-                Color = new Color(0.88f, 0.94f, 1f, 0.75f), ParticleFlagAlignY = true,
+                Spread = strong ? 5f : 25f, Gravity = new Vector3(0, -Gravity, 0), ScaleMin = strong ? 0.12f : 0.25f, ScaleMax = strong ? 0.45f : 0.55f,
+                Color = new Color(0.95f, 0.97f, 1f, 0.85f), ParticleFlagAlignY = true,
             };
             _flight = Particles("Flug", strong ? Math.Max(8, (int)(70 * sc)) : Math.Max(3, (int)(10 * sc)), 1.0, BurstLayers.DropMesh, _pf, 0.2f);
             // Gischt am Aufprall
@@ -221,7 +221,7 @@ public partial class VfxWasser : Node3D
             {
                 EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Ring, EmissionRingAxis = Vector3.Up, EmissionRingRadius = 0.18f, EmissionRingInnerRadius = 0.05f, EmissionRingHeight = 0.02f,
                 Direction = Vector3.Up, Spread = 55f, InitialVelocityMin = strong ? 1.2f : 0.4f, InitialVelocityMax = strong ? 3.4f : 1.0f,
-                Gravity = new Vector3(0, -Gravity, 0), ScaleMin = 0.4f, ScaleMax = 1.2f, Color = new Color(0.92f, 0.96f, 1f, 0.8f), ParticleFlagAlignY = true,
+                Gravity = new Vector3(0, -Gravity, 0), ScaleMin = 0.15f, ScaleMax = 0.6f, Color = new Color(0.95f, 0.97f, 1f, 0.85f), ParticleFlagAlignY = true,
             };
             _spray = Particles("Gischt", strong ? Math.Max(10, (int)(56 * sc)) : Math.Max(3, (int)(8 * sc)), strong ? 0.8 : 0.5, BurstLayers.DropMesh, _ps, 0.4f);
             // Schaumnebel
@@ -291,7 +291,7 @@ public partial class VfxWasser : Node3D
             _jet.SetInstanceShaderParameter("jet_dir", dir);
             _jet.SetInstanceShaderParameter("speed", speed);
             _jet.SetInstanceShaderParameter("t_end", tEnd);
-            _jet.SetInstanceShaderParameter("radius0", _strong ? 0.034f : 0.006f);
+            _jet.SetInstanceShaderParameter("radius0", _strong ? 0.045f : 0.007f);
             _jet.SetInstanceShaderParameter("seed", (float)(GD.Randf() * 20.0));
             _pool.GlobalTransform = new Transform3D(Basis.Identity, land + Vector3.Up * 0.012f);
             _pool.SetInstanceShaderParameter("strong", _strong ? 1f : 0f);

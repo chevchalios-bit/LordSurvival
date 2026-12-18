@@ -51,7 +51,7 @@ void fragment() {
 	vec2 q = vec2(UV.x * 7.0 + seed, u * t_end * speed * 1.6 - TIME * speed * 0.9);
 	float n1 = n21(q * vec2(1.0, 0.55));
 	float n2 = n21(q * vec2(2.3, 1.4) + 4.7);
-	float aer = smoothstep(0.55, 0.9, n1 * 0.6 + n2 * 0.4 + u * 0.3);        // Luftblasen und Schaum
+	float aer = smoothstep(0.32, 0.68, n1 * 0.6 + n2 * 0.4 + u * 0.35);        // Luftblasen und Schaum
 	// Zerfall: nach breakup_start reißt der Strahl in Tropfen auf (Schwelle steigt mit u)
 	float br = smoothstep(breakup_start, 1.0, u);
 	float lump = n21(vec2(UV.x * 5.0 + seed, u * 46.0 - TIME * speed * 1.7));
@@ -63,10 +63,10 @@ void fragment() {
 	vec2 off = (NORMAL.xy + vec2(n1 - 0.5, n2 - 0.5) * 0.4) * refraction;
 	vec3 bg = textureLod(screen_tex, SCREEN_UV + off, 0.0).rgb;
 	vec3 foam = vec3(0.92, 0.95, 0.97);
-	ALBEDO = mix(water_tint * 0.35, foam, aer * 0.85);
-	EMISSION = bg * water_tint * (1.0 - aer) * 0.75;
+	ALBEDO = mix(water_tint * 0.6, foam, aer * 0.95);
+	EMISSION = bg * water_tint * (1.0 - aer) * 0.7 + foam * aer * 0.18;
 	ROUGHNESS = mix(0.04, 0.55, aer);
 	SPECULAR = 0.9;
 	METALLIC = 0.0;
-	ALPHA = clamp((0.30 + 0.55 * fres + aer * 0.55) * mask, 0.0, 1.0);
+	ALPHA = clamp((0.42 + 0.5 * fres + aer * 0.6) * mask, 0.0, 1.0);
 }
