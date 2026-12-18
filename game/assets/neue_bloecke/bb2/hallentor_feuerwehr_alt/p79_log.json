@@ -2,141 +2,141 @@
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_mitte",
   "dreiecke": 1296,
-  "bytes": 495928
+  "bytes": 717596
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_mitte_verwittert",
   "dreiecke": 1296,
-  "bytes": 495996
+  "bytes": 925060
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_mitte_beschaedigt",
   "dreiecke": 1296,
-  "bytes": 489560
+  "bytes": 2450968
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_mitte_zerstoert",
-  "dreiecke": 11392,
-  "bytes": 504044
+  "dreiecke": 104008,
+  "bytes": 2468668
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_vorn",
   "dreiecke": 1296,
-  "bytes": 495884
+  "bytes": 717588
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_vorn_verwittert",
   "dreiecke": 1296,
-  "bytes": 495952
+  "bytes": 925052
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_vorn_beschaedigt",
   "dreiecke": 1296,
-  "bytes": 489720
+  "bytes": 2451164
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_vorn_zerstoert",
-  "dreiecke": 11374,
-  "bytes": 502188
+  "dreiecke": 103990,
+  "bytes": 2466812
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_hinten",
   "dreiecke": 1296,
-  "bytes": 495908
+  "bytes": 717612
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_hinten_verwittert",
   "dreiecke": 1296,
-  "bytes": 495976
+  "bytes": 925076
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_hinten_beschaedigt",
   "dreiecke": 1296,
-  "bytes": 490052
+  "bytes": 2451496
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_hinten_zerstoert",
-  "dreiecke": 11410,
-  "bytes": 505888
+  "dreiecke": 104026,
+  "bytes": 2470516
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4",
   "dreiecke": 1296,
-  "bytes": 495896
+  "bytes": 717564
  },
  {
   "name": "ls_block_hallentor_feuerwehr_4x4_verklemmt",
-  "dreiecke": 11248,
-  "bytes": 489336
+  "dreiecke": 26748,
+  "bytes": 711008
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_mitte",
   "dreiecke": 1392,
-  "bytes": 585252
+  "bytes": 888296
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_mitte_verwittert",
   "dreiecke": 1392,
-  "bytes": 585320
+  "bytes": 1153284
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_mitte_beschaedigt",
   "dreiecke": 1392,
-  "bytes": 578988
+  "bytes": 3091912
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_mitte_zerstoert",
-  "dreiecke": 13672,
-  "bytes": 593368
+  "dreiecke": 132112,
+  "bytes": 3113772
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_vorn",
   "dreiecke": 1392,
-  "bytes": 585212
+  "bytes": 888288
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_vorn_verwittert",
   "dreiecke": 1392,
-  "bytes": 585276
+  "bytes": 1153272
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_vorn_beschaedigt",
   "dreiecke": 1392,
-  "bytes": 578128
+  "bytes": 3091088
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_vorn_zerstoert",
-  "dreiecke": 13672,
-  "bytes": 593348
+  "dreiecke": 132112,
+  "bytes": 3113748
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten",
   "dreiecke": 1392,
-  "bytes": 585236
+  "bytes": 888312
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten_verwittert",
   "dreiecke": 1392,
-  "bytes": 585300
+  "bytes": 1153296
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten_beschaedigt",
   "dreiecke": 1392,
-  "bytes": 579584
+  "bytes": 3092536
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten_zerstoert",
-  "dreiecke": 13654,
-  "bytes": 591536
+  "dreiecke": 132094,
+  "bytes": 3111944
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4",
   "dreiecke": 1392,
-  "bytes": 585224
+  "bytes": 888264
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_verklemmt",
-  "dreiecke": 13528,
-  "bytes": 578660
+  "dreiecke": 33844,
+  "bytes": 881704
  }
 ]

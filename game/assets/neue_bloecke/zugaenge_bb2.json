@@ -153436,7 +153436,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -153451,7 +153451,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153489,7 +153489,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -153504,7 +153504,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153542,7 +153542,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -153557,7 +153557,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153595,7 +153595,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -153610,7 +153610,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153648,7 +153648,7 @@
    "masse_m": [
     3.98,
     3.98,
-    0.426
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "hinten",
@@ -153663,7 +153663,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153695,7 +153695,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -153710,7 +153710,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153748,7 +153748,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -153763,7 +153763,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153801,7 +153801,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -153816,7 +153816,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153854,7 +153854,7 @@
    "masse_m": [
     3.98,
     3.98,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -153869,7 +153869,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153901,7 +153901,7 @@
    "masse_m": [
     3.98,
     3.98,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -153916,7 +153916,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -153949,7 +153949,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -153964,7 +153964,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154002,7 +154002,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -154017,7 +154017,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154055,7 +154055,7 @@
    "masse_m": [
     4.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -154070,7 +154070,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154108,7 +154108,7 @@
    "masse_m": [
     3.98,
     3.98,
-    0.422
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "vorn",
@@ -154123,7 +154123,7 @@
    ],
    "oeffnung_licht": [
     3.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154155,7 +154155,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -154170,7 +154170,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154208,7 +154208,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -154223,7 +154223,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154261,7 +154261,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -154276,7 +154276,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154314,7 +154314,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -154329,7 +154329,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154367,7 +154367,7 @@
    "masse_m": [
     4.98,
     3.98,
-    0.426
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "hinten",
@@ -154382,7 +154382,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154414,7 +154414,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -154429,7 +154429,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154467,7 +154467,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -154482,7 +154482,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154520,7 +154520,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -154535,7 +154535,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154573,7 +154573,7 @@
    "masse_m": [
     4.98,
     3.98,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -154588,7 +154588,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154620,7 +154620,7 @@
    "masse_m": [
     4.98,
     3.98,
-    0.464
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -154635,7 +154635,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154668,7 +154668,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -154683,7 +154683,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154721,7 +154721,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -154736,7 +154736,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154774,7 +154774,7 @@
    "masse_m": [
     5.0,
     4.0,
-    0.434
+    0.308
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -154789,7 +154789,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,
@@ -154827,7 +154827,7 @@
    "masse_m": [
     4.98,
     3.98,
-    0.422
+    0.308
    ],
    "unterkante_y": 0.01,
    "lage": "vorn",
@@ -154842,7 +154842,7 @@
    ],
    "oeffnung_licht": [
     4.69,
-    3.6
+    3.82
    ],
    "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
    "braucht_strom": true,

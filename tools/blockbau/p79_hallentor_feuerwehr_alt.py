@@ -21,7 +21,7 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 GROESSEN = [(4, 4), (5, 4)]
 LAGEN = {"mitte": 0.0, "vorn": 0.3, "hinten": -0.3}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
-ZB, ZT, KH, KT = 0.15, 0.3, 0.38, 0.46      # Zargenbreite/-tiefe, Sturzkasten Hoehe/Tiefe
+ZB, ZT, KH, KT = 0.15, 0.3, 0.16, 0.3       # Zargenbreite/-tiefe, Sturzbalken (alt: nur schmaler Zargenbalken, Pruefstelle 18.12.)
 NS = 8                                     # Sektionen
 ZUST_GLAS = {"heil": "heil", "verwittert": "verwittert", "beschaedigt": "beschaedigt", "zerstoert": "zerstoert"}
 TQ = "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)"
@@ -30,7 +30,7 @@ TQ = "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt
 def mats(zust):
     v = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     return dict(v=v,
-        rot=PH.mat("ls_stahl_feuerrot", 1.0, name="ls_hfw_rot2_%d" % v, n=1024, metal=0.55, dunkel=(1.35, 1.12, 1.0)[v],
+        rot=PH.mat("ls_stahl_feuerrot", 1.0, name="ls_hfw_rot3_%d" % v, n=1024, metal=0.55, tint=(84, 40, 50), dunkel=(1.0, 0.95, 0.9)[v], rough_add=-0.3,   # Weinrot-Glanzblech (alt 49/33/39)
                    **(dict(rost_von="rusty_metal_02", rost=(0.0, 0.48, 0.62)[v], rost_fein=2, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17),
                            saat=31) if v else {})),
         anthrazit=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_hfw_zarge_%d" % min(v, 1), n=512, metal=0.8, ausschnitt=(0.2, 0.2, 0.8, 0.8),
@@ -44,19 +44,89 @@ def mats(zust):
         schwarz=PH.farbe("ls_hfw_innen", (14, 14, 14), rough=0.9))
 
 
+_OV = {}
+def beulen_of(delle): return tuple(getattr(delle, "beulen", ()))
+
+
+def auflage_mat(zust, w, hp, beulen):
+    """Verwitterungs-Aufleger (RGBA, UV 0..1 ueber das Torblatt): Rostwolken an den Fugen und an der Unterkante, Laeufer von den
+    Leisten, ausgeblichenes Rot oben, Schmutz unten; an Beulen Lack abgeplatzt im Knick (grau/Rost)."""
+    if zust == "heil": return None
+    key = (zust, w, round(hp, 3), tuple((round(b[0], 2), round(b[1], 2)) for b in beulen))
+    if key in _OV: return _OV[key]
+    from PIL import Image, ImageDraw, ImageFilter
+    from glbbau import Mat
+    from p77_jva_sicherheitstuer_alt import jp
+    import io
+    v = {"verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]; bi = w - 2 * ZB - 0.01
+    W, H = 2048, 2048; rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
+    def r(cy, cx, mode=Image.BICUBIC):
+        return np.asarray(Image.fromarray((rng.random((cy, cx)) * 255).astype(np.uint8)).resize((W, H), mode), np.float32) / 255
+    ys = np.arange(H)[:, None] / H * hp; xs = np.arange(W)[None, :] / W * bi           # ys = Abstand von oben
+    sh = hp / NS
+    fuge = sum(np.exp(-((ys - i * sh) / 0.035) ** 2) * np.clip((ys - i * sh) / 0.01 + 1, 0, 1) for i in range(1, NS))
+    unten = np.clip((ys - (hp - 0.6)) / 0.6, 0, 1) ** 1.2
+    cl = np.clip(r(16, 24) * 1.3 - 0.4, 0, 1)
+    rost = np.clip((fuge * 1.6 + unten * 1.5) * (0.5 + cl) * (r(300, 300) * 1.3 + 0.15) * (1.5 + 0.5 * (v - 1)), 0, 1)
+    bleich = np.clip(1 - ys / (hp * 0.55), 0, 1) * (0.5 + 0.1 * v) * (0.6 + 0.4 * r(8, 12))
+    dreck = unten * (0.5 + 0.4 * r(12, 30)) * (0.6 + 0.2 * v)
+    rgb = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)
+    def mix(c, al):
+        nonlocal rgb, a
+        al = np.clip(al, 0, 1); rgb = rgb * (1 - al[..., None]) + np.array(c, np.float32) * al[..., None]; a = 1 - (1 - a) * (1 - al)
+    mix((168, 118, 122), bleich * 0.55)
+    mix((62, 52, 40), dreck * 0.75)
+    mix((86, 50, 34), rost * 0.95)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(1, NS):                                                                   # Laeufer unter den Fugenleisten
+        for _ in range(int(10 + 6 * v)):
+            x0 = rng.uniform(0, W); y0 = (i * sh + 0.012) / hp * H; L = rng.uniform(0.06, 0.22) * (0.8 + 0.4 * v) / hp * H; w0 = rng.uniform(4, 9)
+            for k in range(14):
+                t, t1 = k / 14, (k + 1) / 14
+                d.line([(x0 + 2 * math.sin(t * 5), y0 + L * t), (x0 + 2 * math.sin(t1 * 5), y0 + L * t1)], fill=(92, 50, 30, int(225 * (1 - t * 0.8))), width=max(1, int(w0 * (1 - t) + 1)))
+    for (cx, cy, rx, ry, t, ang) in beulen:                                                  # Lack im Knick und am Beulenrand abgeplatzt
+        u, vv = (cx + bi / 2) / bi * W, (-cy) / hp * H
+        for k in range(9):
+            q = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0.7, 1.05)
+            x, y = u + math.cos(q) * rx * rr / bi * W, vv + math.sin(q) * ry * rr / hp * H; sz = rng.uniform(8, 26)
+            pts = [(x + sz * math.cos(b) * rng.uniform(0.25, 1.5), y + sz * 0.7 * math.sin(b) * rng.uniform(0.25, 1.5)) for b in np.linspace(0, 6.28, 13)[:-1]]
+            d.polygon(pts, fill=(80, 74, 70, 215))                                           # Grundierung matt grau-braun, ausgefranst
+            ox, oy = rng.uniform(-0.4, 0.4) * sz, rng.uniform(-0.4, 0.4) * sz             # Rostkern versetzt, nicht konzentrisch
+            d.polygon([(x + ox + (p[0] - x) * rng.uniform(0.2, 0.6), y + oy + (p[1] - y) * rng.uniform(0.2, 0.6)) for p in pts[::2]], fill=(72, 40, 26, 235))
+        for k in range(10):                                                                  # entlang der Knickfalte: laengliche Abplatzer
+            l = rng.uniform(-0.8, 0.8) * rx; L2 = rng.uniform(15, 45)
+            x = u + (l * math.cos(ang)) / bi * W; y = vv - (l * math.sin(ang)) / hp * H
+            dx, dy = math.cos(ang) * L2, -math.sin(ang) * L2
+            d.polygon([(x - dx, y - dy), (x + rng.uniform(1, 5), y - rng.uniform(2, 6)), (x + dx, y + dy), (x - rng.uniform(1, 5), y + rng.uniform(2, 6))], fill=(78, 66, 58, 220))
+    lay = lay.filter(ImageFilter.GaussianBlur(0.8)); la = np.asarray(lay, np.float32)
+    al2 = la[..., 3] / 255; rgb = rgb * (1 - al2[..., None]) + la[..., :3] * al2[..., None]; a = 1 - (1 - a) * (1 - al2)
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a * 255, 0, 255)]).astype(np.uint8), "RGBA")
+    b0 = io.BytesIO(); img.save(b0, "PNG")
+    nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 225, 0))
+    mt = Mat("ls_hfw_auflage_%s_%d_%d" % (zust, int(w), zlib.crc32(repr(key).encode()) % 10000), "x", custom=(b0.getvalue(), jp(nm), jp(orm)), metal=1.0, rough=1.0, alpha=1.0)
+    mt.noatlas = True; _OV[key] = mt
+    return mt
+
+
 def panzer(B, m, w, hp, zust, rng, delle):
     """Torflaeche lokal: y 0 = Oberkante (Wickelkante), nach unten bis -hp; x -w/2..w/2; z 0 = Mitte (Dicke 0,045)."""
     bi = w - 2 * ZB - 0.01; sh = hp / NS; zv = 0.0225
     fx, fy0, fy1 = 0.45, -sh * 3 - sh * 0.78, -sh * 3 - sh * 0.22          # Fenster in Sektion 4 (von oben)
+    ov = auflage_mat(zust, w, hp, beulen_of(delle))
     def front(xa, xb, ya, yb):
-        nx = max(2, int((xb - xa) / 0.08) + 1); ny = max(2, int((yb - ya) / 0.06) + 1)
-        P_ = []; U_ = []
-        for y in np.linspace(yb, ya, ny):
-            P_.append([(x, y, zv + delle(x, y)) for x in np.linspace(xa, xb, nx)]); U_.append([(x + 3.0, -y) for x in np.linspace(xa, xb, nx)])
+        gx, gy = (0.03, 0.03) if beulen_of(delle) else (0.06, 0.05)
+        nx = max(2, int((xb - xa) / gx) + 1); ny = max(2, int((yb - ya) / gy) + 1)
+        xs_, ys_ = np.linspace(xa, xb, nx), np.linspace(yb, ya, ny)
+        P_ = [[(x, y, zv + delle(x, y)) for x in xs_] for y in ys_]; U_ = [[(x + 3.0, -y) for x in xs_] for y in ys_]
         B.gitter(m["rot"], P_, U_, hint=np.array([0, 0, 1.0]))
+        Pb = [[(x, y, -zv + delle(x, y)) for x in xs_] for y in ys_]                      # Rueckseite folgt den Beulen (Schale)
+        B.gitter(m["rot"], Pb, U_, hint=np.array([0, 0, -1.0]))
+        if ov is not None:                                                                  # Verwitterungs-Aufleger (Alpha) folgt der Flaeche
+            Po = [[(x, y, zv + delle(x, y) + 0.0009) for x in xs_] for y in ys_]
+            Uo = [[((x + bi / 2) / bi, -y / hp) for x in xs_] for y in ys_]
+            B.gitter(ov, Po, Uo, hint=np.array([0, 0, 1.0]))
     for (xa, xb, ya, yb) in ((-bi / 2, bi / 2, fy1, 0.0), (-bi / 2, bi / 2, -hp, fy0), (-bi / 2, -fx, fy0, fy1), (fx, bi / 2, fy0, fy1)):
         front(xa, xb, ya, yb)
-        B.box(m["rot"], xa, xb, ya, yb, -zv, -zv + 0.004, ch=0.0, col=False)               # Rueckseite
     for (a, b) in ((-bi / 2, -bi / 2 + 0.004), (bi / 2 - 0.004, bi / 2)): B.box(m["anthrazit"], a, b, -hp, 0.0, -zv, zv, ch=0.0, col=False)
     kaputt_f = zust in ("zerstoert",)
     zw = zv + delle(0, (fy0 + fy1) / 2)
@@ -69,6 +139,14 @@ def panzer(B, m, w, hp, zust, rng, delle):
     import p60_holztuer_alt as P60
     zg = ZUST_GLAS[zust]
     P60.scheibe(B, P60.glas_mat(zg, web=False, ton=((20, 24, 26), 0.9)), -fx, fx, fy0, fy1, zw - 0.006, zg, rng)
+    if zg == "zerstoert":                                                                    # grosse Scherben im Falz (Spitzen nach innen)
+        gm = P60.glas_mat("beschaedigt", riss=(0.5, 0.5), web=False, ton=((20, 24, 26), 0.9)); hh = fy1 - fy0
+        uvf = lambda x, y: ((x + fx) / (2 * fx), 1 - (y - fy0) / hh)
+        for (xa_, xb_, unten) in ((-fx, -fx + 0.21, True), (-0.12, 0.04, False), (0.16, 0.33, True), (fx - 0.14, fx, False)):
+            yb_ = fy0 if unten else fy1; tip = (rng.uniform(xa_ + 0.03, xb_ - 0.03), yb_ + (1 if unten else -1) * hh * rng.uniform(0.45, 0.72))
+            a_, b_ = (xa_, yb_), (xb_, yb_); zz = zw - 0.006 + rng.uniform(-0.002, 0.002)
+            if not unten: a_, b_ = b_, a_
+            B.tri(gm, (a_[0], a_[1], zz), (b_[0], b_[1], zz), (tip[0], tip[1], zz), hint=np.array([0, 0, 1.0]), uvs=[uvf(*a_), uvf(*b_), uvf(*tip)])
     if False:
         if zust == "beschaedigt":                                                          # Sprung im Glas: dunkle Risslinien als duenne Leisten
             for k in range(4):
@@ -83,10 +161,13 @@ def panzer(B, m, w, hp, zust, rng, delle):
             w_ = math.radians(-9); R = np.array([[math.cos(w_), -math.sin(w_), 0], [math.sin(w_), math.cos(w_), 0], [0, 0, 1.0]])
             B.xform(mk, R, (0.4, y, zv + 0.002)); continue
         for (xa, xb) in ((-bi / 2 + 0.02, -0.0), (0.0, bi / 2 - 0.02)):
-            xs = np.linspace(xa, xb, 9)
-            for a, b in zip(xs[:-1], xs[1:]):
-                xm = (a + b) / 2; z = zv + delle(xm, y)
-                B.box(m["zink"], a, b, y - 0.012, y + 0.012, z, z + 0.007, ch=0.002, col=False)
+            if not beulen_of(delle):
+                B.box(m["zink"], xa, xb, y - 0.012, y + 0.012, zv, zv + 0.007, ch=0.002, col=False); continue
+            xs = np.linspace(xa, xb, max(2, int((xb - xa) / 0.04) + 1))                     # folgt den Beulen ohne Stufen
+            prof = ((-0.012, 0.0), (-0.011, 0.007), (0.011, 0.007), (0.012, 0.0))
+            P_ = [[(x, y + dy, zv + dz + delle(x, y + dy)) for x in xs] for (dy, dz) in prof]
+            U_ = [[(x, -(y + dy) + dz) for x in xs] for (dy, dz) in prof]
+            B.gitter(m["zink"], P_, U_, hint=np.array([0, 0, 1.0]))
     for i in range(NS):
         for f in (0.33, 0.67):
             y = -i * sh - f * sh
@@ -104,10 +185,12 @@ def panzer(B, m, w, hp, zust, rng, delle):
 
 
 def _sicke(B, m, xa, xb, y, zv, delle):
-    xs = np.linspace(xa, xb, max(2, int((xb - xa) / 0.25) + 1))
-    for a, b in zip(xs[:-1], xs[1:]):
-        z = zv + delle((a + b) / 2, y)
-        B.box(m["rot"], a, b, y - 0.006, y + 0.006, z - 0.001, z + 0.0025, ch=0.0015, col=False)
+    """Gepresste Laengssicke als Trapezprofil (3 cm breit, 6 mm hoch, schraege Flanken = Glanzkanten), folgt den Beulen durchgehend."""
+    xs = np.linspace(xa, xb, max(2, int((xb - xa) / 0.05) + 1))
+    prof = ((-0.015, -0.001), (-0.009, 0.006), (0.009, 0.006), (0.015, -0.001))
+    P_ = [[(x, y + dy, zv + dz + delle(x, y + dy)) for x in xs] for (dy, dz) in prof]
+    U_ = [[(x + 3.0, -(y + dy) + dz) for x in xs] for (dy, dz) in prof]
+    B.gitter(m["rot"], P_, U_, hint=np.array([0, 0, 1.0]))
 
 
 def endleiste(B, m, w, hp):
@@ -151,11 +234,15 @@ def baue(w, h, lage, zust, out, grund=False, verklemmt=False):
             beulen.append((rng.uniform(-w / 2 + 0.8, w / 2 - 0.8), -hp + rng.uniform(0.5, 1.4), rng.uniform(0.5, 0.8), rng.uniform(0.35, 0.55), rng.uniform(0.06, 0.1), rng.uniform(0, math.pi)))
     def delle(x, y):
         z = 0.0
+        delle.beulen = beulen
         for (cx, cy, rx, ry, t, a) in beulen:
             d = math.hypot((x - cx) / rx, (y - cy) / ry)
             lx = (x - cx) * math.cos(a) + (y - cy) * math.sin(a); ly = -(x - cx) * math.sin(a) + (y - cy) * math.cos(a)
-            z -= t * max(0.0, 1 - d) ** 1.5 + 0.02 * max(0.0, 1 - abs(ly) / 0.04) * max(0.0, 1 - abs(lx) / (rx * 0.9))
+            f = min(1.0, max(0.0, (1 - d) / 0.4)); f = f * f * (3 - 2 * f)                  # flacher Boden, steile Wand (Schlagbeule)
+            q = math.atan2((y - cy) / ry, (x - cx) / rx); fal = 0.18 * max(0.0, math.cos(5 * q + a * 3)) ** 6 * max(0.0, 1 - abs(d - 0.75) / 0.35)
+            z -= t * (f * (1 - 0.25 * d) + fal) + 0.02 * max(0.0, 1 - abs(ly) / 0.04) * max(0.0, 1 - abs(lx) / (rx * 0.9))
         return max(z, -0.12)
+    delle.beulen = beulen
     pz = Mesh(); panzer(pz, m, w, hp, zust, rng, delle)
     bl = Mesh(); endleiste(bl, m, w, hp)
     bi = w - 2 * ZB - 0.01
