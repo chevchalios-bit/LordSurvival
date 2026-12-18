@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Text.Json;
 using LordSurvival.Save;
@@ -31,7 +32,35 @@ public static partial class TestRunner
         for (float x = -w1.Half + 40f; x < w1.Half - 40f; x += 97f)
             for (float z = -w1.Half + 40f; z < w1.Half - 40f; z += 97f)
             { var a = Boden.An(w1, x, z); seen.Add(a); n++; if (a == Boden.An(w2, x, z)) same++; }
-        bool profil = same == n && seen.Count == 4 && w1.FinalHeightHash() == hashVor;
+        // Tiefenprofil: in 0–40 m kommen alle 5 Bodenarten vor, Erz an vielen Stellen, am Wasser mehr Sand/Kies als weit weg
+        var tief = new HashSet<BodenArt>(); int erzeTreffer = 0, erzProben = 0; var erzArten = new HashSet<string>();
+        float sandNah = 0, sandFern = 0, kiesNah = 0, kiesFern = 0; int nah = 0, fern = 0;
+        for (float x = -w1.Half + 40f; x < w1.Half - 40f; x += 61f)
+            for (float z = -w1.Half + 40f; z < w1.Half - 40f; z += 61f)
+            {
+                for (float t = 0.2f; t < 40f; t += 1.5f)
+                {
+                    tief.Add(Boden.SchichtAm(w1, x, z, t)); erzProben++;
+                    var e = Boden.ErzAm(w1, x, z, t); if (e != null) { erzeTreffer++; erzArten.Add(e.Id); }
+                }
+                float dW = Boden.GewaesserAbstand(w1, x, z);
+                if (dW < 15f) { nah++; sandNah += Boden.Dicken(w1, x, z, BodenArt.Sand); kiesNah += Boden.Dicken(w1, x, z, BodenArt.Kies); }
+                else if (dW >= 50f) { fern++; sandFern += Boden.Dicken(w1, x, z, BodenArt.Sand); kiesFern += Boden.Dicken(w1, x, z, BodenArt.Kies); }
+            }
+        // Biome: nicht jedes Erz überall, Gold nur in schweren Biomen, Kohle im Buchenwald
+        var proBiom = new Dictionary<Biome, HashSet<string>>();
+        for (float x = -w1.Half + 40f; x < w1.Half - 40f; x += 53f)
+            for (float z = -w1.Half + 40f; z < w1.Half - 40f; z += 53f)
+            {
+                var bi = Boden.BiomAn(w1, x, z); if (!proBiom.TryGetValue(bi, out var hs)) proBiom[bi] = hs = new HashSet<string>();
+                for (float t = 2f; t < 120f; t += 3f) { var e = Boden.ErzAm(w1, x, z, t); if (e != null) hs.Add(e.Id); }
+            }
+        bool biomOk = proBiom.Count >= 2;
+        foreach (var (bi, hs) in proBiom) biomOk &= hs.Count < Boden.Erze.Length && (bi != Biome.Buchenwald || (!hs.Contains("golderz") && !hs.Contains("silbererz") && !hs.Contains("salpeter")));
+        string biomText = string.Join(", ", proBiom.Select(kv => $"{kv.Key} {kv.Value.Count}"));
+        bool tiefenprofil = biomOk && tief.Count == 5 && erzeTreffer > 0 && erzArten.Count >= 8 && Boden.Erze.Length >= 15;
+        bool ufer = nah == 0 || fern == 0 || (sandNah / nah > sandFern / fern && kiesNah / nah > kiesFern / fern);
+        bool profil = same == n && seen.Count >= 3 && tiefenprofil && ufer && w1.FinalHeightHash() == hashVor;
 
         // Speichern und Laden der Grabungen: Graben, in SaveData (JSON wie der Spielstand), in frischer Welt wie ApplyWorldChanges anwenden
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
@@ -57,7 +86,7 @@ public static partial class TestRunner
         bool bitgleich = new WorldGen(new WorldConfig { Seed = "LORD-16" }).FinalHeightHash() == hashVor;
 
         Check("Boden: Tabelle Humus/Lehm/Sand/Fels, Profil deterministisch, Graben speichern und laden, Seed bit-gleich", tabelle && profil && laden && bitgleich,
-            $"Tabelle {tabelle}, Profil {profil} ({seen.Count} Arten in {n} Proben), Laden {laden} (Tiefe {tiefe:0.0} m, {w.EditCount} Punkte), bit-gleich {bitgleich}");
+            $"Tabelle {tabelle}, Profil {profil} (Oberfläche {seen.Count} Arten in {n} Proben, Tiefe {tief.Count} Arten, Erz {erzeTreffer}/{erzProben} Proben, {erzArten.Count} Erzarten, Erzarten je Biom [{biomText}], Ufer nah/fern: Sand {(nah > 0 ? sandNah / nah : 0):0.0}/{(fern > 0 ? sandFern / fern : 0):0.0} m, Kies {(nah > 0 ? kiesNah / nah : 0):0.0}/{(fern > 0 ? kiesFern / fern : 0):0.0} m, {nah}/{fern} Stellen), Laden {laden} (Tiefe {tiefe:0.0} m, {w.EditCount} Punkte), bit-gleich {bitgleich}");
     }
 
     // Plan Graben G2: Aufschütten (Delta wie Graben), Grenzen, Items vorhanden

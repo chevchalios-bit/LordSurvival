@@ -3390,10 +3390,13 @@ public partial class Main : Node3D
             _player.Noise(10f, 0.5f);
             // Ertrag nach Bodenart (Plan Graben G2): Humus→Erde, Lehm→Lehm, Sand→Sand, Fels→Stein (Fels nur mit Spitzhacke), Menge nach abgetragenem Volumen (1 m² je Schlag)
             bool pick = inv.Count("spitzhacke") > 0;
-            var art = LordSurvival.World.Boden.An(_w, at.X, at.Z);
+            float tiefe = _w.DepthBelowOriginal(at.X, at.Z);
+            var art = LordSurvival.World.Boden.SchichtAm(_w, at.X, at.Z, tiefe);
             float menge = LordSurvival.World.Boden.ItemMenge(art, amount);
             int n = (int)menge + (GD.Randf() < menge - (int)menge ? 1 : 0);
             string got = art == LordSurvival.World.BodenArt.Fels && !pick ? null : LordSurvival.World.Boden.ItemId(art);
+            var erz = LordSurvival.World.Boden.ErzAm(_w, at.X, at.Z, tiefe);   // Erzader in dieser Tiefe: statt Boden ein Erzstück (Fels nur mit Spitzhacke)
+            if (erz != null && (erz.Wirt != LordSurvival.World.BodenArt.Fels || pick) && GD.Randf() < 0.5f) { got = erz.Id; n = 1; }
             if (got != null && n > 0) { inv.Add(got, n); _hud.Message($"+{n} {Inventory.Defs[got].Name}", _now, 1.2f); }
             DigForTreasure(new Vector2(at.X, at.Z), vi, vj);
         }

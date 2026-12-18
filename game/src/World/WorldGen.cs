@@ -744,6 +744,9 @@ public sealed partial class WorldGen
         return u + v <= 1f ? H(k) + (H(k + 1) - H(k)) * u + (H(k + N) - H(k)) * v : H(k + N + 1) + (H(k + N) - H(k + N + 1)) * (1 - u) + (H(k + 1) - H(k + N + 1)) * (1 - v);
     }
 
+    /// <summary>Wie tief das Gelände an dieser Stelle unter der ursprünglichen Oberfläche liegt (m, ≥ 0).</summary>
+    public float DepthBelowOriginal(float x, float z) => MathF.Max(0f, OriginalHeight(x, z) - Height(x, z));
+
     public DigResult Dig(float x, float z, float amount, out int vi, out int vj)
     {
         (vi, vj) = VertexOf(x, z);   // 2-m-Index für Neuaufbau und Meldungen
