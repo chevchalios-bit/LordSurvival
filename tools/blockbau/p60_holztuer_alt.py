@@ -270,10 +270,10 @@ def zarge_haus(M, m, b, zc):
 _GLAS = {}
 
 
-def glas_mat(zust, riss=None, web=True, ton=None):
+def glas_mat(zust, riss=None, web=True, ton=None, milch=False):
     """Fensterglas als Aufleger-Textur (UV 0..1 je Scheibe): dunkel spiegelnd, gruenlicher Rand, Staub-/Regenschlieren, Schmutz in den
     Kittfalz-Ecken, Fliegendreck und ein Spinnweb in einer Ecke. Eigen (prozedural), Alpha-Blend."""
-    key = (zust, riss, web, ton)
+    key = (zust, riss, web, ton, milch)
     if key in _GLAS: return _GLAS[key]
     from PIL import Image, ImageDraw, ImageFilter
     import io
@@ -285,6 +285,11 @@ def glas_mat(zust, riss=None, web=True, ton=None):
         return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255
     rand = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))
     col = np.zeros((N, N, 3), np.float32) + np.array(ton[0] if ton else (12, 16, 17)); al = np.full((N, N), ton[1] if ton else 0.93, np.float32)
+    if milch:                                                             # BB1 1812b Milchglas "wie lackierte Kacheln": Tiefe + Staub
+        col = col * (1.0 - 0.14 * yy[..., None]) * (0.94 + 0.12 * rausch((5, 5))[..., None])        # unten dunkler, Feld leicht ungleich
+        col = col + (rausch((256, 256)) - 0.5)[..., None] * 16 + (rausch((64, 64)) - 0.5)[..., None] * 10   # Struktur/Satinierung
+        sohle = np.exp(-(1 - yy) / 0.11) * (0.6 + 0.3 * st) * (0.6 + 0.4 * rausch((40, 4)))           # Staubkante auf der unteren Leiste
+        col = col * (1 - sohle[..., None]) + np.array([96, 88, 74]) * sohle[..., None]
     gr = np.clip(1 - rand / 0.03, 0, 1); col = col * (1 - gr[..., None]) + np.array([40, 62, 52]) * gr[..., None]; al = np.maximum(al, 0.8 * gr)
     # Staubschleier + Regenschlieren (senkrecht, von oben nach unten auslaufend)
     staub = np.clip(rausch((6, 6)) * 0.6 + rausch((24, 24)) * 0.4 - 0.35, 0, 1) * (0.24 + 0.26 * st)

@@ -381,7 +381,7 @@ def _kern_fenster(B, m, y0, zl, fx, fy0, fy1):
 
 GLASVAR = {"alu": dict(rahmen=(196, 198, 200), ton=((62, 82, 88), 0.72), sockel=True),
            "schwarz": dict(rahmen=(34, 35, 37), ton=((44, 54, 58), 0.8), sockel=False),
-           "milch": dict(rahmen=(34, 35, 37), ton=((214, 218, 218), 0.9), sockel=False)}
+           "milch": dict(rahmen=(34, 35, 37), ton=((172, 178, 178), 0.9), sockel=False, milch=True)}   # 214 wirkte im Spiel wie weisser Lack
 MULL = (-0.715, 0.0, 0.715)
 
 
@@ -408,7 +408,7 @@ def _glas_sektion(B, m, i, zust, zl, glas, rng, var):
             bx(B, m["alu_panel"], xa, xb, gy0, gy1, z0 + 0.012, z1 - 0.012, ch=0.002)
             continue
         gz = glas[(i * 4 + k) % len(glas)]
-        P60.scheibe(B, P60.glas_mat(gz, web=(i == 2 and k == 3), ton=v["ton"]), xa + 0.006, xb - 0.006, gy0 + 0.006, gy1 - 0.006, zl - DS / 2, gz, rng)
+        P60.scheibe(B, P60.glas_mat(gz, web=(i == 2 and k == 3), ton=v["ton"], milch=v.get("milch", False)), xa + 0.006, xb - 0.006, gy0 + 0.006, gy1 - 0.006, zl - DS / 2, gz, rng)
 
 
 def sek_pose(P, i, d):
