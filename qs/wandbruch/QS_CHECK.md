@@ -88,3 +88,8 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - Cloud-Test (Haus 30×20×8, 4 Raketen, samt Vorbereiten): ~40 MB je Rakete (vorher 156–279 MB), Test-Grenze ≤ 80 MB. Netz bit-gleich (Hash-Proben unverändert). Suite 346/346, Rauchtest ok.
 - Mehrkern: Werkbank-Speicher je Faden bleibt belegt (einige MB je Pool-Faden), dafür keine Belegung je Rakete.
 - Offen: Hänger 3,1 s nicht nachstellbar (Cloud-Messlauf zu langsam) → PC-Messung.
+
+## Runde 3 – af690024
+- Gen0-Budget (DOTNET_GCgen0size, System.GC.Gen0Size) wirkt in .NET 8 nicht (Kleintest: gleiche Zahl Läufe). Große Felder > 85 KB (LOH) lösen volle Bereinigungen aus.
+- MeshBuilder-Vorrat für V/N/C (nach Vorbereiten, max. 96 MB), keine Delegaten/LINQ je Punkt in Fracture (Einfügesortierung wie List.Sort ≤ 16, erstes Minimum wie OrderBy.First).
+- Cloud: ~32 MB je Rakete. Netz bit-gleich. WandBruchTest 49/49, Suite 345/346 (nur Blutmond-Pulk, bekanntes Cloud-Rauschen), Rauchtest ok. PC-Messung über BB1 ~06:20 Berlin.
