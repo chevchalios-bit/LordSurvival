@@ -53,7 +53,8 @@ uniform vec3 streu_ton = vec3(0.66, 0.70, 0.66);   // Scans sind orange fotograf
 uniform float streu_saett = 0.55;
 uniform float streu_deck = 2.6;                   // Deckung des Teppichs (Alpha × Faktor): durchgehend statt Flecken
 uniform float streu_fern = 60.0;
-uniform vec3 moos_ton = vec3(1.25, 1.45, 1.0);   // Moos (Lagen 8/9) sattgrün wie Referenz 02
+uniform float streu_relief = 0.035;   // Relief aus der Streu-Helligkeit (Bildschirmableitungen, keine Abtastung): Zweige/Zapfen werfen Licht
+uniform vec3 moos_ton = vec3(1.05, 1.2, 0.85);   // Moos (Lagen 8/9) sattgrün wie Referenz 02
 
 float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
 
@@ -314,11 +315,19 @@ void fragment() {
 			if (mo > 0.01) {
 				vec2 qm = mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * wpos.xz;
 				vec4 sm = texture(streu_alb, vec3(qm / (streu_meter * 1.3) + vec2(0.13, 0.52), wr(wpos.xz * 0.09 + vec2(2.0, 9.0)) > 0.5 ? 8.0 : 9.0));
-				float dM = clamp(sm.a * 1.6, 0.0, 1.0) * mo;
+				float dM = smoothstep(0.1, 0.85, sm.a) * mo * (0.55 + 0.45 * g_hi);   // weicher Rand, Nadeln liegen teils obenauf (Aufkleber-Kanten, Cloud R6)
 				c = mix(c, sm.rgb * moos_ton, dM);
 				s_n.xy *= 1.0 - 0.5 * dM;
 			}
 			c = mix(c, fb, dB);
+			// Relief (Lord-Referenz 01/02: Zweige liegen erhaben): Höhe = Helligkeit der Streu, Oberflächengradient nach Mikkelsen
+			float hs = (dot(fa, LW) * dA + dot(fb, LW) * dB * 1.5) * (1.0 - fern_k);
+			vec3 dpx = dFdx(wpos), dpy = dFdy(wpos);
+			vec3 r1 = cross(dpy, wnrm), r2 = cross(wnrm, dpx);
+			float det = dot(dpx, r1);
+			vec3 sg = sign(det) * (dFdx(hs) * r1 + dFdy(hs) * r2) / max(abs(det), 1e-6);
+			vec2 rel = -sg.xz * streu_relief;
+			s_n.xy += rel / max(1.0, length(rel) / 0.6);
 			s_rough = mix(s_rough, 0.9, max(dA, dB));
 			s_n.xy *= 1.0 - 0.6 * dA;            // Streu deckt Kiesel/Steine des Scans zu
 			s_ao *= mix(1.0, 0.8, dB);            // unter Zweigen dunkler (Kontakt)
