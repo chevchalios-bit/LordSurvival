@@ -33,6 +33,11 @@ public partial class FahrzeugHud : Control
     private Vehicle _v;
     private string _defId;
     private float _groesse = 1f;
+    /// <summary>Deckkraft des Tachos (1 = voll, <see cref="Blass"/> = Hand darunter). Lord 18.12. Karte „Unten rechts, durchsichtig“.</summary>
+    public float Deckkraft { get; private set; } = 1f;
+    public const float Blass = 0.3f;
+    /// <summary>Rechte Hand/Griffende liegt unter dem Tacho (mit Rand von 3 % der Bildhöhe für die Faust)?</summary>
+    public static bool HandDarunter(Rect2 lage, Vector2 griffPx, float vpY) => lage.Grow(vpY * 0.03f).HasPoint(griffPx);
     private Vector2 _vp;
     private TextureRect _nadelG, _schattenG, _nadelL, _schattenL, _nadelR, _schattenR;
     private Label _kmh, _last, _name;
@@ -83,8 +88,30 @@ public partial class FahrzeugHud : Control
             // rechts über der rechten Hand (Lord 18.12. „unten rechts“, Bild-QS: Motorradgriff frei): Lenker, Lenkrad, Hände und Hinweiszeile bleiben frei (PC 0431d)
             Position = Lage(vp, _groesse).Position;
         }
+        // Hand unter dem Tacho → blass (in ~0,15 s), sonst wieder voll
+        float ziel = 1f;
+        var cam = GetViewport().GetCamera3D();
+        if (cam != null && GodotObject.IsInstanceValid(_v.GripR))
+        {
+            var lage = Lage(vp, _groesse);
+            foreach (var w in GriffPunkte(_v))
+                if (!cam.IsPositionBehind(w) && HandDarunter(lage, cam.UnprojectPosition(w), vp.Y)) { ziel = Blass; break; }
+        }
+        Deckkraft = Mathf.MoveToward(Deckkraft, ziel, (float)delta / 0.15f);
+        if (Modulate.A != Deckkraft) Modulate = new Color(1f, 1f, 1f, Deckkraft);
         Takt((float)delta);
     }
+
+    private readonly Vector3[] _griffPunkte = new Vector3[2];
+    /// <summary>Rechtes Griffende und rechte Faust (Welt). Ohne Speicherbelegung.</summary>
+    private Vector3[] GriffPunkte(Vehicle v)
+    {
+        _griffPunkte[0] = v.GripR.GlobalPosition;
+        _griffPunkte[1] = FaustR?.Invoke() ?? v.GripR.GlobalPosition;
+        return _griffPunkte;
+    }
+    /// <summary>Weltlage der gezeichneten rechten Faust (vom Spiel gesetzt, RiderArms.FaustWelt).</summary>
+    public Func<Vector3> FaustR;
 
     /// <summary>Ein Bild: Werte lesen (außer Manuell) und Nadeln, Zahlen, Lampen nachführen. Ohne Speicherbelegung, solange sich Zahlen und Lampen nicht ändern.</summary>
     public void Takt(float dt)

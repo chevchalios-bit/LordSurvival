@@ -81,6 +81,33 @@ public partial class Main
     /// <summary>Ohne Fenster (--headless) keine Bilder: nur Messwerte (schnell in der Cloud).</summary>
     private static bool FpOhneBild => DisplayServer.GetName() == "headless" || System.Environment.GetEnvironmentVariable("LS_FP_OHNEBILD") == "1";   // LS_FP_OHNEBILD=1: Leistungslauf ohne Bildaufnahmen/Außenkamera (Ober-QS 18.12.: Regel R in freier Fahrt belegen)
 
+    /// <summary>Liegt die rechte Faust/das rechte Griffende unter dem Tacho (16:9 selbst gerechnet, Größe aus den Einstellungen)?
+    /// Bild-QS 18.12. PC 0431g: Motorrad – rechter Griff in der Kurve unter dem Tacho → Lord 18.12. „Unten rechts, durchsichtig“.</summary>
+    private bool FpHandUnterTacho(Vehicle v)
+    {
+        var cam = _player.Cam; var camInv = cam.GlobalTransform.AffineInverse();
+        float tv = MathF.Tan(Mathf.DegToRad(cam.Fov * 0.5f)), th = tv * 16f / 9f;
+        var vp = new Vector2(1920, 1080);
+        var r = LordSurvival.UI.FahrzeugHud.Lage(vp, LordSurvival.UI.FahrzeugHud.Groessen[Math.Clamp(LordSurvival.UI.Menu.GameSettings.Current.FahrzeugHudGroesse, 0, 2)]);
+        foreach (var w in new[] { v.GripR.GlobalPosition, _riderArms?.FaustWelt(true) ?? v.GripR.GlobalPosition })
+        {
+            var l = camInv * w; if (l.Z > -0.05f) continue;
+            var px = new Vector2((0.5f + 0.5f * (l.X / -l.Z) / th) * vp.X, (0.5f - 0.5f * (l.Y / -l.Z) / tv) * vp.Y);
+            if (System.Environment.GetEnvironmentVariable("LS_FP_TACHO") == "1") GD.Print($"TACHOGRIFF px={px / vp} cam={cam.UnprojectPosition(w) / GetViewport().GetVisibleRect().Size} vp={GetViewport().GetVisibleRect().Size} r={r.Position / vp}-{r.End / vp} a={_fahrzeugHud?.Deckkraft}");
+            if (LordSurvival.UI.FahrzeugHud.HandDarunter(r, px, vp.Y)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Tacho-Prüfung je Bild: Hand ≥ 0,3 s unter dem Tacho → muss blass sein; Hand frei ≥ 0,3 s → voll.</summary>
+    private sealed class FpTachoZaehler { public int Unter, Frei, UnterLang, FalschVoll, FalschBlass; }
+    private void FpTachoTakt(Vehicle v, FpTachoZaehler z)
+    {
+        float a = _fahrzeugHud?.Deckkraft ?? 1f;
+        if (FpHandUnterTacho(v)) { z.Unter++; z.Frei = 0; if (z.Unter >= 36) { z.UnterLang++; if (a > LordSurvival.UI.FahrzeugHud.Blass + 0.05f) z.FalschVoll++; } }
+        else { z.Frei++; z.Unter = 0; if (z.Frei >= 36 && a < 0.95f) z.FalschBlass++; }
+    }
+
     private async Task FpShot(string name)
     {
         if (FpOhneBild) return;
@@ -138,6 +165,7 @@ public partial class Main
         _fp.AppendLine($"# Fahrzeugprobe {VehicleDef.All[_fpId].Name} {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · {OS.GetName()} · {RenderingServer.GetVideoAdapterName()}");
         _fp.AppendLine();
         Engine.MaxPhysicsStepsPerFrame = 40;   // Cloud: wenige Bilder je Sekunde, Physik soll trotzdem in Echtzeit laufen (Beta-Test-Lehre)
+        if (DisplayServer.GetName() == "headless") GetWindow().Size = new Vector2I(1920, 1080);   // Headless-Fenster ist quadratisch – Tacho/Hand-Prüfung im Spielformat 16:9
         StartWorld("LORD-16", null, false);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         var spot = SmokeFreeSpot();
@@ -244,12 +272,13 @@ public partial class Main
         await FpTicks(120 * 2);
         // 5) Kurve links (Tasten), Wendekreis aus Gierrate
         inp.Lenken = -1f; float yaw0 = v.Sim.Yaw; float leanMax = 0; float blick0 = FpBlickVersatz(v);
-        for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); if (i == 160) await FpShot("05_kurve_links_ego");
+        var tachoZ = new FpTachoZaehler(); for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); FpTachoTakt(v, tachoZ); if (i == 160) await FpShot("05_kurve_links_ego");
             if (v.Vierrad && System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 15 == 0) GD.Print($"SPUR t={i / 120f:0.00} v={v.Sim.Speed:0.0} roll={Mathf.RadToDeg(v.Sim.Lean):0} steer={Mathf.RadToDeg(v.Sim.Steer):0.0} up={v.Fahrgestell.GlobalTransform.Basis.Y} pos={v.GlobalPosition} " + string.Join(" ", System.Linq.Enumerable.Select(v.RadWerte(), r => $"{r.last:0}{(r.kontakt ? "" : "!")}"))); }
         float rate = Mathf.Wrap(v.Sim.Yaw - yaw0, -Mathf.Pi, Mathf.Pi) / 2f;
         float radius = MathF.Abs(rate) > 1e-3f ? MathF.Abs(v.Sim.Speed / rate) : 999f;
         FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && (v.Vierrad ? v.RaederAmBoden >= 3 && leanMax < 0.35f : leanMax > 0.05f) ? "ok" : "FEHLER")}");
         float blickDrift = MathF.Abs(Mathf.RadToDeg(Mathf.AngleDifference(blick0, FpBlickVersatz(v))));
+        FpLine($"Tacho blass, wenn die rechte Hand darunter liegt (Kurve): {tachoZ.UnterLang} Bilder Hand darunter, davon {tachoZ.FalschVoll} voll; {tachoZ.FalschBlass} Bilder blass ohne Hand {(tachoZ.FalschVoll == 0 && tachoZ.FalschBlass == 0 ? "ok" : "FEHLER")}");
         FpLine($"Blick dreht in der Kurve mit (Tastenlenkung): Versatz Blick–Fahrtrichtung ändert sich um {blickDrift:0} ° {(blickDrift < 10f ? "ok" : "FEHLER")}");   // PC 0431c: sonst eigener Kopf/Schulter im Bild
         await FpOutside(v, "06_kurve_aussen", 4.0f, -1f, 1.4f);
         inp.Lenken = 0f;
@@ -340,6 +369,7 @@ public partial class Main
         float gripLenk = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
         string lenkInfo = _riderArms?.Info ?? "";
         FpLine(float.IsNaN(gripLenk) ? "Arme bei Lenkeinschlag: nicht geladen" : $"Arme bei Lenkeinschlag {Mathf.RadToDeg(v.Sim.Steer):0}°{(v.HatLenkrad ? $" (Lenkrad {Mathf.RadToDeg(v.Sim.Steer * v.Def.LenkradFaktor):0}°, Hände bis {v.Def.HandMitdrehen:0}°)" : "")}: {gripLenk * 100f:0.0} cm ({lenkInfo}) {(gripLenk < 0.015f && _riderArms.LetzteFaustL < 0.015f && _riderArms.LetztesHandgelenk < (v.HatLenkrad ? 45f : 65f) ? "ok" : "FEHLER")}");
+        { bool unter = FpHandUnterTacho(v); float a = _fahrzeugHud?.Deckkraft ?? 1f; FpLine($"Tacho bei Lenkeinschlag: Hand {(unter ? "darunter" : "frei")}, Deckkraft {a:0.00} {((unter ? a <= LordSurvival.UI.FahrzeugHud.Blass + 0.05f : a >= 0.95f) ? "ok" : "FEHLER")}"); }
         if (v.Def.Sattel != null && _riderBody != null && GodotObject.IsInstanceValid(_riderBody))
             FpLine($"Schultern bei Lenkeinschlag: Körper {_riderBody.SchulterFehler * 100f:0.0} cm an den Armen {(_riderBody.SchulterFehler < 0.03f ? "ok" : "FEHLER")}");   // PC 0431h: Arme schoben die Schulter vor, Körper nicht (4 cm)
         await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;

@@ -37,7 +37,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         _hud.AddChild(hv);
         _hud.MoveChild(hv, 0);
         _hud.View = hv;
-        _fahrzeugHud = new UI.FahrzeugHud(); _hud.AddChild(_fahrzeugHud);   // Tacho beim Fahren (Lord 17.12.)
+        _fahrzeugHud = new UI.FahrzeugHud { FaustR = () => _riderArms != null && GodotObject.IsInstanceValid(_riderArms) && _riderArms.Visible ? _riderArms.FaustWelt(true) : _player?.Riding?.GripR?.GlobalPosition ?? Vector3.Zero }; _hud.AddChild(_fahrzeugHud);   // Tacho beim Fahren (Lord 17.12.)
         _hud.Menu.Visible = false;
         _uiLayer = new CanvasLayer { Layer = 5 };
         AddChild(_uiLayer);
