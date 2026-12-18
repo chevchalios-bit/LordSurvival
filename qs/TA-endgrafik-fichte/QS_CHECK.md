@@ -178,3 +178,8 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Sträucher: Robinien-Atlas dunkler als Birkenlaub (Median 39/55/5 gegen 56/86/17) → `TreeModels.StrauchTon` 1,35/1,45/1,7.
 - Tafel `stufe5c_fichte/unterholz_r12_vorher_nachher.jpg` (oben Sträucher R11 → R12, unten Jungfichten R10b → R12). BaumScanTest 46/46.
 - Selbstnote (streng): Sträucher 7,5, Jungfichten 8. Kosten neu messen (doppelte Dreiecke der Jungfichten, erwartet klein: R11 ±0,00 ms).
+
+## Runde 13 (Kosten-Kandidat Fichtenschatten, p99 +0,57 ms)
+- Verdacht aus R9: Schattenpass der Alpha-Karten. Volle Fichten werfen ihren Schatten jetzt nur bis `TreeModels.SchattenNahM` = 50 m; von 50 bis 110 m zeichnen sie ohne Schatten, den Schatten wirft der Impostor (nur Schatten, wie schon hinter 110 m). `LS_AUS=fichtenschatten` = alter Stand. Birken unverändert.
+- Test „Fichten-Schattenstufe …“ prüft die Knoten an/aus und dass Birken gleich bleiben. BaumScanTest 47/47.
+- Kein Cloud-Waldbild (Wald-Render >10 min); Bild + Messung am PC: Wald 120 s normal gegen LS_AUS=fichtenschatten (GPU Ø, p99), dazu =wald und =fichte_nah je an/aus, um einen Schattensprung bei 50 m zu sehen. Nur übernehmen, wenn p99 sinkt und kein sichtbarer Sprung.

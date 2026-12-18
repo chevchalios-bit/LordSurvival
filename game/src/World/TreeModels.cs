@@ -213,6 +213,10 @@ public static class TreeModels
     private const string StrauchPfad = "res://assets/baeume/strauch/";
     /// <summary>Robinien-Atlas ist dunkler als die Birken-Blätter (Median 39/55/5 gegen 56/86/17) → aufhellen, damit Strauch und Birke zusammenpassen.</summary>
     public static readonly Vector3 StrauchTon = new(1.35f, 1.45f, 1.7f);
+    /// <summary>Fichten-Schattenstufe (Liste P p99 +0,57 ms, Verdacht Schattenpass der Alpha-Karten): volle Fichten werfen ihren Schatten
+    /// nur bis SchattenNahM, dahinter wirft der Impostor (nur Schatten) ihn. LS_AUS=fichtenschatten = alle vollen Fichten mit Schatten (alt).</summary>
+    public const float SchattenNahM = 50f;
+    public static bool FichtenSchattenGeteilt => !LordSurvival.Env.EnvController.Aus("fichtenschatten");
     public static bool StraeucherAktiv => !LordSurvival.Env.EnvController.Aus("straeucher");
     public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
@@ -370,6 +374,7 @@ public static class TreeModels
     private static Node3D ScanHalter(List<Transform3D> list, int lod, Vector3 center, float nahM, string[] names, string[] jung)
     {
         bool unterholz = jung == JungbirkenNamen;   // Farbstreuung: Laubbaum-Farben nur bei Birken
+        bool schattenGeteilt = names == NadelNamen && FichtenSchattenGeteilt && lod == 0 && nahM > SchattenNahM;
         var holder = new Node3D { Position = center };
         var r = new Rng((ulong)list.Count * 31 + 7);
         var groups = new List<(Transform3D t, Color c)>[names.Length];
@@ -391,6 +396,18 @@ public static class TreeModels
                 if (groups[g].Count == 0) continue;
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Birke(names[g]), InstanceCount = groups[g].Count };
                 for (int k = 0; k < groups[g].Count; k++) { mm.SetInstanceTransform(k, groups[g][k].t); mm.SetInstanceColor(k, groups[g][k].c); }
+                if (schattenGeteilt)
+                {
+                    // Nah: volle Fichte mit eigenem Schatten bis SchattenNahM, dahinter dieselbe Fichte ohne Schatten (harter Wechsel,
+                    // gleiche Geometrie → nur der Schatten wechselt auf den Impostor-Schatten unten)
+                    holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = SchattenNahM, Name = "SchattenNah_" + g });
+                    holder.AddChild(new MultiMeshInstance3D
+                    {
+                        Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = SchattenNahM, VisibilityRangeEnd = nahM,
+                        VisibilityRangeEndMargin = UeberblendM, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self, Name = "OhneSchatten_" + g,
+                    });
+                    continue;
+                }
                 holder.AddChild(new MultiMeshInstance3D
                 {
                     Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM,
@@ -473,6 +490,12 @@ public static class TreeModels
                 VisibilityRangeBeginMargin = lod == 0 ? UeberblendM : 0f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self,
                 Name = "Impostor",
             });
+            if (schattenGeteilt && ImpostorSchatten != GeometryInstance3D.ShadowCastingSetting.Off)
+                holder.AddChild(new MultiMeshInstance3D
+                {
+                    Multimesh = mi, CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, VisibilityRangeBegin = SchattenNahM, VisibilityRangeEnd = nahM,
+                    Name = "ImpostorSchattenMitte",
+                });
         }
         return holder;
     }
