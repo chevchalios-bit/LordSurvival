@@ -161043,6 +161043,562 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "Deckel aufgehebelt, Ecke verbogen, Schrauben fehlen, verkantet im Rahmen"
+  },
+  "ls_block_kuehlraum_tuer_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "alt_masse_m": [
+    2.0,
+    2.1,
+    0.23
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_hinten.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_hinten_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.98,
+    1.98,
+    0.323
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Delle unten"
+  },
+  "ls_block_kuehlraum_tuer_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_mitte.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_mitte_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.98,
+    1.98,
+    0.466
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Delle unten"
+  },
+  "ls_block_kuehlraum_tuer_2x2_offen": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_offen.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.58
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "offen 14 Grad (statisch, so weit die Zelle erlaubt)",
+   "ruhelage": "offen"
+  },
+  "ls_block_kuehlraum_tuer_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_vorn.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_vorn_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    2.0,
+    0.298
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.6,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_kuehlraum_tuer_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.98,
+    1.98,
+    0.306
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kuehlraum",
+   "familie": "kuehlraumtuer_alt",
+   "bauart": "drehtuer_2x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    1.85,
+    1.925
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Delle unten"
   }
  }
 }
