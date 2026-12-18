@@ -112,9 +112,10 @@ def mats66(zust):
     dunkler Knotenrost, Betonfuss."""
     m = dict(P65.mats(zust)); st = m["st"]
     if st not in _M66:
-        k = (0, 6, 10)[st]
-        lack = P65.PH.mat("blue_metal_plate", 2.5, name="ls_zmh2_eisenglimmer" + ["", "_alt", "_kaputt"][st], tint=(82 + k, 91 + k, 114 + k - 4), ruhig=0.55 if st == 0 else 0.3,
-                          n=512, metal=0.45, rough=0.55 + 0.1 * st, dunkel=0.8, flach=0.25)
+        k = (0, 12, 18)[st]
+        lack = P65.PH.mat("blue_metal_plate", 2.5, name="ls_zmh2_eisenglimmer" + ["", "_alt", "_kaputt"][st], tint=(64 + k, 69 + k, 80 + k), ruhig=0.55 if st == 0 else 0.3,
+                          n=512, metal=0.15, rough=0.68 + 0.1 * st, dunkel=0.8, flach=0.25,   # BB1 1812b: Glanz spiegelte Himmel hellblau
+                          rost_von="rusty_metal_02" if st else None, rost=(0, 0.24, 0.34)[st], rost_ton=0.6, rost_flecken=(0, 0.14, 0.2)[st], saat=66)
         rostd = P65.PH.mat("rusty_metal_02", 0.4, name="ls_zmh2_rost_dunkel", n=256, tint=(54, 38, 29), metal=0.15, rough_add=0.35, ruhig=0.15)
         beton = P65.PH.mat("concrete", 2.0, name="ls_zmh2_betonfuss" + ["", "_alt", "_kaputt"][st], n=512, metal=0.0, grau=0.75, dunkel=0.92 - 0.08 * st)
         staub = P65.PH.mat("blue_metal_plate", 1.0, name="ls_zmh2_staub" + ["", "_alt", "_kaputt"][st], tint=(98 + k, 102 + k, 108 + k), ruhig=0.6, n=256,

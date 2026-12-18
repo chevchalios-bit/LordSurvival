@@ -31,11 +31,12 @@ def mats(zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     if st in _C: return _C[st]
     sfx = ["", "_alt", "_kaputt"][st]
-    kreide = (0, 7, 12)[st]                                                     # Pulverlack ausgekreidet: heller, matter
+    kreide = (0, 12, 18)[st]                                                     # Pulverlack ausgekreidet: heller, matter
     lack = PH.mat("blue_metal_plate", 2.5, name="ls_zhm_anthrazit" + sfx, tint=(50 + kreide, 56 + kreide, 66 + kreide - 2), ruhig=0.6 if st == 0 else 0.3, n=512,
-                  metal=0.0, dunkel=0.8, rough_add=0.1 + 0.15 * st, flach=0.3)
+                  metal=0.0, dunkel=0.8, rough_add=0.1 + 0.15 * st, flach=0.3,
+                  rost_von="rusty_metal_02" if st else None, rost=(0, 0.24, 0.34)[st], rost_ton=0.6, rost_flecken=(0, 0.14, 0.2)[st], saat=65)   # BB1 1812b: Zustaende deutlicher
     draht = PH.mat("blue_metal_plate", 1.0, name="ls_zhm_draht" + sfx, tint=(48 + kreide, 54 + kreide, 63 + kreide - 2), ruhig=0.7, n=256, metal=0.0, dunkel=0.8,
-                   rough_add=0.15 * st, flach=0.4)
+                   rough_add=0.15 * st, flach=0.4, rost_von="rusty_metal_02" if st else None, rost=(0, 0.18, 0.32)[st], rost_ton=0.6, rost_flecken=(0, 0.08, 0.14)[st], saat=651)
     staub = PH.mat("blue_metal_plate", 1.0, name="ls_zhm_staub" + sfx, tint=(112 + kreide, 108 + kreide, 98 + kreide), ruhig=0.7, n=256, metal=0.0, dunkel=0.8,
                    rough_add=0.3, flach=0.4)                                    # Staub/Kalkspritzer am unteren Mattenrand
     kunst = klemmen_mat()
