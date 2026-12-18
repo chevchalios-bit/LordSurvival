@@ -267,6 +267,12 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
             nff = N.new("ShaderNodeMath"); nff.operation = "MULTIPLY_ADD"; nff.inputs[1].default_value = OPT["rand_fein"]; nff.inputs[2].default_value = -0.5 * OPT["rand_fein"]
             L.new(nzf.outputs["Fac"], nff.inputs[0])
             add2 = N.new("ShaderNodeMath"); add2.operation = "ADD"; L.new(nff.outputs[0], add2.inputs[0]); L.new(add.outputs[0], add2.inputs[1]); add = add2
+        if OPT.get("rost_fuss"):   # BB1 1812b: Rost geht vom Fuss aus (Verlauf nach oben) statt Fleckenkachel
+            sfz = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sfz.inputs[0])
+            fz = N.new("ShaderNodeMapRange"); fz.inputs["From Min"].default_value = 0.0; fz.inputs["From Max"].default_value = max(0.12, hoehe * 0.40)
+            fz.inputs["To Min"].default_value = (lambda w: w.get(stufe, 0.0) if isinstance(w, dict) else w)(OPT["rost_fuss"]); fz.inputs["To Max"].default_value = 0.0
+            L.new(sfz.outputs["Z"], fz.inputs["Value"])
+            add3 = N.new("ShaderNodeMath"); add3.operation = "ADD"; L.new(fz.outputs[0], add3.inputs[0]); L.new(add.outputs[0], add3.inputs[1]); add = add3
         hell = N.new("ShaderNodeRGBToBW"); L.new(img_a.outputs["Color"], hell.inputs[0])
         if OPT.get("hell_max"):   # dunkles Signalrot hat Luminanz ~0,05 und galt halb als Gummi -> hellsten Kanal nehmen
             spc = N.new("ShaderNodeSeparateColor"); L.new(img_a.outputs["Color"], spc.inputs[0])
@@ -326,6 +332,15 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         if img_r is not None:
             sp = N.new("ShaderNodeSeparateColor"); L.new(img_r.outputs["Color"], sp.inputs[0])
             ao_o, ro_o, me_o = sp.outputs[0], sp.outputs[1], sp.outputs[2]
+            # 18.12. (BB1 1812b: Werkbank-Beine blau = Himmel gespiegelt): Metall/Rauheit so nehmen, wie sie am BSDF ankommen
+            # (glTF-Import multipliert Kanal B mit metallicFactor); roher Kanal B machte Lack/Graustahl ~0,75 metallisch.
+            for nm_, ziel in (("Metallic", "me"), ("Roughness", "ro")):
+                si = bsdf.inputs[nm_]
+                if si.is_linked:
+                    if ziel == "me": me_o = si.links[0].from_socket
+                    else: ro_o = si.links[0].from_socket
+                elif ziel == "me":
+                    v3 = N.new("ShaderNodeValue"); v3.outputs[0].default_value = si.default_value; me_o = v3.outputs[0]
         else:
             v = N.new("ShaderNodeValue"); v.outputs[0].default_value = 1.0; ao_o = v.outputs[0]
             v2 = N.new("ShaderNodeValue"); v2.outputs[0].default_value = bsdf.inputs["Roughness"].default_value; ro_o = v2.outputs[0]

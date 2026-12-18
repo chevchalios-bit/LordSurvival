@@ -58,7 +58,7 @@ ab2 = rang(quer(weich(ds, 1.5) + 0.5 * weich(hs, 2), 3, 1)); ab = rang(ab)   # R
 wert = 1.35 * np.minimum(zone, 0.78) + 0.9 * (ab2 - 0.5) + 0.4 * (ab - 0.5)   # Rauschen addiert: zerrissene Raender, Loecher, Splitter
 abpl = (wert > np.percentile(wert, 86.5)).astype(np.float32)   # v9: deutlich mehr abgenutzt (Pruefstelle v8)
 blank = (wert > np.percentile(wert, 99.4)).astype(np.float32)                        # blankes Metall nur im Kern, grau (kein Rostring)
-lack = np.array([0.40, 0.085, 0.07], np.float32)                     # stumpfes Signalrot, ~15 % weniger gesaettigt als v6
+lack = np.array([0.33, 0.10, 0.08], np.float32)                     # BB1 1812b: Lackreste wirkten wie Blut -> stumpferes Ziegelrot
 creme = np.array([0.66, 0.60, 0.48], np.float32)
 glatt_p = hs - weich(hs, 10)
 var = glatt_p[..., None] * 0.18 + (weich(hs, 60) - hs.mean())[..., None] * np.array([0.40, 0.11, 0.09], np.float32)

@@ -123,7 +123,7 @@ def bank(schaden=0):
     WB.reset(); B = WB.Bau(NAME)
     # Texturquelle (HERKUNFT.md BB1 16.12.): Original Fab -> CC0 rusty_metal_02, angeglichen per p49_texturen.py.
     # Das "weisse" alte Spielbild war ein Importfehler (Albedo t2 fehlte), echter Look: rote Platte, graue Beine.
-    st = mat_scan("stahl_grau_verwittert", "wb_bein_grau", 0.55)
+    st = mat_scan("stahl_grau_verwittert", "wb_bein_grau", 0.2)   # BB1 1812b: Beine spiegelten Himmel blau -> lackierter Graustahl
     pl = mat_scan("lack_platte_rot_abgeplatzt", "wb_platte_rot", 0.15)
     naht = WB.mat_einfach("stahl_schweissnaht", (0.20, 0.19, 0.18), 0.7, 1.0)
     ue = 0.035                                                                                  # Plattenueberstand

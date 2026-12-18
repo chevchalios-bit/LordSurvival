@@ -29,6 +29,7 @@ def spind(name, W, D, H, nt, farbe, innen, lueft, text, seed):
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
     lack = WB.mat_lack(farbe); dunkel = WB.mat_einfach("innen_dunkel", (0.05, 0.05, 0.055), 0.8, 0.0)
+    innen_m = WB.mat_einfach("innen_lack_grau", (0.30, 0.30, 0.29), 0.7, 0.0)   # BB1 1812b: Innenraum im Spiel tiefschwarz -> helle Rueckwand
     stahl = WB.mat_einfach("stahl_verzinkt_beschlag", (0.48, 0.49, 0.50), 0.4, 1.0)
     schwarz = WB.mat_einfach("kunststoff_griff_schwarz", (0.03, 0.03, 0.03), 0.55, 0.0)
     messing = WB.mat_einfach("messing_schloss", (0.55, 0.42, 0.18), 0.35, 1.0)
@@ -39,7 +40,7 @@ def spind(name, W, D, H, nt, farbe, innen, lueft, text, seed):
     for (a, b, c, d, e, f) in ((x0, x0 + w, y0, y1, zs, H), (x1 - w, x1, y0, y1, zs, H), (x0, x1, y0, y1, zs, zs + w),
                                (x0, x1, y0, y1, H - w, H), (x0, x1, y1 - w, y1, zs, H)):
         B.box(lack, a, b, c, d, e, f, fase=0.003)
-    B.box(dunkel, x0 + w, x1 - w, y1 - w - 0.002, y1 - w, zs + w, H - w, fase=0.0)
+    B.box(innen_m, x0 + w, x1 - w, y1 - w - 0.002, y1 - w, zs + w, H - w, fase=0.0)
     B.box(lack, x0 + 0.02, x1 - 0.02, y0 + 0.04, y1 - 0.02, 0.0, zs, fase=0.003)                      # Sockel
     for k in range(1, nt):                                                                         # Mittelstege
         xm = x0 + k * W / nt
