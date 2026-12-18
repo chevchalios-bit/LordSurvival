@@ -1445,7 +1445,7 @@ public static partial class TestRunner
         var w32 = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
         GD.Print($"FlatPlot Verteilung ≤2cm/≤10cm/≤50cm/≤1m/>1m: {string.Join("/", bins)}"); GD.Print($"FlatPlot: Höhenhash 3.2 LORD-16 {HeightHash(w32):X16}; {houses} Häuser, Fläche {cellsN} Punkte, davon > 2 cm {cellsBad}, schlimmster {worstFlat:0.000} m; Böschung {ringN} Proben max {worstSlope:0.00}; Straßen {roadN} Proben max {roadWorst:0.00}, > 0,8: {roadSteep}");
         Check("ls-gen-3.3: Grundstücke eben (≤ 2 cm), Böschung ≤ 1:1,4 ohne Stufen, Straßeneinschnitte ohne Felswand (6 Seeds)",
-            houses > 50 && flatBad <= houses / 25 && cellsBad <= cellsN / 500 && ringSteep <= ringN / 50 && roadSteep <= roadN / 30,
+            houses > 50 && flatBad == 0 && cellsBad == 0 && ringSteep <= ringN / 50 && roadSteep <= roadN / 30,
             $"{houses} Häuser, {cellsN} Punkte auf ihren Flächen, > 2 cm {cellsBad}, schlimmster {worstFlat:0.000} m; Böschungsring {ringSteep}/{ringN} über 0,7 (max {worstSlope:0.00}); Straßenrand max {roadWorst:0.00}, {roadSteep}/{roadN} über 0,8; Höhenhash 3.2 {HeightHash(w32):X16}");
     }
 
@@ -1490,6 +1490,8 @@ public static partial class TestRunner
             n > 1000 && steep <= n / 1000 && inTown > 500 && (paths == 0 || pathsFull * 10 >= paths * 9) && yardFull * 10 >= yardN * 9 && oldEmpty,
             $"{n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; {inTown} Ortszellen; Zufahrten voll {pathsFull}/{paths}; Höfe/Lots voll {yardFull}/{yardN}; 3.2 leer {oldEmpty}");
     }
+
+
 
     private static void SkirtTest()
     {

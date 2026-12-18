@@ -564,6 +564,7 @@ public sealed partial class WorldGen
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
         if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
+        if (BlockHouses && Cfg.AtLeast("ls-gen-3.3")) HarmonizeSites();
         foreach (var s in Settlements)
             for (int bi = 0; bi < s.Buildings.Count; bi++)
             {
@@ -900,7 +901,7 @@ public sealed partial class WorldGen
                 float dx = MathF.Max(0, MathF.Max(rect.Position.X - x, x - rect.End.X)), dz = MathF.Max(0, MathF.Max(rect.Position.Y - z, z - rect.End.Y));
                 float d = MathF.Sqrt(dx * dx + dz * dz);
                 float h0 = _padOrig.TryGetValue(k, out var po) ? po : _h[k], nh;
-                if (d <= flatMargin) { nh = pad; _bankCells.Remove(k); }
+                if (MathF.Max(dx, dz) <= flatMargin) { nh = pad; _bankCells.Remove(k); }   // Rechteck (Eckzellen mit)
                 else
                 {
                     float e = d - flatMargin, n = 1f + 0.25f * _n2.Fbm(x * 0.02f, z * 0.02f, 2);
@@ -958,6 +959,32 @@ public sealed partial class WorldGen
         // Zufahrten (RoadKind 13–31) und Wege im Ortsgebiet
         for (int k = 0; k < _ort.Length; k++)
             if (_ort[k] > 0 && _roadKind[k] >= 13) _ort[k] = 255;
+    }
+
+
+    /// <summary>ls-gen-3.3 (Master S18, Bau/Welt-QS R79): Grundstücke, die sich berühren oder bis 6 m nähern, müssen auf EINER Ebene stehen.
+    /// Stehen Nachbarn auf verschiedenen Höhen (Steilhang, bis 97 m in 19 m), bleibt die größte Gruppe gleicher Höhe, die übrigen Häuser entfallen
+    /// (statt zwei Ebenen mit Steilwand dazwischen). Nur Block-Häuser, nur ab 3.3.</summary>
+    private void HarmonizeSites()
+    {
+        var all = new List<(Settlement s, Building b)>();
+        foreach (var s in Settlements) foreach (var b in s.Buildings) if (PoiBlocks.Handles(this, b.Kind)) all.Add((s, b));
+        int n = all.Count; var par = new int[n]; for (int i = 0; i < n; i++) par[i] = i;
+        int Find(int x) { while (par[x] != x) { par[x] = par[par[x]]; x = par[x]; } return x; }
+        var rects = all.Select(t => LevelRect(t.b).Grow(6f)).ToArray();
+        for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (rects[i].Intersects(rects[j])) par[Find(i)] = Find(j);
+        var drop = new HashSet<Building>();
+        foreach (var grp in Enumerable.Range(0, n).GroupBy(Find))
+        {
+            var idx = grp.ToList(); if (idx.Count < 2) continue;
+            var lv = idx.Select(i => LevelHeight(all[i].b)).ToList();
+            if (lv.Max() - lv.Min() <= 0.5f) continue;
+            float keep = idx.GroupBy(i => MathF.Round(LevelHeight(all[i].b))).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).First().Key;
+            foreach (var i in idx) if (MathF.Abs(LevelHeight(all[i].b) - keep) > 0.5f) drop.Add(all[i].b);
+        }
+        if (drop.Count == 0) return;
+        foreach (var s in Settlements) s.Buildings.RemoveAll(b => drop.Contains(b));
+        Log.AppendLine($"ls-gen-3.3 Grundstücke auf einer Ebene: {drop.Count} Häuser an Steilhängen mit abweichender Höhe entfallen");
     }
 
     private void PadDoor(Building b, Opening o)
