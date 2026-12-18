@@ -353,6 +353,16 @@
    "wirkt_auf": "ActionSkills.AddXp"
   },
   {
+   "schluessel": "verstohlenheit",
+   "name": "Verstohlenheit (Ducken und stillstehen)",
+   "kategorie": "Allgemein",
+   "typ": "schalter",
+   "standard": false,
+   "vorbild": "Lords Mod Verstohlenheit (13.11.): Licht ×0,02, Lärm ×0,1, 5 min, 1 h Sperre",
+   "eingebaut": true,
+   "wirkt_auf": "Stealth, Player.NoiseRadius/SightRadius"
+  },
+  {
    "schluessel": "hunger_faktor",
    "name": "Hunger",
    "kategorie": "Überleben",

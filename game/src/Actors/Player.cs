@@ -22,6 +22,9 @@ public partial class Player : CharacterBody3D
     public readonly Survival Surv = new();
     /// <summary>Lernen durch Tun (Aktivitäts-Skills nach UL).</summary>
     public readonly ActionSkills Skills = new();
+    /// <summary>Verstohlenheit (Lords Mod): Ducken + Stillstehen.</summary>
+    public readonly Stealth Hide = new();
+    private float _lastHp = 100f;
     public readonly Inventory Inv = new();
     public ZombieSim Sim;
     public Action<string> Message;
@@ -137,6 +140,8 @@ public partial class Player : CharacterBody3D
             if (Riding != null) n = Riding.NoiseRadius;   // Fahrrad: leise (Master v19 Kap. 11h)
             else if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
             if (_noiseBoostT > 0) n = MathF.Max(n, _noiseBoost);
+            if (_crouch) n *= 1f + Skills.Effect("schleichen", "Noise");
+            if (Hide.On) n *= Stealth.NoiseMul;
             return n;
         }
     }
@@ -145,7 +150,8 @@ public partial class Player : CharacterBody3D
     {
         float s = 16f + 34f * daylight;
         if (Lamp.LightEnergy > 0 && daylight < 0.5f) s += 22f;
-        if (_crouch) s *= 0.6f;
+        if (_crouch) s *= 0.6f * (1f + Skills.Effect("schleichen", "Light"));
+        if (Hide.On) s *= Stealth.LightMul;
         return s;
     }
 
@@ -284,6 +290,9 @@ public partial class Player : CharacterBody3D
         if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
         if (Surv.Has(EffectType.Fracture)) { speed *= 0.55f; _sprinting = false; }
+        if (Surv.Health < _lastHp - 0.01f) Hide.Break();
+        _lastHp = Surv.Health;
+        Hide.Tick(dt, GameRules.StealthOn, _crouch, input.LengthSquared() < 0.01f && onFloor);
         SyncSkills(); if (_crouch) speed *= 1f + Skills.Effect("schleichen", "CrouchSpeed");
         Skills.OnMove(dt, input.LengthSquared() > 0.01f && onFloor, _sprinting, _crouch);
 
@@ -541,6 +550,7 @@ public partial class Player : CharacterBody3D
 
     private void Shoot(Weapons.WeaponDef def)
     {
+        Hide.Break();
         if (_reloadLeft >= 0f) return;
         _attackCd = Weapons.Ballistik.ShotInterval(def);
         int r = RoundsOf(def.Id);
@@ -660,7 +670,7 @@ public partial class Player : CharacterBody3D
     private void SwingHit(Weapons.WeaponDef def)
     {
         if (!IsInsideTree() || Surv.Dead) return;
-        Noise(14f, 1f);
+        Hide.Break(); Noise(14f, 1f);
         float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage"));
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;

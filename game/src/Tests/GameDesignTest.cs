@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G8: Verstohlenheit (Lords Mod: 5 min, 1 h Sperre, bricht bei Angriff/Schaden)", StealthRules);
         Try("Regel G7: Lernen durch Tun (XP, Stufen, Wirkung, Schalter, Waffenklassen, UL-Daten)", ActionSkillRules);
         Try("Regel G6: Kälte/Hitze (Kerntemperatur, Nässe, Stufen, Schalter aus = alles wie vorher)", ClimateRules);
         Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
@@ -240,6 +241,21 @@ public static class GameDesignTest
         var sv = new Survival { StaminaMaxMul = 1.25f, DamageResist = 0.2f }; if (sv.StaminaMax != 125f) bad.Add($"Ausdauermax {sv.StaminaMax}");
         float h0 = sv.Health; sv.Damage(10f); if (MathF.Abs((h0 - sv.Health) - 8f) > 0.01f) bad.Add("Schmerzresistenz wirkt nicht");
         return (bad.Count == 0, bad.Count == 0 ? $"30 Skills, Stufe 1 nach 13 Klingen-Kills, Wirkung {e1 * 100:0.00} % → {e100 * 100:0} %, Schalter und Tempo ok" : string.Join("; ", bad.Take(6)));
+    }
+
+    private static (bool, string) StealthRules()
+    {
+        var bad = new List<string>(); var h = new Stealth();
+        if (h.Tick(1f, false, true, true)) bad.Add("aus wirkt");
+        if (h.Tick(1f, true, false, true) || h.Tick(1f, true, true, false)) bad.Add("ohne Ducken/Stillstand wirkt");
+        if (!h.Tick(1f, true, true, true) || !h.On) bad.Add("Tarnung startet nicht");
+        h.Break(); if (h.On) bad.Add("Break wirkt nicht"); if (!h.Tick(1f, true, true, true)) bad.Add("nach Break gesperrt");
+        int s = 0; while (h.Tick(1f, true, true, true) && s < 400) s++;
+        if (s < 298 || s > 301) bad.Add($"Dauer {s} s");
+        if (h.Tick(1f, true, true, true) || h.Lock < 3590f) bad.Add("keine Sperre");
+        for (int i = 0; i < 3601; i++) h.Tick(1f, true, false, false);
+        if (!h.Tick(1f, true, true, true)) bad.Add("Sperre endet nicht");
+        return (bad.Count == 0, bad.Count == 0 ? $"Tarnung {s + 1} s, danach 3600 s Sperre, Break ohne Sperre, Licht ×{Stealth.LightMul}, Lärm ×{Stealth.NoiseMul}" : string.Join("; ", bad));
     }
 
     private static (bool, string) SurvivalSettingsWired()
@@ -487,7 +503,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke", "lernen_durch_tun", "lernen_tempo" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke", "lernen_durch_tun", "lernen_tempo", "verstohlenheit" };
 
     private static (bool, string) SettingsValid()
     {
