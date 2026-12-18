@@ -510,10 +510,12 @@ public static class Fracture
     [ThreadStatic] private static Vector3[] _wbTmp, _wbPre, _wbOrig, _wbRt, _wbAlt, _wbNrm, _wbSchub, _wbFn;
     [ThreadStatic] private static float[] _wbFehler;
     [ThreadStatic] private static (int a, int b, int c)[] _wbT;
-    [ThreadStatic] private static List<int>[] _wbNb, _wbRnb, _wbAn;
+    [ThreadStatic] private static List<int>[] _wbNb, _wbRnb;
     [ThreadStatic] private static ListenVorrat _wbNbV, _wbRnbV;
     /// <summary>Feld mit mindestens n Plätzen, ganz genullt (Punktfelder: nur Indexzugriffe bis n, Rest bleibt 0/false/null).</summary>
-    private static T[] Puffer<T>(ref T[] slot, int n) { if (slot == null || slot.Length < n) slot = new T[Math.Max(n, (slot?.Length ?? 0) * 3 / 2)]; else Array.Clear(slot); return slot; }
+    private static T[] Puffer<T>(ref T[] slot, int n) { if (slot == null || slot.Length < n) slot = new T[Math.Max(Math.Max(n, WerkbankMin), (slot?.Length ?? 0) * 3 / 2)]; else Array.Clear(slot); return slot; }
+    /// <summary>Mindestgröße der Werkbankfelder je Faden (Runde 6: weniger Wachstumsschritte je Pool-Faden).</summary>
+    private const int WerkbankMin = 1 << 15;
     private static Vector3[] Kopie(ref Vector3[] slot, List<Vector3> v) { var a = Puffer(ref slot, v.Count); v.CopyTo(a); return a; }
     /// <summary>Listen je Punkt aus einem Vorrat: Neu() gibt eine geleerte Liste, Zurueck() gibt alle wieder frei.</summary>
     private sealed class ListenVorrat
@@ -524,7 +526,7 @@ public static class Fracture
     }
     /// <summary>Gitterfeld mit mindestens n Plätzen, die ersten n genullt (Runde 5: vorher genau n lang = fast jedes Lochteil ein neues Feld,
     /// weil die Gittergröße je Teil wechselt). Nur bis n lesen; die Länge des Felds ist nicht die Gittergröße.</summary>
-    private static T[] Leih<T>(ref T[] slot, int n) { if (slot == null || slot.Length < n) slot = new T[Math.Max(n, (slot?.Length ?? 0) * 3 / 2)]; else Array.Clear(slot, 0, n); return slot; }
+    private static T[] Leih<T>(ref T[] slot, int n) { if (slot == null || slot.Length < n) slot = new T[Math.Max(Math.Max(n, WerkbankMin), (slot?.Length ?? 0) * 3 / 2)]; else Array.Clear(slot, 0, n); return slot; }
     private static (int u, int w) Kante(int q, int a, int b, int c) => q == 0 ? (a, b) : q == 1 ? (b, c) : (c, a);
     public static int Mesh(MeshBuilder b, Field f, Color col)
     {
@@ -715,8 +717,8 @@ public static class Fracture
         f.Grid = new bool[ng]; f.GridSolid = new bool[ng]; for (int k = 0; k < ng; k++) { f.Grid[k] = raw[k] < 0 && s[k] > 0; f.GridSolid[k] = s[k] < 0; }   // abgefallen (Halt, Zacken, dünne Reste)
         f.GridO = o; f.GridH = h; f.GX = nx; f.GY = ny; f.GZ = nz;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
-        var verts = Debug ? new List<Vector3>() : (_wbVerts ??= new List<Vector3>()); verts.Clear();
-        var edgeV = Debug ? new Dictionary<long, int>() : (_wbKanten ??= new Dictionary<long, int>()); edgeV.Clear();
+        var verts = Debug ? new List<Vector3>() : (_wbVerts ??= new List<Vector3>(1 << 15)); verts.Clear();
+        var edgeV = Debug ? new Dictionary<long, int>() : (_wbKanten ??= new Dictionary<long, int>(1 << 16)); edgeV.Clear();
         int EV(int ia, int ib)
         {
             if (ia > ib) (ia, ib) = (ib, ia);
@@ -737,7 +739,7 @@ public static class Fracture
             return vi;
         }
         var tetra = new[] { (0, 1, 3, 7), (0, 3, 2, 7), (0, 2, 6, 7), (0, 6, 4, 7), (0, 4, 5, 7), (0, 5, 1, 7) };
-        var triList = Debug ? new List<(int a, int b, int c)>() : (_wbTris ??= new List<(int a, int b, int c)>()); triList.Clear();
+        var triList = Debug ? new List<(int a, int b, int c)>() : (_wbTris ??= new List<(int a, int b, int c)>(1 << 16)); triList.Clear();
         Span<int> ci = stackalloc int[8];
         Span<int> tin = stackalloc int[4]; Span<int> tout = stackalloc int[4];
         for (int z = 0; z < nz - 1; z++) for (int y = 0; y < ny - 1; y++) for (int x = 0; x < nx - 1; x++)
@@ -1148,7 +1150,8 @@ public static class Fracture
 
     /// <summary>Wie <see cref="EbenAusduennen"/>; mit tol &gt; 0 (Fern-Netz) auch Bruchpunkte, deren Ring ganz Bruch ist, und Abweichung
     /// bis tol (aufsummiert je Punkt), Dreiecke kippen höchstens ~25°. Die Grenze heil/Bruch bleibt stehen.</summary>
-    [ThreadStatic] private static List<List<int>> _anVorrat;
+    [ThreadStatic] private static int[] _wbAnKopf, _wbAnEnde, _wbKnD, _wbKnN;
+    [ThreadStatic] private static List<int> _wbInc, _wbRingK, _wbRingN;
     internal static bool[] Ausduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk, float tol)
     {
         bool grob = tol > 0f;
@@ -1157,25 +1160,37 @@ public static class Fracture
         int nv = verts.Count, nt = tris.Count;
         var t = Puffer(ref _wbT, nt); tris.CopyTo(t);
         var lebt = Puffer(ref _wbLebt, nt); Array.Fill(lebt, true, 0, nt);
-        // Nachbarlisten je Punkt aus einem Vorrat je Faden (Leistungsprüfer 18.12.: ~55 MB Belegung je Rakete allein hier); Reihenfolge wie vorher
-        var vorrat = _anVorrat ??= new List<List<int>>();
-        int genutzt = 0;
-        List<int> Neu() { if (genutzt == vorrat.Count) vorrat.Add(new List<int>(8)); var l = vorrat[genutzt++]; l.Clear(); return l; }
-        var an = Puffer(ref _wbAn, nv);
-        for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; (an[a] ??= Neu()).Add(i); (an[b] ??= Neu()).Add(i); (an[c] ??= Neu()).Add(i); }
+        // Dreiecke je Punkt als verkettete Listen in flachen Feldern der Werkbank (Runde 6, PC a11415ab: die Listen je Punkt wuchsen
+        // weiter, ~40 MB je Messlauf); Reihenfolge wie vorher (anhängen hinten, tote Einträge beim Lesen aushängen).
+        var kopf = Puffer(ref _wbAnKopf, nv); var ende = Puffer(ref _wbAnEnde, nv);
+        Array.Fill(kopf, -1, 0, nv);
+        var knD = _wbKnD ??= new int[1 << 18]; var knN = _wbKnN ??= new int[1 << 18]; int nk = 0;
+        void Anh(int v, int i)
+        {
+            if (nk == knD.Length) { Array.Resize(ref _wbKnD, knD.Length * 2); Array.Resize(ref _wbKnN, knN.Length * 2); knD = _wbKnD; knN = _wbKnN; }
+            knD[nk] = i; knN[nk] = -1;
+            if (kopf[v] < 0) kopf[v] = nk; else knN[ende[v]] = nk;
+            ende[v] = nk++;
+        }
+        for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; Anh(a, i); Anh(b, i); Anh(c, i); }
+        var inc = _wbInc ??= new List<int>(64);
         Vector3 Nrm(in (int a, int b, int c) x) => (verts[x.c] - verts[x.a]).Cross(verts[x.b] - verts[x.a]);
         var eben = grob ? Puffer(ref _wbEbenFern, nv) : Puffer(ref _wbEben, nv);   // Rückgabe gilt bis zum nächsten Aufruf auf diesem Faden
         // Ring als Listen in Einfügereihenfolge (wie vorher die Dictionary-Aufzählung, aber ohne Hashing)
-        var ringK = new List<int>(16); var ringN = new List<int>(16);
+        var ringK = _wbRingK ??= new List<int>(32); var ringN = _wbRingN ??= new List<int>(32);
         void Ring(int u) { int k = ringK.IndexOf(u); if (k < 0) { ringK.Add(u); ringN.Add(1); } else ringN[k]++; }
         for (int pass = 0; pass < 12; pass++)
         {
             int weg = 0;
             for (int v = 0; v < nv; v++)
             {
-                if ((brk[v] && !grob) || an[v] == null) continue;
-                var inc = an[v];
-                for (int k = inc.Count - 1; k >= 0; k--) if (!lebt[inc[k]]) inc.RemoveAt(k);
+                if ((brk[v] && !grob) || kopf[v] < 0) continue;
+                inc.Clear();
+                for (int k = kopf[v], vor = -1; k >= 0; k = knN[k])
+                {
+                    if (!lebt[knD[k]]) { if (vor < 0) kopf[v] = knN[k]; else knN[vor] = knN[k]; if (ende[v] == k) ende[v] = vor; continue; }
+                    inc.Add(knD[k]); vor = k;
+                }
                 if (inc.Count < 3) continue;
                 ringK.Clear(); ringN.Clear();
                 foreach (int i in inc)
@@ -1223,9 +1238,9 @@ public static class Fracture
                     var (a, b, c) = t[i];
                     if (a == ziel || b == ziel || c == ziel) { lebt[i] = false; continue; }
                     t[i] = (a == v ? ziel : a, b == v ? ziel : b, c == v ? ziel : c);
-                    an[ziel].Add(i);
+                    Anh(ziel, i);
                 }
-                an[v] = null;
+                kopf[v] = -1;
                 weg++;
             }
             if (weg == 0) break;

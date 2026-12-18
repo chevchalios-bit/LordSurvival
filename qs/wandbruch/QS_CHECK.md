@@ -108,3 +108,10 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - Netz bit-gleich: Hash-Proben 98216E4BF4EBDA9C / F397F858820EEE76 / 262E90994D15FFC3 / 5CBCAD340F9474D6 unverändert. WandBruchTest 51/51 (neu: „Runde 5“ – Vorrat nimmt verworfene Baukästen samt UV2/CUSTOM0 zurück, Füllen danach 0 KB; Haufen ohne Änderung nicht neu vernetzt).
 - Verworfen: Zwischenspeicher für das Außen/Innen-Feld (kein messbarer Gewinn, Risiko bei gleichzeitigen Neubauten).
 - Rest (warm-up je Faden, Zwischenspeicher im POH, Grid/GridSolid je Bruchrechnung, Außen/Innen-Feld je Neubau) → nach PC-Messung entscheiden.
+
+## Runde 6 (nach PC-Messung a11415ab „wand4“)
+- PC a11415ab: Bilder >13,99 ms 65/67 → 17/21/25, gc1-Bild Median ~46 → 10–14 ms, haupt_cpu max 199/220 → 31–33 ms, KB je Bild Ø 122 → 41–51, Spitze 150–170 → 20–34 MB, Belegung 2736 → 1106 MB je 120-s-Lauf. Ziel (kein Bild >13,99 ms) noch nicht erreicht.
+- Belegt (dotnet-trace): Nachbarlisten je Punkt beim Ausdünnen wuchsen weiter (~40 MB je Messlauf), Werkbankfelder wuchsen je Pool-Faden schrittweise, Netzlisten-Vorrat lief an der 160-MB-Grenze voll.
+- Abhilfe: Nachbarlisten als verkettete Listen in flachen Feldern (Reihenfolge wie vorher), Ring-Listen aus der Werkbank, Werkbankfelder mindestens 32 K Plätze, Kanten-/Dreieckslisten vorab groß, Vorrat bis 256 MB.
+- Cloud-Messlauf (16 Raketen): Raketenphase 327 → 198 MB (Runde 4: 823 MB). Hash-Proben unverändert.
+- Suite 347/348 (nur Zombie-Simulation-Zeitmessung p99 im Cloud-Rauschen, Code nicht berührt), Rauchtest ok.

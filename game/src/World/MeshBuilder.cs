@@ -34,7 +34,7 @@ public sealed class MeshBuilder
     private static readonly List<(List<Vector3> v, List<Vector3> n, List<Color> c, List<Vector2> u2, List<byte> c0)> _vorrat = new();
     private static long _vorratBytes;
     /// <summary>Obergrenze des Vorrats (Kapazität aller Listen in Byte).</summary>
-    public static long VorratMax = 160L << 20;
+    public static long VorratMax = 256L << 20;
     private static long Groesse(List<Vector3> v, List<Vector3> n, List<Color> c, List<Vector2> u2, List<byte> c0)
         => (long)v.Capacity * 12 + (long)n.Capacity * 12 + (long)c.Capacity * 16 + (long)(u2?.Capacity ?? 0) * 8 + (c0?.Capacity ?? 0);
     internal static int VorratTreffer, VorratFehl, VorratZahl;
