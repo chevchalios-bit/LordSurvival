@@ -154863,6 +154863,677 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_hinten.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_hinten_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_hinten_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_hinten_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    2.98,
+    0.586
+   ],
+   "unterkante_y": 0.01,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "aus der Bodenfuehrung gesprungen, schief, Ecke aufgerissen, Schild haengt"
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_mitte.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_mitte_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_mitte_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_mitte_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    2.98,
+    0.608
+   ],
+   "unterkante_y": 0.01,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "aus der Bodenfuehrung gesprungen, schief, Ecke aufgerissen, Schild haengt"
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_vorn.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_vorn_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_vorn_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.02,
+    2.995,
+    0.29
+   ],
+   "unterkante_y": 0.0,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 5.0,
+   "oeffnet": "schieben",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hangar_schiebetor_alt/ls_block_flugplatz_hangar_schiebetor_4x3_vorn_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    2.98,
+    0.796
+   ],
+   "unterkante_y": 0.01,
+   "raster_oeffnung": [
+    4,
+    3
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "fahrweg_x": 4.0,
+   "hinweis": "Blatt faehrt beim Oeffnen um fahrweg_x nach +x vor die Nachbarzellen (Laufschiene im Hallensturz)",
+   "textur_quelle": "fab-angeglichen:rusty_metal_sheet (Original mat_rahmen_* Herkunft unbelegt, Ton auf Messwert 107/97/78), cc0:stahl_verzinkt_rostadern (Kasten/Profile), eigen:warnstreifen+schild gezeichnet",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "Poly Haven CC0 rusty_metal_sheet, rusty_metal_02; CC0 stahl_verzinkt_rostadern (alte Stahlbloecke)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "aus der Bodenfuehrung gesprungen, schief, Ecke aufgerissen, Schild haengt"
   }
  }
 }
