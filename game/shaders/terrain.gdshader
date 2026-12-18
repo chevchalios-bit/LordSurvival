@@ -219,16 +219,17 @@ void fragment() {
 	float wf = streu_aktiv ? smoothstep(0.15, 0.55, wald) * (1.0 - bb.g) : 0.0;
 	float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
 	float zone = wr(pr * 0.065 + vec2(13.0, 27.0));
-	float feucht = smoothstep(0.44, 0.6, zone * 0.85 + g_lo * 0.15);   // Wertrauschen liegt meist bei 0,3–0,7 → schmale Schwelle
-	float trocken_w = smoothstep(0.5, 0.68, wr(pr * 0.11 + vec2(7.0, 51.0))) * (1.0 - feucht);
+	float feucht = smoothstep(0.42, 0.6, zone * 0.7 + fl * 0.3);   // Rand mit 2–6-m-Flecken ausgefranst (keine Höhenlinien)   // Wertrauschen liegt meist bei 0,3–0,7 → schmale Schwelle
+	float trocken_w = smoothstep(0.44, 0.56, wr(pr * 0.11 + vec2(7.0, 51.0)) * 0.6 + fl * 0.25 + nadel_k * 0.15) * (1.0 - feucht);   // Nadelboden-Inseln, im Nadelwald häufiger
 	if (scans_aktiv) {
 		// Gewichte je Lage aus Biomen, Feldwegen und Rauschen
 		float w[11];
 		// Waldgrund (Lord 18.12. 11:19 „maximal 5, natürlicher, organischer“): vollflächige Megascans-Waldböden als eigene Lagen
 		// 8 Nadelboden, 9 Waldmoos, 10 Moosboden; Zonen wie die Streu (feuchte Mulden Moos, trockene Inseln Nadeln), Höhenblende im Lagenpaar
-		w[8] = wf * (0.35 + nadel_k) * (1.0 - 0.8 * feucht) * (0.6 + 0.8 * trocken_w);
-		w[9] = wf * (feucht * 1.4 + 0.15 * g_fl);
-		w[10] = wf * (0.75 + 0.5 * (1.0 - nadel_k)) * (1.0 - trocken_w) * (0.7 + 0.6 * g_fl);
+		// Liste P (LP 2335f6f +0,43 ms): je Ort meist EINE Waldlage (schmale Zonenränder) → zweite lage()-Abtastung nur in den Übergängen
+		w[9] = wf * feucht;
+		w[8] = wf * (1.0 - feucht) * trocken_w;
+		w[10] = wf * (1.0 - feucht) * (1.0 - trocken_w);
 		float trocken = smoothstep(0.55, 0.9, g_lo) * 0.5;
 		w[0] = wiese * (1.0 - trocken) + ba.g * 0.8;   // Aue: feuchte Wiese als Grund (Bau/Welt R40: war nackter schwarzer Schlamm)
 		w[4] = wiese * trocken + bb.g * 0.35 + bb.b * 0.45 * (1.0 - flecken_oed(g_fl) * buendel);
@@ -243,7 +244,7 @@ void fragment() {
 		w[6] += bb.b * (0.1 + 0.7 * flecken_oed(g_fl) * buendel);  // Ödland: offene, trockene Erde in Flecken
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
-		for (int i = 0; i < 8; i++) w[i] *= 1.0 - 0.92 * wf;
+		for (int i = 0; i < 8; i++) w[i] *= 1.0 - wf;
 		w[1] += ba.r * wf * (1.0 - nadel_k) * 0.9;   // Laubwald behält sein Buchenlaub (Lage 1)
 		for (int i = 0; i < 11; i++) w[i] *= 1.0 - dirt_m;
 		// Wegbelag: Erde (halb trockene Lage, heller), Kies/Schotter oder Laub je Abschnitt
@@ -263,7 +264,7 @@ void fragment() {
 		lage(i1, wpos.xz, t_mix, fern_k, a1, n1);
 		float f = w[i2] / max(w[i1] + w[i2], 1e-4);
 		vec4 a = a1, n = n1;
-		if (f > 0.02) {
+		if (f > 0.04) {
 			lage(i2, wpos.xz + vec2(13.7, 5.3), t_mix, fern_k, a2, n2);
 			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
 			float hb = smoothstep(-0.12, 0.12, 0.4 * (n2.b - n1.b) + 2.0 * f - 1.0);   // Höhe nur noch schwach (Bild-QS: graue Steine der Waldbodenlage je Kachel als Tupfen)

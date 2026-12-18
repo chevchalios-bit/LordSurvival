@@ -165,8 +165,8 @@ public partial class GrassField : Node3D
         float t = Math.Clamp((n - 0.55f) / 0.2f, 0f, 1f);
         return t * t * (3 - 2 * t);
     }
-    /// <summary>Wie stark Walddach Gras unterdrückt: außerhalb der Lichtinseln 0,95, in den Inseln 0,2 (vorher überall ForestShade 0,85).</summary>
-    public static float WaldSchatten(float x, float z) => 0.95f - 0.75f * LichtInsel(x, z);
+    /// <summary>Wie stark Walddach Gras unterdrückt: außerhalb der Lichtinseln 0,97, in den Inseln 0,5 (vorher überall ForestShade 0,85).</summary>
+    public static float WaldSchatten(float x, float z) => 0.97f - 0.47f * LichtInsel(x, z);   // Liste P 18.12.: im Mittel so viel Gras wie vorher (0,85)
 
     /// <summary>Horste: Gras wächst in lockeren Ballen mit Lücken dazwischen (0,35..1,35), Wertebereich gemittelt ≈ 1.</summary>
     public static float Horst(float x, float z)
