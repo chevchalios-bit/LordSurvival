@@ -954,6 +954,27 @@ public partial class Main : Node3D
             {
                 GD.Print($"BILD Unterholz {bild}: Stamm {stamm.Value.X:0},{stamm.Value.Y:0}, Kamera {auge.Value.X:0},{auge.Value.Y:0}, Jungfichten {(TreeModels.JungfichtenAktiv ? "an" : "aus")}, Sträucher {(TreeModels.StraeucherAktiv ? "an" : "aus")}");
                 await Shot(bild, auge.Value, 1.7f, stamm.Value, nadel ? -0.05f : -0.12f, hour: 10.5);
+                // Waldboden-Nahbild (Leistungsprüfer 18.12.: Scans in keiner Kamera zu sehen): nächstes geladenes Boden-Scan-Stück
+                // zur Fichte, Kamera 4 m davor. Gegenproben LS_AUS=bodenscans (ohne Stücke) / LS_AUS=waldstreu (ohne Streu-Teppich).
+                if (nadel)
+                {
+                    Vector3? scan = null; float best = 1e9f;
+                    foreach (var nd in GetTree().Root.FindChildren("BodenScan_*", "MultiMeshInstance3D", true, false))
+                    {
+                        var mmi = (MultiMeshInstance3D)nd;
+                        for (int i = 0; i < mmi.Multimesh.InstanceCount; i++)
+                        {
+                            var o = mmi.GlobalTransform * mmi.Multimesh.GetInstanceTransform(i).Origin;
+                            float d = new Vector2(o.X, o.Z).DistanceTo(stamm.Value);
+                            if (d < best) { best = d; scan = o; }
+                        }
+                    }
+                    var sv = scan ?? new Vector3(stamm.Value.X + 3f, 0, stamm.Value.Y);   // ohne Stücke (Gegenprobe): gleiche Stelle wie mit
+                    if (scan == null && TreeModels.BodenScansAktiv) GD.PushWarning("BILD Waldboden-nah: kein Scan-Stück geladen");
+                    var sp = new Vector2(sv.X, sv.Z); var richt = (sp - auge.Value).Normalized();
+                    GD.Print($"BILD Waldboden-nah: Stück {sp.X:0.0},{sp.Y:0.0} ({best:0.0} m von Fichte), Scans {(TreeModels.BodenScansAktiv ? "an" : "aus")}, Streu {(Art.StreuAktiv ? "an" : "aus")}");
+                    await Shot("waldboden_nah", sp - richt * 4f, 1.6f, sp, -0.3f, hour: 10.5);
+                }
             }
             else GD.PushWarning($"BILD Unterholz {bild}: keine Stelle gefunden");
         }
