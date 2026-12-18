@@ -398,7 +398,7 @@ public static class BaumScanTest
         {
             var mmN = nah.GetChildren().OfType<MultiMeshInstance3D>().ToList();
             bool Boden(MultiMeshInstance3D m) { var nm = m.Name.ToString(); return nm.StartsWith("Farn") || nm.StartsWith("Totast"); }
-            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz") && !m.Name.ToString().StartsWith("Strauch") && !m.Name.ToString().StartsWith("BodenScan") && !m.Name.ToString().StartsWith("Sauerklee") && !Boden(m)).ToList();
+            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz") && !m.Name.ToString().StartsWith("Strauch") && !m.Name.ToString().StartsWith("BodenScan") && !m.Name.ToString().StartsWith("Bodendecker") && !Boden(m)).ToList();
             var boden = mmN.Where(Boden).ToList();
             int farne = boden.Where(m => m.Name.ToString().StartsWith("Farn")).Sum(m => m.Multimesh.InstanceCount);
             int aeste = boden.Where(m => m.Name.ToString().StartsWith("Totast")).Sum(m => m.Multimesh.InstanceCount);

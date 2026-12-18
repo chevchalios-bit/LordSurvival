@@ -177,7 +177,7 @@ public partial class SpielVorschau : Node3D
                 var c = e.Split(',');
                 float P(int i, float d) => c.Length > i ? float.Parse(c[i], System.Globalization.CultureInfo.InvariantCulture) : d;
                 bool scan = TreeModels.BodenScanNamen.Contains(c[0]);   // Waldboden-Scan in echter Größe
-                bool klee = TreeModels.SauerkleeNamen.Contains(c[0]);   // Bodendecker: auf Geländehöhe (sonst 15 cm eingesunken wie Stämme)
+                bool klee = TreeModels.BodendeckerNamen.Contains(c[0]);   // Bodendecker: auf Geländehöhe (sonst 15 cm eingesunken wie Stämme)
                 bool stueck = TreeModels.FarnNamen.Contains(c[0]) || TreeModels.TotastNamen.Contains(c[0]);   // Farn/Totast wie WaldbodenStreuen
                 var mesh = scan ? TreeModels.BodenScan(c[0]) : stueck ? TreeModels.Bodenstueck(c[0]) : TreeModels.Birke(c[0]);
                 scan |= stueck;

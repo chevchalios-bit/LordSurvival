@@ -336,35 +336,40 @@ public static class TreeModels
                 ast[(int)r.Range(0f, TotastNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)), o0 + new Vector3(MathF.Cos(a) * d, 0.06f, MathF.Sin(a) * d)));
             }
         }
-        // Sauerklee-Polster: Gruppen von 5–14 am Fuß der Scan-Stücke und zufällig unter Bäumen (Referenz 04)
-        var klee = new List<Transform3D>[SauerkleeNamen.Length];
+        // Bodendecker-Polster (Sauerklee, Bärentraube): je Polster EINE Art wie in echt, 5–14 Pflanzen gemischt aus allen
+        // Varianten dieser Art, am Fuß der Scan-Stücke und zufällig unter Bäumen (Referenz 04). Lord 18.12.: nichts darf sich wiederholen.
+        var klee = new List<Transform3D>[BodendeckerNamen.Length];
         for (int i = 0; i < klee.Length; i++) klee[i] = new();
         if (BodendeckerAktiv)
         {
-            // Bodenhöhe: Scan-Stücke sitzen 9 cm, Bäume 15 cm unter dem Gelände (Polster sind nur 7–9 cm hoch)
+            // Bodenhöhe: Scan-Stücke sitzen 9 cm, Bäume 15 cm unter dem Gelände (Polster sind nur 2–25 cm hoch)
             var mitten = scanOrte.Select(o => o + new Vector3(0, 0.08f, 0)).ToList();
             foreach (var gr in groups) foreach (var (t, _) in gr) if (r.Chance(0.3)) mitten.Add(t.Origin + new Vector3(r.Range(-3f, 3f), 0.14f, r.Range(-3f, 3f)));
             foreach (var m0 in mitten)
             {
+                float w = r.Range(0f, 1f);
+                int art = w < 0.6f ? 0 : 1;   // 60 % Sauerklee, 40 % Bärentraube
+                var (von, bis) = BodendeckerArt[art];
                 int anz = 5 + (int)r.Range(0f, 9.99f);
+                float rad = r.Range(0.9f, 1.8f);
                 for (int q = 0; q < anz; q++)
                 {
-                    float a = r.Range(0, MathF.Tau), d = MathF.Sqrt(r.Range(0f, 1f)) * 1.4f, sk = r.Range(0.9f, 1.5f);
-                    klee[(int)r.Range(0f, SauerkleeNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), m0 + new Vector3(MathF.Cos(a) * d, 0.0f, MathF.Sin(a) * d)));
+                    float a = r.Range(0, MathF.Tau), d = MathF.Sqrt(r.Range(0f, 1f)) * rad, sk = r.Range(0.8f, 1.5f);
+                    klee[von + (int)r.Range(0f, bis - von - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk * r.Range(0.85f, 1.2f), sk)), m0 + new Vector3(MathF.Cos(a) * d, 0.0f, MathF.Sin(a) * d)));
                 }
             }
             for (int i = 0; i < klee.Length; i++)
             {
-                var km = Birke(SauerkleeNamen[i]);
+                var km = Birke(BodendeckerNamen[i]);
                 if (km == null || klee[i].Count == 0) continue;
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = km, InstanceCount = klee[i].Count };
                 var rc = new Rng((ulong)(i * 7919 + klee[i].Count) + (ulong)Math.Abs(center.X * 3f + center.Z));
                 for (int k = 0; k < klee[i].Count; k++)
-                {   // Lord 18.12.: nichts darf sich auffällig wiederholen → je Polster eigener Ton (heller/dunkler, gelblicher/bläulicher)
+                {   // je Pflanze eigener Ton (heller/dunkler, gelblicher/bläulicher)
                     float hell = rc.Range(0.78f, 1.12f), gelb = rc.Range(-0.08f, 0.1f);
                     mm.SetInstanceTransform(k, klee[i][k]); mm.SetInstanceColor(k, new Color(hell * (1f + gelb), hell, hell * (1f - gelb * 1.5f)));
                 }
-                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.2f, Name = "Sauerklee_" + i });
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.2f, Name = "Bodendecker_" + BodendeckerNamen[i] });
                 SauerkleeGesetzt += klee[i].Count;
             }
         }
@@ -410,9 +415,16 @@ public static class TreeModels
     public static readonly string[] SauerkleeNamen = { "sauerklee_01", "sauerklee_02", "sauerklee_03", "sauerklee_04", "sauerklee_05", "sauerklee_06" };
     /// <summary>Scan-Farbe des Sauerklees ist sehr dunkel (sRGB 25/38/5, Foto ~70/110/40) → linear angehoben.</summary>
     public static readonly Vector3 SauerkleeTon = new(4.0f, 4.6f, 5.5f);
+    /// <summary>Waldboden R9 (Lord 18.12. „sehr viele Variationen im Unterholz“): Bärentraube (Megascans „Alpine Bearberry“, 14–17 cm,
+    /// grün/rot, Scan sRGB 33/26/15 → angehoben) über Fab, nur privat. Megascans „Ground Cover“ verworfen (Kamera-Karten: von oben dunkle Stifte).</summary>
+    public static readonly string[] BaerentraubeNamen = { "baerentraube_02", "baerentraube_03", "baerentraube_04", "baerentraube_05", "baerentraube_06" };
+    public static readonly Vector3 BaerentraubeTon = new(3.6f, 3.8f, 4.2f);
+    /// <summary>Alle Bodendecker; BodendeckerArt = Index-Bereich je Art (Sauerklee, Bärentraube).</summary>
+    public static readonly string[] BodendeckerNamen = SauerkleeNamen.Concat(BaerentraubeNamen).ToArray();
+    public static readonly (int von, int bis)[] BodendeckerArt = { (0, 6), (6, 11) };
     public static bool BodendeckerAktiv => !LordSurvival.Env.EnvController.Aus("bodendecker");
     public static int SauerkleeGesetzt;
-    public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0 || Array.IndexOf(SauerkleeNamen, name) >= 0;
+    public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0 || Array.IndexOf(BodendeckerNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
@@ -450,7 +462,7 @@ public static class TreeModels
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(pfad + k + "_smra.webp"));
         bool strauch = pfad == StrauchPfad;   // Laubstrauch: volles Durchlicht wie die Birken
         bool jung = strauch || k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
-        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", strauch ? (k.StartsWith("weide") ? WeidenTon : k.StartsWith("sauerklee") ? SauerkleeTon : StrauchTon) : jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", strauch ? (k.StartsWith("weide") ? WeidenTon : k.StartsWith("sauerklee") ? SauerkleeTon : k.StartsWith("baerentraube") ? BaerentraubeTon : StrauchTon) : jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
             if (!strauch && !LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
         else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;
@@ -705,7 +717,7 @@ public static class TreeModels
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
         if (StraeucherAktiv) foreach (var n in StrauchNamen.Concat(WeidenNamen)) Birke(n);
-        if (BodendeckerAktiv && LordSurvival.Env.EnvController.Aus("waldboden") == false) foreach (var n in SauerkleeNamen) Birke(n);
+        if (BodendeckerAktiv && LordSurvival.Env.EnvController.Aus("waldboden") == false) foreach (var n in BodendeckerNamen) Birke(n);
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -737,7 +749,7 @@ public static class TreeModels
             return mm;
         }
         foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()).Concat(JungfichtenAktiv ? JungfichtenNamen : Array.Empty<string>())
-                                          .Concat(StraeucherAktiv ? StrauchNamen.Concat(WeidenNamen) : Array.Empty<string>()).Concat(BodendeckerAktiv ? SauerkleeNamen : Array.Empty<string>()))
+                                          .Concat(StraeucherAktiv ? StrauchNamen.Concat(WeidenNamen) : Array.Empty<string>()).Concat(BodendeckerAktiv ? BodendeckerNamen : Array.Empty<string>()))
         {
             var mesh = Birke(name);
             if (mesh == null) continue;
