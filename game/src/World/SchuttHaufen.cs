@@ -207,6 +207,10 @@ public readonly struct SchuttHaufen
         return MathF.Abs(d.Dot(Aussen)) < 0.15f && MathF.Abs(d.Y) < 0.3f && MathF.Abs(d.Dot(Laengs)) < 0.5f * MathF.Max(Laenge, o.Laenge);
     }
 
+    /// <summary>Genau derselbe Haufen (alle gespeicherten Werte gleich): Netz kann bleiben.</summary>
+    public bool Identisch(in SchuttHaufen o)
+        => Fuss == o.Fuss && Aussen == o.Aussen && Volumen == o.Volumen && Flach == o.Flach && Art == o.Art && Block == o.Block && Seed == o.Seed && Vorn == o.Vorn && Frei == o.Frei;
+
     public SchuttHaufen Mit(in SchuttHaufen o)
     {
         float v = Volumen + o.Volumen;

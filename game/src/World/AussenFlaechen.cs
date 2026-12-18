@@ -161,7 +161,7 @@ public sealed class AussenFlaechen
     /// CUSTOM0.a = Abstand unter der nächsten Abtropfkante in 0,1 m (255 = keine).</summary>
     public void Markiere(MeshBuilder b, int from, byte haus)
     {
-        b.C0 ??= new List<byte>(b.Count * 4);
+        b.C0Holen();
         var c0 = b.C0;
         if (c0.Count > from * 4) c0.RemoveRange(from * 4, c0.Count - from * 4);
         while (c0.Count < from * 4) c0.Add(0);

@@ -260,13 +260,13 @@ public sealed partial class Structure
         if (alt != null && ReferenceEquals(alt.Loecher, loecher) && alt.Sig == sig && alt.Col == colEin)
         {
             b.V.RemoveRange(before, b.V.Count - before); b.N.RemoveRange(before, b.N.Count - before); b.C.RemoveRange(before, b.C.Count - before);
-            b.U2 ??= new List<Vector2>();
+            b.U2Holen();
             if (b.U2.Count > before) b.U2.RemoveRange(before, b.U2.Count - before);
             while (b.U2.Count < before) b.U2.Add(Vector2.Zero);
             b.V.AddRange(alt.V); b.N.AddRange(alt.N); b.C.AddRange(alt.C); b.U2.AddRange(alt.U2);
             if (fern != null && alt.FV != null)
             {
-                fern.U2 ??= new List<Vector2>();
+                fern.U2Holen();
                 while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero);
                 fern.V.AddRange(alt.FV); fern.N.AddRange(alt.FN); fern.C.AddRange(alt.FC); fern.U2.AddRange(alt.FU2);
             }
@@ -320,7 +320,7 @@ public sealed partial class Structure
                 int v0 = b.V.Count;
                 b.Box(c, g, col, rot);
                 // als Bruchstück schattieren (UV2.x = 1, kaum Tiefe): Steinfarbe mit Lagerfuge, kein verschobenes Wandmuster
-                b.U2 ??= new List<Vector2>();
+                b.U2Holen();
                 while (b.U2.Count < v0) b.U2.Add(Vector2.Zero);
                 for (int i = v0; i < b.V.Count; i++) b.U2.Add(new Vector2(1f, 0.02f));
                 if (fern != null) Kopiere(b, v0, fern);
@@ -343,7 +343,7 @@ public sealed partial class Structure
             }
         if (b.U2 != null) while (b.U2.Count < b.V.Count) b.U2.Add(Vector2.Zero);
         int n = b.V.Count - before, fn = fern != null ? fern.Count - fs : 0;
-        if (fern != null) { fern.U2 ??= new List<Vector2>(); while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero); }
+        if (fern != null) { fern.U2Holen(); while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero); }
         p.LochCache = new LochNetzSpeicher(loecher, sig, colEin, Stueck(b.V, before, n), Stueck(b.N, before, n),
             Stueck(b.C, before, n), b.U2 != null ? Stueck(b.U2, before, n) : Leer2(n),
             fern != null ? Stueck(fern.V, fs, fn) : null, fern != null ? Stueck(fern.N, fs, fn) : null, fern != null ? Stueck(fern.C, fs, fn) : null, fern != null ? Stueck(fern.U2, fs, fn) : null);
@@ -358,7 +358,7 @@ public sealed partial class Structure
     /// <summary>Punkte ab <paramref name="von"/> (mit UV2) in einen zweiten Baukasten anhängen.</summary>
     internal static void Kopiere(MeshBuilder a, int von, MeshBuilder ziel)
     {
-        ziel.U2 ??= new List<Vector2>();
+        ziel.U2Holen();
         while (ziel.U2.Count < ziel.V.Count) ziel.U2.Add(Vector2.Zero);
         for (int i = von; i < a.V.Count; i++)
         {

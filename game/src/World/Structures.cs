@@ -466,7 +466,9 @@ public sealed partial class Structure
         }
         if (vorher != null)
         {
-            foreach (var k in gleich) { var v = vorher[k]; res[k] = MeshBuilder.Unveraendert(v.pruef, v.zahl); }
+            // Baukästen, die ein Teil mit teils geänderten Schlüsseln doch für einen unveränderten angelegt hat, gehen zurück in den Vorrat
+            // (Runde 5: vorher ~240 je Messlauf verloren, jeder Neubau holte neue große Listen)
+            foreach (var k in gleich) { var v = vorher[k]; if (res.TryGetValue(k, out var weg)) weg.Verwerfen(); res[k] = MeshBuilder.Unveraendert(v.pruef, v.zahl); }
             // Tabelle der gebauten Gruppen erneuern (Prüfsumme der neu gebauten Netze; Vorbereiten läuft ohnehin im Hintergrund)
             foreach (var k in vorher.Keys.Where(k => groups == null || groups.Contains(k.g)).ToList()) vorher.Remove(k);
             foreach (var (k, b) in res)

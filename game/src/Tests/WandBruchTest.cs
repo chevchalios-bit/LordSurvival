@@ -471,6 +471,49 @@ public static class WandBruchTest
             return (ok, string.Join("; ", info));
         });
 
+        Try("Wandbruch Runde 5: Vorrat nimmt verworfene Baukästen samt UV2/CUSTOM0 zurück, Haufen ohne Änderung nicht neu vernetzt", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            if (Structure.Mats == null) Structure.InitMaterials();
+            // (a) Baukasten mit UV2 und CUSTOM0 abgeben → der nächste gleich große füllt alle Kanäle ohne neue Listen
+            void Fuellen(MeshBuilder mb, int n)
+            {
+                var u2 = mb.U2Holen(); var c0 = mb.C0Holen();
+                for (int i = 0; i < n; i++) { mb.V.Add(new Vector3(i, 0, 0)); mb.N.Add(Vector3.Up); mb.C.Add(Colors.White); u2.Add(Vector2.One); c0.Add(1); c0.Add(2); c0.Add(3); c0.Add(4); }
+            }
+            var a = MeshBuilder.AusVorrat(6000); Fuellen(a, 6000); a.Vorbereiten(); a.Abgeben();
+            int t0 = MeshBuilder.VorratTreffer;
+            long m0 = GC.GetAllocatedBytesForCurrentThread();
+            var b = MeshBuilder.AusVorrat(5000); Fuellen(b, 5000);
+            long belegt = GC.GetAllocatedBytesForCurrentThread() - m0;
+            bool treffer = MeshBuilder.VorratTreffer > t0;
+            info.Add($"Abgeben → nächster Baukasten aus Vorrat {treffer}, Belegung beim Füllen {belegt / 1024} KB (ohne Vorrat ~{5000L * 52 / 1024} KB)");
+            if (!treffer || belegt > 16 * 1024) ok = false;
+            // (b) verworfen (Platzhalter statt Netz): Listen gehen trotzdem zurück
+            b.Verwerfen();
+            int t1 = MeshBuilder.VorratTreffer;
+            var c = MeshBuilder.AusVorrat(5000);
+            bool zurueck = MeshBuilder.VorratTreffer > t1 && c.V.Capacity >= 5000 && c.Count == 0;
+            info.Add($"verworfen zurück im Vorrat {zurueck}");
+            if (!zurueck) ok = false;
+            c.Verwerfen();
+            // (c) Schutthaufen: unveränderte behalten Netz und Knoten, gewachsene/neue werden vernetzt
+            var ws = new WandSchutt();
+            var st = Wand(BMat.Ziegel, 4, 3);
+            var aus = new Vector3(0, 0, 1);
+            var h1 = new SchuttHaufen(new Vector3(0, 0, 0), aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 5, true);
+            var h2 = new SchuttHaufen(new Vector3(0.1f, 0, 0), aus, 0.1f, 0.4f, Fracture.Break.Ziegel, 3, 6, true);
+            st.Haufen.Add(h1);
+            ws.HaufenZeigen(st); int n1 = ws.HaufenNeuGebaut, k1 = ws.GetChildCount();
+            ws.HaufenZeigen(st); int n2 = ws.HaufenNeuGebaut;
+            st.Haufen[0] = h1.Mit(h2); ws.HaufenZeigen(st); int n3 = ws.HaufenNeuGebaut;
+            st.Haufen.Add(new SchuttHaufen(new Vector3(3f, 0, 0), aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 7, true)); ws.HaufenZeigen(st); int n4 = ws.HaufenNeuGebaut;
+            info.Add($"Haufen vernetzt: erst {n1}, gleich {n2 - n1}, gewachsen {n3 - n2}, zweiter dazu {n4 - n3}; identisch {h1.Identisch(h1)}, nach Wachsen {h1.Identisch(h1.Mit(h2))}");
+            if (n1 != 1 || k1 != 1 || n2 != n1 || n3 != n2 + 1 || n4 != n3 + 1 || !h1.Identisch(h1) || h1.Identisch(h1.Mit(h2))) ok = false;
+            ws.Free();
+            return (ok, string.Join("; ", info));
+        });
+
         Try("Messhilfe LS_MESS_ALLOC: Belegung nach Typ (Stichproben der Laufzeit, auch große Felder)", () =>
         {
             LordSurvival.Core.BelegungNachTyp.Start();

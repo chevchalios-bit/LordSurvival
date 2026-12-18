@@ -522,7 +522,9 @@ public static class Fracture
         public void Zurueck() => _n = 0;
         public List<int> Neu() { if (_n == _l.Count) _l.Add(new List<int>(8)); var x = _l[_n++]; x.Clear(); return x; }
     }
-    private static T[] Leih<T>(ref T[] slot, int n) { if (slot == null || slot.Length != n) slot = new T[n]; else Array.Clear(slot); return slot; }
+    /// <summary>Gitterfeld mit mindestens n Plätzen, die ersten n genullt (Runde 5: vorher genau n lang = fast jedes Lochteil ein neues Feld,
+    /// weil die Gittergröße je Teil wechselt). Nur bis n lesen; die Länge des Felds ist nicht die Gittergröße.</summary>
+    private static T[] Leih<T>(ref T[] slot, int n) { if (slot == null || slot.Length < n) slot = new T[Math.Max(n, (slot?.Length ?? 0) * 3 / 2)]; else Array.Clear(slot, 0, n); return slot; }
     private static (int u, int w) Kante(int q, int a, int b, int c) => q == 0 ? (a, b) : q == 1 ? (b, c) : (c, a);
     public static int Mesh(MeshBuilder b, Field f, Color col)
     {
@@ -534,22 +536,23 @@ public static class Fracture
         f.Gitter = f.EigeneFugen && f.Craters.Count > 24 ? new KraterGitter(f.Craters, f.Min, f.Max, 3f * h) : null;
         var o = f.Min - new Vector3(h, h, h) * 1.5f;
         int nx = (int)MathF.Ceiling((size.X + 3 * h) / h) + 1, ny = (int)MathF.Ceiling((size.Y + 3 * h) / h) + 1, nz = (int)MathF.Ceiling((size.Z + 3 * h) / h) + 1;
-        var s = Leih(ref _wbS, nx * ny * nz);
+        int ng = nx * ny * nz;   // Gittergröße (Felder aus der Werkbank können länger sein)
+        var s = Leih(ref _wbS, ng);
         int I(int x, int y, int z) => (z * ny + y) * nx + x;
         Vector3 P(int x, int y, int z) => o + new Vector3(x, y, z) * h;
         for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s[I(x, y, z)] = f.Sdf(P(x, y, z));
-        var raw = Leih(ref _wbRaw, s.Length); Array.Copy(s, raw, s.Length);
+        var raw = Leih(ref _wbRaw, ng); Array.Copy(s, raw, ng);
         // Dünne Reste (unter etwa zwei Gitterzellen, ~10–15 cm) fallen weg, wo die heile Form dort dick ist (Bild-QS 17:36):
         // Öffnung (Erodieren + Dilatieren um eine Zelle) der beschädigten Form gegen die der heilen Form.
         float[] s0 = null;   // heile Form je Gitterpunkt, einmal gerechnet (Halt/Zacken fragten sie vorher je Nachbar neu ab)
         float S0(int x, int y, int z) => s0 != null ? s0[I(x, y, z)] : f.ShapeSdf(P(x, y, z));
         if (f.Craters.Count > 0 || f.Dents.Count > 0)
         {
-            s0 = Leih(ref _wbS0, s.Length);
+            s0 = Leih(ref _wbS0, ng);
             for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s0[I(x, y, z)] = f.ShapeSdf(P(x, y, z));
             bool[] Open(float[] a, ref bool[] opSlot)
             {
-                var er = Leih(ref _wbEr, a.Length); var op = Leih(ref opSlot, a.Length);
+                var er = Leih(ref _wbEr, ng); var op = Leih(ref opSlot, ng);
                 for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
                 {
                     int i = I(x, y, z);
@@ -563,11 +566,11 @@ public static class Fracture
                 return op;
             }
             var opNow = Open(s, ref _wbOp1); var opOrig = Open(s0, ref _wbOp2);
-            for (int i = 0; i < s.Length; i++) if (s[i] < 0 && !opNow[i] && opOrig[i]) s[i] = h * 0.5f;
+            for (int i = 0; i < ng; i++) if (s[i] < 0 && !opNow[i] && opOrig[i]) s[i] = h * 0.5f;
             // Lose Bruchstücke (schwebende Bretter, Stücke auf dünnen Beinen, hängende Zungen) fallen ab (Bild-QS 0.41):
             // Kern = um eine Zelle erodiertes Inneres. Kernstücke werden verbunden; es bleibt das größte Kernstück, das auf dem
             // Boden der heilen Form steht (sonst das größte), samt einer Zelle Rand. Dünne Stege trennen so ihre Last ab.
-            var core = Leih(ref _wbCore, s.Length);
+            var core = Leih(ref _wbCore, ng);
             for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
             {
                 int i = I(x, y, z);
@@ -575,8 +578,8 @@ public static class Fracture
             }
             int floorY = ny;
             for (int y = 0; y < ny && floorY == ny; y++) for (int z = 0; z < nz && floorY == ny; z++) for (int x = 0; x < nx; x++) if (s0[I(x, y, z)] < 0) { floorY = y; break; }
-            var lab = Leih(ref _wbLab, s.Length); var sizes = new List<int> { 0 }; var grounded = new List<bool> { false }; var stack = new Stack<int>();
-            for (int i0 = 0; i0 < s.Length; i0++)
+            var lab = Leih(ref _wbLab, ng); var sizes = new List<int> { 0 }; var grounded = new List<bool> { false }; var stack = new Stack<int>();
+            for (int i0 = 0; i0 < ng; i0++)
             {
                 if (!core[i0] || lab[i0] != 0) continue;
                 int id = sizes.Count, cnt = 0; bool gr = false; lab[i0] = id; stack.Push(i0);
@@ -595,7 +598,7 @@ public static class Fracture
                 int best = 0;
                 for (int k = 1; k < sizes.Count; k++) if (grounded[k] && (best == 0 || sizes[k] > sizes[best])) best = k;
                 if (best == 0 || sizes[best] * 8 < sizes.Max()) { best = 1; for (int k = 2; k < sizes.Count; k++) if (sizes[k] > sizes[best]) best = k; }
-                var drop = Leih(ref _wbDrop, s.Length); var edge = Leih(ref _wbEdge, s.Length);
+                var drop = Leih(ref _wbDrop, ng); var edge = Leih(ref _wbEdge, ng);
                 for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
                 {
                     int i = I(x, y, z);
@@ -615,7 +618,7 @@ public static class Fracture
                         if (s[j] < 0 && !drop[j] && s0[j] >= -h * 1.2f) { edge[i] = true; break; }
                     }
                 }
-                for (int i = 0; i < s.Length; i++) if (drop[i] && (!edge[i] || NoEdgeKeep)) s[i] = h * 0.5f;
+                for (int i = 0; i < ng; i++) if (drop[i] && (!edge[i] || NoEdgeKeep)) s[i] = h * 0.5f;
             }
         }
         // Halt von unten (TA/Bau-QS 0.41: keine auskragenden oder schräg in die Luft ragenden Brocken bei Stufe 4):
@@ -644,7 +647,7 @@ public static class Fracture
         }
         void Support()
         {
-            var sup = Leih(ref _wbSup, s.Length);   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
+            var sup = Leih(ref _wbSup, ng);   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
             int fy = -1;
             for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (S0(x, y, z) < 0) { fy = y; break; }
             // je Säule einmal: Boden über einem Loch im unteren Nachbarn trägt nicht (0 = ungeprüft, 1 = trägt, 2 = offen)
@@ -708,8 +711,8 @@ public static class Fracture
             return n;
         }
         // Werte sehr nahe 0 (Gitterpunkt liegt fast auf einer Formfläche) nach außen schieben: sonst entstehen entartete, umgeklappte Splitterdreiecke
-        for (int k = 0; k < s.Length; k++) if (MathF.Abs(s[k]) < 1e-5f) s[k] = 1e-5f;
-        f.Grid = new bool[s.Length]; f.GridSolid = new bool[s.Length]; for (int k = 0; k < s.Length; k++) { f.Grid[k] = raw[k] < 0 && s[k] > 0; f.GridSolid[k] = s[k] < 0; }   // abgefallen (Halt, Zacken, dünne Reste)
+        for (int k = 0; k < ng; k++) if (MathF.Abs(s[k]) < 1e-5f) s[k] = 1e-5f;
+        f.Grid = new bool[ng]; f.GridSolid = new bool[ng]; for (int k = 0; k < ng; k++) { f.Grid[k] = raw[k] < 0 && s[k] > 0; f.GridSolid[k] = s[k] < 0; }   // abgefallen (Halt, Zacken, dünne Reste)
         f.GridO = o; f.GridH = h; f.GX = nx; f.GY = ny; f.GZ = nz;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
         var verts = Debug ? new List<Vector3>() : (_wbVerts ??= new List<Vector3>()); verts.Clear();
@@ -717,7 +720,7 @@ public static class Fracture
         int EV(int ia, int ib)
         {
             if (ia > ib) (ia, ib) = (ib, ia);
-            long key = (long)ia * s.Length + ib;
+            long key = (long)ia * ng + ib;
             if (edgeV.TryGetValue(key, out int vi)) return vi;
             int ax = ia % nx, ay = ia / nx % ny, az = ia / (nx * ny), bx = ib % nx, by = ib / nx % ny, bz = ib / (nx * ny);
             float t = s[ia] / (s[ia] - s[ib]);
@@ -1105,7 +1108,7 @@ public static class Fracture
             var grob = _wbGrob ??= new List<(int a, int b, int c)>(); grob.Clear(); grob.AddRange(triList);
             Ausduennen(verts, grob, brk, f.FernTol);
             var fb = f.Fern;
-            fb.U2 ??= new List<Vector2>();
+            fb.U2Holen();
             while (fb.U2.Count < fb.V.Count) fb.U2.Add(Vector2.Zero);
             foreach (var (ta, tb, tc) in grob)
             {
@@ -1269,7 +1272,7 @@ public static class Fracture
     public static void Replace(MeshBuilder b, int start, Field f, Vector3 center, int stage, int seed, Color col, Break kind = Break.Beton)
     {
         b.V.RemoveRange(start, b.V.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
-        b.U2 ??= new List<Vector2>();
+        b.U2Holen();
         if (b.U2.Count > start) b.U2.RemoveRange(start, b.U2.Count - start);
         while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
         f.Kind = kind;
@@ -1293,7 +1296,7 @@ public static class Fracture
     public static int Carve(MeshBuilder b, int start, Field f, Color col, Break kind)
     {
         b.V.RemoveRange(start, b.V.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
-        b.U2 ??= new List<Vector2>();
+        b.U2Holen();
         if (b.U2.Count > start) b.U2.RemoveRange(start, b.U2.Count - start);
         while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
         f.Kind = kind;

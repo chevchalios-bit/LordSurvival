@@ -143,7 +143,7 @@ public static class BlockBreak
     public static void Replace(MeshBuilder b, int start, int shape, Vector3 origin, int rot, int stage, int seed, Color col)
     {
         b.V.RemoveRange(start, b.V.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
-        b.U2 ??= new List<Vector2>();
+        b.U2Holen();
         if (b.U2.Count > start) b.U2.RemoveRange(start, b.U2.Count - start);
         while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
         bool mir = Blocks.Mirrored(rot);

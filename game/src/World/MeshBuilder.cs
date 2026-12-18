@@ -29,18 +29,48 @@ public sealed class MeshBuilder
 
     // Listen-Vorrat (Leistungsprüfer 18.12.: große Netzlisten liegen im Large Object Heap; jede neue löst früher eine volle
     // Speicherbereinigung aus, 40–57-ms-Bilder bei Raketen). Nach Vorbereiten stecken die Daten in Godot-Feldern, die Listen gehen zurück.
-    private static readonly List<(List<Vector3> v, List<Vector3> n, List<Color> c)> _vorrat = new();
+    // Runde 5 (dotnet-trace 18.12.): auch UV2 und CUSTOM0 gehen in den Vorrat (wuchsen vorher je Rakete in Verdopplungen neu, ~10 MB),
+    // und Größen werden auf Stufen (×1,25) gerundet, damit eine Liste auch für einen anderen, etwas größeren Schlüssel passt.
+    private static readonly List<(List<Vector3> v, List<Vector3> n, List<Color> c, List<Vector2> u2, List<byte> c0)> _vorrat = new();
     private static long _vorratBytes;
     /// <summary>Obergrenze des Vorrats (Kapazität aller Listen in Byte).</summary>
-    public static long VorratMax = 96L << 20;
-    private static long Groesse(List<Vector3> v, List<Vector3> n, List<Color> c) => (long)v.Capacity * 12 + (long)n.Capacity * 12 + (long)c.Capacity * 16;
-    internal static int VorratTreffer, VorratZahl;
+    public static long VorratMax = 160L << 20;
+    private static long Groesse(List<Vector3> v, List<Vector3> n, List<Color> c, List<Vector2> u2, List<byte> c0)
+        => (long)v.Capacity * 12 + (long)n.Capacity * 12 + (long)c.Capacity * 16 + (long)(u2?.Capacity ?? 0) * 8 + (c0?.Capacity ?? 0);
+    internal static int VorratTreffer, VorratFehl, VorratZahl;
+    /// <summary>Listen aus dem Vorrat für UV2/CUSTOM0, erst bei Bedarf als Kanal angelegt (null = Kanal fehlt, das ändert das Netzformat).</summary>
+    private List<Vector2> _u2Rueck; private List<byte> _c0Rueck;
+
+    /// <summary>UV2-Kanal anlegen (aus dem Vorrat oder mit Platz für alle reservierten Punkte), sonst den vorhandenen liefern.</summary>
+    public List<Vector2> U2Holen()
+    {
+        if (U2 != null) return U2;
+        U2 = _u2Rueck ?? new List<Vector2>(Math.Max(16, V.Capacity)); _u2Rueck = null;
+        U2.EnsureCapacity(V.Capacity);
+        return U2;
+    }
+
+    /// <summary>CUSTOM0-Kanal anlegen (4 Byte je Punkt), wie <see cref="U2Holen"/>.</summary>
+    public List<byte> C0Holen()
+    {
+        if (C0 != null) return C0;
+        C0 = _c0Rueck ?? new List<byte>(Math.Max(64, V.Capacity * 4)); _c0Rueck = null;
+        C0.EnsureCapacity(V.Capacity * 4);
+        return C0;
+    }
+
+    /// <summary>Größenstufe ≥ n (×1,25-Schritte ab 2048).</summary>
+    private static int Stufe(int n)
+    {
+        double s = 2048; while (s < n) s *= 1.25; return (int)Math.Min(int.MaxValue / 16, Math.Ceiling(s));
+    }
 
     /// <summary>Baukasten mit Listen aus dem Vorrat (kleinste, die n Punkte fasst), sonst neu mit Platz für n.</summary>
     internal static MeshBuilder AusVorrat(int n)
     {
         var b = new MeshBuilder();
         if (n < 2048) { if (n > 0) b.Reserviere(n); return b; }
+        n = Stufe(n);
         lock (_vorrat)
         {
             int best = -1;
@@ -48,9 +78,10 @@ public sealed class MeshBuilder
                 if (_vorrat[i].v.Capacity >= n && (best < 0 || _vorrat[i].v.Capacity < _vorrat[best].v.Capacity)) best = i;
             if (best >= 0)
             {
-                var (v, nn, c) = _vorrat[best]; _vorrat.RemoveAt(best); _vorratBytes -= Groesse(v, nn, c);
-                b.V = v; b.N = nn; b.C = c; VorratTreffer++;
+                var (v, nn, c, u2, c0) = _vorrat[best]; _vorrat.RemoveAt(best); _vorratBytes -= Groesse(v, nn, c, u2, c0);
+                b.V = v; b.N = nn; b.C = c; b._u2Rueck = u2; b._c0Rueck = c0; VorratTreffer++;
             }
+            else VorratFehl++;
         }
         b.Reserviere(n);
         return b;
@@ -61,15 +92,36 @@ public sealed class MeshBuilder
     {
         if (_nurSumme || _abgegeben || _fertig == null) return;
         _zahl = V.Count; _abgegeben = true;
-        var (v, n, c) = (V, N, C);
-        V = new(); N = new(); C = new();
+        InVorrat();
+    }
+
+    /// <summary>Nicht gebrauchter Baukasten (Schlüssel doch unverändert, Platzhalter statt Netz): Listen ohne Hochladen in den Vorrat.
+    /// Danach ist der Baukasten leer und wird nicht mehr benutzt.</summary>
+    internal void Verwerfen()
+    {
+        if (_nurSumme || _abgegeben) return;
+        _abgegeben = true; _zahl = 0; _fertig = null;
+        InVorrat();
+    }
+
+    private void InVorrat()
+    {
+        var (v, n, c, u2, c0) = (V, N, C, U2 ?? _u2Rueck, C0 ?? _c0Rueck);
+        V = new(); N = new(); C = new(); U2 = null; C0 = null; _u2Rueck = null; _c0Rueck = null;
         if (v.Capacity < 2048) return;
-        v.Clear(); n.Clear(); c.Clear();
-        long g = Groesse(v, n, c);
+        v.Clear(); n.Clear(); c.Clear(); u2?.Clear(); c0?.Clear();
+        long g = Groesse(v, n, c, u2, c0);
         lock (_vorrat)
         {
+            // voll: kleinere Einträge weichen (passen ohnehin selten), sonst bliebe der Vorrat mit zu kleinen Listen verstopft
+            while (_vorratBytes + g > VorratMax && _vorrat.Count > 0)
+            {
+                int k = 0; for (int i = 1; i < _vorrat.Count; i++) if (_vorrat[i].v.Capacity < _vorrat[k].v.Capacity) k = i;
+                if (_vorrat[k].v.Capacity >= v.Capacity) break;
+                var e = _vorrat[k]; _vorrat.RemoveAt(k); _vorratBytes -= Groesse(e.v, e.n, e.c, e.u2, e.c0);
+            }
             if (_vorratBytes + g > VorratMax) return;
-            _vorrat.Add((v, n, c)); _vorratBytes += g; VorratZahl = _vorrat.Count;
+            _vorrat.Add((v, n, c, u2, c0)); _vorratBytes += g; VorratZahl = _vorrat.Count;
         }
     }
 
@@ -111,7 +163,7 @@ public sealed class MeshBuilder
     /// <summary>CUSTOM0 für die Punkte ab <paramref name="from"/> bis zum Ende setzen (davor fehlende mit 0 auffüllen).</summary>
     public void Custom0(int from, byte r, byte g, byte b, byte a)
     {
-        C0 ??= new List<byte>(V.Count * 4);
+        C0Holen();
         if (C0.Count > from * 4) C0.RemoveRange(from * 4, C0.Count - from * 4);
         while (C0.Count < from * 4) C0.Add(0);
         for (int i = from; i < V.Count; i++) { C0.Add(r); C0.Add(g); C0.Add(b); C0.Add(a); }

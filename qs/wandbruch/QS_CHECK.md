@@ -98,3 +98,13 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - PC bfbbf2cf: Belegung Ø 270 → 126 KB/Bild, Spitze ~350 → ~152 MB, gc2 34 → 12, wand_ms max 3132 → 231 ms (Hänger weg); P1 bleibt: je Rakete ein Bild 42–57 ms (meist gc1). Ohne Raketen jetzt auch ein ~20-ms-gc1-Bild je Lauf (nicht Wandbruch).
 - Cloud-Aufteilung je Rakete: Einschlag-Rechnung ~4 MB, Neuaufbau-Task 28–57 MB, Upload im Hauptfaden 0,8 MB.
 - Abhilfe: KraterGitter als flacher Index (keine Liste/kein Feld je Zelle), Zwischenspeicher + Lochkollision im Pinned Object Heap (nie umkopiert). Neuaufbau-Task 19–34 MB. Netz bit-gleich, WandBruchTest 50/50, Suite 345/346 (Blutmond), Rauchtest ok.
+
+## Runde 5 (nach PC-Messung LS_MESS_ALLOC auf 12c65cff: ~44 MB je Rakete, Hauptposten kurzlebige Vector3[])
+- Messweg neu: dotnet-trace (gc+jit+loader+stack, verbose) ab Programmstart über den Cloud-Messlauf `--messlauf blutmond` (headless, LS_MESS_LOCH=1) → Belegung mit Aufrufstelle. Auswertung mit TraceEvent (Wegwerf-Programm, nicht im Repo).
+- Belegt: (1) WandSchutt.HaufenZeigen vernetzte bei JEDEM Einschlag ALLE Haufen des Baus neu (Hauptfaden, ~265 MB je Lauf); (2) Baukästen, die ein Teil mit teils geänderten Schlüsseln für einen unveränderten Schlüssel anlegte, wurden vom Platzhalter überschrieben und kamen nie in den Vorrat zurück (243 je Lauf) → Vorrat leer, jeder Neubau holte neue große Listen (~290 MB); (3) UV2-/CUSTOM0-Listen ohne Vorrat, in Verdopplungen gewachsen (~160 MB); (4) Gitterfelder der Bruchrechnung genau so lang wie das Gitter → fast je Lochteil neu.
+- Abhilfe: Haufen nur neu vernetzen, wenn neu oder verändert (SchuttHaufen.Identisch); MeshBuilder.Verwerfen gibt Listen zurück; Vorrat führt V/N/C/UV2/CUSTOM0, Größenstufen ×1,25, max. 160 MB, kleinere Einträge weichen; U2Holen/C0Holen statt `??= new`; Fracture.Leih wächst nur noch (Gittergröße ng statt Feldlänge).
+- Ergebnis Cloud-Messlauf (16 Raketen, gleiche Strecke): Belegung nach dem Laden 1154 → 570 MB, Raketenphase (60–100 s) 823 → 327 MB (−60 %). Vorrat ab Rakete ~9 ohne neue Listen.
+- Suite 348/348, Rauchtest ok.
+- Netz bit-gleich: Hash-Proben 98216E4BF4EBDA9C / F397F858820EEE76 / 262E90994D15FFC3 / 5CBCAD340F9474D6 unverändert. WandBruchTest 51/51 (neu: „Runde 5“ – Vorrat nimmt verworfene Baukästen samt UV2/CUSTOM0 zurück, Füllen danach 0 KB; Haufen ohne Änderung nicht neu vernetzt).
+- Verworfen: Zwischenspeicher für das Außen/Innen-Feld (kein messbarer Gewinn, Risiko bei gleichzeitigen Neubauten).
+- Rest (warm-up je Faden, Zwischenspeicher im POH, Grid/GridSolid je Bruchrechnung, Außen/Innen-Feld je Neubau) → nach PC-Messung entscheiden.

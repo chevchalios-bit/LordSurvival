@@ -231,36 +231,50 @@ public partial class WandSchutt : Node3D
         for (int i = 0; i < v.xf.Count; i++) { mm.SetInstanceTransform(i, v.xf[i]); mm.SetInstanceColor(i, Ton(v.xf[i].Origin)); }
     }
 
-    private readonly Dictionary<Structure, List<Node3D>> _haufen = new();
+    private readonly Dictionary<Structure, List<(SchuttHaufen h, Node3D n)>> _haufen = new();
+    /// <summary>Zähler für Tests: neu vernetzte Haufen.</summary>
+    internal int HaufenNeuGebaut;
 
-    /// <summary>Alle Haufen eines Baus neu vernetzen (nach Einschlag/Laden; wenige je Bau). Kollision: Spieler/Zombies laufen darüber, Stücke bleiben darauf liegen.</summary>
+    /// <summary>Haufen eines Baus zeigen (nach Einschlag/Laden). Unveränderte Haufen behalten ihr Netz; nur neue oder gewachsene werden
+    /// vernetzt (Leistungsprüfer 18.12.: alle Haufen je Rakete neu vernetzt = ~17 MB Belegung je Rakete im Hauptfaden). Kollision: Spieler/Zombies
+    /// laufen darüber, Stücke bleiben darauf liegen.</summary>
     public void HaufenZeigen(Structure st)
     {
-        if (_haufen.TryGetValue(st, out var alt)) foreach (var n in alt) n.QueueFree();
-        var neu = new List<Node3D>();
-        _haufen[st] = neu;
+        _haufen.TryGetValue(st, out var alt);
+        var neu = new List<(SchuttHaufen h, Node3D n)>(st.Haufen.Count);
         foreach (var h in st.Haufen)
         {
-            int key = h.Block >= 0 ? 100 + h.Block : (int)(h.Art switch { Fracture.Break.Holz => Mat.Wood, Fracture.Break.Ziegel => Mat.Brick, Fracture.Break.Metall => Mat.Steel, _ => Mat.Concrete });
-            Material mat = null;
-            try { mat = Structure.MatFor(key); } catch (Exception) { }
-            // Kern: feiner Bruch/Staub (Beton-Bruchfläche, eingefärbt nach Baustoff), darüber Brocken als MultiMesh
-            var mesh = h.Netz(KernMaterial(h.Art), out var tris);
-            var body = new StaticBody3D { CollisionLayer = 1u, CollisionMask = 0 };
-            var shape = new ConcavePolygonShape3D(); shape.SetFaces(tris);
-            body.AddChild(new CollisionShape3D { Shape = shape });
-            body.AddChild(new MeshInstance3D { Mesh = mesh });
-            var brocken = h.Brocken(out int anzahl);
-            if (anzahl > 0)
-            {
-                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Einheit(key), InstanceCount = anzahl };
-                for (int i = 0; i < anzahl; i++) { mm.SetInstanceTransform(i, brocken[i]); mm.SetInstanceColor(i, Ton(brocken[i].Origin + h.Fuss, 0.25f)); }
-                body.AddChild(new MultiMeshInstance3D { Multimesh = mm });
-            }
-            AddChild(body);
-            body.GlobalPosition = h.Fuss;
-            neu.Add(body);
+            int ai = -1;
+            if (alt != null) for (int i = 0; i < alt.Count; i++) if (alt[i].n != null && IsInstanceValid(alt[i].n) && alt[i].h.Identisch(h)) { ai = i; break; }
+            if (ai >= 0) { neu.Add(alt[ai]); alt[ai] = (alt[ai].h, null); continue; }
+            neu.Add((h, HaufenKnoten(h)));
+            HaufenNeuGebaut++;
         }
+        if (alt != null) foreach (var (_, n) in alt) if (n != null && IsInstanceValid(n)) n.QueueFree();
+        _haufen[st] = neu;
+    }
+
+    private Node3D HaufenKnoten(in SchuttHaufen h)
+    {
+        int key = h.Block >= 0 ? 100 + h.Block : (int)(h.Art switch { Fracture.Break.Holz => Mat.Wood, Fracture.Break.Ziegel => Mat.Brick, Fracture.Break.Metall => Mat.Steel, _ => Mat.Concrete });
+        Material mat = null;
+        try { mat = Structure.MatFor(key); } catch (Exception) { }
+        // Kern: feiner Bruch/Staub (Beton-Bruchfläche, eingefärbt nach Baustoff), darüber Brocken als MultiMesh
+        var mesh = h.Netz(KernMaterial(h.Art), out var tris);
+        var body = new StaticBody3D { CollisionLayer = 1u, CollisionMask = 0 };
+        var shape = new ConcavePolygonShape3D(); shape.SetFaces(tris);
+        body.AddChild(new CollisionShape3D { Shape = shape });
+        body.AddChild(new MeshInstance3D { Mesh = mesh });
+        var brocken = h.Brocken(out int anzahl);
+        if (anzahl > 0)
+        {
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Einheit(key), InstanceCount = anzahl };
+            for (int i = 0; i < anzahl; i++) { mm.SetInstanceTransform(i, brocken[i]); mm.SetInstanceColor(i, Ton(brocken[i].Origin + h.Fuss, 0.25f)); }
+            body.AddChild(new MultiMeshInstance3D { Multimesh = mm });
+        }
+        AddChild(body);
+        body.GlobalPosition = h.Fuss;
+        return body;
     }
 
     /// <summary>Helligkeit je Stück (gebrannte Steine streuen), deterministisch aus der Lage.</summary>
