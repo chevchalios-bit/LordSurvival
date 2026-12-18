@@ -12,5 +12,5 @@ Neu: B43, R33, R28b, R20b, R20c, R22t, R34, R35, R38; geändert: R28, R22, R32/R
 
 ## Offen für Lord
 1. Doppelte Nummern S19–S23: endgültige Zählung festlegen (Vorschlag: Suffix A/B/C bleibt).
-2. Kapitel 04f und 01e werden im Text genannt, haben aber keine Überschrift.
+2. Kapitel 01e, 03a, 04e, 04f aus v18 wiederhergestellt; 219 weitere v18-Zeilen fehlen in v19 (Liste docs/qs/master_v20/V18_FEHLT_IN_V19.md), Lord entscheidet.
 3. Termine R32a/R8t/R28b sind Schätzungen.
