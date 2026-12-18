@@ -30,7 +30,7 @@ GERAET_WORTE = ("herd", "toaster", "mikrowelle", "kuehl", "kaffee", "spuel", "wa
 CONTAINER_KNOTEN = ("tuer_", "klappe_", "schublade_")
 AN_AUS = ("an_aus", "licht_zustand", "licht")
 DAUERBETRIEB = ("leuchte", "lampe", "licht", "strahler", "kuehl", "herd", "automat", "zapfsaeule", "kasse", "bohrmaschine", "drehbank", "saege", "schleif", "kompressor")   # BB1 16.12.: nur diese brauchen an/aus
-KEIN_GERAET = ("zapfinsel", "insel", "sockel", "fundament", "buegel", "theke_klappe")   # theke_klappe = Durchgangsklappe (BB1 17.12.)   # BB1 16.12.: Ausnahmen von den Geraete-Woertern   # Kennzeichen eines an/aus-Zustands im Index/extras (oder Clips an/aus)
+KEIN_GERAET = ("zapfinsel", "insel", "sockel", "fundament", "buegel", "theke_klappe", "kuehlraum_tuer")   # theke_klappe = Durchgangsklappe (BB1 17.12.)   # BB1 16.12.: Ausnahmen von den Geraete-Woertern   # Kennzeichen eines an/aus-Zustands im Index/extras (oder Clips an/aus)
 DICHTE_MIN = 200            # Richtwert Werkzeug-Recherche 16.12.: ~407 Texel/m bei 1024 px; darunter wirkt es aus 1-2 m matschig
 FLACH = ("fenster", "tuer", "tor_", "rolltor", "hoftor", "fluegeltor", "bunker", "zaun", "gelaender", "schranke", "schild", "wandset", "gitter", "bruestung", "paneel")
 LIEGEND = ("schachtdeckel", "gully", "luke")
