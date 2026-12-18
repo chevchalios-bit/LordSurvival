@@ -160429,25 +160429,22 @@
     1
    ],
    "masse_m": [
-    1.0,
-    0.1,
-    1.0
+    0.772,
+    0.068,
+    0.772
    ],
-   "unterkante_y": -0.06,
-   "lage": "hinten",
+   "unterkante_y": 0.0,
+   "lage": "boden",
    "zustand": "heil",
    "variante": "kanal_scan",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.79,
    "schacht_tief_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02"
    ],
-   "funktion": "animiert",
-   "clips": [
-    "open",
-    "close"
-   ],
+   "funktion": "statisch",
+   "clips": [],
    "ruhelage": "zu",
    "dauer_s": 0.9,
    "oeffnet": "nach_oben",
@@ -160573,7 +160570,7 @@
    ],
    "masse_m": [
     1.0,
-    0.402,
+    0.147,
     1.0
    ],
    "unterkante_y": -0.06,
@@ -160704,7 +160701,7 @@
    ],
    "masse_m": [
     1.0,
-    0.842,
+    0.687,
     1.0
    ],
    "unterkante_y": 0.0,
@@ -160835,7 +160832,7 @@
    ],
    "masse_m": [
     1.0,
-    1.367,
+    1.194,
     1.0
    ],
    "unterkante_y": 0.0,

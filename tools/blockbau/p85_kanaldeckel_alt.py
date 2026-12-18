@@ -15,6 +15,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p85"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
 ALT = os.environ.get("LS_ALT_GLB", "/tmp/ls_block_kanaldeckel_1x1.glb")
 R_SCAN = 0.3458
+P38.NICHT_AUFHEBELN.add("kanal_scan"); LAGE = ["mitte"]
 P38.VARIANTEN["kanal_scan"] = ("r", round(2 * (R_SCAN + P38.RF + 0.004), 3))
 
 
@@ -26,12 +27,12 @@ def _lese_alt():
         k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]; dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[a["componentType"]]
         return np.frombuffer(bin_, dt, a["count"] * k, o).reshape(-1, k) if k > 1 else np.frombuffer(bin_, dt, a["count"], o)
     pr = j["meshes"][1]["primitives"][0]
-    P, UV, I = acc(pr["attributes"]["POSITION"]), acc(pr["attributes"]["TEXCOORD_0"]), acc(pr["indices"])
+    P, UV, I = acc(pr["attributes"]["POSITION"]), acc(pr["attributes"]["TEXCOORD_0"]), acc(pr["indices"]); N = acc(pr["attributes"]["NORMAL"])
     bilder = {}
     for k, slot in (("nor", 0), ("alb", 1), ("arm", 2)):
         im = j["images"][j["textures"][slot]["source"]]; bv = j["bufferViews"][im["bufferView"]]
         bilder[k] = bin_[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]]
-    return P.copy(), UV.copy(), I.copy(), bilder
+    return P.copy(), UV.copy(), I.copy(), bilder, N.copy()
 
 
 _A = None
@@ -46,7 +47,7 @@ def scan_mat(zust):
     """Scan-Albedo 1:1 (heil), verwittert+: Schmutz in den Vertiefungen (aus AO), dunkler/stumpfer, Rosthof am Rand und an den Rippen."""
     if zust in _M: return _M[zust]
     from PIL import Image, ImageFilter
-    P, UV, I, bl = alt()
+    P, UV, I, bl, _N = alt()
     if zust == "heil":
         g = Mat("ls_kd_scan", "x", custom=(bl["alb"], bl["nor"], bl["arm"]), metal=1.0, rough=1.0, uv=1.0); g.noatlas = True; _M[zust] = g; return g
     st = {"verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32(("kd" + zust).encode()))
@@ -56,11 +57,25 @@ def scan_mat(zust):
     def rausch(c):
         return np.asarray(Image.fromarray((rng.random((c, c)) * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32)[..., None] / 255
     n1, n2 = rausch(6), rausch(40)
-    schmutz = np.clip((1 - ao) * 2.2, 0, 1) * (0.5 + 0.4 * st) * (0.6 + 0.6 * n1)                       # Dreck in Rillen/Schrift
+    schmutz = np.clip((1 - ao) * 2.6, 0, 1) * (0.65 + 0.35 * st) * (0.6 + 0.6 * n1)                       # Dreck in Rillen/Schrift
     A = A * (1 - schmutz) + np.array((52, 46, 38), np.float32) * schmutz
-    rost = np.clip((n1 * 0.6 + n2 * 0.4 - (0.62 - 0.08 * st)) * 4, 0, 1) * 0.55
+    rost = np.clip((n1 * 0.6 + n2 * 0.4 - (0.55 - 0.08 * st)) * 4, 0, 1) * 0.6
     A = A * (1 - rost) + np.array((86, 56, 38), np.float32) * (A.mean(2, keepdims=True) / 90) * rost
     A = A * (1.0 - 0.06 * st)
+    if zust in ("beschaedigt", "zerstoert"):                                    # Risse (dunkel, verzweigt) + Abplatzer am Rand (blankes Guss, rostiger Hof)
+        from PIL import ImageDraw
+        rl = Image.new("L", (W, Hh), 0); d = ImageDraw.Draw(rl)
+        for _ in range(3 if zust == "beschaedigt" else 6):
+            a0 = rng.uniform(0, 2 * np.pi); r0 = rng.uniform(0.05, 0.25); x, y = W / 2 + np.cos(a0) * r0 * W, Hh / 2 + np.sin(a0) * r0 * Hh
+            for k in range(int(rng.integers(8, 16))):
+                a0 += rng.normal(0, 0.45); L_ = rng.uniform(10, 30); x2, y2 = x + np.cos(a0) * L_, y + np.sin(a0) * L_
+                d.line((x, y, x2, y2), fill=255, width=int(rng.integers(2, 4))); x, y = x2, y2
+        rm = np.asarray(rl.filter(ImageFilter.GaussianBlur(0.8)), np.float32)[..., None] / 255
+        A = A * (1 - 0.85 * rm); R[..., 0] = R[..., 0] * (1 - 0.7 * rm[..., 0])
+        for _ in range(5 if zust == "beschaedigt" else 9):
+            a0 = rng.uniform(0, 2 * np.pi); rr = rng.uniform(0.4, 0.46); x, y = W / 2 + np.cos(a0) * rr * W, Hh / 2 + np.sin(a0) * rr * Hh
+            yy_, xx_ = np.ogrid[:Hh, :W]; q = ((xx_ - x) / rng.uniform(12, 26)) ** 2 + ((yy_ - y) / rng.uniform(8, 16)) ** 2
+            k_ = np.clip(1.4 - q, 0, 1)[..., None]; A = A * (1 - k_) + np.array((112, 108, 102), np.float32) * k_
     R[..., 1] = np.clip(R[..., 1] + 30 * st * (0.5 + 0.5 * n1[..., 0]), 0, 255); R[..., 2] = R[..., 2] * (1 - 0.6 * rost[..., 0])
     def jb(a):
         b = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(b, "JPEG", quality=90); return b.getvalue()
@@ -72,17 +87,57 @@ def scan_mat(zust):
 _deckel_alt = P38.deckel
 def deckel(D, m, v, form, L, zust, rng):
     if v != "kanal_scan": return _deckel_alt(D, m, v, form, L, zust, rng)
-    P, UV, I, _ = alt(); mat = scan_mat(zust)
+    P, UV, I, _, N = alt(); mat = scan_mat(zust)
     top = P[:, 1].max(); Q = P - np.array([0.0, top, 0.0])               # Oberkante y = 0 (liegt buendig im Falz)
+    Nn = N.copy()
+    if zust == "zerstoert":                                               # gebrochen: Bruchlinie quer, vordere Haelfte in den Schacht gekippt
+        cut = 0.04
+        Mi = Q[:, 2] > cut
+        ang = np.radians(rng.uniform(32, 42) if LAGE[0] != "hinten" else rng.uniform(5, 8)); c_, s_ = np.cos(ang), np.sin(ang)
+        Rx = np.array([[1, 0, 0], [0, c_, -s_], [0, s_, c_]])                # Drehung um x (Kante z = cut), Haelfte sackt nach unten (+z Seite runter)
+        Qb = (Q - np.array([0, 0, cut])) @ Rx.T + np.array([0, -0.01, cut])
+        Q = np.where(Mi[:, None], Qb, Q); Nn = np.where(Mi[:, None], N @ Rx.T, N)
     for t in I.reshape(-1, 3):
-        a, b_, c = Q[t[0]], Q[t[1]], Q[t[2]]
-        D.tri(mat, a, b_, c, uvs=[tuple(UV[t[0]]), tuple(UV[t[1]]), tuple(UV[t[2]])])
+        if zust == "zerstoert" and Mi[t].any() and not Mi[t].all(): continue      # Dreiecke ueber der Bruchlinie fehlen (Bruchspalt)
+        D._add(mat, [Q[t[0]], Q[t[1]], Q[t[2]]], [Nn[t[0]], Nn[t[1]], Nn[t[2]]], [tuple(UV[t[0]]), tuple(UV[t[1]]), tuple(UV[t[2]])])
     h = L / 2 - P38.RF - 0.004
     D.cols.append(("box", (-h, h, -0.05, 0.0, -h, h)))
 P38.deckel = deckel
 
 
+_mats_alt = P38.mats
+def mats(zust):                                     # Prueferin 18.12.: Kranz feiner (Bruchstein-Wirkung weg), Rest wie p38
+    m = dict(_mats_alt(zust)); verw = zust != "heil"
+    m["beton"] = PH.mat("concrete", 1.2, name="ls_kd_kranz%s" % ("_alt" if verw else ""), n=1024, metal=0.0, flach=0.6, ruhig=0.6, dunkel=0.95 if not verw else 0.82)
+    return m
+
+
+def baue_lose(out):
+    """Alte ID wie alt: loser Deckel (Scan 1:1) bodenbuendig in schmalem Gussrahmen, kein Kranz/Schacht, statisch (Prueferin: Bauart nicht aendern)."""
+    from glbbau import Mesh, write_glb
+    os.environ["LS_COLNAME"] = "-colonly"
+    nm = "ls_block_kanaldeckel_1x1"; m = _mats_alt("heil"); R = Mesh(); rng = np.random.default_rng(85)
+    P, UV, I, _, N = alt(); top = float(P[:, 1].max())
+    D = Mesh(); deckel(D, m, "kanal_scan", "r", P38.VARIANTEN["kanal_scan"][1], "heil", rng)
+    D.xform(({}, 0), None, (0.0, top, 0.0))
+    P38.ring_r(R, m["guss"], R_SCAN + 0.04, R_SCAN + 0.003, 0.0, top - 0.004, n=48)          # schmaler Gussrahmen, knapp unter Deckeloberkante
+    for k, d in D.prims.items():
+        if k in R.prims:
+            o = len(R.prims[k]["P"])
+            for key in ("P", "N", "T", "C", "S"): R.prims[k].setdefault(key, []).extend(d.get(key, []))
+            R.prims[k]["I"].extend([i + o for i in d["I"]])
+        else: R.prims[k] = d
+    R.cols.append(("box", (-R_SCAN - 0.04, R_SCAN + 0.04, 0.0, top, -R_SCAN - 0.04, R_SCAN + 0.04)))
+    r = write_glb(os.path.join(out, nm + ".glb"), nm, R, extras=dict(familie="kanaldeckel_alt", lage="boden", zustand="heil", variante="kanal_scan", block_masse=[1, 1, 1],
+                  ausrichtung="waagerecht", funktion="statisch", clips=[], remaster_von_alt=True, alt_masse_m=[0.692, 0.068, 0.692],
+                  textur_quelle="cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)", quellen=["Poly Haven CC0: water_manhole_cover, rusty_metal_02"]))
+    os.environ["LS_COLNAME"] = "-col"
+    return nm
+
+
 def baue(lage, zust, out, alte_id=False):
+    if alte_id: return baue_lose(out)
+    P38.mats = mats; LAGE[0] = lage
     r = P38.baue("kanal_scan", lage, zust, out)
     alt_nm = "ls_block_schachtdeckel_kanal_scan_1x1_%s%s" % (lage, "" if zust == "heil" else "_" + zust)
     neu = "ls_block_kanaldeckel_1x1" if alte_id else "ls_block_kanaldeckel_1x1_%s%s" % (lage, "" if zust == "heil" else "_" + zust)

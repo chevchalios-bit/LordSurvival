@@ -25,6 +25,7 @@ VARIANTEN = {"gully_schlitz": ("q", 0.50), "gully_masche": ("q", 0.50), "oelabsc
 LAGEN = {"vorn": 1.0, "mitte": 0.5, "hinten": 0.04}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 RF = 0.045        # Rahmenbreite Guss
+NICHT_AUFHEBELN = set()   # Varianten, deren zerstoert-Deckel nicht aufgehebelt wird (p85 Kanaldeckel: gebrochen)
 
 
 def mats(zust):
@@ -152,6 +153,7 @@ def baue(v, lage, zust, out):
         D.xform(mk, Rz, (0.0, 0.004, 0.0)); info = "Deckel verzogen, klappert"
     if zust == "zerstoert":                                      # ein Scharnier abgerissen: Deckel steht aufgehebelt schraeg nach OBEN, verdreht, Schacht offen
         a_ = -math.radians(rng.uniform(24, 36)); roll = math.radians(rng.uniform(3, 6)) * (1 if rng.random() < 0.5 else -1)
+        if v in NICHT_AUFHEBELN: a_, roll = 0.0, 0.0           # Haken p85: Deckel bricht selbst (in deckel()), bleibt im Falz
         Rx = np.array([[1, 0, 0], [0, math.cos(a_), -math.sin(a_)], [0, math.sin(a_), math.cos(a_)]])
         Rz = np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
         D.xform(mk, Rz @ Rx, (0.0, yt, hz))
