@@ -150599,6 +150599,1263 @@
     "Poly Haven CC0 weathered_planks; CC0 ls_beton (aus alten GLBs); Stacheldraht prozedural (p68)"
    ],
    "zustand_info": "Pfosten schief zur Zellmitte, Kragen gebrochen, Draehte gerissen und am Boden aufgerollt, Strebe liegt im Feld"
+  },
+  "ls_block_betonzaun_sockel_ecke_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x1.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_hinten.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.529,
+    1.151
+   ],
+   "unterkante_y": -0.023,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.522,
+    1.151
+   ],
+   "unterkante_y": -0.016,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_mitte.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.521,
+    1.151
+   ],
+   "unterkante_y": -0.015,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.522,
+    1.151
+   ],
+   "unterkante_y": -0.016,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_vorn.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.526,
+    1.151
+   ],
+   "unterkante_y": -0.02,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    1.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ecke_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ecke_2x2_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    2
+   ],
+   "masse_m": [
+    2.01,
+    2.526,
+    1.151
+   ],
+   "unterkante_y": -0.02,
+   "funktion": "statisch",
+   "form": "ecke",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    1.15
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ecke_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_ende_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x1.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_hinten.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.519,
+    0.541
+   ],
+   "unterkante_y": -0.013,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.525,
+    0.6
+   ],
+   "unterkante_y": -0.019,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_mitte.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.526,
+    0.545
+   ],
+   "unterkante_y": -0.02,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.523,
+    0.615
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_vorn.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.526,
+    0.544
+   ],
+   "unterkante_y": -0.02,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_ende_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_ende_2x3_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.523,
+    0.649
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "form": "ende",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_ende_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_gerade_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x1.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_hinten.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.518,
+    0.529
+   ],
+   "unterkante_y": -0.012,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.527,
+    0.711
+   ],
+   "unterkante_y": -0.021,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_mitte.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.517,
+    0.509
+   ],
+   "unterkante_y": -0.011,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.523,
+    0.601
+   ],
+   "unterkante_y": -0.017,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_vorn.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.518,
+    0.529
+   ],
+   "unterkante_y": -0.012,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.506,
+    0.302
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ]
+  },
+  "ls_block_betonzaun_sockel_gerade_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/betonzaun_sockel_alt/ls_block_betonzaun_sockel_gerade_2x3_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.01,
+    2.522,
+    0.597
+   ],
+   "unterkante_y": -0.016,
+   "funktion": "statisch",
+   "form": "gerade",
+   "variante": "alt",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.02,
+    2.506,
+    0.3
+   ],
+   "alt_id": "ls_block_betonzaun_sockel_gerade_2x1",
+   "textur_quelle": "cc0:ls_beton (Original, Weltmass 1 m wie alt, Verwitterung eigene Tafeltextur), cc0:alu_profil_anthrazit_pulverlack (= ls_stahl_anthrazit)",
+   "material": "beton",
+   "schaden_beim_beruehren": false,
+   "quellen": [
+    "CC0 ls_beton, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+   ],
+   "zustand_info": "Platte oben ausgebrochen (Bewehrung sichtbar), Kappenstueck und Brocken liegen in der Zelle, Draehte gerissen"
   }
  }
 }
