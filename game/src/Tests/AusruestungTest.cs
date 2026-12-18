@@ -39,6 +39,21 @@ public static class AusruestungTest
         yield return ("Ausrüstung: Magazin über Größe wird erkannt", CharacterWindow.Validate(new H { Mags = new[] { new MagView("munition_9x18", 9, 8) } }) != null, "");
     }
 
+    /// <summary>Umlaute, ß und Gedankenstrich in ASCII (ä→ae …), für Ausgaben, die eine Windows-Konsole unverändert durchreichen muss.</summary>
+    internal static string Ascii(string s)
+    {
+        var sb = new System.Text.StringBuilder(s.Length + 8);
+        foreach (var c in s)
+            switch (c)
+            {
+                case 'ä': sb.Append("ae"); break; case 'ö': sb.Append("oe"); break; case 'ü': sb.Append("ue"); break;
+                case 'Ä': sb.Append("Ae"); break; case 'Ö': sb.Append("Oe"); break; case 'Ü': sb.Append("Ue"); break;
+                case 'ß': sb.Append("ss"); break; case '–' or '—': sb.Append('-'); break;
+                default: sb.Append(c < 128 ? c : '?'); break;
+            }
+        return sb.ToString();
+    }
+
     /// <summary>Verdrahtung im echten Spiel (Bild-QS 17.12.): Taste P öffnet und schließt das Fenster, Inhalt kommt aus Gepäck und Gürtel.</summary>
     private static (string, bool, string) Verdrahtung()
     {
@@ -57,7 +72,7 @@ public static class AusruestungTest
         var fehler = lines.FindAll(l => l.Contains("FEHLER"));
         string[] pflicht = { "Gegenstandsbilder: jeder Gegenstand hat Bild oder eigenes Symbol: ok", "Öffnen mit Taste P: ok", "Pistole belegt: ok", "Nahkampf belegt: ok", "Werkzeug belegt: ok", "Schnellzugriff 6–0", "Magazine: ok", "Werte aus dem Spiel: ok", "Anlegen auf Schnellzugriff 0: ok", "Schließen mit Taste P: ok", "Gegenprobe (ungebundene Taste öffnet nichts): ok" };
         var fehlt = new List<string>();
-        foreach (var p in pflicht) if (!lines.Exists(l => l.StartsWith(p))) fehlt.Add(p);
+        foreach (var p in pflicht) if (!lines.Exists(l => l.StartsWith(Ascii(p)))) fehlt.Add(p);
         return ("Ausrüstung: Verdrahtung im echten Spiel (Taste P, Gepäck, Gürtel, Magazine, Schließen)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
             $"Ausrüstungsprobe Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));
     }
