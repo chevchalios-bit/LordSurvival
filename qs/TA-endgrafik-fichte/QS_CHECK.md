@@ -186,3 +186,10 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Bild `stufe5c_fichte/strauchhorst_r14.png` (Cloud). Selbstnote Strauchschicht 7,5.
 - **Spielnachweis/Liste P 20228c3 gegen main e860de1d (Leistungsprüfer 18.12. ~06:50, Wald 120 s je 2× im Wechsel):** GPU Ø +0,04 ms (2,878/2,859 gegen 2,823/2,826), p99 +0,53 ms (offen, nicht durch Schattenstufe lösbar), VRAM ca. +75 MB, Draw-Calls −90. Regel R alle 4 Läufe grün; gc0-Bild sporadisch, auch ohne Kopfbezug. birke_strauch: Strauch bei „an“ sichtbar, bei LS_AUS=straeucher weg (Logzeile korrekt).
 - **Quellenprüfung Zwergbirke (Megascans „Dwarf Birch“, Fab):** gesichtet und **verworfen** – Atlas zur Hälfte kahle Zweige mit Herbstlaub (rot/orange), wirkt im Sommerwald wie tote Stecken (Note 5). Bild `stufe5c_fichte/zwergbirke_verworfen.png`. Werkzeuge `straeucher_*.py` nehmen jetzt Variantenliste und Dateikopf als Argument (für Weiden später).
+
+## Runde 15 (zweite Strauchart: Weidengebüsch)
+- **Quellenprüfung:** Fab-Lieferung `Neu_17-12`: Silver Downy Willow (Megascans, Salix lapponum) genommen – dichte, graugrüne Zweigkarten; Dwarf Birch verworfen (s. o.); Dwarf Willow = kriechende Bodenpflanze mit großen runden Blättern, passt nicht als Strauch (für Waldboden vormerken).
+- weide_01 = VarA LOD2 (7.969 Dr., 1,5 m), weide_02 = VarH LOD1 (18.984, 0,9 m), weide_03 = VarB LOD1 (5.510), weide_04 = VarE LOD2 (2.987, 1,6 m); Texturen weide_laub_* (2k/1k), `TreeModels.WeidenTon` 1,0/1,08/0,92.
+- Horste: 45 % Weidengebüsch (2–4 Büsche), sonst Robinien-Wurzelbrut (3–6); beide unter `LS_AUS=straeucher`, im Vorwärmen und in der PipelineProbe. 30 Birken → 70 Sträucher. BaumScanTest 46/46.
+- Bild `stufe5c_fichte/weiden_r15.png` (Cloud, vor WeidenTon). Selbstnote Weide 7,5.
+- LIZENZEN-Zeile ergänzt.

@@ -213,8 +213,13 @@ public static class TreeModels
     private const string StrauchPfad = "res://assets/baeume/strauch/";
     /// <summary>Robinien-Atlas ist dunkler als die Birken-Blätter (Median 39/55/5 gegen 56/86/17) → aufhellen, damit Strauch und Birke zusammenpassen.</summary>
     public static readonly Vector3 StrauchTon = new(1.35f, 1.45f, 1.7f);
+    /// <summary>Silberweide ist von Natur aus graugrün (Median 60/72/48) → nur leicht ins Grüne ziehen.</summary>
+    public static readonly Vector3 WeidenTon = new(1.0f, 1.08f, 0.92f);
     public static bool StraeucherAktiv => !LordSurvival.Env.EnvController.Aus("straeucher");
-    public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0;
+    /// <summary>Weidengebüsch im Birkenwald (Megascans „Silver Downy Willow“ über Fab, Fab Standard License, nur privat), 0,9–2,7 m,
+    /// gleicher Weg wie die Robinien (tools/baeume/straeucher_*.py), gleicher Schalter LS_AUS=straeucher.</summary>
+    public static readonly string[] WeidenNamen = { "weide_01", "weide_02", "weide_03", "weide_04" };
+    public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
@@ -252,7 +257,7 @@ public static class TreeModels
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(pfad + k + "_smra.webp"));
         bool strauch = pfad == StrauchPfad;   // Laubstrauch: volles Durchlicht wie die Birken
         bool jung = strauch || k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
-        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", strauch ? StrauchTon : jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", strauch ? (k.StartsWith("weide") ? WeidenTon : StrauchTon) : jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
             if (!strauch && !LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
         else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;
@@ -431,7 +436,8 @@ public static class TreeModels
         // Maß 1,1–2,1 (0,6–3,1 m hoch), ohne Schatten, bis 0,4 × nahM.
         if (names == BirkenNamen && StraeucherAktiv && lod == 0 && list.Count > 0)
         {
-            var sg = new List<(Transform3D t, Color c)>[StrauchNamen.Length];
+            var arten = StrauchNamen.Concat(WeidenNamen).ToArray();   // Horst je Art: Robinie (Wurzelbrut) oder Weidengebüsch
+            var sg = new List<(Transform3D t, Color c)>[arten.Length];
             for (int g = 0; g < sg.Length; g++) sg[g] = new();
             var rs = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 313);
             for (int g = 0; g < names.Length; g++)
@@ -441,18 +447,19 @@ public static class TreeModels
                     if (!rs.Chance(0.6)) continue;
                     float ha = rs.Range(0, MathF.Tau), hd = rs.Range(2f, 6f);
                     var horst = t.Origin + new Vector3(MathF.Cos(ha) * hd, 0f, MathF.Sin(ha) * hd);
-                    int anz = 3 + (int)rs.Range(0f, 3.99f);
+                    bool weide = rs.Chance(0.45);
+                    int anz = weide ? 2 + (int)rs.Range(0f, 2.99f) : 3 + (int)rs.Range(0f, 3.99f);
                     for (int q = 0; q < anz; q++)
                     {
                         float a = rs.Range(0, MathF.Tau), d = rs.Range(0f, 1.8f), sk = rs.Range(1.1f, 2.1f), hv = rs.Range(0.85f, 1.1f);
-                        int v = (int)rs.Range(0f, StrauchNamen.Length - 0.01f);
+                        int v = weide ? StrauchNamen.Length + (int)rs.Range(0f, WeidenNamen.Length - 0.01f) : (int)rs.Range(0f, StrauchNamen.Length - 0.01f);
                         sg[v].Add((new Transform3D(new Basis(Vector3.Up, rs.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)),
                             horst + new Vector3(MathF.Cos(a) * d, 0f, MathF.Sin(a) * d)), new Color(hv * rs.Range(0.95f, 1.08f), hv, hv * rs.Range(0.9f, 1f))));
                     }
                 }
             for (int g = 0; g < sg.Length; g++)
             {
-                var m = Birke(StrauchNamen[g]);
+                var m = Birke(arten[g]);
                 if (m == null || sg[g].Count == 0) continue;
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = m, InstanceCount = sg[g].Count };
                 for (int k = 0; k < sg[g].Count; k++) { mm.SetInstanceTransform(k, sg[g][k].t); mm.SetInstanceColor(k, sg[g][k].c); }
@@ -497,7 +504,7 @@ public static class TreeModels
         foreach (var n in JungbirkenNamen) Birke(n);
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
-        if (StraeucherAktiv) foreach (var n in StrauchNamen) Birke(n);
+        if (StraeucherAktiv) foreach (var n in StrauchNamen.Concat(WeidenNamen)) Birke(n);
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -529,7 +536,7 @@ public static class TreeModels
             return mm;
         }
         foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()).Concat(JungfichtenAktiv ? JungfichtenNamen : Array.Empty<string>())
-                                          .Concat(StraeucherAktiv ? StrauchNamen : Array.Empty<string>()))
+                                          .Concat(StraeucherAktiv ? StrauchNamen.Concat(WeidenNamen) : Array.Empty<string>()))
         {
             var mesh = Birke(name);
             if (mesh == null) continue;

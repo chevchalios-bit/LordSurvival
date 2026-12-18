@@ -33,7 +33,7 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
-        Try("Stufe 5b R11: Strauchschicht Robinie (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
+        Try("Stufe 5b R11: Strauchschicht Robinie + Weide (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
         Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
         Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
         Try("Stufe 5b R7: Fichtenkrone von unten: Durchlicht 0,35, flache Karten ausblenden, Kartenrückseite dunkler, dürre Äste dunkel; Birke unverändert", KroneUnten);
@@ -232,7 +232,7 @@ public static class BaumScanTest
     private static (bool, string) Straeucher()
     {
         var fehler = new List<string>(); var info = new List<string>();
-        foreach (var n in TreeModels.StrauchNamen)
+        foreach (var n in TreeModels.StrauchNamen.Concat(TreeModels.WeidenNamen))
         {
             var m = TreeModels.Birke(n);
             if (m == null || m.GetSurfaceCount() != 1) { fehler.Add(n + " fehlt/Flächen"); continue; }
@@ -241,7 +241,7 @@ public static class BaumScanTest
             if (h < 0.3f || h > 2f || tri > 20000 || !laub) fehler.Add($"{n}: {h:0.0} m, {tri} Dreiecke, Laub {laub}");
             info.Add($"{n} {h:0.0} m/{tri}");
         }
-        var st = TreeModels.StrauchNamen.Select(TreeModels.Birke).ToHashSet();
+        var st = TreeModels.StrauchNamen.Concat(TreeModels.WeidenNamen).Select(TreeModels.Birke).ToHashSet();
         int Zahl(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => st.Contains(x.Multimesh.Mesh))
             .Sum(x => x.CastShadow == GeometryInstance3D.ShadowCastingSetting.Off && x.VisibilityRangeEnd > 0 ? x.Multimesh.InstanceCount : -1000);
         var a = TreeModels.BirkenHalter(Liste(30), 0, new Vector3(32, 0, 32), 140f);
