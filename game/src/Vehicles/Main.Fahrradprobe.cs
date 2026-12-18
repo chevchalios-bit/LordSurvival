@@ -434,6 +434,7 @@ public partial class Main
         inp.Gas = 0f; inp.Handbremse = true; await FpTicks(120); inp.Handbremse = false;
         Taste("rucksack"); await FpFrames(3);
         bool fenster = _window == _boxWin && _boxWin != null;
+        await FpFrames(60); fenster &= _window == _boxWin && _dialogOpen;   // bleibt offen (Code-QS 18.12.: schloss über 4,2 m von _boxPos sofort)
         await FpShot("06b_gepaeck_fenster");
         CloseDialog(); await FpFrames(2);
         if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"ZUB nach Fenster: dialog {_dialogOpen} frozen {_player.Frozen} riding {_player.Riding != null}");

@@ -48,11 +48,11 @@ public partial class FahrzeugHud : Control
     public bool Manuell;
     public FahrzeugAnzeige Werte { get => _w; set => _w = value; }
 
-    /// <summary>Bildlage des Tachos: unten rechts über dem Gegenstandsfeld (Lord 18.12.), Lenker/Lenkrad/Hände und Hinweiszeile bleiben frei.</summary>
+    /// <summary>Bildlage des Tachos: rechts über der rechten Hand (Lord 18.12. „unten rechts“, Bild-QS: Motorradgriff frei), Lenker/Lenkrad/Hände und Hinweiszeile bleiben frei.</summary>
     public static Rect2 Lage(Vector2 vp, float groesse)
     {
         var sz = new Vector2(BreiteDesign, HoeheDesign) * groesse;
-        return new Rect2(new Vector2(vp.X - sz.X - vp.X * 0.012f, vp.Y * 0.875f - sz.Y), sz);
+        return new Rect2(new Vector2(vp.X - sz.X - vp.X * 0.012f, vp.Y * 0.70f - sz.Y), sz);   // Unterkante 70 %: rechte Hand/Griffende des Motorrads (bis 75–96 % Höhe) bleiben frei (Bild-QS 18.12.)
     }
 
     public FahrzeugHud()
@@ -80,7 +80,7 @@ public partial class FahrzeugHud : Control
         if (vp != _vp)
         {
             _vp = vp; Scale = new Vector2(_groesse, _groesse);
-            // unten rechts über dem Gegenstandsfeld (Lord 18.12.): Lenker, Lenkrad, Hände und Hinweiszeile bleiben frei (PC 0431d)
+            // rechts über der rechten Hand (Lord 18.12. „unten rechts“, Bild-QS: Motorradgriff frei): Lenker, Lenkrad, Hände und Hinweiszeile bleiben frei (PC 0431d)
             Position = Lage(vp, _groesse).Position;
         }
         Takt((float)delta);

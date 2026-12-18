@@ -21,7 +21,7 @@ public static class UiItems
         ["teil_pistole_magazin"] = "magazin", ["teil_federsatz"] = "feder", ["ballistiktisch"] = "werkbank",
         ["batterie"] = "batterie", ["benzin"] = "kanister", ["fahrrad"] = "fahrzeug", ["motorrad"] = "fahrzeug", ["quad"] = "fahrzeug",
         ["fahrradrahmen"] = "fahrzeug", ["motorradrahmen"] = "fahrzeug", ["quadrahmen"] = "fahrzeug", ["fahrradlenker"] = "fahrzeug", ["motorradlenker"] = "fahrzeug",
-        ["fahrradrad"] = "rad", ["motorradrad"] = "rad", ["quadrad"] = "rad", ["fahrradkette"] = "seil", ["motorradmotor"] = "mischer",
+        ["fahrradrad"] = "rad", ["motorradrad"] = "rad", ["quadrad"] = "rad", ["gelaendewagen"] = "fahrzeug", ["fahrgestell_4x4"] = "fahrzeug", ["autorad"] = "rad", ["automotor"] = "mischer", ["autozubehoer"] = "fahrzeug", ["fahrradkette"] = "seil", ["motorradmotor"] = "mischer",
         ["kamin"] = "feuer", ["aufkleber_rabe"] = "stern", ["aufkleber_rabenmark"] = "stern",
         ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",
     };

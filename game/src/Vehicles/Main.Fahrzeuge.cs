@@ -109,7 +109,7 @@ public partial class Main
     /// <summary>Jedes Bild: Halten von E auswerten, Arme auf den Lenker legen.</summary>
     private void VehicleFrame(float dt)
     {
-        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; SpawnStarterBike(_player.GlobalPosition); }
+        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; if (!Craft.NichtInDieserVersion.Contains("fahrrad")) SpawnStarterBike(_player.GlobalPosition); }   // 0.43.1: Fahrrad erst in 0.43.2
         _fahrzeugHud?.Setze(_player?.Riding, GameSettings.Current.FahrzeugHud && _playing && !_paused && _window == null, GameSettings.Current.FahrzeugHudGroesse);   // Tacho (Lord 17.12.)
         if (_vehHold != null)
         {
@@ -197,6 +197,7 @@ public partial class Main
             },
         };
         if (_boxWin == null) _boxWin = new UI.Loot.ContainerWindow(this, c); else _boxWin.Rebind(c);
+        _boxPos = v.GlobalPosition;   // Kistenfenster schließt über 4,2 m von _boxPos (PR 101) – sonst ging das Gepäckfenster sofort zu (Code-QS 18.12.)
         OpenWindow(_boxWin);
         return true;
     }

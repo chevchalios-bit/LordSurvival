@@ -11,6 +11,19 @@ namespace LordSurvival.Tests;
 /// Verbrauch, Zustand, Stauraum …“; Kap. 11a „nachvollziehbare … Federungsgeräusche“.</summary>
 public static partial class TestRunner
 {
+    // Ober-QS 18.12.: Beta 0.43.1 nur Motorrad + Quad; Fahrrad und Geländewagen samt Teilen werden nicht angeboten (0.43.2), Rezepte bleiben erhalten.
+    private static void FahrzeugeBeta0431()
+    {
+        string[] aus = { "fahrrad", "fahrradrahmen", "fahrradlenker", "fahrradrad", "fahrradkette", "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor" };
+        string[] an = { "motorrad", "motorradrahmen", "motorradlenker", "motorradrad", "motorradmotor", "quad", "quadrahmen", "quadrad" };
+        bool alle = System.Environment.GetEnvironmentVariable("LS_ALLE_FAHRZEUGE") == "1";
+        var fehltAus = aus.Where(i => Craft.All.Any(r => r.Id == i) && Craft.Sichtbar(Craft.All.First(r => r.Id == i)) != alle).ToList();
+        var fehltAn = an.Where(i => !Craft.All.Any(r => r.Id == i && Craft.Sichtbar(r))).ToList();
+        bool vorhanden = aus.All(i => Craft.All.Any(r => r.Id == i));
+        Check("Fahrzeuge: Beta 0.43.1 bietet nur Motorrad und Quad an (Fahrrad/Geländewagen in 0.43.2, Rezepte bleiben)", fehltAus.Count == 0 && fehltAn.Count == 0 && vorhanden,
+            $"ausgeblendet falsch: {(fehltAus.Count == 0 ? "keine" : string.Join(",", fehltAus))}, Motorrad/Quad fehlen: {(fehltAn.Count == 0 ? "keine" : string.Join(",", fehltAn))}, Rezepte vorhanden {vorhanden}, LS_ALLE_FAHRZEUGE {alle}");
+    }
+
     private static void FahrzeugZubehoer()
     {
         var f = VehicleDef.Fahrrad; var m = VehicleDef.Motorrad;

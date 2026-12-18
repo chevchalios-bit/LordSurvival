@@ -39,6 +39,13 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
+    /// <summary>Beta 0.43.1 (Ober-QS 18.12.): Fahrrad und Geländewagen erst in 0.43.2 (Ich-Sicht unter Note 9). Rezepte bleiben in <see cref="All"/>
+    /// (Tests, Spielstände), werden aber nicht angeboten; Fundrad am Start entfällt. Umgebung LS_ALLE_FAHRZEUGE=1 zeigt alles (Proben/Tests).</summary>
+    public static readonly HashSet<string> NichtInDieserVersion = System.Environment.GetEnvironmentVariable("LS_ALLE_FAHRZEUGE") == "1" ? new() :
+        new() { "fahrrad", "fahrradrahmen", "fahrradlenker", "fahrradrad", "fahrradkette", "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor" };
+    /// <summary>Wird das Rezept in Werkbank/Schmiede/Handfenster angeboten?</summary>
+    public static bool Sichtbar(Recipe r) => !NichtInDieserVersion.Contains(r.Id);
+
     public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
 
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
