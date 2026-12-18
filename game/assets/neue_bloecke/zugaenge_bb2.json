@@ -151881,13 +151881,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_hinten": {
@@ -151914,13 +151914,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_hinten_beschaedigt": {
@@ -151947,13 +151947,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": false,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_hinten_verwittert": {
@@ -151980,13 +151980,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_hinten_zerstoert": {
@@ -151997,7 +151997,7 @@
     1
    ],
    "masse_m": [
-    0.853,
+    1.007,
     1.926,
     0.536
    ],
@@ -152013,13 +152013,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": false,
    "verbrauch_w": 0,
    "strom_fallback": "keiner",
    "schaden_bei_strom": false,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ],
    "zustand_info": "Pfosten bei 1,1 m zur Zellmitte geknickt, Draehte gerissen am Boden, Schild verbogen am Pfosten, Geraet zerschlagen"
   },
@@ -152047,13 +152047,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_mitte_beschaedigt": {
@@ -152080,13 +152080,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": false,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_mitte_verwittert": {
@@ -152113,13 +152113,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_mitte_zerstoert": {
@@ -152146,13 +152146,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": false,
    "verbrauch_w": 0,
    "strom_fallback": "keiner",
    "schaden_bei_strom": false,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ],
    "zustand_info": "Pfosten bei 1,1 m zur Zellmitte geknickt, Draehte gerissen am Boden, Schild verbogen am Pfosten, Geraet zerschlagen"
   },
@@ -152180,13 +152180,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_vorn_beschaedigt": {
@@ -152213,13 +152213,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": false,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_vorn_verwittert": {
@@ -152246,13 +152246,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": true,
    "verbrauch_w": 10,
    "strom_fallback": "keiner",
    "schaden_bei_strom": true,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ]
   },
   "ls_block_elektrozaun_pfosten_1x2_vorn_zerstoert": {
@@ -152263,7 +152263,7 @@
     1
    ],
    "masse_m": [
-    1.007,
+    0.885,
     1.926,
     0.536
    ],
@@ -152279,13 +152279,13 @@
     2.05,
     0.4
    ],
-   "textur_quelle": "fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
+   "textur_quelle": "eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), eigene Schildtafel (gezeichnet)",
    "braucht_strom": false,
    "verbrauch_w": 0,
    "strom_fallback": "keiner",
    "schaden_bei_strom": false,
    "quellen": [
-    "Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
+    "eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"
    ],
    "zustand_info": "Pfosten bei 1,1 m zur Zellmitte geknickt, Draehte gerissen am Boden, Schild verbogen am Pfosten, Geraet zerschlagen"
   }

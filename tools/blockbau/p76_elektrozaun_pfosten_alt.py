@@ -31,7 +31,7 @@ ST = {"heil": 0, "verwittert": 1, "beschaedigt": 2, "zerstoert": 3}
 PB, HP = 0.08, 1.97                       # Pfosten 80 mm, Oberkante Rohr (mit Kappe 2,0)
 ISO = (0.3, 0.62, 0.95, 1.42, 1.84)       # Isolator-/Drahthoehen
 SCHILD = (0.3, 0.22, 1.18)                # B, H, Mitte y
-TQ = ("fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), "
+TQ = ("eigen:pfostentextur_gezeichnet (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77, ohne Kachel), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), "
       "eigene Schildtafel (gezeichnet)")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FONT_N = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
@@ -81,6 +81,9 @@ def mats(zust):
                          rough_add=0.12, dunkel=(1.0, 0.95, 0.92)[min(st, 2)],
                          rost_von="rusty_metal_02" if v else None, rost=(0.0, 0.32, 0.4)[min(st, 2)], rost_fein=6, rost_ton=0.6,
                          rost_flecken=(0.0, 0.1, 0.14)[min(st, 2)], saat=11 + min(st, 2), rost_farbe=(0.32, 0.22, 0.17)),
+             pfosten=pfosten_mat(st),
+             halter=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_ez_halter_%d" % min(st, 1), tint=(58, 58, 56), n=512, metal=0.5,
+                           rost_von="rusty_metal_02" if v else None, rost=0.45, rost_fein=2, rost_ton=0.6),
              laeufer=PH.farbe("ls_ez_rostlaeufer", (78, 46, 30), rough=0.9, metal=0.1),
              kappe=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_ez_kappe_%d" % min(st, 1), tint=(46, 48, 52), n=512, metal=0.4,
                           rost_von="rusty_metal_02" if v else None, rost=0.3, rost_fein=2, rost_ton=0.6),
@@ -96,11 +99,78 @@ def mats(zust):
     return m
 
 
+def pfosten_mat(st):
+    """Eigene Pfostentextur ohne Kachel/Spiegelung (Pruefstelle 18.12.): Bild 0,4 x 2,0 m, je Pfostenseite ein eigener 0,1-m-Streifen.
+    Dunkles Stahlgrau (Messwert alt ~79/80/77, abgedunkelt), Ziehriefen laengs, Wolken, Zinkflecken; verwittert Weissrost + Rostpunkte,
+    Fuss Spritzschmutz. Normal aus Hoehe, ORM eigen."""
+    v = min(st, 2); key = ("pf", v)
+    if key in _C: return _C[key]
+    W, H = 1024, 4096; rng = np.random.default_rng(zlib.crc32(b"p76pf%d" % v))
+    def r(cy, cx, mode=Image.BICUBIC):
+        return np.asarray(Image.fromarray((rng.random((cy, cx)) * 255).astype(np.uint8)).resize((W, H), mode), np.float32) / 255
+    yy = np.linspace(0, 1, H)[:, None]                                       # 0 oben (2 m) .. 1 unten (Fuss)
+    wolke = 0.5 * r(20, 5) + 0.3 * r(80, 20) + 0.2 * r(320, 80)
+    riefe = r(64, 1024, Image.BILINEAR) * 0.6 + r(16, 512, Image.BILINEAR) * 0.4   # laengs gestreckt = Ziehriefen
+    korn = r(H // 2, W // 2, Image.BILINEAR)
+    base = np.array(((64, 66, 64), (72, 72, 68), (70, 69, 65))[v], np.float32)
+    hell = 1 + (wolke - 0.5) * 0.30 + (riefe - 0.5) * 0.10 + (korn - 0.5) * 0.08
+    col = base[None, None, :] * hell[..., None]
+    zink = np.clip((r(48, 12) * 0.7 + r(200, 50) * 0.3) - (0.70 - 0.08 * v), 0, 1) * 2.2      # helle Zink-/Weissrostflecken
+    col = col * (1 - zink[..., None] * 0.45) + np.array((118, 118, 112), np.float32) * zink[..., None] * 0.45
+    rmask = np.zeros((H, W), np.float32)
+    if v:
+        punkt = np.clip(r(800, 200) * r(120, 30) * 1.6 - (0.78 - 0.05 * v), 0, 1) * 4
+        fleck = np.clip(r(36, 9) - (0.80 - 0.05 * v), 0, 1) * 3 * r(400, 100)
+        rmask = np.clip(punkt + fleck, 0, 1)
+    fuss = np.clip((yy - 0.86) / 0.14, 0, 1) ** 1.5 * (0.5 + 0.5 * r(30, 40))   # Spritzschmutz/Rost am Fuss
+    rmask = np.clip(rmask + fuss * (0.25 + 0.3 * v) * r(300, 80), 0, 1)
+    rost = np.array((92, 54, 34), np.float32) * (0.8 + 0.4 * r(200, 50))[..., None]
+    col = col * (1 - rmask[..., None]) + rost * rmask[..., None]
+    col = col * (1 - fuss[..., None] * 0.35) + np.array((70, 62, 50), np.float32) * fuss[..., None] * 0.35
+    img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
+    hoehe = (riefe * 0.15 + korn * 0.12 + rmask * 0.8 + wolke * 0.25)
+    gy, gx = np.gradient(hoehe * 2.5)
+    nrm = np.dstack([-gx, gy, np.ones_like(gx)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    nm = Image.fromarray(((nrm * 0.5 + 0.5) * 255).astype(np.uint8)).resize((512, 2048))
+    rough = np.clip(0.52 + 0.12 * (wolke - 0.5) + 0.3 * rmask + 0.15 * zink, 0, 1)
+    metal = np.clip(0.5 - 0.45 * rmask - 0.2 * zink, 0, 1)
+    orm = Image.fromarray(np.dstack([np.full((H, W), 255, np.uint8), (rough * 255).astype(np.uint8), (metal * 255).astype(np.uint8)])).resize((256, 1024))
+    def jp(im, q=90):
+        b = io.BytesIO(); im.save(b, "JPEG", quality=q); return b.getvalue()
+    m = Mat("ls_ez_pfosten_eigen_%d" % v, "x", custom=(jp(img), jp(nm), jp(orm)), metal=1.0, rough=1.0, uv=1.0)
+    m.noatlas = True; _C[key] = m
+    return m
+
+
+def pfosten(M, mat, y0, y1, zf, seite0=0):
+    """Vierkantpfosten mit eigenen UV je Seite (kein Spiegeln, keine Naht): u = Streifen der Seite in 0,4 m, v = Hoehe / 2 m."""
+    h = PB / 2; xs = (-h, h); zs = (zf - h, zf + h)
+    seiten = [  # (Ecke links unten, Richtung entlang, Normale)
+        (np.array([-h, 0, zf + h]), np.array([1.0, 0, 0]), np.array([0, 0, 1.0])),
+        (np.array([h, 0, zf + h]), np.array([0, 0, -1.0]), np.array([1.0, 0, 0])),
+        (np.array([h, 0, zf - h]), np.array([-1.0, 0, 0]), np.array([0, 0, -1.0])),
+        (np.array([-h, 0, zf - h]), np.array([0, 0, 1.0]), np.array([-1.0, 0, 0]))]
+    for k, (o, e, n) in enumerate(seiten):
+        u0 = ((k + seite0) % 4 * 0.1 + 0.01) / 0.4; u1 = u0 + PB / 0.4
+        a = o + np.array([0, y0, 0]); b = a + e * PB; c = b + np.array([0, y1 - y0, 0]); d = a + np.array([0, y1 - y0, 0])
+        va, vc = 1 - y0 / 2.0, 1 - y1 / 2.0
+        M.tri(mat, a, b, c, hint=n, uvs=[(u0, va), (u1, va), (u1, vc)])
+        M.tri(mat, a, c, d, hint=n, uvs=[(u0, va), (u1, vc), (u0, vc)])
+    for yy_, sg in ((y0, -1.0), (y1, 1.0)):
+        pa, pb, pc, pd = [np.array([x, yy_, z]) for x, z in ((xs[0], zs[0]), (xs[1], zs[0]), (xs[1], zs[1]), (xs[0], zs[1]))]
+        uv = [(0.02, 0.5), (0.2, 0.5), (0.2, 0.54), (0.02, 0.54)]
+        M.tri(mat, pa, pb, pc, hint=np.array([0, sg, 0]), uvs=uv[:3]); M.tri(mat, pa, pc, pd, hint=np.array([0, sg, 0]), uvs=[uv[0], uv[2], uv[3]])
+
+
 def isolator(M, m, y, zf, kaputt=False):
     """Porzellan-Isolator wie alt: Halterstift, gerippte Glocke (3 Rippen) rotbraun matt, leicht schraeg zur Seite; gebrochen = Stumpf."""
     z0 = zf + PB / 2; d = np.array([-0.75, 0.0, 0.66]); d /= np.linalg.norm(d)        # wie alt: an der vorderen Kante schraeg zur Seite
     p = lambda t: tuple(np.array([-PB / 2 + 0.012, y, z0 - 0.012]) + d * t)
-    M.tube(m["zink"], p(-0.005), p(0.02), 0.005, segs=6, caps=True, col=False)
+    M.tube(m["zink"], p(-0.03), p(0.022), 0.0055, segs=8, caps=True, col=False)          # Haltestift bis in den Pfosten
+    zv = zf + PB / 2                                                                     # Haltewinkel um die vordere linke Ecke, angeschweisst
+    M.box(m["halter"], -PB / 2, -PB / 2 + 0.026, y - 0.016, y + 0.016, zv, zv + 0.004, ch=0.001, col=False)
+    M.box(m["halter"], -PB / 2 - 0.004, -PB / 2, y - 0.016, y + 0.016, zv - 0.026, zv + 0.004, ch=0.001, col=False)
+    M.tube(m["halter"], p(0.004), p(0.009), 0.011, segs=12, caps=True, col=False)        # Unterlegscheibe/Mutter am Stift
     profil = [(0.012, 0.010), (0.022, 0.019), (0.028, 0.013), (0.036, 0.019), (0.042, 0.013), (0.05, 0.018), (0.058, 0.012), (0.064, 0.006)]
     if kaputt: profil = profil[:3] + [(0.031, 0.016)]
     for (t0, r0), (t1, r1) in zip(profil[:-1], profil[1:]):
@@ -149,11 +219,11 @@ def baue(lage, zust, out, grund=False):
         for dz in (-0.08, 0.08):
             M.tube(m["zink"], (dx, 0.012, zf + dz), (dx, 0.03, zf + dz), 0.009, segs=6, caps=True, col=False)
     def kaputt_(i): return (st == 2 and i == 1) or (st == 3 and i in (1, 3, 4))
-    M.box(m["zink"], -PB / 2, PB / 2, 0.012, KNICK, zf - PB / 2, zf + PB / 2, ch=0.004, col=False)       # Pfosten unten (bis Knick)
+    pfosten(M, m["pfosten"], 0.012, KNICK, zf)                                        # Pfosten unten (bis Knick)
     for i, y in enumerate(ISO):
         if y < KNICK: isolator(M, m, y, zf, kaputt_(i))
     oben = M.mark()                                                           # alles bis zur Drehung gehoert zum Oberteil
-    M.box(m["zink"], -PB / 2, PB / 2, KNICK, HP, zf - PB / 2, zf + PB / 2, ch=0.004, col=False)
+    pfosten(M, m["pfosten"], KNICK, HP, zf)
     M.box(m["kappe"], -PB / 2 - 0.004, PB / 2 + 0.004, HP, HP + 0.03, zf - PB / 2 - 0.004, zf + PB / 2 + 0.004, ch=0.006, col=False)
     for i, y in enumerate(ISO):
         if y >= KNICK: isolator(M, m, y, zf, kaputt_(i))
@@ -172,7 +242,11 @@ def baue(lage, zust, out, grund=False):
     if st:                                                                 # Rostlaeufer unter den Isolatoren und am Fuss (vorn)
         for i, y in enumerate(ISO):
             if st == 3 and y >= KNICK: continue
-            for k in range(1 + (st > 1)):
+            xl = -PB / 2 + 0.008; Ls = rng.uniform(0.08, 0.18) * (1 + 0.4 * (st > 1)); zz = zf + PB / 2 + 0.0008
+            M.quad(m["laeufer"], (xl - 0.006, y - 0.017, zz), (xl + 0.007, y - 0.017, zz), (xl + 0.002, y - 0.017 - Ls, zz), (xl - 0.003, y - 0.017 - Ls * 0.85, zz), hint=np.array([0, 0, 1.0]))
+            xx = -PB / 2 - 0.0008; zl = zf + PB / 2 - 0.012; Lt = Ls * rng.uniform(0.5, 0.8)
+            M.quad(m["laeufer"], (xx, y - 0.017, zl - 0.007), (xx, y - 0.017, zl + 0.006), (xx, y - 0.017 - Lt, zl + 0.002), (xx, y - 0.017 - Lt * 0.9, zl - 0.004), hint=np.array([-1.0, 0, 0]))
+            for k in range(st > 1):
                 x = rng.uniform(-0.012, 0.012); L = rng.uniform(0.06, 0.16) * (1 + 0.3 * k); w = rng.uniform(0.004, 0.008)
                 zz = zf + PB / 2 + 0.0008
                 M.quad(m["laeufer"], (x - w, y - 0.012, zz), (x + w, y - 0.012, zz), (x + w * 0.2, y - 0.012 - L, zz), (x - w * 0.3, y - 0.012 - L * 0.9, zz), hint=np.array([0, 0, 1.0]))
@@ -233,7 +307,7 @@ def baue(lage, zust, out, grund=False):
     M.cols[:] = cols
     extras = dict(funktion="statisch", form="pfosten", variante="alt", lage=lage, zustand=zust, block_masse=[1, 2, 1], remaster_von_alt=True,
                   alt_masse_m=[1.0, 2.05, 0.4], textur_quelle=TQ, braucht_strom=st < 3, verbrauch_w=10 if st < 3 else 0, strom_fallback="keiner",
-                  schaden_bei_strom=st < 2, quellen=["Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"])
+                  schaden_bei_strom=st < 2, quellen=["eigene gezeichnete Pfostentextur, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"])
     if st == 3: extras["zustand_info"] = "Pfosten bei 1,1 m zur Zellmitte geknickt, Draehte gerissen am Boden, Schild verbogen am Pfosten, Geraet zerschlagen"
     M.einpassen((-0.5, -0.02, -0.5), (0.5, 2.0, 0.5), rand=-0.005)
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=extras)
