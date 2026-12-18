@@ -145,8 +145,19 @@ def schreibe(pfad, gruppen, extras):
                              pbrMetallicRoughness=dict(baseColorTexture=tex("alb%s.jpg" % z), metallicRoughnessTexture=o)))
         prims.append(dict(attributes=dict(POSITION=acc(v[:, :3], "VEC3"), NORMAL=acc(v[:, 3:6], "VEC3"), TEXCOORD_0=acc(v[:, 6:8], "VEC2")), material=len(mats) - 1))
     name = os.path.basename(pfad)[:-4]
-    j = dict(asset=dict(version="2.0", generator="p64"), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0, extras=extras)],
-             meshes=[dict(name=name, primitives=prims)], materials=mats, accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(bn))])
+    # Kollision (Aufgabe 18.12.): Knoten '<id>-colonly' = Quader der AABB, Kind der Wurzel (Lader-Regel wie glbbau.py: -colonly legt StaticBody3D an, entfernt das Netz)
+    alle = np.concatenate([a.reshape(-1, 8)[:, :3] for a, _ in gruppen]); lo, hi = alle.min(0), alle.max(0)
+    ecken = np.array([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])], np.float32)
+    fl = ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)); ci = []
+    for f in fl: ci.extend([f[0], f[1], f[2], f[0], f[2], f[3]])
+    while len(bn) % 4: bn.append(0)
+    d = ecken.tobytes(); views.append(dict(buffer=0, byteOffset=len(bn), byteLength=len(d), target=34962)); bn.extend(d)
+    accs.append(dict(bufferView=len(views) - 1, componentType=5126, count=8, type="VEC3", min=[float(x) for x in lo], max=[float(x) for x in hi])); pa = len(accs) - 1
+    d = np.array(ci, "<u4").tobytes(); views.append(dict(buffer=0, byteOffset=len(bn), byteLength=len(d), target=34963)); bn.extend(d)
+    accs.append(dict(bufferView=len(views) - 1, componentType=5125, count=len(ci), type="SCALAR")); ia = len(accs) - 1
+    j = dict(asset=dict(version="2.0", generator="p64"), scene=0, scenes=[dict(nodes=[0])],
+             nodes=[dict(name=name, mesh=0, extras=extras, children=[1]), dict(name=name + "-colonly", mesh=1)],
+             meshes=[dict(name=name, primitives=prims), dict(name=name + "-colonly", primitives=[dict(attributes=dict(POSITION=pa), indices=ia, mode=4)])], materials=mats, accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(bn))])
     if bilder: j["images"] = bilder; j["textures"] = [dict(source=i) for i in range(len(bilder))]
     js = json.dumps(j, separators=(",", ":")).encode(); js += b" " * (-len(js) % 4)
     while len(bn) % 4: bn.append(0)

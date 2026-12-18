@@ -33,3 +33,6 @@ Fehlen die Dateien, überspringt das Indexskript die Einträge. Dauerhaft bräuc
 ## Stand
 Nicht in Godot geprüft. `vorab_pruefung.py` auf den lokalen Ordner: 0 Fehler. Vorschau (Blender, kein Spielbild) nur lokal:
 `tests/results/steckdosen_nah.jpg`, nicht im Repo.
+
+## Kollision (18.12.)
+Test „Modell lädt, Netz, -col-Kollision“ meldete 64 Befunde „keine Kollision“. `tools/blockbau/p64_steckdosen_lokal.py` schreibt jetzt je GLB den Knoten `<id>-colonly` (Quader der AABB aller Teile, Kind der Wurzel, Namensschema wie `glbbau.py`; Godot legt daraus den StaticBody3D an und entfernt das Netz). Pixel und Geometrie unverändert. Lokale GLB neu erzeugt (64 Dateien, alle mit Knoten); Godot-Test nicht gelaufen.
