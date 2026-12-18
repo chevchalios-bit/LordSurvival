@@ -153425,6 +153425,1444 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "linke Seite halb gefaltet festgeklemmt, rechter Innenfluegel oben ausgerissen und verkantet, Scheiben raus"
+  },
+  "ls_block_hallentor_feuerwehr_4x4": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_hinten.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_hinten_beschaedigt.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_hinten_verwittert.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_hinten_zerstoert.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    3.98,
+    0.426
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
+  },
+  "ls_block_hallentor_feuerwehr_4x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_mitte.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_mitte_beschaedigt.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_mitte_verwittert.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_mitte_zerstoert.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    3.98,
+    0.464
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
+  },
+  "ls_block_hallentor_feuerwehr_4x4_verklemmt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_verklemmt.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    3.98,
+    0.464
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt ca. 40 % offen, schief in den Schienen",
+   "variante_alt": "verklemmt"
+  },
+  "ls_block_hallentor_feuerwehr_4x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_vorn.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_vorn_beschaedigt.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_vorn_verwittert.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_4x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_4x4_vorn_zerstoert.glb",
+   "raster": [
+    4,
+    4,
+    1
+   ],
+   "masse_m": [
+    3.98,
+    3.98,
+    0.422
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_4x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    3.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
+  },
+  "ls_block_hallentor_feuerwehr_5x4": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_hinten.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_hinten_beschaedigt.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_hinten_verwittert.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_hinten_zerstoert.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.98,
+    3.98,
+    0.426
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
+  },
+  "ls_block_hallentor_feuerwehr_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_mitte.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_mitte_beschaedigt.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_mitte_verwittert.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.464
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_mitte_zerstoert.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.98,
+    3.98,
+    0.464
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
+  },
+  "ls_block_hallentor_feuerwehr_5x4_verklemmt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_verklemmt.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.98,
+    3.98,
+    0.464
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt ca. 40 % offen, schief in den Schienen",
+   "variante_alt": "verklemmt"
+  },
+  "ls_block_hallentor_feuerwehr_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_vorn.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_vorn_beschaedigt.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_vorn_verwittert.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    5.0,
+    4.0,
+    0.434
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.8,
+   "oeffnet": "sektional_hoch",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_hallentor_feuerwehr_5x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hallentor_feuerwehr_alt/ls_block_hallentor_feuerwehr_5x4_vorn_zerstoert.glb",
+   "raster": [
+    5,
+    4,
+    1
+   ],
+   "masse_m": [
+    4.98,
+    3.98,
+    0.422
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "sektionaltor_5x4",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.4,
+    4.12,
+    0.34
+   ],
+   "oeffnung_licht": [
+    4.69,
+    3.6
+   ],
+   "textur_quelle": "cc0:ls_stahl_feuerrot+ls_stahl_anthrazit+ls_stahl_verzinkt(=stahl_verzinkt_rostadern)+ls_dichtung (Original aus altem GLB, Welle 14/15)",
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 13,
+    "kurbel_sekunden_pro_umdrehung": 1.86,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "quellen": [
+    "CC0 ls_stahl_feuerrot/ls_stahl_anthrazit/ls_stahl_verzinkt/ls_dichtung aus altem GLB (Welle 14/15), Poly Haven CC0 rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Tor schief verklemmt, Beulen, Fenster raus"
   }
  }
 }

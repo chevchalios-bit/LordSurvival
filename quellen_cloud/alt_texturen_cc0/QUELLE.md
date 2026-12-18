@@ -18,3 +18,6 @@ alten Lagertür = ls_stahl_verzinkt (= stahl_verzinkt_rostadern), Zarge ls_stahl
 lack_gruen_* = Original-Lack der alten Bunkertore (mat_fluegel_aussen/innen/seite von ls_block_bunkertor_doppel_3x2), CC0 Poly Haven
 green_metal_rust laut bunker_tueren/LIZENZEN.json; Kopie aus BB1 docs/qs/alt_texturen_bb2/lack_gruen (claude/bloecke-katalog-anmeldung,
 HERKUNFT.md), 1024², Kachel ~1,01 m. Lord-Regel 20:04: CC0-Original weiterverwenden.
+
+## ls_stahl_feuerrot (18.12., BB2)
+Aus altem game/assets/neue_bloecke/ls_block_hallentor_feuerwehr_4x4.glb (Material ls_stahl_feuerrot, 1024², Welle-14/15-Set, CC0 laut LIZENZEN.json). Fuer p79 Remaster.
