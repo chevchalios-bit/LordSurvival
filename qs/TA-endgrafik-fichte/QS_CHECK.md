@@ -167,3 +167,8 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Bild `stufe5c_fichte/straeucher_r11_nah.png` (Jungbirke mit 5 Robinien, 11 Uhr, Cloud).
 - Selbstnote (streng): Einzelstrauch 7 (Form und Blattwerk echt, etwas dunkel und licht, junge Austriebe statt dichtem Gebüsch). Wirkung im Wald erst mit PC-Bild.
 - **Spielnachweis/Liste P:** beim Leistungsprüfer angemeldet mit LS_AUS=straeucher als zweite Gegenprobe. Offen.
+
+## Liste P / Spielnachweis 205b1c7 (Leistungsprüfer 18.12. Folgelauf, Release 1440p Hoch, Wald 120 s, je Stand 2×)
+- GPU Ø normal 2,886/2,868, LS_AUS=jungfichten 2,886/2,889, LS_AUS=straeucher 2,864/2,938 → Jungfichten ±0,00 ms, Sträucher ≈0 ms; VRAM +14 / +11 MB; gegen main gestern +0,03 ms, +~77 MB. P FREI für Kosten.
+- Regel R: normal Lauf 1 ein echtes Bild 15,7 ms (gc1), Lauf 2 frei; straeucher_aus Lauf 1 52,2 ms (physik+wartet, Stand ohne Sträucher → nicht durch R11). gc1-Bild offen: im nächsten Lauf beobachten, ob es mit Unterholz wiederkehrt (Halter legen je Abschnitt einige Listen an).
+- Bilder: =wald/=wald_nah zeigen das Unterholz nicht (wald_nah steht auf Wiese) → neue Bilder `fichte_nah` (Fichte mit Jungfichten) und `birke_strauch` (Birke mit Sträuchern), Kamera 6 m vor einem echten Stamm aus `TerrainManager.BaumOrte` (aus 3e8931e übernommen), Logzeile „BILD Unterholz …“. BaumScanTest 46/46, TerrainJobPool grün.

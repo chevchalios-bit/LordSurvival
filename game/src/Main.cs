@@ -874,6 +874,40 @@ public partial class Main : Node3D
             await Shot("wald", edge.Value, 1.7f, edge.Value + new Vector2(90, 0), 0.1f);
             await Shot("wald_nah", edge.Value + new Vector2(70, 0), 1.7f, edge.Value + new Vector2(100, 8), 0.3f);
         }
+        // Unterholz-Nahbilder (Leistungsprüfer 18.12.: wald_nah steht in LORD-16 auf freier Wiese): echte Baumstellen aus
+        // TerrainManager.BaumOrte (gleiche Orte wie PlaceTrees), Kamera 6 m vor dem Stamm. fichte_nah = Fichte mit Jungfichten,
+        // birke_strauch = Birke mit Robinien-Sträuchern; Gegenproben LS_AUS=jungfichten / LS_AUS=straeucher.
+        foreach (var (bild, nadel) in new[] { ("fichte_nah", true), ("birke_strauch", false) })
+        {
+            var orte = new List<(Transform3D tr, bool pine, int t)>();
+            Vector2? stamm = null, auge = null;
+            for (int k = 0; k < 4000 && stamm == null; k++)
+            {
+                float x = -1500 + (k % 61) * 50f, z = -1500 + (k / 61) * 50f;
+                if (_w.Forest(x, z) < 0.6f || _w.Slope(x, z) > 0.2f || _w.SettlementAt(x, z, 40f) != null) continue;
+                int cx0 = (int)MathF.Floor((x + _w.Half) / TerrainManager.ChunkSize), cz0 = (int)MathF.Floor((z + _w.Half) / TerrainManager.ChunkSize);
+                orte.Clear(); TerrainManager.BaumOrte(_w, cx0, cz0, orte);
+                foreach (var (tr, pine, _) in orte)
+                {
+                    if (pine != nadel) continue;
+                    var p = new Vector2(tr.Origin.X, tr.Origin.Z);
+                    for (int q = 0; q < 8 && auge == null; q++)
+                    {
+                        var e = p + new Vector2(MathF.Cos(q * MathF.Tau / 8), MathF.Sin(q * MathF.Tau / 8)) * 6f;
+                        bool frei = orte.All(o => o.tr.Origin == tr.Origin || new Vector2(o.tr.Origin.X, o.tr.Origin.Z).DistanceTo(e) > 2.5f)
+                                    && _w.Obstacles.Find(e.X, e.Y, 1.5f) < 0 && _w.Slope(e.X, e.Y) < 0.25f;
+                        if (frei) auge = e;
+                    }
+                    if (auge != null) { stamm = p; break; }
+                }
+            }
+            if (stamm != null)
+            {
+                GD.Print($"BILD Unterholz {bild}: Stamm {stamm.Value.X:0},{stamm.Value.Y:0}, Kamera {auge.Value.X:0},{auge.Value.Y:0}, Jungfichten {(TreeModels.JungfichtenAktiv ? "an" : "aus")}, Sträucher {(TreeModels.StraeucherAktiv ? "an" : "aus")}");
+                await Shot(bild, auge.Value, 1.7f, stamm.Value, -0.05f, hour: 10.5);
+            }
+            else GD.PushWarning($"BILD Unterholz {bild}: keine Stelle gefunden");
+        }
         // Handelsposten (M5): Stand mit Theke, Schild und Händler
         if (_w.Traders.Count > 0)
         {
