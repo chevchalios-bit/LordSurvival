@@ -70,14 +70,14 @@ def kranz_mat(zust):
         for k in range(6): d.ellipse((x - r * (1.4 - 0.15 * k), y + k * r * 0.5 - r * 0.4, x + r * (1.4 - 0.15 * k), y + k * r * 0.5 + r * 0.4), fill=(215, 212, 200, int(rng.uniform(18, 34))))
     if st:
         for _ in range(int(4 * st)):                  # Rostlaeufer vom Blech
-            x = rng.uniform(0, W); L = rng.uniform(30, 90) * st; b0 = rng.uniform(8, 16)
+            x = rng.uniform(0, W); L = rng.uniform(50, 130) * st; b0 = rng.uniform(14, 26)
             for k in range(10):
                 f0, f1 = k / 10, (k + 1) / 10; w0, w1 = b0 * (1 - 0.5 * f0), b0 * (1 - 0.5 * f1)
-                d.polygon([(x - w0 / 2, L * f0), (x + w0 / 2, L * f0), (x + w1 / 2, L * f1), (x - w1 / 2, L * f1)], fill=(104, 62, 36, int(110 * (1 - f0))))
-        for _ in range(int(10 * st)):                 # Moos/Algen am Fuss
-            x = rng.uniform(0, W); y = Hh * rng.uniform(0.82, 1.0); r = rng.uniform(6, 18)
-            d.ellipse((x - r * 1.6, y - r * 0.6, x + r * 1.6, y + r * 0.6), fill=(62, 74, 38, int(rng.uniform(80, 150))))
-    im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(5.0)))
+                d.polygon([(x - w0 / 2, L * f0), (x + w0 / 2, L * f0), (x + w1 / 2, L * f1), (x - w1 / 2, L * f1)], fill=(150, 90, 44, int(150 * (1 - f0) ** 1.1)))
+        for _ in range(int(22 * st)):                 # Moos/Algen am Fuss
+            x = rng.uniform(0, W); y = Hh * rng.uniform(0.80, 1.0); r = rng.uniform(8, 22)
+            d.ellipse((x - r * 1.6, y - r * 0.6, x + r * 1.6, y + r * 0.6), fill=(64, 80, 40, int(rng.uniform(130, 200))))
+    im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(4.0)))
     bio = io.BytesIO(); im.save(bio, "PNG")
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "PNG")
     b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 240, 0)).save(b1, "PNG")
@@ -98,7 +98,8 @@ def mats(zust):
         leiter=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_dl_leiter_%d" % s2, n=256, metal=0.8, dunkel=0.9,
                       **(dict(rost_von="rusty_metal_02", rost=0.3 * s2, rost_fein=3, rost_ton=0.6) if st else {})),
         gummi=PH.farbe("ls_dl_dichtung", (20, 20, 20), rough=0.85),
-        griff=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_dl_griff", n=256, metal=1.0))
+        griff=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_dl_griff", n=256, metal=1.0),
+        blank=PH.farbe("ls_dl_bruch", (150, 148, 142), rough=0.35, metal=1.0))
 
 
 def aufleger(B, mat, P0, P1, P2, P3, n):
@@ -107,10 +108,19 @@ def aufleger(B, mat, P0, P1, P2, P3, n):
 
 def kranz(R, m, zust, rng):
     ecke = zust == "zerstoert"
-    for (x0, x1, z0, z1) in ((-K, K, K - WS, K), (-K, K, -K, -K + WS), (-K, -K + WS, -K + WS, K - WS), (K - WS, K, -K + WS, K - WS)):
-        R.box(m["klinker"], x0, x1, 0.0, KH, z0, z1, ch=0.006)
-    if ecke:                                          # Stein an der vorderen rechten Ecke ausgebrochen (dunkle Bruchtasche)
-        R.box(m["dunkel"], K - 0.13, K + 0.002, KH - 0.16, KH - 0.07, K - 0.13, K + 0.002, ch=0.0, col=False)
+    NX, NY0, NY1, NT = 0.16, KH - 0.20, KH - 0.07, 0.05          # Ausbruch vorn links (zerstoert): Breite, Hoehe, Tiefe
+    wl = [(-K, K, K - WS, K), (-K, K, -K, -K + WS), (-K, -K + WS, -K + WS, K - WS), (K - WS, K, -K + WS, K - WS)]
+    for i, (x0, x1, z0, z1) in enumerate(wl):
+        if ecke and i == 0:                           # Vorderwand: Ecke mit Ausbruch in drei Teilen
+            R.box(m["klinker"], -K + NX, x1, 0.0, KH, z0, z1, ch=0.006)
+            R.box(m["klinker"], -K, -K + NX, 0.0, NY0, z0, z1, ch=0.004); R.box(m["klinker"], -K, -K + NX, NY1, KH, z0, z1, ch=0.004)
+            R.box(m["klinker"], -K + NT, -K + NX, NY0, NY1, z0, z1 - NT, ch=0.01)                  # zurueckliegende Bruchflaeche
+        else:
+            R.box(m["klinker"], x0, x1, 0.0, KH, z0, z1, ch=0.006)
+    if ecke:
+        R.box(m["dunkel"], -K + NT - 0.004, -K + NT, NY0 + 0.01, NY1 - 0.01, K - WS, K - NT, ch=0.0, col=False)   # Moertelschatten in der Tasche
+        for (x, z) in ((-0.30, 0.465), (-0.40, 0.47)):                          # ausgebrochene Steinbrocken am Fuss
+            R.box(m["klinker"], x - 0.045, x + 0.045, 0.0, 0.05, z - 0.025, z + 0.025, ch=0.008, col=False)
     e = 0.002                                         # Spuren-Aufleger auf den vier Aussenseiten
     aufleger(R, m["kranz"], (-K, 0, K + e), (K, 0, K + e), (K, KH, K + e), (-K, KH, K + e), (0, 0, 1))
     aufleger(R, m["kranz"], (K, 0, -K - e), (-K, 0, -K - e), (-K, KH, -K - e), (K, KH, -K - e), (0, 0, -1))
@@ -124,38 +134,57 @@ def kranz(R, m, zust, rng):
     # Abdeckblech mit Loch (Rahmen) und Tropfkante
     o = DL - 0.06
     for (x0, x1, z0, z1) in ((-BL, BL, o, BL), (-BL, BL, -BL, -o), (-BL, -o, -o, o), (o, BL, -o, o)):
-        R.box(m["blech"], x0, x1, BY0, BY1, z0, z1, ch=0.004)
-    for (x0, x1, z0, z1) in ((-BL, BL, BL - 0.006, BL), (-BL, BL, -BL, -BL + 0.006), (-BL, -BL + 0.006, -BL, BL), (BL - 0.006, BL, -BL, BL)):
-        R.box(m["blech"], x0, x1, BY0 - 0.045, BY0, z0, z1, ch=0.001, col=False)
+        R.box(m["blech"], x0, x1, BY0, BY1, z0, z1, ch=0.0)            # eine durchgehende Platte (Rahmenteile ohne Fase = keine Fugen)
     if zust in ("beschaedigt", "zerstoert"):          # Tropfkante vorn eingedrueckt
-        R.box(m["dunkel"], 0.05, 0.3, BY0 - 0.045, BY0 - 0.02, BL - 0.004, BL + 0.001, ch=0.0, col=False)
+        for k in range(6):                                                # Plattenkante vorn eingedrueckt (Beule)
+            x = 0.02 + k * 0.05; dd = 0.012 * math.sin(math.pi * (k + 0.5) / 6)
+            R.box(m["dunkel"], x, x + 0.05, BY0 + 0.01, BY1 - 0.01, BL - 0.002 - dd, BL - 0.001 - dd + 0.002, ch=0.0, col=False)
     R.box(m["gummi"], -o, o, BY1, BY1 + 0.004, -o, -o + 0.015, ch=0.0, col=False)
     R.cols.append(("box", (-K, K, 0.0, KH, -K, K))); R.cols.append(("box", (-BL, BL, BY0, BY1, -BL, BL)))
 
 
 def deckel(D, m, zust, rng):
-    """Deckel lokal: Bandachse im Ursprung (Hinterkante), Deckel z 0..2*DL, Unterseite y=0."""
+    """Deckel lokal: Bandachse im Ursprung (Hinterkante), Deckel z 0..2*DL, Unterseite y=0. Kasten aus Rastern (Ober-, Unterblech, Schuerzen),
+    damit eine verbogene Ecke den ganzen Kasten mitnimmt (Pruefstelle 18.12.: Dicke bleibt sichtbar, Knickkante)."""
     dz_ = lambda x, z: 0.0
-    if zust in ("beschaedigt", "zerstoert"):
-        ex = rng.choice([-1, 1]) * DL; tief = 0.03 if zust == "beschaedigt" else 0.07
-        dz_ = lambda x, z: tief * max(0.0, 1 - math.hypot(x - ex, z - 2 * DL) / 0.38) ** 2
-    n = 14; xs = np.linspace(-DL, DL, n + 1); zs = np.linspace(0, 2 * DL, n + 1)
-    P = [[(x, DT + dz_(x, z), z) for x in xs] for z in zs]; UV = [[((x + DL) / (2 * DL), z / (2 * DL)) for x in xs] for z in zs]
+    if zust in ("beschaedigt", "zerstoert"):            # vordere Ecke hochgebogen, Knick schraeg ueber die Ecke
+        sx = rng.choice([-1, 1]); tief = math.radians(9 if zust == "beschaedigt" else 20)
+        def dz_(x, z):
+            d = (sx * x - (DL - 0.32)) * 0.7071 + (z - (2 * DL - 0.32)) * 0.7071     # Abstand hinter der Knicklinie (45 Grad)
+            return max(0.0, d) * math.tan(tief)
+    n = 40; xs = np.linspace(-DL, DL, n + 1); zs = np.linspace(0, 2 * DL, n + 1)
+    UV = [[((x + DL) / (2 * DL), z / (2 * DL)) for x in xs] for z in zs]
+    P = [[(x, DT + dz_(x, z), z) for x in xs] for z in zs]
     D.gitter(m["deckel"], P, UV, hint=np.array([0, 1.0, 0]))
     D.gitter(m["rost"], [[(x, y + 0.0007, z) for (x, y, z) in r] for r in P], UV, hint=np.array([0, 1.0, 0]))
-    for (x0, x1, z0, z1) in ((-DL, DL, 0, 0.012), (-DL, DL, 2 * DL - 0.012, 2 * DL), (-DL, -DL + 0.012, 0, 2 * DL), (DL - 0.012, DL, 0, 2 * DL)):   # Schuerze
-        D.box(m["deckel"], x0, x1, 0.0, DT + dz_((x0 + x1) / 2, (z0 + z1) / 2) - 0.001, z0, z1, ch=0.002, col=False)
-    D.box(m["dunkel"], -DL + 0.012, DL - 0.012, 0.004, 0.008, 0.012, 2 * DL - 0.012, ch=0.0, col=False)   # Daemmplatte unten
+    D.gitter(m["deckel"], [[(x, 0.0 + dz_(x, z), z) for x in xs] for z in zs], UV, hint=np.array([0, -1.0, 0]))       # Unterblech
+    D.gitter(m["dunkel"], [[(x, 0.004 + dz_(x, z), z) for x in xs[1:-1]] for z in zs[1:-1]], [[(0, 0)] * (n - 1)] * (n - 1), hint=np.array([0, 1.0, 0]))
+    for (line, nrm) in (([(x, 0.0) for x in xs], (0, 0, -1)), ([(x, 2 * DL) for x in xs], (0, 0, 1)), ([(-DL, z) for z in zs], (-1, 0, 0)), ([(DL, z) for z in zs], (1, 0, 0))):
+        Ps = [[(x, y * DT + dz_(x, z), z) for (x, z) in line] for y in (0.0, 1.0)]
+        UVs = [[(k / n, y * DT * 4) for k in range(len(line))] for y in (0.0, 1.0)]
+        D.gitter(m["deckel"], Ps, UVs, hint=np.array(nrm, float))                                                    # Schuerzen
+    if zust == "zerstoert":                             # Knickkante aufgerissen: dunkler offener Rand an der Schuerze
+        x_ = sx * DL; zz = 2 * DL - 0.46; o_ = dz_(x_, zz); D.box(m["dunkel"], x_ - 0.0045, x_ + 0.0045, 0.008 + o_, DT - 0.008 + o_, zz - 0.03, zz + 0.03, ch=0.0, col=False)
     if zust != "zerstoert":                                                                                 # Rundstab-Griff vorn wie alt
         for xx in (-0.36, 0.36): D.box(m["griff"], xx - 0.012, xx + 0.012, DT * 0.3, DT * 0.75, 2 * DL, 2 * DL + 0.02, ch=0.003, col=False)
         D.tube(m["griff"], (-0.38, DT * 0.55, 2 * DL + 0.022), (0.38, DT * 0.55, 2 * DL + 0.022), 0.014, segs=10, col=False)
-    else:
-        D.box(m["griff"], 0.34, 0.38, DT * 0.3, DT * 0.75, 2 * DL, 2 * DL + 0.02, ch=0.003, col=False)          # Stummel
-        D.tube(m["griff"], (0.36, DT * 0.55, 2 * DL + 0.022), (0.22, DT * 0.5, 2 * DL + 0.05), 0.014, segs=10, col=False)
+    else:                                                                                                   # Griff abgerissen: zwei Halter mit Stummeln
+        for xx in (-0.36, 0.36): D.box(m["griff"], xx - 0.012, xx + 0.012, DT * 0.3, DT * 0.75, 2 * DL, 2 * DL + 0.02, ch=0.003, col=False)
+        D.tube(m["griff"], (-0.40, DT * 0.55, 2 * DL + 0.022), (-0.29, DT * 0.5, 2 * DL + 0.024), 0.014, segs=10, col=False)
+        D.tube(m["griff"], (0.30, DT * 0.6, 2 * DL + 0.03), (0.38, DT * 0.55, 2 * DL + 0.022), 0.014, segs=10, col=False)
+        D.tube(m["blank"], (-0.29, DT * 0.5, 2 * DL + 0.024), (-0.285, DT * 0.5, 2 * DL + 0.024), 0.0145, segs=10, col=False)   # blanke Bruchflaechen
+        D.tube(m["blank"], (0.295, DT * 0.6, 2 * DL + 0.03), (0.30, DT * 0.6, 2 * DL + 0.03), 0.0145, segs=10, col=False)
+    _biege(D, m, dz_)                                                                                       # Griffteile folgen der Verbiegung
     for xx in (-0.28, 0.28):                                                                                  # Baender hinten
         D.tube(m["griff"], (xx - 0.04, -0.002, -0.006), (xx + 0.04, -0.002, -0.006), 0.012, segs=10, col=False)
         D.box(m["griff"], xx - 0.035, xx + 0.035, DT, DT + 0.004, 0.0, 0.12, ch=0.001, col=False)
     D.cols.append(("box", (-DL, DL, 0.0, DT, 0.0, 2 * DL)))
+
+
+def _biege(D, m, dz_):
+    for key in (m["griff"], m["blank"]):
+        d = D.prims.get(key)
+        if d: d["P"] = [(x, y + dz_(x, min(z, 2 * DL)), z) for (x, y, z) in d["P"]]
 
 
 def merge(R, D):
