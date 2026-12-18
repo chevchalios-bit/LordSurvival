@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G10: Fertigkeiten-Fenster zeigt Aktivitäts-Skills (Host, Stufe, Fortschritt, nur durch Benutzen)", SkillsHostRules);
         Try("Regel G9: Beute-Wiederauffüllung und Stoffwechsel nach Vorbild", LootRespawnAndMetabolism);
         Try("Regel G8: Verstohlenheit (Lords Mod: 5 min, 1 h Sperre, bricht bei Angriff/Schaden)", StealthRules);
         Try("Regel G7: Lernen durch Tun (XP, Stufen, Wirkung, Schalter, Waffenklassen, UL-Daten)", ActionSkillRules);
@@ -218,7 +219,8 @@ public static class GameDesignTest
         var bad = new List<string>();
         GameRules.ResetAll();
         var d = ActionSkills.D;
-        if (d.Skills.Count != 30) bad.Add($"{d.Skills.Count} Skills statt 30");
+        if (d.Skills.Count != 31) bad.Add($"{d.Skills.Count} Skills statt 31 (30 UL + Radfahren)");
+        var rad = new ActionSkills { }; rad.Level["radfahren"] = 100; if (MathF.Abs(rad.Effect("radfahren", "CycleStamina") + 0.25f) > 1e-4f) bad.Add("Radfahren-Wirkung");
         if (d.Skills["klingen"].XpKill != 8f || d.Skills["klingen"].XpHit != 2f || d.Skills["athletik"].XpPerSecond <= 0f) bad.Add("UL-XP-Werte falsch");
         var s = new ActionSkills();
         if (s.EffectForWeapon("klinge", "EntityDamage") != 0f) bad.Add("Stufe 0 nicht neutral");
@@ -266,6 +268,18 @@ public static class GameDesignTest
         if (MathF.Abs((100 - d.Water) - 72f) > 1f) bad.Add("Durstfaktor wirkt nicht");
         GameRules.ResetAll();
         return (bad.Count == 0, bad.Count == 0 ? $"Kiste nach 7 Tagen neu, 0 = nie; Vorbild-Rate Wasser −{100 - b.Water:0} und Essen −{100 - b.Food:0} je Stunde (bisher Wasser −{100 - a.Water:0}, Essen −{100 - a.Food:0})" : string.Join("; ", bad));
+    }
+
+    private static (bool, string) SkillsHostRules()
+    {
+        GameRules.ResetAll(); var s = new ActionSkills(); for (int i = 0; i < 20; i++) s.OnHit("klinge", true);
+        var h = new UI.Character.SkillsHost(s, () => { });
+        var bad = new List<string>();
+        if (h.Actions.Count != 31 || h.Attributes.Count != 5) bad.Add($"{h.Actions.Count} Skills, {h.Attributes.Count} Attribute");
+        var kl = h.Actions.FirstOrDefault(a => a.Name == "Klingen"); if (kl == null || kl.Level != 1 || kl.Frac <= 0f || kl.Frac >= 1f) bad.Add("Klingen-Anzeige");
+        var perk = h.Attributes.SelectMany(a => a.Perks).First(p => p.Id == "klingen");
+        if (perk.Level != 1 || perk.Cost != 0 || perk.Max != 100 || h.Learn(perk) == null) bad.Add("Perk-Ansicht");
+        return (bad.Count == 0, bad.Count == 0 ? $"{h.Actions.Count} Tätigkeiten in {h.Attributes.Count} Attributen, Klingen Stufe {kl.Level} ({kl.Frac * 100:0} % zur nächsten)" : string.Join("; ", bad));
     }
 
     private static (bool, string) StealthRules()

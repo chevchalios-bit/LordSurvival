@@ -1882,6 +1882,7 @@ public partial class Main : Node3D
         Key("bau_kippen", Godot.Key.H);
         Key("bau_spiegeln", Godot.Key.N);
         Key("tagebuch", Godot.Key.J);
+        Key("fertigkeiten", Godot.Key.K);
         Key("karte", Godot.Key.M);
         Key("bau_formen", Godot.Key.V);
         if (!InputMap.ActionGetEvents("bau_formen").Any(x => x is InputEventMouseButton)) InputMap.ActionAddEvent("bau_formen", new InputEventMouseButton { ButtonIndex = MouseButton.Middle });
@@ -2272,6 +2273,7 @@ public partial class Main : Node3D
         }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("fertigkeiten")) && !_dialogOpen) { OpenWindow(new UI.Character.SkillsWindow(new UI.Character.SkillsHost(_player.Skills, CloseDialog))); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("tagebuch")) && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
         for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed(LordSurvival.Core.SN.Slot[sl])) { string qs = _player.SelectSlot(sl); _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
         // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)

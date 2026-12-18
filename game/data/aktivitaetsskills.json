@@ -1,5 +1,5 @@
 {
- "_info": "Aktivitäts-Skills (Learning by doing) nach Undead Legacy progression.xml, Perks actionPerk* (gelesen 18.12.2026, nur Zahlen, nichts kopiert). Stufe 0–100, Wirkung linear von Stufe 1 (erster Wert) bis Stufe 100 (zweiter Wert). XP je Kill/Treffer/Sekunde aus UL. ANNAHMEN (Formel steckt in UndeadLegacy.dll, ULM_SkillUp): XP bis zur nächsten Stufe = 100 + 20 je Stufe; Waffenklassen-Zuordnung auf LordSurvival-Klassen (klinge, stumpf, faust, pistole …); Skills ohne Gegenstück im Spiel (Bogen, Schrot, …) sind angelegt, wirken erst mit der Waffe. Aus-/Einschalter: Einstellung lernen_durch_tun, Tempo lernen_tempo.",
+ "_info": "Aktivitäts-Skills (Learning by doing) nach Undead Legacy progression.xml, Perks actionPerk* (gelesen 18.12.2026, nur Zahlen, nichts kopiert). Stufe 0–100, Wirkung linear von Stufe 1 (erster Wert) bis Stufe 100 (zweiter Wert). XP je Kill/Treffer/Sekunde aus UL. ANNAHMEN (Formel steckt in UndeadLegacy.dll, ULM_SkillUp): XP bis zur nächsten Stufe = 100 + 20 je Stufe; Waffenklassen-Zuordnung auf LordSurvival-Klassen (klinge, stumpf, faust, pistole …); Skills ohne Gegenstück im Spiel (Bogen, Schrot, …) sind angelegt, wirken erst mit der Waffe. Aus-/Einschalter: Einstellung lernen_durch_tun, Tempo lernen_tempo. EIGENER Skill (nicht UL, Lord 17.12. 19:02): radfahren, XP 0,25/s beim Treten (Annahme); CycleStamina = Ausdauerverbrauch beim Sprint auf dem Rad (bis −25 %), CycleLoad = weniger Tempoverlust bei Beladung (Daten da, Beladung am Rad noch nicht gebaut).",
  "xp_naechste_basis": 100,
  "xp_naechste_je_stufe": 20,
  "stufe_max": 100,
@@ -623,6 +623,24 @@
     "LockPickDurability": [
      0.01,
      1.0
+    ]
+   }
+  },
+  "radfahren": {
+   "name": "Radfahren",
+   "attribut": "Geschick",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0.25,
+   "wirkung": {
+    "CycleStamina": [
+     -0.0025,
+     -0.25
+    ],
+    "CycleLoad": [
+     0.0025,
+     0.25
     ]
    }
   }

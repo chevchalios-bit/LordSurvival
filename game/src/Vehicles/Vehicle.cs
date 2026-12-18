@@ -267,7 +267,8 @@ public partial class Vehicle : CharacterBody3D
         }
         float before = Sim.Speed;
         Sim.Step(inp, dt);
-        if (Rider != null && Sim.Sprinting && Def.SprintAusdauer > 0f) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * dt);
+        if (Rider != null && Sim.Sprinting && Def.SprintAusdauer > 0f) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * (1f + (Motor ? 0f : Rider.Skills.Effect("radfahren", "CycleStamina"))) * dt);
+        if (Rider != null && !Motor && Sim.Pedaling) Rider.Skills.AddXp("radfahren", ActionSkills.D.Skills["radfahren"].XpPerSecond * dt);
         if (Motor && inp.Gas > 0.05f && Benzin > 0f)
         {
             float was = Benzin;
