@@ -304,19 +304,29 @@ void fragment() {
 			float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
 			float la = 0.0;                                                                              // durchgehender Nadelteppich (keine Fleckwahl: harte Kanten)
 			if (wr(wpos.xz * 0.05 + vec2(19.0, 2.0)) > nadel_k) la = 5.0;                              // Laubstreu, wo Laubbäume überwiegen
-			vec4 sa = texture(streu_alb, vec3(wpos.xz / streu_meter, la));
+			// Lord 18.12. 11:04 „zu gleichmäßig, mehr Abwechslung“: Zonen ohne Zusatz-Abtastung. zone 15 m (Streu dicht/lückig),
+			// feucht = Mulden dunkel/kühl/mehr Moos, trocken = helle warme Nadelinseln; Verzerrung aus den 2–6-m-Flecken bricht die Kachel.
+			float zone = wr(pr * 0.065 + vec2(13.0, 27.0));
+			float feucht = smoothstep(0.44, 0.6, zone * 0.85 + g_lo * 0.15);   // Wertrauschen liegt meist bei 0,3–0,7 → schmale Schwelle
+			float trocken = smoothstep(0.5, 0.68, wr(pr * 0.11 + vec2(7.0, 51.0))) * (1.0 - feucht);
+			float deck_z = mix(0.12, 1.0, smoothstep(0.38, 0.58, (1.0 - zone) * 0.5 + g_fl * 0.5));
+			vec2 warp = vec2(fl - 0.5, g_fl - 0.5) * 0.9;
+			c *= mix(1.0, 0.55, feucht * st_m);   // Humus in Mulden dunkler, schaut in lückigen Zonen durch
+			vec4 sa = texture(streu_alb, vec3((wpos.xz + warp) / streu_meter, la));
 			float wb = wr(wpos.xz * 0.11 + vec2(11.0, 3.0));
 			float lb = wb < 0.2 ? 3.0 : (wb < 0.38 ? 4.0 : (wb < 0.56 ? 1.0 : (wb < 0.72 ? 7.0 : (wb < 0.86 ? 2.0 : 6.0))));   // Zweige, Nadelhaufen, Stöcke, Zapfen
 			vec2 q = mat2(vec2(0.6, 0.8), vec2(-0.8, 0.6)) * wpos.xz;
-			vec4 sb = texture(streu_alb, vec3(q / (streu_meter * 1.15) + vec2(0.37, 0.71), lb));
-			float dA = clamp(sa.a * streu_deck, 0.0, 1.0) * st_m * (0.8 + 0.2 * g_hi);
-			float dB = sb.a * st_m * smoothstep(0.25, 0.6, wr(wpos.xz * 0.27 + vec2(5.0, 61.0)));       // Zweige nicht überall gleich dicht
+			vec4 sb = texture(streu_alb, vec3((q + warp * 0.8) / (streu_meter * 1.15) + vec2(0.37, 0.71), lb));
+			float dA = clamp(sa.a * streu_deck * deck_z, 0.0, 1.0) * st_m * (0.8 + 0.2 * g_hi);
+			float dB = sb.a * st_m * smoothstep(0.25, 0.6, wr(wpos.xz * 0.27 + vec2(5.0, 61.0))) * mix(1.25, 0.6, feucht);       // Zweige nicht überall gleich dicht
 			const vec3 LW = vec3(0.2126, 0.7152, 0.0722);
 			vec3 fa = mix(vec3(dot(sa.rgb, LW)), sa.rgb, streu_saett) * streu_ton;
 			vec3 fb = mix(vec3(dot(sb.rgb, LW)), sb.rgb, streu_saett + 0.2) * streu_ton;
+			vec3 zton = mix(vec3(1.0), vec3(0.52, 0.56, 0.6), feucht) * mix(vec3(1.0), vec3(1.2, 1.17, 1.12), trocken) * (0.78 + 0.44 * g_fl);   // trocken = graue tote Nadeln
+			fa *= zton; fb *= mix(vec3(1.0), zton, 0.6);
 			c = mix(c, fa, dA);
 			// Moosflecken (Referenz 02/04): eigene Abtastung nur in Moosregionen (2–6 m Flecken), unter den Zweigen
-			float mo = smoothstep(0.58, 0.78, wr(wpos.xz * 0.21 + vec2(43.0, 17.0)) * 0.7 + g_fl * 0.3) * st_m;
+			float mo = smoothstep(0.58, 0.78, wr(wpos.xz * 0.21 + vec2(43.0, 17.0)) * 0.7 + g_fl * 0.3 + feucht * 0.5 - trocken * 0.3) * st_m;
 			if (mo > 0.01) {
 				vec2 qm = mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * wpos.xz;
 				vec4 sm = texture(streu_alb, vec3(qm / (streu_meter * 1.3) + vec2(0.13, 0.52), wr(wpos.xz * 0.09 + vec2(2.0, 9.0)) > 0.5 ? 8.0 : 9.0));
@@ -335,7 +345,7 @@ void fragment() {
 			vec2 rel = -sg.xz * streu_relief;
 			s_n.xy += rel / max(1.0, length(rel) / 0.6);
 			}
-			s_rough = mix(s_rough, 0.9, max(dA, dB));
+			s_rough = mix(s_rough, mix(0.9, 0.72, feucht), max(dA, dB));
 			s_n.xy *= 1.0 - 0.6 * dA;            // Streu deckt Kiesel/Steine des Scans zu
 			s_ao *= mix(1.0, 0.8, dB);            // unter Zweigen dunkler (Kontakt)
 		}
