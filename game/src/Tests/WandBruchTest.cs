@@ -471,6 +471,17 @@ public static class WandBruchTest
             return (ok, string.Join("; ", info));
         });
 
+        Try("Messhilfe LS_MESS_ALLOC: Belegung nach Typ (Stichproben der Laufzeit, auch große Felder)", () =>
+        {
+            LordSurvival.Core.BelegungNachTyp.Start();
+            var halte = new List<float[]>();
+            for (int i = 0; i < 40; i++) halte.Add(new float[100_000]);   // 40 × 400 KB im LOH
+            System.Threading.Thread.Sleep(200);   // Ereignisse kommen verzögert
+            string b = LordSurvival.Core.BelegungNachTyp.I.Bericht(40);
+            bool ok = b.Contains("LOH System.Single[]") && halte.Count == 40;
+            return (ok, b.Split('\n').FirstOrDefault(l => l.Contains("LOH System.Single[]"))?.Trim() ?? "kein Eintrag");
+        });
+
         Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen, Kollision aus dem Fern-Netz", () =>
         {
             var info = new List<string>(); bool ok = true;

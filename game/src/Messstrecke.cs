@@ -49,6 +49,7 @@ public partial class Main
         _messSzene = szene;
         _messKampf = szene == "blutmond" && OS.GetEnvironment("LS_MESS_KAMPF") == "1";
         _messLoch = szene == "blutmond" && OS.GetEnvironment("LS_MESS_LOCH") == "1";
+        _messAlloc = OS.GetEnvironment("LS_MESS_ALLOC") == "1";
         MessVergleich = szene == "blutmond" && string.Equals(OS.GetEnvironment("LS_MESSBILD"), "vergleich", StringComparison.OrdinalIgnoreCase);
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
@@ -165,7 +166,14 @@ public partial class Main
         if (MessVergleich) _player.Surv.Effects.Clear();   // kein Blutungshinweis/Rotfilter im Vergleichsbild
         if (_messKampf) MessKampfTick(p);
         if (_messLoch) MessLochTick(p);
+        if (_messAlloc)
+        {
+            if (LordSurvival.Core.BelegungNachTyp.I == null) { LordSurvival.Core.BelegungNachTyp.HauptFaden = System.Environment.CurrentManagedThreadId; LordSurvival.Core.BelegungNachTyp.Start(); _messAllocLog = _now + 10; }
+            else if (_now >= _messAllocLog) { _messAllocLog = _now + 10; GD.Print("ALLOC nach Typ (seit Messbeginn):\n" + LordSurvival.Core.BelegungNachTyp.I.Bericht()); }
+        }
     }
+    /// <summary>LS_MESS_ALLOC=1: Speicherbelegung nach Typ mitschreiben (alle 10 s ins Protokoll).</summary>
+    private bool _messAlloc; private double _messAllocLog;
 
     private void MessLochTick(Vector2 p)
     {
