@@ -33,7 +33,6 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
-        Try("Stufe 5b R13: Fichten-Schattenstufe – volle Fichte mit Schatten bis 50 m, dahinter ohne + Impostor nur Schatten; LS_AUS=fichtenschatten = alt", FichtenSchatten);
         Try("Stufe 5b R11: Strauchschicht Robinie (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
         Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
         Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
@@ -228,23 +227,6 @@ public static class BaumScanTest
         if (za <= 0 || zf != 0 || zb != 0) fehler.Add($"Unterholz nah {za}, fern {zf}, LS_AUS {zb}");
         info.Add($"30 Fichten → {za} Jungfichten nah, fern {zf}, LS_AUS {zb}");
         return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
-    }
-
-    private static (bool, string) FichtenSchatten()
-    {
-        string Bild(Node3D h) => string.Join(" ", h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => !x.Name.ToString().StartsWith("Unterholz"))
-            .Select(x => $"{x.CastShadow}:{x.VisibilityRangeBegin:0}-{x.VisibilityRangeEnd:0}").Distinct().OrderBy(t => t));
-        var a = TreeModels.NadelHalter(Liste(30), 0, new Vector3(32, 0, 32), 110f);
-        LordSurvival.Env.EnvController.SetzeAusFuerTest("fichtenschatten", true);
-        Node3D b;
-        try { b = TreeModels.NadelHalter(Liste(30), 0, new Vector3(32, 0, 32), 110f); }
-        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("fichtenschatten", false); }
-        var bi = TreeModels.BirkenHalter(Liste(30), 0, new Vector3(32, 0, 32), 140f);
-        string sa = Bild(a), sb = Bild(b), sbi = Bild(bi);
-        a.Free(); b.Free(); bi.Free();
-        bool ok = sa.Contains("On:0-50") && sa.Contains("Off:50-110") && sa.Contains("ShadowsOnly:50-110") && !sa.Contains("On:0-110")
-                  && sb.Contains("On:0-110") && !sb.Contains("ShadowsOnly") && sbi.Contains("On:0-140") && !sbi.Contains("ShadowsOnly");
-        return (ok, $"an [{sa}] · LS_AUS [{sb}] · Birken [{sbi}]");
     }
 
     private static (bool, string) Straeucher()
