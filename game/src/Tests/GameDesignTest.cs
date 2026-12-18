@@ -292,7 +292,9 @@ public static class GameDesignTest
         string silent = "perkNightStalkerSilentNight"; if (!lib.ReadBook(silent) || lib.ReadBook(silent)) bad.Add("Lesen/doppelt");
         float noise = lib.Sum("NoiseMultiplier"); if (noise > -0.04f || noise < -0.06f || noise == -0.05f) bad.Add($"Lärmwirkung {noise}");
         foreach (var b in nach.Books.Where(b => !b.Complete)) lib.ReadBook(b.Id);
-        if (lib.Have("skillNightStalker") != 7 || !lib.SeriesDone("skillNightStalker") || !lib.ReadBook(last)) bad.Add("Serie nicht abschließbar");
+        if (lib.Have("skillNightStalker") != 7 || !lib.SeriesDone("skillNightStalker") || !lib.Read.Contains(last)) bad.Add("Serie nicht abschließbar");
+        var ids = nach.Books.Where(b => !b.Complete).Select(b => b.Id).ToList(); if (ids.Any(i => !Inventory.Defs.ContainsKey(i) || !Trade.Value.ContainsKey(i)) || Inventory.Defs.ContainsKey(last)) bad.Add("Buch-Gegenstände/Wert");
+        if (!LootData.D.LootGroups.ContainsKey("buecher") || LootData.D.LootGroups["buecher"].Entries.Count != 133) bad.Add("Beutegruppe Bücher");
         var h = new UI.Character.SkillsHost(new ActionSkills(), () => { }, lib); var v = h.Books.First(x => x.Name == nach.Name);
         if (h.Books.Count != 19 || v.Have != 7 || v.Total != 7) bad.Add("Fenster-Bücherliste");
         return (bad.Count == 0, bad.Count == 0 ? $"19 Serien, 152 Bände, Abschluss erst nach 7 Bänden, Lärm {noise * 100:0} % nach einem Band, Fenster zeigt {v.Have}/{v.Total}" : string.Join("; ", bad));

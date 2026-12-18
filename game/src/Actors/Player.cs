@@ -887,6 +887,13 @@ public partial class Player : CharacterBody3D
                 UseAntibiotics();
                 break;
             default:
+                if (BookShelf.Find(id) is { } bk && Inv.Count(id) > 0)
+                {
+                    if (Library.Read.Contains(id)) { Message?.Invoke("Dieses Buch kennst du schon."); break; }
+                    Inv.Take(id); Library.ReadBook(id);
+                    Message?.Invoke(System.Linq.Enumerable.First(BookShelf.D.Series[bk.series].Books, b => b.Complete).Id is var cid && Library.Read.Contains(cid) ? $"{bk.book.Name} gelesen. Die Reihe ist komplett." : $"{bk.book.Name} gelesen.");
+                    break;
+                }
                 Message?.Invoke("Das lässt sich nicht direkt benutzen.");
                 break;
         }

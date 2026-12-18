@@ -44,6 +44,17 @@ public sealed class BookShelf
         return JsonSerializer.Deserialize<Doc>(s);
     }
 
+    /// <summary>Gegenstände der Bände (nicht der Abschluss: er wird nach dem siebten Band automatisch freigeschaltet).</summary>
+    public static void AddDefs(Dictionary<string, ItemDef> defs)
+    {
+        foreach (var s in D.Series.Values) foreach (var b in s.Books)
+            if (!b.Complete) defs.TryAdd(b.Id, new ItemDef(b.Id, b.Name, 0.3f, "Buch: benutzen zum Lesen, die Wirkung gilt danach dauerhaft"));
+    }
+    public static void AddValues(Dictionary<string, int> values)
+    {
+        foreach (var s in D.Series.Values) foreach (var b in s.Books) if (!b.Complete) values.TryAdd(b.Id, 60);
+    }
+
     public readonly HashSet<string> Read = new();
     public bool Dirty = true;
 
@@ -62,7 +73,9 @@ public sealed class BookShelf
     {
         var f = Find(id); if (f == null || Read.Contains(id)) return false;
         if (f.Value.book.Complete && !SeriesDone(f.Value.series)) return false;
-        Read.Add(id); Dirty = true; return true;
+        Read.Add(id); Dirty = true;
+        if (!f.Value.book.Complete && SeriesDone(f.Value.series)) Read.Add(D.Series[f.Value.series].Books.First(b => b.Complete).Id);   // siebter Band schaltet den Abschluss frei
+        return true;
     }
 
     /// <summary>Summe einer Wirkung aus allen gelesenen Bänden (z. B. "NoiseMultiplier"), ohne Tag-Filter.</summary>

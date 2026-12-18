@@ -885,6 +885,812 @@
      "max": 1
     }
    ]
+  },
+  "buecher": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "perkFiremansAlmanacHeat",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkFiremansAlmanacAxes",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkFiremansAlmanacSpeed",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkFiremansAlmanacMolotov",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkFiremansAlmanacPrevention",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkFiremansAlmanacHarvest",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkFiremansAlmanacEquipment",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerStealthDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerSilentNight",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerBlades",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerThiefAdrenaline",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerArchery",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerTwilightThief",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkNightStalkerSlumberParty",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterDukes",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterAmmunition",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterBrass",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterLead",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterBooks",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterFood",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkLuckyLooterMedical",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerApparel",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerPunks",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerIntimidation",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerAPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerHPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkEnforcerCriminalPursuit",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpBigHits",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpStealingBases",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpSlowPitch",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpKnockdown",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpMaintenance",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpFoulBalls",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBatterUpMetalChain",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistSafes",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistGems",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistGoldRush",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistClaimed",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistAdrenalineFall",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistSprintSneak",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkGreatHeistMotionDetection",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresHoney",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresCoffins",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresAcid",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresWater",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresDoors",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresCloth",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkWasteTreasuresSinks",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalBears",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalWolves",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalCoyotes",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalMountainLions",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalDeer",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalVultures",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkHuntingJournalSelfDefense",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningLuckyStrike",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningDiamondTools",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningCoffee",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningBlackStrap",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningPallets",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningAvalanche",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkArtOfMiningDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersArrowRecovery",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersExplodingBolts",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersCripplingShot",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersAPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersFlamingArrows",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersForestGuide",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkRangersKnockdown",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteTakeAim",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteSwissKnees",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteSteadyHand",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteMaintenance",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteHPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteAPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkPistolPeteDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahBreachingSlugs",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahLimbShot",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahSlugs",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahMaintenance",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahMagazine",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkShotgunMessiahPartyStarter",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperCripplingShot",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperHeadShot",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperReload",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperControlledBreathing",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperAPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSniperHPAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsDamage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsUncontrolledBurst",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsMaintenance",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsDrumMag",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsRecoil",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsRagdoll",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkAutoWeaponsMachineGuns",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatLanding",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatCigar",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatSneaking",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatJumping",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatLandMines",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatAdrenalineRush",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkUrbanCombatRoomClearing",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie1Damage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie2Maintenance",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie3APAmmo",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie4Shells",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie5Repulsor",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie6BatonCharge",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkTechJunkie7Hydraulics",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling1BasicMoves",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling2DropABomb",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling3KillerInstinct",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling4FinishingMoves",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling5AdrenalineHealing",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling6RageMode",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkBarBrawling7BoozedUp",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter1Damage",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter2Maintenance",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter3Bleed",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter4KillMove",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter5RapidStrike",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter6PenetratingShaft",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSpearHunter7QuickStrike",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaKnockdown",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaDegradation",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaCrippledMorale",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaPulverizingFinishers",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaSavageReaper",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaConcussiveStrike",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "perkSledgeSagaArmorCrusher",
+     "gewicht": 1,
+     "min": 1,
+     "max": 1
+    }
+   ]
   }
  },
  "kisten": {
@@ -1060,6 +1866,10 @@
     [
      "arznei_selten",
      4
+    ],
+    [
+     "buecher",
+     "sehr_selten"
     ]
    ]
   },
@@ -1085,6 +1895,10 @@
     ],
     [
      "muell_2",
+     "sehr_selten"
+    ],
+    [
+     "buecher",
      "sehr_selten"
     ]
    ]
@@ -1236,6 +2050,10 @@
     [
      "muell_3",
      "selten"
+    ],
+    [
+     "buecher",
+     "sehr_selten"
     ]
    ]
   },
@@ -1423,6 +2241,10 @@
     ],
     [
      "muell_3",
+     "sehr_selten"
+    ],
+    [
+     "buecher",
      "sehr_selten"
     ]
    ]
