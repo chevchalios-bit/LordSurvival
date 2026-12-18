@@ -295,6 +295,11 @@ public static class GameDesignTest
         if (lib.Have("skillNightStalker") != 7 || !lib.SeriesDone("skillNightStalker") || !lib.Read.Contains(last)) bad.Add("Serie nicht abschließbar");
         var ids = nach.Books.Where(b => !b.Complete).Select(b => b.Id).ToList(); if (ids.Any(i => !Inventory.Defs.ContainsKey(i) || !Trade.Value.ContainsKey(i)) || Inventory.Defs.ContainsKey(last)) bad.Add("Buch-Gegenstände/Wert");
         if (!LootData.D.LootGroups.ContainsKey("buecher") || LootData.D.LootGroups["buecher"].Entries.Count != 133) bad.Add("Beutegruppe Bücher");
+        // Waffenwirkung der Reihen: Pistolen-Reihe stärkt nur Pistolen
+        var pl = new BookShelf(); foreach (var b in d["skillPistolPete"].Books.Where(b => !b.Complete)) pl.ReadBook(b.Id);
+        if (pl.ForWeapon("pistole", "EntityDamage") <= 0f || pl.ForWeapon("klinge", "EntityDamage") != 0f || pl.ForWeapon("pistole", "Reload") != 0f && pl.ForWeapon("pistole", "Reload") < 0f) bad.Add("Waffenwirkung der Reihe");
+        var ge = new BookShelf(); foreach (var b in d.Values.SelectMany(s => s.Books)) ge.ReadBook(b.Id);
+        if (ge.Sum("StatWeightMax") <= 0f || ge.Sum("PlayerExpGain", "Kill") <= 0f || ge.Sum("GeneralDamageResist") <= 0f) bad.Add("Traglast/Erfahrung/Schutz aus Büchern");
         var h = new UI.Character.SkillsHost(new ActionSkills(), () => { }, lib); var v = h.Books.First(x => x.Name == nach.Name);
         if (h.Books.Count != 19 || v.Have != 7 || v.Total != 7) bad.Add("Fenster-Bücherliste");
         return (bad.Count == 0, bad.Count == 0 ? $"19 Serien, 152 Bände, Abschluss erst nach 7 Bänden, Lärm {noise * 100:0} % nach einem Band, Fenster zeigt {v.Have}/{v.Total}" : string.Join("; ", bad));

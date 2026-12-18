@@ -158,17 +158,18 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Nachladezeit mit Skill-Zuschlag (UL ReloadSpeedMultiplier, bis +10 % auf Stufe 100).</summary>
-    public float ReloadTime(Weapons.WeaponDef d) => d.Nachladen / (1f + MathF.Max(0f, Skills.EffectForWeapon(d.Klasse, "Reload")));
+    public float ReloadTime(Weapons.WeaponDef d) => d.Nachladen / (1f + MathF.Max(0f, Skills.EffectForWeapon(d.Klasse, "Reload") + Library.ForWeapon(d.Klasse, "Reload")));
 
     private void SyncSkills()
     {
-        if (!Skills.Dirty) return;
-        Skills.Dirty = false;
+        if (!Skills.Dirty && !Library.Dirty) return;
+        Skills.Dirty = false; Library.Dirty = false;
         Surv.StaminaMaxMul = 1f + Skills.Effect("athletik", "StaminaMax");
-        Surv.SprintDrainMul = 1f - Skills.Effect("athletik", "RunRegen");
-        Surv.DamageResist = Skills.Effect("schmerzresistenz", "DamageResist");
+        Surv.SprintDrainMul = MathF.Max(0.2f, 1f - Skills.Effect("athletik", "RunRegen") + Library.Sum("StaminaChangeOT", "running") * -1f);
+        Surv.DamageResist = Math.Clamp(Skills.Effect("schmerzresistenz", "DamageResist") + Library.Sum("GeneralDamageResist"), 0f, 0.8f);
         Surv.ColdResist = Skills.Effect("kaelteresistenz", "ResistCold");
         Surv.HeatResist = Skills.Effect("hitzeresistenz", "ResistHeat");
+        Inv.Capacity = 32f + (Skills.Effect("staerke", "CarryCapacity") + Library.Sum("StatWeightMax")) * (32f / 300f);   // Traglast: Stärke-Skill und Bücher; UL-Einheiten (300 Grundtraglast) auf unsere 32 kg umgerechnet
     }
 
     public void Noise(float radius, float seconds) { _noiseBoost = radius; _noiseBoostT = seconds; OnNoise?.Invoke(radius, seconds); }
@@ -566,7 +567,7 @@ public partial class Player : CharacterBody3D
         Noise(90f, 3f);   // Schuss lockt weit an (Kapitel 10)
         var o = Cam.GlobalPosition; var fwd = -Cam.GlobalTransform.Basis.Z;
         var hv = new Vector2(Velocity.X, Velocity.Z).Length();
-        float deg = Weapons.Ballistik.Spread(def, hv > 0.5f, _sprinting, _crouch, Aim > 0.8f, _serie) * MathF.Max(0.5f, 1f + Skills.EffectForWeapon(def.Klasse, "Spread"));
+        float deg = Weapons.Ballistik.Spread(def, hv > 0.5f, _sprinting, _crouch, Aim > 0.8f, _serie) * MathF.Max(0.5f, 1f + Skills.EffectForWeapon(def.Klasse, "Spread") + Library.ForWeapon(def.Klasse, "Spread"));
         _serie = MathF.Min(1f, _serie + 0.35f);
         var dir = Weapons.Ballistik.Scatter(fwd, deg, Random.Shared.NextSingle(), Random.Shared.NextSingle());
         // Wand oder Boden zuerst? Physik-Strahl gegen die Welt, Zombies über die Simulation
@@ -577,7 +578,7 @@ public partial class Player : CharacterBody3D
         float dist = wall; int hit = Sim != null ? Sim.HitRay(o, dir, wall, 0f, out dist) : -1;
         if (hit >= 0)
         {
-            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage"));
+            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage") + Library.ForWeapon(def.Klasse, "EntityDamage"));
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
             Skills.OnHit(def.Klasse, false);
@@ -676,7 +677,7 @@ public partial class Player : CharacterBody3D
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Hide.Break(); Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage"));
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage") + Library.ForWeapon(def.Klasse, "EntityDamage"));
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)

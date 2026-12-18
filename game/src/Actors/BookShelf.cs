@@ -48,7 +48,7 @@ public sealed class BookShelf
     public static void AddDefs(Dictionary<string, ItemDef> defs)
     {
         foreach (var s in D.Series.Values) foreach (var b in s.Books)
-            if (!b.Complete) defs.TryAdd(b.Id, new ItemDef(b.Id, b.Name, 0.3f, "Buch: benutzen zum Lesen, die Wirkung gilt danach dauerhaft"));
+            if (!b.Complete) defs.TryAdd(b.Id, new ItemDef(b.Id, b.Name, 5.3f, "Buch: benutzen zum Lesen, die Wirkung gilt danach dauerhaft"));
     }
     public static void AddValues(Dictionary<string, int> values)
     {
@@ -76,6 +76,25 @@ public sealed class BookShelf
         Read.Add(id); Dirty = true;
         if (!f.Value.book.Complete && SeriesDone(f.Value.series)) Read.Add(D.Series[f.Value.series].Books.First(b => b.Complete).Id);   // siebter Band schaltet den Abschluss frei
         return true;
+    }
+
+    /// <summary>Welche Waffenklassen (WeaponDef.Klasse) eine Reihe verstärkt; Reihen ohne Eintrag wirken nicht auf Waffen.</summary>
+    public static readonly Dictionary<string, string[]> SeriesWeapons = new()
+    {
+        ["skillBatterUp"] = new[] { "stumpf" }, ["skillSledgeSaga"] = new[] { "stumpf" }, ["skillBarBrawling"] = new[] { "faust" },
+        ["skillPistolPete"] = new[] { "pistole" }, ["skillSniper"] = new[] { "gewehr" }, ["skillAutoWeapons"] = new[] { "gewehr" },
+        ["skillShotguns"] = new[] { "gewehr" }, ["skillArchery"] = new[] { "bogen" }, ["skillSpearHunter"] = new[] { "speer" },
+    };
+    private static readonly Dictionary<string, string> Aliases = new() { ["EntityDamage"] = "EntityDamage", ["Reload"] = "ReloadSpeedMultiplier", ["Spread"] = "IncrementalSpreadMultiplier" };
+
+    /// <summary>Wirkung der gelesenen Bände auf eine Waffenklasse (Schaden, Nachladen, Streuung). Reihen-Zuordnung statt UL-Tags, Wirkungen ohne Tag und mit passendem Tag zählen.</summary>
+    public float ForWeapon(string weaponClass, string effect)
+    {
+        string ul = Aliases.GetValueOrDefault(effect, effect); float sum = 0f;
+        foreach (var (key, s) in D.Series)
+            if (SeriesWeapons.TryGetValue(key, out var cls) && cls.Contains(weaponClass))
+                foreach (var b in s.Books) if (Read.Contains(b.Id)) foreach (var e in b.Effects) if (e.Name == ul && e.Op == "perc_add") sum += e.Value;
+        return sum;
     }
 
     /// <summary>Summe einer Wirkung aus allen gelesenen Bänden (z. B. "NoiseMultiplier"), ohne Tag-Filter.</summary>
