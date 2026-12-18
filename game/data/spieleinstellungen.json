@@ -328,6 +328,31 @@
    "wirkt_auf": "Survival.TickClimate"
   },
   {
+   "schluessel": "lernen_durch_tun",
+   "name": "Lernen durch Tun",
+   "kategorie": "Allgemein",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "UL Aktivitäts-Skills (actionPerk*)",
+   "eingebaut": true,
+   "wirkt_auf": "ActionSkills (XP, Stufen 0–100, Wirkung auf Schaden, Ausdauer)"
+  },
+  {
+   "schluessel": "lernen_tempo",
+   "name": "Lerntempo",
+   "kategorie": "Allgemein",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    10,
+    500
+   ],
+   "einheit": "%",
+   "vorbild": "UL Aktivitäts-Skills, Kurve Annahme",
+   "eingebaut": true,
+   "wirkt_auf": "ActionSkills.AddXp"
+  },
+  {
    "schluessel": "hunger_faktor",
    "name": "Hunger",
    "kategorie": "Überleben",

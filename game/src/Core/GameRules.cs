@@ -52,6 +52,8 @@ public static class GameRules
     public static bool Wanderhorden = true;
     /// <summary>Kälte/Hitze (Climate): Stärke 0 = aus.</summary>
     public static float TempStrength = 0f;
+    /// <summary>Lernen durch Tun (ActionSkills): 0 = aus, 1 = normal, sonst Tempo-Faktor.</summary>
+    public static float LearnFactor = 1f;
 
     private static Doc Load()
     {
@@ -126,6 +128,7 @@ public static class GameRules
         DamageTaken = Get("spielerschaden_erhalten") / 100f;
         InfectionRate = Get("infektion_faktor") / 100f;
         RespawnHealth = Get("wiedereinstieg_gesundheit");
+        LearnFactor = Get("lernen_durch_tun") > 0.5f ? Get("lernen_tempo") / 100f : 0f;
         TempStrength = Get("temperatur") > 0.5f ? Get("temperatur_staerke") / 100f : 0f;
     }
 

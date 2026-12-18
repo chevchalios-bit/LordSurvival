@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G7: Lernen durch Tun (XP, Stufen, Wirkung, Schalter, Waffenklassen, UL-Daten)", ActionSkillRules);
         Try("Regel G6: Kälte/Hitze (Kerntemperatur, Nässe, Stufen, Schalter aus = alles wie vorher)", ClimateRules);
         Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
@@ -207,6 +208,38 @@ public static class GameDesignTest
         // 6) Ausdauer-Erholung bremst ab Stufe 1; Spielstand-Standard bleibt 37
         GameRules.ResetAll();
         return (bad.Count == 0, bad.Count == 0 ? $"Regennacht ohne Schutz: Stufe 3 nach {minutes} min, Schutz hält 37 °C, Hitze Stufe {h1.HeatStage}" : string.Join("; ", bad.Take(6)));
+    }
+
+    /// <summary>G7: Aktivitäts-Skills nach UL: Daten, XP-Kurve (Annahme), lineare Wirkung, Schalter und Tempo, Zuordnung zu Waffenklassen.</summary>
+    private static (bool, string) ActionSkillRules()
+    {
+        var bad = new List<string>();
+        GameRules.ResetAll();
+        var d = ActionSkills.D;
+        if (d.Skills.Count != 30) bad.Add($"{d.Skills.Count} Skills statt 30");
+        if (d.Skills["klingen"].XpKill != 8f || d.Skills["klingen"].XpHit != 2f || d.Skills["athletik"].XpPerSecond <= 0f) bad.Add("UL-XP-Werte falsch");
+        var s = new ActionSkills();
+        if (s.EffectForWeapon("klinge", "EntityDamage") != 0f) bad.Add("Stufe 0 nicht neutral");
+        // 13 Kills mit der Klinge: 8 XP je Kill, 100 + 20/Stufe → Stufe 1 bei 100 XP (13 Kills)
+        int kills = 0; while (s.LevelOf("klingen") < 1 && kills < 100) { s.OnHit("klinge", true); kills++; }
+        if (kills != 13) bad.Add($"Stufe 1 nach {kills} Kills (erwartet 13)");
+        s.Level["klingen"] = 100; float e100 = s.Effect("klingen", "EntityDamage"); s.Level["klingen"] = 1; float e1 = s.Effect("klingen", "EntityDamage");
+        if (MathF.Abs(e100 - 0.25f) > 1e-4f || MathF.Abs(e1 - 0.0025f) > 1e-5f) bad.Add($"Wirkung {e1}/{e100}");
+        if (s.EffectForWeapon("stumpf", "EntityDamage") != 0f) bad.Add("Klinge wirkt auf Keule");
+        // Aus: keine XP; Tempo 200 % = doppelt
+        GameRules.Set("lernen_durch_tun", 0f); var off = new ActionSkills(); off.OnHit("klinge", true);
+        if (off.LevelOf("klingen") != 0 || off.Xp.Count != 0) bad.Add("Schalter aus lernt trotzdem");
+        GameRules.Set("lernen_durch_tun", 1f); GameRules.Set("lernen_tempo", 200f); var fast = new ActionSkills(); for (int i = 0; i < 7; i++) fast.OnHit("klinge", true);
+        if (fast.LevelOf("klingen") != 1) bad.Add($"Tempo 200 %: Stufe {fast.LevelOf("klingen")}");
+        GameRules.ResetAll();
+        // Athletik und Schleichen lernen beim Bewegen; Stufe max 100
+        var m = new ActionSkills(); for (int i = 0; i < 600; i++) m.OnMove(1f, true, true, false); for (int i = 0; i < 300; i++) m.OnMove(1f, true, false, true);
+        if (m.LevelOf("athletik") < 1 || m.LevelOf("schleichen") < 1) bad.Add($"Bewegung lernt nicht: {m.LevelOf("athletik")}/{m.LevelOf("schleichen")}");
+        var mx = new ActionSkills(); for (int i = 0; i < 20000; i++) mx.AddXp("klingen", 50f); if (mx.LevelOf("klingen") != 100) bad.Add("Maximum nicht 100");
+        // Überleben: Athletik hebt Ausdauermaximum, Schmerzresistenz senkt Schaden
+        var sv = new Survival { StaminaMaxMul = 1.25f, DamageResist = 0.2f }; if (sv.StaminaMax != 125f) bad.Add($"Ausdauermax {sv.StaminaMax}");
+        float h0 = sv.Health; sv.Damage(10f); if (MathF.Abs((h0 - sv.Health) - 8f) > 0.01f) bad.Add("Schmerzresistenz wirkt nicht");
+        return (bad.Count == 0, bad.Count == 0 ? $"30 Skills, Stufe 1 nach 13 Klingen-Kills, Wirkung {e1 * 100:0.00} % → {e100 * 100:0} %, Schalter und Tempo ok" : string.Join("; ", bad.Take(6)));
     }
 
     private static (bool, string) SurvivalSettingsWired()
@@ -454,7 +487,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke", "lernen_durch_tun", "lernen_tempo" };
 
     private static (bool, string) SettingsValid()
     {

@@ -2026,7 +2026,7 @@ public partial class Main : Node3D
         _houseDoor = new Interactable[_w.Houses.Count];
         foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
-        _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
+        _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; _player.Skills.OnHit(Weapons.WeaponDefs.Get(Craft.WeaponOf(_player.Inv, _player.Held) ?? "faust").Klasse, true); if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _pop = new Population(_w, _sim);
         _zr = new ZombieRenderer();
@@ -2389,13 +2389,15 @@ public partial class Main : Node3D
         foreach (var a in _sim.Attacks)
         {
             if (_player.Surv.Dead) break;
-            _player.Surv.Damage(a.Damage);
+            _player.Surv.Damage(a.Damage); _player.Skills.OnHurt();
             _hud.Hurt(0.25f);
             if (_dialogOpen) CloseDialog();
             if (_rnd.NextDouble() < 0.25) { _player.Surv.Add(EffectType.Bleeding, -1, "Zombiebiss"); _hud.Message("Blutung! Verband anlegen.", _now, 4); }
             if (_rnd.NextDouble() < 0.15) { bool fresh = !_player.Surv.Has(EffectType.Infection); _player.Surv.Infect("Zombiebiss"); if (fresh) _hud.Message("Die Wunde entzündet sich: Infektion. Antibiotika helfen.", _now, 5); }
         }
         _player.Surv.Tick(dt, _player.Sprinting, dt * _clock.GameMinutesPerRealSecond);
+        if (GameRules.TempStrength > 0f || _player.Surv.BodyTemp != Climate.Normal)
+            _player.Skills.OnClimate(dt, _player.Surv.ColdStage, _player.Surv.HeatStage);
         if (GameRules.TempStrength > 0f || _player.Surv.BodyTemp != Climate.Normal)
             _player.Surv.TickClimate(dt, dt * _clock.GameMinutesPerRealSecond, new ClimateInput { Hour = (float)_clock.HourOfDay, Weather = _env.Weather, Indoors = _indoors }, GameRules.TempStrength);
         if (_player.Surv.Dead) Die();
@@ -2824,7 +2826,7 @@ public partial class Main : Node3D
             GameMinutes = _clock.GameMinutes, RealPlaySeconds = _realPlay,
             Weather = _env.Weather.ToString(), Wetness = _env.Wetness, NextWeatherHours = _env.NextChangeHours,
             PX = _player.GlobalPosition.X, PY = _player.GlobalPosition.Y, PZ = _player.GlobalPosition.Z, Yaw = _player.Yaw, Pitch = _player.Pitch,
-            Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water, BodyTemp = _player.Surv.BodyTemp, BodyWet = _player.Surv.BodyWet,
+            Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water, BodyTemp = _player.Surv.BodyTemp, BodyWet = _player.Surv.BodyWet, SkillLevels = new Dictionary<string, int>(_player.Skills.Level), SkillXp = new Dictionary<string, float>(_player.Skills.Xp),
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(), Rounds = new Dictionary<string, int>(_player.Rounds),
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
@@ -2888,6 +2890,10 @@ public partial class Main : Node3D
         _env.Wetness = d.Wetness; _env.NextChangeHours = d.NextWeatherHours;
         var s = _player.Surv;
         s.Health = d.Health; s.Stamina = d.Stamina; s.Food = d.Food; s.Water = d.Water; s.BodyTemp = d.BodyTemp > 0 ? d.BodyTemp : Climate.Normal; s.BodyWet = d.BodyWet;
+        _player.Skills.Level.Clear(); _player.Skills.Xp.Clear();
+        foreach (var kv in d.SkillLevels ?? new()) _player.Skills.Level[kv.Key] = kv.Value;
+        foreach (var kv in d.SkillXp ?? new()) _player.Skills.Xp[kv.Key] = kv.Value;
+        _player.Skills.Dirty = true;
         s.Effects.Clear();
         foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src, Level = e.level });
         _player.Inv.Items.Clear();

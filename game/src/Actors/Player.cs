@@ -20,6 +20,8 @@ public partial class Player : CharacterBody3D
     public Camera3D Cam;
     public SpotLight3D Lamp;
     public readonly Survival Surv = new();
+    /// <summary>Lernen durch Tun (Aktivitäts-Skills nach UL).</summary>
+    public readonly ActionSkills Skills = new();
     public readonly Inventory Inv = new();
     public ZombieSim Sim;
     public Action<string> Message;
@@ -147,6 +149,17 @@ public partial class Player : CharacterBody3D
         return s;
     }
 
+    private void SyncSkills()
+    {
+        if (!Skills.Dirty) return;
+        Skills.Dirty = false;
+        Surv.StaminaMaxMul = 1f + Skills.Effect("athletik", "StaminaMax");
+        Surv.SprintDrainMul = 1f - Skills.Effect("athletik", "RunRegen");
+        Surv.DamageResist = Skills.Effect("schmerzresistenz", "DamageResist");
+        Surv.ColdResist = Skills.Effect("kaelteresistenz", "ResistCold");
+        Surv.HeatResist = Skills.Effect("hitzeresistenz", "ResistHeat");
+    }
+
     public void Noise(float radius, float seconds) { _noiseBoost = radius; _noiseBoostT = seconds; OnNoise?.Invoke(radius, seconds); }
 
     /// <summary>Wasserspiegel an einer Stelle (NaN = kein Gewässer), von Main gesetzt.</summary>
@@ -271,6 +284,8 @@ public partial class Player : CharacterBody3D
         if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
         if (Surv.Has(EffectType.Fracture)) { speed *= 0.55f; _sprinting = false; }
+        SyncSkills(); if (_crouch) speed *= 1f + Skills.Effect("schleichen", "CrouchSpeed");
+        Skills.OnMove(dt, input.LengthSquared() > 0.01f && onFloor, _sprinting, _crouch);
 
         var vel = Velocity;
         var hvel = new Vector3(vel.X, 0, vel.Z);
@@ -547,9 +562,10 @@ public partial class Player : CharacterBody3D
         float dist = wall; int hit = Sim != null ? Sim.HitRay(o, dir, wall, 0f, out dist) : -1;
         if (hit >= 0)
         {
-            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven;
+            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage"));
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
+            Skills.OnHit(def.Klasse, false);
             Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
         }
         if (Inv.Wear(def.Id)) Message?.Invoke($"{Inventory.Defs[def.Id].Name} ist kaputt.");
@@ -645,7 +661,7 @@ public partial class Player : CharacterBody3D
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven;
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven * (1f + Skills.EffectForWeapon(def.Klasse, "EntityDamage"));
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)
@@ -654,6 +670,7 @@ public partial class Player : CharacterBody3D
             // Trefferreaktion 10f (wanken, stolpern, fallen): Wundart und Wucht aus data/waffen.json
             var wt = System.Enum.TryParse<Vfx.WoundType>(def.Wunde, out var w) ? w : Vfx.WoundType.Blunt;
             Sim.Hit(hit, zone, wt, dmg, fwd, Random.Shared, def.Wucht / 0.55f);   // Wucht-Faktor: Rohr = 1
+            Skills.OnHit(def.Klasse, false);
         }
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");

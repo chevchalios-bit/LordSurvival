@@ -59,6 +59,9 @@ public sealed class SaveData
     public float Health, Stamina, Food, Water;
     /// <summary>Kerntemperatur und Körpernässe (0 = alter Spielstand, gilt als Normal).</summary>
     public float BodyTemp, BodyWet;
+    /// <summary>Aktivitäts-Skills (Lernen durch Tun): Stufe und XP je Skill.</summary>
+    public Dictionary<string, int> SkillLevels = new();
+    public Dictionary<string, float> SkillXp = new();
     public List<(int type, float rem, int stacks, string src, float level)> Effects = new();   // level: Infektionsfortschritt (Code-QS 8.12. P1-2), alte Stände ohne Feld = 0
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]

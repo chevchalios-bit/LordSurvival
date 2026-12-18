@@ -1,0 +1,630 @@
+{
+ "_info": "Aktivitäts-Skills (Learning by doing) nach Undead Legacy progression.xml, Perks actionPerk* (gelesen 18.12.2026, nur Zahlen, nichts kopiert). Stufe 0–100, Wirkung linear von Stufe 1 (erster Wert) bis Stufe 100 (zweiter Wert). XP je Kill/Treffer/Sekunde aus UL. ANNAHMEN (Formel steckt in UndeadLegacy.dll, ULM_SkillUp): XP bis zur nächsten Stufe = 100 + 20 je Stufe; Waffenklassen-Zuordnung auf LordSurvival-Klassen (klinge, stumpf, faust, pistole …); Skills ohne Gegenstück im Spiel (Bogen, Schrot, …) sind angelegt, wirken erst mit der Waffe. Aus-/Einschalter: Einstellung lernen_durch_tun, Tempo lernen_tempo.",
+ "xp_naechste_basis": 100,
+ "xp_naechste_je_stufe": 20,
+ "stufe_max": 100,
+ "skills": {
+  "sniper": {
+   "name": "Scharfschützengewehre",
+   "attribut": "Wahrnehmung",
+   "waffenklassen": [
+    "gewehr"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ],
+    "Reload": [
+     0.001,
+     0.1
+    ]
+   }
+  },
+  "bogen": {
+   "name": "Bogen",
+   "attribut": "Wahrnehmung",
+   "waffenklassen": [
+    "bogen"
+   ],
+   "xp_kill": 12,
+   "xp_treffer": 4,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "speere": {
+   "name": "Speere",
+   "attribut": "Wahrnehmung",
+   "waffenklassen": [
+    "speer"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.005,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "pluendern": {
+   "name": "Plündern",
+   "attribut": "Wahrnehmung",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "LootStage": [
+     0.005,
+     0.25
+    ],
+    "ScavengingTime": [
+     -0.005,
+     -0.5
+    ]
+   }
+  },
+  "ausnehmen": {
+   "name": "Ausnehmen",
+   "attribut": "Wahrnehmung",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 10,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "HarvestCount": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "staerke": {
+   "name": "Stärke",
+   "attribut": "Stärke",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "CarryCapacity": [
+     1,
+     100
+    ]
+   }
+  },
+  "sturmgewehre": {
+   "name": "Sturm-/Maschinengewehre",
+   "attribut": "Stärke",
+   "waffenklassen": [
+    "maschinengewehr"
+   ],
+   "xp_kill": 4,
+   "xp_treffer": 1,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ],
+    "Recoil": [
+     -0.0005,
+     -0.05
+    ],
+    "Spread": [
+     -0.0005,
+     -0.05
+    ]
+   }
+  },
+  "keulen": {
+   "name": "Keulen",
+   "attribut": "Stärke",
+   "waffenklassen": [
+    "stumpf"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0075,
+     0.75
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ],
+    "StaminaLoss": [
+     -0.002,
+     -0.2
+    ]
+   }
+  },
+  "vorschlaghaemmer": {
+   "name": "Vorschlaghämmer",
+   "attribut": "Stärke",
+   "waffenklassen": [
+    "vorschlag"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ],
+    "StaminaLoss": [
+     -0.002,
+     -0.2
+    ]
+   }
+  },
+  "aexte": {
+   "name": "Äxte",
+   "attribut": "Stärke",
+   "waffenklassen": [
+    "axt"
+   ],
+   "xp_kill": 4,
+   "xp_treffer": 1,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.005,
+     0.5
+    ],
+    "BlockDamage": [
+     0.005,
+     0.5
+    ],
+    "HarvestCount": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "schaufeln": {
+   "name": "Schaufeln",
+   "attribut": "Stärke",
+   "waffenklassen": [
+    "schaufel"
+   ],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.005,
+     0.5
+    ],
+    "BlockDamage": [
+     0.005,
+     0.5
+    ],
+    "HarvestCount": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "bergbau": {
+   "name": "Bergbau",
+   "attribut": "Stärke",
+   "waffenklassen": [
+    "spitzhacke"
+   ],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "BlockDamage": [
+     0.005,
+     0.5
+    ],
+    "HarvestCount": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "schrotflinten": {
+   "name": "Schrotflinten",
+   "attribut": "Ausdauer",
+   "waffenklassen": [
+    "schrot"
+   ],
+   "xp_kill": 6,
+   "xp_treffer": 0.5,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ],
+    "Reload": [
+     0.001,
+     0.1
+    ]
+   }
+  },
+  "faustkampf": {
+   "name": "Faustkampf",
+   "attribut": "Ausdauer",
+   "waffenklassen": [
+    "faust"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "hitzeresistenz": {
+   "name": "Hitzeresistenz",
+   "attribut": "Ausdauer",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0.1,
+   "wirkung": {
+    "ResistHeat": [
+     0.025,
+     2.5
+    ]
+   }
+  },
+  "kaelteresistenz": {
+   "name": "Kälteresistenz",
+   "attribut": "Ausdauer",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0.1,
+   "wirkung": {
+    "ResistCold": [
+     0.025,
+     2.5
+    ]
+   }
+  },
+  "schmerzresistenz": {
+   "name": "Schmerzresistenz",
+   "attribut": "Ausdauer",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "DamageResist": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  "pistolen": {
+   "name": "Pistolen",
+   "attribut": "Geschick",
+   "waffenklassen": [
+    "pistole"
+   ],
+   "xp_kill": 7,
+   "xp_treffer": 1,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ],
+    "Spread": [
+     -0.0025,
+     -0.25
+    ],
+    "Reload": [
+     0.001,
+     0.1
+    ]
+   }
+  },
+  "klingen": {
+   "name": "Klingen",
+   "attribut": "Geschick",
+   "waffenklassen": [
+    "klinge"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Dismember": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "athletik": {
+   "name": "Athletik",
+   "attribut": "Geschick",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0.15,
+   "wirkung": {
+    "StaminaMax": [
+     0.0025,
+     0.25
+    ],
+    "RunRegen": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "schleichen": {
+   "name": "Schleichen",
+   "attribut": "Geschick",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0.6,
+   "wirkung": {
+    "CrouchSpeed": [
+     0.0025,
+     0.25
+    ],
+    "Light": [
+     -0.0025,
+     -0.25
+    ],
+    "Noise": [
+     -0.0025,
+     -0.25
+    ]
+   }
+  },
+  "meuchler": {
+   "name": "Meuchler",
+   "attribut": "Geschick",
+   "waffenklassen": [
+    "vorschlag"
+   ],
+   "xp_kill": 20,
+   "xp_treffer": 8,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.01,
+     1.0
+    ]
+   }
+  },
+  "maschinenpistolen": {
+   "name": "Maschinenpistolen",
+   "attribut": "Intelligenz",
+   "waffenklassen": [
+    "mp"
+   ],
+   "xp_kill": 7,
+   "xp_treffer": 1,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ],
+    "Spread": [
+     -0.0025,
+     -0.25
+    ]
+   }
+  },
+  "sprengstoff": {
+   "name": "Sprengstoffe",
+   "attribut": "Intelligenz",
+   "waffenklassen": [
+    "sprengstoff"
+   ],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.005,
+     0.5
+    ],
+    "BlockDamage": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "schocker": {
+   "name": "Schocker",
+   "attribut": "Intelligenz",
+   "waffenklassen": [
+    "schocker"
+   ],
+   "xp_kill": 8,
+   "xp_treffer": 2,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ],
+    "HeadDamage": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "geschuetze": {
+   "name": "Geschütztürme",
+   "attribut": "Intelligenz",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "EntityDamage": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "handel": {
+   "name": "Handel",
+   "attribut": "Intelligenz",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "BarterSelling": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "auftraege": {
+   "name": "Aufträge",
+   "attribut": "Intelligenz",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "QuestReward": [
+     0.0025,
+     0.25
+    ]
+   }
+  },
+  "bergung": {
+   "name": "Bergen",
+   "attribut": "Intelligenz",
+   "waffenklassen": [],
+   "xp_kill": 5,
+   "xp_treffer": 1,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "BlockDamage": [
+     0.005,
+     0.5
+    ],
+    "HarvestCount": [
+     0.005,
+     0.5
+    ]
+   }
+  },
+  "schloesser": {
+   "name": "Schlösser knacken",
+   "attribut": "Intelligenz",
+   "waffenklassen": [],
+   "xp_kill": 0,
+   "xp_treffer": 0,
+   "xp_je_sekunde": 0,
+   "wirkung": {
+    "LockPickDurability": [
+     0.01,
+     1.0
+    ]
+   }
+  }
+ }
+}

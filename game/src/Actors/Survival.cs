@@ -25,6 +25,8 @@ public sealed class Survival
     private float _staminaDelay;
     /// <summary>Kerntemperatur und Körpernässe (Climate, Master v19 Kap. 02). Ohne Schalter „temperatur“ bleibt alles auf Normal.</summary>
     public float BodyTemp = Climate.Normal, BodyWet;
+    /// <summary>Zuschläge aus Aktivitäts-Skills (ActionSkills): Athletik, Schmerzresistenz, Kälte-/Hitzeresistenz in °C.</summary>
+    public float StaminaMaxMul = 1f, SprintDrainMul = 1f, DamageResist, ColdResist, HeatResist;
     public int ColdStage => Climate.ColdStage(BodyTemp);
     public int HeatStage => Climate.HeatStage(BodyTemp);
 
@@ -32,7 +34,7 @@ public sealed class Survival
     {
         get
         {
-            float m = StaminaMaxBase;
+            float m = StaminaMaxBase * StaminaMaxMul;
             if (Food < 20) m -= 25;
             if (Water < 20) m -= 25;
             if (Has(EffectType.Exhaustion)) m -= 15;
@@ -110,7 +112,7 @@ public sealed class Survival
         Protect = RespawnProtect;
     }
 
-    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount * GameRules.DamageTaken); }
+    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount * GameRules.DamageTaken * (1f - DamageResist)); }
 
     /// <summary>Temperaturschritt (Climate). Wirkt nur mit Schalter: Stufe 1 bremst die Ausdauererholung, 2 und 3 senken das Ausdauermaximum,
     /// Kälte 3 und Hitze 3 kosten Gesundheit (Annahmen, Werte siehe QS). Kälte erhöht Hunger, Hitze Durst.</summary>
@@ -118,7 +120,9 @@ public sealed class Survival
     {
         if (strength <= 0f) { BodyTemp = Climate.Normal; BodyWet = 0f; return; }
         BodyWet = Climate.WetStep(BodyWet, c.Weather, c.Indoors, c.NearFire, (float)gameMinutes);
-        float target = Climate.Normal + (Climate.Target(Climate.Felt(c, BodyWet)) - Climate.Normal) * strength;
+        float felt = Climate.Felt(c, BodyWet);
+        if (felt < 10f) felt = MathF.Min(10f, felt + ColdResist); else if (felt > 30f) felt = MathF.Max(30f, felt - HeatResist);
+        float target = Climate.Normal + (Climate.Target(felt) - Climate.Normal) * strength;
         float rate = 0.12f * (float)gameMinutes;                       // °C je Spielminute (Annahme)
         BodyTemp += Math.Clamp(target - BodyTemp, -rate, rate);
         if (ColdStage >= 3 || HeatStage >= 3) Damage(0.2f * dt);
@@ -138,7 +142,7 @@ public sealed class Survival
         Food = MathF.Max(0, Food - foodRate * (float)gameMinutes);
         Water = MathF.Max(0, Water - waterRate * (float)gameMinutes);
 
-        if (sprinting) { Stamina -= 13f * dt; _staminaDelay = 0.8f; }
+        if (sprinting) { Stamina -= 13f * SprintDrainMul * dt; _staminaDelay = 0.8f; }
         else if (_staminaDelay > 0) _staminaDelay -= dt;
         else Stamina += (Has(EffectType.Exhaustion) ? 9f : 17f) * (ColdStage == 1 || HeatStage == 1 ? 0.85f : ColdStage + HeatStage >= 2 ? 0.65f : 1f) * dt;
         Stamina = Math.Clamp(Stamina, 0, StaminaMax);
