@@ -29,6 +29,7 @@ X0, X1 = -1.0 + ZB, 1.0 - ZB  # lichte Oeffnung
 BW = X1 - X0 - 0.01           # Blattbreite
 Y0, Y1 = 0.012, H - ZB - 0.005
 _A = {}
+DELLE = (1.30, 0.84)          # Dellenmitte im Blatt (x ab Band, y)
 
 
 def mats(zust):
@@ -136,11 +137,25 @@ def spuren_mat(zust):
         d = ImageDraw.Draw(im)
         for yb in (0.25, 1.0, 1.75):
             v = int((1 - (yb - Y0) / (Y1 - Y0)) * Hh)
-            for _ in range(3):
-                x = rng.uniform(40, 230); L = rng.uniform(40, 130) * st
-                d.line((x, v, x + rng.normal(0, 3), v + L * 1.5), fill=(118, 64, 32, 170), width=int(rng.integers(4, 9)))
+            lr = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); dr_ = ImageDraw.Draw(lr)
+            for _ in range(3):                         # weich auslaufend, oben breit, braun, verschieden lang
+                x = rng.uniform(40, 230); L = rng.uniform(50, 220) * st; b0 = rng.uniform(7, 14); dx = rng.normal(0, 4)
+                for k in range(12):
+                    f0, f1 = k / 12, (k + 1) / 12; w0, w1 = b0 * (1 - f0) ** 1.4 + 1, b0 * (1 - f1) ** 1.4 + 1
+                    al = int(185 * (1 - f0) ** 0.8)
+                    dr_.polygon([(x + dx * f0 - w0 / 2, v + L * f0), (x + dx * f0 + w0 / 2, v + L * f0), (x + dx * f1 + w1 / 2, v + L * f1), (x + dx * f1 - w1 / 2, v + L * f1)],
+                                fill=(92, 56, 34, al))
+                dr_.ellipse((x - b0, v - b0 * 0.6, x + b0, v + b0 * 0.6), fill=(86, 50, 30, 190))
+            im = Image.alpha_composite(im, lr.filter(ImageFilter.GaussianBlur(2.2)))
     if zust in ("beschaedigt", "zerstoert"):          # Kratzer (Hubwagen) mit hellem Grund
         d = ImageDraw.Draw(im)
+        U = lambda x: (x - 0.004) / (BW - 0.004) * W; V = lambda y: (1 - (y - Y0) / (Y1 - Y0)) * Hh
+        cx, cy = DELLE; pts = [(U(cx + t), V(cy + 0.25 * t)) for t in np.linspace(-0.45, 0.45, 14)]
+        d.line([(x, y + 3) for x, y in pts], fill=(60, 54, 46, 150), width=4)           # Schmutz in der Knickfalte
+        d.line(pts, fill=(240, 238, 230, 200), width=2)                                   # Lack an der Knickkante abgeplatzt
+        for _ in range(9):                                                                # Abplatzer auf der Delle
+            x, y = U(cx + rng.normal(0, 0.15)), V(cy + rng.normal(0, 0.08)); r = rng.uniform(2, 5)
+            d.ellipse((x - r * 1.5, y - r, x + r * 1.5, y + r), fill=(150, 148, 140, 200))
         for _ in range(int(18 * st)):
             x = rng.uniform(0.05, 0.95) * W; y = Hh * rng.uniform(0.55, 0.9); L = rng.uniform(30, 160)
             d.line((x, y, x + L, y + rng.normal(0, 6)), fill=(60, 58, 54, 140), width=1)
@@ -176,15 +191,19 @@ def zarge(M, m, zf):
 def blatt(m, zust, rng):
     """Blatt lokal: Bandachse x=0, Blatt x 0..BW, z=0 Blattmitte."""
     B = Mesh(); z1 = FT / 2
-    B.box(m["blatt"], 0.004, BW, Y0, Y1, -z1, z1 - 0.075, ch=0.006, col=False)   # Kasten duenner, Front als eigenes Raster (Dellen schneiden sonst durch)
+    B.box(m["blatt"], 0.004, BW, Y0, Y1, -z1, z1 - 0.09, ch=0.006, col=False)   # Kasten duenner, Front als eigenes Raster (Dellen schneiden sonst durch)
     xs = np.linspace(0.006, BW - 0.002, 2); ys = np.linspace(Y0 + 0.002, Y1 - 0.002, 2)
     dz = (lambda x, y: 0.0)
     if zust in ("beschaedigt", "zerstoert"):            # Hubwagen-Delle unten
-        cx, cy = rng.uniform(0.6, 1.2), rng.uniform(0.45, 0.6); t = 0.05 if zust == "beschaedigt" else 0.06
-        dz = lambda x, y: -t * max(0.0, 1 - math.hypot((x - cx) / 0.42, (y - cy) / 0.24)) ** 1.2 - 0.012 * max(0.0, 1 - abs(y - cy) / 0.03) * max(0.0, 1 - abs(x - cx) / 0.5)
-        xs = np.linspace(0.006, BW - 0.002, 40); ys = np.linspace(Y0 + 0.002, Y1 - 0.002, 50)
+        cx, cy = DELLE; t = 0.07 if zust == "beschaedigt" else 0.08   # nahe Griffhoehe (Hubwagen/Rollwagen), Lage fest = Kratzbild im Aufleger passt
+        rng.random()
+        def dz(x, y):
+            r = math.hypot((x - cx) / 0.48, (y - cy) / 0.3)
+            kn = 0.03 * max(0.0, 1 - abs((y - cy) - 0.25 * (x - cx)) / 0.045) * max(0.0, 1 - abs(x - cx) / 0.5)   # scharfe schraege Knickkante
+            return -t * max(0.0, 1 - r) ** 0.6 - kn
+        xs = np.linspace(0.006, BW - 0.002, 130); ys = np.linspace(Y0 + 0.002, Y1 - 0.002, 150)
     xs = [0.004] + list(xs) + [BW]; ys = [Y0] + list(ys) + [Y1]
-    P = [[(x, y, (z1 - 0.075) if (i in (0, len(xs) - 1) or j in (0, len(ys) - 1)) else z1 + 0.0008 + dz(x, y)) for i, x in enumerate(xs)] for j, y in enumerate(ys)]
+    P = [[(x, y, (z1 - 0.09) if (i in (0, len(xs) - 1) or j in (0, len(ys) - 1)) else z1 + 0.0008 + dz(x, y)) for i, x in enumerate(xs)] for j, y in enumerate(ys)]
     UV = [[((x - 0.004) / (BW - 0.004), 1 - (y - Y0) / (Y1 - Y0)) for x in xs] for y in ys]
     B.gitter(m["blatt"], [[(x, y, z - 0.0006) for (x, y, z) in r] for r in P], UV, hint=np.array([0, 0, 1.0]))
     B.gitter(m["spuren"], P, UV, hint=np.array([0, 0, 1.0]))
