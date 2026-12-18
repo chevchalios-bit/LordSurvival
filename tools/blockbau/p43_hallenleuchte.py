@@ -145,7 +145,7 @@ def leuchte(name, art):
     if art == "zerbrochen":   # Delle: Gehaeuse in der Mitte eingeknickt (von unten sichtbar)
         for o in wanne:
             for v in o.data.vertices:
-                v.co.z -= 0.065 * math.exp(-((v.co.x - 0.12) / 0.16) ** 2) * (1.0 if v.co.y > -0.02 else 0.6)
+                v.co.z -= (0.10 * math.exp(-((v.co.x - 0.12) / 0.16) ** 2) + 0.035 * max(0.0, 1 - abs(v.co.x - 0.12) / 0.05)) * (1.0 if v.co.y > -0.02 else 0.6)   # Pruefstelle v7d: tiefer + Knick in der Wannenkante
     if art in ("beschaedigt", "zerbrochen"):   # Wanne leicht verdreht (Pendel verbogen)
         for o in wanne: o.data.transform(Matrix.Rotation(math.radians(4 if art == "zerbrochen" else 2.5), 4, "X"))
     if art == "abgehaengt":   # rechtes Ende sackt ab: Drehung um das linke Pendel, bleibt in der Zelle (z >= 0)
