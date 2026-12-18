@@ -189,6 +189,17 @@ void fragment() {
 	if (weg_test == 1) { weg_kies = 0.6; weg_laub = 0.0; } else if (weg_test == 2) { weg_kies = 0.0; weg_laub = 0.3; } else if (weg_test >= 3) { weg_kies = 0.0; }
 	float weg_maske = smoothstep(0.02, 0.14, dirt_road);   // Maske weit außen: ihre unverrauschte Grenze war die gerade Linie (Bild-QS #73 R2)
 	dirt_m = mix(dirt_m, max(weg, dirt_m * (1.0 - weg_maske)), weg_maske);
+	// Ortsboden als FLÄCHE (Welt 9.12.: bisher in COLOR.r und damit wie ein Weg behandelt → ganz braun, harte Grünflecken,
+	// Kiesfleck mit gerader Kante). Neu aus UV2.y (0..1): festgetretener Boden mit Grasinseln. Grenze = Schwelle über
+	// organischem Weltrauschen (fl, g_hi), Breite per fwidth → kein 2-m-Texelraster, kein Flimmern in der Ferne.
+	float orts = clamp(UV2.y, 0.0, 1.0);
+	if (orts > 0.001) {
+		float o_e = orts - 0.55 + (fl * 0.7 + g_hi * 0.3 - 0.5) * 0.9;
+		float o_w = max(fwidth(o_e) * 0.75, 0.06);                                   // ~0,5–1 m weicher Saum, fern mindestens 1 px
+		float o_d = smoothstep(-o_w, o_w, o_e) * (0.78 + 0.17 * g_hi);               // Erde nicht ganz deckend, Narbenreste
+		float o_tritt = smoothstep(-0.35, 0.0, o_e) * (0.3 + 0.25 * g_fl);           // abgetretenes Gras um die Erdflächen statt Kante Grün/Braun
+		dirt_m = max(dirt_m, max(o_d, o_tritt));
+	}
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
 	vec3 s_n = vec3(0.0, 0.0, 1.0);

@@ -1454,11 +1454,18 @@ public static partial class TestRunner
     private static void OrtsbodenTest()
     {
         string[] seeds = { "LORD-16", "A1", "C3", "H8", "V18", "K9" };
-        long n = 0, steep = 0; float worst = 0; long inTown = 0, paths = 0, pathsFull = 0;
+        long n = 0, steep = 0; float worst = 0; long inTown = 0, paths = 0, pathsFull = 0, yardN = 0, yardFull = 0;
         foreach (var seed in seeds)
         {
             var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.3" });
             var rects = w.Houses.Where(b => PoiBlocks.Handles(w, b.Kind)).SelectMany(b => new[] { b.Yard, b.Lot, b.Plot }).Where(r => r.Size != Vector2.Zero).Select(r => r.Grow(8f)).ToList();
+            foreach (var b in w.Houses.Where(q => PoiBlocks.Handles(w, q.Kind)))
+                foreach (var r in new[] { b.Yard, b.Lot })
+                {
+                    if (r.Size == Vector2.Zero) continue;
+                    for (float x = r.Position.X + 1f; x < r.End.X; x += 2f) for (float z = r.Position.Y + 1f; z < r.End.Y; z += 2f)
+                    { float o = w.Ortsboden(x, z); if (o <= 0f) continue; yardN++; if (o > 0.99f) yardFull++; }
+                }
             foreach (var st in w.Settlements)
             {
                 int i0 = (int)((st.Pos.X - st.Radius - 30 + w.Half) / 2f), i1 = (int)((st.Pos.X + st.Radius + 30 + w.Half) / 2f);
@@ -1478,10 +1485,10 @@ public static partial class TestRunner
         }
         var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
         bool oldEmpty = true; for (int q = 0; q < old.N && oldEmpty; q += 7) for (int r = 0; r < old.N; r += 7) if (old.OrtsbodenAtIndex(r, q) != 0) { oldEmpty = false; break; }
-        GD.Print($"Ortsboden: {n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; Ortsgebiet {inTown} Zellen; Zufahrten {paths}, davon voll {pathsFull}");
+        GD.Print($"Ortsboden: {n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; Ortsgebiet {inTown} Zellen; Zufahrten {paths}, davon voll {pathsFull}; Höfe/Lots im Ort {yardN}, davon voll {yardFull}");
         Check("ls-gen-3.3 Ortsboden: weicher Rand (Stufe ≤ 0,08/2 m), Ortsgebiet vorhanden, Zufahrten voll, 3.2 ohne Ortsboden",
-            n > 1000 && steep <= n / 1000 && inTown > 500 && (paths == 0 || pathsFull * 10 >= paths * 9) && oldEmpty,
-            $"{n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; {inTown} Ortszellen; Zufahrten voll {pathsFull}/{paths}; 3.2 leer {oldEmpty}");
+            n > 1000 && steep <= n / 1000 && inTown > 500 && (paths == 0 || pathsFull * 10 >= paths * 9) && yardFull * 10 >= yardN * 9 && oldEmpty,
+            $"{n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; {inTown} Ortszellen; Zufahrten voll {pathsFull}/{paths}; Höfe/Lots voll {yardFull}/{yardN}; 3.2 leer {oldEmpty}");
     }
 
     private static void SkirtTest()
