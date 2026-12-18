@@ -27,6 +27,8 @@ public partial class SpurBild : Node
     private double _zeit;
     /// <summary>Wie oft das Fenster neu gefüllt wurde (Probe).</summary>
     public int Fuellungen;
+    private Vector4 _rahmen = new(float.NaN, 0, 0, 0);
+    private static readonly StringName SpurRahmen = "spur_rahmen";   // einmal anlegen: string → StringName belegt sonst je Füllung Speicher (PC 0431i: gc0 14,4 ms in der Schlammfahrt)
 
     public void Setze(SpurKarte k)
     {
@@ -37,10 +39,10 @@ public partial class SpurBild : Node
             _tex = ImageTexture.CreateFromImage(_img);
         }
         RenderingServer.GlobalShaderParameterSet("spur_tex", _tex);
-        RenderingServer.GlobalShaderParameterSet("spur_rahmen", new Vector4(0, 0, Groesse, 0));
+        RenderingServer.GlobalShaderParameterSet(SpurRahmen, new Vector4(0, 0, Groesse, 0));
     }
 
-    public override void _ExitTree() => RenderingServer.GlobalShaderParameterSet("spur_rahmen", new Vector4(0, 0, Groesse, 0));
+    public override void _ExitTree() { _rahmen = new(float.NaN, 0, 0, 0); RenderingServer.GlobalShaderParameterSet(SpurRahmen, new Vector4(0, 0, Groesse, 0)); }
 
     public override void _Process(double delta)
     {
@@ -79,7 +81,8 @@ public partial class SpurBild : Node
             }
         _img.SetData(Px, Px, false, Image.Format.R8, _buf);
         _tex.Update(_img);
-        RenderingServer.GlobalShaderParameterSet("spur_rahmen", new Vector4(_ox * SpurKarte.Zelle, _oz * SpurKarte.Zelle, Groesse, 1));
+        var rahmen = new Vector4(_ox * SpurKarte.Zelle, _oz * SpurKarte.Zelle, Groesse, 1);
+        if (rahmen != _rahmen) { _rahmen = rahmen; RenderingServer.GlobalShaderParameterSet(SpurRahmen, rahmen); }   // Variant belegt 24 B: nur bei Fensterwechsel setzen
         Fuellungen++;
     }
 

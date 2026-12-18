@@ -145,7 +145,10 @@ public static partial class TestRunner
         // Bild: 64-m-Fenster über die Kachelgrenze, Tiefe im Fenster = Karte (Shader liest spur_tex)
         var bild = new SpurBild(); bild.Setze(k); bild.FensterUm(new Vector3(-0.05f, 0f, 10f)); bild.Fuelle();
         float imBild = bild.TiefeImBild(-0.05f, 10f), karteZelle = k.Tiefe(-0.0625f, 10.0625f);
-        bool bildOk = MathF.Abs(imBild - karteZelle) < 0.0015f && imBild > 0.05f && bild.TiefeImBild(1f, 10f) == 0f && bild.Fuellungen == 1;
+        // Regel R (PC 0431i: gc0 14,4 ms in der Schlammfahrt): erneutes Füllen im selben Fenster belegt keinen Speicher
+        bild.Fuelle(); long fb0 = System.GC.GetAllocatedBytesForCurrentThread(); for (int i = 0; i < 50; i++) bild.Fuelle(); long fuellB = System.GC.GetAllocatedBytesForCurrentThread() - fb0;
+        bool bildOk = MathF.Abs(imBild - karteZelle) < 0.0015f && imBild > 0.05f && bild.TiefeImBild(1f, 10f) == 0f && bild.Fuellungen == 52 && fuellB == 0;
+        if (fuellB != 0) GD.Print($"SpurBild.Fuelle belegt {fuellB} B in 50 Füllungen");
         bild.Free();
         // Regel R (Code-QS 15.12.): Fahrt über weichen Boden belegt keinen Speicher – Kachel-Vorrat, weit entfernte Kacheln werden wiederverwendet
         var k2 = new SpurKarte(); k2.Druecken(0.1f, 0.1f, 0.3f, 0.05f);

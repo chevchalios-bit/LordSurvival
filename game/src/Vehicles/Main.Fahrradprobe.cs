@@ -332,7 +332,9 @@ public partial class Main
             await FpFreierPlatz(v);   // Schlamm auf derselben Strecke wie trocken
             v.Untergrund = _ => 1f; v.BodenNass = () => 1f;
             inp.Gas = 1f; float vMax = 0f;
+            long gcA = GC.GetTotalAllocatedBytes(false); int gc0A = GC.CollectionCount(0);
             for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); vMax = MathF.Max(vMax, v.Sim.Speed); if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 60 == 0) GD.Print($"SCHLAMM i={i} v={v.Sim.Speed:0.00} kraft={v.AntriebKraft:0} tiefe={v.SpurTiefe:0.000} boden={v.RaederAmBoden} gas={inp.Gas} benzin={v.Benzin:0.0} lin={v.Velocity}"); if (i == 120 * 4) await FpShot("05b_schlamm_ego"); }
+            if (System.Environment.GetEnvironmentVariable("LS_SPUR_ALLOC") == "1") GD.Print($"SCHLAMMALLOC {(GC.GetTotalAllocatedBytes(false) - gcA) / 600} B/Takt, gc0 {GC.CollectionCount(0) - gc0A}");
             float tiefeFahrt = v.SpurTiefe, spur = Vehicle.Spuren.Tiefe(v.GlobalPosition.X - v.GlobalTransform.Basis.Z.X * -2.5f, v.GlobalPosition.Z - v.GlobalTransform.Basis.Z.Z * -2.5f);
             FpLine($"Schlamm: Höchsttempo {vMax * 3.6f:0} km/h in 5 s (trocken {vTrocken * 3.6f:0} in 4 s), Spur unter den Rädern {tiefeFahrt * 100f:0.0} cm, Kacheln {Vehicle.Spuren.Anzahl} {(vTrocken > 5f && vMax > 1f && vMax < vTrocken * 0.85f && tiefeFahrt > 0.01f && Vehicle.Spuren.Anzahl > 0 ? "ok" : "FEHLER")}");
             await FpOutside(v, "05c_spuren_aussen", 5.0f, 1f, 2.2f);
