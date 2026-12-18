@@ -211,6 +211,8 @@ public static class TreeModels
     /// 0,5–1,5 m im Modell, umgewandelt mit tools/baeume/straeucher_*.py. Eine Fläche (Laub und Zweige im selben Atlas). LS_AUS=straeucher = ohne.</summary>
     public static readonly string[] StrauchNamen = { "strauch_01", "strauch_02", "strauch_03", "strauch_04", "strauch_05" };
     private const string StrauchPfad = "res://assets/baeume/strauch/";
+    /// <summary>Robinien-Atlas ist dunkler als die Birken-Blätter (Median 39/55/5 gegen 56/86/17) → aufhellen, damit Strauch und Birke zusammenpassen.</summary>
+    public static readonly Vector3 StrauchTon = new(1.35f, 1.45f, 1.7f);
     public static bool StraeucherAktiv => !LordSurvival.Env.EnvController.Aus("straeucher");
     public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
@@ -250,7 +252,7 @@ public static class TreeModels
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(pfad + k + "_smra.webp"));
         bool strauch = pfad == StrauchPfad;   // Laubstrauch: volles Durchlicht wie die Birken
         bool jung = strauch || k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
-        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", strauch ? StrauchTon : jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
             if (!strauch && !LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
         else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;

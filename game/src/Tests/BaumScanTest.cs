@@ -210,7 +210,7 @@ public static class BaumScanTest
             float h = m.GetAabb().End.Y; int tri = 0;
             for (int s = 0; s < 2; s++) tri += ((int[])m.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Index]).Length / 3;
             bool laub = m.SurfaceGetMaterial(1) is ShaderMaterial l && (bool)l.GetShaderParameter("is_laub");
-            if (h < 1f || h > 9f || tri > 8000 || !laub) fehler.Add($"{n}: {h:0.0} m, {tri} Dreiecke, Laub {laub}");
+            if (h < 1f || h > 9f || tri > 12000 || !laub) fehler.Add($"{n}: {h:0.0} m, {tri} Dreiecke, Laub {laub}");
             info.Add($"{n} {h:0.0} m/{tri}");
         }
         var jf = TreeModels.JungfichtenNamen.Select(TreeModels.Birke).ToHashSet();

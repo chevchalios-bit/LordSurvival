@@ -151,7 +151,7 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 
 ## Runde 10 (Jungfichten-Unterholz im Fichtenwald)
 - **Quellenprüfung:** Fab-Lieferung 17.12. (`_quellen\texturen\fab_gratis\natur\Neu_17-12`, Liste LISTE_TA.txt) gesichtet: Fir trees pack (9 Jungtannen/Setzlinge 1,3–9,3 m, LOD0–3, 4k-Atlanten) → genommen; Black Locust (Sträucher, bis 144k Dreiecke) und Dwarf Birch für spätere Strauchschicht vorgemerkt; Quercus rubra (400k Dreiecke) zu schwer. Kein Eigenbau nötig.
-- Umwandlung: `tools/baeume/jungfichten_export_blender.py` (bpy, LOD1 für 4 Jungbäume, LOD0 für 3 Setzlinge, Y-up → Z-up, Fuß auf 0, Vertex-Alpha = Abstand zur Achse) und `tools/baeume/jungfichten_umwandeln.py` (Laub 2k RGBA, Normal/SMRA 1k, Rinde 1k/512).
+- Umwandlung: `tools/baeume/jungfichten_export_blender.py` (bpy, LOD0 für alle (Kronen dichter, R12), LOD0 für 3 Setzlinge, Y-up → Z-up, Fuß auf 0, Vertex-Alpha = Abstand zur Achse) und `tools/baeume/jungfichten_umwandeln.py` (Laub 2k RGBA, Normal/SMRA 1k, Rinde 1k/512).
 - Einbau: `TreeModels.JungfichtenNamen` (jungfichte_01–04, _s1–s3), streut im `NadelHalter` wie die Jungbirken um volle Fichten (2–8 m, ~1,5 je Fichte, 45 % Setzlinge), nur bis nahM/2, ohne Schatten. Schalter `LS_AUS=jungfichten`. Vorwärmen + PipelineProbe enthalten sie.
 - Test „Jungfichten …“ in BaumScanTest: Höhen 1,3–8,1 m, Dreiecke 501–6.019 (≤8.000), Laubmaterial; 30 Fichten → 45 Jungfichten nah, fern 0, mit LS_AUS 0. BaumScanTest 45/45.
 - Tafel `stufe5c_fichte/jungfichten_r10_tafel.jpg` (links Quelle Blender, rechts Spielvorschau 10 Uhr).
@@ -172,3 +172,9 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - GPU Ø normal 2,886/2,868, LS_AUS=jungfichten 2,886/2,889, LS_AUS=straeucher 2,864/2,938 → Jungfichten ±0,00 ms, Sträucher ≈0 ms; VRAM +14 / +11 MB; gegen main gestern +0,03 ms, +~77 MB. P FREI für Kosten.
 - Regel R: normal Lauf 1 ein echtes Bild 15,7 ms (gc1), Lauf 2 frei; straeucher_aus Lauf 1 52,2 ms (physik+wartet, Stand ohne Sträucher → nicht durch R11). gc1-Bild offen: im nächsten Lauf beobachten, ob es mit Unterholz wiederkehrt (Halter legen je Abschnitt einige Listen an).
 - Bilder: =wald/=wald_nah zeigen das Unterholz nicht (wald_nah steht auf Wiese) → neue Bilder `fichte_nah` (Fichte mit Jungfichten) und `birke_strauch` (Birke mit Sträuchern), Kamera 6 m vor einem echten Stamm aus `TerrainManager.BaumOrte` (aus 3e8931e übernommen), Logzeile „BILD Unterholz …“. BaumScanTest 46/46, TerrainJobPool grün.
+
+## Runde 12 (Unterholz dichter/heller)
+- Jungfichten 01–04 jetzt LOD0 des Fab-Pakets (6.813–11.786 statt 3.598–6.019 Dreiecke): Kronen deutlich dichter, keine Löcher mehr. Testgrenze 8.000 → 12.000.
+- Sträucher: Robinien-Atlas dunkler als Birkenlaub (Median 39/55/5 gegen 56/86/17) → `TreeModels.StrauchTon` 1,35/1,45/1,7.
+- Tafel `stufe5c_fichte/unterholz_r12_vorher_nachher.jpg` (oben Sträucher R11 → R12, unten Jungfichten R10b → R12). BaumScanTest 46/46.
+- Selbstnote (streng): Sträucher 7,5, Jungfichten 8. Kosten neu messen (doppelte Dreiecke der Jungfichten, erwartet klein: R11 ±0,00 ms).

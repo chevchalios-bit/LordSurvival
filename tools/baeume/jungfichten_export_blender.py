@@ -12,8 +12,8 @@ for i in bpy.data.images:
     if i.packed_file:
         p=os.path.join(aus,'tex',os.path.basename(i.filepath)); os.makedirs(os.path.dirname(p),exist_ok=True)
         open(p,'wb').write(i.packed_file.data)
-wahl={'jungfichte_01':'Christmas tree_4_LOD1','jungfichte_02':'Christmas tree_5_LOD1','jungfichte_03':'Christmas tree_6_LOD1',
-      'jungfichte_04':'Christmas tree_3_LOD1','jungfichte_s1':'Christmas tree_7_LOD0','jungfichte_s2':'Christmas tree_8_LOD0','jungfichte_s3':'Christmas tree_9_LOD0'}
+wahl={'jungfichte_01':'Christmas tree_4_LOD0','jungfichte_02':'Christmas tree_5_LOD0','jungfichte_03':'Christmas tree_6_LOD0',
+      'jungfichte_04':'Christmas tree_3_LOD0','jungfichte_s1':'Christmas tree_7_LOD0','jungfichte_s2':'Christmas tree_8_LOD0','jungfichte_s3':'Christmas tree_9_LOD0'}
 for name,on in wahl.items():
     o=bpy.data.objects[on]
     o.parent=None; o.matrix_world=mathutils.Matrix.Rotation(math.radians(-90),4,'X')
