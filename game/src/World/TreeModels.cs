@@ -346,7 +346,7 @@ public static class TreeModels
                 ast[(int)r.Range(0f, TotastNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)), o0 + new Vector3(MathF.Cos(a) * d, 0.06f, MathF.Sin(a) * d)));
             }
         }
-        // Kleinzeug (Lord 18.12. 11:19 „maximal 5, natürlicher“): Steine, Moossteine und Reisig als echte 3D-Teile, 3–7 je Baum
+        // Kleinzeug (Lord 18.12. 11:19 „maximal 5, natürlicher“): Steine und Moossteine als echte 3D-Teile, 2–5 je Baum
         // 0,5–8 m vom Stamm, klein skaliert und halb eingesunken, Bodenanschluss-Material wie die Scans, nur nah ohne Schatten.
         if (BodenScansAktiv)
         {
@@ -354,7 +354,7 @@ public static class TreeModels
             for (int i = 0; i < kl.Length; i++) kl[i] = new();
             foreach (var gr in groups) foreach (var (t, _) in gr)
             {
-                int anz = 3 + (int)r.Range(0f, 4.99f);
+                int anz = 2 + (int)r.Range(0f, 3.99f);
                 for (int q = 0; q < anz; q++)
                 {
                     int art = (int)r.Range(0f, KleinNamen.Length - 0.001f);
@@ -464,8 +464,8 @@ public static class TreeModels
     public static bool BodendeckerAktiv => !LordSurvival.Env.EnvController.Aus("bodendecker");
     public static int SauerkleeGesetzt;
     /// <summary>Kleinzeug am Waldboden (vereinfachte Scans, gleiche Texturen): Steine, Moossteine, Reisig. Maß min/max und Einsinken (× Höhe des Netzes in m).</summary>
-    public static readonly string[] KleinNamen = { "fels_01_klein", "fels_moos_01_klein", "aeste_fichte_01_klein" };
-    public static readonly (float min, float max, float sink)[] KleinMass = { (0.12f, 0.32f, 0.25f), (0.08f, 0.2f, 0.22f), (0.2f, 0.45f, 0.12f) };
+    public static readonly string[] KleinNamen = { "fels_01_klein", "fels_moos_01_klein" };   // Reisig vereinfacht = Klumpen (Cloud k2) → verworfen
+    public static readonly (float min, float max, float sink)[] KleinMass = { (0.12f, 0.32f, 0.25f), (0.08f, 0.2f, 0.22f) };
     public static int KleinzeugGesetzt;
     public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0 || Array.IndexOf(BodendeckerNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;

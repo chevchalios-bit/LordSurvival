@@ -176,7 +176,7 @@ public partial class SpielVorschau : Node3D
             {
                 var c = e.Split(',');
                 float P(int i, float d) => c.Length > i ? float.Parse(c[i], System.Globalization.CultureInfo.InvariantCulture) : d;
-                bool scan = TreeModels.BodenScanNamen.Contains(c[0]);   // Waldboden-Scan in echter Größe
+                bool scan = TreeModels.BodenScanNamen.Contains(c[0]) || TreeModels.KleinNamen.Contains(c[0]);   // Waldboden-Scan in echter Größe
                 bool klee = TreeModels.BodendeckerNamen.Contains(c[0]);   // Bodendecker: auf Geländehöhe (sonst 15 cm eingesunken wie Stämme)
                 bool stueck = TreeModels.FarnNamen.Contains(c[0]) || TreeModels.TotastNamen.Contains(c[0]);   // Farn/Totast wie WaldbodenStreuen
                 var mesh = scan ? TreeModels.BodenScan(c[0]) : stueck ? TreeModels.Bodenstueck(c[0]) : TreeModels.Birke(c[0]);
@@ -184,7 +184,7 @@ public partial class SpielVorschau : Node3D
                 if (mesh == null) { GD.PrintErr($"VORSCHAU: Baum {c[0]} fehlt"); continue; }
                 float s5 = (scan ? 1f : 0.7f) * P(3, 1f);
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh, InstanceCount = 1 };
-                mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), klee ? -0.01f : scan ? -0.2f : -0.15f, P(2, 0f))));
+                mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), klee ? -0.01f : TreeModels.KleinNamen.Contains(c[0]) ? -0.04f : scan ? -0.2f : -0.15f, P(2, 0f))));
                 mm.SetInstanceColor(0, Colors.White);
                 AddChild(new MultiMeshInstance3D { Multimesh = mm, Name = "Baum_" + c[0] });
             }
