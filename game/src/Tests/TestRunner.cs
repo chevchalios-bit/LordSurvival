@@ -171,6 +171,7 @@ public static partial class TestRunner
         Run(SiegeTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
+        Run(BodenArtenTabelle);
         Run(BunkerZombies);
         Run(BunkerSealed);
         Run(BunkerRays);
@@ -4453,6 +4454,16 @@ public static partial class TestRunner
         bool limit = r2 == WorldGen.DigResult.TooDeep || r2 == WorldGen.DigResult.Building || r2 == WorldGen.DigResult.OpenedBunker;
         bool ok = opened && limit && w.Edits.Count >= 2;
         Check("Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.Edits.Count}");
+    }
+
+    private static void BodenArtenTabelle()
+    {
+        var A = LordSurvival.World.BodenArten.Art.Lehm;
+        bool nassSchlechter = LordSurvival.World.BodenArten.Haftung(A, 1f) < LordSurvival.World.BodenArten.Haftung(A, 0f)
+            && LordSurvival.World.BodenArten.Tragkraft(A, 1f) < LordSurvival.World.BodenArten.Tragkraft(A, 0f);
+        bool felsEgal = LordSurvival.World.BodenArten.Haftung(LordSurvival.World.BodenArten.Art.Fels, 1f) > 0.95f;
+        bool lehmNassRutschig = LordSurvival.World.BodenArten.Haftung(A, 1f) < LordSurvival.World.BodenArten.Haftung(LordSurvival.World.BodenArten.Art.Sand, 1f);
+        Check("Bodenarten: nass senkt Haftung/Tragkraft, Fels bleibt fest, Lehm nass rutschiger als Sand", nassSchlechter && felsEgal && lehmNassRutschig, $"Lehm trocken {LordSurvival.World.BodenArten.Haftung(A, 0f):0.00} nass {LordSurvival.World.BodenArten.Haftung(A, 1f):0.00}");
     }
 
     // Ober-QS 0.41 (Beta P1-4): aus jedem Raum Sichtstrahlen in 6 Richtungen (je Fächer 9×9, ±40°); kein Strahl darf ins Freie,
