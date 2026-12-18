@@ -41,6 +41,18 @@ uniform float krone_hoehe = 14.0;          // Höhe des Walddachs über dem Bode
 varying vec3 wpos;
 varying vec3 wnrm;
 varying float krone;
+varying float wald;
+
+// Waldstreu (Lord 18.12. „wie aus einem Guss“, Referenzen referenz_intern/waldboden_lord_18-12/): Megascans-Decals (Fab, nur privat)
+// als Teppich über dem Bodenscan, nur wo Wald steht (UV.x = WorldGen.Forest je Ecke, TerrainManager). Zwei Abtastungen:
+// A Nadelteppich bzw. Laub (Fleckwahl), B Zweige/Zapfen (Regionswahl, gedreht). Lagen: tools/baeume/waldstreu_atlas.py.
+uniform bool streu_aktiv = false;
+uniform sampler2DArray streu_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float streu_meter = 2.0;
+uniform vec3 streu_ton = vec3(0.66, 0.70, 0.66);   // Scans sind orange fotografiert (Fichtenstreu im Wald grau-braun, Referenz 01)
+uniform float streu_saett = 0.55;
+uniform float streu_deck = 2.6;                   // Deckung des Teppichs (Alpha × Faktor): durchgehend statt Flecken
+uniform float streu_fern = 60.0;
 
 float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
 
@@ -102,6 +114,7 @@ void vertex() {
 	// Kronendichte kommt als 1 − COLOR.a (Standard 1 = kein Wald). Angehoben erst hinter dem letzten Baumabschnitt
 	// (halbe Abschnittsdiagonale 46 m), eingefärbt schon davor, dort liegt es als dunkler Waldboden unter echten Bäumen.
 	krone = 0.0;
+	wald = UV.x;
 	if (baum_weite > 0.0) {
 		float kr = 1.0 - COLOR.a;
 		float d = distance(wpos.xz, baum_mitte);
@@ -278,6 +291,28 @@ void fragment() {
 		// Ferne: Scan-Normale und -AO abschwächen; einzelne steile Kiesel im Normalbild glänzten von oben als Raster je Kachel
 		s_n = vec3(n.rg * scan_m * (1.0 - 0.75 * fern_k), 1.0);
 		s_ao = mix(1.0, n.a, scan_m * (1.0 - 0.6 * fern_k));
+		// Waldstreu: Deckung steigt mit der Walddichte, Wege/Erde frei, zur Ferne weich aus (dort trägt die Makrofarbe)
+		float st_m = streu_aktiv ? smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m) * (1.0 - smoothstep(streu_fern * 0.6, streu_fern, dist)) * (1.0 - bb.g) : 0.0;
+		if (st_m > 0.01) {
+			float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
+			float la = 0.0;                                                                              // durchgehender Nadelteppich (keine Fleckwahl: harte Kanten)
+			if (wr(wpos.xz * 0.05 + vec2(19.0, 2.0)) > nadel_k) la = 5.0;                              // Laubstreu, wo Laubbäume überwiegen
+			vec4 sa = texture(streu_alb, vec3(wpos.xz / streu_meter, la));
+			float wb = wr(wpos.xz * 0.11 + vec2(11.0, 3.0));
+			float lb = wb < 0.2 ? 3.0 : (wb < 0.38 ? 4.0 : (wb < 0.56 ? 1.0 : (wb < 0.72 ? 7.0 : (wb < 0.86 ? 2.0 : 6.0))));   // Zweige, Nadelhaufen, Stöcke, Zapfen
+			vec2 q = mat2(vec2(0.6, 0.8), vec2(-0.8, 0.6)) * wpos.xz;
+			vec4 sb = texture(streu_alb, vec3(q / (streu_meter * 1.15) + vec2(0.37, 0.71), lb));
+			float dA = clamp(sa.a * streu_deck, 0.0, 1.0) * st_m * (0.8 + 0.2 * g_hi);
+			float dB = sb.a * st_m * smoothstep(0.25, 0.6, wr(wpos.xz * 0.27 + vec2(5.0, 61.0)));       // Zweige nicht überall gleich dicht
+			const vec3 LW = vec3(0.2126, 0.7152, 0.0722);
+			vec3 fa = mix(vec3(dot(sa.rgb, LW)), sa.rgb, streu_saett) * streu_ton;
+			vec3 fb = mix(vec3(dot(sb.rgb, LW)), sb.rgb, streu_saett + 0.2) * streu_ton;
+			c = mix(c, fa, dA);
+			c = mix(c, fb, dB);
+			s_rough = mix(s_rough, 0.9, max(dA, dB));
+			s_n.xy *= 1.0 - 0.6 * dA;            // Streu deckt Kiesel/Steine des Scans zu
+			s_ao *= mix(1.0, 0.8, dB);            // unter Zweigen dunkler (Kontakt)
+		}
 	}
 	// Leistung (Liste P): Der ganze Straßenteil samt drei Detail-Abtastungen (Risse, Schlaglöcher) läuft nur noch
 	// dort, wo überhaupt Straße liegt. Außerhalb ist road_m null, das Ergebnis also bitgleich.

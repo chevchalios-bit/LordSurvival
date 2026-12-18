@@ -325,6 +325,7 @@ public partial class SpielVorschau : Node3D
         var sg = A("strasse", "").Split(',');
         float strB = sg.Length >= 1 && sg[0] != "" ? float.Parse(sg[0], CultureInfo.InvariantCulture) : 0f;
         float strV = sg.Length >= 2 ? float.Parse(sg[1], CultureInfo.InvariantCulture) : 0f;
+        float waldD = F("walddichte", 0f);   // --walddichte 0..1: UV.x wie TerrainManager (WorldGen.Forest) → Waldstreu im Gelände
         int N = wegB > 0 || strB > 0 ? 128 : 64; float S = wegB > 0 || strB > 0 ? 2f : 4f, H = N * S / 2f;
         Color Farbe(Vector3 p) => strB > 0 && MathF.Abs(p.X) <= strB / 2f + 0.01f ? new Color(0, 1, strV, 1)
             : wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
@@ -333,7 +334,7 @@ public partial class SpielVorschau : Node3D
             {
                 Vector3 P(int i, int j) => new(i * S - H, 0, j * S - H);
                 foreach (var (i, j) in new[] { (x, z), (x + 1, z), (x, z + 1), (x + 1, z), (x + 1, z + 1), (x, z + 1) })
-                { var v = P(i, j); st.SetColor(Farbe(v)); st.SetNormal(Vector3.Up); st.AddVertex(v); }
+                { var v = P(i, j); st.SetColor(Farbe(v)); st.SetUV(new Vector2(waldD, 0)); st.SetNormal(Vector3.Up); st.AddVertex(v); }
             }
         st.Index();
         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });

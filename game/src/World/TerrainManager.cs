@@ -52,6 +52,8 @@ public partial class TerrainManager : Node3D
         public bool Collision, Trees, Ok, HasTrees;
         public Vector3[] Verts, Normals, Faces;
         public Color[] Colors;
+        /// <summary>Waldstreu (Lord 18.12.): UV.x = Walddichte WorldGen.Forest für terrain.gdshader (Nadel-/Laubteppich unter Bäumen).</summary>
+        public Vector2[] Uvs;
         public int[] Indices;
         public int VertCount, IndexCount, FaceCount;
         public readonly List<Transform3D> Pines = new(80), Broads = new(80), Stumps = new(16);
@@ -384,8 +386,8 @@ public partial class TerrainManager : Node3D
         // Puffer auf die feinste Stufe ausgelegt, einmal je Auftrag im Pool
         int maxN = perChunk, maxV = (maxN + 1) * (maxN + 1) + 4 * (maxN + 1), maxI = maxN * maxN * 6 + 4 * maxN * 6;
         if (j.Verts == null || j.Verts.Length < vcount + skirt)
-        { j.Verts = new Vector3[maxV]; j.Normals = new Vector3[maxV]; j.Colors = new Color[maxV]; j.Indices = new int[maxI]; }
-        var verts = j.Verts; var norms = j.Normals; var cols = j.Colors; var idx = j.Indices;
+        { j.Verts = new Vector3[maxV]; j.Normals = new Vector3[maxV]; j.Colors = new Color[maxV]; j.Uvs = new Vector2[maxV]; j.Indices = new int[maxI]; }
+        var verts = j.Verts; var norms = j.Normals; var cols = j.Colors; var uvs = j.Uvs; var idx = j.Indices;
         for (int b = 0; b <= n; b++)
             for (int a = 0; a <= n; a++)
             {
@@ -396,6 +398,7 @@ public partial class TerrainManager : Node3D
                 { int s = Math.Max(1, step);
                   norms[v] = LodNormal(_w.HeightAtIndex(gi - s, gk), _w.HeightAtIndex(gi + s, gk), _w.HeightAtIndex(gi, gk - s), _w.HeightAtIndex(gi, gk + s), s); }
                 cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
+                uvs[v] = new Vector2(_w.Forest(x, z), 0f);
             }
         int ic = 0;
         for (int b = 0; b < n; b++)
@@ -424,7 +427,7 @@ public partial class TerrainManager : Node3D
                 float lo = verts[e].Y, hi = lo;
                 for (int q = Math.Max(0, t - win); q <= Math.Min(n, t + win); q++)
                 { float y = verts[EdgeVert(side, q, n)].Y; if (y < lo) lo = y; if (y > hi) hi = y; }
-                verts[sv] = verts[e] - new Vector3(0, SkirtDepth(hi - lo), 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
+                verts[sv] = verts[e] - new Vector3(0, SkirtDepth(hi - lo), 0); norms[sv] = norms[e]; cols[sv] = cols[e]; uvs[sv] = uvs[e]; sv++;
             }
             for (int t = 0; t < n; t++)
             {
@@ -492,6 +495,7 @@ public partial class TerrainManager : Node3D
         arrays[(int)Mesh.ArrayType.Vertex] = Variant.CreateFrom(j.Verts.AsSpan(0, j.VertCount));
         arrays[(int)Mesh.ArrayType.Normal] = Variant.CreateFrom(j.Normals.AsSpan(0, j.VertCount));
         arrays[(int)Mesh.ArrayType.Color] = Variant.CreateFrom(j.Colors.AsSpan(0, j.VertCount));
+        arrays[(int)Mesh.ArrayType.TexUV] = Variant.CreateFrom(j.Uvs.AsSpan(0, j.VertCount));
         arrays[(int)Mesh.ArrayType.Index] = Variant.CreateFrom(j.Indices.AsSpan(0, j.IndexCount));
         var mesh = new ArrayMesh();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);

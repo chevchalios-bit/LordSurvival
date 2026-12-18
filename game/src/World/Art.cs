@@ -62,6 +62,9 @@ public static class Art
     /// Farbabgleich je Lage: Scanfarbe mal Ton, damit Wiese grün bleibt (QS-Freigabe Wiese) und Laub zum Referenzwald passt.
     /// Umgebungsvariable LS_SCANS=0 schaltet zurück auf den alten Rauschboden (Vergleich, Messung).
     /// </summary>
+    /// <summary>Spielnachweis: Waldstreu im Geländematerial aktiv (Logzeile, Test).</summary>
+    public static bool StreuAktiv;
+
     private static void GroundScans()
     {
         if (OS.GetEnvironment("LS_SCANS") == "0" || LordSurvival.Env.EnvController.Aus("scans")) return;
@@ -72,6 +75,10 @@ public static class Art
         Terrain.SetShaderParameter("boden_nrm", nrm);
         Terrain.SetShaderParameter("lage_ton", GroundTone);
         Terrain.SetShaderParameter("scans_aktiv", true);
+        // Waldstreu (Lord 18.12.): Megascans-Decals Nadeln/Zweige/Zapfen/Laub (Fab, nur privat) unter Bäumen, LS_AUS=waldstreu = ohne
+        var streu = LordSurvival.Env.EnvController.Aus("waldstreu") ? null : GD.Load<TextureLayered>("res://assets/materials/ground/streu_albedo.webp");
+        if (streu != null) { Terrain.SetShaderParameter("streu_alb", streu); Terrain.SetShaderParameter("streu_aktiv", true); }
+        StreuAktiv = streu != null;
     }
 
     /// <summary>Farbabgleich je Bodenlage (0 Wiese, 1 Buchenlaub, 2 Waldboden, 3 Schlamm/Laub, 4 Graspfad, 5 Kies, 6 Erde, 7 Erde/Steine).</summary>

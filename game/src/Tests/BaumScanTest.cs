@@ -35,6 +35,7 @@ public static class BaumScanTest
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
         Try("Stufe 5b R16: Waldabschnitt im Hauptfaden bauen (60 Bäume nah) unter 1,5 ms je Abschnitt, Fichte und Birke", HalterZeit);
+        Try("Waldboden R5: Streu-Teppich im Gelände (Nadeln/Zweige/Zapfen, 8 Lagen) aktiv, Gelände trägt Walddichte in UV.x", Waldstreu);
         Try("Waldboden R3: Scan-Totholz/Stümpfe/Moosfelsen (Fab) nah mit Schatten, Fichten- und Birkenauswahl; LS_AUS=bodenscans = ohne", BodenScans);
         Try("Stufe 5b R11: Strauchschicht Robinie + Weide (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
         Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
@@ -250,6 +251,19 @@ public static class BaumScanTest
         double b0 = Mess(() => TreeModels.BirkenHalter(l, 0, new Vector3(32, 0, 32), 140f)), b1 = Mess(() => TreeModels.BirkenHalter(l, 1, new Vector3(32, 0, 32), 140f));
         bool ok = n0 < 1.5 && b0 < 1.5 && n1 < 1.5 && b1 < 1.5;
         return (ok, $"Fichte nah {n0:0.00} / fern {n1:0.00} ms, Birke nah {b0:0.00} / fern {b1:0.00} ms (bestes von 5, Cloud-CPU, headless: nur CPU-Seite)");
+    }
+
+    private static (bool, string) Waldstreu()
+    {
+        if (Art.Terrain == null) Art.Init();
+        var tex = Art.Terrain.GetShaderParameter("streu_alb").As<TextureLayered>();
+        bool an = (bool)Art.Terrain.GetShaderParameter("streu_aktiv");
+        int lagen = tex?.GetLayers() ?? 0;
+        // Walddichte wie im Spiel: WorldGen.Forest an einem Waldort > 0,5 und auf freier Wiese kleiner
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" }); float wmax = 0, wmin = 1;
+        for (int i = 0; i < 400; i++) { float f = w.Forest(-1500 + i * 7.3f, 300 - i * 5.1f); wmax = MathF.Max(wmax, f); wmin = MathF.Min(wmin, f); }
+        bool ok = Art.StreuAktiv == an && an && lagen == 8 && wmax > 0.55f && wmin < 0.15f;
+        return (ok, $"aktiv {an}, Lagen {lagen}, Walddichte {wmin:0.00}–{wmax:0.00}");
     }
 
     private static (bool, string) BodenScans()

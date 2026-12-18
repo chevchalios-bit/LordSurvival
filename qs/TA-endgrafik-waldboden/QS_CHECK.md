@@ -44,3 +44,11 @@ Je Abschnitt nah ~80 Farne + ~14 Äste ≈ 0,2 Mio. Dreiecke ohne Schatten, Alph
 - Einbau: `TreeModels.BodenScanNadel`/`BodenScanLaub`, je Baum mit 16 % ein Stück 2–9 m vom Stamm, leicht gekippt, 4 cm eingesunken, mit Schatten bis 0,45 × nahM; Material `OrmMaterial3D` aus Code; Vorwärmen (Logzeile „WALD Boden-Scans n/12“) und PipelineProbe. `LS_AUS=bodenscans`. Vorschau `--baum <scan>,x,z` in echter Größe.
 - Test „Waldboden R3 …“: 12 Scans, je 60 Bäume Fichtenwald 7 / Birkenwald 7, fern 0, LS_AUS 0. BaumScanTest 49/49.
 - Optik: nur Cloud-Reihenbild vor dem Texturfix (zu dunkel, Ursache behoben); wegen Lords Sparmodus keine weitere Cloud-Bildrunde → Spielbild + Liste P im nächsten gebündelten PC-Lauf. Selbstnote offen.
+
+## Runde 4/5 (18.12., Lord: „aufgesetzt“, „wie aus einem Guss“)
+- R4 2505b37: Scan-Shader boden_scan (Fuß in Bodenlage, Streu oben, Farbangleich), Farne um Stücke.
+- R5: Gelände-Streuteppich (Megascans-Decals, 8 Lagen), Walddichte je Geländeecke (UV.x = WorldGen.Forest), LS_AUS=waldstreu. Test BaumScanTest 50/50, TerrainPool/Preload 31/31, Endgrafik 38/38.
+- Quellenprüfung: Lords Fab-Bibliothek (Asset-Suche lud Welle A/B Neu_18-12), Poly Haven (kein Nadelstreu-Decal), eigene Scans → Fab-Decals gewählt.
+- Liste P: offen. Zusatz je Waldpixel bis 60 m: 2 Abtastungen (Array 8×1024² BPTC ≈ 11 MB VRAM). LP-Messung 2505b37: +0,05 ms/+155 MB (ohne Streu). Neu messen.
+- Spielnachweis: offen (LP-Kamera mit Scan im Vordergrund nötig).
+- Selbstnote Cloud: 6,5 (Teppich durchgehend, Moos/Bodendecker fehlen noch).
