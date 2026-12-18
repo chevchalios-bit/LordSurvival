@@ -1454,7 +1454,7 @@ public static partial class TestRunner
     private static void OrtsbodenTest()
     {
         string[] seeds = { "LORD-16", "A1", "C3", "H8", "V18", "K9" };
-        long n = 0, steep = 0; float worst = 0; long inTown = 0, paths = 0, pathsFull = 0, yardN = 0, yardFull = 0;
+        long n = 0, steep = 0; float worst = 0; long inTown = 0, paths = 0, pathsFull = 0, yardN = 0, yardFull = 0; bool grassOk = false;
         foreach (var seed in seeds)
         {
             var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.3" });
@@ -1483,11 +1483,18 @@ public static partial class TestRunner
                     }
             }
         }
+        { // Gras im Ortsgebiet darf durch 3.3 nicht mehr werden als in 3.2 (Leistungsprüfer 18.12.: +268 Draw-Calls)
+            double g32 = 0, g33 = 0;
+            var wa = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" }); var wb = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.3" });
+            foreach (var st in wa.Settlements) for (float x = st.Pos.X - st.Radius; x <= st.Pos.X + st.Radius; x += 4f) for (float z = st.Pos.Y - st.Radius; z <= st.Pos.Y + st.Radius; z += 4f) if (new Vector2(x, z).DistanceTo(st.Pos) <= st.Radius) { g32 += GrassField.Density(wa, x, z); g33 += GrassField.Density(wb, x, z); }
+            GD.Print($"Ortsboden Gras im Ortsgebiet: 3.2 {g32:0} / 3.3 {g33:0} (Verhältnis {g33 / Math.Max(1, g32):0.00})");
+            grassOk = g33 <= g32 * 1.15;
+        }
         var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
         bool oldEmpty = true; for (int q = 0; q < old.N && oldEmpty; q += 7) for (int r = 0; r < old.N; r += 7) if (old.OrtsbodenAtIndex(r, q) != 0) { oldEmpty = false; break; }
         GD.Print($"Ortsboden: {n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; Ortsgebiet {inTown} Zellen; Zufahrten {paths}, davon voll {pathsFull}; Höfe/Lots im Ort {yardN}, davon voll {yardFull}");
         Check("ls-gen-3.3 Ortsboden: weicher Rand (Stufe ≤ 0,08/2 m), Ortsgebiet vorhanden, Zufahrten voll, 3.2 ohne Ortsboden",
-            n > 1000 && steep <= n / 1000 && inTown > 500 && (paths == 0 || pathsFull * 10 >= paths * 9) && yardFull * 10 >= yardN * 9 && oldEmpty,
+            n > 1000 && steep <= n / 1000 && inTown > 500 && (paths == 0 || pathsFull * 10 >= paths * 9) && yardFull * 10 >= yardN * 9 && oldEmpty && grassOk,
             $"{n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; {inTown} Ortszellen; Zufahrten voll {pathsFull}/{paths}; Höfe/Lots voll {yardFull}/{yardN}; 3.2 leer {oldEmpty}");
     }
 

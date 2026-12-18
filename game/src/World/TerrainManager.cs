@@ -385,7 +385,7 @@ public partial class TerrainManager : Node3D
         int maxN = perChunk, maxV = (maxN + 1) * (maxN + 1) + 4 * (maxN + 1), maxI = maxN * maxN * 6 + 4 * maxN * 6;
         if (j.Verts == null || j.Verts.Length < vcount + skirt)
         { j.Verts = new Vector3[maxV]; j.Normals = new Vector3[maxV]; j.Colors = new Color[maxV]; j.Uv2 = new Vector2[maxV]; j.Indices = new int[maxI]; }
-        var verts = j.Verts; var norms = j.Normals; var cols = j.Colors; var idx = j.Indices; var uv2 = j.Uv2; bool ort = _w.HasOrtsboden; j.HasUv2 = ort;
+        var verts = j.Verts; var norms = j.Normals; var cols = j.Colors; var idx = j.Indices; var uv2 = j.Uv2; bool ort = _w.HasOrtsboden && !WorldGen.MessAus.Contains("uv2"); j.HasUv2 = ort;
         if (ort && uv2 == null) j.Uv2 = uv2 = new Vector2[maxV];
         for (int b = 0; b <= n; b++)
             for (int a = 0; a <= n; a++)

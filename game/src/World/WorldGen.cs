@@ -564,7 +564,7 @@ public sealed partial class WorldGen
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
         if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
-        if (BlockHouses && Cfg.AtLeast("ls-gen-3.3")) HarmonizeSites();
+        if (BlockHouses && Cfg.AtLeast("ls-gen-3.3") && !MessAus.Contains("harmonize")) HarmonizeSites();
         foreach (var s in Settlements)
             for (int bi = 0; bi < s.Buildings.Count; bi++)
             {
@@ -764,6 +764,8 @@ public sealed partial class WorldGen
     public float OrtsbodenAtIndex(int i, int j) => _ort[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
     public float Ortsboden(float x, float z) => OrtsbodenAtIndex((int)MathF.Round((x + Half) / Cell), (int)MathF.Round((z + Half) / Cell));
     public bool HasOrtsboden => Cfg.AtLeast("ls-gen-3.3");
+    /// <summary>Nur für Messläufe (--ls-aus=uv2,harmonize,gras): schaltet Teile von 3.3 ab, um Leistungsbefunde zu zerlegen. Standard leer.</summary>
+    public static string MessAus = "";
     public float DirtMaskAtIndex(int i, int j) => _dirt[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
 
     public float RoadMask(float x, float z)

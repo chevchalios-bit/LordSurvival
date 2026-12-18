@@ -2013,6 +2013,7 @@ public partial class Main : Node3D
         ShowMenu(false); SetStatus(_hud.MenuInfo.Text);
         _quality = _hud.QualityOpt.Selected;
         var cfg = new WorldConfig { Seed = seed };
+        WorldGen.MessAus = OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--ls-aus="))?.Substring(9) ?? "";
         if (load?.Data == null) { var g = OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--generator="))?.Substring(12); if (g != null && WorldConfig.Supported.Contains(g)) cfg.Generator = g; }   // Mess-/Prüfschalter, z. B. --generator=ls-gen-3.3; Spielstände behalten ihre Version
         if (load?.Data != null)
         {

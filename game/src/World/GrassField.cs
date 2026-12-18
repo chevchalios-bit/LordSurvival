@@ -154,7 +154,7 @@ public partial class GrassField : Node3D
             float h = w.Height(x, z), t = Math.Clamp((bm.SnowLine + 10f - h) / 90f, 0f, 1f);
             f *= t * t * (3 - 2 * t);
         }
-        if (w.HasOrtsboden) f *= 1f - 0.7f * w.Ortsboden(x, z);   // ls-gen-3.3: Ortsboden dämpft das Gras (Wege/Höfe bis 70 %)
+        if (w.HasOrtsboden && !WorldGen.MessAus.Contains("gras")) { float ot = Math.Clamp(w.Ortsboden(x, z) / 0.35f, 0f, 1f); f *= 1f - 0.88f * ot * ot * (3 - 2 * ot); }   // ls-gen-3.3: Ortsgebiet wie vorher Erdweg-Gras (≈12 %), sonst wären die Orte voll bewachsen (Leistungsprüfer: +268 Draw-Calls)
         return Math.Clamp(f, 0, 1);
     }
 
