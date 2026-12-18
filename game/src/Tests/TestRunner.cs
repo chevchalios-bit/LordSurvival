@@ -189,7 +189,8 @@ public static partial class TestRunner
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
         foreach (var (n, ok, d) in AusruestungTest.Run()) Check(n, ok, d);   // Ausrüstungsfenster nach Lords Muster 17.12.
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
-        foreach (var (n, ok, d) in ZombieArtenTest.Run()) Check(n, ok, d);   // Zombie-Arten als Daten (R28 vorgezogen, Lord 17.12.)
+        foreach (var (n, ok, d) in ZombieArtenTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in LadeTest.Run()) Check(n, ok, d);   // Ladebildschirm-Daten (Lord 18.12.)   // Zombie-Arten als Daten (R28 vorgezogen, Lord 17.12.)
         foreach (var (n, ok, d) in VerwitterungTest.Run()) Check(n, ok, d);   // Stufe 6 Endgrafik: Außenflächen für Wetterspuren (TA)
         foreach (var (n, ok, d) in LordSurvival.Power.StromTest.Run()) Check(n, ok, d);   // Strom, Fallen, Geschütze (Game Designer, Kap. 11/10g, Lord 15.12.)
         foreach (var (n, ok, d) in BaumScanTest.Run()) Check(n, ok, d);   // Stufe 5 Endgrafik: Scan-Birken + Impostor (TA)
