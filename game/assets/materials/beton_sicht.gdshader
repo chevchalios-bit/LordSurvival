@@ -40,13 +40,16 @@ void fragment() {
 	float dist = distance(CAMERA_POSITION_WORLD, wpos);
 	vec2 t = vec2(wm.x, -wm.y) / mass;
 	vec2 tx = dFdx(t), ty = dFdy(t);
-	if (an.y < 0.5) t += vec2(h(id), h(id + 7.0));                  // Laibungsflaechen (Decke) ebenfalls weltfest
+	if (an.y >= 0.5) t += vec2(h(id), h(id + 7.0));                  // nur Deckflaechen je Tafel versetzt; Wandflaechen laufen ueber die Tafelgrenzen durch (sonst je Tafel ein anderer Scan-Ausschnitt = Plattenraster)
+	vec2 t2 = t * 0.41 + vec2(0.37, 0.19);                          // zweiter Scan-Massstab (4,9 m): bricht die 2-m-Wiederholung der Laeuferstreifen
 	float fern = smoothstep(4.0, 9.0, dist);      // aus der Ferne ruhig: Poren und Feinrelief aus
 	tx *= 1.0 + fern; ty *= 1.0 + fern;
 	vec3 c = textureGrad(alb, t, tx, ty).rgb;
+	c = mix(c, textureGrad(alb, t2, tx * 0.41, ty * 0.41).rgb, 0.42 * (an.y < 0.5 ? 1.0 : 0.0));
 	c = mix(c, max(c, textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb * 0.92), 0.6 + 0.25 * fern);      // dunkle Poren daempfen
 	c *= mix(1.0, dot(textureLod(alb, t, 20.0).rgb, vec3(0.333)) / max(dot(textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb, vec3(0.333)), 0.02), 0.75);      // Wolkenflecken des Scans begrenzen
 	vec3 bn = textureGrad(nrm, t, tx, ty).rgb;
+	if (an.y < 0.5) bn = mix(bn, textureGrad(nrm, t2, tx * 0.41, ty * 0.41).rgb, 0.42);
 	vec3 o = textureGrad(arm, t, tx, ty).rgb;
 	float px = max(pxm.x, pxm.y);
 	if (an.y < 0.5) {
