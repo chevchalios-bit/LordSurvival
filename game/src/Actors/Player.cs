@@ -483,7 +483,7 @@ public partial class Player : CharacterBody3D
         _ledgeShape.GlobalPosition = target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0);
         _ledgeShape.ForceShapecastUpdate();
         if (_ledgeShape.IsColliding()) { if (DebugStep) GD.Print("LEDGE Kopf blockiert"); return false; }
-        float cost = rel > 1.3f ? 10f : 4f;
+        float cost = LedgeCost(rel);
         if (Surv.Has(EffectType.Fracture) && rel > 1.0f) return false;
         if (!Surv.UseStamina(cost)) { Message?.Invoke("Zu erschöpft zum Hochziehen."); return false; }
         _climbing = true; _climbT = 0;
@@ -815,6 +815,8 @@ public partial class Player : CharacterBody3D
     private float _sprintT, _slidePause;
     /// <summary>Rutschen (LordParkour): 1,2 s Pause, 10 Ausdauer. Ohne den Schalter immer erlaubt und gratis.</summary>
     public static bool SlideAllowed(float pause) => !GameRules.SlideCosts || pause <= 0f;
+    /// <summary>Ausdauer fürs Überwinden/Hochziehen: Mod LordParkour 6 für Hindernisse bis 1,15 m (Schalter), sonst bisher 4 bis 1,3 m, darüber 10.</summary>
+    public static float LedgeCost(float rel) => GameRules.SlideCosts ? (rel <= 1.15f ? 6f : 10f) : (rel > 1.3f ? 10f : 4f);
     public const float SlidePauseSeconds = 1.2f, RollStamina = 5f;
     /// <summary>Landerolle (LordParkour): Restschaden ca. 30 % (mit Schalter), sonst bisher 35 %.</summary>
     public static float RollDamageFactor => GameRules.SlideCosts ? 0.30f : 0.35f;
