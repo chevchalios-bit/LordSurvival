@@ -14205,9 +14205,9 @@
   "ls_block_leitkegel_50_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_50_1x1_zerstoert.glb",
    "masse_m": [
-    0.542,
-    0.229,
-    0.335
+    0.785,
+    0.092,
+    0.844
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -14249,9 +14249,9 @@
   "ls_block_leitkegel_75_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_75_1x1_zerstoert.glb",
    "masse_m": [
-    0.721,
-    0.341,
-    0.4
+    0.881,
+    0.121,
+    0.945
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -14293,9 +14293,9 @@
   "ls_block_leitkegel_geflickt_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_geflickt_1x1_zerstoert.glb",
    "masse_m": [
-    0.707,
-    0.342,
-    0.38
+    0.855,
+    0.118,
+    0.923
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -14337,9 +14337,9 @@
   "ls_block_leitkegel_stapel_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitkegel_stapel_1x1_zerstoert.glb",
    "masse_m": [
-    0.709,
-    0.793,
-    0.616
+    0.684,
+    0.789,
+    0.859
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -14381,8 +14381,8 @@
   "ls_block_leitbake_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/strasse/ls_block_leitbake_1x2_zerstoert.glb",
    "masse_m": [
-    0.632,
-    0.912,
+    0.572,
+    0.94,
     0.4
    ],
    "zustand": "zerstoert",

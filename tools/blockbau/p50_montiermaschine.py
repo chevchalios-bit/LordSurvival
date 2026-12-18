@@ -189,38 +189,35 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         for i in range(1, n):
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0.02 + 0.24 * i / n, 0, 0), plane_no=(1, 0, 0))
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0.30 + 0.22 * i / n), plane_no=(0, 0, 1))
+        def tief(xx, zz):   # v6d: breite, schraege Delle (Aufprall Felgenrand) + scharfer Knick entlang der Schlaglinie
+            g = math.exp(-(((xx - 0.14) / 0.075) ** 2 + ((zz - 0.41) / 0.05) ** 2))
+            kn = max(0.0, 1.0 - abs((zz - 0.41) - 0.25 * (xx - 0.14)) / 0.012) * max(0.0, 1.0 - abs(xx - 0.14) / 0.08)
+            return 0.034 * max(0.0, g - 0.02) / 0.98 + 0.009 * kn
         for v in bm.verts:
             xx, zz = v.co.x, v.co.z
             if not (0.02 <= xx <= 0.26 and 0.30 <= zz <= 0.52): continue
             yf = y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40
             if abs(v.co.y - yf) > 0.002: continue          # nur Punkte auf der Frontflaeche
-            g = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2))
-            v.co.y += 0.048 * max(0.0, g - 0.02) / 0.98
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)   # v6b: ein Viereck unter der Delle zeigte nach innen (schwarzes Quadrat)
+            v.co.y += tief(xx, zz)
+        for f in bm.faces:   # v6d: Frontflaechen im Dellenbereich zeigen sicher nach vorn (-y); recalc allein liess ein Viereck verkehrt (schwarzes Quadrat)
+            c = f.calc_center_median()
+            if 0.0 <= c.x <= 0.28 and 0.28 <= c.z <= 0.54 and c.y < y0 + 0.07:
+                f.normal_update()
+                if f.normal.y > 0: f.normal_flip()
         for f in bm.faces: f.smooth = True
         bm.to_mesh(korpus.data); bm.free()
-        for pg in korpus.data.polygons: pg.use_smooth = abs(pg.normal.y) > 0.3 and pg.center.y < y0 + 0.03 and 0.29 < pg.center.z < 0.53
-        bm = bmesh.new(); pts = []
-        for k in range(14):   # Abplatzer: blankes Blech, unregelmaessig, in der Dellenmitte
-            a = k / 14 * 2 * math.pi; rr = 0.028 * (1 + r.uniform(-0.4, 0.4))
-            xx = 0.14 + rr * math.cos(a) * 1.3; zz = 0.41 + rr * math.sin(a)
-            dd = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2)) * 0.97
-            pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0014 + 0.048 * max(0.0, dd - 0.02) / 0.98, zz)))
-        bm.faces.new(pts); uvl = bm.loops.layers.uv.new("UVMap")
-        for f in bm.faces:
-            for l in f.loops: l[uvl].uv = (l.vert.co.x * 3, l.vert.co.z * 3)
-        me = bpy.data.meshes.new("abplatzer"); bm.to_mesh(me); bm.free(); me.materials.append(WB.mat_einfach("matte_grundierung_grau", (0.21, 0.21, 0.20), 0.6, 0.2))   # graue Grundierung statt dunklem Kern
-        o = bpy.data.objects.new("abplatzer", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
+        for pg in korpus.data.polygons: pg.use_smooth = abs(pg.normal.y) > 0.3 and pg.center.y < y0 + 0.07 and 0.29 < pg.center.z < 0.53
+        r.random()   # Saatfolge wie v6c (Abplatzer entfaellt: wirkte wie Einschussloch)
         riss = WB.mat_einfach("matte_lackriss", (0.10, 0.095, 0.09), 0.8, 0.0)
         bm = bmesh.new()
-        for k in range(7):   # sternfoermige Lackrisse vom Abplatzer weg, flach auf der Mulde
-            a_ = k / 7 * 2 * math.pi + r.uniform(-0.3, 0.3); l0, l1 = 0.03, 0.03 + r.uniform(0.02, 0.045)
+        for k in range(5):   # Lackrisse vom Knick weg, flach auf der Mulde
+            a_ = k / 7 * 2 * math.pi + r.uniform(-0.3, 0.3); l0, l1 = 0.012, 0.012 + r.uniform(0.015, 0.03)
             pts = []
             for (ll, wd) in ((l0, 0.0012), (l1, 0.0003)):
                 for sg in (-1, 1):
                     xx = 0.14 + ll * math.cos(a_) * 1.2 - sg * wd * math.sin(a_); zz = 0.41 + ll * math.sin(a_) + sg * wd * math.cos(a_)
                     g = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2))
-                    pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0009 + 0.048 * max(0.0, g - 0.02) / 0.98, zz)))
+                    pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0009 + tief(xx, zz), zz)))
             bm.faces.new((pts[0], pts[2], pts[3], pts[1]))
         uvl = bm.loops.layers.uv.new("UVMap")
         for f in bm.faces:
