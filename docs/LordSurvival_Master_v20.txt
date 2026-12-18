@@ -2340,3 +2340,121 @@ NACHTRAG S27 (Lord 16.12. 11:43–12:28, vorgemerkt, Umsetzung später): P24, Fa
 2. Fahrzeugphysik-Leitfaden (Lord 12:04): https://vehicle-fundamentals.prototypeeverything.com/ (auch llms-full.txt) als Grundlage der SnowRunner-artigen Fahrphysik: Raycast-Federung, Reifenschlupf, Ackermann, Antriebsstrang, Bremsen, ABS/Traktionskontrolle. Code-Snippets stehen unter MIT-0 und sind nutzbar (Lizenzzeile in docs/LIZENZEN.md), der Doku-Text wird nicht kopiert. Abgleich mit VierradPhysik.cs bei Wiederaufnahme der Fahrzeuge. Ergänzt Kap. 11 (Terrain-Verformung, Festfahren). Prüfung: Fahrversuch im Spiel, Liste P (0 B je Bild).
 3. Rock-Crawler (Lord 12:28): fahrbares Geländefahrzeug, gebaut im Blender-Skript-Thread (Quellen/Werkzeuge zuerst prüfen, Liste Quellenprüfung); BlenderMCP (Addon + MCP-Server) vorerst nicht, höchstens später ausprobieren. Muss wie die anderen Fahrzeuge Spielnachweis haben (Einsteigen, Fahren, Hände am Lenkrad, Speichern), Lizenz je Modell, Mindestqualität 9–10.
 
+
+==============================
+WIEDERHERGESTELLTE KAPITEL AUS v18 (17./18.12.2026)
+Die Kapitel 01e, 03a, 04e und 04f standen in v18, fehlen aber im Haupttext von v19 (Repo und PC), obwohl Nachträge und Prompts sie zitieren. Text unverändert aus `docs/LordSurvival_Master_v18.txt`; sie gelten in v20 wieder als Kapitel. Weitere v18-Passagen, die in v19 fehlen, stehen in `docs/qs/master_v20/V18_FEHLT_IN_V19.md` (noch nicht zurückgespielt, Lord entscheidet).
+==============================
+
+01e Landschaft, Biome und Stimmigkeit · neu in v18
+
+Grundsatz
+
+Die Welt setzt sich immer stimmig und realistisch zusammen. Flüsse fließen bergab, Orte liegen an sinnvollen Stellen, und Übergänge sind weich. Die Mechanik folgt dem Vorbild mit Biomen, deren Gefahr vom Start nach außen steigt. Inhalte und Namen sind eigen und passen zu einer mitteleuropäischen Welt. Grundlage ist der vom Auftraggeber am 06.12.2026 abgenommene Weltplan: https://claude.ai/artifact/8jz6ReahdYKxh2W7fWdpEi.
+
+Reihenfolge der Entstehung
+
+Erst die Großform mit ein bis zwei Gebirgszügen, Graten, Pässen, Mittelgebirge, Hochebenen, Becken und Ebenen. Dann Erosion, die Täler und Rinnen gräbt und Schwemmfächer ablegt. Dann das Wasser: Quellen im Gebirge, Bäche vereinigen sich zu Flüssen, die immer dem Gefälle folgen, in der Ebene mäandern und im Gebirge Schluchten schneiden. Seen liegen in echten Senken mit Abfluss, Moore in nassen Mulden, Stauseen hinter Dämmen in engen Tälern. Danach Biome und Wälder nach Höhe und Hangneigung, zuletzt Orte, Gebäude und Straßen.
+
+Sieben Biome
+
+Buchenwald als Start in der Kartenmitte, Gefahrenstufe 1. Flussaue und Moor, Stufe 2. Bergwald mit Fichte und Tanne, Stufe 2. Waldbrandgebiet, Stufe 3. Tagebau und Dünen als Wüste, Stufe 3. Hochgebirge mit Schnee, Stufe 4. Ödland und Sperrzone, Stufe 5. Die Gefahrenstufe steigt mit dem Abstand vom Start und mit der Höhe. Jedes Biom hat eigene Geländeform, Ressourcen, Beutetabellen mit Aufschlag je Stufe, Zombievarianten und Klänge.
+
+Biomgefahren
+
+Hitze im Tagebau, Kälte im Hochgebirge, Gift und Strahlung im Ödland, Rauch und Glut im Brandgebiet, Nässe und Unterkühlung im Moor. Sie wirken über die Zustände nach Kapitel 02 und lassen sich mit passender Kleidung und Ausrüstung abwehren. Biomgefahren und Stürme kommen mit der Umsetzungsstufe W5.
+
+Orte je Biom
+
+Die Stadt liegt an einem Fluss in einer Ebene, Kleinstädte an Brücken und Kreuzungen, Dörfer in Tälern und an Bächen, Höfe am Waldrand, Hütten im Wald und im Gebirge. Jedes Biom bringt eigene POI-Arten mit, etwa Mühle und Staudamm in der Aue, Sägewerk und Steinbruch im Bergwald, Berghotel und Wetterstation im Hochgebirge, Chemiewerk und Sperrgrenze im Ödland. Das Biom verschiebt die Anteile der Zustände nach 01d. Gebaut wird aus Blöcken nach 04d.
+
+Stimmigkeitsregeln
+
+Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln. Grundgestein und Baugrenze folgen dem Block-Limit nach Kapitel 04.
+
+Abnahme
+
+Eine automatische Prüfung läuft über mindestens 20 Seeds und schreibt jede Regel in einen Weltbericht. Je Umsetzungsstufe W1 bis W6 gibt es eine Übersichtskarte über sechs Seeds und Vorschaubilder aus dem Spiel. Danach prüft die QS, zuletzt nimmt der Auftraggeber ab. Eine neue Generatorversion lässt gespeicherte Welten unverändert.
+
+03a Großwetterlage je Biom und Stürme · neu in v18
+
+Großwetterlage
+
+Die Welt hat eine Großwetterlage aus der Weltuhr. Jedes Biom setzt sie eigen um: Regen wird im Hochgebirge zu Schnee, im Tagebau zu Staubwind, im Brandgebiet zu Ascheregen, im Ödland zu saurem Regen. Nebel liegt dicht in der Aue, in Tälern des Bergwalds und als Giftnebel im Ödland. Der Wetterzustand ist spielrelevant, wird gespeichert und im Koop vom Server bestimmt.
+
+Temperatur
+
+Die Temperatur ergibt sich aus Biom, Höhe mit rund 0,65 Grad weniger je 100 m, Tageszeit, Wetter und Innenraum. Kleidung, Feuer und Getränke gleichen aus.
+
+Stürme
+
+Unwetter im Buchenwald und in der Aue, Sturmwurf im Bergwald, Glutsturm im Brandgebiet, Sandsturm im Tagebau, Schneesturm im Hochgebirge und Giftwolke im Ödland. Ablauf nach Kapitel 03: Warnung etwa zehn Spielminuten vorher mit Symbol und Klang, Beginn, Belastung nur im Freien, Schutzsuche in Gebäuden oder Fahrzeugen, Entwarnung. Stürme nur in Biomen ab Gefahrenstufe 2, umgesetzt mit Stufe W5.
+
+Übergänge
+
+Beim Aufstieg geht Regen in Schneeregen und dann Schnee über. Am Rand des Tagebaus wird Regen zu Staubwind. Schnee bleibt in der Höhe liegen und taut tiefer unten. Nässe macht Erde zu Schlamm nach Kapitel 11b.
+
+04e Physik-Erweiterungen · neu in v18
+
+Freigabe
+
+Der Auftraggeber hat am 06.12.2026 die folgenden Erweiterungen für Godot freigegeben. Grundlage ist die Übersicht https://claude.ai/artifact/1sWbVckvfUkVB1rHD2jU4g.
+
+Figuren
+
+Active Ragdoll (MIT) dient als Vorlage für Ragdoll und Trefferreaktion nach 10f. SpringBoneSimulator3D und Bone Cloth (MIT) bewegen Stoff, Kleidung und Haare von Zombies und Spielfigur.
+
+Zerstörung
+
+VoronoiShatter (MIT) erzeugt vorberechnete Bruchstücke für Blöcke und Bauteile nach 04d. ShatterKit ist optional.
+
+Wasser
+
+Bounded Buoyancy (MIT) liefert Auftrieb für Körper, Trümmer, Boote und Fahrzeuge im Wasser. Swell wird für die Wasseroberfläche beobachtet und erst nach Prüfung übernommen.
+
+Fahrzeuge
+
+Shift Advanced Vehicle Physics (MIT) ist die Grundlage der Fahrzeugphysik nach 11a bis 11j und kommt mit dem Meilenstein M3.
+
+Wetter und Effekte
+
+Blut, Regen, Schnee und Rauch laufen über Shader, Decals und Partikel. Ein gemeinsamer Windwert aus dem Wetter nach 03 und 03a bewegt Regen, Schnee, Rauch, Vegetation, Stoff und Haare gleich.
+
+Herkunft und Lizenz
+
+Jede Erweiterung kommt mit Quelle, Version und Lizenz in LIZENZEN.md. Die QS prüft jeden Eintrag vor der Übernahme. Jede Erweiterung muss das Leistungsziel nach 10d einhalten und wird mit derselben Messstrecke belegt.
+
+04f Maßstab von Spieler und Welt · neu in v18
+
+Grundsatz
+
+Spieler und Zombies sind so groß wie im Vorbild 7 Days to Die. Alles andere skaliert stimmig zur Spielergröße: Welt, Gebäude, Türen, Fenster, Werkbänke und Stationen, Schränke, Kisten, Sitze, Fahrzeuge und Wracks, Lampen und Laternen, Möbel, Deko, Bäume, Ego-Waffen und Hände. Modelle sind 1 : 1 in Metern und werden nicht ungleichmäßig gestreckt.
+
+Raster
+
+Ein Block ist 1 m. Gebäude liegen im 1-m-Raster. Ein Wohngeschoss ist 3 Blöcke hoch, Gewerbe und Hallen 4 bis 6 Blöcke.
+
+Spieler und Zombies
+
+Die Spielfigur ist 1,80 m groß, die Augenhöhe liegt bei 1,66 m. Geduckt ist sie höchstens 0,95 m hoch und passt wie im Vorbild durch einen Spalt von einem Block. Zombies sind 0,9- bis 1,2-mal so groß wie der Spieler.
+
+Türen, Fenster und Möbel
+
+Eine Tür ist 1 × 2 Blöcke groß, mit mindestens 0,80 m lichter Breite und 1,875 m lichter Höhe. Doppeltüren sind 2 × 2, Garagentore 3 × 3 bis 5 × 3 Blöcke. Die Fensterbrüstung liegt bei 0,9 bis 1,0 m. Werkbank, Theke und Herd haben eine Arbeitshöhe von 0,85 bis 0,95 m, Sitze eine Sitzhöhe von 0,42 bis 0,48 m, Schränke sind 1,8 bis 2,0 m hoch. Die Grundflächen der Stationen folgen dem Vorbild: Werkbank und Schmiede zwei Felder breit, Kisten und Lagerfeuer ein Feld.
+
+Fahrzeuge, Licht und Natur
+
+Fahrzeuge haben echte Maße, ein Pkw etwa 4,5 × 1,8 m, ein Lkw höchstens 2,55 m Breite ohne Spiegel. Straßenlaternen sind 4 bis 10 m hoch, Bäume 8 bis 35 m.
+
+Waffen und Hände
+
+Waffen sind 1 : 1 zur echten Waffe. Die Ego-Arme haben die Länge des Spielermodells. Ein eigenes Waffen-Sichtfeld ist erlaubt, die Waffe wird dafür nicht verkleinert.
+
+Maßtabelle
+
+Alle Soll-Werte, die Vorbildwerte aus den Daten des Vorbilds, die gemessenen Ist-Werte und die Befunde stehen verbindlich in docs/MASSSTAB.md. Die Daten des Vorbilds werden nur gelesen, es werden keine Dateien übernommen.
+
+Abnahme
+
+Jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation nennt ihre Maße und zeigt im Vorschaubild eine Maßstabsfigur. Der Maßstab-Wächter misst nach und meldet an die Ober-QS. Probe: In einem POI aufrecht durch jede Tür gehen, geduckt durch einen Spalt von einem Block kriechen, an einer Werkbank arbeiten, sich auf ein Sofa setzen und neben einem Zombie, einem Auto und einer Laterne stehen. Nichts darf zu groß oder zu klein wirken.
+
