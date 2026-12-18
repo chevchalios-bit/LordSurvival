@@ -7,7 +7,7 @@
  {
   "name": "ls_block_schranke_schlagbaum_2x1_mitte_verwittert",
   "dreiecke": 320,
-  "bytes": 52016
+  "bytes": 52020
  },
  {
   "name": "ls_block_schranke_schlagbaum_2x1_mitte_beschaedigt",
@@ -32,7 +32,7 @@
  {
   "name": "ls_block_schranke_schlagbaum_2x1_vorn_beschaedigt",
   "dreiecke": 320,
-  "bytes": 52012
+  "bytes": 52016
  },
  {
   "name": "ls_block_schranke_schlagbaum_2x1_vorn_zerstoert",
@@ -47,12 +47,12 @@
  {
   "name": "ls_block_schranke_schlagbaum_2x1_hinten_verwittert",
   "dreiecke": 320,
-  "bytes": 52028
+  "bytes": 52032
  },
  {
   "name": "ls_block_schranke_schlagbaum_2x1_hinten_beschaedigt",
   "dreiecke": 320,
-  "bytes": 52032
+  "bytes": 52036
  },
  {
   "name": "ls_block_schranke_schlagbaum_2x1_hinten_zerstoert",
@@ -92,7 +92,7 @@
  {
   "name": "ls_block_schranke_schlagbaum_3x1_vorn_beschaedigt",
   "dreiecke": 320,
-  "bytes": 63288
+  "bytes": 63292
  },
  {
   "name": "ls_block_schranke_schlagbaum_3x1_vorn_zerstoert",
@@ -127,7 +127,7 @@
  {
   "name": "ls_block_schranke_schlagbaum_4x1_mitte_verwittert",
   "dreiecke": 320,
-  "bytes": 74572
+  "bytes": 74576
  },
  {
   "name": "ls_block_schranke_schlagbaum_4x1_mitte_beschaedigt",
@@ -167,7 +167,7 @@
  {
   "name": "ls_block_schranke_schlagbaum_4x1_hinten_verwittert",
   "dreiecke": 320,
-  "bytes": 74584
+  "bytes": 74588
  },
  {
   "name": "ls_block_schranke_schlagbaum_4x1_hinten_beschaedigt",
@@ -227,7 +227,7 @@
  {
   "name": "ls_block_schranke_parkhaus_2x1_hinten_verwittert",
   "dreiecke": 320,
-  "bytes": 49744
+  "bytes": 49748
  },
  {
   "name": "ls_block_schranke_parkhaus_2x1_hinten_beschaedigt",
@@ -287,12 +287,12 @@
  {
   "name": "ls_block_schranke_parkhaus_3x1_hinten_verwittert",
   "dreiecke": 320,
-  "bytes": 58768
+  "bytes": 58772
  },
  {
   "name": "ls_block_schranke_parkhaus_3x1_hinten_beschaedigt",
   "dreiecke": 320,
-  "bytes": 58772
+  "bytes": 58776
  },
  {
   "name": "ls_block_schranke_parkhaus_3x1_hinten_zerstoert",
@@ -332,7 +332,7 @@
  {
   "name": "ls_block_schranke_parkhaus_4x1_vorn_beschaedigt",
   "dreiecke": 320,
-  "bytes": 67776
+  "bytes": 67780
  },
  {
   "name": "ls_block_schranke_parkhaus_4x1_vorn_zerstoert",
@@ -347,12 +347,12 @@
  {
   "name": "ls_block_schranke_parkhaus_4x1_hinten_verwittert",
   "dreiecke": 320,
-  "bytes": 67792
+  "bytes": 67796
  },
  {
   "name": "ls_block_schranke_parkhaus_4x1_hinten_beschaedigt",
   "dreiecke": 320,
-  "bytes": 67796
+  "bytes": 67800
  },
  {
   "name": "ls_block_schranke_parkhaus_4x1_hinten_zerstoert",

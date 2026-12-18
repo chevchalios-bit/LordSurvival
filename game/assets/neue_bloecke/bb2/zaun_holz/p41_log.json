@@ -57,7 +57,7 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_zerstoert",
   "dreiecke": 378,
-  "bytes": 31840
+  "bytes": 31844
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x1_mitte",
@@ -97,7 +97,7 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_zerstoert",
   "dreiecke": 386,
-  "bytes": 32628
+  "bytes": 32624
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x1_hinten",
@@ -122,12 +122,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte",
   "dreiecke": 358,
-  "bytes": 31132
+  "bytes": 31148
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_verwittert",
   "dreiecke": 358,
-  "bytes": 31200
+  "bytes": 31216
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_beschaedigt",
@@ -142,12 +142,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn",
   "dreiecke": 502,
-  "bytes": 41712
+  "bytes": 41728
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_verwittert",
   "dreiecke": 502,
-  "bytes": 41784
+  "bytes": 41800
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_beschaedigt",
@@ -162,12 +162,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten",
   "dreiecke": 98,
-  "bytes": 11520
+  "bytes": 11552
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_verwittert",
   "dreiecke": 98,
-  "bytes": 11588
+  "bytes": 11620
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_beschaedigt",
@@ -182,12 +182,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte",
   "dreiecke": 332,
-  "bytes": 28888
+  "bytes": 28904
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_verwittert",
   "dreiecke": 332,
-  "bytes": 28956
+  "bytes": 28972
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_beschaedigt",
@@ -202,12 +202,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn",
   "dreiecke": 332,
-  "bytes": 28876
+  "bytes": 28892
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_verwittert",
   "dreiecke": 332,
-  "bytes": 28944
+  "bytes": 28960
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_beschaedigt",
@@ -222,12 +222,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten",
   "dreiecke": 332,
-  "bytes": 28896
+  "bytes": 28908
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_verwittert",
   "dreiecke": 332,
-  "bytes": 28964
+  "bytes": 28980
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_beschaedigt",
@@ -237,17 +237,17 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_zerstoert",
   "dreiecke": 512,
-  "bytes": 41292
+  "bytes": 41288
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte",
   "dreiecke": 370,
-  "bytes": 31728
+  "bytes": 31744
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_verwittert",
   "dreiecke": 370,
-  "bytes": 31796
+  "bytes": 31812
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_beschaedigt",
@@ -262,12 +262,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn",
   "dreiecke": 370,
-  "bytes": 31716
+  "bytes": 31732
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_verwittert",
   "dreiecke": 370,
-  "bytes": 31784
+  "bytes": 31800
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_beschaedigt",
@@ -282,12 +282,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten",
   "dreiecke": 370,
-  "bytes": 31736
+  "bytes": 31748
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_verwittert",
   "dreiecke": 370,
-  "bytes": 31804
+  "bytes": 31820
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_beschaedigt",
@@ -302,12 +302,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte",
   "dreiecke": 446,
-  "bytes": 37804
+  "bytes": 37836
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_verwittert",
   "dreiecke": 446,
-  "bytes": 37876
+  "bytes": 37904
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_beschaedigt",
@@ -322,12 +322,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn",
   "dreiecke": 590,
-  "bytes": 48388
+  "bytes": 48420
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_verwittert",
   "dreiecke": 590,
-  "bytes": 48456
+  "bytes": 48488
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_beschaedigt",
@@ -342,12 +342,12 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten",
   "dreiecke": 110,
-  "bytes": 12364
+  "bytes": 12408
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_verwittert",
   "dreiecke": 110,
-  "bytes": 12432
+  "bytes": 12480
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_beschaedigt",
@@ -357,7 +357,7 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_zerstoert",
   "dreiecke": 110,
-  "bytes": 12552
+  "bytes": 12568
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x1_mitte",
@@ -397,7 +397,7 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_zerstoert",
   "dreiecke": 614,
-  "bytes": 44844
+  "bytes": 44840
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x1_hinten",
@@ -422,17 +422,17 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte",
   "dreiecke": 112,
-  "bytes": 46424
+  "bytes": 46436
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_verwittert",
   "dreiecke": 112,
-  "bytes": 46496
+  "bytes": 46512
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46500
+  "bytes": 46516
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_zerstoert",
@@ -442,17 +442,17 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn",
   "dreiecke": 112,
-  "bytes": 46416
+  "bytes": 46432
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_verwittert",
   "dreiecke": 112,
-  "bytes": 46488
+  "bytes": 46504
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46496
+  "bytes": 46508
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_zerstoert",
@@ -462,17 +462,17 @@
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten",
   "dreiecke": 112,
-  "bytes": 46432
+  "bytes": 46448
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_verwittert",
   "dreiecke": 112,
-  "bytes": 46508
+  "bytes": 46520
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46512
+  "bytes": 46528
  },
  {
   "name": "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_zerstoert",
@@ -537,7 +537,7 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_zerstoert",
   "dreiecke": 342,
-  "bytes": 27948
+  "bytes": 27944
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte",
@@ -577,7 +577,7 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_zerstoert",
   "dreiecke": 368,
-  "bytes": 30064
+  "bytes": 30060
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten",
@@ -602,12 +602,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte",
   "dreiecke": 358,
-  "bytes": 29888
+  "bytes": 29904
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_verwittert",
   "dreiecke": 358,
-  "bytes": 29952
+  "bytes": 29968
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_beschaedigt",
@@ -622,12 +622,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn",
   "dreiecke": 502,
-  "bytes": 40480
+  "bytes": 40496
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_verwittert",
   "dreiecke": 502,
-  "bytes": 40544
+  "bytes": 40560
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_beschaedigt",
@@ -642,12 +642,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten",
   "dreiecke": 98,
-  "bytes": 10280
+  "bytes": 10312
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_verwittert",
   "dreiecke": 98,
-  "bytes": 10344
+  "bytes": 10376
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_beschaedigt",
@@ -662,12 +662,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte",
   "dreiecke": 332,
-  "bytes": 27640
+  "bytes": 27656
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_verwittert",
   "dreiecke": 332,
-  "bytes": 27708
+  "bytes": 27720
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_beschaedigt",
@@ -682,12 +682,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn",
   "dreiecke": 332,
-  "bytes": 27632
+  "bytes": 27648
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_verwittert",
   "dreiecke": 332,
-  "bytes": 27696
+  "bytes": 27712
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_beschaedigt",
@@ -697,17 +697,17 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_zerstoert",
   "dreiecke": 326,
-  "bytes": 27196
+  "bytes": 27192
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten",
   "dreiecke": 332,
-  "bytes": 27648
+  "bytes": 27664
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_verwittert",
   "dreiecke": 332,
-  "bytes": 27712
+  "bytes": 27728
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_beschaedigt",
@@ -722,12 +722,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte",
   "dreiecke": 370,
-  "bytes": 30484
+  "bytes": 30496
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_verwittert",
   "dreiecke": 370,
-  "bytes": 30548
+  "bytes": 30564
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_beschaedigt",
@@ -742,12 +742,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn",
   "dreiecke": 370,
-  "bytes": 30472
+  "bytes": 30488
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_verwittert",
   "dreiecke": 370,
-  "bytes": 30540
+  "bytes": 30552
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_beschaedigt",
@@ -762,12 +762,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten",
   "dreiecke": 370,
-  "bytes": 30488
+  "bytes": 30504
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_verwittert",
   "dreiecke": 370,
-  "bytes": 30556
+  "bytes": 30568
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_beschaedigt",
@@ -782,12 +782,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte",
   "dreiecke": 446,
-  "bytes": 36560
+  "bytes": 36592
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_verwittert",
   "dreiecke": 446,
-  "bytes": 36624
+  "bytes": 36656
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_beschaedigt",
@@ -802,12 +802,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn",
   "dreiecke": 590,
-  "bytes": 47152
+  "bytes": 47180
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_verwittert",
   "dreiecke": 590,
-  "bytes": 47216
+  "bytes": 47248
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_beschaedigt",
@@ -822,12 +822,12 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten",
   "dreiecke": 110,
-  "bytes": 11120
+  "bytes": 11168
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_verwittert",
   "dreiecke": 110,
-  "bytes": 11184
+  "bytes": 11232
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_beschaedigt",
@@ -837,7 +837,7 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_zerstoert",
   "dreiecke": 110,
-  "bytes": 11288
+  "bytes": 11304
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte",
@@ -902,17 +902,17 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte",
   "dreiecke": 112,
-  "bytes": 45920
+  "bytes": 45932
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_verwittert",
   "dreiecke": 112,
-  "bytes": 45988
+  "bytes": 46004
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_beschaedigt",
   "dreiecke": 112,
-  "bytes": 45992
+  "bytes": 46008
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_zerstoert",
@@ -922,17 +922,17 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn",
   "dreiecke": 112,
-  "bytes": 45912
+  "bytes": 45928
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_verwittert",
   "dreiecke": 112,
-  "bytes": 45980
+  "bytes": 45996
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_beschaedigt",
   "dreiecke": 112,
-  "bytes": 45988
+  "bytes": 46000
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_zerstoert",
@@ -942,17 +942,17 @@
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten",
   "dreiecke": 112,
-  "bytes": 45928
+  "bytes": 45944
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_verwittert",
   "dreiecke": 112,
-  "bytes": 46000
+  "bytes": 46012
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46004
+  "bytes": 46020
  },
  {
   "name": "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_zerstoert",
@@ -1057,7 +1057,7 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_zerstoert",
   "dreiecke": 308,
-  "bytes": 26852
+  "bytes": 26848
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten",
@@ -1082,12 +1082,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte",
   "dreiecke": 496,
-  "bytes": 40344
+  "bytes": 40360
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_verwittert",
   "dreiecke": 496,
-  "bytes": 40416
+  "bytes": 40428
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_beschaedigt",
@@ -1102,12 +1102,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn",
   "dreiecke": 592,
-  "bytes": 47056
+  "bytes": 47072
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_verwittert",
   "dreiecke": 592,
-  "bytes": 47124
+  "bytes": 47140
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_beschaedigt",
@@ -1122,12 +1122,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten",
   "dreiecke": 176,
-  "bytes": 16924
+  "bytes": 16956
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_verwittert",
   "dreiecke": 176,
-  "bytes": 16992
+  "bytes": 17024
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_beschaedigt",
@@ -1142,12 +1142,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte",
   "dreiecke": 476,
-  "bytes": 38456
+  "bytes": 38472
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_verwittert",
   "dreiecke": 476,
-  "bytes": 38528
+  "bytes": 38540
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_beschaedigt",
@@ -1162,12 +1162,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn",
   "dreiecke": 476,
-  "bytes": 38448
+  "bytes": 38460
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_verwittert",
   "dreiecke": 476,
-  "bytes": 38516
+  "bytes": 38532
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_beschaedigt",
@@ -1182,12 +1182,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten",
   "dreiecke": 476,
-  "bytes": 38464
+  "bytes": 38480
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_verwittert",
   "dreiecke": 476,
-  "bytes": 38532
+  "bytes": 38548
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_beschaedigt",
@@ -1202,12 +1202,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte",
   "dreiecke": 508,
-  "bytes": 40940
+  "bytes": 40952
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_verwittert",
   "dreiecke": 508,
-  "bytes": 41008
+  "bytes": 41024
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_beschaedigt",
@@ -1222,12 +1222,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn",
   "dreiecke": 508,
-  "bytes": 40928
+  "bytes": 40944
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_verwittert",
   "dreiecke": 508,
-  "bytes": 40996
+  "bytes": 41012
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_beschaedigt",
@@ -1237,17 +1237,17 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_zerstoert",
   "dreiecke": 412,
-  "bytes": 34384
+  "bytes": 34388
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten",
   "dreiecke": 508,
-  "bytes": 40944
+  "bytes": 40960
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_verwittert",
   "dreiecke": 508,
-  "bytes": 41016
+  "bytes": 41028
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_beschaedigt",
@@ -1257,17 +1257,17 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_zerstoert",
   "dreiecke": 448,
-  "bytes": 36920
+  "bytes": 36924
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte",
   "dreiecke": 776,
-  "bytes": 60460
+  "bytes": 60492
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_verwittert",
   "dreiecke": 776,
-  "bytes": 60528
+  "bytes": 60560
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_beschaedigt",
@@ -1282,12 +1282,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn",
   "dreiecke": 872,
-  "bytes": 67168
+  "bytes": 67200
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_verwittert",
   "dreiecke": 872,
-  "bytes": 67236
+  "bytes": 67268
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_beschaedigt",
@@ -1302,12 +1302,12 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten",
   "dreiecke": 92,
-  "bytes": 11032
+  "bytes": 11080
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_verwittert",
   "dreiecke": 92,
-  "bytes": 11104
+  "bytes": 11148
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_beschaedigt",
@@ -1317,7 +1317,7 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_zerstoert",
   "dreiecke": 92,
-  "bytes": 11224
+  "bytes": 11240
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte",
@@ -1382,37 +1382,37 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte",
   "dreiecke": 112,
-  "bytes": 46424
+  "bytes": 46436
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_verwittert",
   "dreiecke": 112,
-  "bytes": 46496
+  "bytes": 46512
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46500
+  "bytes": 46516
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_zerstoert",
   "dreiecke": 614,
-  "bytes": 44856
+  "bytes": 44852
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn",
   "dreiecke": 112,
-  "bytes": 46416
+  "bytes": 46432
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_verwittert",
   "dreiecke": 112,
-  "bytes": 46488
+  "bytes": 46504
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46496
+  "bytes": 46508
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_zerstoert",
@@ -1422,17 +1422,17 @@
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten",
   "dreiecke": 112,
-  "bytes": 46432
+  "bytes": 46448
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_verwittert",
   "dreiecke": 112,
-  "bytes": 46508
+  "bytes": 46520
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_beschaedigt",
   "dreiecke": 112,
-  "bytes": 46512
+  "bytes": 46528
  },
  {
   "name": "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_zerstoert",
@@ -1497,7 +1497,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_zerstoert",
   "dreiecke": 320,
-  "bytes": 27724
+  "bytes": 27728
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte",
@@ -1517,7 +1517,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_zerstoert",
   "dreiecke": 388,
-  "bytes": 32720
+  "bytes": 32724
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn",
@@ -1557,17 +1557,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_zerstoert",
   "dreiecke": 404,
-  "bytes": 33592
+  "bytes": 33596
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte",
   "dreiecke": 392,
-  "bytes": 33580
+  "bytes": 33596
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_verwittert",
   "dreiecke": 392,
-  "bytes": 33648
+  "bytes": 33664
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_beschaedigt",
@@ -1582,12 +1582,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn",
   "dreiecke": 452,
-  "bytes": 37772
+  "bytes": 37788
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_verwittert",
   "dreiecke": 452,
-  "bytes": 37840
+  "bytes": 37856
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_beschaedigt",
@@ -1597,17 +1597,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_zerstoert",
   "dreiecke": 480,
-  "bytes": 39668
+  "bytes": 39664
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten",
   "dreiecke": 104,
-  "bytes": 11880
+  "bytes": 11912
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_verwittert",
   "dreiecke": 104,
-  "bytes": 11952
+  "bytes": 11984
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_beschaedigt",
@@ -1622,12 +1622,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte",
   "dreiecke": 304,
-  "bytes": 26676
+  "bytes": 26692
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_verwittert",
   "dreiecke": 304,
-  "bytes": 26744
+  "bytes": 26760
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_beschaedigt",
@@ -1637,17 +1637,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_zerstoert",
   "dreiecke": 364,
-  "bytes": 31056
+  "bytes": 31052
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn",
   "dreiecke": 304,
-  "bytes": 26668
+  "bytes": 26680
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_verwittert",
   "dreiecke": 304,
-  "bytes": 26736
+  "bytes": 26752
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_beschaedigt",
@@ -1662,12 +1662,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten",
   "dreiecke": 304,
-  "bytes": 26684
+  "bytes": 26700
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_verwittert",
   "dreiecke": 304,
-  "bytes": 26752
+  "bytes": 26768
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_beschaedigt",
@@ -1682,12 +1682,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte",
   "dreiecke": 360,
-  "bytes": 30840
+  "bytes": 30856
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_verwittert",
   "dreiecke": 360,
-  "bytes": 30908
+  "bytes": 30924
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_beschaedigt",
@@ -1702,12 +1702,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn",
   "dreiecke": 360,
-  "bytes": 30832
+  "bytes": 30844
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_verwittert",
   "dreiecke": 360,
-  "bytes": 30900
+  "bytes": 30916
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_beschaedigt",
@@ -1722,12 +1722,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten",
   "dreiecke": 360,
-  "bytes": 30848
+  "bytes": 30864
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_verwittert",
   "dreiecke": 360,
-  "bytes": 30916
+  "bytes": 30932
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_beschaedigt",
@@ -1742,12 +1742,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte",
   "dreiecke": 480,
-  "bytes": 40252
+  "bytes": 40284
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_verwittert",
   "dreiecke": 480,
-  "bytes": 40324
+  "bytes": 40352
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_beschaedigt",
@@ -1757,22 +1757,22 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_zerstoert",
   "dreiecke": 400,
-  "bytes": 34588
+  "bytes": 34584
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn",
   "dreiecke": 540,
-  "bytes": 44448
+  "bytes": 44476
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_verwittert",
   "dreiecke": 540,
-  "bytes": 44516
+  "bytes": 44544
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_beschaedigt",
   "dreiecke": 576,
-  "bytes": 47092
+  "bytes": 47088
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_zerstoert",
@@ -1782,12 +1782,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten",
   "dreiecke": 116,
-  "bytes": 12724
+  "bytes": 12772
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_verwittert",
   "dreiecke": 116,
-  "bytes": 12792
+  "bytes": 12840
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_beschaedigt",
@@ -1797,7 +1797,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_zerstoert",
   "dreiecke": 152,
-  "bytes": 15440
+  "bytes": 15456
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte",
@@ -1862,17 +1862,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte",
   "dreiecke": 112,
-  "bytes": 42200
+  "bytes": 42216
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_verwittert",
   "dreiecke": 112,
-  "bytes": 42272
+  "bytes": 42288
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_beschaedigt",
   "dreiecke": 112,
-  "bytes": 42280
+  "bytes": 42292
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_zerstoert",
@@ -1882,17 +1882,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn",
   "dreiecke": 112,
-  "bytes": 42192
+  "bytes": 42208
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_verwittert",
   "dreiecke": 112,
-  "bytes": 42264
+  "bytes": 42280
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_beschaedigt",
   "dreiecke": 112,
-  "bytes": 42272
+  "bytes": 42288
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_zerstoert",
@@ -1902,17 +1902,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten",
   "dreiecke": 112,
-  "bytes": 42212
+  "bytes": 42224
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_verwittert",
   "dreiecke": 112,
-  "bytes": 42284
+  "bytes": 42300
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_beschaedigt",
   "dreiecke": 112,
-  "bytes": 42288
+  "bytes": 42304
  },
  {
   "name": "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_zerstoert",
@@ -1957,7 +1957,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_zerstoert",
   "dreiecke": 240,
-  "bytes": 21864
+  "bytes": 21860
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten",
@@ -1977,7 +1977,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_zerstoert",
   "dreiecke": 276,
-  "bytes": 24400
+  "bytes": 24404
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte",
@@ -2017,7 +2017,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_zerstoert",
   "dreiecke": 284,
-  "bytes": 25192
+  "bytes": 25188
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten",
@@ -2042,12 +2042,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte",
   "dreiecke": 392,
-  "bytes": 33596
+  "bytes": 33612
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_verwittert",
   "dreiecke": 392,
-  "bytes": 33664
+  "bytes": 33680
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_beschaedigt",
@@ -2062,32 +2062,32 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn",
   "dreiecke": 452,
-  "bytes": 37788
+  "bytes": 37804
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_verwittert",
   "dreiecke": 452,
-  "bytes": 37856
+  "bytes": 37872
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 432,
-  "bytes": 36252
+  "bytes": 36248
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_zerstoert",
   "dreiecke": 412,
-  "bytes": 34664
+  "bytes": 34660
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten",
   "dreiecke": 104,
-  "bytes": 11896
+  "bytes": 11928
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_verwittert",
   "dreiecke": 104,
-  "bytes": 11964
+  "bytes": 11996
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_beschaedigt",
@@ -2102,12 +2102,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte",
   "dreiecke": 304,
-  "bytes": 26692
+  "bytes": 26708
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_verwittert",
   "dreiecke": 304,
-  "bytes": 26760
+  "bytes": 26776
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_beschaedigt",
@@ -2122,12 +2122,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn",
   "dreiecke": 304,
-  "bytes": 26680
+  "bytes": 26696
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_verwittert",
   "dreiecke": 304,
-  "bytes": 26752
+  "bytes": 26764
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_beschaedigt",
@@ -2142,12 +2142,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten",
   "dreiecke": 304,
-  "bytes": 26700
+  "bytes": 26712
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_verwittert",
   "dreiecke": 304,
-  "bytes": 26768
+  "bytes": 26784
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_beschaedigt",
@@ -2162,12 +2162,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte",
   "dreiecke": 360,
-  "bytes": 30856
+  "bytes": 30872
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_verwittert",
   "dreiecke": 360,
-  "bytes": 30924
+  "bytes": 30940
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_beschaedigt",
@@ -2182,12 +2182,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn",
   "dreiecke": 360,
-  "bytes": 30844
+  "bytes": 30860
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_verwittert",
   "dreiecke": 360,
-  "bytes": 30916
+  "bytes": 30928
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_beschaedigt",
@@ -2202,12 +2202,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten",
   "dreiecke": 360,
-  "bytes": 30864
+  "bytes": 30876
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_verwittert",
   "dreiecke": 360,
-  "bytes": 30932
+  "bytes": 30948
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_beschaedigt",
@@ -2222,12 +2222,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte",
   "dreiecke": 480,
-  "bytes": 40268
+  "bytes": 40300
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_verwittert",
   "dreiecke": 480,
-  "bytes": 40336
+  "bytes": 40368
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_beschaedigt",
@@ -2242,12 +2242,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn",
   "dreiecke": 540,
-  "bytes": 44460
+  "bytes": 44492
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_verwittert",
   "dreiecke": 540,
-  "bytes": 44532
+  "bytes": 44560
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_beschaedigt",
@@ -2262,12 +2262,12 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten",
   "dreiecke": 116,
-  "bytes": 12740
+  "bytes": 12784
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_verwittert",
   "dreiecke": 116,
-  "bytes": 12808
+  "bytes": 12856
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_beschaedigt",
@@ -2277,7 +2277,7 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_zerstoert",
   "dreiecke": 92,
-  "bytes": 11232
+  "bytes": 11244
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte",
@@ -2342,17 +2342,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte",
   "dreiecke": 112,
-  "bytes": 42216
+  "bytes": 42228
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_verwittert",
   "dreiecke": 112,
-  "bytes": 42288
+  "bytes": 42304
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_beschaedigt",
   "dreiecke": 112,
-  "bytes": 42292
+  "bytes": 42308
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_zerstoert",
@@ -2362,17 +2362,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn",
   "dreiecke": 112,
-  "bytes": 42208
+  "bytes": 42224
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_verwittert",
   "dreiecke": 112,
-  "bytes": 42280
+  "bytes": 42296
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_beschaedigt",
   "dreiecke": 112,
-  "bytes": 42288
+  "bytes": 42300
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_zerstoert",
@@ -2382,17 +2382,17 @@
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten",
   "dreiecke": 112,
-  "bytes": 42224
+  "bytes": 42240
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_verwittert",
   "dreiecke": 112,
-  "bytes": 42300
+  "bytes": 42312
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_beschaedigt",
   "dreiecke": 112,
-  "bytes": 42304
+  "bytes": 42320
  },
  {
   "name": "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_zerstoert",

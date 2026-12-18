@@ -2,12 +2,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_mitte",
   "dreiecke": 410,
-  "bytes": 23920
+  "bytes": 23936
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_mitte_verwittert",
   "dreiecke": 410,
-  "bytes": 23988
+  "bytes": 24004
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_mitte_beschaedigt",
@@ -22,12 +22,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_vorn",
   "dreiecke": 410,
-  "bytes": 23936
+  "bytes": 23952
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_vorn_verwittert",
   "dreiecke": 410,
-  "bytes": 24004
+  "bytes": 24020
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_vorn_beschaedigt",
@@ -37,22 +37,22 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_vorn_zerstoert",
   "dreiecke": 940,
-  "bytes": 61232
+  "bytes": 61228
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_hinten",
   "dreiecke": 410,
-  "bytes": 23956
+  "bytes": 23972
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_hinten_verwittert",
   "dreiecke": 410,
-  "bytes": 24024
+  "bytes": 24040
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 588,
-  "bytes": 28556
+  "bytes": 28552
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x1_hinten_zerstoert",
@@ -62,12 +62,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_mitte",
   "dreiecke": 688,
-  "bytes": 36268
+  "bytes": 36300
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_mitte_verwittert",
   "dreiecke": 688,
-  "bytes": 36340
+  "bytes": 36372
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_mitte_beschaedigt",
@@ -82,17 +82,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_vorn",
   "dreiecke": 688,
-  "bytes": 36288
+  "bytes": 36320
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_vorn_verwittert",
   "dreiecke": 688,
-  "bytes": 36356
+  "bytes": 36388
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_vorn_beschaedigt",
   "dreiecke": 848,
-  "bytes": 40456
+  "bytes": 40452
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_vorn_zerstoert",
@@ -102,12 +102,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_hinten",
   "dreiecke": 688,
-  "bytes": 36308
+  "bytes": 36340
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_hinten_verwittert",
   "dreiecke": 688,
-  "bytes": 36376
+  "bytes": 36408
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x1_hinten_beschaedigt",
@@ -122,12 +122,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_mitte",
   "dreiecke": 492,
-  "bytes": 27656
+  "bytes": 27672
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_mitte_verwittert",
   "dreiecke": 492,
-  "bytes": 27724
+  "bytes": 27740
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_mitte_beschaedigt",
@@ -142,12 +142,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_vorn",
   "dreiecke": 612,
-  "bytes": 33000
+  "bytes": 33016
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_vorn_verwittert",
   "dreiecke": 612,
-  "bytes": 33068
+  "bytes": 33084
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_vorn_beschaedigt",
@@ -162,12 +162,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_hinten",
   "dreiecke": 370,
-  "bytes": 22220
+  "bytes": 22240
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_hinten_verwittert",
   "dreiecke": 370,
-  "bytes": 22288
+  "bytes": 22308
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x1_hinten_beschaedigt",
@@ -182,12 +182,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_mitte",
   "dreiecke": 506,
-  "bytes": 27808
+  "bytes": 27824
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_mitte_verwittert",
   "dreiecke": 506,
-  "bytes": 27876
+  "bytes": 27892
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_mitte_beschaedigt",
@@ -202,32 +202,32 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_vorn",
   "dreiecke": 506,
-  "bytes": 27824
+  "bytes": 27840
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_vorn_verwittert",
   "dreiecke": 506,
-  "bytes": 27892
+  "bytes": 27908
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_vorn_beschaedigt",
   "dreiecke": 884,
-  "bytes": 37164
+  "bytes": 37160
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_vorn_zerstoert",
   "dreiecke": 1542,
-  "bytes": 100564
+  "bytes": 100560
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_hinten",
   "dreiecke": 506,
-  "bytes": 27844
+  "bytes": 27860
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_hinten_verwittert",
   "dreiecke": 506,
-  "bytes": 27912
+  "bytes": 27928
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_gerade_1x2_hinten_beschaedigt",
@@ -242,12 +242,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_mitte",
   "dreiecke": 928,
-  "bytes": 46080
+  "bytes": 46112
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_mitte_verwittert",
   "dreiecke": 928,
-  "bytes": 46148
+  "bytes": 46180
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_mitte_beschaedigt",
@@ -262,12 +262,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_vorn",
   "dreiecke": 928,
-  "bytes": 46100
+  "bytes": 46128
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_vorn_verwittert",
   "dreiecke": 928,
-  "bytes": 46168
+  "bytes": 46200
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_vorn_beschaedigt",
@@ -282,17 +282,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_hinten",
   "dreiecke": 928,
-  "bytes": 46120
+  "bytes": 46148
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_hinten_verwittert",
   "dreiecke": 928,
-  "bytes": 46188
+  "bytes": 46220
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_hinten_beschaedigt",
   "dreiecke": 1268,
-  "bytes": 54584
+  "bytes": 54580
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ende_1x2_hinten_zerstoert",
@@ -302,12 +302,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_mitte",
   "dreiecke": 636,
-  "bytes": 33560
+  "bytes": 33576
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_mitte_verwittert",
   "dreiecke": 636,
-  "bytes": 33628
+  "bytes": 33644
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_mitte_beschaedigt",
@@ -322,12 +322,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_vorn",
   "dreiecke": 756,
-  "bytes": 38904
+  "bytes": 38920
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_vorn_verwittert",
   "dreiecke": 756,
-  "bytes": 38976
+  "bytes": 38992
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_vorn_beschaedigt",
@@ -342,12 +342,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_hinten",
   "dreiecke": 514,
-  "bytes": 28128
+  "bytes": 28144
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_hinten_verwittert",
   "dreiecke": 514,
-  "bytes": 28196
+  "bytes": 28212
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_ecke_1x2_hinten_beschaedigt",
@@ -362,97 +362,97 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_mitte",
   "dreiecke": 456,
-  "bytes": 55984
+  "bytes": 56016
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_mitte_verwittert",
   "dreiecke": 456,
-  "bytes": 56056
+  "bytes": 56084
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_mitte_beschaedigt",
   "dreiecke": 456,
-  "bytes": 56060
+  "bytes": 56092
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_mitte_zerstoert",
   "dreiecke": 1078,
-  "bytes": 52944
+  "bytes": 52940
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_vorn",
   "dreiecke": 456,
-  "bytes": 55976
+  "bytes": 56004
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_vorn_verwittert",
   "dreiecke": 456,
-  "bytes": 56044
+  "bytes": 56076
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_vorn_beschaedigt",
   "dreiecke": 456,
-  "bytes": 56052
+  "bytes": 56080
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_vorn_zerstoert",
   "dreiecke": 1078,
-  "bytes": 52932
+  "bytes": 52928
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_hinten",
   "dreiecke": 456,
-  "bytes": 55996
+  "bytes": 56024
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_hinten_verwittert",
   "dreiecke": 456,
-  "bytes": 56064
+  "bytes": 56096
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_hinten_beschaedigt",
   "dreiecke": 456,
-  "bytes": 56072
+  "bytes": 56100
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x1_hinten_zerstoert",
   "dreiecke": 1078,
-  "bytes": 52952
+  "bytes": 52948
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_mitte",
   "dreiecke": 648,
-  "bytes": 73732
+  "bytes": 73760
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_mitte_verwittert",
   "dreiecke": 648,
-  "bytes": 73800
+  "bytes": 73832
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_mitte_beschaedigt",
   "dreiecke": 648,
-  "bytes": 73808
+  "bytes": 73836
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_mitte_zerstoert",
   "dreiecke": 1510,
-  "bytes": 70704
+  "bytes": 70708
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_vorn",
   "dreiecke": 648,
-  "bytes": 73720
+  "bytes": 73752
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_vorn_verwittert",
   "dreiecke": 648,
-  "bytes": 73792
+  "bytes": 73820
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_vorn_beschaedigt",
   "dreiecke": 648,
-  "bytes": 73796
+  "bytes": 73828
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_vorn_zerstoert",
@@ -462,17 +462,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_hinten",
   "dreiecke": 648,
-  "bytes": 73740
+  "bytes": 73772
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_hinten_verwittert",
   "dreiecke": 648,
-  "bytes": 73812
+  "bytes": 73840
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_hinten_beschaedigt",
   "dreiecke": 648,
-  "bytes": 73816
+  "bytes": 73848
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_1x2_hinten_zerstoert",
@@ -482,37 +482,37 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_mitte",
   "dreiecke": 648,
-  "bytes": 113524
+  "bytes": 113552
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_mitte_verwittert",
   "dreiecke": 648,
-  "bytes": 113592
+  "bytes": 113620
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_mitte_beschaedigt",
   "dreiecke": 648,
-  "bytes": 113596
+  "bytes": 113628
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_mitte_zerstoert",
   "dreiecke": 2372,
-  "bytes": 107036
+  "bytes": 107040
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_vorn",
   "dreiecke": 648,
-  "bytes": 113516
+  "bytes": 113544
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_vorn_verwittert",
   "dreiecke": 648,
-  "bytes": 113584
+  "bytes": 113612
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_vorn_beschaedigt",
   "dreiecke": 648,
-  "bytes": 113588
+  "bytes": 113620
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_vorn_zerstoert",
@@ -522,17 +522,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_hinten",
   "dreiecke": 648,
-  "bytes": 113536
+  "bytes": 113564
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_hinten_verwittert",
   "dreiecke": 648,
-  "bytes": 113604
+  "bytes": 113636
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_hinten_beschaedigt",
   "dreiecke": 648,
-  "bytes": 113612
+  "bytes": 113640
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_verzinkt_tor_2x2_hinten_zerstoert",
@@ -542,12 +542,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_mitte",
   "dreiecke": 410,
-  "bytes": 23920
+  "bytes": 23936
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_mitte_verwittert",
   "dreiecke": 410,
-  "bytes": 23988
+  "bytes": 24008
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_mitte_beschaedigt",
@@ -562,12 +562,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_vorn",
   "dreiecke": 410,
-  "bytes": 23940
+  "bytes": 23956
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_vorn_verwittert",
   "dreiecke": 410,
-  "bytes": 24008
+  "bytes": 24024
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_vorn_beschaedigt",
@@ -577,17 +577,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_vorn_zerstoert",
   "dreiecke": 906,
-  "bytes": 58864
+  "bytes": 58880
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_hinten",
   "dreiecke": 410,
-  "bytes": 23960
+  "bytes": 23976
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_hinten_verwittert",
   "dreiecke": 410,
-  "bytes": 24028
+  "bytes": 24044
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x1_hinten_beschaedigt",
@@ -602,12 +602,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_mitte",
   "dreiecke": 688,
-  "bytes": 36272
+  "bytes": 36304
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_mitte_verwittert",
   "dreiecke": 688,
-  "bytes": 36340
+  "bytes": 36372
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_mitte_beschaedigt",
@@ -617,17 +617,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_mitte_zerstoert",
   "dreiecke": 1106,
-  "bytes": 65748
+  "bytes": 65744
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_vorn",
   "dreiecke": 688,
-  "bytes": 36288
+  "bytes": 36320
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_vorn_verwittert",
   "dreiecke": 688,
-  "bytes": 36360
+  "bytes": 36388
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_vorn_beschaedigt",
@@ -642,17 +642,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_hinten",
   "dreiecke": 688,
-  "bytes": 36308
+  "bytes": 36340
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_hinten_verwittert",
   "dreiecke": 688,
-  "bytes": 36380
+  "bytes": 36408
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_hinten_beschaedigt",
   "dreiecke": 848,
-  "bytes": 40480
+  "bytes": 40476
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x1_hinten_zerstoert",
@@ -662,12 +662,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_mitte",
   "dreiecke": 492,
-  "bytes": 27656
+  "bytes": 27672
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_mitte_verwittert",
   "dreiecke": 492,
-  "bytes": 27724
+  "bytes": 27744
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_mitte_beschaedigt",
@@ -682,12 +682,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_vorn",
   "dreiecke": 612,
-  "bytes": 33000
+  "bytes": 33016
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_vorn_verwittert",
   "dreiecke": 612,
-  "bytes": 33068
+  "bytes": 33084
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_vorn_beschaedigt",
@@ -697,17 +697,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_vorn_zerstoert",
   "dreiecke": 1036,
-  "bytes": 62884
+  "bytes": 62880
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_hinten",
   "dreiecke": 370,
-  "bytes": 22224
+  "bytes": 22240
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_hinten_verwittert",
   "dreiecke": 370,
-  "bytes": 22292
+  "bytes": 22308
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x1_hinten_beschaedigt",
@@ -722,12 +722,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_mitte",
   "dreiecke": 506,
-  "bytes": 27808
+  "bytes": 27824
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_mitte_verwittert",
   "dreiecke": 506,
-  "bytes": 27876
+  "bytes": 27896
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_mitte_beschaedigt",
@@ -742,12 +742,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_vorn",
   "dreiecke": 506,
-  "bytes": 27828
+  "bytes": 27844
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_vorn_verwittert",
   "dreiecke": 506,
-  "bytes": 27896
+  "bytes": 27912
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_vorn_beschaedigt",
@@ -762,17 +762,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_hinten",
   "dreiecke": 506,
-  "bytes": 27848
+  "bytes": 27864
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_hinten_verwittert",
   "dreiecke": 506,
-  "bytes": 27916
+  "bytes": 27932
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_hinten_beschaedigt",
   "dreiecke": 884,
-  "bytes": 37184
+  "bytes": 37180
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_gerade_1x2_hinten_zerstoert",
@@ -782,12 +782,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_mitte",
   "dreiecke": 928,
-  "bytes": 46084
+  "bytes": 46116
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_mitte_verwittert",
   "dreiecke": 928,
-  "bytes": 46152
+  "bytes": 46184
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_mitte_beschaedigt",
@@ -797,17 +797,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_mitte_zerstoert",
   "dreiecke": 1898,
-  "bytes": 114220
+  "bytes": 114216
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_vorn",
   "dreiecke": 928,
-  "bytes": 46100
+  "bytes": 46132
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_vorn_verwittert",
   "dreiecke": 928,
-  "bytes": 46168
+  "bytes": 46200
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_vorn_beschaedigt",
@@ -822,12 +822,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_hinten",
   "dreiecke": 928,
-  "bytes": 46120
+  "bytes": 46152
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_hinten_verwittert",
   "dreiecke": 928,
-  "bytes": 46188
+  "bytes": 46220
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ende_1x2_hinten_beschaedigt",
@@ -842,12 +842,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_mitte",
   "dreiecke": 636,
-  "bytes": 33560
+  "bytes": 33576
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_mitte_verwittert",
   "dreiecke": 636,
-  "bytes": 33628
+  "bytes": 33648
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_mitte_beschaedigt",
@@ -862,17 +862,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_vorn",
   "dreiecke": 756,
-  "bytes": 38908
+  "bytes": 38924
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_vorn_verwittert",
   "dreiecke": 756,
-  "bytes": 38976
+  "bytes": 38992
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_vorn_beschaedigt",
   "dreiecke": 1096,
-  "bytes": 47376
+  "bytes": 47372
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_vorn_zerstoert",
@@ -882,12 +882,12 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_hinten",
   "dreiecke": 514,
-  "bytes": 28128
+  "bytes": 28148
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_hinten_verwittert",
   "dreiecke": 514,
-  "bytes": 28196
+  "bytes": 28216
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_ecke_1x2_hinten_beschaedigt",
@@ -902,17 +902,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_mitte",
   "dreiecke": 456,
-  "bytes": 55988
+  "bytes": 56016
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_mitte_verwittert",
   "dreiecke": 456,
-  "bytes": 56056
+  "bytes": 56088
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_mitte_beschaedigt",
   "dreiecke": 456,
-  "bytes": 56064
+  "bytes": 56092
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_mitte_zerstoert",
@@ -922,17 +922,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_vorn",
   "dreiecke": 456,
-  "bytes": 55976
+  "bytes": 56008
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_vorn_verwittert",
   "dreiecke": 456,
-  "bytes": 56048
+  "bytes": 56076
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_vorn_beschaedigt",
   "dreiecke": 456,
-  "bytes": 56052
+  "bytes": 56084
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_vorn_zerstoert",
@@ -942,17 +942,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_hinten",
   "dreiecke": 456,
-  "bytes": 55996
+  "bytes": 56028
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_hinten_verwittert",
   "dreiecke": 456,
-  "bytes": 56068
+  "bytes": 56096
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_hinten_beschaedigt",
   "dreiecke": 456,
-  "bytes": 56072
+  "bytes": 56104
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x1_hinten_zerstoert",
@@ -962,17 +962,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_mitte",
   "dreiecke": 648,
-  "bytes": 73732
+  "bytes": 73764
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_mitte_verwittert",
   "dreiecke": 648,
-  "bytes": 73804
+  "bytes": 73832
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_mitte_beschaedigt",
   "dreiecke": 648,
-  "bytes": 73808
+  "bytes": 73840
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_mitte_zerstoert",
@@ -982,17 +982,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_vorn",
   "dreiecke": 648,
-  "bytes": 73724
+  "bytes": 73752
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_vorn_verwittert",
   "dreiecke": 648,
-  "bytes": 73792
+  "bytes": 73824
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_vorn_beschaedigt",
   "dreiecke": 648,
-  "bytes": 73800
+  "bytes": 73828
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_vorn_zerstoert",
@@ -1002,17 +1002,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_hinten",
   "dreiecke": 648,
-  "bytes": 73744
+  "bytes": 73772
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_hinten_verwittert",
   "dreiecke": 648,
-  "bytes": 73812
+  "bytes": 73844
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_hinten_beschaedigt",
   "dreiecke": 648,
-  "bytes": 73820
+  "bytes": 73848
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_1x2_hinten_zerstoert",
@@ -1022,17 +1022,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_mitte",
   "dreiecke": 648,
-  "bytes": 113524
+  "bytes": 113556
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_mitte_verwittert",
   "dreiecke": 648,
-  "bytes": 113592
+  "bytes": 113624
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_mitte_beschaedigt",
   "dreiecke": 648,
-  "bytes": 113600
+  "bytes": 113628
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_mitte_zerstoert",
@@ -1042,17 +1042,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_vorn",
   "dreiecke": 648,
-  "bytes": 113516
+  "bytes": 113548
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_vorn_verwittert",
   "dreiecke": 648,
-  "bytes": 113584
+  "bytes": 113616
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_vorn_beschaedigt",
   "dreiecke": 648,
-  "bytes": 113592
+  "bytes": 113620
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_vorn_zerstoert",
@@ -1062,17 +1062,17 @@
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_hinten",
   "dreiecke": 648,
-  "bytes": 113536
+  "bytes": 113568
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_hinten_verwittert",
   "dreiecke": 648,
-  "bytes": 113608
+  "bytes": 113636
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_hinten_beschaedigt",
   "dreiecke": 648,
-  "bytes": 113612
+  "bytes": 113644
  },
  {
   "name": "ls_block_zaun_draht_maschendraht_gruen_tor_2x2_hinten_zerstoert",
@@ -1082,12 +1082,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_mitte",
   "dreiecke": 1816,
-  "bytes": 86516
+  "bytes": 86548
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_mitte_verwittert",
   "dreiecke": 1816,
-  "bytes": 86584
+  "bytes": 86616
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_mitte_beschaedigt",
@@ -1102,12 +1102,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_vorn",
   "dreiecke": 1816,
-  "bytes": 86504
+  "bytes": 86532
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_vorn_verwittert",
   "dreiecke": 1816,
-  "bytes": 86568
+  "bytes": 86600
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_vorn_beschaedigt",
@@ -1122,12 +1122,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_hinten",
   "dreiecke": 1816,
-  "bytes": 86520
+  "bytes": 86552
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_hinten_verwittert",
   "dreiecke": 1816,
-  "bytes": 86588
+  "bytes": 86616
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x1_hinten_beschaedigt",
@@ -1142,12 +1142,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_mitte",
   "dreiecke": 1740,
-  "bytes": 83748
+  "bytes": 83796
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_mitte_verwittert",
   "dreiecke": 1740,
-  "bytes": 83812
+  "bytes": 83860
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_mitte_beschaedigt",
@@ -1157,37 +1157,37 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_mitte_zerstoert",
   "dreiecke": 1650,
-  "bytes": 79912
+  "bytes": 79908
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_vorn",
   "dreiecke": 1740,
-  "bytes": 83732
+  "bytes": 83780
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_vorn_verwittert",
   "dreiecke": 1740,
-  "bytes": 83800
+  "bytes": 83844
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_vorn_beschaedigt",
   "dreiecke": 1740,
-  "bytes": 83852
+  "bytes": 83848
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_vorn_zerstoert",
   "dreiecke": 1670,
-  "bytes": 80792
+  "bytes": 80788
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_hinten",
   "dreiecke": 1740,
-  "bytes": 83752
+  "bytes": 83796
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_hinten_verwittert",
   "dreiecke": 1740,
-  "bytes": 83816
+  "bytes": 83860
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x1_hinten_beschaedigt",
@@ -1202,12 +1202,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_mitte",
   "dreiecke": 2032,
-  "bytes": 98028
+  "bytes": 98060
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_mitte_verwittert",
   "dreiecke": 2032,
-  "bytes": 98092
+  "bytes": 98124
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_mitte_beschaedigt",
@@ -1222,12 +1222,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_vorn",
   "dreiecke": 3408,
-  "bytes": 158504
+  "bytes": 158536
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_vorn_verwittert",
   "dreiecke": 3408,
-  "bytes": 158568
+  "bytes": 158600
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_vorn_beschaedigt",
@@ -1237,22 +1237,22 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_vorn_zerstoert",
   "dreiecke": 3328,
-  "bytes": 155152
+  "bytes": 155156
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_hinten",
   "dreiecke": 534,
-  "bytes": 30288
+  "bytes": 30336
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_hinten_verwittert",
   "dreiecke": 534,
-  "bytes": 30352
+  "bytes": 30400
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 534,
-  "bytes": 30404
+  "bytes": 30408
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x1_hinten_zerstoert",
@@ -1262,12 +1262,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_mitte",
   "dreiecke": 3088,
-  "bytes": 144204
+  "bytes": 144236
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_mitte_verwittert",
   "dreiecke": 3088,
-  "bytes": 144268
+  "bytes": 144300
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_mitte_beschaedigt",
@@ -1282,12 +1282,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_vorn",
   "dreiecke": 3088,
-  "bytes": 144188
+  "bytes": 144220
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_vorn_verwittert",
   "dreiecke": 3088,
-  "bytes": 144256
+  "bytes": 144284
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_vorn_beschaedigt",
@@ -1302,12 +1302,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_hinten",
   "dreiecke": 3088,
-  "bytes": 144208
+  "bytes": 144236
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_hinten_verwittert",
   "dreiecke": 3088,
-  "bytes": 144272
+  "bytes": 144304
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_gerade_1x2_hinten_beschaedigt",
@@ -1322,57 +1322,57 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_mitte",
   "dreiecke": 2952,
-  "bytes": 138768
+  "bytes": 138816
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_mitte_verwittert",
   "dreiecke": 2952,
-  "bytes": 138836
+  "bytes": 138880
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_mitte_beschaedigt",
   "dreiecke": 2952,
-  "bytes": 138888
+  "bytes": 138884
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_mitte_zerstoert",
   "dreiecke": 2882,
-  "bytes": 135828
+  "bytes": 135824
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_vorn",
   "dreiecke": 2952,
-  "bytes": 138756
+  "bytes": 138800
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_vorn_verwittert",
   "dreiecke": 2952,
-  "bytes": 138820
+  "bytes": 138864
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_vorn_beschaedigt",
   "dreiecke": 2952,
-  "bytes": 138876
+  "bytes": 138872
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_vorn_zerstoert",
   "dreiecke": 2892,
-  "bytes": 136264
+  "bytes": 136260
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_hinten",
   "dreiecke": 2952,
-  "bytes": 138772
+  "bytes": 138820
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_hinten_verwittert",
   "dreiecke": 2952,
-  "bytes": 138840
+  "bytes": 138884
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_hinten_beschaedigt",
   "dreiecke": 2952,
-  "bytes": 138892
+  "bytes": 138888
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ende_1x2_hinten_zerstoert",
@@ -1382,12 +1382,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_mitte",
   "dreiecke": 3496,
-  "bytes": 165956
+  "bytes": 165988
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_mitte_verwittert",
   "dreiecke": 3496,
-  "bytes": 166020
+  "bytes": 166052
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_mitte_beschaedigt",
@@ -1402,12 +1402,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_vorn",
   "dreiecke": 5832,
-  "bytes": 268536
+  "bytes": 268568
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_vorn_verwittert",
   "dreiecke": 5832,
-  "bytes": 268600
+  "bytes": 268632
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_vorn_beschaedigt",
@@ -1422,17 +1422,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_hinten",
   "dreiecke": 936,
-  "bytes": 49728
+  "bytes": 49776
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_hinten_verwittert",
   "dreiecke": 936,
-  "bytes": 49792
+  "bytes": 49840
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_hinten_beschaedigt",
   "dreiecke": 936,
-  "bytes": 49844
+  "bytes": 49848
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_ecke_1x2_hinten_zerstoert",
@@ -1442,17 +1442,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_mitte",
   "dreiecke": 48,
-  "bytes": 62128
+  "bytes": 62172
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_mitte_verwittert",
   "dreiecke": 48,
-  "bytes": 62192
+  "bytes": 62236
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_mitte_beschaedigt",
   "dreiecke": 48,
-  "bytes": 62196
+  "bytes": 62244
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_mitte_zerstoert",
@@ -1462,17 +1462,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_vorn",
   "dreiecke": 48,
-  "bytes": 62116
+  "bytes": 62160
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_vorn_verwittert",
   "dreiecke": 48,
-  "bytes": 62180
+  "bytes": 62224
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_vorn_beschaedigt",
   "dreiecke": 48,
-  "bytes": 62184
+  "bytes": 62232
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_vorn_zerstoert",
@@ -1482,17 +1482,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_hinten",
   "dreiecke": 48,
-  "bytes": 62136
+  "bytes": 62180
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_hinten_verwittert",
   "dreiecke": 48,
-  "bytes": 62200
+  "bytes": 62244
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_hinten_beschaedigt",
   "dreiecke": 48,
-  "bytes": 62204
+  "bytes": 62252
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x1_hinten_zerstoert",
@@ -1502,17 +1502,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_mitte",
   "dreiecke": 48,
-  "bytes": 84512
+  "bytes": 84556
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_mitte_verwittert",
   "dreiecke": 48,
-  "bytes": 84576
+  "bytes": 84620
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_mitte_beschaedigt",
   "dreiecke": 48,
-  "bytes": 84580
+  "bytes": 84628
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_mitte_zerstoert",
@@ -1522,37 +1522,37 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_vorn",
   "dreiecke": 48,
-  "bytes": 84500
+  "bytes": 84544
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_vorn_verwittert",
   "dreiecke": 48,
-  "bytes": 84564
+  "bytes": 84608
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_vorn_beschaedigt",
   "dreiecke": 48,
-  "bytes": 84568
+  "bytes": 84616
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_vorn_zerstoert",
   "dreiecke": 1748,
-  "bytes": 81444
+  "bytes": 81440
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_hinten",
   "dreiecke": 48,
-  "bytes": 84520
+  "bytes": 84564
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_hinten_verwittert",
   "dreiecke": 48,
-  "bytes": 84584
+  "bytes": 84628
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_hinten_beschaedigt",
   "dreiecke": 48,
-  "bytes": 84588
+  "bytes": 84636
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_1x2_hinten_zerstoert",
@@ -1562,17 +1562,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_mitte",
   "dreiecke": 48,
-  "bytes": 171424
+  "bytes": 171468
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_mitte_verwittert",
   "dreiecke": 48,
-  "bytes": 171488
+  "bytes": 171532
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_mitte_beschaedigt",
   "dreiecke": 48,
-  "bytes": 171492
+  "bytes": 171540
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_mitte_zerstoert",
@@ -1582,17 +1582,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_vorn",
   "dreiecke": 48,
-  "bytes": 171412
+  "bytes": 171456
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_vorn_verwittert",
   "dreiecke": 48,
-  "bytes": 171476
+  "bytes": 171524
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_vorn_beschaedigt",
   "dreiecke": 48,
-  "bytes": 171484
+  "bytes": 171528
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_vorn_zerstoert",
@@ -1602,17 +1602,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_hinten",
   "dreiecke": 48,
-  "bytes": 171432
+  "bytes": 171480
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_hinten_verwittert",
   "dreiecke": 48,
-  "bytes": 171500
+  "bytes": 171544
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_hinten_beschaedigt",
   "dreiecke": 48,
-  "bytes": 171504
+  "bytes": 171548
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_verzinkt_tor_2x2_hinten_zerstoert",
@@ -1622,12 +1622,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_mitte",
   "dreiecke": 1816,
-  "bytes": 86544
+  "bytes": 86576
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_mitte_verwittert",
   "dreiecke": 1816,
-  "bytes": 86608
+  "bytes": 86640
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_mitte_beschaedigt",
@@ -1642,32 +1642,32 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_vorn",
   "dreiecke": 1816,
-  "bytes": 86532
+  "bytes": 86560
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_vorn_verwittert",
   "dreiecke": 1816,
-  "bytes": 86596
+  "bytes": 86624
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 1816,
-  "bytes": 86652
+  "bytes": 86648
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_vorn_zerstoert",
   "dreiecke": 1756,
-  "bytes": 84036
+  "bytes": 84032
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_hinten",
   "dreiecke": 1816,
-  "bytes": 86548
+  "bytes": 86580
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_hinten_verwittert",
   "dreiecke": 1816,
-  "bytes": 86612
+  "bytes": 86644
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x1_hinten_beschaedigt",
@@ -1682,12 +1682,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_mitte",
   "dreiecke": 1740,
-  "bytes": 83776
+  "bytes": 83820
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_mitte_verwittert",
   "dreiecke": 1740,
-  "bytes": 83840
+  "bytes": 83888
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_mitte_beschaedigt",
@@ -1702,12 +1702,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_vorn",
   "dreiecke": 1740,
-  "bytes": 83760
+  "bytes": 83804
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_vorn_verwittert",
   "dreiecke": 1740,
-  "bytes": 83824
+  "bytes": 83872
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_vorn_beschaedigt",
@@ -1717,17 +1717,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_vorn_zerstoert",
   "dreiecke": 1670,
-  "bytes": 80816
+  "bytes": 80812
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_hinten",
   "dreiecke": 1740,
-  "bytes": 83780
+  "bytes": 83824
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_hinten_verwittert",
   "dreiecke": 1740,
-  "bytes": 83844
+  "bytes": 83888
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x1_hinten_beschaedigt",
@@ -1742,12 +1742,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_mitte",
   "dreiecke": 2032,
-  "bytes": 98056
+  "bytes": 98088
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_mitte_verwittert",
   "dreiecke": 2032,
-  "bytes": 98120
+  "bytes": 98152
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_mitte_beschaedigt",
@@ -1762,12 +1762,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_vorn",
   "dreiecke": 3408,
-  "bytes": 158532
+  "bytes": 158564
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_vorn_verwittert",
   "dreiecke": 3408,
-  "bytes": 158596
+  "bytes": 158628
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_vorn_beschaedigt",
@@ -1782,12 +1782,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_hinten",
   "dreiecke": 534,
-  "bytes": 30316
+  "bytes": 30364
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_hinten_verwittert",
   "dreiecke": 534,
-  "bytes": 30380
+  "bytes": 30428
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x1_hinten_beschaedigt",
@@ -1802,12 +1802,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_mitte",
   "dreiecke": 3088,
-  "bytes": 144232
+  "bytes": 144264
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_mitte_verwittert",
   "dreiecke": 3088,
-  "bytes": 144296
+  "bytes": 144328
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_mitte_beschaedigt",
@@ -1822,12 +1822,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_vorn",
   "dreiecke": 3088,
-  "bytes": 144216
+  "bytes": 144248
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_vorn_verwittert",
   "dreiecke": 3088,
-  "bytes": 144280
+  "bytes": 144312
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_vorn_beschaedigt",
@@ -1837,17 +1837,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_vorn_zerstoert",
   "dreiecke": 3048,
-  "bytes": 142612
+  "bytes": 142616
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_hinten",
   "dreiecke": 3088,
-  "bytes": 144236
+  "bytes": 144264
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_hinten_verwittert",
   "dreiecke": 3088,
-  "bytes": 144300
+  "bytes": 144328
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_gerade_1x2_hinten_beschaedigt",
@@ -1862,12 +1862,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_mitte",
   "dreiecke": 2952,
-  "bytes": 138796
+  "bytes": 138844
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_mitte_verwittert",
   "dreiecke": 2952,
-  "bytes": 138860
+  "bytes": 138908
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_mitte_beschaedigt",
@@ -1882,17 +1882,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_vorn",
   "dreiecke": 2952,
-  "bytes": 138784
+  "bytes": 138828
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_vorn_verwittert",
   "dreiecke": 2952,
-  "bytes": 138848
+  "bytes": 138892
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_vorn_beschaedigt",
   "dreiecke": 2952,
-  "bytes": 138900
+  "bytes": 138896
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_vorn_zerstoert",
@@ -1902,17 +1902,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_hinten",
   "dreiecke": 2952,
-  "bytes": 138800
+  "bytes": 138844
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_hinten_verwittert",
   "dreiecke": 2952,
-  "bytes": 138864
+  "bytes": 138912
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_hinten_beschaedigt",
   "dreiecke": 2952,
-  "bytes": 138920
+  "bytes": 138916
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ende_1x2_hinten_zerstoert",
@@ -1922,12 +1922,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_mitte",
   "dreiecke": 3496,
-  "bytes": 165984
+  "bytes": 166016
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_mitte_verwittert",
   "dreiecke": 3496,
-  "bytes": 166048
+  "bytes": 166080
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_mitte_beschaedigt",
@@ -1942,12 +1942,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_vorn",
   "dreiecke": 5832,
-  "bytes": 268564
+  "bytes": 268592
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_vorn_verwittert",
   "dreiecke": 5832,
-  "bytes": 268628
+  "bytes": 268660
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_vorn_beschaedigt",
@@ -1962,12 +1962,12 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_hinten",
   "dreiecke": 936,
-  "bytes": 49756
+  "bytes": 49804
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_hinten_verwittert",
   "dreiecke": 936,
-  "bytes": 49820
+  "bytes": 49868
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_hinten_beschaedigt",
@@ -1977,22 +1977,22 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_ecke_1x2_hinten_zerstoert",
   "dreiecke": 936,
-  "bytes": 49936
+  "bytes": 49952
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_mitte",
   "dreiecke": 48,
-  "bytes": 62152
+  "bytes": 62200
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_mitte_verwittert",
   "dreiecke": 48,
-  "bytes": 62220
+  "bytes": 62264
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_mitte_beschaedigt",
   "dreiecke": 48,
-  "bytes": 62224
+  "bytes": 62268
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_mitte_zerstoert",
@@ -2002,17 +2002,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_vorn",
   "dreiecke": 48,
-  "bytes": 62140
+  "bytes": 62188
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_vorn_verwittert",
   "dreiecke": 48,
-  "bytes": 62208
+  "bytes": 62252
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_vorn_beschaedigt",
   "dreiecke": 48,
-  "bytes": 62212
+  "bytes": 62256
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_vorn_zerstoert",
@@ -2022,37 +2022,37 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_hinten",
   "dreiecke": 48,
-  "bytes": 62160
+  "bytes": 62208
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_hinten_verwittert",
   "dreiecke": 48,
-  "bytes": 62228
+  "bytes": 62272
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_hinten_beschaedigt",
   "dreiecke": 48,
-  "bytes": 62232
+  "bytes": 62276
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x1_hinten_zerstoert",
   "dreiecke": 1228,
-  "bytes": 59104
+  "bytes": 59100
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_mitte",
   "dreiecke": 48,
-  "bytes": 84536
+  "bytes": 84584
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_mitte_verwittert",
   "dreiecke": 48,
-  "bytes": 84604
+  "bytes": 84648
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_mitte_beschaedigt",
   "dreiecke": 48,
-  "bytes": 84608
+  "bytes": 84652
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_mitte_zerstoert",
@@ -2062,17 +2062,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_vorn",
   "dreiecke": 48,
-  "bytes": 84524
+  "bytes": 84572
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_vorn_verwittert",
   "dreiecke": 48,
-  "bytes": 84592
+  "bytes": 84636
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_vorn_beschaedigt",
   "dreiecke": 48,
-  "bytes": 84596
+  "bytes": 84640
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_vorn_zerstoert",
@@ -2082,17 +2082,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_hinten",
   "dreiecke": 48,
-  "bytes": 84544
+  "bytes": 84592
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_hinten_verwittert",
   "dreiecke": 48,
-  "bytes": 84612
+  "bytes": 84656
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_hinten_beschaedigt",
   "dreiecke": 48,
-  "bytes": 84616
+  "bytes": 84660
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_1x2_hinten_zerstoert",
@@ -2102,17 +2102,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_mitte",
   "dreiecke": 48,
-  "bytes": 171448
+  "bytes": 171496
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_mitte_verwittert",
   "dreiecke": 48,
-  "bytes": 171516
+  "bytes": 171560
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_mitte_beschaedigt",
   "dreiecke": 48,
-  "bytes": 171520
+  "bytes": 171564
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_mitte_zerstoert",
@@ -2122,17 +2122,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_vorn",
   "dreiecke": 48,
-  "bytes": 171440
+  "bytes": 171484
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_vorn_verwittert",
   "dreiecke": 48,
-  "bytes": 171504
+  "bytes": 171548
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_vorn_beschaedigt",
   "dreiecke": 48,
-  "bytes": 171512
+  "bytes": 171556
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_vorn_zerstoert",
@@ -2142,17 +2142,17 @@
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_hinten",
   "dreiecke": 48,
-  "bytes": 171460
+  "bytes": 171504
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_hinten_verwittert",
   "dreiecke": 48,
-  "bytes": 171524
+  "bytes": 171572
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_hinten_beschaedigt",
   "dreiecke": 48,
-  "bytes": 171532
+  "bytes": 171576
  },
  {
   "name": "ls_block_zaun_draht_doppelstab_anthrazit_tor_2x2_hinten_zerstoert",
@@ -2162,12 +2162,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_mitte",
   "dreiecke": 2778,
-  "bytes": 130248
+  "bytes": 130276
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_mitte_verwittert",
   "dreiecke": 2778,
-  "bytes": 130316
+  "bytes": 130348
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_mitte_beschaedigt",
@@ -2182,12 +2182,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_vorn",
   "dreiecke": 1618,
-  "bytes": 77412
+  "bytes": 77440
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_vorn_verwittert",
   "dreiecke": 1618,
-  "bytes": 77480
+  "bytes": 77512
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_vorn_beschaedigt",
@@ -2197,17 +2197,17 @@
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_vorn_zerstoert",
   "dreiecke": 2574,
-  "bytes": 144532
+  "bytes": 144528
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_hinten",
   "dreiecke": 1618,
-  "bytes": 77428
+  "bytes": 77460
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_hinten_verwittert",
   "dreiecke": 1618,
-  "bytes": 77500
+  "bytes": 77528
  },
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_hinten_beschaedigt",
@@ -2217,17 +2217,17 @@
  {
   "name": "ls_block_zaun_draht_industrie_gerade_1x2_hinten_zerstoert",
   "dreiecke": 2606,
-  "bytes": 146788
+  "bytes": 146784
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_mitte",
   "dreiecke": 2984,
-  "bytes": 138448
+  "bytes": 138496
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_mitte_verwittert",
   "dreiecke": 2984,
-  "bytes": 138520
+  "bytes": 138564
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_mitte_beschaedigt",
@@ -2242,12 +2242,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_vorn",
   "dreiecke": 1900,
-  "bytes": 89336
+  "bytes": 89380
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_vorn_verwittert",
   "dreiecke": 1900,
-  "bytes": 89404
+  "bytes": 89448
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_vorn_beschaedigt",
@@ -2262,12 +2262,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_hinten",
   "dreiecke": 1900,
-  "bytes": 89352
+  "bytes": 89396
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_hinten_verwittert",
   "dreiecke": 1900,
-  "bytes": 89420
+  "bytes": 89468
  },
  {
   "name": "ls_block_zaun_draht_industrie_ende_1x2_hinten_beschaedigt",
@@ -2282,12 +2282,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_mitte",
   "dreiecke": 2700,
-  "bytes": 126492
+  "bytes": 126524
  },
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_mitte_verwittert",
   "dreiecke": 2700,
-  "bytes": 126560
+  "bytes": 126592
  },
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_mitte_beschaedigt",
@@ -2302,12 +2302,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_vorn",
   "dreiecke": 2524,
-  "bytes": 118740
+  "bytes": 118768
  },
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_vorn_verwittert",
   "dreiecke": 2524,
-  "bytes": 118808
+  "bytes": 118840
  },
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_vorn_beschaedigt",
@@ -2322,12 +2322,12 @@
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_hinten",
   "dreiecke": 590,
-  "bytes": 30208
+  "bytes": 30240
  },
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_hinten_verwittert",
   "dreiecke": 590,
-  "bytes": 30276
+  "bytes": 30308
  },
  {
   "name": "ls_block_zaun_draht_industrie_ecke_1x2_hinten_beschaedigt",
@@ -2342,17 +2342,17 @@
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_mitte",
   "dreiecke": 2720,
-  "bytes": 165652
+  "bytes": 165700
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_mitte_verwittert",
   "dreiecke": 2720,
-  "bytes": 165724
+  "bytes": 165768
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_mitte_beschaedigt",
   "dreiecke": 2720,
-  "bytes": 165728
+  "bytes": 165772
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_mitte_zerstoert",
@@ -2362,17 +2362,17 @@
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_vorn",
   "dreiecke": 1636,
-  "bytes": 116512
+  "bytes": 116556
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_vorn_verwittert",
   "dreiecke": 1636,
-  "bytes": 116580
+  "bytes": 116624
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_vorn_beschaedigt",
   "dreiecke": 1636,
-  "bytes": 116584
+  "bytes": 116632
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_vorn_zerstoert",
@@ -2382,37 +2382,37 @@
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_hinten",
   "dreiecke": 1636,
-  "bytes": 116528
+  "bytes": 116572
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_hinten_verwittert",
   "dreiecke": 1636,
-  "bytes": 116596
+  "bytes": 116644
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_hinten_beschaedigt",
   "dreiecke": 1636,
-  "bytes": 116604
+  "bytes": 116648
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_1x2_hinten_zerstoert",
   "dreiecke": 2458,
-  "bytes": 114228
+  "bytes": 114224
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_mitte",
   "dreiecke": 4628,
-  "bytes": 291284
+  "bytes": 291332
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_mitte_verwittert",
   "dreiecke": 4628,
-  "bytes": 291356
+  "bytes": 291400
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_mitte_beschaedigt",
   "dreiecke": 4628,
-  "bytes": 291360
+  "bytes": 291404
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_mitte_zerstoert",
@@ -2422,17 +2422,17 @@
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_vorn",
   "dreiecke": 2590,
-  "bytes": 198412
+  "bytes": 198456
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_vorn_verwittert",
   "dreiecke": 2590,
-  "bytes": 198480
+  "bytes": 198524
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_vorn_beschaedigt",
   "dreiecke": 2590,
-  "bytes": 198484
+  "bytes": 198532
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_vorn_zerstoert",
@@ -2442,17 +2442,17 @@
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_hinten",
   "dreiecke": 2590,
-  "bytes": 198428
+  "bytes": 198476
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_hinten_verwittert",
   "dreiecke": 2590,
-  "bytes": 198500
+  "bytes": 198544
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_hinten_beschaedigt",
   "dreiecke": 2590,
-  "bytes": 198504
+  "bytes": 198548
  },
  {
   "name": "ls_block_zaun_draht_industrie_tor_2x2_hinten_zerstoert",

@@ -17,7 +17,7 @@
  {
   "name": "ls_block_fluegeltor_holz_natur_3x2_mitte_zerstoert",
   "dreiecke": 1748,
-  "bytes": 116884
+  "bytes": 116880
  },
  {
   "name": "ls_block_fluegeltor_holz_natur_3x2_vorn",
@@ -137,7 +137,7 @@
  {
   "name": "ls_block_fluegeltor_holz_natur_4x3_mitte_zerstoert",
   "dreiecke": 1996,
-  "bytes": 135276
+  "bytes": 135272
  },
  {
   "name": "ls_block_fluegeltor_holz_natur_4x3_vorn",
@@ -377,7 +377,7 @@
  {
   "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_zerstoert",
   "dreiecke": 1924,
-  "bytes": 130280
+  "bytes": 130276
  },
  {
   "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn",
@@ -557,7 +557,7 @@
  {
   "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_zerstoert",
   "dreiecke": 2088,
-  "bytes": 142012
+  "bytes": 142016
  },
  {
   "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn",
@@ -617,7 +617,7 @@
  {
   "name": "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_zerstoert",
   "dreiecke": 1748,
-  "bytes": 116928
+  "bytes": 116932
  },
  {
   "name": "ls_block_fluegeltor_holz_tannengruen_3x2_vorn",
@@ -637,7 +637,7 @@
  {
   "name": "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_zerstoert",
   "dreiecke": 1664,
-  "bytes": 110272
+  "bytes": 110268
  },
  {
   "name": "ls_block_fluegeltor_holz_tannengruen_3x2_hinten",
@@ -1297,7 +1297,7 @@
  {
   "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_zerstoert",
   "dreiecke": 2008,
-  "bytes": 136940
+  "bytes": 136944
  },
  {
   "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten",

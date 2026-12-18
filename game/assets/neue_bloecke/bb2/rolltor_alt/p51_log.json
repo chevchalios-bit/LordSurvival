@@ -17,7 +17,7 @@
  {
   "name": "ls_block_rolltor_3x3_mitte_zerstoert",
   "dreiecke": 6572,
-  "bytes": 338296
+  "bytes": 336620
  },
  {
   "name": "ls_block_rolltor_3x3_vorn",
@@ -37,7 +37,7 @@
  {
   "name": "ls_block_rolltor_3x3_vorn_zerstoert",
   "dreiecke": 6572,
-  "bytes": 338268
+  "bytes": 335632
  },
  {
   "name": "ls_block_rolltor_3x3_hinten",
@@ -57,7 +57,7 @@
  {
   "name": "ls_block_rolltor_3x3_hinten_zerstoert",
   "dreiecke": 6572,
-  "bytes": 338308
+  "bytes": 335672
  },
  {
   "name": "ls_block_rolltor_3x3",
@@ -82,7 +82,7 @@
  {
   "name": "ls_block_rolltor_4x3_mitte_zerstoert",
   "dreiecke": 7348,
-  "bytes": 360680
+  "bytes": 359004
  },
  {
   "name": "ls_block_rolltor_4x3_vorn",
@@ -102,7 +102,7 @@
  {
   "name": "ls_block_rolltor_4x3_vorn_zerstoert",
   "dreiecke": 7348,
-  "bytes": 360652
+  "bytes": 358016
  },
  {
   "name": "ls_block_rolltor_4x3_hinten",
@@ -122,7 +122,7 @@
  {
   "name": "ls_block_rolltor_4x3_hinten_zerstoert",
   "dreiecke": 7348,
-  "bytes": 360696
+  "bytes": 358056
  },
  {
   "name": "ls_block_rolltor_4x3",
@@ -132,42 +132,42 @@
  {
   "name": "ls_block_rolltor_4x3_mitte_halboffen",
   "dreiecke": 3940,
-  "bytes": 239676
+  "bytes": 239200
  },
  {
   "name": "ls_block_rolltor_4x3_vorn_halboffen",
   "dreiecke": 3940,
-  "bytes": 239652
+  "bytes": 238936
  },
  {
   "name": "ls_block_rolltor_4x3_hinten_halboffen",
   "dreiecke": 3940,
-  "bytes": 239708
+  "bytes": 238748
  },
  {
   "name": "ls_block_rolltor_4x3_halboffen",
   "dreiecke": 3940,
-  "bytes": 239648
+  "bytes": 239168
  },
  {
   "name": "ls_block_rolltor_4x3_ausgerissen",
   "dreiecke": 7348,
-  "bytes": 360660
+  "bytes": 358984
  },
  {
   "name": "ls_block_rolltor_4x3_mitte_ausgerissen",
   "dreiecke": 7348,
-  "bytes": 360692
+  "bytes": 359012
  },
  {
   "name": "ls_block_rolltor_4x3_vorn_ausgerissen",
   "dreiecke": 7348,
-  "bytes": 360664
+  "bytes": 358028
  },
  {
   "name": "ls_block_rolltor_4x3_hinten_ausgerissen",
   "dreiecke": 7348,
-  "bytes": 360704
+  "bytes": 358068
  },
  {
   "name": "ls_block_rolltor_5x4_mitte",
@@ -187,7 +187,7 @@
  {
   "name": "ls_block_rolltor_5x4_mitte_zerstoert",
   "dreiecke": 9988,
-  "bytes": 436816
+  "bytes": 435136
  },
  {
   "name": "ls_block_rolltor_5x4_vorn",
@@ -207,7 +207,7 @@
  {
   "name": "ls_block_rolltor_5x4_vorn_zerstoert",
   "dreiecke": 9988,
-  "bytes": 436784
+  "bytes": 434144
  },
  {
   "name": "ls_block_rolltor_5x4_hinten",
@@ -227,7 +227,7 @@
  {
   "name": "ls_block_rolltor_5x4_hinten_zerstoert",
   "dreiecke": 9988,
-  "bytes": 436832
+  "bytes": 434192
  },
  {
   "name": "ls_block_rolltor_5x4",
@@ -252,7 +252,7 @@
  {
   "name": "ls_block_rolltor_7x4_mitte_zerstoert",
   "dreiecke": 12236,
-  "bytes": 497980
+  "bytes": 496300
  },
  {
   "name": "ls_block_rolltor_7x4_vorn",
@@ -272,7 +272,7 @@
  {
   "name": "ls_block_rolltor_7x4_vorn_zerstoert",
   "dreiecke": 12236,
-  "bytes": 497952
+  "bytes": 495316
  },
  {
   "name": "ls_block_rolltor_7x4_hinten",
@@ -292,7 +292,7 @@
  {
   "name": "ls_block_rolltor_7x4_hinten_zerstoert",
   "dreiecke": 12236,
-  "bytes": 497996
+  "bytes": 495356
  },
  {
   "name": "ls_block_rolltor_7x4",

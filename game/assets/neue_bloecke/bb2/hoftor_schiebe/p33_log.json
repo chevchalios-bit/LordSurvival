@@ -77,7 +77,7 @@
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_zerstoert",
   "dreiecke": 5040,
-  "bytes": 254840
+  "bytes": 254836
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn",
@@ -137,7 +137,7 @@
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_zerstoert",
   "dreiecke": 6280,
-  "bytes": 309896
+  "bytes": 309892
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn",
@@ -337,7 +337,7 @@
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_zerstoert",
   "dreiecke": 4630,
-  "bytes": 236636
+  "bytes": 236640
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten",
@@ -357,7 +357,7 @@
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_zerstoert",
   "dreiecke": 4780,
-  "bytes": 243324
+  "bytes": 243328
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte",
@@ -817,7 +817,7 @@
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_vorn_zerstoert",
   "dreiecke": 7778,
-  "bytes": 258656
+  "bytes": 258660
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_hinten",
@@ -877,7 +877,7 @@
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_vorn_zerstoert",
   "dreiecke": 8594,
-  "bytes": 283388
+  "bytes": 283384
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_hinten",
@@ -937,7 +937,7 @@
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_vorn_zerstoert",
   "dreiecke": 11530,
-  "bytes": 353736
+  "bytes": 353740
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_hinten",
@@ -1057,7 +1057,7 @@
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_zerstoert",
   "dreiecke": 4714,
-  "bytes": 176320
+  "bytes": 176316
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten",

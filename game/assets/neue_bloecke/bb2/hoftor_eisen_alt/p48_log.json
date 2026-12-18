@@ -17,7 +17,7 @@
  {
   "name": "ls_block_hoftor_doppel_3x2_mitte_zerstoert",
   "dreiecke": 3396,
-  "bytes": 189960
+  "bytes": 189720
  },
  {
   "name": "ls_block_hoftor_doppel_3x2_vorn",
@@ -37,7 +37,7 @@
  {
   "name": "ls_block_hoftor_doppel_3x2_vorn_zerstoert",
   "dreiecke": 3308,
-  "bytes": 185452
+  "bytes": 185448
  },
  {
   "name": "ls_block_hoftor_doppel_3x2_hinten",
@@ -82,7 +82,7 @@
  {
   "name": "ls_block_hoftor_eisen_3x3_mitte_zerstoert",
   "dreiecke": 10732,
-  "bytes": 514276
+  "bytes": 514036
  },
  {
   "name": "ls_block_hoftor_eisen_3x3_vorn",

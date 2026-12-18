@@ -343,19 +343,21 @@ def baue_flasche(farbe, k, zust, out):
     if zust in ("beschaedigt", "zerstoert"):     # Beule in der Wand (zur Flaschenachse gedrueckt), zerstoert tiefer + Flasche umgekippt
         rng = np.random.default_rng(zlib.crc32(repr((farbe, k, zust)).encode()))
         tief = 0.02 if zust == "beschaedigt" else 0.045; a0 = rng.uniform(0, 2 * math.pi); yc = rng.uniform(0.18, 0.4); rr = 0.11
-        d0 = np.array([math.cos(a0), 0.0, math.sin(a0)])
-        for d in M.prims.values():
+        beulen = [(a0, yc, tief)] + ([(a0 + rng.uniform(2.0, 4.0), rng.uniform(0.3, 0.45), 0.03)] if zust == "zerstoert" else [])
+        for (a0, yc, tief) in beulen:
+          d0 = np.array([math.cos(a0), 0.0, math.sin(a0)])
+          for d in M.prims.values():
             P = np.asarray(d["P"], float)
             if not len(P): continue
             rad = np.hypot(P[:, 0], P[:, 2]); dirn = np.stack([P[:, 0], np.zeros(len(P)), P[:, 2]], 1) / np.maximum(rad, 1e-6)[:, None]
             ang = np.arccos(np.clip(dirn @ d0, -1, 1)) * 0.15; dist = np.hypot(ang, P[:, 1] - yc)
             f = np.clip(1 - dist / rr, 0, 1) ** 2 * (rad > 0.1)
             d["P"] = [tuple(x) for x in P - dirn * (tief * f)[:, None]]
-        info = "verbeult (%.0f mm)" % (tief * 1000)
+        info = "verbeult (%.0f mm)" % (beulen[0][2] * 1000)
         if zust == "zerstoert":
-            mk = ({}, 0); M.xform(mk, np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1.0]]), (0.0, 0.0, 0.0)); info += ", umgekippt, Ventil abgeknickt"
+            info += ", zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)"
     M.auf_boden()
-    lieg = zust == "zerstoert"
+    lieg = False
     M.cols.append(("box", (-0.3, 0.3, 0.0, 0.3, -0.15, 0.15) if lieg else (-0.15, 0.15, 0.0, 0.59, -0.15, 0.15)))
     if lieg:     # liegend mittig ausrichten
         P_ = np.array([p for d in M.prims.values() for p in d["P"]]); mk = ({}, 0); M.xform(mk, None, (-(P_[:, 0].max() + P_[:, 0].min()) / 2, 0.0, 0.0))

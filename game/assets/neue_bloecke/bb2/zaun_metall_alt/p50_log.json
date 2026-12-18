@@ -82,7 +82,7 @@
  {
   "name": "ls_block_zaun_metall_ende_1x1_mitte_zerstoert",
   "dreiecke": 2824,
-  "bytes": 135408
+  "bytes": 135404
  },
  {
   "name": "ls_block_zaun_metall_ende_1x1_vorn",
@@ -297,7 +297,7 @@
  {
   "name": "ls_block_zauntor_metall_2x1_vorn_zerstoert",
   "dreiecke": 5460,
-  "bytes": 259796
+  "bytes": 259800
  },
  {
   "name": "ls_block_zauntor_metall_2x1_hinten",

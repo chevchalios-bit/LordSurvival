@@ -165,7 +165,7 @@ def baue(bauart, v, lage, zust, out):
                   max(cy, cy + (0.2 if cy < h / 2 else -0.2)), za - 0.004, za + 0.004, ch=0.001, col=False)
     lw = w - 2 * ZW - 0.012
     fl = [("blatt", -w / 2 + ZW + 0.004, +1, lw if nf == 1 else lw / 2 - 0.002)] + ([("blatt2", w / 2 - ZW - 0.004, -1, lw / 2 - 0.002)] if nf == 2 else [])
-    extras = dict(block_masse=[w, h, 1], lage=lage, zustand=zust, variante=v, bauart=bauart, oeffnung_licht=[round(lw - 0.15, 3), round(H, 3)],
+    extras = dict(block_masse=[w, h, 1], braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, lage=lage, zustand=zust, variante=v, bauart=bauart, oeffnung_licht=[round(lw - 0.15, 3), round(H, 3)],
                   aufschlag="aussen" if auf > 0 else "innen", quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"], textur_quelle=TEXTUR_QUELLE)
     Bs = []
     for (n_, xh, sg, bw) in fl:
@@ -190,7 +190,8 @@ def baue(bauart, v, lage, zust, out):
                     for key in ("P", "N", "T", "C", "S"): M.prims[k].setdefault(key, []).extend(d.get(key, []))
                     M.prims[k]["I"].extend([i_ + o for i_ in d["I"]])
                 else: M.prims[k] = d
-            M.cols.append(("box", (min(xh, xh + sg * bw), max(xh, xh + sg * bw), y0, y0 + H, max(-0.5, zf - 0.3), min(0.5, zf + 0.3))))
+            P_ = np.array([p for d in B.prims.values() for p in d["P"]]); lo_, hi_ = P_.min(0), P_.max(0)   # Kollision = Huelle des verkanteten Fluegels (BB1 1812b: nicht tiefer als das Modell)
+            M.cols.append(("box", (float(lo_[0]), float(hi_[0]), float(lo_[1]), float(hi_[1]), float(lo_[2]), float(hi_[2]))))
         return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(extras, funktion="statisch", clips=[], zustand_info="oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"))
     T = 3.0 if w > 1 else 2.0; ks = [0.0, 0.25, 0.5, 0.75, 1.0]
     kan_o, kan_c, parts, pt = [], [], {}, {}

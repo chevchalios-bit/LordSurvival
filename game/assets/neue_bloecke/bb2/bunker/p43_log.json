@@ -2,1201 +2,1201 @@
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_mitte",
   "dreiecke": 168,
-  "bytes": 91464
+  "bytes": 91528
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 91532
+  "bytes": 91596
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108740
+  "bytes": 108804
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_mitte_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106364
+  "bytes": 106444
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_vorn",
   "dreiecke": 168,
-  "bytes": 91460
+  "bytes": 91524
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 91528
+  "bytes": 91592
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108736
+  "bytes": 108800
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_vorn_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106356
+  "bytes": 106436
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_hinten",
   "dreiecke": 168,
-  "bytes": 91472
+  "bytes": 91536
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 91540
+  "bytes": 91604
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108748
+  "bytes": 108812
  },
  {
   "name": "ls_block_bunker_tuer_1x2_oliv_hinten_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106372
+  "bytes": 106452
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_mitte",
   "dreiecke": 168,
-  "bytes": 91464
+  "bytes": 91528
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 91532
+  "bytes": 91596
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108740
+  "bytes": 108804
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_mitte_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106364
+  "bytes": 106440
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_vorn",
   "dreiecke": 168,
-  "bytes": 91460
+  "bytes": 91524
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 91528
+  "bytes": 91592
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108736
+  "bytes": 108800
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_vorn_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106352
+  "bytes": 106432
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_hinten",
   "dreiecke": 168,
-  "bytes": 91472
+  "bytes": 91536
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 91540
+  "bytes": 91604
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108748
+  "bytes": 108812
  },
  {
   "name": "ls_block_bunker_tuer_1x2_grau_hinten_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106372
+  "bytes": 106452
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_mitte",
   "dreiecke": 168,
-  "bytes": 91464
+  "bytes": 91528
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 91532
+  "bytes": 91596
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108740
+  "bytes": 108804
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_mitte_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106360
+  "bytes": 106440
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_vorn",
   "dreiecke": 168,
-  "bytes": 91460
+  "bytes": 91524
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 91528
+  "bytes": 91592
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108736
+  "bytes": 108800
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_vorn_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106352
+  "bytes": 106432
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_hinten",
   "dreiecke": 168,
-  "bytes": 91472
+  "bytes": 91536
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 91540
+  "bytes": 91604
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 108748
+  "bytes": 108812
  },
  {
   "name": "ls_block_bunker_tuer_1x2_sand_hinten_zerstoert",
   "dreiecke": 2088,
-  "bytes": 106372
+  "bytes": 106452
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_mitte",
   "dreiecke": 168,
-  "bytes": 96912
+  "bytes": 96976
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 96980
+  "bytes": 97044
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 114188
+  "bytes": 114252
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_mitte_zerstoert",
   "dreiecke": 2148,
-  "bytes": 111856
+  "bytes": 111936
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_vorn",
   "dreiecke": 168,
-  "bytes": 96912
+  "bytes": 96976
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 96980
+  "bytes": 97044
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 114188
+  "bytes": 114252
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_vorn_zerstoert",
   "dreiecke": 2148,
-  "bytes": 111844
+  "bytes": 111924
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_hinten",
   "dreiecke": 168,
-  "bytes": 96920
+  "bytes": 96984
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 96988
+  "bytes": 97052
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 114196
+  "bytes": 114260
  },
  {
   "name": "ls_block_bunker_tuer_1x2_signal_hinten_zerstoert",
   "dreiecke": 2148,
-  "bytes": 111860
+  "bytes": 111940
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_mitte",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204576
+  "bytes": 204640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_mitte_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199500
+  "bytes": 199580
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_vorn",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204576
+  "bytes": 204640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_vorn_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199492
+  "bytes": 199572
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_hinten",
   "dreiecke": 168,
-  "bytes": 166120
+  "bytes": 166184
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 166188
+  "bytes": 166252
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204584
+  "bytes": 204648
  },
  {
   "name": "ls_block_bunker_tuer_2x2_oliv_hinten_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199508
+  "bytes": 199588
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_mitte",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204576
+  "bytes": 204640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_mitte_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199500
+  "bytes": 199580
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_vorn",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204576
+  "bytes": 204640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_vorn_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199492
+  "bytes": 199572
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_hinten",
   "dreiecke": 168,
-  "bytes": 166120
+  "bytes": 166184
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 166188
+  "bytes": 166252
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204584
+  "bytes": 204648
  },
  {
   "name": "ls_block_bunker_tuer_2x2_grau_hinten_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199512
+  "bytes": 199592
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_mitte",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204576
+  "bytes": 204640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_mitte_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199500
+  "bytes": 199580
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_vorn",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204576
+  "bytes": 204640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_vorn_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199492
+  "bytes": 199572
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_hinten",
   "dreiecke": 168,
-  "bytes": 166120
+  "bytes": 166184
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 166188
+  "bytes": 166252
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 204584
+  "bytes": 204648
  },
  {
   "name": "ls_block_bunker_tuer_2x2_sand_hinten_zerstoert",
   "dreiecke": 4184,
-  "bytes": 199504
+  "bytes": 199584
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_mitte",
   "dreiecke": 168,
-  "bytes": 176500
+  "bytes": 176564
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 176568
+  "bytes": 176632
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 214964
+  "bytes": 215028
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_mitte_zerstoert",
   "dreiecke": 4304,
-  "bytes": 209192
+  "bytes": 209272
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_vorn",
   "dreiecke": 168,
-  "bytes": 176508
+  "bytes": 176572
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 176576
+  "bytes": 176640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 214972
+  "bytes": 215036
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_vorn_zerstoert",
   "dreiecke": 4304,
-  "bytes": 209180
+  "bytes": 209260
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_hinten",
   "dreiecke": 168,
-  "bytes": 176508
+  "bytes": 176572
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 176576
+  "bytes": 176640
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 214972
+  "bytes": 215036
  },
  {
   "name": "ls_block_bunker_tuer_2x2_signal_hinten_zerstoert",
   "dreiecke": 4304,
-  "bytes": 209200
+  "bytes": 209280
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_mitte",
   "dreiecke": 168,
-  "bytes": 166104
+  "bytes": 166168
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 166172
+  "bytes": 166236
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228572
+  "bytes": 228636
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_mitte_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223496
+  "bytes": 223576
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_vorn",
   "dreiecke": 168,
-  "bytes": 166104
+  "bytes": 166168
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 166172
+  "bytes": 166236
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228572
+  "bytes": 228636
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_vorn_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223488
+  "bytes": 223568
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_hinten",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228580
+  "bytes": 228644
  },
  {
   "name": "ls_block_bunker_tor_3x2_oliv_hinten_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223508
+  "bytes": 223588
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_mitte",
   "dreiecke": 168,
-  "bytes": 166104
+  "bytes": 166168
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 166172
+  "bytes": 166236
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228572
+  "bytes": 228636
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_mitte_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223496
+  "bytes": 223576
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_vorn",
   "dreiecke": 168,
-  "bytes": 166104
+  "bytes": 166168
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 166172
+  "bytes": 166236
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228572
+  "bytes": 228636
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_vorn_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223488
+  "bytes": 223568
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_hinten",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228580
+  "bytes": 228644
  },
  {
   "name": "ls_block_bunker_tor_3x2_grau_hinten_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223504
+  "bytes": 223584
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_mitte",
   "dreiecke": 168,
-  "bytes": 166104
+  "bytes": 166168
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 166172
+  "bytes": 166236
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228572
+  "bytes": 228636
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_mitte_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223496
+  "bytes": 223576
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_vorn",
   "dreiecke": 168,
-  "bytes": 166104
+  "bytes": 166168
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 166172
+  "bytes": 166236
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228572
+  "bytes": 228636
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_vorn_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223488
+  "bytes": 223568
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_hinten",
   "dreiecke": 168,
-  "bytes": 166112
+  "bytes": 166176
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 166180
+  "bytes": 166244
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 228580
+  "bytes": 228644
  },
  {
   "name": "ls_block_bunker_tor_3x2_sand_hinten_zerstoert",
   "dreiecke": 5240,
-  "bytes": 223508
+  "bytes": 223588
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_mitte",
   "dreiecke": 168,
-  "bytes": 181516
+  "bytes": 181580
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 181584
+  "bytes": 181648
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 243984
+  "bytes": 244048
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_mitte_zerstoert",
   "dreiecke": 5432,
-  "bytes": 238224
+  "bytes": 238304
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_vorn",
   "dreiecke": 168,
-  "bytes": 181524
+  "bytes": 181588
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 181596
+  "bytes": 181660
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 243992
+  "bytes": 244056
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_vorn_zerstoert",
   "dreiecke": 5432,
-  "bytes": 238216
+  "bytes": 238296
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_hinten",
   "dreiecke": 168,
-  "bytes": 181524
+  "bytes": 181588
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 181592
+  "bytes": 181656
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 243992
+  "bytes": 244056
  },
  {
   "name": "ls_block_bunker_tor_3x2_signal_hinten_zerstoert",
   "dreiecke": 5432,
-  "bytes": 238236
+  "bytes": 238320
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_mitte",
   "dreiecke": 168,
-  "bytes": 178084
+  "bytes": 178148
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 178152
+  "bytes": 178216
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273768
+  "bytes": 273832
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_mitte_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268684
+  "bytes": 268764
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_vorn",
   "dreiecke": 168,
-  "bytes": 178084
+  "bytes": 178148
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 178152
+  "bytes": 178216
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273768
+  "bytes": 273832
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_vorn_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268672
+  "bytes": 268756
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_hinten",
   "dreiecke": 168,
-  "bytes": 178092
+  "bytes": 178156
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 178160
+  "bytes": 178224
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273776
+  "bytes": 273840
  },
  {
   "name": "ls_block_bunker_tor_3x3_oliv_hinten_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268692
+  "bytes": 268772
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_mitte",
   "dreiecke": 168,
-  "bytes": 178084
+  "bytes": 178148
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 178152
+  "bytes": 178216
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273768
+  "bytes": 273832
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_mitte_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268680
+  "bytes": 268760
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_vorn",
   "dreiecke": 168,
-  "bytes": 178084
+  "bytes": 178148
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 178152
+  "bytes": 178216
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273768
+  "bytes": 273832
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_vorn_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268672
+  "bytes": 268752
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_hinten",
   "dreiecke": 168,
-  "bytes": 178092
+  "bytes": 178156
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 178160
+  "bytes": 178224
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273776
+  "bytes": 273840
  },
  {
   "name": "ls_block_bunker_tor_3x3_grau_hinten_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268688
+  "bytes": 268768
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_mitte",
   "dreiecke": 168,
-  "bytes": 178084
+  "bytes": 178148
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 178152
+  "bytes": 178216
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273768
+  "bytes": 273832
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_mitte_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268680
+  "bytes": 268760
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_vorn",
   "dreiecke": 168,
-  "bytes": 178084
+  "bytes": 178148
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 178152
+  "bytes": 178216
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273768
+  "bytes": 273832
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_vorn_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268676
+  "bytes": 268756
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_hinten",
   "dreiecke": 168,
-  "bytes": 178092
+  "bytes": 178156
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 178160
+  "bytes": 178224
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 273776
+  "bytes": 273840
  },
  {
   "name": "ls_block_bunker_tor_3x3_sand_hinten_zerstoert",
   "dreiecke": 6968,
-  "bytes": 268692
+  "bytes": 268772
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_mitte",
   "dreiecke": 168,
-  "bytes": 193496
+  "bytes": 193560
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_mitte_verwittert",
   "dreiecke": 168,
-  "bytes": 193564
+  "bytes": 193628
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_mitte_beschaedigt",
   "dreiecke": 168,
-  "bytes": 289184
+  "bytes": 289248
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_mitte_zerstoert",
   "dreiecke": 7160,
-  "bytes": 283408
+  "bytes": 283488
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_vorn",
   "dreiecke": 168,
-  "bytes": 193504
+  "bytes": 193568
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_vorn_verwittert",
   "dreiecke": 168,
-  "bytes": 193572
+  "bytes": 193636
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_vorn_beschaedigt",
   "dreiecke": 168,
-  "bytes": 289192
+  "bytes": 289256
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_vorn_zerstoert",
   "dreiecke": 7160,
-  "bytes": 283404
+  "bytes": 283484
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_hinten",
   "dreiecke": 168,
-  "bytes": 193504
+  "bytes": 193568
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_hinten_verwittert",
   "dreiecke": 168,
-  "bytes": 193572
+  "bytes": 193636
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_hinten_beschaedigt",
   "dreiecke": 168,
-  "bytes": 289192
+  "bytes": 289256
  },
  {
   "name": "ls_block_bunker_tor_3x3_signal_hinten_zerstoert",
   "dreiecke": 7160,
-  "bytes": 283424
+  "bytes": 283504
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_mitte",
   "dreiecke": 272,
-  "bytes": 160132
+  "bytes": 160196
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_mitte_verwittert",
   "dreiecke": 272,
-  "bytes": 160204
+  "bytes": 160268
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_mitte_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165408
+  "bytes": 165472
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_mitte_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163060
+  "bytes": 163140
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_vorn",
   "dreiecke": 272,
-  "bytes": 160128
+  "bytes": 160192
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_vorn_verwittert",
   "dreiecke": 272,
-  "bytes": 160200
+  "bytes": 160264
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_vorn_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165404
+  "bytes": 165468
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_vorn_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163048
+  "bytes": 163128
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_hinten",
   "dreiecke": 272,
-  "bytes": 160140
+  "bytes": 160204
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_hinten_verwittert",
   "dreiecke": 272,
-  "bytes": 160212
+  "bytes": 160276
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_hinten_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165416
+  "bytes": 165480
  },
  {
   "name": "ls_block_bunker_schott_2x2_oliv_hinten_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163064
+  "bytes": 163144
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_mitte",
   "dreiecke": 272,
-  "bytes": 160132
+  "bytes": 160196
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_mitte_verwittert",
   "dreiecke": 272,
-  "bytes": 160204
+  "bytes": 160268
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_mitte_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165408
+  "bytes": 165472
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_mitte_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163060
+  "bytes": 163140
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_vorn",
   "dreiecke": 272,
-  "bytes": 160128
+  "bytes": 160192
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_vorn_verwittert",
   "dreiecke": 272,
-  "bytes": 160200
+  "bytes": 160264
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_vorn_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165404
+  "bytes": 165468
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_vorn_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163052
+  "bytes": 163132
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_hinten",
   "dreiecke": 272,
-  "bytes": 160140
+  "bytes": 160204
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_hinten_verwittert",
   "dreiecke": 272,
-  "bytes": 160212
+  "bytes": 160276
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_hinten_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165416
+  "bytes": 165480
  },
  {
   "name": "ls_block_bunker_schott_2x2_grau_hinten_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163064
+  "bytes": 163144
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_mitte",
   "dreiecke": 272,
-  "bytes": 160132
+  "bytes": 160196
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_mitte_verwittert",
   "dreiecke": 272,
-  "bytes": 160204
+  "bytes": 160268
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_mitte_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165408
+  "bytes": 165472
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_mitte_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163060
+  "bytes": 163140
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_vorn",
   "dreiecke": 272,
-  "bytes": 160128
+  "bytes": 160192
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_vorn_verwittert",
   "dreiecke": 272,
-  "bytes": 160200
+  "bytes": 160264
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_vorn_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165404
+  "bytes": 165468
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_vorn_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163052
+  "bytes": 163136
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_hinten",
   "dreiecke": 272,
-  "bytes": 160140
+  "bytes": 160204
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_hinten_verwittert",
   "dreiecke": 272,
-  "bytes": 160212
+  "bytes": 160276
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_hinten_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165416
+  "bytes": 165480
  },
  {
   "name": "ls_block_bunker_schott_2x2_sand_hinten_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163064
+  "bytes": 163144
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_mitte",
   "dreiecke": 272,
-  "bytes": 160148
+  "bytes": 160212
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_mitte_verwittert",
   "dreiecke": 272,
-  "bytes": 160216
+  "bytes": 160280
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_mitte_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165420
+  "bytes": 165484
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_mitte_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163072
+  "bytes": 163152
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_vorn",
   "dreiecke": 272,
-  "bytes": 160144
+  "bytes": 160208
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_vorn_verwittert",
   "dreiecke": 272,
-  "bytes": 160212
+  "bytes": 160276
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_vorn_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165416
+  "bytes": 165480
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_vorn_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163064
+  "bytes": 163144
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_hinten",
   "dreiecke": 272,
-  "bytes": 160156
+  "bytes": 160220
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_hinten_verwittert",
   "dreiecke": 272,
-  "bytes": 160224
+  "bytes": 160288
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_hinten_beschaedigt",
   "dreiecke": 272,
-  "bytes": 165428
+  "bytes": 165492
  },
  {
   "name": "ls_block_bunker_schott_2x2_signal_hinten_zerstoert",
   "dreiecke": 4366,
-  "bytes": 163080
+  "bytes": 163160
  }
 ]

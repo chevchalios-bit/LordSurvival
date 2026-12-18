@@ -443,9 +443,17 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
             out.append(dict(attributes=at_,
                             indices=(add_acc(np.asarray(I).astype(np.uint16), "SCALAR", 5123) if len(P) < 65535 else add_acc(I, "SCALAR", 5125)), material=mi_i, mode=4))   # 16-Bit-Indizes wo moeglich (-8 % Dateigroesse)
         return out
-    def col_mesh(ms, nm, extra=None):
+    _vp = [np.asarray(d["P"], float) for d in mesh.prims.values() if len(d["P"])]
+    for pn_, pm_ in (parts or {}).items():
+        _t = np.asarray((part_t or {}).get(pn_, [0, 0, 0]), float); _vp += [np.asarray(d["P"], float) + _t for d in pm_.prims.values() if len(d["P"])]
+    _vp = np.vstack(_vp) if _vp else None
+    VLO, VHI = (_vp.min(0) - 0.005, _vp.max(0) + 0.005) if _vp is not None else (None, None)
+    def col_mesh(ms, nm, extra=None, t=(0, 0, 0)):
         cP, cI = [], []
         for kind, (x0, x1, y0, y1, z0, z1) in ms.cols + (extra or []):
+            if VLO is not None and not os.environ.get("LS_COL_FREI"):   # Kollision nie groesser als das sichtbare Modell (BB1-Lauf 1812b: Masse = Modell inkl. Kollision)
+                x0, x1 = max(x0, VLO[0] - t[0]), min(x1, VHI[0] - t[0]); y0, y1 = max(y0, VLO[1] - t[1]), min(y1, VHI[1] - t[1]); z0, z1 = max(z0, VLO[2] - t[2]), min(z1, VHI[2] - t[2])
+                if x1 <= x0 or y1 <= y0 or z1 <= z0: continue
             base = len(cP)
             cP.extend([(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
             for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
@@ -462,7 +470,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
     for pn, pm in (parts or {}).items():
         meshes.append(dict(name=pn + "_mesh", primitives=build_prims(pm))); pi = len(nodes)
         nodes[0]["children"].append(pi); nodes.append(dict(name=pn, children=[pi + 1], translation=list((part_t or {}).get(pn, [0, 0, 0])))); nodes.append(dict(name=pn + "_mesh", mesh=len(meshes) - 1))
-        pc = col_mesh(pm, pn + COLN)
+        pc = col_mesh(pm, pn + COLN, t=list((part_t or {}).get(pn, [0, 0, 0])))
         if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + COLN, mesh=len(meshes) - 1))
     animations = []
     for an in (anims or []):

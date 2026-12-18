@@ -96752,7 +96752,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte_verwittert.glb",
@@ -96788,7 +96791,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte_beschaedigt.glb",
@@ -96824,7 +96830,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte_zerstoert.glb",
@@ -96854,7 +96863,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn.glb",
@@ -96890,7 +96902,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn_verwittert.glb",
@@ -96926,7 +96941,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn_beschaedigt.glb",
@@ -96962,7 +96980,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn_zerstoert.glb",
@@ -96992,7 +97013,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten.glb",
@@ -97028,7 +97052,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten_verwittert.glb",
@@ -97064,7 +97091,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten_beschaedigt.glb",
@@ -97100,7 +97130,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_oliv_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten_zerstoert.glb",
@@ -97130,7 +97163,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte.glb",
@@ -97166,7 +97202,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte_verwittert.glb",
@@ -97202,7 +97241,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte_beschaedigt.glb",
@@ -97238,7 +97280,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte_zerstoert.glb",
@@ -97268,7 +97313,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn.glb",
@@ -97304,7 +97352,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn_verwittert.glb",
@@ -97340,7 +97391,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn_beschaedigt.glb",
@@ -97376,7 +97430,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn_zerstoert.glb",
@@ -97406,7 +97463,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten.glb",
@@ -97442,7 +97502,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten_verwittert.glb",
@@ -97478,7 +97541,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten_beschaedigt.glb",
@@ -97514,7 +97580,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_grau_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten_zerstoert.glb",
@@ -97544,7 +97613,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte.glb",
@@ -97580,7 +97652,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte_verwittert.glb",
@@ -97616,7 +97691,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte_beschaedigt.glb",
@@ -97652,7 +97730,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte_zerstoert.glb",
@@ -97682,7 +97763,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn.glb",
@@ -97718,7 +97802,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn_verwittert.glb",
@@ -97754,7 +97841,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn_beschaedigt.glb",
@@ -97790,7 +97880,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn_zerstoert.glb",
@@ -97820,7 +97913,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten.glb",
@@ -97856,7 +97952,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten_verwittert.glb",
@@ -97892,7 +97991,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten_beschaedigt.glb",
@@ -97928,7 +98030,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_sand_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten_zerstoert.glb",
@@ -97958,7 +98063,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte.glb",
@@ -97994,7 +98102,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte_verwittert.glb",
@@ -98030,7 +98141,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte_beschaedigt.glb",
@@ -98066,7 +98180,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte_zerstoert.glb",
@@ -98096,7 +98213,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn.glb",
@@ -98132,7 +98252,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn_verwittert.glb",
@@ -98168,7 +98291,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn_beschaedigt.glb",
@@ -98204,7 +98330,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn_zerstoert.glb",
@@ -98234,7 +98363,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten.glb",
@@ -98270,7 +98402,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten_verwittert.glb",
@@ -98306,7 +98441,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten_beschaedigt.glb",
@@ -98342,7 +98480,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_1x2_signal_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten_zerstoert.glb",
@@ -98372,7 +98513,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte.glb",
@@ -98408,7 +98552,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte_verwittert.glb",
@@ -98444,7 +98591,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte_beschaedigt.glb",
@@ -98480,7 +98630,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte_zerstoert.glb",
@@ -98510,7 +98663,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn.glb",
@@ -98546,7 +98702,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn_verwittert.glb",
@@ -98582,7 +98741,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn_beschaedigt.glb",
@@ -98618,7 +98780,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn_zerstoert.glb",
@@ -98648,7 +98813,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten.glb",
@@ -98684,7 +98852,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten_verwittert.glb",
@@ -98720,7 +98891,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten_beschaedigt.glb",
@@ -98756,7 +98930,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_oliv_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten_zerstoert.glb",
@@ -98786,7 +98963,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte.glb",
@@ -98822,7 +99002,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte_verwittert.glb",
@@ -98858,7 +99041,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte_beschaedigt.glb",
@@ -98894,7 +99080,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte_zerstoert.glb",
@@ -98924,7 +99113,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn.glb",
@@ -98960,7 +99152,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn_verwittert.glb",
@@ -98996,7 +99191,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn_beschaedigt.glb",
@@ -99032,7 +99230,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn_zerstoert.glb",
@@ -99062,7 +99263,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten.glb",
@@ -99098,7 +99302,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten_verwittert.glb",
@@ -99134,7 +99341,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten_beschaedigt.glb",
@@ -99170,7 +99380,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_grau_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten_zerstoert.glb",
@@ -99200,7 +99413,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte.glb",
@@ -99236,7 +99452,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte_verwittert.glb",
@@ -99272,7 +99491,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte_beschaedigt.glb",
@@ -99308,7 +99530,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte_zerstoert.glb",
@@ -99338,7 +99563,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn.glb",
@@ -99374,7 +99602,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn_verwittert.glb",
@@ -99410,7 +99641,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn_beschaedigt.glb",
@@ -99446,7 +99680,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn_zerstoert.glb",
@@ -99476,7 +99713,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten.glb",
@@ -99512,7 +99752,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten_verwittert.glb",
@@ -99548,7 +99791,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten_beschaedigt.glb",
@@ -99584,7 +99830,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_sand_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten_zerstoert.glb",
@@ -99614,7 +99863,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte.glb",
@@ -99650,7 +99902,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte_verwittert.glb",
@@ -99686,7 +99941,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte_beschaedigt.glb",
@@ -99722,7 +99980,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte_zerstoert.glb",
@@ -99752,7 +100013,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn.glb",
@@ -99788,7 +100052,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn_verwittert.glb",
@@ -99824,7 +100091,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn_beschaedigt.glb",
@@ -99860,7 +100130,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn_zerstoert.glb",
@@ -99890,7 +100163,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten.glb",
@@ -99926,7 +100202,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten_verwittert.glb",
@@ -99962,7 +100241,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten_beschaedigt.glb",
@@ -99998,7 +100280,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tuer_2x2_signal_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten_zerstoert.glb",
@@ -100028,7 +100313,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte.glb",
@@ -100064,7 +100352,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte_verwittert.glb",
@@ -100100,7 +100391,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte_beschaedigt.glb",
@@ -100136,7 +100430,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte_zerstoert.glb",
@@ -100166,7 +100463,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn.glb",
@@ -100202,7 +100502,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn_verwittert.glb",
@@ -100238,7 +100541,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn_beschaedigt.glb",
@@ -100274,7 +100580,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn_zerstoert.glb",
@@ -100304,7 +100613,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten.glb",
@@ -100340,7 +100652,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten_verwittert.glb",
@@ -100376,7 +100691,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten_beschaedigt.glb",
@@ -100412,7 +100730,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_oliv_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten_zerstoert.glb",
@@ -100442,7 +100763,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte.glb",
@@ -100478,7 +100802,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte_verwittert.glb",
@@ -100514,7 +100841,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte_beschaedigt.glb",
@@ -100550,7 +100880,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte_zerstoert.glb",
@@ -100580,7 +100913,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn.glb",
@@ -100616,7 +100952,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn_verwittert.glb",
@@ -100652,7 +100991,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn_beschaedigt.glb",
@@ -100688,7 +101030,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn_zerstoert.glb",
@@ -100718,7 +101063,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten.glb",
@@ -100754,7 +101102,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten_verwittert.glb",
@@ -100790,7 +101141,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten_beschaedigt.glb",
@@ -100826,7 +101180,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_grau_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten_zerstoert.glb",
@@ -100856,7 +101213,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte.glb",
@@ -100892,7 +101252,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte_verwittert.glb",
@@ -100928,7 +101291,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte_beschaedigt.glb",
@@ -100964,7 +101330,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte_zerstoert.glb",
@@ -100994,7 +101363,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn.glb",
@@ -101030,7 +101402,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn_verwittert.glb",
@@ -101066,7 +101441,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn_beschaedigt.glb",
@@ -101102,7 +101480,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn_zerstoert.glb",
@@ -101132,7 +101513,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten.glb",
@@ -101168,7 +101552,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten_verwittert.glb",
@@ -101204,7 +101591,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten_beschaedigt.glb",
@@ -101240,7 +101630,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_sand_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten_zerstoert.glb",
@@ -101270,7 +101663,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte.glb",
@@ -101306,7 +101702,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte_verwittert.glb",
@@ -101342,7 +101741,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte_beschaedigt.glb",
@@ -101378,7 +101780,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte_zerstoert.glb",
@@ -101408,7 +101813,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn.glb",
@@ -101444,7 +101852,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn_verwittert.glb",
@@ -101480,7 +101891,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn_beschaedigt.glb",
@@ -101516,7 +101930,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn_zerstoert.glb",
@@ -101546,7 +101963,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten.glb",
@@ -101582,7 +102002,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten_verwittert.glb",
@@ -101618,7 +102041,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten_beschaedigt.glb",
@@ -101654,7 +102080,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x2_signal_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten_zerstoert.glb",
@@ -101684,7 +102113,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte.glb",
@@ -101720,7 +102152,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte_verwittert.glb",
@@ -101756,7 +102191,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte_beschaedigt.glb",
@@ -101792,7 +102230,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte_zerstoert.glb",
@@ -101822,7 +102263,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn.glb",
@@ -101858,7 +102302,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn_verwittert.glb",
@@ -101894,7 +102341,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn_beschaedigt.glb",
@@ -101930,7 +102380,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn_zerstoert.glb",
@@ -101960,7 +102413,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten.glb",
@@ -101996,7 +102452,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten_verwittert.glb",
@@ -102032,7 +102491,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten_beschaedigt.glb",
@@ -102068,7 +102530,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_oliv_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten_zerstoert.glb",
@@ -102098,7 +102563,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte.glb",
@@ -102134,7 +102602,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte_verwittert.glb",
@@ -102170,7 +102641,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte_beschaedigt.glb",
@@ -102206,7 +102680,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte_zerstoert.glb",
@@ -102236,7 +102713,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn.glb",
@@ -102272,7 +102752,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn_verwittert.glb",
@@ -102308,7 +102791,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn_beschaedigt.glb",
@@ -102344,7 +102830,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn_zerstoert.glb",
@@ -102374,7 +102863,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten.glb",
@@ -102410,7 +102902,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten_verwittert.glb",
@@ -102446,7 +102941,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten_beschaedigt.glb",
@@ -102482,7 +102980,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_grau_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten_zerstoert.glb",
@@ -102512,7 +103013,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte.glb",
@@ -102548,7 +103052,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte_verwittert.glb",
@@ -102584,7 +103091,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte_beschaedigt.glb",
@@ -102620,7 +103130,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte_zerstoert.glb",
@@ -102650,7 +103163,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn.glb",
@@ -102686,7 +103202,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn_verwittert.glb",
@@ -102722,7 +103241,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn_beschaedigt.glb",
@@ -102758,7 +103280,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn_zerstoert.glb",
@@ -102788,7 +103313,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten.glb",
@@ -102824,7 +103352,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten_verwittert.glb",
@@ -102860,7 +103391,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten_beschaedigt.glb",
@@ -102896,7 +103430,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_sand_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten_zerstoert.glb",
@@ -102926,7 +103463,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte.glb",
@@ -102962,7 +103502,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte_verwittert.glb",
@@ -102998,7 +103541,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte_beschaedigt.glb",
@@ -103034,7 +103580,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte_zerstoert.glb",
@@ -103064,7 +103613,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn.glb",
@@ -103100,7 +103652,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn_verwittert.glb",
@@ -103136,7 +103691,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn_beschaedigt.glb",
@@ -103172,7 +103730,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn_zerstoert.glb",
@@ -103202,7 +103763,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten.glb",
@@ -103238,7 +103802,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten_verwittert.glb",
@@ -103274,7 +103841,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten_beschaedigt.glb",
@@ -103310,7 +103880,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_tor_3x3_signal_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten_zerstoert.glb",
@@ -103340,7 +103913,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte.glb",
@@ -103376,7 +103952,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte_verwittert.glb",
@@ -103412,7 +103991,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte_beschaedigt.glb",
@@ -103448,7 +104030,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte_zerstoert.glb",
@@ -103478,7 +104063,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn.glb",
@@ -103514,7 +104102,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn_verwittert.glb",
@@ -103550,7 +104141,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn_beschaedigt.glb",
@@ -103586,7 +104180,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn_zerstoert.glb",
@@ -103616,7 +104213,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten.glb",
@@ -103652,7 +104252,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten_verwittert.glb",
@@ -103688,7 +104291,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten_beschaedigt.glb",
@@ -103724,7 +104330,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_oliv_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten_zerstoert.glb",
@@ -103754,7 +104363,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte.glb",
@@ -103790,7 +104402,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte_verwittert.glb",
@@ -103826,7 +104441,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte_beschaedigt.glb",
@@ -103862,7 +104480,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte_zerstoert.glb",
@@ -103892,7 +104513,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn.glb",
@@ -103928,7 +104552,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn_verwittert.glb",
@@ -103964,7 +104591,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn_beschaedigt.glb",
@@ -104000,7 +104630,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn_zerstoert.glb",
@@ -104030,7 +104663,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten.glb",
@@ -104066,7 +104702,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten_verwittert.glb",
@@ -104102,7 +104741,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten_beschaedigt.glb",
@@ -104138,7 +104780,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_grau_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten_zerstoert.glb",
@@ -104168,7 +104813,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte.glb",
@@ -104204,7 +104852,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte_verwittert.glb",
@@ -104240,7 +104891,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte_beschaedigt.glb",
@@ -104276,7 +104930,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte_zerstoert.glb",
@@ -104306,7 +104963,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn.glb",
@@ -104342,7 +105002,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn_verwittert.glb",
@@ -104378,7 +105041,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn_beschaedigt.glb",
@@ -104414,7 +105080,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn_zerstoert.glb",
@@ -104444,7 +105113,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten.glb",
@@ -104480,7 +105152,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten_verwittert.glb",
@@ -104516,7 +105191,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten_beschaedigt.glb",
@@ -104552,7 +105230,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_sand_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten_zerstoert.glb",
@@ -104582,7 +105263,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte.glb",
@@ -104618,7 +105302,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte_verwittert.glb",
@@ -104654,7 +105341,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte_beschaedigt.glb",
@@ -104690,7 +105380,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte_zerstoert.glb",
@@ -104720,7 +105413,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn.glb",
@@ -104756,7 +105452,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn_verwittert.glb",
@@ -104792,7 +105491,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn_beschaedigt.glb",
@@ -104828,7 +105530,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn_zerstoert.glb",
@@ -104858,7 +105563,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten.glb",
@@ -104894,7 +105602,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten_verwittert.glb",
@@ -104930,7 +105641,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten_beschaedigt.glb",
@@ -104966,7 +105680,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunker_schott_2x2_signal_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten_zerstoert.glb",
@@ -104996,7 +105713,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte.glb",
@@ -105033,7 +105753,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte_verwittert.glb",
@@ -105070,7 +105793,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte_beschaedigt.glb",
@@ -105107,7 +105833,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte_zerstoert.glb",
@@ -105138,7 +105867,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn.glb",
@@ -105175,7 +105907,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn_verwittert.glb",
@@ -105212,7 +105947,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn_beschaedigt.glb",
@@ -105249,7 +105987,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn_zerstoert.glb",
@@ -105280,7 +106021,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten.glb",
@@ -105317,7 +106061,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten_verwittert.glb",
@@ -105354,7 +106101,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten_beschaedigt.glb",
@@ -105391,7 +106141,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten_zerstoert.glb",
@@ -105422,7 +106175,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_sicherheitstuer_bunker_1x2": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2.glb",
@@ -105459,7 +106215,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte.glb",
@@ -105496,7 +106255,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte_verwittert.glb",
@@ -105533,7 +106295,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte_beschaedigt.glb",
@@ -105570,7 +106335,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte_zerstoert.glb",
@@ -105601,7 +106369,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn.glb",
@@ -105638,7 +106409,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn_verwittert.glb",
@@ -105675,7 +106449,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn_beschaedigt.glb",
@@ -105712,7 +106489,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn_zerstoert.glb",
@@ -105743,7 +106523,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten.glb",
@@ -105780,7 +106563,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten_verwittert.glb",
@@ -105817,7 +106603,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten_beschaedigt.glb",
@@ -105854,7 +106643,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten_zerstoert.glb",
@@ -105885,7 +106677,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertuer_doppel_2x2": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2.glb",
@@ -105922,7 +106717,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte.glb",
@@ -105959,7 +106757,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte_verwittert.glb",
@@ -105996,7 +106797,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte_beschaedigt.glb",
@@ -106033,7 +106837,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte_zerstoert.glb",
@@ -106064,7 +106871,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn.glb",
@@ -106101,7 +106911,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn_verwittert.glb",
@@ -106138,7 +106951,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn_beschaedigt.glb",
@@ -106175,7 +106991,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn_zerstoert.glb",
@@ -106206,7 +107025,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten.glb",
@@ -106243,7 +107065,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten_verwittert.glb",
@@ -106280,7 +107105,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten_beschaedigt.glb",
@@ -106317,7 +107145,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten_zerstoert.glb",
@@ -106348,7 +107179,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x2": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2.glb",
@@ -106385,7 +107219,10 @@
     2,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte.glb",
@@ -106422,7 +107259,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte_verwittert.glb",
@@ -106459,7 +107299,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte_beschaedigt.glb",
@@ -106496,7 +107339,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte_zerstoert.glb",
@@ -106527,7 +107373,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn.glb",
@@ -106564,7 +107413,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn_verwittert.glb",
@@ -106601,7 +107453,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn_beschaedigt.glb",
@@ -106638,7 +107493,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn_zerstoert.glb",
@@ -106669,7 +107527,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten.glb",
@@ -106706,7 +107567,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten_verwittert.glb",
@@ -106743,7 +107607,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten_beschaedigt.glb",
@@ -106780,7 +107647,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten_zerstoert.glb",
@@ -106811,7 +107681,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_bunkertor_doppel_3x3": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3.glb",
@@ -106848,7 +107721,10 @@
     3,
     1
    ],
-   "unterkante_y": 0.0
+   "unterkante_y": 0.0,
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
   },
   "ls_block_gasflasche_11kg_grau_1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_1_beschaedigt.glb",
@@ -106872,18 +107748,18 @@
   "ls_block_gasflasche_11kg_grau_1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_1_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "grau",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -106910,18 +107786,18 @@
   "ls_block_gasflasche_11kg_grau_2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_2_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "grau",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -106948,18 +107824,18 @@
   "ls_block_gasflasche_11kg_grau_3_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_3_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "grau",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -106986,18 +107862,18 @@
   "ls_block_gasflasche_11kg_grau_4_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_4_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "grau",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -107024,18 +107900,18 @@
   "ls_block_gasflasche_11kg_rot_1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_rot_1_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "rot",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -107062,18 +107938,18 @@
   "ls_block_gasflasche_11kg_rot_2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_rot_2_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "rot",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -107100,18 +107976,18 @@
   "ls_block_gasflasche_11kg_rot_3_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_rot_3_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "rot",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
@@ -107138,18 +108014,18 @@
   "ls_block_gasflasche_11kg_rot_4_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_rot_4_zerstoert.glb",
    "masse_m": [
-    0.59,
     0.3,
+    0.59,
     0.3
    ],
    "funktion": "requisit",
    "variante": "rot",
    "zustand": "zerstoert",
-   "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
+   "zustand_info": "verbeult (45 mm), zweite Beule (Lord-Regel 16.12.: steht weiter in der Zelle, nicht umgekippt)",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand",
    "raster": [
-    1,
     0,
+    1,
     0
    ],
    "unterkante_y": 0.0
