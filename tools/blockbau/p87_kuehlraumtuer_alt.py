@@ -138,15 +138,17 @@ def spuren_mat(zust):
         for yb in (0.25, 1.0, 1.75):
             v = int((1 - (yb - Y0) / (Y1 - Y0)) * Hh)
             lr = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); dr_ = ImageDraw.Draw(lr)
-            for _ in range(3):                         # weich auslaufend, oben breit, braun, verschieden lang
-                x = rng.uniform(40, 230); L = rng.uniform(50, 220) * st; b0 = rng.uniform(7, 14); dx = rng.normal(0, 4)
-                for k in range(12):
-                    f0, f1 = k / 12, (k + 1) / 12; w0, w1 = b0 * (1 - f0) ** 1.4 + 1, b0 * (1 - f1) ** 1.4 + 1
-                    al = int(185 * (1 - f0) ** 0.8)
+            x0 = rng.uniform(80, 150)                    # Rostwolke direkt am Band + weiche, ungleichmaessige Fahne (wie Wasserfleck)
+            for _ in range(6):
+                cx, cy = x0 + rng.normal(0, 22), v + rng.normal(0, 8); rr = rng.uniform(10, 22)
+                dr_.ellipse((cx - rr * 1.4, cy - rr * 0.7, cx + rr * 1.4, cy + rr * 0.7), fill=(112, 74, 42, int(rng.uniform(100, 140))))
+            for _ in range(int(rng.integers(1, 3))):
+                x = x0 + rng.normal(0, 15); L = rng.uniform(90, 260) * st; b0 = rng.uniform(14, 24); dx = rng.normal(0, 6)
+                for k in range(16):
+                    f0, f1 = k / 16, (k + 1) / 16; w0 = b0 * (0.75 + 0.5 * rng.random()) * (1 - 0.5 * f0); w1 = b0 * (0.75 + 0.5 * rng.random()) * (1 - 0.5 * f1)
                     dr_.polygon([(x + dx * f0 - w0 / 2, v + L * f0), (x + dx * f0 + w0 / 2, v + L * f0), (x + dx * f1 + w1 / 2, v + L * f1), (x + dx * f1 - w1 / 2, v + L * f1)],
-                                fill=(92, 56, 34, al))
-                dr_.ellipse((x - b0, v - b0 * 0.6, x + b0, v + b0 * 0.6), fill=(86, 50, 30, 190))
-            im = Image.alpha_composite(im, lr.filter(ImageFilter.GaussianBlur(2.2)))
+                                fill=(112, 76, 46, int(135 * (1 - f0) ** 1.0)))
+            im = Image.alpha_composite(im, lr.filter(ImageFilter.GaussianBlur(5.0)))
     if zust in ("beschaedigt", "zerstoert"):          # Kratzer (Hubwagen) mit hellem Grund
         d = ImageDraw.Draw(im)
         U = lambda x: (x - 0.004) / (BW - 0.004) * W; V = lambda y: (1 - (y - Y0) / (Y1 - Y0)) * Hh
