@@ -650,7 +650,7 @@ void fragment() {
 				c *= (1.0 + clamp(gk * 1.8, -0.10, 0.08) * kont) * mix(1.0, wmk_ton(u, wpos.y, ebene), kont);
 			}
 			if (an.y < 0.5) {
-				float oben = oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0;
+				float oben = oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 4.0) * 4.0;
 				c *= verwitterung(u, wpos.y, oben, ebene);
 			}
 		}

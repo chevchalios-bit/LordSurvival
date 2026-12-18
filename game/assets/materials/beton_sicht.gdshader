@@ -99,7 +99,7 @@ void fragment() {
 			float gk = dot(textureLod(alb, gv, 5.0).rgb - textureLod(alb, gv, 20.0).rgb, vec3(0.333));
 			c *= (1.0 + clamp(gk * 1.6, -0.08, 0.06)) * wmk_ton(u, wpos.y, ebene);
 		}
-		if (an.y < 0.5) c *= verwitterung(u, wpos.y, oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0, ebene);
+		if (an.y < 0.5) c *= verwitterung(u, wpos.y, oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 4.0) * 4.0, ebene);
 	}
 	if (max(an.x, max(an.y, an.z)) < 0.96) c *= 0.74 + 0.3 * vn(wm * 60.0);      // Fase und Abplatzer: dunkle, koernige Bruchflaeche
 	if (wnrm.y < -0.5) { c *= 1.35; EMISSION = c * 0.07; }   // Sturzunterseite liegt im Schatten: Struktur lesbar halten
