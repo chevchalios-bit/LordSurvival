@@ -1,6 +1,6 @@
 # Waldstreu-Atlas fürs Gelände (Lord 18.12.: Waldboden „wie aus einem Guss“, Referenzen referenz_intern/waldboden_lord_18-12/).
 # Quelle: Quixel-Megascans-Decals über Fab (Fab Standard License, nur privat), Kopie auf dem PC _ta_pruef\waldboden_18-12\.
-# Schreibt game/assets/materials/ground/streu_albedo.webp: 8 Lagen 1024² senkrecht gestapelt, RGB = Farbe, A = Deckung.
+# Schreibt game/assets/materials/ground/streu_albedo.webp: 10 Lagen 1024² senkrecht gestapelt, RGB = Farbe, A = Deckung.
 # Durchsichtige Stellen bekommen die gewichtete Umgebungsfarbe (sonst dunkle Säume in den Mip-Stufen).
 #   python3 -I waldstreu_atlas.py <quellordner> <ziel.webp>
 import sys, os
@@ -14,6 +14,8 @@ LAGEN = [  # Ordner, Dateistamm  (Reihenfolge = Lagenindex im terrain.gdshader)
     ("Fallen_Leaves_And_Twigs_a1d19b", "Fallen_Leaves_And_Twigs_shmkcqg"),  # 5 Laub + Zweige
     ("Pine_Cones_6c2420", "Pine_Cones_sgmlfzh"),                       # 6 Zapfen
     ("Scattered_Sticks_And_Twigs_f782dd", "Scattered_Sticks_And_Twigs_skdqukl"),  # 7 einzelne Stöcke
+    ("../waldboden_18-12b/Moss_Patch_b5fad4", "Moss_Patch_tjxpndh"),   # 8 Moospolster (Welle B)
+    ("../waldboden_18-12b/Moss_5a5c5c", "Moss_sikqyan"),               # 9 Moosflecken (Welle B)
 ]
 N = 1024
 

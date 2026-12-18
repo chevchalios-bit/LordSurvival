@@ -53,6 +53,7 @@ uniform vec3 streu_ton = vec3(0.66, 0.70, 0.66);   // Scans sind orange fotograf
 uniform float streu_saett = 0.55;
 uniform float streu_deck = 2.6;                   // Deckung des Teppichs (Alpha × Faktor): durchgehend statt Flecken
 uniform float streu_fern = 60.0;
+uniform vec3 moos_ton = vec3(1.25, 1.45, 1.0);   // Moos (Lagen 8/9) sattgrün wie Referenz 02
 
 float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
 
@@ -308,6 +309,15 @@ void fragment() {
 			vec3 fa = mix(vec3(dot(sa.rgb, LW)), sa.rgb, streu_saett) * streu_ton;
 			vec3 fb = mix(vec3(dot(sb.rgb, LW)), sb.rgb, streu_saett + 0.2) * streu_ton;
 			c = mix(c, fa, dA);
+			// Moosflecken (Referenz 02/04): eigene Abtastung nur in Moosregionen (2–6 m Flecken), unter den Zweigen
+			float mo = smoothstep(0.58, 0.78, wr(wpos.xz * 0.21 + vec2(43.0, 17.0)) * 0.7 + g_fl * 0.3) * st_m;
+			if (mo > 0.01) {
+				vec2 qm = mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * wpos.xz;
+				vec4 sm = texture(streu_alb, vec3(qm / (streu_meter * 1.3) + vec2(0.13, 0.52), wr(wpos.xz * 0.09 + vec2(2.0, 9.0)) > 0.5 ? 8.0 : 9.0));
+				float dM = clamp(sm.a * 1.6, 0.0, 1.0) * mo;
+				c = mix(c, sm.rgb * moos_ton, dM);
+				s_n.xy *= 1.0 - 0.5 * dM;
+			}
 			c = mix(c, fb, dB);
 			s_rough = mix(s_rough, 0.9, max(dA, dB));
 			s_n.xy *= 1.0 - 0.6 * dA;            // Streu deckt Kiesel/Steine des Scans zu

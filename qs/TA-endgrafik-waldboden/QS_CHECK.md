@@ -47,7 +47,7 @@ Je Abschnitt nah ~80 Farne + ~14 Äste ≈ 0,2 Mio. Dreiecke ohne Schatten, Alph
 
 ## Runde 4/5 (18.12., Lord: „aufgesetzt“, „wie aus einem Guss“)
 - R4 2505b37: Scan-Shader boden_scan (Fuß in Bodenlage, Streu oben, Farbangleich), Farne um Stücke.
-- R5: Gelände-Streuteppich (Megascans-Decals, 8 Lagen), Walddichte je Geländeecke (UV.x = WorldGen.Forest), LS_AUS=waldstreu. Test BaumScanTest 50/50, TerrainPool/Preload 31/31, Endgrafik 38/38.
+- R5: Gelände-Streuteppich (Megascans-Decals, 10 Lagen inkl. Moos), Walddichte je Geländeecke (UV.x = WorldGen.Forest), LS_AUS=waldstreu. Test BaumScanTest 50/50, TerrainPool/Preload 31/31, Endgrafik 38/38.
 - Quellenprüfung: Lords Fab-Bibliothek (Asset-Suche lud Welle A/B Neu_18-12), Poly Haven (kein Nadelstreu-Decal), eigene Scans → Fab-Decals gewählt.
 - Liste P: offen. Zusatz je Waldpixel bis 60 m: 2 Abtastungen (Array 8×1024² BPTC ≈ 11 MB VRAM). LP-Messung 2505b37: +0,05 ms/+155 MB (ohne Streu). Neu messen.
 - Spielnachweis: offen (LP-Kamera mit Scan im Vordergrund nötig).
