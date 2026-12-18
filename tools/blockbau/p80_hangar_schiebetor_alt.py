@@ -110,7 +110,10 @@ def auflage_mat(st, beulen):
     rgb = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)
     def mix(c, al):
         nonlocal rgb, a
-        al = np.clip(al, 0, 1); rgb = rgb * (1 - al[..., None]) + np.array(c, np.float32) * al[..., None]; a = 1 - (1 - a) * (1 - al)
+        ueber(np.broadcast_to(np.array(c, np.float32), rgb.shape), np.clip(al, 0, 1))
+    def ueber(c, al):                                                                     # Alpha-'over' richtig (sonst dunkeln Teildeckungen ab)
+        nonlocal rgb, a
+        na = al + a * (1 - al); rgb = (c * al[..., None] + rgb * (a * (1 - al))[..., None]) / np.maximum(na, 1e-4)[..., None]; a = na
     mix((74, 64, 50), unten * (0.3 + 0.2 * st) * (0.6 + 0.4 * wolke))                    # Spritzschmutz
     mix((112, 66, 36), unten * np.clip(wolke * 1.4 - 0.3, 0, 1) ** 1.4 * (0.35 + 0.25 * st))  # Rost unten
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -132,7 +135,7 @@ def auflage_mat(st, beulen):
             u = (x - B0) / bw * W + rng.normal(0, 4); v = (Y1 - yr) / bh * H + rng.normal(0, 10)
             for k in range(int(rng.integers(2, 5))):                                         # mehrere ueberlappende Tupfer = unregelmaessiger Rand
                 ox, oy = rng.normal(0, 6), rng.normal(0, 10); s_ = rng.uniform(5, 12) * (1 + 0.25 * st)
-                dr.ellipse((u + ox - s_ * 0.8, v + oy - s_, u + ox + s_ * 0.8, v + oy + s_), fill=(176, 104, 46, int(rng.uniform(90, 150))))
+                dr.ellipse((u + ox - s_ * 0.8, v + oy - s_, u + ox + s_ * 0.8, v + oy + s_), fill=(170, 98, 42, int(rng.uniform(150, 215))))
             if rng.random() < 0.45:
                 L = rng.uniform(20, 70) * (1 + 0.4 * st)
                 for k in range(8):
@@ -141,7 +144,7 @@ def auflage_mat(st, beulen):
     ra = np.asarray(rr, np.float32); a0 = ra[..., 3:] / 255
     pm = np.asarray(Image.fromarray(np.clip(ra[..., :3] * a0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32)
     am = np.asarray(Image.fromarray(ra[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
-    mix_c = pm / np.maximum(am[..., None], 1e-3); rgb = rgb * (1 - am[..., None]) + np.clip(mix_c, 0, 255) * am[..., None]; a = 1 - (1 - a) * (1 - am)
+    ueber(np.clip(pm / np.maximum(am[..., None], 1e-3), 0, 255), am)
     for (cx, cy, rx, ry, t_, ang) in beulen:                                                 # Abrieb blank + Rostsaum an der Beule
         u, v = (cx - B0) / bw * W, (Y1 - cy) / bh * H; ex, ey = rx / bw * W, ry / bh * H
         for k in range(5):
@@ -155,7 +158,7 @@ def auflage_mat(st, beulen):
     pm = Image.fromarray(np.clip(la[..., :3] * al0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4))
     am = Image.fromarray(la[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4))
     al2 = np.asarray(am, np.float32) / 255; c2 = np.asarray(pm, np.float32) / np.maximum(al2[..., None], 1e-3)
-    rgb = rgb * (1 - al2[..., None]) + np.clip(c2, 0, 255) * al2[..., None]; a = 1 - (1 - a) * (1 - al2)
+    ueber(np.clip(c2, 0, 255), al2)
     img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a * 255, 0, 255)]).astype(np.uint8), "RGBA")
     b0 = io.BytesIO(); img.save(b0, "PNG")
     m = Mat("ls_hgt_auflage_%d_%d" % (st, zlib.crc32(repr(key).encode()) % 10000), "x",
