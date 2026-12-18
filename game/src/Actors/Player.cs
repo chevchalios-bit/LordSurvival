@@ -639,12 +639,15 @@ public partial class Player : CharacterBody3D
     /// <summary>Kraftangriff (Rechtsklick, Schalter „kraftangriff“): nur mit Nahkampfwaffe in der Hand. Gibt true zurück, wenn die Taste dafür verbraucht wurde.</summary>
     public bool PowerAttackKey()
     {
+        if (_kraftProbe && !GameRules.PowerAttackOn) GameRules.Set("kraftangriff", 1f);
         if (!GameRules.PowerAttackOn || BuildMode || Input.MouseMode != Input.MouseModeEnum.Captured) return false;
         var def = Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust");
         if (def.Fern) return false;
         Attack(true);
         return true;
     }
+
+    private static readonly bool _kraftProbe = System.Environment.GetEnvironmentVariable("LS_KRAFTPROBE") == "1";   // Messschalter: Kraftangriff an, Log je Schlag
 
     private void Attack(bool power = false)
     {
@@ -654,7 +657,7 @@ public partial class Player : CharacterBody3D
         float cost = power ? PowerAttack.Cost(MeleeStamina(def)) : MeleeStamina(def);
         float stun = power ? PowerAttack.StunSeconds(Surv.Stamina / MathF.Max(1f, Surv.StaminaMax)) : 0f;
         if (!Surv.UseStamina(cost)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
-        if (power) Surv.StunRegen(stun);
+        if (power) { Surv.StunRegen(stun); if (_kraftProbe) GD.Print($"KRAFTPROBE {def.Id}: Kosten {cost:0.0} (normal {MeleeStamina(def):0.0}), Ausdauer danach {Surv.Stamina:0.0}, Pause {stun:0.00} s, Schadensfaktor {PowerAttack.DamageFactor:0.0}"); }
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
