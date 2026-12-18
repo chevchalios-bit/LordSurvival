@@ -236,23 +236,51 @@ public partial class WandSchutt : Node3D
     internal int HaufenNeuGebaut;
 
     /// <summary>Haufen eines Baus zeigen (nach Einschlag/Laden). Unveränderte Haufen behalten ihr Netz; nur neue oder gewachsene werden
-    /// vernetzt (Leistungsprüfer 18.12.: alle Haufen je Rakete neu vernetzt = ~17 MB Belegung je Rakete im Hauptfaden). Kollision: Spieler/Zombies
-    /// laufen darüber, Stücke bleiben darauf liegen.</summary>
+    /// vernetzt (Leistungsprüfer 18.12.: alle Haufen je Rakete neu vernetzt = ~17 MB Belegung je Rakete im Hauptfaden). Neue Haufen
+    /// entstehen über mehrere Bilder (Runde 7: ~4 neue Haufen je Rakete à ~2 ms Cloud in einem Bild), siehe <see cref="HaufenAbarbeiten"/>.
+    /// Kollision: Spieler/Zombies laufen darüber, Stücke bleiben darauf liegen.</summary>
     public void HaufenZeigen(Structure st)
     {
         _haufen.TryGetValue(st, out var alt);
         var neu = new List<(SchuttHaufen h, Node3D n)>(st.Haufen.Count);
+        var genommen = alt != null ? new bool[alt.Count] : null;
         foreach (var h in st.Haufen)
         {
             int ai = -1;
-            if (alt != null) for (int i = 0; i < alt.Count; i++) if (alt[i].n != null && IsInstanceValid(alt[i].n) && alt[i].h.Identisch(h)) { ai = i; break; }
-            if (ai >= 0) { neu.Add(alt[ai]); alt[ai] = (alt[ai].h, null); continue; }
-            neu.Add((h, HaufenKnoten(h)));
-            HaufenNeuGebaut++;
+            if (alt != null)
+                for (int i = 0; i < alt.Count; i++)
+                    if (!genommen[i] && (alt[i].n == null || IsInstanceValid(alt[i].n)) && alt[i].h.Identisch(h)) { ai = i; break; }
+            if (ai >= 0) { neu.Add(alt[ai]); genommen[ai] = true; if (alt[ai].n == null) _haufenOffen = true; continue; }
+            neu.Add((h, null));   // wird in HaufenAbarbeiten vernetzt
+            _haufenOffen = true;
         }
-        if (alt != null) foreach (var (_, n) in alt) if (n != null && IsInstanceValid(n)) n.QueueFree();
+        if (alt != null) for (int i = 0; i < alt.Count; i++) if (!genommen[i] && alt[i].n != null && IsInstanceValid(alt[i].n)) alt[i].n.QueueFree();
         _haufen[st] = neu;
     }
+
+    private bool _haufenOffen;
+    /// <summary>Budget je Bild für neue Haufen (mindestens einer je Bild).</summary>
+    public static double HaufenBudgetMs = 1.5;
+
+    /// <summary>Offene Haufen vernetzen, bis das Budget um ist (≤ 0 = alle). true = es bleiben welche.</summary>
+    public bool HaufenAbarbeiten(double budgetMs)
+    {
+        if (!_haufenOffen) return false;
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        bool eins = false;
+        foreach (var liste in _haufen.Values)
+            for (int i = 0; i < liste.Count; i++)
+            {
+                if (liste[i].n != null) continue;
+                if (eins && budgetMs > 0 && System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds >= budgetMs) return true;
+                liste[i] = (liste[i].h, HaufenKnoten(liste[i].h));
+                HaufenNeuGebaut++; eins = true;
+            }
+        _haufenOffen = false;
+        return false;
+    }
+
+    public override void _Process(double delta) => HaufenAbarbeiten(HaufenBudgetMs);
 
     private Node3D HaufenKnoten(in SchuttHaufen h)
     {
@@ -269,12 +297,27 @@ public partial class WandSchutt : Node3D
         if (anzahl > 0)
         {
             var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Einheit(key), InstanceCount = anzahl };
-            for (int i = 0; i < anzahl; i++) { mm.SetInstanceTransform(i, brocken[i]); mm.SetInstanceColor(i, Ton(brocken[i].Origin + h.Fuss, 0.25f)); }
+            mm.Buffer = MmPuffer(brocken, anzahl, h.Fuss);   // ein Aufruf statt zwei je Stück (Runde 7)
             body.AddChild(new MultiMeshInstance3D { Multimesh = mm });
         }
         AddChild(body);
         body.GlobalPosition = h.Fuss;
         return body;
+    }
+
+    /// <summary>MultiMesh-Puffer (je Stück 12 Werte Transform zeilenweise + 4 Farbe), Farbe wie <see cref="Ton"/> mit Staub 0,25.</summary>
+    private static float[] MmPuffer(Transform3D[] xf, int n, Vector3 fuss)
+    {
+        var f = new float[n * 16];
+        for (int i = 0; i < n; i++)
+        {
+            var b = xf[i].Basis; var o = xf[i].Origin; int k = i * 16;
+            f[k] = b.Row0.X; f[k + 1] = b.Row0.Y; f[k + 2] = b.Row0.Z; f[k + 3] = o.X;
+            f[k + 4] = b.Row1.X; f[k + 5] = b.Row1.Y; f[k + 6] = b.Row1.Z; f[k + 7] = o.Y;
+            f[k + 8] = b.Row2.X; f[k + 9] = b.Row2.Y; f[k + 10] = b.Row2.Z; f[k + 11] = o.Z;
+            var c = Ton(o + fuss, 0.25f); f[k + 12] = c.R; f[k + 13] = c.G; f[k + 14] = c.B; f[k + 15] = c.A;
+        }
+        return f;
     }
 
     /// <summary>Helligkeit je Stück (gebrannte Steine streuen), deterministisch aus der Lage.</summary>
@@ -303,7 +346,7 @@ public partial class WandSchutt : Node3D
     /// <summary>Gespeicherten Schutt eines Baus anzeigen.</summary>
     public void Laden(Structure st)
     {
-        if (st.Haufen.Count > 0) HaufenZeigen(st);
+        if (st.Haufen.Count > 0) { HaufenZeigen(st); HaufenAbarbeiten(0); }
         foreach (var t in st.SchuttLiegt) Zeigen(st, t.Groesse, Key(t), new Transform3D(t.Rot, t.Pos));
     }
 }

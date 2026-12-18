@@ -733,9 +733,12 @@ public sealed partial class Structure
     public bool Poll()
     {
         if (_bruchTask != null) PollBruch();
+        // Lochkollisionen über mehrere Bilder (Runde 7, PC 4fe6e2ad: alle Lochformen eines Neuaufbaus in einem Bild = bis 23 ms Cloud)
+        bool kollision = _kollisionOffen && _upload == null;
+        if (kollision) { _kollisionOffen = LochKollision(KollisionBudgetMs); KollisionSchritte++; }
         if (_upload == null)
         {
-            if (_task == null || !_task.IsCompleted) return false;
+            if (_task == null || !_task.IsCompleted) return kollision;   // Kollisionsschritt zählt als Arbeit dieses Bilds
             var res = _task.Result;
             var groups = _building;
             _task = null; _building = null;
@@ -774,12 +777,18 @@ public sealed partial class Structure
         }
         if (_upload.Count > 0 || _uploadGruppe != null) return true;
         _upload = null;
-        LochKollision();
+        _kollisionOffen = LochKollision(KollisionBudgetMs);
         if (_dirty.Count > 0 && _task == null) StartRebuild();   // ein Neuaufbau darf schon während des Uploads laufen
         return true;
     }
 
-    public bool Busy => _task != null || _upload != null || _uploadGruppe != null || _dirty.Count > 0 || BruchBeschaeftigt;
+    public bool Busy => _task != null || _upload != null || _uploadGruppe != null || _dirty.Count > 0 || _kollisionOffen || BruchBeschaeftigt;
+    /// <summary>Lochkollisionen noch nicht alle gebaut (Rest im nächsten Bild).</summary>
+    private bool _kollisionOffen;
+    /// <summary>Budget je Bild für neue Lochkollisionen (Jolt baut die Netzform beim Setzen); mindestens ein Teil je Bild.</summary>
+    public static double KollisionBudgetMs = 0.5;
+    /// <summary>Zähler für Tests: Bilder mit einem nachgeholten Kollisionsschritt.</summary>
+    internal int KollisionSchritte;
 
     public void RequestRebuild(int group = -1)
     {

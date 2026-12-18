@@ -100,15 +100,16 @@ public readonly struct SchuttHaufen
         return Hoehe * (MathF.Pow(b, 0.65f) + Buckel(s, tt) * MathF.Min(1f, b * 3f)) + Brocken(d.Dot(Laengs), d.Dot(Aussen), Seed, stein) * MathF.Min(1f, b * 4f);
     }
 
-    /// <summary>Netz (lokal zu Fuss): Gitter über Länge × Weite, Ränder 2 cm in den Boden, UV2 = Bruchfläche.</summary>
+    /// <summary>Netz (lokal zu Fuss): Gitter über Länge × Weite, Ränder 2 cm in den Boden, UV2 = Bruchfläche.
+    /// Runde 7 (PC 4fe6e2ad): Felder statt SurfaceTool (je Punkt vier Aufrufe in die Engine, ~9 ms je Haufen im Hauptfaden);
+    /// Normalen wie SurfaceTool.GenerateNormals: Summe der Flächennormalen (Plane(p0,p1,p2)) je Gitterpunkt, normiert.</summary>
     public ArrayMesh Netz(Material mat, out Vector3[] dreiecke)
     {
         const int NS = 40, NT = 18;   // Umriss bis 1,31 × Weite, seitlich verschoben bis ±0,26
+        const int NP = (NS + 1) * (NT + 1);
         float D = Weite, L = Laenge * 0.5f;
         var la = Laengs;
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-        var pos = new Vector3[(NS + 1) * (NT + 1)];
+        var pos = new Vector3[NP];
         for (int j = 0; j <= NT; j++)
         for (int i = 0; i <= NS; i++)
         {
@@ -117,40 +118,49 @@ public readonly struct SchuttHaufen
             float h = HoeheBei(w);
             pos[j * (NS + 1) + i] = la * (s * L) + Aussen * (t * D) + Vector3.Up * (h < 0 ? -0.02f : h);
         }
-        var tris = new List<Vector3>();
+        // Dreiecke als Gitterindizes (gleiche Reihenfolge und Drehsinn wie vorher), ganz unter dem Boden liegende weg (Leistung)
+        var idx = new int[NS * NT * 6]; int n = 0;
+        void Tri(int i0, int i1, int i2)
+        {
+            Vector3 p0 = pos[i0], p1 = pos[i1], p2 = pos[i2];
+            // Godot: Vorderseite im Uhrzeigersinn (von oben gesehen Kreuzprodukt nach unten)
+            if ((p1 - p0).Cross(p2 - p0).Y > 0) (i1, i2) = (i2, i1);
+            if (pos[i0].Y > -0.015f || pos[i1].Y > -0.015f || pos[i2].Y > -0.015f) { idx[n++] = i0; idx[n++] = i1; idx[n++] = i2; }
+        }
         for (int j = 0; j < NT; j++)
         for (int i = 0; i < NS; i++)
         {
             int a = j * (NS + 1) + i, b = a + 1, c = a + NS + 1, d = c + 1;
-            // Godot: Vorderseite im Uhrzeigersinn (von oben gesehen Kreuzprodukt nach unten)
-            void Tri(Vector3 p0, Vector3 p1, Vector3 p2)
-            {
-                if ((p1 - p0).Cross(p2 - p0).Y > 0) (p1, p2) = (p2, p1);
-                tris.Add(p0); tris.Add(p1); tris.Add(p2);
-            }
-            Tri(pos[a], pos[b], pos[c]); Tri(pos[b], pos[d], pos[c]);
+            Tri(a, b, c); Tri(b, d, c);
         }
-        // ganz unter dem Boden liegende Dreiecke weglassen (Leistung)
-        var keep = new List<Vector3>(tris.Count);
-        for (int k = 0; k < tris.Count; k += 3)
-            if (tris[k].Y > -0.015f || tris[k + 1].Y > -0.015f || tris[k + 2].Y > -0.015f) { keep.Add(tris[k]); keep.Add(tris[k + 1]); keep.Add(tris[k + 2]); }
+        var nrmG = new Vector3[NP];
+        for (int k = 0; k < n; k += 3)
+        {
+            Vector3 p0 = pos[idx[k]], p1 = pos[idx[k + 1]], p2 = pos[idx[k + 2]];
+            var fn = (p0 - p2).Cross(p0 - p1).Normalized();
+            nrmG[idx[k]] += fn; nrmG[idx[k + 1]] += fn; nrmG[idx[k + 2]] += fn;
+        }
         var ton = Art switch
         {
             Fracture.Break.Ziegel => new Color(0.78f, 0.5f, 0.4f), Fracture.Break.Holz => new Color(0.5f, 0.42f, 0.33f),
             Fracture.Break.Metall => new Color(0.55f, 0.5f, 0.46f), _ => new Color(0.7f, 0.69f, 0.67f),   // Betonschutt grau mit Staub, nicht weiß (wb62: hell wie Schnee)
         };
-        foreach (var v in keep)
+        var v = new Vector3[n]; var nr = new Vector3[n]; var uv = new Vector2[n]; var uv2 = new Vector2[n]; var col = new Color[n];
+        for (int k = 0; k < n; k++)
         {
+            var p = pos[idx[k]];
+            v[k] = p; nr[k] = nrmG[idx[k]].Normalized(); uv[k] = new Vector2(p.X, p.Z);
             // Tiefe im Bruch: oben frisch, unten staubig/dunkel (UV2.y)
-            st.SetUV(new Vector2(v.X, v.Z));
-            st.SetUV2(new Vector2(1f, Math.Clamp(0.25f + v.Y * 1.5f, 0f, 1f)));
-            st.SetColor(ton);
-            st.AddVertex(v);
+            uv2[k] = new Vector2(1f, Math.Clamp(0.25f + p.Y * 1.5f, 0f, 1f)); col[k] = ton;
         }
-        st.GenerateNormals();
-        st.SetMaterial(mat);
-        dreiecke = keep.ToArray();
-        return st.Commit();
+        var arr = new Godot.Collections.Array(); arr.Resize((int)Mesh.ArrayType.Max);
+        arr[(int)Mesh.ArrayType.Vertex] = v; arr[(int)Mesh.ArrayType.Normal] = nr; arr[(int)Mesh.ArrayType.TexUV] = uv;
+        arr[(int)Mesh.ArrayType.TexUV2] = uv2; arr[(int)Mesh.ArrayType.Color] = col;
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+        mesh.SurfaceSetMaterial(0, mat);
+        dreiecke = v;
+        return mesh;
     }
 
     /// <summary>Brocken auf der Oberfläche (lokal zu Fuss): Anzahl nach Fläche und Stückgröße, halb eingesunken, Neigung folgt grob der

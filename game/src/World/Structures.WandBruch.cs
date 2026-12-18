@@ -372,12 +372,17 @@ public sealed partial class Structure
 
     /// <summary>Hauptfaden nach Upload: Teile mit neuem Lochnetz bekommen eine eigene Kollision nach Lochform (Schüsse und Spieler gehen durch
     /// das Loch, Master v19 04d „Kollision nach Form“) und verlassen den Sammel-Abschnitt.</summary>
-    private void LochKollision()
+    /// <param name="budgetMs">Zeitbudget (≤ 0 = alle); mindestens ein Teil. Rückgabe: es bleiben Teile für das nächste Bild.</param>
+    private bool LochKollision(double budgetMs = 0)
     {
-        if (Body == null) return;
+        if (Body == null) return false;
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        bool rest = false, eins = false;
         foreach (var p in Pieces)
         {
             if (!p.KollisionNeu) continue;
+            if (eins && budgetMs > 0 && System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds >= budgetMs) { rest = true; break; }
+            eins = true;
             p.KollisionNeu = false;
             if (!p.Alive || !p.Collide) continue;
             var faces = p.BruchKollision;
@@ -399,6 +404,7 @@ public sealed partial class Structure
             else if (p.LochKoerper != null) { p.LochKoerper.QueueFree(); p.LochKoerper = null; }
         }
         FlushChunks();
+        return rest;
     }
 
     // ------------------------------------------------------------------ Berechnung (rein, Hintergrund)

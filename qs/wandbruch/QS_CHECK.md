@@ -115,3 +115,11 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - Abhilfe: Nachbarlisten als verkettete Listen in flachen Feldern (Reihenfolge wie vorher), Ring-Listen aus der Werkbank, Werkbankfelder mindestens 32 K Plätze, Kanten-/Dreieckslisten vorab groß, Vorrat bis 256 MB.
 - Cloud-Messlauf (16 Raketen): Raketenphase 327 → 198 MB (Runde 4: 823 MB). Hash-Proben unverändert.
 - Suite 347/348 (nur Zombie-Simulation-Zeitmessung p99 im Cloud-Rauschen, Code nicht berührt), Rauchtest ok.
+
+## Runde 7 (nach PC-Messung 4fe6e2ad „wand5“)
+- PC 4fe6e2ad: gc1 halbiert (Median ~8 ms), Bilder >13,99 ms aber gleich (17/26/18) → die übrigen langen Bilder sind Hauptfaden-Arbeit, nicht GC.
+- Cloud-Zeitmessung je Abschnitt (Hauptfaden, 16 Raketen): Treffer-Übernahme Ø 3,1 / max 26 ms, davon neue Schutthaufen Ø 9 ms je Rakete (~4 neue Haufen à ~2 ms); Lochkollisionen eines Neuaufbaus alle in einem Bild, bis 23 ms (je Teil ≤ 4,4 ms, < 5000 Dreiecke).
+- Abhilfe: neue Schutthaufen in eine Warteschlange, je Bild 1,5 ms (mind. einer; Laden sofort alle); Lochkollisionen je Bild 0,5 ms (mind. ein Teil), Busy bleibt bis alle gebaut; Haufen-Netz aus Feldern statt SurfaceTool (Normalen wie GenerateNormals), Brocken-MultiMesh über einen Puffer.
+- Cloud danach: Treffer-Übernahme Ø 1,0 / max 12,6 ms. Hash-Proben unverändert. Test „Runde 5“ erweitert (Haufen 1 je Bild, Lochkollision über mehrere Bilder, am Ende alle Körper da).
+- Bekannt: Stücke, die vor dem Haufen landen, liegen ein paar Bilder lang ohne Haufen-Kollision (Ablage über Strahl) → höchstens wenige cm tiefer; Kollision einer neuen Lochform kommt einige Bilder nach dem sichtbaren Loch.
+- Suite 348/348 (zweiter Lauf; erster Lauf nur Zombie-Zeitmessung im Cloud-Rauschen, Ø doppelt so hoch, Code nicht berührt), Rauchtest ok.

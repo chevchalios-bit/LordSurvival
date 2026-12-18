@@ -471,7 +471,7 @@ public static class WandBruchTest
             return (ok, string.Join("; ", info));
         });
 
-        Try("Wandbruch Runde 5: Vorrat nimmt verworfene Baukästen samt UV2/CUSTOM0 zurück, Haufen ohne Änderung nicht neu vernetzt", () =>
+        Try("Wandbruch Runde 5: Vorrat nimmt verworfene Baukästen samt UV2/CUSTOM0 zurück, Haufen ohne Änderung nicht neu vernetzt, neue Haufen und Lochkollisionen über mehrere Bilder", () =>
         {
             var info = new List<string>(); bool ok = true;
             if (Structure.Mats == null) Structure.InitMaterials();
@@ -504,13 +504,35 @@ public static class WandBruchTest
             var h1 = new SchuttHaufen(new Vector3(0, 0, 0), aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 5, true);
             var h2 = new SchuttHaufen(new Vector3(0.1f, 0, 0), aus, 0.1f, 0.4f, Fracture.Break.Ziegel, 3, 6, true);
             st.Haufen.Add(h1);
-            ws.HaufenZeigen(st); int n1 = ws.HaufenNeuGebaut, k1 = ws.GetChildCount();
-            ws.HaufenZeigen(st); int n2 = ws.HaufenNeuGebaut;
-            st.Haufen[0] = h1.Mit(h2); ws.HaufenZeigen(st); int n3 = ws.HaufenNeuGebaut;
-            st.Haufen.Add(new SchuttHaufen(new Vector3(3f, 0, 0), aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 7, true)); ws.HaufenZeigen(st); int n4 = ws.HaufenNeuGebaut;
+            ws.HaufenZeigen(st); ws.HaufenAbarbeiten(0); int n1 = ws.HaufenNeuGebaut, k1 = ws.GetChildCount();
+            ws.HaufenZeigen(st); ws.HaufenAbarbeiten(0); int n2 = ws.HaufenNeuGebaut;
+            st.Haufen[0] = h1.Mit(h2); ws.HaufenZeigen(st); ws.HaufenAbarbeiten(0); int n3 = ws.HaufenNeuGebaut;
+            st.Haufen.Add(new SchuttHaufen(new Vector3(3f, 0, 0), aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 7, true)); ws.HaufenZeigen(st); ws.HaufenAbarbeiten(0); int n4 = ws.HaufenNeuGebaut;
             info.Add($"Haufen vernetzt: erst {n1}, gleich {n2 - n1}, gewachsen {n3 - n2}, zweiter dazu {n4 - n3}; identisch {h1.Identisch(h1)}, nach Wachsen {h1.Identisch(h1.Mit(h2))}");
             if (n1 != 1 || k1 != 1 || n2 != n1 || n3 != n2 + 1 || n4 != n3 + 1 || !h1.Identisch(h1) || h1.Identisch(h1.Mit(h2))) ok = false;
             ws.Free();
+            // (d) Haufen mit Budget: einer je Bild, Rest bleibt offen
+            var ws2 = new WandSchutt(); var st3 = Wand(BMat.Ziegel, 4, 3);
+            for (int i = 0; i < 3; i++) st3.Haufen.Add(new SchuttHaufen(new Vector3(2f * i, 0, 0), aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 20 + i, true));
+            ws2.HaufenZeigen(st3);
+            bool offen1 = ws2.HaufenAbarbeiten(1e-6); int b1 = ws2.HaufenNeuGebaut;
+            while (ws2.HaufenAbarbeiten(1e-6)) { }
+            info.Add($"Haufen mit Budget: erstes Bild {b1} von 3, Rest offen {offen1}, am Ende {ws2.HaufenNeuGebaut}");
+            if (b1 != 1 || !offen1 || ws2.HaufenNeuGebaut != 3) ok = false;
+            ws2.Free();
+            // (e) Lochkollisionen über mehrere Bilder: Neuaufbau über Poll mit winzigem Budget, am Ende hat jedes Lochteil seinen Körper
+            double budgetAlt = Structure.KollisionBudgetMs; Structure.KollisionBudgetMs = 1e-6;
+            var st4 = Wand(BMat.Ziegel, 8, 4); var root4 = st4.Instantiate();
+            st4.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, -0.01f), vorn, 82));
+            st4.RequestRebuild();
+            var uhr = System.Diagnostics.Stopwatch.StartNew();
+            while (st4.Busy && uhr.Elapsed.TotalSeconds < 60) { st4.Poll(); System.Threading.Thread.Sleep(1); }
+            Structure.KollisionBudgetMs = budgetAlt;
+            int lochTeile = st4.Pieces.Count(p => p.Alive && p.Loecher != null && p.BruchKollision != null && p.BruchKollision.Length >= 3);
+            int mitKoerper = st4.Pieces.Count(p => p.Alive && p.Loecher != null && p.LochKoerper != null);
+            info.Add($"Lochkollision verteilt: {lochTeile} Lochteile, mit Körper {mitKoerper}, Kollisionsschritte {st4.KollisionSchritte}, fertig {!st4.Busy}");
+            if (st4.Busy || lochTeile < 2 || mitKoerper != lochTeile || st4.KollisionSchritte < lochTeile / 2) ok = false;   // einige Teile hatten schon ihre Form (gleicher Zwischenspeicher)
+            root4.Free();
             return (ok, string.Join("; ", info));
         });
 
