@@ -201,7 +201,7 @@ public partial class Main
         _fpMesser ??= new FahrHandMesser { Name = "FahrHandMesser" };
         if (_fpMesser.GetParent() == null) AddChild(_fpMesser);
         _fpMesser.Arme = _riderArms; _fpMesser.Fahrzeug = v; _fpMesser.Max = 0; _fpMesser.Summe = 0; _fpMesser.Bilder = 0;
-        if (_riderBody != null && GodotObject.IsInstanceValid(_riderBody)) { _riderBody.FussMax = 0; _riderBody.SchulterMax = 0; _riderBody.MaxBilder = 0; }
+        if (_riderBody != null && GodotObject.IsInstanceValid(_riderBody)) { _riderBody.FussMax = 0; _riderBody.SchulterMax = 0; _riderBody.MaxBilder = 0; _riderBody.SchulterUeber = 0; }
         if (v.Motor) FpLine($"Tanken beim Aufsteigen: Tank {v.Benzin:0.0} L, Benzin im Gepäck {_player.Inv.Count("benzin")} {(v.Benzin >= 9.9f && _player.Inv.Count("benzin") == 0 ? "ok" : "FEHLER")}");
         if (_player.Riding != v) return;
         // PC-Lauf 17.12.: Ego-Bild beim Aufsteigen zeigte auf dem Zweirad weder Lenker noch Hände → beide Griffe müssen im Bild sein
@@ -258,7 +258,7 @@ public partial class Main
         if (_fpMesser != null && _fpMesser.Bilder > 0 && !float.IsNaN(_riderArms?.LetzteFaustL ?? float.NaN))
             FpLine($"Hände am Griff (gezeichnet, jedes Bild nach Kamera, {_fpMesser.Bilder} Bilder in Fahrt/Kurve): max {_fpMesser.Max * 100f:0.00} cm, Mittel {_fpMesser.Summe / _fpMesser.Bilder * 100f:0.00} cm {(_fpMesser.Max < 0.015f ? "ok" : "FEHLER")}");
         if (v.Def.Sattel != null && _riderBody != null && GodotObject.IsInstanceValid(_riderBody) && _riderBody.MaxBilder > 0)
-            FpLine($"Körper in Fahrt/Kurve ({_riderBody.MaxBilder} Bilder, Pedale ganz herum): Füße max {_riderBody.FussMax * 100f:0.0} cm, Schultern max {_riderBody.SchulterMax * 100f:0.0} cm {(_riderBody.FussMax < 0.03f && _riderBody.SchulterMax < 0.03f ? "ok" : "FEHLER")}");
+            FpLine($"Körper in Fahrt/Kurve ({_riderBody.MaxBilder} Bilder, Pedale ganz herum): Füße max {_riderBody.FussMax * 100f:0.0} cm, Schultern max {_riderBody.SchulterMax * 100f:0.0} cm (Bild {_riderBody.SchulterMaxBild}, Bildzeit {_riderBody.SchulterMaxDt * 1000f:0} ms, {_riderBody.SchulterUeber} Bilder über 3 cm) {(_riderBody.FussMax < 0.03f && _riderBody.SchulterMax < 0.03f ? "ok" : "FEHLER")}");
         inp.BlickYaw = float.NaN;
         // 7) Bremsen aus Reisetempo
         await FpTicks(120 * 2);

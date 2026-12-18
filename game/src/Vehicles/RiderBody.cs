@@ -24,6 +24,8 @@ public partial class RiderBody : Node3D
     public float FussFehlerL, FussFehlerR, SchulterFehler;
     /// <summary>Größte Fehler seit dem letzten Zurücksetzen (Probe: ganze Pedalumdrehung, Kurven).</summary>
     public float FussMax, SchulterMax; public int MaxBilder;
+    /// <summary>Diagnose: Bildzeit (s) und Bildnummer der größten Schulterabweichung, Zahl der Bilder über 3 cm.</summary>
+    public float SchulterMaxDt; public int SchulterMaxBild, SchulterUeber;
 
     public override void _Ready()
     {
@@ -128,7 +130,9 @@ public partial class RiderBody : Node3D
                 _sk.SetBonePoseScale(_uaR, new Vector3(1f, Math.Clamp(G(_uaR).Origin.DistanceTo(invGez * arme.EllbogenR) / oa, 0.6f, 1.3f), 1f));
             }
             SchulterFehler = MathF.Max(G(_uaL).Origin.DistanceTo(invGez * arme.SchulterL), G(_uaR).Origin.DistanceTo(invGez * arme.SchulterR));
+            if (SchulterFehler > SchulterMax) { SchulterMaxDt = (float)GetProcessDeltaTime(); SchulterMaxBild = MaxBilder; }   // Diagnose PC 0431g: Spitze nur bei langen Bildern?
             SchulterMax = MathF.Max(SchulterMax, SchulterFehler);
+            if (SchulterFehler > 0.03f) SchulterUeber++;
         }
     }
 
