@@ -21,6 +21,10 @@ public sealed class MeshBuilder
     /// Der Upload erkennt die gleiche Prüfsumme und lädt nichts; Daten werden nie gelesen.</summary>
     public static MeshBuilder Unveraendert(ulong pruef, int zahl) => new() { _nurSumme = true, _zahl = zahl, Pruefsumme = pruef };
     public bool NurSumme => _nurSumme;
+    /// <summary>Für Werkbank-Baukästen (nur Hintergrund, nie hochgeladen): Inhalt leeren, Listengröße behalten.</summary>
+    internal void Leeren() { V.Clear(); N.Clear(); C.Clear(); U2?.Clear(); C0?.Clear(); _fertig = null; }
+    /// <summary>Platz für weitere n Punkte vorab (eine Vergrößerung statt vieler Verdopplungen).</summary>
+    internal void Reserviere(int n) { V.EnsureCapacity(V.Count + n); N.EnsureCapacity(N.Count + n); C.EnsureCapacity(C.Count + n); U2?.EnsureCapacity(V.Count + n); }
     private bool _nurSumme; private int _zahl;
 
     private static readonly Vector3[] Normals = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
@@ -90,11 +94,12 @@ public sealed class MeshBuilder
         Pruefsumme = h;
         var arrays = new Godot.Collections.Array();
         arrays.Resize((int)Mesh.ArrayType.Max);
-        arrays[(int)Mesh.ArrayType.Vertex] = V.ToArray();
-        arrays[(int)Mesh.ArrayType.Normal] = N.ToArray();
-        arrays[(int)Mesh.ArrayType.Color] = C.ToArray();
-        if (U2 != null) arrays[(int)Mesh.ArrayType.TexUV2] = U2.ToArray();
-        if (C0 != null) arrays[(int)Mesh.ArrayType.Custom0] = C0.ToArray();
+        // direkt aus den Listen in Godot-Felder (ohne verwaltete Zwischenkopie je Kanal, Leistungsprüfer 18.12.)
+        arrays[(int)Mesh.ArrayType.Vertex] = Variant.CreateFrom(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(V));
+        arrays[(int)Mesh.ArrayType.Normal] = Variant.CreateFrom(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(N));
+        arrays[(int)Mesh.ArrayType.Color] = Variant.CreateFrom(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(C));
+        if (U2 != null) arrays[(int)Mesh.ArrayType.TexUV2] = Variant.CreateFrom(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(U2));
+        if (C0 != null) arrays[(int)Mesh.ArrayType.Custom0] = Variant.CreateFrom(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(C0));
         _format = C0 != null ? (Mesh.ArrayFormat)((long)Mesh.ArrayCustomFormat.Rgba8Unorm << (int)Mesh.ArrayFormat.FormatCustom0Shift) : 0;
         _fertig = arrays;
     }

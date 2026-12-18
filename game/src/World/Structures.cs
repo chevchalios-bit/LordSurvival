@@ -382,6 +382,23 @@ public sealed partial class Structure
             gleich = new HashSet<(int g, int m)>();
             foreach (var (k, sg) in sigs) if (k.m != OccluderKey && vorher.TryGetValue(k, out var v) && v.sig == sg) gleich.Add(k);
         }
+        // Größe je Schlüssel vorab (Lochnetze aus dem Zwischenspeicher, sonst grob je Teil): große Netze wachsen nicht in Verdopplungen
+        var groesse = new Dictionary<(int g, int m), int>();
+        {
+            var ks = new List<(int g, int m)>(4);
+            foreach (var p in pieces)
+            {
+                if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
+                ks.Clear(); SchluesselVon(p, ks);
+                var lc = p.LochCache;
+                bool cacheGut = lc != null && ReferenceEquals(lc.Loecher, p.Loecher) && p.Loecher != null;
+                for (int i = 0; i < ks.Count; i++)
+                {
+                    int n = cacheGut ? (i == 0 ? lc.V.Length : i == 1 ? lc.FV?.Length ?? lc.V.Length : 36) : 36;
+                    groesse.TryGetValue(ks[i], out var a); groesse[ks[i]] = a + n;
+                }
+            }
+        }
         AussenFlaechen aussen = null;   // Stufe 6: außen/innen je Fläche (CUSTOM0.r), erst bei der ersten Hausfläche aufgebaut
         var kk = gleich != null && gleich.Count > 0 ? new List<(int g, int m)>(4) : null;
         foreach (var p in pieces)
@@ -391,12 +408,12 @@ public sealed partial class Structure
             // Lochblöcke (Wandbruch) in eigene Netze je 8-m-Zelle: nah fein, ab LochLod gröber (LOD je Zelle über Sichtweite)
             bool loch = p.Loecher != null && !p.Detail && (p.Kind == PieceKind.Shaped ? Blocks.CraterOk(p.ShapeId) : p.Kind == PieceKind.Box && p.Mat != Mat.Glass);
             var key = loch ? (p.Group, LochKey(p, false)) : (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
-            if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
+            if (!res.TryGetValue(key, out var b)) res[key] = b = NeuerBaukasten(key, vorher, groesse);
             MeshBuilder fern = null; int fstart = 0;
             if (loch)
             {
                 var fk = (p.Group, LochKey(p, true));
-                if (!res.TryGetValue(fk, out fern)) res[fk] = fern = new MeshBuilder();
+                if (!res.TryGetValue(fk, out fern)) res[fk] = fern = NeuerBaukasten(fk, vorher, groesse);
                 fstart = fern.Count;
             }
             int start = b.Count;
@@ -462,6 +479,16 @@ public sealed partial class Structure
         return res;
     }
 
+    /// <summary>Baukasten mit der Größe vom letzten Bau dieses Schlüssels (+1/8): große Netze wachsen nicht in Verdopplungen.</summary>
+    private static MeshBuilder NeuerBaukasten((int g, int m) k, Dictionary<(int g, int m), (ulong sig, ulong pruef, int zahl)> vorher, Dictionary<(int g, int m), int> groesse)
+    {
+        var b = new MeshBuilder();
+        int n = groesse.TryGetValue(k, out var gs) ? gs : 0;
+        if (vorher != null && vorher.TryGetValue(k, out var v)) n = Math.Max(n, v.zahl + v.zahl / 8);
+        if (n > 0) b.Reserviere(n);
+        return b;
+    }
+
     /// <summary>Alle Schlüssel, in die ein Teil schreibt (Hauptnetz, Fern-Netz, Beiteile, Verdecker) – gleiche Regeln wie BuildArrays.</summary>
     private static void SchluesselVon(Piece p, List<(int g, int m)> kk)
     {
@@ -514,6 +541,7 @@ public sealed partial class Structure
     /// (Piece.LochCache), der Hauptdurchlauf unten übernimmt es dann in fester Reihenfolge – Ergebnis bit-gleich zum Einzelkern-Weg.
     /// Je Teil schreibt nur ein Faden; gelesen werden Teile und Löcher (unveränderlich im Schnappschuss).</summary>
     public static bool LochParallel = true;
+    [ThreadStatic] private static MeshBuilder _wbNah, _wbFern;
     private static void LochNetzeVorrechnen(IReadOnlyList<Piece> pieces, HashSet<int> groups)
     {
         if (!LochParallel || System.Environment.ProcessorCount < 2) return;
@@ -535,7 +563,8 @@ public sealed partial class Structure
         var opt = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, System.Environment.ProcessorCount - 1) };
         System.Threading.Tasks.Parallel.ForEach(liste, opt, p =>
         {
-            var b = new MeshBuilder(); var fern = new MeshBuilder();
+            var b = _wbNah ??= new MeshBuilder(); var fern = _wbFern ??= new MeshBuilder();   // Werkbank je Faden, nur der Zwischenspeicher bleibt
+            b.Leeren(); fern.Leeren();
             if (p.Kind == PieceKind.Shaped)
             {
                 int stg = DamageStage(p);

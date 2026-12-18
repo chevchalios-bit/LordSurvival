@@ -386,7 +386,7 @@ public static class WandBruchTest
             return (ok, string.Join("; ", info) + $"; {System.Environment.ProcessorCount} Kerne (Cloud), Fäden ≤ Kerne − 1");
         });
 
-        Try("Wandbruch: Netz-Wiederverwendung – unveränderte Schlüssel nicht neu gebaut, Prüfsummen gleich dem vollen Neubau, weniger Speicher je Rakete", () =>
+        Try("Wandbruch: Netz-Wiederverwendung – unveränderte Schlüssel nicht neu gebaut, Prüfsummen gleich dem vollen Neubau, ≤ 80 MB Belegung je Rakete", () =>
         {
             var info = new List<string>(); bool ok = true;
             // zwei gleiche Häuser, gleiche Raketen: eins baut mit Wiederverwendung, eins voll (jedes mit eigenem Lochnetz-Speicher)
@@ -395,7 +395,7 @@ public static class WandBruchTest
             var vorher = new Dictionary<(int g, int m), (ulong sig, ulong pruef, int zahl)>();
             Structure.BuildArrays(st.Pieces.ToArray(), null, vorher);
             Structure.BuildArrays(st2.Pieces.ToArray(), null);
-            long sumMit = 0, sumOhne = 0; int wieder = 0, gesamt = 0;
+            long sumMit = 0, sumOhne = 0, maxMit = 0; int wieder = 0, gesamt = 0;
             for (int k = 0; k < 4; k++)
             {
                 st.EinschlagSofort(Einschlag.Rakete(new Vector3(-10f + 6 * k, 3.5f, -10f), vorn, 50 + k));
@@ -408,7 +408,7 @@ public static class WandBruchTest
                 var voll = Structure.BuildArrays(st2.Pieces.ToArray(), null);
                 foreach (var bb in voll.Values) bb.Vorbereiten();
                 long g2 = GC.GetTotalAllocatedBytes(true);
-                sumMit += g1 - g0; sumOhne += g2 - g1;
+                sumMit += g1 - g0; sumOhne += g2 - g1; maxMit = Math.Max(maxMit, g1 - g0);
                 int w = mit.Values.Count(bb => bb.NurSumme), falsch = 0;
                 foreach (var (key, bb) in voll)
                 {
@@ -422,7 +422,8 @@ public static class WandBruchTest
                 info.Add($"Rakete {k}: {w}/{mit.Count} Netze wiederverwendet, abweichend {falsch}, {(g1 - g0) / 1048576.0:0} MB statt {(g2 - g1) / 1048576.0:0} MB (neu gebaut Schlüssel:Dreiecke {neuGebaut})");
             }
             System.Runtime.GCSettings.LatencyMode = gcAlt;
-            if (wieder == 0 || sumMit >= sumOhne) ok = false;
+            // Grenze 80 MB je Rakete samt Vorbereiten (vorher 156–279 MB, Leistungsprüfer 18.12.: GC-Pausen)
+            if (wieder == 0 || sumMit >= sumOhne || maxMit > 80L << 20) ok = false;
             return (ok, string.Join("; ", info));
         });
 

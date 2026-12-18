@@ -483,6 +483,32 @@ public static class Fracture
     }
 
     /// <summary>Surface Nets über das Feld; schreibt Dreiecke, Normalen, Farbe und UV2 (Bruch) in den Baukasten.</summary>
+    // Werkbank je Faden (Leistungsprüfer 18.12.: Belegung je Rakete → GC-Pausen): Listen behalten ihre Größe, Gitterfelder werden bei gleicher
+    // Länge (gleiche Blockform, gleiches Raster) wiederverwendet und genullt. Nichts davon verlässt Mesh (außer im Debug-Fall).
+    [ThreadStatic] private static List<Vector3> _wbVerts;
+    [ThreadStatic] private static List<(int a, int b, int c)> _wbTris, _wbGrob;
+    [ThreadStatic] private static Dictionary<long, int> _wbKanten;
+    [ThreadStatic] private static float[] _wbS, _wbRaw, _wbS0;
+    [ThreadStatic] private static bool[] _wbEr, _wbOp1, _wbOp2, _wbCore, _wbDrop, _wbEdge;
+    [ThreadStatic] private static int[] _wbLab;
+    [ThreadStatic] private static byte[] _wbSup;
+    [ThreadStatic] private static bool[] _wbFallen, _wbRim, _wbBrk, _wbLebt, _wbEben, _wbEbenFern;
+    [ThreadStatic] private static Vector3[] _wbTmp, _wbPre, _wbOrig, _wbRt, _wbAlt, _wbNrm, _wbSchub, _wbFn;
+    [ThreadStatic] private static float[] _wbFehler;
+    [ThreadStatic] private static (int a, int b, int c)[] _wbT;
+    [ThreadStatic] private static List<int>[] _wbNb, _wbRnb, _wbAn;
+    [ThreadStatic] private static ListenVorrat _wbNbV, _wbRnbV;
+    /// <summary>Feld mit mindestens n Plätzen, ganz genullt (Punktfelder: nur Indexzugriffe bis n, Rest bleibt 0/false/null).</summary>
+    private static T[] Puffer<T>(ref T[] slot, int n) { if (slot == null || slot.Length < n) slot = new T[Math.Max(n, (slot?.Length ?? 0) * 3 / 2)]; else Array.Clear(slot); return slot; }
+    private static Vector3[] Kopie(ref Vector3[] slot, List<Vector3> v) { var a = Puffer(ref slot, v.Count); v.CopyTo(a); return a; }
+    /// <summary>Listen je Punkt aus einem Vorrat: Neu() gibt eine geleerte Liste, Zurueck() gibt alle wieder frei.</summary>
+    private sealed class ListenVorrat
+    {
+        private readonly List<List<int>> _l = new(); private int _n;
+        public void Zurueck() => _n = 0;
+        public List<int> Neu() { if (_n == _l.Count) _l.Add(new List<int>(8)); var x = _l[_n++]; x.Clear(); return x; }
+    }
+    private static T[] Leih<T>(ref T[] slot, int n) { if (slot == null || slot.Length != n) slot = new T[n]; else Array.Clear(slot); return slot; }
     private static (int u, int w) Kante(int q, int a, int b, int c) => q == 0 ? (a, b) : q == 1 ? (b, c) : (c, a);
     public static int Mesh(MeshBuilder b, Field f, Color col)
     {
@@ -494,22 +520,22 @@ public static class Fracture
         f.Gitter = f.EigeneFugen && f.Craters.Count > 24 ? new KraterGitter(f.Craters, f.Min, f.Max, 3f * h) : null;
         var o = f.Min - new Vector3(h, h, h) * 1.5f;
         int nx = (int)MathF.Ceiling((size.X + 3 * h) / h) + 1, ny = (int)MathF.Ceiling((size.Y + 3 * h) / h) + 1, nz = (int)MathF.Ceiling((size.Z + 3 * h) / h) + 1;
-        var s = new float[nx * ny * nz];
+        var s = Leih(ref _wbS, nx * ny * nz);
         int I(int x, int y, int z) => (z * ny + y) * nx + x;
         Vector3 P(int x, int y, int z) => o + new Vector3(x, y, z) * h;
         for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s[I(x, y, z)] = f.Sdf(P(x, y, z));
-        var raw = (float[])s.Clone();
+        var raw = Leih(ref _wbRaw, s.Length); Array.Copy(s, raw, s.Length);
         // Dünne Reste (unter etwa zwei Gitterzellen, ~10–15 cm) fallen weg, wo die heile Form dort dick ist (Bild-QS 17:36):
         // Öffnung (Erodieren + Dilatieren um eine Zelle) der beschädigten Form gegen die der heilen Form.
         float[] s0 = null;   // heile Form je Gitterpunkt, einmal gerechnet (Halt/Zacken fragten sie vorher je Nachbar neu ab)
         float S0(int x, int y, int z) => s0 != null ? s0[I(x, y, z)] : f.ShapeSdf(P(x, y, z));
         if (f.Craters.Count > 0 || f.Dents.Count > 0)
         {
-            s0 = new float[s.Length];
+            s0 = Leih(ref _wbS0, s.Length);
             for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s0[I(x, y, z)] = f.ShapeSdf(P(x, y, z));
-            bool[] Open(float[] a)
+            bool[] Open(float[] a, ref bool[] opSlot)
             {
-                var er = new bool[a.Length]; var op = new bool[a.Length];
+                var er = Leih(ref _wbEr, a.Length); var op = Leih(ref opSlot, a.Length);
                 for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
                 {
                     int i = I(x, y, z);
@@ -522,12 +548,12 @@ public static class Fracture
                 }
                 return op;
             }
-            var opNow = Open(s); var opOrig = Open(s0);
+            var opNow = Open(s, ref _wbOp1); var opOrig = Open(s0, ref _wbOp2);
             for (int i = 0; i < s.Length; i++) if (s[i] < 0 && !opNow[i] && opOrig[i]) s[i] = h * 0.5f;
             // Lose Bruchstücke (schwebende Bretter, Stücke auf dünnen Beinen, hängende Zungen) fallen ab (Bild-QS 0.41):
             // Kern = um eine Zelle erodiertes Inneres. Kernstücke werden verbunden; es bleibt das größte Kernstück, das auf dem
             // Boden der heilen Form steht (sonst das größte), samt einer Zelle Rand. Dünne Stege trennen so ihre Last ab.
-            var core = new bool[s.Length];
+            var core = Leih(ref _wbCore, s.Length);
             for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
             {
                 int i = I(x, y, z);
@@ -535,7 +561,7 @@ public static class Fracture
             }
             int floorY = ny;
             for (int y = 0; y < ny && floorY == ny; y++) for (int z = 0; z < nz && floorY == ny; z++) for (int x = 0; x < nx; x++) if (s0[I(x, y, z)] < 0) { floorY = y; break; }
-            var lab = new int[s.Length]; var sizes = new List<int> { 0 }; var grounded = new List<bool> { false }; var stack = new Stack<int>();
+            var lab = Leih(ref _wbLab, s.Length); var sizes = new List<int> { 0 }; var grounded = new List<bool> { false }; var stack = new Stack<int>();
             for (int i0 = 0; i0 < s.Length; i0++)
             {
                 if (!core[i0] || lab[i0] != 0) continue;
@@ -555,7 +581,7 @@ public static class Fracture
                 int best = 0;
                 for (int k = 1; k < sizes.Count; k++) if (grounded[k] && (best == 0 || sizes[k] > sizes[best])) best = k;
                 if (best == 0 || sizes[best] * 8 < sizes.Max()) { best = 1; for (int k = 2; k < sizes.Count; k++) if (sizes[k] > sizes[best]) best = k; }
-                var drop = new bool[s.Length]; var edge = new bool[s.Length];
+                var drop = Leih(ref _wbDrop, s.Length); var edge = Leih(ref _wbEdge, s.Length);
                 for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
                 {
                     int i = I(x, y, z);
@@ -604,7 +630,7 @@ public static class Fracture
         }
         void Support()
         {
-            var sup = new byte[s.Length];   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
+            var sup = Leih(ref _wbSup, s.Length);   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
             int fy = -1;
             for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (S0(x, y, z) < 0) { fy = y; break; }
             // je Säule einmal: Boden über einem Loch im unteren Nachbarn trägt nicht (0 = ungeprüft, 1 = trägt, 2 = offen)
@@ -672,8 +698,8 @@ public static class Fracture
         f.Grid = new bool[s.Length]; f.GridSolid = new bool[s.Length]; for (int k = 0; k < s.Length; k++) { f.Grid[k] = raw[k] < 0 && s[k] > 0; f.GridSolid[k] = s[k] < 0; }   // abgefallen (Halt, Zacken, dünne Reste)
         f.GridO = o; f.GridH = h; f.GX = nx; f.GY = ny; f.GZ = nz;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
-        var verts = new List<Vector3>();
-        var edgeV = new Dictionary<long, int>();
+        var verts = Debug ? new List<Vector3>() : (_wbVerts ??= new List<Vector3>()); verts.Clear();
+        var edgeV = Debug ? new Dictionary<long, int>() : (_wbKanten ??= new Dictionary<long, int>()); edgeV.Clear();
         int EV(int ia, int ib)
         {
             if (ia > ib) (ia, ib) = (ib, ia);
@@ -694,7 +720,7 @@ public static class Fracture
             return vi;
         }
         var tetra = new[] { (0, 1, 3, 7), (0, 3, 2, 7), (0, 2, 6, 7), (0, 6, 4, 7), (0, 4, 5, 7), (0, 5, 1, 7) };
-        var triList = new List<(int a, int b, int c)>();
+        var triList = Debug ? new List<(int a, int b, int c)>() : (_wbTris ??= new List<(int a, int b, int c)>()); triList.Clear();
         Span<int> ci = stackalloc int[8];
         Span<int> tin = stackalloc int[4]; Span<int> tout = stackalloc int[4];
         for (int z = 0; z < nz - 1; z++) for (int y = 0; y < ny - 1; y++) for (int x = 0; x < nx - 1; x++)
@@ -729,7 +755,7 @@ public static class Fracture
         }
         // Abgefallenes Material (Halt/Zacken/dünne Reste) hinterlässt Flächen mitten im Beton entlang des Rechengitters:
         // Bild-QS 0.42 „Bruchfläche stufig wie Voxel“. Diese Punkte sind Bruch und werden geglättet (Nachbarmittel, Rand fest).
-        var fallen = new bool[verts.Count];
+        var fallen = Puffer(ref _wbFallen, verts.Count);
         // nur, wo wirklich Gitterpunkte abgefallen sind: Kantenpunkte der heilen Form liegen vor dem Einrasten bis ~h/2 innen
         // und galten sonst als „abgefallen“ → Rillen entlang aller Blockkanten (Wandbruch 15.12., Beton-Nahbild)
         bool NebenAbfall(Vector3 q)
@@ -742,14 +768,14 @@ public static class Fracture
         for (int i = 0; i < verts.Count; i++) fallen[i] = f.Craters.Count > 0 && f.Sdf(verts[i]) < -0.01f && (!f.EigeneFugen || NebenAbfall(verts[i]));
         if (fallen.Contains(true))
         {
-            var nb = new List<int>[verts.Count];
+            var nb = Puffer(ref _wbNb, verts.Count); var nbV = _wbNbV ??= new ListenVorrat(); nbV.Zurueck();
             foreach (var (ta, tb, tc) in triList)
                 for (int q3 = 0; q3 < 3; q3++) if (Kante(q3, ta, tb, tc) is var (u, w))
                 {
-                    if (fallen[u]) (nb[u] ??= new List<int>()).Add(w);
-                    if (fallen[w]) (nb[w] ??= new List<int>()).Add(u);
+                    if (fallen[u]) (nb[u] ??= nbV.Neu()).Add(w);
+                    if (fallen[w]) (nb[w] ??= nbV.Neu()).Add(u);
                 }
-            var tmp = verts.ToArray(); var pre = verts.ToArray();
+            var tmp = Kopie(ref _wbTmp, verts); var pre = Kopie(ref _wbPre, verts);
             if (f.Kind == Break.Ziegel && !f.EigeneFugen)
             {
                 // Ziegel (Bau/Welt R44 P1 „Lehmklumpen“): Abbruch entlang Lager- und Stoßfugen, Stufen aus ganzen und halben Steinen
@@ -828,7 +854,7 @@ public static class Fracture
                 else foreach (var (n, d) in sp.Planes) planes.Add((n, d, pi));
             }
             var cand = new List<(Vector3 n, float d)>(6);
-            var orig = verts.ToArray();
+            var orig = Kopie(ref _wbOrig, verts);
             // Bruchflächen ebenso (B41-5 Bild-QS: Treppenrand/Facetten an Lochrändern und Ausbrüchen): Punkte auf die Ebenen
             // der Krater-Körper legen, an deren Kanten auf zwei Ebenen, an der Kante zur heilen Fläche zusätzlich auf die Hülle.
             var cplanes = new List<(Vector3 n, float d, int ci)>();
@@ -948,8 +974,8 @@ public static class Fracture
             // Rand der Abbruchfläche auf der heilen Außenfläche (Bild-QS 0.42 R2 P1 „Rastertreppe aus 8 gleichen Stufen“):
             // die Umrisslinie innerhalb der Fläche glätten (nur Nachbarn am selben Rand), danach wieder auf die Ebene legen
             {
-                var rim = new bool[verts.Count];
-                var rnb = new List<int>[verts.Count];
+                var rim = Puffer(ref _wbRim, verts.Count);
+                var rnb = Puffer(ref _wbRnb, verts.Count); var rnbV = _wbRnbV ??= new ListenVorrat(); rnbV.Zurueck();
                 foreach (var (ta, tb, tc) in triList)
                     for (int q3 = 0; q3 < 3; q3++) if (Kante(q3, ta, tb, tc) is var (u, w))
                     {
@@ -959,8 +985,8 @@ public static class Fracture
                 for (int i = 0; i < verts.Count; i++) if (rim[i] && (f.IsBreak(verts[i]) || MathF.Abs(f.ShapeSdf(verts[i])) > 2e-3f)) rim[i] = false;
                 foreach (var (ta, tb, tc) in triList)
                     for (int q3 = 0; q3 < 3; q3++) if (Kante(q3, ta, tb, tc) is var (u, w))
-                        if (rim[u] && rim[w]) { (rnb[u] ??= new List<int>()).Add(w); (rnb[w] ??= new List<int>()).Add(u); }
-                var rt = verts.ToArray();
+                        if (rim[u] && rim[w]) { (rnb[u] ??= rnbV.Neu()).Add(w); (rnb[w] ??= rnbV.Neu()).Add(u); }
+                var rt = Kopie(ref _wbRt, verts);
                 for (int it = 0; it < 6; it++)
                 {
                     for (int i = 0; i < verts.Count; i++)
@@ -996,7 +1022,7 @@ public static class Fracture
             if (v1 <= 0.5 * v0) for (int i = 0; i < verts.Count; i++) verts[i] = orig[i];
         }
         // Normalen aus dem Feld, Bruchmarke je Punkt
-        var nrm = new Vector3[verts.Count]; var brk = new bool[verts.Count];
+        var nrm = Puffer(ref _wbNrm, verts.Count); var brk = Puffer(ref _wbBrk, verts.Count);
         float e = h * 0.5f;
         // Wandbruch ohne Dellen: Bruchpunkte werden kantig schattiert (Flächennormale), ihr Feldgradient (6 Sdf-Abfragen) wird nicht gebraucht
         bool kantig = f.EigeneFugen && !f.DellenImFeld && triList.Count > 64;
@@ -1022,12 +1048,12 @@ public static class Fracture
         // dünne Blechplatte: jetzt biegen (Punkte verschieben), Normalen der verschobenen Punkte aus den Dreiecken
         if (f.Biegt)
         {
-            var schub = new Vector3[verts.Count]; bool any = false;
+            var schub = Puffer(ref _wbSchub, verts.Count); bool any = false;
             for (int i = 0; i < verts.Count; i++) { schub[i] = f.Biegung(verts[i]); if (schub[i] != Vector3.Zero) any = true; }
             if (any)
             {
-                var alt = verts.ToArray();
-                var fn = new Vector3[verts.Count];
+                var alt = Kopie(ref _wbAlt, verts);
+                var fn = Puffer(ref _wbFn, verts.Count);
                 for (int i = 0; i < verts.Count; i++) verts[i] += schub[i];
                 foreach (var (ta, tb, tc) in triList)
                 {
@@ -1051,7 +1077,7 @@ public static class Fracture
         if (f.Fern != null)
         {
             // Fern-Netz: alle Flächen kantig, Bruchflächen mit begrenzter Abweichung zusammengefasst; Grenze heil/Bruch bleibt exakt
-            var grob = new List<(int a, int b, int c)>(triList);
+            var grob = _wbGrob ??= new List<(int a, int b, int c)>(); grob.Clear(); grob.AddRange(triList);
             Ausduennen(verts, grob, brk, f.FernTol);
             var fb = f.Fern;
             fb.U2 ??= new List<Vector2>();
@@ -1098,19 +1124,19 @@ public static class Fracture
     internal static bool[] Ausduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk, float tol)
     {
         bool grob = tol > 0f;
-        float[] fehler = grob ? new float[verts.Count] : null;
+        float[] fehler = grob ? Puffer(ref _wbFehler, verts.Count) : null;
         float eps = grob ? tol : 1e-5f, minDot = grob ? 0.9f : 0.999f;
         int nv = verts.Count, nt = tris.Count;
-        var t = tris.ToArray();
-        var lebt = new bool[nt]; Array.Fill(lebt, true);
+        var t = Puffer(ref _wbT, nt); tris.CopyTo(t);
+        var lebt = Puffer(ref _wbLebt, nt); Array.Fill(lebt, true, 0, nt);
         // Nachbarlisten je Punkt aus einem Vorrat je Faden (Leistungsprüfer 18.12.: ~55 MB Belegung je Rakete allein hier); Reihenfolge wie vorher
         var vorrat = _anVorrat ??= new List<List<int>>();
         int genutzt = 0;
         List<int> Neu() { if (genutzt == vorrat.Count) vorrat.Add(new List<int>(8)); var l = vorrat[genutzt++]; l.Clear(); return l; }
-        var an = new List<int>[nv];
+        var an = Puffer(ref _wbAn, nv);
         for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; (an[a] ??= Neu()).Add(i); (an[b] ??= Neu()).Add(i); (an[c] ??= Neu()).Add(i); }
         Vector3 Nrm(in (int a, int b, int c) x) => (verts[x.c] - verts[x.a]).Cross(verts[x.b] - verts[x.a]);
-        var eben = new bool[nv];
+        var eben = grob ? Puffer(ref _wbEbenFern, nv) : Puffer(ref _wbEben, nv);   // Rückgabe gilt bis zum nächsten Aufruf auf diesem Faden
         // Ring als Listen in Einfügereihenfolge (wie vorher die Dictionary-Aufzählung, aber ohne Hashing)
         var ringK = new List<int>(16); var ringN = new List<int>(16);
         void Ring(int u) { int k = ringK.IndexOf(u); if (k < 0) { ringK.Add(u); ringN.Add(1); } else ringN[k]++; }

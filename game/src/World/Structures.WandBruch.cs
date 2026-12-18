@@ -344,11 +344,13 @@ public sealed partial class Structure
         if (b.U2 != null) while (b.U2.Count < b.V.Count) b.U2.Add(Vector2.Zero);
         int n = b.V.Count - before, fn = fern != null ? fern.Count - fs : 0;
         if (fern != null) { fern.U2 ??= new List<Vector2>(); while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero); }
-        p.LochCache = new LochNetzSpeicher(loecher, sig, colEin, b.V.GetRange(before, n).ToArray(), b.N.GetRange(before, n).ToArray(),
-            b.C.GetRange(before, n).ToArray(), b.U2 != null ? b.U2.GetRange(before, n).ToArray() : new Vector2[n],
-            fern?.V.GetRange(fs, fn).ToArray(), fern?.N.GetRange(fs, fn).ToArray(), fern?.C.GetRange(fs, fn).ToArray(), fern?.U2.GetRange(fs, fn).ToArray());
-    }
+        p.LochCache = new LochNetzSpeicher(loecher, sig, colEin, Stueck(b.V, before, n), Stueck(b.N, before, n),
+            Stueck(b.C, before, n), b.U2 != null ? Stueck(b.U2, before, n) : new Vector2[n],
+            fern != null ? Stueck(fern.V, fs, fn) : null, fern != null ? Stueck(fern.N, fs, fn) : null, fern != null ? Stueck(fern.C, fs, fn) : null, fern != null ? Stueck(fern.U2, fs, fn) : null);
+            }
 
+    /// <summary>Ausschnitt einer Liste als Feld, eine Kopie (GetRange + ToArray waren zwei).</summary>
+    private static T[] Stueck<T>(List<T> l, int von, int n) => System.Runtime.InteropServices.CollectionsMarshal.AsSpan(l).Slice(von, n).ToArray();
     /// <summary>Punkte ab <paramref name="von"/> (mit UV2) in einen zweiten Baukasten anhängen.</summary>
     internal static void Kopiere(MeshBuilder a, int von, MeshBuilder ziel)
     {
