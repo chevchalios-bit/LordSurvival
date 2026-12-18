@@ -158,7 +158,7 @@ def baue(v, lage, zust, out):
         Rz = np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
         D.xform(mk, Rz @ Rx, (0.0, yt, hz))
         P_ = np.array([p for d in D.prims.values() for p in d["P"]])
-        D.xform(mk, None, (min(0.0, 0.49 - P_[:, 0].max()) + max(0.0, -0.49 - P_[:, 0].min()), max(0.0, yt - 0.06 - P_[:, 1].min()), min(0.0, 0.49 - P_[:, 2].max()) + max(0.0, -0.49 - P_[:, 2].min())))
+        D.xform(mk, None, (min(0.0, 0.49 - P_[:, 0].max()) + max(0.0, -0.49 - P_[:, 0].min()), (0.0 if v in NICHT_AUFHEBELN else max(0.0, yt - 0.06 - P_[:, 1].min())), min(0.0, 0.49 - P_[:, 2].max()) + max(0.0, -0.49 - P_[:, 2].min())))
         for k, d in D.prims.items():
             if k in R.prims:
                 o = len(R.prims[k]["P"])

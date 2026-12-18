@@ -69,13 +69,13 @@ def scan_mat(zust):
             a0 = rng.uniform(0, 2 * np.pi); r0 = rng.uniform(0.05, 0.25); x, y = W / 2 + np.cos(a0) * r0 * W, Hh / 2 + np.sin(a0) * r0 * Hh
             for k in range(int(rng.integers(8, 16))):
                 a0 += rng.normal(0, 0.45); L_ = rng.uniform(10, 30); x2, y2 = x + np.cos(a0) * L_, y + np.sin(a0) * L_
-                d.line((x, y, x2, y2), fill=255, width=int(rng.integers(2, 4))); x, y = x2, y2
+                d.line((x, y, x2, y2), fill=255, width=int(rng.integers(5, 9))); x, y = x2, y2
         rm = np.asarray(rl.filter(ImageFilter.GaussianBlur(0.8)), np.float32)[..., None] / 255
         A = A * (1 - 0.85 * rm); R[..., 0] = R[..., 0] * (1 - 0.7 * rm[..., 0])
         for _ in range(5 if zust == "beschaedigt" else 9):
             a0 = rng.uniform(0, 2 * np.pi); rr = rng.uniform(0.4, 0.46); x, y = W / 2 + np.cos(a0) * rr * W, Hh / 2 + np.sin(a0) * rr * Hh
             yy_, xx_ = np.ogrid[:Hh, :W]; q = ((xx_ - x) / rng.uniform(12, 26)) ** 2 + ((yy_ - y) / rng.uniform(8, 16)) ** 2
-            k_ = np.clip(1.4 - q, 0, 1)[..., None]; A = A * (1 - k_) + np.array((112, 108, 102), np.float32) * k_
+            k_ = np.clip(1.4 - q / 2.5, 0, 1)[..., None]; A = A * (1 - k_) + np.array((112, 108, 102), np.float32) * k_
     R[..., 1] = np.clip(R[..., 1] + 30 * st * (0.5 + 0.5 * n1[..., 0]), 0, 255); R[..., 2] = R[..., 2] * (1 - 0.6 * rost[..., 0])
     def jb(a):
         b = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(b, "JPEG", quality=90); return b.getvalue()
@@ -93,9 +93,10 @@ def deckel(D, m, v, form, L, zust, rng):
     if zust == "zerstoert":                                               # gebrochen: Bruchlinie quer, vordere Haelfte in den Schacht gekippt
         cut = 0.04
         Mi = Q[:, 2] > cut
-        ang = np.radians(rng.uniform(32, 42) if LAGE[0] != "hinten" else rng.uniform(5, 8)); c_, s_ = np.cos(ang), np.sin(ang)
-        Rx = np.array([[1, 0, 0], [0, c_, -s_], [0, s_, c_]])                # Drehung um x (Kante z = cut), Haelfte sackt nach unten (+z Seite runter)
-        Qb = (Q - np.array([0, 0, cut])) @ Rx.T + np.array([0, -0.01, cut])
+        ang = -np.radians(rng.uniform(18, 24) if LAGE[0] != "hinten" else rng.uniform(4, 6)); c_, s_ = np.cos(ang), np.sin(ang)
+        Rx = np.array([[1, 0, 0], [0, c_, -s_], [0, s_, c_]])                # Drehpunkt = Aussenrand (liegt auf dem Falz), Bruchkante taucht in den Schacht
+        piv = np.array([0, 0, R_SCAN - 0.01])
+        Qb = (Q - piv) @ Rx.T + piv
         Q = np.where(Mi[:, None], Qb, Q); Nn = np.where(Mi[:, None], N @ Rx.T, N)
     for t in I.reshape(-1, 3):
         if zust == "zerstoert" and Mi[t].any() and not Mi[t].all(): continue      # Dreiecke ueber der Bruchlinie fehlen (Bruchspalt)
