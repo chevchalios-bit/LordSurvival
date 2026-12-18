@@ -156816,6 +156816,1114 @@
     "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
    ],
    "zustand_info": "Gitter geneigt und verbogen, Staebe fehlen, Platte abgebrochen, Quaderecke fehlt"
+  },
+  "ls_block_rolltor_scan_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.348
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.306
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.344
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Einschlag mit Knick, unten rechts aus der Schiene gerissen, Endleiste verbogen (bleibt in der Zelle)"
+  },
+  "ls_block_rolltor_scan_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.348
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.306
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.429
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Einschlag mit Knick, unten rechts aus der Schiene gerissen, Endleiste verbogen (bleibt in der Zelle)"
+  },
+  "ls_block_rolltor_scan_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.348
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.306
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.429
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "normal",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Einschlag mit Knick, unten rechts aus der Schiene gerissen, Endleiste verbogen (bleibt in der Zelle)"
+  },
+  "ls_block_rolltor_scan_graffiti_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.348
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.306
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.344
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Einschlag mit Knick, unten rechts aus der Schiene gerissen, Endleiste verbogen (bleibt in der Zelle)"
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.348
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.306
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.429
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Einschlag mit Knick, unten rechts aus der Schiene gerissen, Endleiste verbogen (bleibt in der Zelle)"
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.3
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.348
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.306
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "rollen",
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_scan_graffiti_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_scan_alt/ls_block_rolltor_scan_graffiti_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.995,
+    2.4,
+    0.429
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "graffiti",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.08,
+    2.4,
+    0.3
+   ],
+   "alt_hinweis": "alter Block enthielt beide Varianten nebeneinander (3,08 m); Remaster je Variante eine Zelle",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "oeffnung_licht": [
+    0.921,
+    2.1
+   ],
+   "textur_quelle": "cc0:polyhaven rollershutter_door (Originaltextur und -geometrie des alten Blocks)",
+   "quellen": [
+    "Poly Haven CC0: Rollershutter Door (Autor MP)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Einschlag mit Knick, unten rechts aus der Schiene gerissen, Endleiste verbogen (bleibt in der Zelle)"
   }
  }
 }
