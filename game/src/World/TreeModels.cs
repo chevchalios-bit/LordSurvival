@@ -231,6 +231,7 @@ public static class TreeModels
         string key = name + (nadel ? "|n" : "|l");
         if (_bodenMat.TryGetValue(key, out var vorh)) return vorh;
         var sm = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/boden_scan.gdshader") };
+        name = name.Replace("_klein", "");   // Kleinzeug: vereinfachtes Netz, gleiche Texturen wie das große Stück
         sm.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(BodenPfad + name + "_albedo.webp"));
         sm.SetShaderParameter("normal_tex", GD.Load<Texture2D>(BodenPfad + name + "_normal.webp"));
         sm.SetShaderParameter("orm_tex", GD.Load<Texture2D>(BodenPfad + name + "_orm.webp"));
@@ -345,6 +346,35 @@ public static class TreeModels
                 ast[(int)r.Range(0f, TotastNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)), o0 + new Vector3(MathF.Cos(a) * d, 0.06f, MathF.Sin(a) * d)));
             }
         }
+        // Kleinzeug (Lord 18.12. 11:19 „maximal 5, natürlicher“): Steine, Moossteine und Reisig als echte 3D-Teile, 3–7 je Baum
+        // 0,5–8 m vom Stamm, klein skaliert und halb eingesunken, Bodenanschluss-Material wie die Scans, nur nah ohne Schatten.
+        if (BodenScansAktiv)
+        {
+            var kl = new List<Transform3D>[KleinNamen.Length];
+            for (int i = 0; i < kl.Length; i++) kl[i] = new();
+            foreach (var gr in groups) foreach (var (t, _) in gr)
+            {
+                int anz = 3 + (int)r.Range(0f, 4.99f);
+                for (int q = 0; q < anz; q++)
+                {
+                    int art = (int)r.Range(0f, KleinNamen.Length - 0.001f);
+                    var (smin, smax, sink) = KleinMass[art];
+                    float a = r.Range(0, MathF.Tau), d = 0.5f + MathF.Sqrt(r.Range(0f, 1f)) * 7.5f, sk = r.Range(smin, smax);
+                    var b = new Basis(Vector3.Up, r.Range(0, MathF.Tau)) * new Basis(Vector3.Right, r.Range(-0.25f, 0.25f)) * new Basis(Vector3.Forward, r.Range(-0.25f, 0.25f));
+                    kl[art].Add(new Transform3D(b.Scaled(new Vector3(sk, sk * r.Range(0.7f, 1.2f), sk)), t.Origin + new Vector3(MathF.Cos(a) * d, 0.15f - sink * sk, MathF.Sin(a) * d)));
+                }
+            }
+            for (int i = 0; i < KleinNamen.Length; i++)
+            {
+                var km = BodenScan(KleinNamen[i]);
+                if (km == null || kl[i].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = km, InstanceCount = kl[i].Count };
+                for (int k = 0; k < kl[i].Count; k++) mm.SetInstanceTransform(k, kl[i][k]);
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = BodenScanMat(KleinNamen[i], nadel), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+                    VisibilityRangeEnd = nahM * 0.16f, VisibilityRangeEndMargin = 3f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self, Name = "Kleinzeug_" + i });
+                KleinzeugGesetzt += kl[i].Count;
+            }
+        }
         // Bodendecker-Polster (Sauerklee, Bärentraube): je Polster EINE Art wie in echt, 5–14 Pflanzen gemischt aus allen
         // Varianten dieser Art, am Fuß der Scan-Stücke und zufällig unter Bäumen (Referenz 04). Lord 18.12.: nichts darf sich wiederholen.
         var klee = new List<Transform3D>[BodendeckerNamen.Length];
@@ -433,6 +463,10 @@ public static class TreeModels
     public static readonly (int von, int bis)[] BodendeckerArt = { (0, 6), (6, 11) };
     public static bool BodendeckerAktiv => !LordSurvival.Env.EnvController.Aus("bodendecker");
     public static int SauerkleeGesetzt;
+    /// <summary>Kleinzeug am Waldboden (vereinfachte Scans, gleiche Texturen): Steine, Moossteine, Reisig. Maß min/max und Einsinken (× Höhe des Netzes in m).</summary>
+    public static readonly string[] KleinNamen = { "fels_01_klein", "fels_moos_01_klein", "aeste_fichte_01_klein" };
+    public static readonly (float min, float max, float sink)[] KleinMass = { (0.12f, 0.32f, 0.25f), (0.08f, 0.2f, 0.22f), (0.2f, 0.45f, 0.12f) };
+    public static int KleinzeugGesetzt;
     public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0 || Array.IndexOf(BodendeckerNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
@@ -722,7 +756,7 @@ public static class TreeModels
         int bodenDa = 0;   // Waldboden (Stufe 5b) ebenfalls im Ladebild; fehlende Netze laut melden (PC 15.12.: still ohne Farne)
         foreach (var n in FarnNamen.Concat(TotastNamen)) { if (Bodenstueck(n) != null) bodenDa++; else GD.PushError($"WALD Boden: {BodenPfad}{n}.glb fehlt (Import/Export?)"); }
         GD.Print($"WALD Boden: {bodenDa}/{FarnNamen.Length + TotastNamen.Length} Netze geladen");
-        if (BodenScansAktiv) { int sc = BodenScanNamen.Count(n => BodenScan(n) != null); GD.Print($"WALD Boden-Scans: {sc}/{BodenScanNamen.Count()} geladen"); }
+        if (BodenScansAktiv) { int sc = BodenScanNamen.Count(n => BodenScan(n) != null); int kz = KleinNamen.Count(n => BodenScan(n) != null); GD.Print($"WALD Boden-Scans: {sc}/{BodenScanNamen.Count()} geladen, Kleinzeug {kz}/{KleinNamen.Length}"); }
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
         if (StraeucherAktiv) foreach (var n in StrauchNamen.Concat(WeidenNamen)) Birke(n);
@@ -772,6 +806,13 @@ public static class TreeModels
             {
                 var mesh = BodenScan(name);
                 if (mesh != null) n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
+            }
+        if (BodenScansAktiv)   // Kleinzeug: ohne Schatten, mit Ausblendung wie im Spiel
+            foreach (var name in KleinNamen)
+            {
+                var mesh = BodenScan(name);
+                if (mesh != null) n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = ProbeBlendEnden[0],
+                    VisibilityRangeEndMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
             }
         n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = ImpostorSchatten });
         foreach (float ende in ProbeBlendEnden)
