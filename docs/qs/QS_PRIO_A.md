@@ -713,6 +713,14 @@ Merkmale gegen das Original (`remaster_w14_vordach_gefaelle`, Ecke `welle14`):
 - Offen: Zugstangen ohne eigene Kollision; Traufe und Traufschiene wie p44; nichts in Godot geprüft.
 - Leistung: rund 2,9k Dreiecke (p44 rund 1,9k). `vorab_pruefung.py` 0 Fehler. p44 bekam nur den Schalter `STUETZEN` (24 p44-GLB danach byte-gleich).
 
+### Glasvordach v2 (18.12., Master v19 Kap. 04d/13d)
+
+Muster neu, **nicht ausgerollt**, kein Spielbild, keine Note. Bild `bilder_prio_a/glasvordach_v2.jpg` (Blender-Vorschau). Generator weiter `p60_glasvordach_muster.py` (v2 ueberschreibt v1).
+- Dach wieder auf **Originalhoehe** (v1 hatte alles 20 cm tiefer). Zugstangen liegen flach (rund 8 Grad) ueber dem Glas, von der Zuglasche auf der Vorderflaeche des Wandprofils zum Pfosten auf dem Vorderholm; Stangenstaerke 0,72 x v1.
+- AABB y max: Original (bb1 p44, mit Streben) 1,060 / v1 0,997 / **v2 1,015** (Ueberhang 0,015 m, Ziel <= 0,02; Wandprofil oberhalb 1,0 auf ein Viertel gestaucht). y min: Original 0,34 (Streben), v1 0,58, v2 0,78 (heil; beschaedigt 0,66, zerstoert 0,36). x +-1,5 (beschaedigt rechts 1,505), z 0..0,784.
+- Glas heller: Deckkraft 0,14 (+0,05 je Stufe) statt 0,20, Albedo klar hell (208,212,212), Schmutz nur in der Maske. Schmutzrand: Band an der Traufe, Seitenholme, Staub an der Wandschiene, dunkle Blattabdruecke. Laub: einzelne Blaetter als flache Geometrie auf dem Glas (heil 5, verwittert 16, beschaedigt 20; zerstoert keine), gehaeuft an der Traufe, nicht auf der Bruchstelle.
+- Offen: im Spiel nichts geprueft (Glas-Shader, Sortierung der Blaetter); Blender-Vorschau erzwingt Glasalpha 0,3.
+
 ## Markise: Stoff, Gelenkarme, Zustände (17.12., Master v19 Kap. 04d/13d)
 
 Muster, **nicht ausgerollt**, nicht im Index, keine Note. Generator `tools/blockbau/p61_markise_muster.py`, GLBs `bilder_prio_a/markise_muster_glb/` (12: gerade 2x1, Ecke, Ende; je 4 Zustände), Bild `bilder_prio_a/markise_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).
