@@ -111,7 +111,7 @@ def _holz_felder(zust, k, sorte, tv):
     phase = (Y - d2 + (warp - 0.5) * 34) / 27.0 + (rauschen(rng, h, w, 380, 30) - 0.5) * 3.2
     jahr = (0.5 + 0.5 * np.sin(phase * 2 * math.pi)) ** 6 * (0.25 + 1.5 * rauschen(rng, h, w, 220, 30))
     basis = {"lasur": [(104, 82, 62), (94, 74, 58), (114, 92, 72), (88, 72, 58), (108, 86, 68)][k % 5], "rot": (104, 82, 62), "ersatz": (142, 118, 90), "eck": (86, 68, 52),
-             "dunkel": (68, 54, 43), "grau": (116, 110, 99)}[sorte]
+             "dunkel": (92, 73, 58), "grau": (116, 110, 99)}[sorte]   # v3 18.12.: "dunkel" (_v6) ca. 35 % heller (vorher 68, 54, 43)
     a = np.ones((h, w, 3), np.float32) * np.array(basis, np.float32)
     ruhig = 0.35 if sorte == "eck" else 0.75                        # Eckbrett: kaum Streifen
     faser = 0.5 + (faser - 0.5) * ruhig
@@ -454,7 +454,7 @@ def holz_front(m, form, zust, rng):
     for i in range(NPF):
         ya, yb = max(i * BH, y0), min((i + 1) * BH + 0.014, y1)          # 14 mm Ueberdeckung
         if yb - ya < 0.02 or i * BH >= y1 - 0.005: continue
-        k = (i * 3 + 1 + (_TV[0] * 2 if form == "voll" else 0)) % 5; sorte = "lasur"     # v2: Brettwahl je Variante versetzt (5-m-Wiederholung brechen)
+        k = (i * 3 + 1) % 5; sorte = "lasur"     # v3 18.12.: Brettreihe ohne Variantenterm (der Variantenmix je Zelle liess den Ton in jeder 1-m-Spalte springen; 5-m-Wiederholung bricht der Shader ueber Welt-U)
         # v2: Vergrauung nur am Wandfuss: Sockelform (Reihen ueber dem Steinsockel), halb_unten/viertel_ul und die Fussvariante voll _v4 (nicht in Mittel-/Obergeschossbloecken, sonst Streifen je Block)
         if form == "sockel" and i in (2, 3): sorte = "lasur_g2" if i == 2 else "lasur_g1"
         elif i < 2 and (form in ("halb_unten", "viertel_ul") or (form == "voll" and _TV[0] == 14)): sorte = "lasur_g2" if i == 0 else "lasur_g1"
