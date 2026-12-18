@@ -160470,7 +160470,7 @@
     0.1,
     1.0
    ],
-   "unterkante_y": -0.06,
+   "unterkante_y": -0.04,
    "lage": "hinten",
    "zustand": "heil",
    "variante": "kanal_scan",
@@ -160504,7 +160504,7 @@
     0.111,
     1.0
    ],
-   "unterkante_y": -0.06,
+   "unterkante_y": -0.04,
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "kanal_scan",
@@ -160539,7 +160539,7 @@
     0.1,
     1.0
    ],
-   "unterkante_y": -0.06,
+   "unterkante_y": -0.04,
    "lage": "hinten",
    "zustand": "verwittert",
    "variante": "kanal_scan",
@@ -160573,7 +160573,7 @@
     0.1,
     1.0
    ],
-   "unterkante_y": -0.06,
+   "unterkante_y": -0.04,
    "lage": "hinten",
    "zustand": "zerstoert",
    "variante": "kanal_scan",

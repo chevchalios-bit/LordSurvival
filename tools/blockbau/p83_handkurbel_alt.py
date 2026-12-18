@@ -79,7 +79,7 @@ def schild_mat(st):
 def auflage_mat(st):
     """Rost-Aufleger (RGBA, Alpha-Blend): Hof um einen Bolzen oben + verjuengter Laeufer nach unten; Spalte 2: Kantenband (Rost unten dicht).
     Gezeichnet in RGB + separatem Alpha (PIL-Fuellung ueberschreibt sonst Alpha), vormultipliziert weichgezeichnet."""
-    rng = np.random.default_rng(830 + st); W, Hh = 512, 512; s = (0.3, 0.9, 1.0)[st]
+    rng = np.random.default_rng(830 + st); W, Hh = 512, 512; s = (0.5, 1.0, 1.0)[st]     # BB1 1812e: Laeufer im Spiel kaum sichtbar → kraeftiger
     al = Image.new("L", (W, Hh), 0); da = ImageDraw.Draw(al)
     # linke Haelfte: Bolzenhof + Laeufer (u 0..0,5)
     cx, cy = W * 0.25, Hh * 0.1
@@ -99,7 +99,7 @@ def auflage_mat(st):
         da.rectangle((xx, Hh - h, xx + 3, Hh), fill=int(rng.uniform(70, 170) * s))
     al = al.filter(ImageFilter.GaussianBlur(3))
     n = np.asarray(Image.fromarray((rng.random((64, 64)) * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32)[..., None] / 255
-    col = np.array([92, 58, 38], np.float32) * (0.7 + 0.5 * n)                                       # dunkelbraun, fleckig
+    col = np.array([118, 70, 40], np.float32) * (0.75 + 0.45 * n)                                       # dunkelbraun, fleckig
     A = np.asarray(al, np.float32) * (0.75 + 0.35 * n[..., 0])
     rgba = np.dstack([np.clip(col, 0, 255), np.clip(A, 0, 255)]).astype(np.uint8)
     import io
@@ -171,8 +171,8 @@ def kurbel(name, gross, zust, out):
     for sx in (-1, 1):
         for sy in (-1, 1):
             bolzen(M, m, sx * (pw - 0.035), H + sy * (ph / 2 - 0.035), 0.03)
-            bx_, by_ = sx * (pw - 0.035), H + sy * (ph / 2 - 0.035); lw = 0.05; lh = min(0.16, by_ - (H - ph / 2) + 0.01)
-            quad(M, m["auflage"], bx_ - lw / 2, bx_ + lw / 2, by_ - lh + 0.01, by_ + 0.012, 0.0303, 0.0, 0.5, 0.0, min(1.0, lh / 0.16))   # Rosthof + Laeufer
+            bx_, by_ = sx * (pw - 0.035), H + sy * (ph / 2 - 0.035); lw = 0.07; lh = min(0.24, by_ - (H - ph / 2) + 0.01)
+            quad(M, m["auflage"], bx_ - lw / 2, bx_ + lw / 2, by_ - lh + 0.01, by_ + 0.012, 0.0303, 0.0, 0.5, 0.0, min(1.0, lh / 0.24))   # Rosthof + Laeufer
     quad(M, m["auflage"], -pw + 0.004, pw - 0.004, H - ph / 2 + 0.004, H - ph / 2 + 0.06, 0.0304, 0.5, 1.0, 0.0, 1.0)                  # Rost an der Unterkante
     M.box(m["lack"], -gx + ox, gx + ox, H - gx * 0.95, H + gx * 0.95, 0.03, 0.03 + gz, ch=0.014)            # Getriebekasten
     M.box(m["lack"], -gx + ox - 0.006, gx + ox + 0.006, H - gx * 0.95 - 0.006, H + gx * 0.95 + 0.006, 0.03 + gz * 0.62, 0.03 + gz * 0.66, ch=0.002, col=False)   # Deckelfuge/Flansch

@@ -111,7 +111,7 @@ def spuren_mat(zust):
     rng = np.random.default_rng(zlib.crc32(("kr" + zust).encode()))
     W, Hh = 900, 1000; im = Image.new("RGBA", (W, Hh), (0, 0, 0, 0))
     q = 4; lay = Image.new("RGBA", (W // q, Hh // q), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for _ in range(int(26 * st)):                     # Fleckengruppen wie alt (Schimmel-/Schmutzcharakter): Hof + viele Tupfer, braun-grau, unscharf
+    for _ in range(int(26 * st * (1.0 if zust == "heil" else 1.7))):   # Fleckengruppen wie alt (Schimmel-/Schmutzcharakter): Hof + viele Tupfer, braun-grau, unscharf
         x, y = rng.uniform(0, W // q), rng.uniform(0, Hh // q); r = rng.uniform(3, 9) * (1 + 0.3 * (st - 0.8))
         d.ellipse((x - r * 1.3, y - r, x + r * 1.3, y + r), fill=(120, 108, 84, int(rng.uniform(25, 45))))
         for _k in range(int(rng.integers(6, 16))):
@@ -130,7 +130,7 @@ def spuren_mat(zust):
         d.ellipse((cx - rr * 1.6, cy - rr * 0.6, cx + rr * 1.6, cy + rr * 0.6), fill=(46, 42, 38, int(rng.uniform(50, 110))))
     lay = lay.filter(ImageFilter.GaussianBlur(0.9)).resize((W, Hh), Image.BICUBIC); im = Image.alpha_composite(im, lay)
     if zust != "heil":                                # vergilbt + Rostlaeufer unter den Baendern
-        gelb = Image.new("RGBA", (W, Hh), (150, 124, 74, int(36 * st))); im = Image.alpha_composite(gelb, im)
+        gelb = Image.new("RGBA", (W, Hh), (150, 124, 74, int(58 * st))); im = Image.alpha_composite(gelb, im)
         yy = np.linspace(0, 1, Hh)[:, None]; dr = np.zeros((Hh, W, 4), np.uint8); dr[..., :3] = (88, 74, 56)
         dr[..., 3] = (np.clip((yy - 0.55) / 0.45, 0, 1) ** 1.5 * 120 * (st - 0.8) * np.ones((1, W))).astype(np.uint8)   # Grauschleier von unten
         im = Image.alpha_composite(im, Image.fromarray(dr))

@@ -16,6 +16,7 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 ALT = os.environ.get("LS_ALT_GLB", "/tmp/ls_block_kanaldeckel_1x1.glb")
 R_SCAN = 0.3458
 P38.NICHT_AUFHEBELN.add("kanal_scan"); LAGE = ["mitte"]
+P38.LAGEN = dict(P38.LAGEN, hinten=0.06)   # BB1 1812e: Scan-Deckel 6,8 cm dick, Unterkante sonst -0,06 (Grenze -0,05) -> hinten 2 cm hoeher
 P38.VARIANTEN["kanal_scan"] = ("r", round(2 * (R_SCAN + P38.RF + 0.004), 3))
 
 

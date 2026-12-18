@@ -21,8 +21,8 @@ RO = 0.30          # Domoeffnung Radius
 
 def mats(zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
-    deckel = PH.mat("stahl_verzinkt_rostadern", 0.84, name="ls_ds_deckel_%d" % st, n=1024, tint=(98, 100, 102), metal=0.5, rough_add=0.2, ruhig=0.15,
-                    dunkel=0.72 - 0.05 * st, rost_von="rusty_metal_02", rost=0.06 + 0.06 * st, rost_fein=1, rost_ton=0.7, saat=86)
+    deckel = PH.mat("stahl_verzinkt_rostadern", 0.84, name="ls_ds_deckel_%d" % st, n=1024, tint=(80, 88, 104), metal=0.5, rough_add=0.15, ruhig=0.15,
+                    dunkel=0.6 - 0.05 * st, rost_von="rusty_metal_02", rost=0.06 + 0.06 * st, rost_fein=1, rost_ton=0.7, saat=86)
     platte = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_ds_platte_%d" % st, n=1024, metal=0.8, rough_add=0.1 * st, dunkel=1.0 - 0.06 * st,
                     rost_von="rusty_metal_02" if st else None, rost=0.12 * st, rost_fein=2, rost_ton=0.6, saat=87)
     return dict(deckel=deckel, platte=platte, rost=rost_mat(zust), dom=PH.mat("ls_stahl_anthrazit", 0.5, name="ls_ds_dom_%d" % st, n=512, metal=0.7, dunkel=0.45, rough_add=0.15,
@@ -54,10 +54,10 @@ def rost_mat(zust):
         lay = Image.new("RGBA", (N // 4, N // 4), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); q = N // 4
         r = r0 * (1 + 0.35 * dunk) * q
         for _ in range(14):                                    # Wolke aus vielen versetzten Ellipsen, unregelmaessiger Rand
-            cx, cy = u0 * q + rng.normal(0, r * 0.45), v0 * q + rng.normal(0, r * 0.45); rr = r * rng.uniform(0.3, 0.7)
+            cx, cy = u0 * q + rng.normal(0, r * 0.6), v0 * q + rng.normal(0, r * 0.6); rr = r * rng.uniform(0.3, 0.7)        # Spielbild 18.12.: diffuser wie alt
             col = (128 - 18 * dunk, 70 - 10 * dunk, 38 - 4 * dunk, int(rng.uniform(70, 120) + 25 * dunk))
             d.ellipse((cx - rr * rng.uniform(0.8, 1.4), cy - rr * rng.uniform(0.6, 1.1), cx + rr * rng.uniform(0.8, 1.4), cy + rr * rng.uniform(0.6, 1.1)), fill=col)
-        lay = lay.filter(ImageFilter.GaussianBlur(r * 0.28)).resize((N, N), Image.BICUBIC)
+        lay = lay.filter(ImageFilter.GaussianBlur(r * 0.55)).resize((N, N), Image.BICUBIC)
         im = Image.alpha_composite(im, lay)
     for k in range(8):                                         # um jede Schraube
         a_ = 2 * math.pi * k / 8 + math.pi / 8; u, v = 0.5 + 0.14 * math.cos(a_) / 0.84, 0.5 + 0.14 * math.sin(a_) / 0.84
