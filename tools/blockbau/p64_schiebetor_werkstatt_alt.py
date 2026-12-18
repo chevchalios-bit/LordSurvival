@@ -13,7 +13,8 @@ import zlib
 import os, sys, math
 import numpy as np
 os.environ.setdefault("LS_COLNAME", "-col")
-from glbbau import Mesh, write_glb
+from glbbau import Mesh, Mat, write_glb
+import io
 import phmat as PH
 import p63_scheunentor_alt as P63          # Bretter/Splitter (setzt Brettkachel 1,2 m)
 P = P63.P
@@ -35,8 +36,7 @@ def mats(zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]; sfx = ["", "_alt", "_kaputt"][st]
     zink = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_swt_zink" + sfx, n=512, tint=(150, 152, 150), metal=1.0, ruhig=0.5 if st == 0 else 0.15,
                   dunkel=1.0 if st == 0 else 0.88, rost_von="rust_coarse_01" if st else None, rost=0.2 * st, rost_fein=3, rost_ton=0.7, rost_flecken=0.06 * st, saat=71)
-    blech = PH.mat("rusty_metal_sheet", 1.6, name="ls_swt_blech" + sfx, n=1024, metal=0.6, ruhig=0.0, dunkel=1.0 - 0.08 * st,
-                   rost_von="rusty_metal_02" if st else None, rost=0.45 + 0.15 * st if st else 0.0, rost_ton=0.85, saat=72)
+    blech = blech_textur(zust)
     holz = PH.mat("weathered_planks", P.KACHEL, name="ls_swt_holz" + sfx, n=1024, metal=0.0,
                   tint=(104, 82, 66) if st == 0 else (126, 118, 108), grau=0.0 if st == 0 else 0.35, flach=0.15)
     gummi = PH.farbe("ls_swt_gummi", (26, 26, 26), rough=0.85)
@@ -76,6 +76,80 @@ def bx(M, mat, x0, x1, y0, y1, z0, z1, ch=0.003, col=False):
     M.box(mat, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), min(z0, z1), max(z0, z1), ch=ch, col=col)
 
 
+_BT = {}
+FX0, FX1, FY0, FY1 = B0 + RT - 0.01, B1 - RT + 0.01, YM + RT / 2 - 0.01, 2.86 - RT + 0.01   # Blechfeld (Welt)
+SCHRAUBEN = None
+
+
+def schrauben():
+    """Blechschrauben: Reihe am Rahmen (alle 0,3 m) und an der Mittelstrebe (alle 0,27 m) - Ausgang fuer Rost und Laeufer."""
+    global SCHRAUBEN
+    if SCHRAUBEN is None:
+        S = []
+        for x in np.linspace(FX0 + 0.04, FX1 - 0.04, 11): S += [(float(x), FY0 + 0.035), (float(x), FY1 - 0.035)]
+        for y in np.linspace(FY0 + 0.3, FY1 - 0.3, 4): S += [(FX0 + 0.035, float(y)), (FX1 - 0.035, float(y))]
+        for y in np.linspace(FY0 + 0.15, FY1 - 0.15, 6): S += [(0.0, float(y))]
+        SCHRAUBEN = S
+    return SCHRAUBEN
+
+
+def blech_textur(zust):
+    """Blechfuellung mit Rost-VERLAUF (BB1-Lauf 1812b: Fleckenkachel ohne Verlauf): Grund rusty_metal_sheet (CC0) ruhig, Rost geht
+    von Rahmenkanten, Schrauben, Mittelstrebe und dem unteren Rand (Wasser auf dem Mittelriegel) aus, braune Laeufer nach unten.
+    UV 0..1 ueber das ganze Feld."""
+    if zust in _BT: return _BT[zust]
+    from PIL import Image, ImageFilter, ImageDraw
+    st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]; stf = (0.35, 1.0, 1.15, 1.6)[["heil", "verwittert", "beschaedigt", "zerstoert"].index(zust)]
+    rng = np.random.default_rng(zlib.crc32(("swt_blech_" + zust).encode()))
+    al, nm, arm = PH.lade("rusty_metal_sheet"); KM = 1.6; PXM = 640
+    bw, bh = FX1 - FX0, FY1 - FY0; W, H = int(bw * PXM) // 4 * 4, int(bh * PXM) // 4 * 4
+    def kachel(im):
+        t = im.resize((int(KM * PXM), int(KM * PXM)), Image.LANCZOS); out = Image.new(im.mode, (W, H))
+        for i in range(0, W, t.size[0]):
+            for j in range(0, H, t.size[1]): out.paste(t, (i, j))
+        return out
+    A = np.asarray(kachel(al), np.float32)
+    lf = np.asarray(Image.fromarray(A.astype(np.uint8)).filter(ImageFilter.GaussianBlur(60)), np.float32)
+    grund = np.clip(A / np.maximum(lf, 1) * lf.mean((0, 1)), 0, 255)                       # Scan-Fleckenfelder herausnehmen, Feinstruktur bleibt
+    gl = grund.mean(2, keepdims=True); grund = gl * np.array((0.9, 0.94, 0.99), np.float32) * (1.0 - 0.06 * st)   # blaugraues Blech
+    X = FX0 + (np.arange(W) + 0.5) / W * bw; Y = FY1 - (np.arange(H) + 0.5) / H * bh; X, Y = np.meshgrid(X, Y)
+    def rausch(cx, cy, k=1.0):
+        return np.asarray(Image.fromarray((rng.random((cy, cx)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    n1 = rausch(int(bw * 6), int(bh * 6)) * 0.6 + rausch(int(bw * 25), int(bh * 25)) * 0.4
+    d_rand = np.minimum.reduce([X - FX0, FX1 - X, FY1 - Y, np.abs(X) + 0.01])
+    m = np.clip(1 - d_rand / (0.025 + 0.035 * stf), 0, 1) ** 1.3 * 0.9
+    m = np.maximum(m, np.clip(1 - (Y - FY0) / (0.05 + 0.12 * stf), 0, 1) ** 1.5)             # unterer Rand: Wasser steht auf dem Mittelriegel
+    for (sx, sy) in schrauben():
+        r = np.hypot(X - sx, (Y - sy) * 1.3); m = np.maximum(m, np.clip(1 - r / (0.012 + 0.02 * stf * rng.uniform(0.6, 1.3)), 0, 1))
+    m = np.clip((m * (0.65 + 0.7 * n1) - 0.28 - 0.25 * (rausch(int(bw * 40), int(bh * 40)) - 0.5)) / 0.35, 0, 1)
+    film = np.clip((rausch(int(bw * 3) + 2, int(bh * 3) + 2) - 0.45) * 2.2, 0, 1) * (0.12 + 0.18 * stf) * np.clip(1.2 - (Y - FY0) / bh, 0.3, 1)
+    grund = grund * (1 - film[..., None]) + np.array((122, 104, 78), np.float32) * film[..., None]   # Ockerfilm, unten staerker                                   # ausgefranster Rand statt Kreis/Band
+    # Laeufer: von Schrauben und Oberkante nach unten, oben breit, weich
+    lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
+    quellen = [q for q in schrauben() if rng.random() < 0.25 + 0.3 * stf] + [(rng.uniform(FX0 + 0.1, FX1 - 0.1), FY1 - 0.03) for _ in range(int(4 + 8 * stf))]
+    for (sx, sy) in quellen:
+        u, v = (sx - FX0) / bw * W, (FY1 - sy) / bh * H; L = rng.uniform(0.08, 0.25 + 0.3 * stf) * PXM; w0 = rng.uniform(5, 11); du = 0.0
+        for k in range(16):
+            t, t1 = k / 16, (k + 1) / 16; wa, wb = w0 * (1 - 0.75 * t), w0 * (1 - 0.75 * t1); du1 = du + rng.normal(0, 0.5)
+            d.polygon([(u + du - wa / 2, v + L * t), (u + du + wa / 2, v + L * t), (u + du1 + wb / 2, v + L * t1), (u + du1 - wb / 2, v + L * t1)],
+                      fill=int(235 * (1 - t) ** 1.1 * min(1.0, 0.4 + stf))); du = du1
+    lm = np.asarray(lay.filter(ImageFilter.GaussianBlur(3.0)), np.float32) / 255
+    rost = np.asarray(Image.open(os.path.join(PH.ROOT, "rusty_metal_02_diff_2k.jpg")).convert("RGB").resize((1024, 1024)), np.float32)
+    rost = np.tile(rost, (H // 1024 + 1, W // 1024 + 1, 1))[:H, :W]; rl = rost.mean(2, keepdims=True); rl /= max(float(rl.mean()), 1)
+    kern = np.array((106, 60, 36), np.float32); rand_ = np.array((80, 60, 48), np.float32)    # Kern orangebraun, Saum dunkelbraun
+    rbild = (rand_ + (kern - rand_) * np.clip(m * 1.4 - 0.4, 0, 1)[..., None]) * rl
+    lbild = np.array((92, 60, 40), np.float32) * rl
+    a = grund * (1 - m[..., None]) + rbild * m[..., None]
+    a = a * (1 - 0.8 * lm[..., None]) + lbild * 0.8 * lm[..., None]
+    ORM = np.asarray(kachel(arm), np.float32).copy(); ORM[..., 1] = np.clip(ORM[..., 1] * (1 - m) + 235 * m, 0, 255); ORM[..., 2] = np.clip(ORM[..., 2] * 0.6 * (1 - m), 0, 255)
+    def jb(arr):
+        b = io.BytesIO(); Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(b, "JPEG", quality=90); return b.getvalue()
+    nb = io.BytesIO(); kachel(nm).save(nb, "JPEG", quality=90)
+    mt = Mat("ls_swt_blech_" + zust, "x", custom=(jb(a), nb.getvalue(), jb(ORM)), metal=1.0, rough=1.0, uv=1.0)
+    mt.noatlas = True; _BT[zust] = mt
+    return mt
+
+
 def blechfeld(M, m, x0, x1, y0, y1, z, dellen, rng, riss=None):
     """Blechfuellung als Gitter (vorn + hinten 1,5 mm versetzt), Dellen als Mulden (x, y, rx, ry, tiefe[, kante]) mit Knickfalte,
     UV in Welt (Kachel 1,2 m). kante=True: Aufleger mit Schrammen/Rostrand folgt der Mulde. riss = (x, y, r): Ecke aufgebogen."""
@@ -95,7 +169,7 @@ def blechfeld(M, m, x0, x1, y0, y1, z, dellen, rng, riss=None):
         return Pv
     X, Y = np.meshgrid(np.linspace(x0, x1, nx + 1), np.linspace(y0, y1, ny + 1)); Z = Zf(X, Y)
     for s_, dz in ((1, 0.0), (-1, -0.0015)):
-        Pv = biege(np.dstack([X, Y, z + Z + dz]), X, Y); UV = np.dstack([X / 1.2, -Y / 1.2])
+        Pv = biege(np.dstack([X, Y, z + Z + dz]), X, Y); UV = np.dstack([(X - FX0) / (FX1 - FX0), (FY1 - Y) / (FY1 - FY0)])   # Feld-UV fuer die Verlaufstextur
         M.gitter(m["blech"], Pv, UV, hint=np.array([0, 0, s_], float))
     for dl in dellen:                                                    # Aufleger folgt der Beule (0,8 mm davor)
         if len(dl) < 6 or not dl[5]: continue
@@ -134,6 +208,9 @@ def blatt(m, zust, rng):
         dellen += [(rng.uniform(-1.2, 1.2), rng.uniform(1.35, 2.6), rng.uniform(0.06, 0.12), rng.uniform(0.05, 0.1), rng.uniform(0.008, 0.016)) for _ in range(4)]
     blechfeld(M, m, B0 + RT - 0.01, B1 - RT + 0.01, YM + RT / 2 - 0.01, y1 - RT + 0.01, -0.012, dellen, rng,
               riss=(B1 - RT - 0.02, y1 - RT - 0.02, 0.62) if zust == "zerstoert" else None)
+    for (sx, sy) in schrauben():                                         # Blechschrauben (Linsenkopf), Ausgang der Rostlaeufer
+        if zust == "zerstoert" and math.hypot(sx - (B1 - RT - 0.02), sy - (y1 - RT - 0.02)) < 0.62: continue
+        M.box(m["zink"], sx - 0.006, sx + 0.006, sy - 0.006, sy + 0.006, -0.012, -0.0085, ch=0.0025, col=False)
     # Bretter unten (auf der Front, Maserung senkrecht)
     nb = max(2, int(round((B1 - B0 - 2 * RT) / P.BB))); w_ = (B1 - B0 - 2 * RT) / nb
     schad = {}
