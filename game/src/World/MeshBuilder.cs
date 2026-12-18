@@ -10,13 +10,13 @@ namespace LordSurvival.World;
 /// </summary>
 public sealed class MeshBuilder
 {
-    public readonly List<Vector3> V = new(), N = new();
-    public readonly List<Color> C = new();
+    public List<Vector3> V = new(), N = new();
+    public List<Color> C = new();
     /// <summary>Optional UV2 (x = 1: frische Bruchfläche für den Blockshader, Lord 6.12. 15:48). Gilt für die ersten U2.Count Punkte, Rest 0.</summary>
     public List<Vector2> U2;
     /// <summary>Optional CUSTOM0 (RGBA8 unorm, 4 Byte je Punkt): r Anstrich-ID, g Haus-Kennung, b Unterkante, a Alter (Block-Designer/TA 9.12.). Null = kein Kanal.</summary>
     public List<byte> C0;
-    public int Count => _nurSumme ? _zahl : V.Count;
+    public int Count => _nurSumme || _abgegeben ? _zahl : V.Count;
     /// <summary>Platzhalter für ein unverändertes Netz (Wiederverwendung, Leistungsprüfer 18.12.): nur Prüfsumme und Punktzahl, keine Daten.
     /// Der Upload erkennt die gleiche Prüfsumme und lädt nichts; Daten werden nie gelesen.</summary>
     public static MeshBuilder Unveraendert(ulong pruef, int zahl) => new() { _nurSumme = true, _zahl = zahl, Pruefsumme = pruef };
@@ -25,7 +25,53 @@ public sealed class MeshBuilder
     internal void Leeren() { V.Clear(); N.Clear(); C.Clear(); U2?.Clear(); C0?.Clear(); _fertig = null; }
     /// <summary>Platz für weitere n Punkte vorab (eine Vergrößerung statt vieler Verdopplungen).</summary>
     internal void Reserviere(int n) { V.EnsureCapacity(V.Count + n); N.EnsureCapacity(N.Count + n); C.EnsureCapacity(C.Count + n); U2?.EnsureCapacity(V.Count + n); }
-    private bool _nurSumme; private int _zahl;
+    private bool _nurSumme, _abgegeben; private int _zahl;
+
+    // Listen-Vorrat (Leistungsprüfer 18.12.: große Netzlisten liegen im Large Object Heap; jede neue löst früher eine volle
+    // Speicherbereinigung aus, 40–57-ms-Bilder bei Raketen). Nach Vorbereiten stecken die Daten in Godot-Feldern, die Listen gehen zurück.
+    private static readonly List<(List<Vector3> v, List<Vector3> n, List<Color> c)> _vorrat = new();
+    private static long _vorratBytes;
+    /// <summary>Obergrenze des Vorrats (Kapazität aller Listen in Byte).</summary>
+    public static long VorratMax = 96L << 20;
+    private static long Groesse(List<Vector3> v, List<Vector3> n, List<Color> c) => (long)v.Capacity * 12 + (long)n.Capacity * 12 + (long)c.Capacity * 16;
+    internal static int VorratTreffer, VorratZahl;
+
+    /// <summary>Baukasten mit Listen aus dem Vorrat (kleinste, die n Punkte fasst), sonst neu mit Platz für n.</summary>
+    internal static MeshBuilder AusVorrat(int n)
+    {
+        var b = new MeshBuilder();
+        if (n < 2048) { if (n > 0) b.Reserviere(n); return b; }
+        lock (_vorrat)
+        {
+            int best = -1;
+            for (int i = 0; i < _vorrat.Count; i++)
+                if (_vorrat[i].v.Capacity >= n && (best < 0 || _vorrat[i].v.Capacity < _vorrat[best].v.Capacity)) best = i;
+            if (best >= 0)
+            {
+                var (v, nn, c) = _vorrat[best]; _vorrat.RemoveAt(best); _vorratBytes -= Groesse(v, nn, c);
+                b.V = v; b.N = nn; b.C = c; VorratTreffer++;
+            }
+        }
+        b.Reserviere(n);
+        return b;
+    }
+
+    /// <summary>Nach Vorbereiten: Listen in den Vorrat geben; Count und hochladbare Felder bleiben. Danach keine Daten mehr lesen.</summary>
+    internal void Abgeben()
+    {
+        if (_nurSumme || _abgegeben || _fertig == null) return;
+        _zahl = V.Count; _abgegeben = true;
+        var (v, n, c) = (V, N, C);
+        V = new(); N = new(); C = new();
+        if (v.Capacity < 2048) return;
+        v.Clear(); n.Clear(); c.Clear();
+        long g = Groesse(v, n, c);
+        lock (_vorrat)
+        {
+            if (_vorratBytes + g > VorratMax) return;
+            _vorrat.Add((v, n, c)); _vorratBytes += g; VorratZahl = _vorrat.Count;
+        }
+    }
 
     private static readonly Vector3[] Normals = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
 

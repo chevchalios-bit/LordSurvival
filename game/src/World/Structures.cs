@@ -482,11 +482,9 @@ public sealed partial class Structure
     /// <summary>Baukasten mit der Größe vom letzten Bau dieses Schlüssels (+1/8): große Netze wachsen nicht in Verdopplungen.</summary>
     private static MeshBuilder NeuerBaukasten((int g, int m) k, Dictionary<(int g, int m), (ulong sig, ulong pruef, int zahl)> vorher, Dictionary<(int g, int m), int> groesse)
     {
-        var b = new MeshBuilder();
         int n = groesse.TryGetValue(k, out var gs) ? gs : 0;
         if (vorher != null && vorher.TryGetValue(k, out var v)) n = Math.Max(n, v.zahl + v.zahl / 8);
-        if (n > 0) b.Reserviere(n);
-        return b;
+        return MeshBuilder.AusVorrat(n);
     }
 
     /// <summary>Alle Schlüssel, in die ein Teil schreibt (Hauptnetz, Fern-Netz, Beiteile, Verdecker) – gleiche Regeln wie BuildArrays.</summary>
@@ -724,7 +722,7 @@ public sealed partial class Structure
 
     private static Dictionary<(int g, int m), MeshBuilder> Vorbereitet(Dictionary<(int g, int m), MeshBuilder> r)
     {
-        foreach (var b in r.Values) if (b.Count > 0) b.Vorbereiten();
+        foreach (var (k, b) in r) if (b.Count > 0) { b.Vorbereiten(); if (k.m != OccluderKey) b.Abgeben(); }
         return r;
     }
 

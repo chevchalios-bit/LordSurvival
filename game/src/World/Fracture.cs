@@ -906,7 +906,17 @@ public static class Fracture
                         if (w != u && bc[u].n.Dot(bc[w].n) < -0.5f && MathF.Abs(bc[u].n.Dot(q) - bc[u].d) > MathF.Abs(bc[w].n.Dot(q) - bc[w].d)) { bc.RemoveAt(u); break; }
                 if (bc.Count > 3)
                 {
-                    bc.Sort((A, B) => MathF.Abs(A.n.Dot(q) - A.d).CompareTo(MathF.Abs(B.n.Dot(q) - B.d)));
+                    if (bc.Count <= 16)
+                    {
+                        // wie List.Sort bei ≤ 16 Einträgen (Einfügesortierung, gleiche Reihenfolge), ohne Lambda/Closure je Punkt (Belegung)
+                        for (int i0 = 0; i0 < bc.Count - 1; i0++)
+                        {
+                            var tt = bc[i0 + 1]; float kt = MathF.Abs(tt.n.Dot(q) - tt.d); int j0 = i0;
+                            while (j0 >= 0 && kt.CompareTo(MathF.Abs(bc[j0].n.Dot(q) - bc[j0].d)) < 0) { bc[j0 + 1] = bc[j0]; j0--; }
+                            bc[j0 + 1] = tt;
+                        }
+                    }
+                    else { var qq = q; bc.Sort((A, B) => MathF.Abs(A.n.Dot(qq) - A.d).CompareTo(MathF.Abs(B.n.Dot(qq) - B.d))); }
                     bc.RemoveRange(3, bc.Count - 3);
                 }
                 bool GoodB(Vector3 v) => MathF.Abs(f.Sdf(v)) < 2e-3f && (v - q).Length() < h * 1.6f;
@@ -914,7 +924,9 @@ public static class Fracture
                 for (int it = 0; it < 24; it++) foreach (var (n, d, _) in bc) x -= n * (n.Dot(x) - d);
                 if (!GoodB(x))
                 {
-                    var best = bc.OrderBy(B => MathF.Abs(B.n.Dot(q) - B.d)).First();
+                    // erstes Minimum wie OrderBy(...).First() (stabil), ohne Belegung
+                    var best = bc[0]; float bk = MathF.Abs(best.n.Dot(q) - best.d);
+                    for (int i0 = 1; i0 < bc.Count; i0++) { float k0 = MathF.Abs(bc[i0].n.Dot(q) - bc[i0].d); if (k0 < bk) { bk = k0; best = bc[i0]; } }
                     x = q - best.n * (best.n.Dot(q) - best.d);
                     if (!GoodB(x)) return;
                 }
@@ -1035,7 +1047,7 @@ public static class Fracture
             if (kantig && brk[i]) { nrm[i] = Vector3.Up; continue; }
             // Weit genug vom Krater (Abstand ist 1-lipschitz) gilt an allen 6 Proben Sdf = ShapeSdf exakt: Krater dort nicht abfragen
             bool nurForm = !f.DellenImFeld && MathF.Abs(sq) <= 0.002f && kq > 2f * e + 0.003f;
-            Func<Vector3, float> F = nurForm ? f.ShapeSdf : f.Sdf;
+            float F(Vector3 x) => nurForm ? f.ShapeSdf(x) : f.Sdf(x);   // kein Delegat je Punkt (Belegung)
             var g = new Vector3(F(q + new Vector3(e, 0, 0)) - F(q - new Vector3(e, 0, 0)), F(q + new Vector3(0, e, 0)) - F(q - new Vector3(0, e, 0)), F(q + new Vector3(0, 0, e)) - F(q - new Vector3(0, 0, e)));
             nrm[i] = g.LengthSquared() > 1e-12f ? g.Normalized() : Vector3.Up;
             var na = nrm[i].Abs();

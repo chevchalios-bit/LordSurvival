@@ -402,7 +402,7 @@ public static class WandBruchTest
                 st2.EinschlagSofort(Einschlag.Rakete(new Vector3(-10f + 6 * k, 3.5f, -10f), vorn, 50 + k));
                 long g0 = GC.GetTotalAllocatedBytes(true); var p0 = GC.GetTotalPauseDuration(); int c0 = GC.CollectionCount(0), c1 = GC.CollectionCount(1), c2 = GC.CollectionCount(2);
                 var mit = Structure.BuildArrays(st.Pieces.ToArray(), null, vorher);
-                foreach (var bb in mit.Values) bb.Vorbereiten();
+                foreach (var (kb, bb) in mit) { bb.Vorbereiten(); if (kb.m != -1) bb.Abgeben(); }
                 long g1 = GC.GetTotalAllocatedBytes(true);
                 info.Add($"GC-Pause {(GC.GetTotalPauseDuration() - p0).TotalMilliseconds:0.0} ms, Läufe {GC.CollectionCount(0) - c0}/{GC.CollectionCount(1) - c1}/{GC.CollectionCount(2) - c2}");
                 var voll = Structure.BuildArrays(st2.Pieces.ToArray(), null);
@@ -419,7 +419,7 @@ public static class WandBruchTest
                 wieder += w; gesamt += mit.Count;
                 if (falsch > 0) ok = false;
                 var neuGebaut = string.Join(" ", mit.Where(kv => !kv.Value.NurSumme && kv.Value.Count > 0).Select(kv => $"{kv.Key.m}:{kv.Value.Count / 3}"));
-                info.Add($"Rakete {k}: {w}/{mit.Count} Netze wiederverwendet, abweichend {falsch}, {(g1 - g0) / 1048576.0:0} MB statt {(g2 - g1) / 1048576.0:0} MB (neu gebaut Schlüssel:Dreiecke {neuGebaut})");
+                info.Add($"Rakete {k}: Vorrat-Treffer {MeshBuilder.VorratTreffer}, {w}/{mit.Count} Netze wiederverwendet, abweichend {falsch}, {(g1 - g0) / 1048576.0:0} MB statt {(g2 - g1) / 1048576.0:0} MB (neu gebaut Schlüssel:Dreiecke {neuGebaut})");
             }
             System.Runtime.GCSettings.LatencyMode = gcAlt;
             // Grenze 80 MB je Rakete samt Vorbereiten (vorher 156–279 MB, Leistungsprüfer 18.12.: GC-Pausen)
