@@ -154,7 +154,7 @@ def karton(name, W, D, H, text, griff, n, seed, schaden=0.0):
             for v in o.data.vertices:
                 x, y, z = v.co; t = z / Ht0
                 bau = math.sin(math.pi * min(1.0, t)) * 0.035          # Waende quellen beim Zerdruecken aus
-                v.co.x += math.copysign(bau, x) * min(1.0, abs(x) / (W / 2)) ** 3
+                v.co.x += math.copysign(min(bau, max(0.0, (0.98 - W) / 2)), x) * min(1.0, abs(x) / (W / 2)) ** 3   # Zelle halten (lang 0,95 m)
                 v.co.y += math.copysign(bau, y) * min(1.0, abs(y) / (D / 2)) ** 3
                 v.co.z = z * 0.58 - 0.05 * t * math.exp(-((x / (W * 0.4)) ** 2 + (y / (D * 0.45)) ** 2)) * t   # Deckel tief eingesunken
         for o in B.obs:   # vordere Deckelklappe aufgerissen: steht schraeg nach vorn-oben
