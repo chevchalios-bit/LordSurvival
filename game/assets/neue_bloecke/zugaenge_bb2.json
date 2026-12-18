@@ -161604,6 +161604,164 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Delle unten"
+  },
+  "ls_block_dachluke_aufstieg_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/dachluke_alt/ls_block_dachluke_aufstieg_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.653,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "ausrichtung": "waagerecht",
+   "lage": "dach",
+   "zustand": "heil",
+   "variante": "dachluke_aufstieg",
+   "familie": "dachluke_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.1,
+    0.66,
+    1.1
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:industrie_klinker_rotbraun+ls_stahl_anthrazit+stahl_verzinkt_rostadern (Original aus altem GLB), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "alt_texturen_cc0 (aus alter GLB, CC0 laut LIZENZEN.json), Poly Haven rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 1.029
+  },
+  "ls_block_dachluke_aufstieg_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/dachluke_alt/ls_block_dachluke_aufstieg_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.68,
+    1.001
+   ],
+   "unterkante_y": 0.0,
+   "ausrichtung": "waagerecht",
+   "lage": "dach",
+   "zustand": "beschaedigt",
+   "variante": "dachluke_aufstieg",
+   "familie": "dachluke_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.1,
+    0.66,
+    1.1
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:industrie_klinker_rotbraun+ls_stahl_anthrazit+stahl_verzinkt_rostadern (Original aus altem GLB), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "alt_texturen_cc0 (aus alter GLB, CC0 laut LIZENZEN.json), Poly Haven rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 1.029
+  },
+  "ls_block_dachluke_aufstieg_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/dachluke_alt/ls_block_dachluke_aufstieg_1x1_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.653,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "ausrichtung": "waagerecht",
+   "lage": "dach",
+   "zustand": "verwittert",
+   "variante": "dachluke_aufstieg",
+   "familie": "dachluke_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.1,
+    0.66,
+    1.1
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:industrie_klinker_rotbraun+ls_stahl_anthrazit+stahl_verzinkt_rostadern (Original aus altem GLB), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "alt_texturen_cc0 (aus alter GLB, CC0 laut LIZENZEN.json), Poly Haven rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 1.029
+  },
+  "ls_block_dachluke_aufstieg_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/dachluke_alt/ls_block_dachluke_aufstieg_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.99,
+    0.99,
+    0.99
+   ],
+   "unterkante_y": 0.005,
+   "ausrichtung": "waagerecht",
+   "lage": "dach",
+   "zustand": "zerstoert",
+   "variante": "dachluke_aufstieg",
+   "familie": "dachluke_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.1,
+    0.66,
+    1.1
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:industrie_klinker_rotbraun+ls_stahl_anthrazit+stahl_verzinkt_rostadern (Original aus altem GLB), Rost cc0:rusty_metal_02",
+   "quellen": [
+    "alt_texturen_cc0 (aus alter GLB, CC0 laut LIZENZEN.json), Poly Haven rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Deckel aufgehebelt, Ecke verbogen, Griff abgerissen, Stein an der Ecke ausgebrochen, bleibt in der Zelle"
   }
  }
 }

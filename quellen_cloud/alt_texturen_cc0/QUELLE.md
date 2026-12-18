@@ -21,3 +21,7 @@ HERKUNFT.md), 1024², Kachel ~1,01 m. Lord-Regel 20:04: CC0-Original weiterverwe
 
 ## ls_stahl_feuerrot (18.12., BB2)
 Aus altem game/assets/neue_bloecke/ls_block_hallentor_feuerwehr_4x4.glb (Material ls_stahl_feuerrot, 1024², Welle-14/15-Set, CC0 laut LIZENZEN.json). Fuer p79 Remaster.
+
+## industrie_klinker_rotbraun (18.12., BB2)
+Aus altem game/assets/neue_bloecke/ls_block_dachluke_aufstieg_1x1.glb (Material ls_klinker = Set industrie_klinker_rotbraun aus
+gebaeude_texturen_pbr, Welle-14/15/16-Set, CC0 laut LIZENZEN.json), 1024². Fuer p88 Dachluke-Remaster (Lord-Regel 20:04).
