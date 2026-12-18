@@ -8,7 +8,7 @@ Varianten: normal (ls_block_rolltor_scan_1x1...) und graffiti (ls_block_rolltor_
 Zustaende: heil (Original), verwittert (Lack vergilbt, Schmutzfahnen unter dem Kasten, Spritzschmutz unten, kleine Delle), beschaedigt
 (Beulen mit Knick, Endleiste verbogen), zerstoert (statisch: Einschlag, unten rechts aus der Schiene gerissen, bleibt in der Zelle).
 Handbetrieb (Ladenrollladen mit Schloss): braucht_strom=false.
-IDs: <id> (= mitte heil) und <id>_<mitte|vorn|hinten>[_zustand]
+IDs: alt ls_block_rolltor_scan_1x1 (nur Grundform); neu ls_block_rolltor_scan_1x3_<lage>[_zustand], ls_block_rolltor_scan_1x3_<lage>_<zustand>, ls_block_rolltor_scan_graffiti_1x3[_<lage>[_zustand]]
 Aufruf: python p82_rolltor_scan_alt.py <ausgabe> [varianten] [lagen] [zustaende]"""
 import zlib, io, os, sys, math, json
 import numpy as np
@@ -19,13 +19,15 @@ from glbbau import Mesh, Mat, write_glb
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p82"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
 Q = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "quellen_cloud", "polyhaven_rollershutter_18-12")
-VARIANTEN = {"normal": ("ls_block_rolltor_scan_1x1", 0), "graffiti": ("ls_block_rolltor_scan_graffiti_1x1", 1)}
+VARIANTEN = {"normal": ("ls_block_rolltor_scan_1x3", 0), "graffiti": ("ls_block_rolltor_scan_graffiti_1x3", 1)}   # neue IDs nach Rasterregel (BB1 18.12.)
+ALT_ID = "ls_block_rolltor_scan_1x1"   # alte ID bleibt (nur Grundform = mitte heil), Ausnahme Raster [1,3,1]
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 LAGEN = ["mitte", "vorn", "hinten"]
 SX = 0.995 / 1.08                  # Originalbreite 1,08 -> Zelle
 YTOP = 2.1                         # Unterkante Kasten = Wickelkante
 YE = 0.047                         # Endleiste oben
 ZF = 0.013                         # Panzer Vorderseite (Original)
+LOCH = (0.02, 0.5, 0.343, 0.636)   # zerstoert: Lamellenband rechts ausgehaengt (x0, x1, y0, y1 in Welt, x vor Skalierung * SX)
 
 
 def lade_original(mesh_i):
@@ -49,6 +51,14 @@ def material(var, zust):
     nm = open(os.path.join(Q, "textures", "rollershutter_door_nor_gl_2k.jpg"), "rb").read()
     arm = Image.open(os.path.join(Q, "textures", "rollershutter_door_arm_2k.jpg")).convert("RGB")
     A = np.asarray(al, np.float32); O = np.asarray(arm, np.float32).copy()
+    lum = A.mean(2, keepdims=True); sat = (A.max(2) - A.min(2))[..., None] / np.maximum(lum, 1)
+    A = np.where(sat < 0.14, lum + (A - lum) * 0.35, A)                          # Pruefstelle: Kasten rosa -> weissgrau, Graffiti bleibt bunt
+    if var == "graffiti" and st:                                                 # Graffiti verblasst / abgerieben
+        pl = np.asarray(Image.open(os.path.join(Q, "textures", "rollershutter_door_diff_2k.jpg")).convert("RGB"), np.float32)
+        pl = pl.mean(2, keepdims=True) + (pl - pl.mean(2, keepdims=True)) * 0.35
+        fl = np.asarray(Image.fromarray((np.random.default_rng(st).random((24, 24)) * 255).astype(np.uint8)).resize(al.size, Image.BICUBIC), np.float32)[..., None] / 255
+        k = np.clip((0.22, 0.32, 0.45)[st - 1] + 0.35 * (fl - 0.5), 0, 1)
+        A = A * (1 - k) + pl * k
     if st:
         f = np.array(((1, 1, 1), (0.92, 0.9, 0.84), (0.9, 0.88, 0.81), (0.84, 0.81, 0.74))[st], np.float32)
         A = A * f; O[..., 1] = np.clip(O[..., 1] + 18 * st, 0, 255)
@@ -76,12 +86,17 @@ def auflage(zust, rng):
     fuss = np.clip((ys - (0.86 - 0.05 * st)) / 0.14 + 0.5 * (wolke - 0.5), 0, 1)   # Spritzschmutz unten
     ueber(np.broadcast_to(np.array((96, 88, 72), np.float32), rgb.shape), fuss * (0.12, 0.4, 0.45, 0.6)[st])
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for _ in range((3, 14, 16, 22)[st]):                                          # Schmutzfahnen vom Kasten (Regenwasser)
-        u = rng.uniform(10, W - 10); L = rng.uniform(0.08, 0.2 + 0.12 * st) * H; w0 = rng.uniform(8, 20); du = 0.0
-        for k in range(14):
-            t, t1 = k / 14, (k + 1) / 14; wa, wb = w0 * (1 - 0.7 * t), w0 * (1 - 0.7 * t1); du1 = du + rng.normal(0, 0.8)
+    nest = [0.03, 0.97, rng.uniform(0.3, 0.42), rng.uniform(0.58, 0.7)]          # Haeufung an Schienen und Kastenfugen
+    for _ in range((3, 12, 14, 18)[st]):                                          # Schmutzfahnen vom Kasten (Regenwasser), unregelmaessig
+        if rng.random() < 0.65: u = (rng.choice(nest) + rng.normal(0, 0.035)) * W
+        else: u = rng.uniform(0.05, 0.95) * W
+        L = rng.lognormal(math.log(0.12 + 0.07 * st), 0.6) * H; w0 = rng.uniform(4, 26); du = 0.0; al0 = rng.uniform(0.4, 1.0)
+        for k in range(16):
+            t, t1 = k / 16, (k + 1) / 16
+            if rng.random() < 0.08: du += rng.normal(0, 1.5); continue          # Unterbrechung
+            wa, wb = w0 * (1 - 0.75 * t) * rng.uniform(0.8, 1.2), w0 * (1 - 0.75 * t1); du1 = du + rng.normal(0, 1.2)
             d.polygon([(u + du - wa / 2, L * t), (u + du + wa / 2, L * t), (u + du1 + wb / 2, L * t1), (u + du1 - wb / 2, L * t1)],
-                      fill=(88, 80, 66, int((60, 110, 120, 140)[st] * (1 - t) ** 1.2))); du = du1
+                      fill=(88, 80, 66, int((50, 120, 130, 150)[st] * al0 * (1 - t) ** 1.1))); du = du1
     for _ in range((4, 12, 24, 30)[st]):                                          # Kratzer/Schrammen (hellgrau, quer)
         x, y = rng.uniform(0, W), rng.uniform(0.3, 0.95) * H; l = rng.uniform(15, 60); an = rng.normal(0, 0.25)
         d.line([(x, y), (x + l * math.cos(an), y + l * math.sin(an))], fill=(150, 146, 140, int(rng.uniform(70, 140))), width=1)
@@ -89,6 +104,9 @@ def auflage(zust, rng):
     pm = np.asarray(Image.fromarray(np.clip(la[..., :3] * a0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32)
     am = np.asarray(Image.fromarray(la[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
     ueber(np.clip(pm / np.maximum(am[..., None], 1e-3), 0, 255), am)
+    if zust == "zerstoert":                                                       # ausgehaengte Lamellen: kein Aufleger im Loch
+        u0, u1 = (LOCH[0] / SX + 0.5) * W, W; v0, v1 = (YTOP - LOCH[3]) / (YTOP - YE) * H, (YTOP - LOCH[2]) / (YTOP - YE) * H
+        a[int(v0):int(v1) + 1, int(u0):] = 0
     img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a * 255, 0, 255)]).astype(np.uint8), "RGBA"); b0 = io.BytesIO(); img.save(b0, "PNG")
     def jp(im):
         b = io.BytesIO(); im.save(b, "JPEG", quality=90); return b.getvalue()
@@ -105,28 +123,28 @@ def dellenfeld(zust, rng):
         cx, cy = rng.uniform(-0.25, 0.25), rng.uniform(0.35, 0.6)
         return lambda x, y: -0.012 * np.exp(-((x - cx) / 0.16) ** 2 - ((y - cy) / 0.1) ** 2)
     if zust == "beschaedigt":
-        B = [(rng.uniform(-0.3, 0.3), rng.uniform(0.5, 1.5), rng.uniform(0.12, 0.2), rng.uniform(0.1, 0.16), rng.uniform(0.03, 0.045), rng.uniform(0.3, 1.2)) for _ in range(3)]
+        B = [(rng.uniform(-0.3, 0.3), rng.uniform(0.5, 1.5), rng.uniform(0.15, 0.24), rng.uniform(0.12, 0.18), rng.uniform(0.045, 0.065), rng.uniform(0.3, 1.2)) for _ in range(3)]
         def f(x, y):
             z = 0.0
             for (cx, cy, rx, ry, t, an) in B:
                 dd = np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
                 lx = (x - cx) * math.cos(an) + (y - cy) * math.sin(an); ly = -(x - cx) * math.sin(an) + (y - cy) * math.cos(an)
                 z = z - t * np.clip(1 - dd, 0, 1) ** 1.4 - 0.3 * t * np.clip(1 - np.abs(ly) / 0.025, 0, 1) * np.clip(1 - np.abs(lx) / (1.3 * rx), 0, 1)
-            return z + 0.025 * np.clip(1 - y / 0.25, 0, 1) * np.clip((x - 0.1) / 0.4, 0, 1)   # Endleiste rechts verbogen
+            return z + 0.06 * np.clip(1 - y / 0.3, 0, 1) * np.clip((x - 0.05) / 0.4, 0, 1) ** 1.5   # Endleiste rechts verbogen
         return f
     cx, cy = rng.uniform(-0.15, 0.05), rng.uniform(0.7, 1.1)                      # zerstoert: grosser Einschlag + unten rechts aus der Schiene
     def f(x, y):
         dd = np.sqrt(((x - cx) / 0.42) ** 2 + ((y - cy) / 0.36) ** 2)
         kegel = -0.11 * np.clip(1 - dd, 0, 1) ** 1.3
         knick = -0.035 * np.clip(1 - np.abs(y - cy - 0.25 * (x - cx)) / 0.03, 0, 1) * np.clip(1 - np.abs(x - cx) / 0.5, 0, 1)
-        raus = 0.16 * np.clip((x + 0.05) / 0.55, 0, 1) ** 1.5 * np.clip(1 - y / 0.75, 0, 1) ** 1.6
+        raus = 0.24 * np.clip((x + 0.05) / 0.5, 0, 1) ** 1.5 * np.clip(1 - y / 0.7, 0, 1) ** 1.4
         return kegel + knick + raus
     return f
 
 
 def baue(var, lage, zust, out, grund=False):
     idb, mi = VARIANTEN[var]
-    nm = idb if grund else "%s_%s%s" % (idb, lage, "" if zust == "heil" else "_" + zust)
+    nm = (ALT_ID if var == "normal" else idb) if grund else "%s_%s%s" % (idb, lage, "" if zust == "heil" else "_" + zust)   # alte ID nur die nackte Grundform (BB1 18.12.)
     rng = np.random.default_rng(zlib.crc32(repr(("p82", var, lage, zust)).encode()))
     P, N, T, I = lade_original(mi)
     zoff = {"mitte": -0.149, "vorn": 0.495 - 0.2995, "hinten": -0.495 + 0.0011}[lage]
@@ -168,11 +186,25 @@ def baue(var, lage, zust, out, grund=False):
             return np.array(min(ec.items(), key=lambda kv: (kv[0][0] - x) ** 2 + (kv[0][1] - y) ** 2)[1])
         u00, u10, u01, u11 = uvc(x0, y0), uvc(x1, y0), uvc(x0, y1), uvc(x1, y1)
         nx, ny = (24, 8) if D is not None else (2, 2)
+        xe = x1
+        if zust == "zerstoert" and abs(y0 - LOCH[2]) < 0.01:                     # Loch: rechter Teil des Bandes fehlt, haengt schief davor
+            xe = LOCH[0] * SX; xa_ = xe
+            for (zz, g_) in ((z, 0.0),):
+                PP2, UV2 = [], []
+                for j in range(ny + 1):
+                    b_ = j / ny; y = y0 + (y1 - y0) * b_; rp, ru = [], []
+                    for i in range(nx + 1):
+                        x = xa_ + (x1 - xa_) * i / nx; a_ = (x - x0) / (x1 - x0)
+                        an = math.radians(-13); px, py = x - x1, y - y1        # um die obere rechte Ecke (haengt am letzten Haken)
+                        rx_, ry_ = x1 + px * math.cos(an) - py * math.sin(an), y1 + px * math.sin(an) + py * math.cos(an)
+                        rp.append((rx_, ry_, zz + 0.07 + 0.06 * (1 - i / nx) + zoff)); ru.append(tuple(u00 * (1 - a_) * (1 - b_) + u10 * a_ * (1 - b_) + u01 * (1 - a_) * b_ + u11 * a_ * b_))
+                    PP2.append(rp); UV2.append(ru)
+                root.gitter(mat, PP2, UV2, hint=np.array([0, 0, sg], float))
         PP, UV = [], []
         for j in range(ny + 1):
             b_ = j / ny; y = y0 + (y1 - y0) * b_; rowp, rowu = [], []
             for i in range(nx + 1):
-                a_ = i / nx; x = x0 + (x1 - x0) * a_
+                x = x0 + (xe - x0) * i / nx; a_ = (x - x0) / (x1 - x0)
                 rowp.append((x, y - (0 if statisch else YTOP), z + dz(x, y) + (zoff if statisch else 0.0)))
                 rowu.append(tuple(u00 * (1 - a_) * (1 - b_) + u10 * a_ * (1 - b_) + u01 * (1 - a_) * b_ + u11 * a_ * b_))
             PP.append(rowp); UV.append(rowu)
