@@ -130,7 +130,7 @@ public static class Boden
         new("golderz",     "Golderz",      BodenArt.Fels, 25f, 220f, 0.010f, 3.0f, false, new[] { Ho, Oe },              4),
         new("silbererz",   "Silbererz",    BodenArt.Fels, 18f, 180f, 0.012f, 2.5f, false, new[] { Ho, Oe, Ta },          4),
         new("schwefel",    "Schwefel",     BodenArt.Fels, 10f, 130f, 0.025f, 1.0f, false, new[] { Br, Oe, Ho },          3),
-        new("salz",        "Salz",         BodenArt.Lehm,  3f,  50f, 0.030f, 1.0f, false, new[] { Ta, Au, Oe },          2),
+        new("salz",        "Salz",         BodenArt.Lehm,  3f,  50f, 0.035f, 1.0f, false, new[] { Bu, Au, Ta, Oe },      1),   // Lord 18.12.: Salz früh (Pökeln, Leder, Handel)
         new("quarz",       "Quarz",        BodenArt.Sand,  2f,  60f, 0.050f, 1.0f, false, new[] { Ta, Bu, Au },          1),
         new("kalkstein",   "Kalkstein",    BodenArt.Fels,  1f,  50f, 0.060f, 1.5f, false, new[] { Bu, Bw, Au },          1),
     };
