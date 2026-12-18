@@ -139,8 +139,7 @@ public partial class Vehicle
         float antrieb = gas > 0f ? VierradPhysik.Antrieb(d, gas, vLaengs, vollgas)
                       : gas < 0f && inp.Kraft ? -MathF.Min(d.Zugkraft * 0.5f, d.Zugkraft * Math.Clamp((d.TempoRueck + vLaengs) / 1f, 0f, 1f)) * -gas : 0f;
         int nAntrieb = d.Allrad ? 4 : 2;
-        float weich = Untergrund?.Invoke(GlobalPosition) ?? 0.3f;
-        Haftung = VierradPhysik.Untergrund(d.Haftung, weich, Naesse);
+        Haftung = d.Haftung * BodenHaftung();   // Bodenart × Nässe (Plan Graben G3); ohne Bodendaten wie bisher
         float k = VierradPhysik.Federrate(d, masse);
         // Stabilisator: Unterschied der Einfederung je Achse
         float stabV = (_raeder[0].Einfederung - _raeder[1].Einfederung) * k * d.Stabi, stabH = (_raeder[2].Einfederung - _raeder[3].Einfederung) * k * d.Stabi;

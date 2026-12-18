@@ -173,6 +173,7 @@ public static partial class TestRunner
         Run(DiggingAndBunkerBreach);
         Run(BodenArtenUndGrabenSpeichern);
         Run(ErdeAufschuetten);
+        Run(FahrzeugHaftungBodenart);
         Run(BunkerZombies);
         Run(BunkerSealed);
         Run(BunkerRays);

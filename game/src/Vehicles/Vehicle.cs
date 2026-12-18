@@ -32,6 +32,26 @@ public partial class Vehicle : CharacterBody3D
     public float Schmutz, Naesse;
     /// <summary>Weichheit des Untergrunds am Punkt (0 Asphalt/Beton … 1 Erde/Schlamm), von Main gesetzt; null = 0,5.</summary>
     public Func<Vector3, float> Untergrund;
+    /// <summary>Bodenart und Straßenanteil (0 Gelände … 1 Fahrbahn) am Punkt (Plan Graben G3), von Main gesetzt; ersetzt <see cref="Untergrund"/> wo vorhanden.</summary>
+    public Func<Vector3, (LordSurvival.World.BodenArt art, float strasse)> BodenAn;
+
+    /// <summary>Weichheit 0–1: aus Bodenart und Nässe (Fahrbahn fest), sonst alter Weichheitswert.</summary>
+    public float Weichheit() => Weichheit(GlobalPosition);
+    public float Weichheit(Vector3 p)
+    {
+        if (BodenAn == null) return Untergrund?.Invoke(p) ?? 0.5f;
+        var (art, str) = BodenAn(p);
+        return (1f - str) * (1f - LordSurvival.World.Boden.Tragkraft(art, Naesse));
+    }
+
+    /// <summary>Haftungsfaktor (1 = fest) aus Bodenart und Nässe; Fahrbahn wie bisher nur leicht nassempfindlich.</summary>
+    public float BodenHaftung() => BodenHaftung(GlobalPosition);
+    public float BodenHaftung(Vector3 p)
+    {
+        if (BodenAn == null) return VierradPhysik.Untergrund(1f, Untergrund?.Invoke(p) ?? 0.3f, Naesse);
+        var (art, str) = BodenAn(p);
+        return Mathf.Lerp(LordSurvival.World.Boden.Haftung(art, Naesse), VierradPhysik.Untergrund(1f, 0f, Naesse), Math.Clamp(str, 0f, 1f));
+    }
     /// <summary>Regenstärke 0–1, von Main gesetzt.</summary>
     public Func<float> Regen;
     /// <summary>Für Tests ohne Tastatur: ersetzt die Eingabe des Fahrers.</summary>
@@ -326,7 +346,7 @@ public partial class Vehicle : CharacterBody3D
     public void UpdateSchmutz(float dt)
     {
         float regen = Regen?.Invoke() ?? 0f;
-        float weich = Untergrund?.Invoke(GlobalPosition) ?? 0.5f;
+        float weich = Weichheit();
         float v = MathF.Abs(Sim.Speed);
         Naesse = Math.Clamp(Naesse + (regen * 0.2f - (1f - regen) * 0.01f) * dt, 0f, 1f);
         if (AmBoden && v > 0.5f) Schmutz += v * dt * (0.0008f + weich * (0.002f + Naesse * 0.006f));

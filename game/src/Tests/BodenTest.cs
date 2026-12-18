@@ -81,4 +81,22 @@ public static partial class TestRunner
         bool items = LordSurvival.Actors.Inventory.Defs.ContainsKey("erde") && LordSurvival.Actors.Inventory.Defs.ContainsKey("sand") && LordSurvival.Actors.Inventory.Defs.ContainsKey("lehm");
         Check("Aufschütten: Delta wie Graben, Grenze Baugrenze, Items Erde/Sand/Lehm", zurueck && items && raster, $"Ursprung {h0:0.00}, gegraben {tief:0.00}, aufgeschüttet bis {oben:0.00} nach {f} Schüben ({res}), Items {items}, 1-m-Raster {raster} (Nachbar {nahe:0.00}/{nahe0:0.00}, Mitte {halb:0.00})");
     }
+
+    // Plan Graben G3: Fahrzeug-Haftung nach Bodenart und Nässe, Fahrbahn fest
+    private static void FahrzeugHaftungBodenart()
+    {
+        var v = new LordSurvival.Vehicles.Vehicle();
+        BodenArt art = BodenArt.Lehm; float strasse = 0f;
+        v.BodenAn = _ => (art, strasse);
+        Godot.Vector3 p = default;
+        float Haft(BodenArt a, float str, float nass) { art = a; strasse = str; v.Naesse = nass; return v.BodenHaftung(p); }
+        bool nassSchlechter = Haft(BodenArt.Lehm, 0f, 1f) < Haft(BodenArt.Lehm, 0f, 0f) - 0.3f;
+        bool lehmRutschiger = Haft(BodenArt.Lehm, 0f, 1f) < Haft(BodenArt.Sand, 0f, 1f) && Haft(BodenArt.Lehm, 0f, 1f) < Haft(BodenArt.Fels, 0f, 1f);
+        bool strasseFest = Haft(BodenArt.Lehm, 1f, 1f) > 0.8f && Haft(BodenArt.Lehm, 1f, 0f) > 0.99f;
+        bool weich = v.Weichheit(p) < 0.1f && Haft(BodenArt.Humus, 0f, 1f) < Haft(BodenArt.Humus, 0f, 0f);
+        art = BodenArt.Humus; strasse = 0f; v.Naesse = 1f; float weichNass = v.Weichheit(p); v.Naesse = 0f; float weichTrocken = v.Weichheit(p);
+        bool weichheit = weichNass > weichTrocken + 0.2f && weichNass > 0.5f;
+        Check("Fahrzeug: Haftung und Weichheit nach Bodenart und Nässe, Fahrbahn fest", nassSchlechter && lehmRutschiger && strasseFest && weichheit,
+            $"Lehm nass {Haft(BodenArt.Lehm, 0f, 1f):0.00} / trocken {Haft(BodenArt.Lehm, 0f, 0f):0.00}, Sand nass {Haft(BodenArt.Sand, 0f, 1f):0.00}, Fels nass {Haft(BodenArt.Fels, 0f, 1f):0.00}, Fahrbahn nass {Haft(BodenArt.Lehm, 1f, 1f):0.00}, Weichheit Humus nass {weichNass:0.00} / trocken {weichTrocken:0.00}");
+    }
 }

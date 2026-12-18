@@ -59,7 +59,7 @@ public partial class VehicleAudio : Node3D
         if (!aktiv) { Ruhe(); return; }
         _in.Speed = _v.Sim.Speed; _in.Gas = _v.LastInput.Gas; _in.Handbremse = _v.LastInput.Handbremse; _in.Pedaling = _v.Sim.Pedaling;
         _in.Fahrer = _v.Rider != null; _in.Boden = _v.AmBoden; _in.Fahrbereit = _v.Fahrbereit; _in.Benzin = _v.Benzin;
-        _in.Weich = _v.Untergrund?.Invoke(_v.GlobalPosition) ?? 0.5f; _in.Naesse = _v.Naesse;
+        _in.Weich = _v.Weichheit(); _in.Naesse = _v.Naesse;
         Model.Update(_in, (float)delta);
         Anwenden();
     }
