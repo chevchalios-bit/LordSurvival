@@ -111,7 +111,7 @@ def auflage_mat(st, beulen):
     def mix(c, al):
         nonlocal rgb, a
         al = np.clip(al, 0, 1); rgb = rgb * (1 - al[..., None]) + np.array(c, np.float32) * al[..., None]; a = 1 - (1 - a) * (1 - al)
-    mix((74, 64, 50), unten * (0.45 + 0.15 * st) * (0.6 + 0.4 * wolke))                    # Spritzschmutz
+    mix((74, 64, 50), unten * (0.3 + 0.2 * st) * (0.6 + 0.4 * wolke))                    # Spritzschmutz
     mix((112, 66, 36), unten * np.clip(wolke * 1.4 - 0.3, 0, 1) ** 1.4 * (0.35 + 0.25 * st))  # Rost unten
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     tal = lambda x: (round((x - TW / 4) / TW) * TW + TW / 4)                                 # Lauefer folgen den Wellentaelern
@@ -125,17 +125,37 @@ def auflage_mat(st, beulen):
             t, t1 = k / 12, (k + 1) / 12
             d.line([(u + 1.5 * math.sin(t * 4), v0 + L / bh * H * t), (u + 1.5 * math.sin(t1 * 4), v0 + L / bh * H * t1)],
                    fill=(150, 86, 38, int(170 * (1 - t * 0.9))), width=max(2, int(w0 * (1 - 0.6 * t))))
+    rr = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(rr)
+    for yr in (0.78, 1.45, 2.05, 2.6):                                                       # Rostreihen wie alt (Nietreihen/Riegel dahinter)
+        for x in np.arange(B0 + TW * 0.25, B1, TW):                                         # je Wellenberg ein weicher Fleck, mal mit kurzem Laeufer
+            if rng.random() < 0.3: continue
+            u = (x - B0) / bw * W + rng.normal(0, 4); v = (Y1 - yr) / bh * H + rng.normal(0, 10)
+            for k in range(int(rng.integers(2, 5))):                                         # mehrere ueberlappende Tupfer = unregelmaessiger Rand
+                ox, oy = rng.normal(0, 6), rng.normal(0, 10); s_ = rng.uniform(5, 12) * (1 + 0.25 * st)
+                dr.ellipse((u + ox - s_ * 0.8, v + oy - s_, u + ox + s_ * 0.8, v + oy + s_), fill=(176, 104, 46, int(rng.uniform(90, 150))))
+            if rng.random() < 0.45:
+                L = rng.uniform(20, 70) * (1 + 0.4 * st)
+                for k in range(8):
+                    t, t1 = k / 8, (k + 1) / 8
+                    dr.line([(u, v + L * t), (u + rng.normal(0, 0.6), v + L * t1)], fill=(164, 96, 44, int(100 * (1 - t))), width=max(2, int(6 * (1 - 0.6 * t))))
+    ra = np.asarray(rr, np.float32); a0 = ra[..., 3:] / 255
+    pm = np.asarray(Image.fromarray(np.clip(ra[..., :3] * a0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32)
+    am = np.asarray(Image.fromarray(ra[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
+    mix_c = pm / np.maximum(am[..., None], 1e-3); rgb = rgb * (1 - am[..., None]) + np.clip(mix_c, 0, 255) * am[..., None]; a = 1 - (1 - a) * (1 - am)
     for (cx, cy, rx, ry, t_, ang) in beulen:                                                 # Abrieb blank + Rostsaum an der Beule
         u, v = (cx - B0) / bw * W, (Y1 - cy) / bh * H; ex, ey = rx / bw * W, ry / bh * H
-        for k in range(10):
+        for k in range(5):
             q = rng.uniform(0.1, 0.9) * math.pi; rr = rng.uniform(0.6, 0.95); x, y = u + math.cos(q) * ex * rr, v + math.sin(q) * ey * rr
-            L = rng.uniform(15, 50); w_ = rng.normal(0.15, 0.3)
-            d.line([(x - L * math.cos(w_), y - L * math.sin(w_)), (x + L * math.cos(w_), y + L * math.sin(w_))], fill=(206, 206, 198, 210), width=int(rng.integers(2, 5)))
+            L = rng.uniform(25, 70); w_ = rng.normal(0.0, 0.12); p0, p1 = (x - L * math.cos(w_), y - L * math.sin(w_)), (x + L * math.cos(w_), y + L * math.sin(w_))
+            d.line([p0, p1], fill=(120, 72, 38, 170), width=7); d.line([p0, p1], fill=(214, 212, 204, 235), width=3)
         for k in range(0):
             q = rng.uniform(0, 2 * math.pi); x, y = u + math.cos(q) * ex * rng.uniform(0.7, 1.0), v + math.sin(q) * ey * rng.uniform(0.7, 1.0)
             s = rng.uniform(6, 16); d.ellipse((x - s, y - s * 0.6, x + s, y + s * 0.6), fill=(104, 58, 30, int(rng.uniform(110, 190))))
-    lay = lay.filter(ImageFilter.GaussianBlur(2.6)); la = np.asarray(lay, np.float32); al2 = la[..., 3] / 255
-    rgb = rgb * (1 - al2[..., None]) + la[..., :3] * al2[..., None]; a = 1 - (1 - a) * (1 - al2)
+    la = np.asarray(lay, np.float32); al0 = la[..., 3:] / 255                                # vormultipliziert weichzeichnen (sonst dunkle Raender)
+    pm = Image.fromarray(np.clip(la[..., :3] * al0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4))
+    am = Image.fromarray(la[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4))
+    al2 = np.asarray(am, np.float32) / 255; c2 = np.asarray(pm, np.float32) / np.maximum(al2[..., None], 1e-3)
+    rgb = rgb * (1 - al2[..., None]) + np.clip(c2, 0, 255) * al2[..., None]; a = 1 - (1 - a) * (1 - al2)
     img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a * 255, 0, 255)]).astype(np.uint8), "RGBA")
     b0 = io.BytesIO(); img.save(b0, "PNG")
     m = Mat("ls_hgt_auflage_%d_%d" % (st, zlib.crc32(repr(key).encode()) % 10000), "x",
@@ -147,7 +167,7 @@ def auflage_mat(st, beulen):
 def mats(zust):
     st = ST[zust]
     return dict(st=st,
-        blech=PH.mat("rusty_metal_sheet", K, name="ls_hgt_blech_%d" % st, n=1024, metal=0.3, rough_add=0.1, dunkel=(0.92, 0.86, 0.8)[st],
+        blech=PH.mat("rusty_metal_sheet", K, name="ls_hgt_blech_%d" % st, n=1024, metal=0.3, rough_add=0.1, dunkel=(1.1, 1.0, 0.92)[st],
                      **(dict(rost_von="rusty_metal_02", rost=(0.0, 0.25, 0.4)[st], rost_fein=2, rost_ton=0.8, saat=80) if st else {})),
         zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_hgt_zink_%d" % min(st, 1), tint=(146, 149, 150), n=512, metal=1.0,
                     **(dict(rost_von="rusty_metal_02", rost=0.22, rost_fein=2, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17)) if st else {})),
@@ -248,7 +268,7 @@ def baue(lage, zust, out, grund=False):
     for (y0_, y1_, z0_, z1_) in ((2.988, 2.995, zc - 0.15, zc + 0.09), (2.935, 2.995, zc - 0.15, zc - 0.142), (2.935, 2.995, zc + 0.082, zc + 0.09)):
         R.box(m["zink"], -1.995, 1.995, y0_, y1_, z0_, z1_, ch=0.001, col=False)                     # feste Laufschiene (C-Profil)
     for x in (-1.9, 0.0, 1.9): R.box(m["zink"], x - 0.04, x + 0.04, 2.935, 2.995, zc - 0.17, zc - 0.15, ch=0.002, col=False)   # Konsolen
-    R.box(m["zink"], -1.995, 1.995, 0.0, 0.006, zc - 0.045, zc - 0.025, ch=0.0, col=False)               # Bodenfuehrung (Flachstahl)
+    R.box(m["zink"], -1.995, 1.995, 0.0, 0.004, zc - 0.06, zc - 0.01, ch=0.0, col=False)               # Bodenfuehrung (Flachstahl)
     B, beulen = blatt(m, zust, rng)
     kd = dict(umdrehungen_gesamt=20, kurbel_sekunden_pro_umdrehung=2.1, drehrichtung_auf="uhrzeigersinn", wellen_achse="+Z",
               mittelpunkt_hoehe_m=1.1, griff_radius_m=0.25, modell="ls_block_tor_handkurbel_gross_1x1")
