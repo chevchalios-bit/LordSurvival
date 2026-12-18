@@ -1,0 +1,22 @@
+{
+    "name":  "klinik_wandfliesen_weiss_alt",
+    "familie":  "Schule \u0026 Klinik",
+    "verwendung":  "Innenwand (Fliesen 15 x 15 cm, Raster identisch zu w12 fliesen)",
+    "quelle":  "prozedural (eigen) -",
+    "lizenz":  "eigen",
+    "flaeche_m":  [
+                      0.6,
+                      0.6
+                  ],
+    "uv_skala_je_meter":  [
+                              1.6667,
+                              1.6667
+                          ],
+    "aufloesung":  [
+                       2048,
+                       2048
+                   ],
+    "orm":  "R=AO, G=Rauheit, B=Metall (glTF)",
+    "normal":  "OpenGL (Y+)",
+    "herkunft":  "_neue_bloecke/gebaeude_texturen_pbr (V2), konvertiert 13.12.2026: albedo/normal 2048 JPG q90, orm 1024 JPG q90"
+}

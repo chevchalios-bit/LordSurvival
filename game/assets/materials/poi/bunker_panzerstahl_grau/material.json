@@ -1,0 +1,22 @@
+{
+    "name":  "bunker_panzerstahl_grau",
+    "familie":  "Bunker, Militaer \u0026 Verteidigung",
+    "verwendung":  "Panzerwand / Tuerlaibung / Schartenwand (Platten 1 x 1 m, Schweissnaehte, Nieten)",
+    "quelle":  "metal_plate_02 (4K) https://polyhaven.com/a/metal_plate_02",
+    "lizenz":  "CC0 1.0",
+    "flaeche_m":  [
+                      2.0,
+                      2.0
+                  ],
+    "uv_skala_je_meter":  [
+                              0.5,
+                              0.5
+                          ],
+    "aufloesung":  [
+                       2048,
+                       2048
+                   ],
+    "orm":  "R=AO, G=Rauheit, B=Metall (glTF)",
+    "normal":  "OpenGL (Y+)",
+    "herkunft":  "_neue_bloecke/gebaeude_texturen_pbr (V2), konvertiert 13.12.2026: albedo/normal 2048 JPG q90, orm 1024 JPG q90"
+}

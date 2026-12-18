@@ -1,0 +1,22 @@
+{
+    "name":  "gehweg_betonplatten",
+    "familie":  "Strassen \u0026 Plaetze",
+    "verwendung":  "Gehweg / Bahnsteig / Hof",
+    "quelle":  "brushed_concrete (4K) https://polyhaven.com/a/brushed_concrete; Megascans Mossy Forest Floor vfylbge 4K (lokale Fab-Bibliothek) /workspace/fab_boden/mossy_forest_floor_vfylbge_4k",
+    "lizenz":  "CC0 1.0 + Fab Standard License",
+    "flaeche_m":  [
+                      1.8,
+                      1.8
+                  ],
+    "uv_skala_je_meter":  [
+                              0.5556,
+                              0.5556
+                          ],
+    "aufloesung":  [
+                       2048,
+                       2048
+                   ],
+    "orm":  "R=AO, G=Rauheit, B=Metall (glTF)",
+    "normal":  "OpenGL (Y+)",
+    "herkunft":  "_neue_bloecke/gebaeude_texturen_pbr (V2), konvertiert 13.12.2026: albedo/normal 2048 JPG q90, orm 1024 JPG q90"
+}

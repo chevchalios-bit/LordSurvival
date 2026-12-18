@@ -1,0 +1,22 @@
+{
+    "name":  "kino_holz_messing_sockel",
+    "familie":  "Raben-Lichtspiele (Kino/Stadthalle)",
+    "verwendung":  "Sockel / Wandverkleidung unten (1 m hoch, Messingleiste, metallic=1 nur auf Leiste)",
+    "quelle":  "oak_veneer_01 (4K) https://polyhaven.com/a/oak_veneer_01; w10 messing \u003c- Fab MetalMat T_Metal2 Fab MetalMat",
+    "lizenz":  "CC0 1.0 + Fab Standard License",
+    "flaeche_m":  [
+                      1.0,
+                      1.0
+                  ],
+    "uv_skala_je_meter":  [
+                              1.0,
+                              1.0
+                          ],
+    "aufloesung":  [
+                       2048,
+                       2048
+                   ],
+    "orm":  "R=AO, G=Rauheit, B=Metall (glTF)",
+    "normal":  "OpenGL (Y+)",
+    "herkunft":  "_neue_bloecke/gebaeude_texturen_pbr (V2), konvertiert 13.12.2026: albedo/normal 2048 JPG q90, orm 1024 JPG q90"
+}
