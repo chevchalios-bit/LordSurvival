@@ -22,7 +22,7 @@ public partial class FahrzeugHud : Control
 {
     public const float BreiteDesign = 640f, HoeheDesign = 268f;
     /// <summary>Größe laut Einstellung (klein, mittel, groß).</summary>
-    public static readonly float[] Groessen = { 0.65f, 0.8f, 1f };
+    public static readonly float[] Groessen = { 0.45f, 0.55f, 0.65f };   // Lord 18.12. „kleiner, unten rechts“: ca. 60 % (vorher 0,65/0,8/1)
     /// <summary>Höchstwert der Tempoanzeige in km/h je Fahrzeug (über dem Sprinttempo).</summary>
     public static float Hoechst(VehicleDef d) => d.Id switch { "motorrad" => 60f, "quad" => 80f, "gelaendewagen" => 100f, _ => 40f };
 
@@ -47,6 +47,13 @@ public partial class FahrzeugHud : Control
     /// <summary>Nur für Vorschau/Test: Werte von außen setzen statt aus dem Fahrzeug zu lesen.</summary>
     public bool Manuell;
     public FahrzeugAnzeige Werte { get => _w; set => _w = value; }
+
+    /// <summary>Bildlage des Tachos: unten rechts über dem Gegenstandsfeld (Lord 18.12.), Lenker/Lenkrad/Hände und Hinweiszeile bleiben frei.</summary>
+    public static Rect2 Lage(Vector2 vp, float groesse)
+    {
+        var sz = new Vector2(BreiteDesign, HoeheDesign) * groesse;
+        return new Rect2(new Vector2(vp.X - sz.X - vp.X * 0.012f, vp.Y * 0.875f - sz.Y), sz);
+    }
 
     public FahrzeugHud()
     {
@@ -73,7 +80,8 @@ public partial class FahrzeugHud : Control
         if (vp != _vp)
         {
             _vp = vp; Scale = new Vector2(_groesse, _groesse);
-            Position = new Vector2(vp.X * 0.5f - BreiteDesign * 0.5f * _groesse, vp.Y - HoeheDesign * _groesse - 10f);
+            // unten rechts über dem Gegenstandsfeld (Lord 18.12.): Lenker, Lenkrad, Hände und Hinweiszeile bleiben frei (PC 0431d)
+            Position = Lage(vp, _groesse).Position;
         }
         Takt((float)delta);
     }

@@ -48,8 +48,11 @@ public static partial class TestRunner
         var cf = new ConfigFile(); cf.SetValue("einstellungen", nameof(GameSettings.FahrzeugHud), false); cf.SetValue("einstellungen", nameof(GameSettings.FahrzeugHudGroesse), 2);
         var l = GameSettings.LoadFrom(cf); var d0 = new GameSettings();
         bool einst = d0.FahrzeugHud && d0.FahrzeugHudGroesse == 2 && !l.FahrzeugHud && l.FahrzeugHudGroesse == 2 && s.Clone().FahrzeugHudGroesse == 2;
-        Check("Fahrzeug-HUD: Tacho unten mittig nur beim Fahren, Werte aus dem Fahrzeug, Ein/Aus und Größe (Standard groß) in den Einstellungen",
-            bilder && skala && werte && an && aus && ohne && lampen && einst && speicher,
-            $"Bilder {bilder}, Skala über Sprinttempo {skala}, Messwerte {werte} (Tank {w.Tank:0.00}, Zustand {w.Zustand:0.00}, Last {w.LastKg:0.0}/{w.LastMax:0} kg), an {an}, aus {aus}, ohne Fahrzeug {ohne}, Ebenen Fahrrad {kinderFahrrad} / Motorrad {kinderMotor}, Einstellung {einst}, Speicherbelegung {belegt} B in 2000 Bildern");
+        // 6) Lage (Lord 18.12. „kleiner, unten rechts“): auch groß rechts außerhalb der Bildmitte, über dem Gegenstandsfeld, höchstens 25 % der Breite
+        var vp = new Vector2(1920f, 1080f); var lg = FahrzeugHud.Lage(vp, FahrzeugHud.Groessen[^1]);
+        bool lage = lg.Position.X > vp.X * 0.6f && lg.End.X <= vp.X && lg.End.Y <= vp.Y * 0.88f && lg.Size.X <= vp.X * 0.25f;
+        Check("Fahrzeug-HUD: Tacho unten rechts (Lenker frei) nur beim Fahren, Werte aus dem Fahrzeug, Ein/Aus und Größe (Standard groß) in den Einstellungen",
+            bilder && skala && werte && an && aus && ohne && lampen && einst && speicher && lage,
+            $"Bilder {bilder}, Skala über Sprinttempo {skala}, Messwerte {werte} (Tank {w.Tank:0.00}, Zustand {w.Zustand:0.00}, Last {w.LastKg:0.0}/{w.LastMax:0} kg), an {an}, aus {aus}, ohne Fahrzeug {ohne}, Ebenen Fahrrad {kinderFahrrad} / Motorrad {kinderMotor}, Einstellung {einst}, Speicherbelegung {belegt} B in 2000 Bildern, Lage {lg} bei {vp} {lage}");
     }
 }
