@@ -17,6 +17,7 @@ def _jpg(im, n, q=86):
 
 ROOT_BETON = os.path.join(os.path.dirname(ROOT), "polyhaven_beton_16-12")
 ROOT_ALT = os.path.join(os.path.dirname(ROOT), "alt_texturen_cc0")
+ROOT_MAUER = os.path.join(os.path.dirname(ROOT), "polyhaven_mauer_18-12")
 
 
 # Lord 16.12. 18:42 "Das gruen war schon sehr geil, generell fuer Militaer": dunkles, warmes Khaki-Oliv der alten Bunkertore
@@ -28,6 +29,7 @@ def lade(pid):
     p = os.path.join(ROOT, pid + "_%s_2k.jpg")
     if not os.path.exists(p % "diff"): p = os.path.join(ROOT_BETON, pid + "_%s_2k.jpg")      # Beton-Scans liegen im Nachbarordner
     if not os.path.exists(p % "diff"): p = os.path.join(ROOT_ALT, pid + "_%s_2k.jpg")        # Originaltexturen alter Bloecke (CC0, Lord 16.12. 20:04)
+    if not os.path.exists(p % "diff"): p = os.path.join(ROOT_MAUER, pid + "_%s_2k.jpg")      # Sandstein-Scans (Friedhofsmauer, 18.12.)
     return Image.open(p % "diff").convert("RGB"), Image.open(p % "nor_gl").convert("RGB"), Image.open(p % "arm").convert("RGB")
 
 

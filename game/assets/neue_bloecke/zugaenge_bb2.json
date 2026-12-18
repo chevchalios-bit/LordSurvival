@@ -155534,6 +155534,412 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "aus der Bodenfuehrung gesprungen, schief, Ecke aufgerissen, Schild haengt"
+  },
+  "ls_block_friedhof_mauer_zaun_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.402
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_hinten.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.401
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.401
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_hinten_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.401
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.92,
+    0.548
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "Gitter geneigt und verbogen, Staebe fehlen, Platte abgebrochen, Quaderecke fehlt"
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_mitte.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.402
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.402
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_mitte_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.402
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.92,
+    0.567
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "Gitter geneigt und verbogen, Staebe fehlen, Platte abgebrochen, Quaderecke fehlt"
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_vorn.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.401
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.401
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_vorn_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.932,
+    0.401
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_friedhof_mauer_zaun_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/friedhof_mauer_zaun_alt/ls_block_friedhof_mauer_zaun_2x2_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    1.92,
+    0.411
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "gerade",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    1.94,
+    0.4
+   ],
+   "funktion": "statisch",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "textur_quelle": "fab-angeglichen:sandstone_blocks_04 (Original mat_mauer_* Herkunft unbelegt, Ton auf Messwert 127/107/80), fab-angeglichen:metal_plate_02 + cc0:rusty_metal_02 (Eisen)",
+   "quellen": [
+    "Poly Haven CC0: sandstone_blocks_04, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "Gitter geneigt und verbogen, Staebe fehlen, Platte abgebrochen, Quaderecke fehlt"
   }
  }
 }
