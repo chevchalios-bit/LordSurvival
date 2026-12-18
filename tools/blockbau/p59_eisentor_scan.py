@@ -272,8 +272,8 @@ def baue(form, farbe, lage, zust, out):
                 n = unterteilen(n, lambda c: (np.abs(c[:, 0] - xb_) < 0.03) & (c[:, 1] > 0.2) & (c[:, 1] < 2.0))
                 s = np.abs(n["P"][:, 0] - xb_) < 0.03; yy = np.clip((n["P"][:, 1] - 0.22) / 1.7, 0, 1)
                 n["P"][s, 0] += 0.022 * np.sin(np.pi * yy[s]) * float(rng.choice([-1, 1])); n["P"][s, 2] += (0.08 if zust == "beschaedigt" else 0.12) * np.sin(np.pi * yy[s])
-            if zust == "zerstoert" and kn == "blatt" and len(xs) > 3:
-                i0 = int(rng.integers(1, len(xs) - 2)); n = staebe_raus(n, xs[i0:i0 + 2])
+            if zust == "zerstoert" and len(xs) > 3:                             # BB1 1812d (Note 5, 10 m wie beschaedigt): mehr Luecken, auch im Standfluegel
+                k_ = 4 if kn == "blatt" else 2; i0 = int(rng.integers(1, max(2, len(xs) - k_))); n = staebe_raus(n, xs[i0:i0 + k_])
         B = Mesh(); einfuegen(B, mt, n)
         lo, hi = n["P"].min(0), n["P"].max(0)
         B.cols.append(("box", (lo[0], hi[0], 0.02, 2.75, -0.03, 0.03)))
@@ -285,8 +285,9 @@ def baue(form, farbe, lage, zust, out):
             if kn == "blatt":
                 raum = 0.47 + abs(zp); Lf = side
                 oa = -auf * sg * min(math.radians(rng.uniform(9, 15)), math.asin(min(0.95, (raum - 0.06) / Lf)))
-                sack = math.radians(rng.uniform(2.0, 3.2)) * sg
-            else: oa, sack = 0.0, 0.0
+                sack = math.radians(rng.uniform(5.5, 7.0)) * sg                   # deutlich abgesackt (Ecke schleift am Boden), auf 10 m lesbar
+            else: oa, sack = -auf * sg * math.radians(3.0), math.radians(1.6) * sg   # Standfluegel verzogen
+
             Ry = np.array([[math.cos(oa), 0, math.sin(oa)], [0, 1, 0], [-math.sin(oa), 0, math.cos(oa)]])
             Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])
             B.xform(mk, Ry @ Rz, (xb, 0.0, zp))

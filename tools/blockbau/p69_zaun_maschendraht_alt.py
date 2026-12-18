@@ -42,12 +42,15 @@ def mats(zust):
         al = np.asarray(al2.resize((1024, 1024), Image.LANCZOS), np.float32)
         lumi = Image.fromarray(np.asarray(Image.open(os.path.join(T, "modular_chainlink_fence_wire_diff_2k.jpg")).convert("L"))).filter(ImageFilter.MaxFilter(5))
         lum = np.asarray(lumi.resize((1024, 1024), Image.LANCZOS), np.float32)[..., None]; lum = lum / max(1.0, float(np.median(lum[al > 128])))
-        ton = np.array(((104, 110, 116), (96, 98, 98), (88, 80, 72))[st], np.float32); col = ton * np.clip(lum, 0.6, 1.4) ** 0.6
+        # BB1 1812d (Note 5: 12 m dunkle Rauten, 20 m unsichtbar): Farbe der durchsichtigen Texel = Drahtfarbe (sonst ziehen die Mips das Grau
+        # Richtung schwarz), Ton heller verzinkt, Metall 0,55 (Fern-Shader nimmt nur die Faktoren: Metall 1 + rau 1 wirkte vor Gras dunkel)
+        ton = np.array(((122, 128, 132), (108, 110, 108), (94, 86, 76))[st], np.float32)
+        lum = np.where(al[..., None] > 40, lum, 1.0); col = ton * np.clip(lum, 0.6, 1.4) ** 0.6
         if st:
             f = P68.P58._rausch(rng, (14, 14), 1024)[..., None]; mk = np.clip((f - 0.55) * 4, 0, 1) * 0.5
             col = col * (1 - mk) + np.array((58, 44, 36)) * mk
         wa = wa.copy(); wa[..., 1] = np.clip(wa[..., 1] + 40, 0, 255); wa[..., 2] = np.clip(wa[..., 2] * 0.7, 0, 255)
-        w = P68.Mat("ls_zmd_geflecht_%d" % st, "x", custom=(P68.P58._png(np.dstack([col, al])), P68.P58._jpg(wn, 92), P68.P58._jpg(wa)), metal=1.0, rough=1.0, alpha="mask", double=True)
+        w = P68.Mat("ls_zmd_geflecht_%d" % st, "x", custom=(P68.P58._png(np.dstack([col, al])), P68.P58._jpg(wn, 92), P68.P58._jpg(wa)), metal=0.55, rough=0.8, alpha="mask", double=True)
         w.noatlas = True; w.cutoff = 0.4; w.extras = {"alpha_ferne": "alpha_to_coverage"}
         m["wire"] = w
         m["stahl"] = PH.farbe("ls_zmd_spann_%d" % st, ((178, 182, 184), (150, 150, 146), (130, 124, 116))[st], 0.45 + 0.15 * st, 0.85)

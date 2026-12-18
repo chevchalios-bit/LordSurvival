@@ -348,9 +348,15 @@ def sektion(m, i, zust, zl, tb, glas, rng, dl, var=None):
     if i == 0:                                                                                         # Bodendichtung + Griff
         bx(B, m["gummi"], -XL, XL, YA - 0.010, YA + 0.006, zm - 0.008, zm + 0.008, ch=0.002)
         xg = -0.12 if not var else -0.36
-        bx(B, m["griff"], xg - 0.075, xg + 0.075, y0 + 0.21, y0 + 0.245, zl, zl + 0.014, ch=0.006)
-        bx(B, m["griff"], xg - 0.055, xg + 0.055, y0 + 0.216, y0 + 0.239, zl + 0.014, zl + 0.03, ch=0.005)
-        bx(B, m["griff"], xg - 0.06, xg + 0.06, y0 + 0.2, y0 + 0.25, zl - DS - 0.016, zl - DS, ch=0.006)        # innen
+        if var and not GLASVAR[var]["sockel"]:                                                        # BB1 1812d: Griff sass auf der Scheibe -> senkrecht auf die Sprosse
+            xg = min(MULL, key=lambda x: abs(x + 0.36)); yg = y0 + 0.24
+            bx(B, m["griff"], xg - 0.0175, xg + 0.0175, yg - 0.075, yg + 0.075, zl, zl + 0.014, ch=0.006)
+            bx(B, m["griff"], xg - 0.0115, xg + 0.0115, yg - 0.055, yg + 0.055, zl + 0.014, zl + 0.03, ch=0.005)
+            bx(B, m["griff"], xg - 0.02, xg + 0.02, yg - 0.06, yg + 0.06, zl - DS - 0.016, zl - DS, ch=0.006)            # innen
+        else:
+            bx(B, m["griff"], xg - 0.075, xg + 0.075, y0 + 0.21, y0 + 0.245, zl, zl + 0.014, ch=0.006)
+            bx(B, m["griff"], xg - 0.055, xg + 0.055, y0 + 0.216, y0 + 0.239, zl + 0.014, zl + 0.03, ch=0.005)
+            bx(B, m["griff"], xg - 0.06, xg + 0.06, y0 + 0.2, y0 + 0.25, zl - DS - 0.016, zl - DS, ch=0.006)        # innen
         bx(B, m["zink"], -XL + 0.02, XL - 0.02, y0 + 0.004, y0 + 0.05, zl - DS - 0.012, zl - DS, ch=0.002)       # Bodenprofil innen
     if i == NS - 1:
         bx(B, m["zink"], -XL + 0.05, XL - 0.05, y0 + HS - 0.09, y0 + HS - 0.04, zl - DS - 0.03, zl - DS, ch=0.003)  # Verstaerkungsprofil
