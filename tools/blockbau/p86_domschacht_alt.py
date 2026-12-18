@@ -52,13 +52,19 @@ def rost_mat(zust):
     dunk = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     for (u0, v0, r0) in ((0.15, 0.55, 0.15), (0.80, 0.24, 0.13), (0.50, 0.88, 0.14), (0.88, 0.70, 0.07)):   # grosse weiche Rostwolken wie alt (links, rechts oben, unten mittig)
         lay = Image.new("RGBA", (N // 4, N // 4), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); q = N // 4
-        r = r0 * (1 + 0.35 * dunk) * q
+        r = 0.7 * r0 * (1 + 0.35 * dunk) * q
         for _ in range(14):                                    # Wolke aus vielen versetzten Ellipsen, unregelmaessiger Rand
             cx, cy = u0 * q + rng.normal(0, r * 0.6), v0 * q + rng.normal(0, r * 0.6); rr = r * rng.uniform(0.3, 0.7)        # Spielbild 18.12.: diffuser wie alt
             col = (128 - 18 * dunk, 70 - 10 * dunk, 38 - 4 * dunk, int(rng.uniform(70, 120) + 25 * dunk))
             d.ellipse((cx - rr * rng.uniform(0.8, 1.4), cy - rr * rng.uniform(0.6, 1.1), cx + rr * rng.uniform(0.8, 1.4), cy + rr * rng.uniform(0.6, 1.1)), fill=col)
         lay = lay.filter(ImageFilter.GaussianBlur(r * 0.55)).resize((N, N), Image.BICUBIC)
         im = Image.alpha_composite(im, lay)
+    q = N // 4; lay = Image.new("RGBA", (q, q), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)      # Spielbild alt 18.12.: kleinteilig marmoriert
+    for _ in range(int(80 * st)):                              # mittlere Flecken, orange und dunkel gemischt
+        cx, cy = rng.uniform(0, q), rng.uniform(0, q); rr = rng.uniform(2.0, 6.5)
+        col = (118, 68, 40, int(rng.uniform(80, 150))) if rng.random() < 0.55 else (22, 26, 38, int(rng.uniform(70, 130)))
+        d.ellipse((cx - rr * rng.uniform(0.7, 1.4), cy - rr * rng.uniform(0.6, 1.1), cx + rr * rng.uniform(0.7, 1.4), cy + rr * rng.uniform(0.6, 1.1)), fill=col)
+    im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(1.6)).resize((N, N), Image.BICUBIC))
     for k in range(8):                                         # um jede Schraube
         a_ = 2 * math.pi * k / 8 + math.pi / 8; u, v = 0.5 + 0.14 * math.cos(a_) / 0.84, 0.5 + 0.14 * math.sin(a_) / 0.84
         if rng.random() < 0.75: im = Image.alpha_composite(im, fleck(u, v, rng.uniform(5, 10) * st, int(rng.uniform(110, 170))))
