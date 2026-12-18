@@ -29,15 +29,15 @@ def pappe_bild(name, seed):
     p = os.path.join(WB.AUS, f"pappe_{name}.png")
     rnd = np.random.default_rng(seed); gr = 1024
     y, x = np.mgrid[0:gr, 0:gr].astype(np.float32)
-    basis = np.array([172, 152, 124], np.float32)   # Foto 17.12.: Wellpappe graubeige, wenig gesaettigt
+    basis = np.array([160, 145, 122], np.float32)   # Foto 17.12.: Wellpappe graubeige, wenig gesaettigt
     fein = rnd.normal(0, 1, (gr, gr)).astype(np.float32)
     fein = np.asarray(Image.fromarray(((fein * 30) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 128 - 1
-    grob = np.asarray(Image.fromarray(rnd.integers(0, 255, (32, 32), dtype=np.uint8)).resize((gr, gr), Image.BICUBIC), np.float32) / 128 - 1
+    grob = np.asarray(Image.fromarray(rnd.integers(0, 255, (48, 48), dtype=np.uint8)).resize((gr, gr), Image.BICUBIC).filter(ImageFilter.GaussianBlur(28)), np.float32) / 128 - 1   # v4: weich, sonst Putzflecken-Raster
     welle = 0.5 + 0.5 * np.sin(x / gr * 200 * 2 * math.pi)            # 5 mm Wellen schwach durchgedrueckt
-    h = 1 + 0.05 * fein + 0.06 * grob - 0.025 * welle
+    h = 1 + 0.08 * fein + 0.05 * grob - 0.02 * welle   # v4: Fasern wie Foto, Wolken schwach
     alb = basis[None, None] * h[..., None]
     im = Image.fromarray(alb.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, "RGBA"); r = random.Random(seed)
-    for _ in range(3):   # Feuchteflecken mit dunklem Rand
+    for _ in range(0):   # v4: Feuchteflecken kommen aus dem Backen je Stufe (hell sichtbare Ellipsen auf heil entfernt)
         cx, cy, rr = r.randrange(gr), r.randrange(gr), r.randint(60, 160)
         d.ellipse((cx - rr, cy - rr * 0.7, cx + rr, cy + rr * 0.7), fill=(90, 62, 36, 40), outline=(70, 46, 26, 90), width=4)
     for _ in range(18):  # Knickfalten / Kratzer hell
@@ -92,7 +92,7 @@ def ein_karton(B, P, tape, kante, W, D, H, z, name, text, griff, oben_offen_knot
         B.box(tape, x0 + 0.02, x0 + 0.2 * W, y0 + 0.002, -0.0025, zt, zt + 0.0006, fase=0.0, name=nm(1))
         B.box(tape, x1 - 0.2 * W, x1 - 0.02, 0.0025, y1 - 0.002, zt, zt + 0.0006, fase=0.0, name=nm(2))
     else:
-        B.box(tape, x0 - 0.0006, x1 + 0.0006, -bt / 2, bt / 2, zt, zt + 0.0006, fase=0.0)
+        B.box(tape, x0 - 0.0006, x1 + 0.0006, -bt / 2, bt / 2, zt + 0.0008, zt + 0.0016, fase=0.0)
     for sx in (x0, x1):
         B.box(tape, sx - 0.0006 if sx < 0 else sx, sx if sx < 0 else sx + 0.0006, -bt / 2, bt / 2, zt - 0.07, zt, fase=0.0)
     # Griffloecher (Umzugskarton): dunkle Schlitze an den Schmalseiten
@@ -107,13 +107,41 @@ def ein_karton(B, P, tape, kante, W, D, H, z, name, text, griff, oben_offen_knot
     o = B.box(et, x1, x1 + 0.0008, y0 + D * 0.2, y0 + D * 0.2 + 0.10, z + H * 0.45, z + H * 0.45 + 0.05, fase=0.0); K.flaeche_uv(o, 1, 2)
 
 
-def karton(name, W, D, H, text, griff, n, seed):
+def verbeulen(B, W, D, Ht, st, rnd):
+    """Bauschaden (Pruefstelle: Stufen muessen sich unterscheiden): Deckel sackt in der Mitte ein, eine obere Ecke eingedrueckt,
+    Seitenwaende leicht ausgebeult. st 0,5 = verwittert (nur durchgesackt), 1 = beschaedigt."""
+    ex, ey = rnd.choice((-1, 1)) * W / 2, -D / 2
+    for o in B.obs:
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > 0.06], cuts=6, use_grid_fill=True)
+        for v in bm.verts:
+            x, y, z = v.co; zt = Ht
+            if z > zt - 0.09:   # Deckel sackt ein (Mitte am tiefsten), Waende oben ziehen mit
+                g = math.exp(-((x / (W * 0.38)) ** 2 + (y / (D * 0.42)) ** 2)) * (1 - min(1, (zt - z) / 0.09))
+                v.co.z -= 0.045 * st * g
+            dk = math.sqrt((x - ex) ** 2 + (y - ey) ** 2 + (z - zt) ** 2)
+            if st >= 1 and dk < 0.16:   # Ecke eingedrueckt
+                k = (1 - dk / 0.16) ** 2
+                v.co.x -= math.copysign(0.05 * k, ex); v.co.y += 0.04 * k; v.co.z -= 0.06 * k
+            bx = abs(x) / (W / 2); by = abs(y) / (D / 2)
+            if (bx > 0.97 or by > 0.97) and z < zt - 0.03:   # Waende leicht ausgebeult
+                b = math.sin(math.pi * min(1, z / zt)) * 0.012 * st
+                if by > 0.97: b *= math.cos(math.pi * x / W)
+                else: b *= math.cos(math.pi * y / D)
+                if bx > 0.97: v.co.x += math.copysign(b, x)
+                if by > 0.97: v.co.y += math.copysign(b, y)
+        bm.to_mesh(o.data); bm.free()
+
+
+def karton(name, W, D, H, text, griff, n, seed, schaden=0.0):
     WB.reset(); B = WB.Bau(name); rnd = random.Random(seed)
     P = mat_pappe(name[9:], seed)
-    tape = WB.mat_einfach("klebeband_braun", (0.36, 0.20, 0.07), 0.35, 0.0)
+    tape = WB.mat_einfach("klebeband_braun", (0.30, 0.22, 0.13), 0.3, 0.0)   # Foto: transparentes Paketband, braungrau
     kante = WB.mat_einfach("pappe_innen_dunkel", (0.12, 0.08, 0.05), 0.9, 0.0)
     for k in range(n):
         ein_karton(B, P, tape, kante, W, D, H, k * H, name, text if k == n - 1 or k == 0 else "", griff, k == n - 1, rnd)
+    if schaden: verbeulen(B, W, D, n * H, schaden, random.Random(seed + 7))
+    if schaden: name = name + ("_bauschaden1" if schaden >= 1 else "_bauschaden0")
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     teile = WB.BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
     WB.BW.animieren(teile, name)
@@ -135,4 +163,5 @@ if __name__ == "__main__":
     for i, v in enumerate(VARIANTEN):
         if opt.get("nur") and opt["nur"] != v[0]: continue
         erg.update(karton(*v, seed=570 + i))
+        karton(*v, seed=570 + i, schaden=0.5); karton(*v, seed=570 + i, schaden=1.0)   # Quellen fuer verwittert/beschaedigt
     json.dump(erg, open(os.path.join(WB.AUS, "karton_ergebnis.json"), "w"), indent=1)
