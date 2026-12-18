@@ -109,7 +109,7 @@ public partial class Main
     /// <summary>Jedes Bild: Halten von E auswerten, Arme auf den Lenker legen.</summary>
     private void VehicleFrame(float dt)
     {
-        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; if (!Craft.NichtInDieserVersion.Contains("fahrrad")) SpawnStarterBike(_player.GlobalPosition); }   // 0.43.1: Fahrrad erst in 0.43.2
+        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; if (Craft.FundradAktiv) SpawnStarterBike(_player.GlobalPosition); }   // 0.43.1: Fahrrad erst in 0.43.2
         _fahrzeugHud?.Setze(_player?.Riding, GameSettings.Current.FahrzeugHud && _playing && !_paused && _window == null, GameSettings.Current.FahrzeugHudGroesse);   // Tacho (Lord 17.12.)
         if (_vehHold != null)
         {

@@ -408,8 +408,7 @@ public partial class CraftWindow : Control
         if (_recipesKnown == _host.Known.Count && _recipes.Count > 0) return _recipes;
         _recipesKnown = _host.Known.Count;
         _recipes.Clear();
-        _recipes.AddRange(Craft.All
-            .Where(r => Craft.Sichtbar(r) && (Hand ? r.Station != StationKind.Schlafplatz : r.Station == _st.Kind))
+        _recipes.AddRange(Craft.Angebot(Hand ? null : _st.Kind)
             .OrderBy(r => r.Station == _st.Kind ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1));
         return _recipes;
     }

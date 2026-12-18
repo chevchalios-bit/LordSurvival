@@ -17,11 +17,15 @@ public static partial class TestRunner
         string[] aus = { "fahrrad", "fahrradrahmen", "fahrradlenker", "fahrradrad", "fahrradkette", "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor", "motorrad", "motorradrahmen", "motorradlenker", "motorradrad", "motorradmotor", "aufkleber_rabe", "aufkleber_rabenmark" };
         string[] an = { "quad", "quadrahmen", "quadrad" };
         bool alle = System.Environment.GetEnvironmentVariable("LS_ALLE_FAHRZEUGE") == "1";
-        var fehltAus = aus.Where(i => Craft.All.Any(r => r.Id == i) && Craft.Sichtbar(Craft.All.First(r => r.Id == i)) != alle).ToList();
-        var fehltAn = an.Where(i => !Craft.All.Any(r => r.Id == i && Craft.Sichtbar(r))).ToList();
+        // über denselben Weg wie Werkbank-/Schmiede-/Handfenster (Craft.Angebot), nicht über die Liste allein (Code-QS 18.12.)
+        var orte = Enum.GetValues<StationKind>().Select(k => (StationKind?)k).Append(null).ToList();
+        var angeboten = orte.SelectMany(o => Craft.Angebot(o)).Select(r => r.Id).ToHashSet();
+        var fehltAus = aus.Where(i => angeboten.Contains(i) != alle).ToList();
+        var fehltAn = an.Where(i => !angeboten.Contains(i)).ToList();
         bool vorhanden = aus.All(i => Craft.All.Any(r => r.Id == i));
-        Check("Fahrzeuge: Beta 0.43.1 bietet nur das Quad an (Fahrrad/Geländewagen/Motorrad in 0.43.2, Rezepte bleiben)", fehltAus.Count == 0 && fehltAn.Count == 0 && vorhanden,
-            $"ausgeblendet falsch: {(fehltAus.Count == 0 ? "keine" : string.Join(",", fehltAus))}, Quad fehlt: {(fehltAn.Count == 0 ? "keine" : string.Join(",", fehltAn))}, Rezepte vorhanden {vorhanden}, LS_ALLE_FAHRZEUGE {alle}");
+        bool fundrad = Craft.FundradAktiv == alle;
+        Check("Fahrzeuge: Beta 0.43.1 bietet nur das Quad an (Fahrrad/Geländewagen/Motorrad in 0.43.2, Rezepte bleiben)", fehltAus.Count == 0 && fehltAn.Count == 0 && vorhanden && fundrad,
+            $"ausgeblendet falsch: {(fehltAus.Count == 0 ? "keine" : string.Join(",", fehltAus))}, Quad fehlt: {(fehltAn.Count == 0 ? "keine" : string.Join(",", fehltAn))}, Rezepte vorhanden {vorhanden}, Fundrad am Start {Craft.FundradAktiv}, LS_ALLE_FAHRZEUGE {alle}");
     }
 
     private static void FahrzeugZubehoer()

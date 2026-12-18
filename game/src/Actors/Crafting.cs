@@ -46,6 +46,11 @@ public static class Craft
             "motorrad", "motorradrahmen", "motorradlenker", "motorradrad", "motorradmotor", "aufkleber_rabe", "aufkleber_rabenmark" };   // Ober-QS 18.12. 06:00: Motorrad ebenfalls 0.43.2
     /// <summary>Wird das Rezept in Werkbank/Schmiede/Handfenster angeboten?</summary>
     public static bool Sichtbar(Recipe r) => !NichtInDieserVersion.Contains(r.Id);
+    /// <summary>Rezepte, die eine Station anbietet (null = Handfenster, alles außer Schlafplatz). Einziger Weg für UI und Test (Code-QS 18.12.).</summary>
+    public static IEnumerable<Recipe> Angebot(StationKind? station) =>
+        All.Where(r => Sichtbar(r) && (station is StationKind k ? r.Station == k : r.Station != StationKind.Schlafplatz));
+    /// <summary>Fundrad am Startort einer neuen Welt nur, wenn das Fahrrad in dieser Version angeboten wird.</summary>
+    public static bool FundradAktiv => !NichtInDieserVersion.Contains("fahrrad");
 
     public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
 
