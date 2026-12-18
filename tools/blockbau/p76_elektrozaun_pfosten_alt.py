@@ -31,7 +31,7 @@ ST = {"heil": 0, "verwittert": 1, "beschaedigt": 2, "zerstoert": 3}
 PB, HP = 0.08, 1.97                       # Pfosten 80 mm, Oberkante Rohr (mit Kappe 2,0)
 ISO = (0.3, 0.62, 0.95, 1.42, 1.84)       # Isolator-/Drahthoehen
 SCHILD = (0.3, 0.22, 1.18)                # B, H, Mitte y
-TQ = ("fab-angeglichen:stahl_verzinkt_rostadern (mat_pfosten_* unbelegt), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), "
+TQ = ("fab-angeglichen:metal_plate_02 (mat_pfosten_* unbelegt, Ton auf Messwert 79/80/77), cc0:alu_profil_anthrazit_pulverlack (Kappe/Platte), "
       "eigene Schildtafel (gezeichnet)")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FONT_N = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
@@ -41,7 +41,7 @@ def schild_mat(st):
     v = min(st, 2); key = ("schild", v)
     if key in _C: return _C[key]
     W, H = 768, 563; rng = np.random.default_rng(zlib.crc32(b"p76schild%d" % v))
-    gelb = ((236, 192, 30), (214, 186, 92), (210, 180, 86))[v]
+    gelb = ((222, 184, 52), (208, 182, 100), (204, 176, 92))[v]
     im = Image.new("RGB", (W, H), gelb); d = ImageDraw.Draw(im)
     d.rectangle((10, 10, W - 11, H - 11), outline=(20, 20, 18), width=10)
     cx, cy, a = 150, 250, 210                                                # Dreieck mit Blitz
@@ -58,7 +58,7 @@ def schild_mat(st):
     a_ = np.asarray(im, np.float32)
     n1 = np.asarray(Image.fromarray((rng.random((12, 16)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
     yy = np.linspace(0, 1, H)[:, None]
-    schmutz = np.clip((yy - 0.55) / 0.45, 0, 1) * (0.25 + 0.15 * v) * (0.6 + 0.8 * n1)
+    schmutz = np.clip((yy - 0.45) / 0.55, 0, 1) ** 1.3 * (0.42 + 0.15 * v) * (0.6 + 0.8 * n1) + np.clip(n1 - 0.55, 0, 1) * 0.25
     a_ *= (1 - schmutz)[..., None] * (1 + (n1 - 0.5) * 0.08)[..., None]
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
     for _ in range(60 + 60 * v):                                             # Kratzer (heller Untergrund) + Rostlaeufer
@@ -77,15 +77,17 @@ def schild_mat(st):
 def mats(zust):
     st = ST[zust]; v = st > 0
     m = dict(st=st,
-             zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_ez_zink_%d" % min(st, 2), n=1024, tint=(150, 154, 152), metal=0.6,
-                         rost_von="rusty_metal_02", rost=(0.12, 0.3, 0.36)[min(st, 2)], rost_fein=2, rost_ton=0.6, rost_flecken=(0.04, 0.12, 0.16)[min(st, 2)],
-                         saat=11 + min(st, 2), rost_farbe=(0.3, 0.22, 0.18)),
+             zink=PH.mat("metal_plate_02", 1.0, name="ls_ez_pfosten_%d" % min(st, 2), n=1024, tint=(96, 98, 96), grau=0.5, metal=0.45,
+                         rough_add=0.12, dunkel=(1.0, 0.95, 0.92)[min(st, 2)],
+                         rost_von="rusty_metal_02" if v else None, rost=(0.0, 0.32, 0.4)[min(st, 2)], rost_fein=6, rost_ton=0.6,
+                         rost_flecken=(0.0, 0.1, 0.14)[min(st, 2)], saat=11 + min(st, 2), rost_farbe=(0.32, 0.22, 0.17)),
+             laeufer=PH.farbe("ls_ez_rostlaeufer", (78, 46, 30), rough=0.9, metal=0.1),
              kappe=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_ez_kappe_%d" % min(st, 1), tint=(46, 48, 52), n=512, metal=0.4,
                           rost_von="rusty_metal_02" if v else None, rost=0.3, rost_fein=2, rost_ton=0.6),
-             iso=PH.farbe("ls_ez_isolator_%d" % min(st, 1), ((122, 44, 30), (104, 50, 38))[min(st, 1)], rough=(0.25, 0.45)[min(st, 1)], metal=0.0),
+             iso=PH.farbe("ls_ez_isolator_%d" % min(st, 1), ((96, 36, 30), (88, 42, 34))[min(st, 1)], rough=(0.5, 0.65)[min(st, 1)], metal=0.0),
              iso_bruch=PH.farbe("ls_ez_isolator_bruch", (200, 192, 178), rough=0.7, metal=0.0),
              draht=PH.farbe("ls_ez_draht_%d" % min(st, 1), ((150, 152, 150), (110, 82, 62))[min(st, 1)], rough=(0.4, 0.7)[min(st, 1)], metal=(0.9, 0.5)[min(st, 1)]),
-             gehaeuse=PH.farbe("ls_ez_gehaeuse_%d" % min(st, 2), ((214, 214, 206), (196, 188, 160), (186, 178, 150))[min(st, 2)], rough=0.55, metal=0.0),
+             gehaeuse=gehaeuse_mat(st),
              gehaeuse_innen=PH.farbe("ls_ez_gehaeuse_innen", (40, 52, 40), rough=0.6, metal=0.0),
              led=PH.farbe("ls_ez_led_an", (60, 220, 70), rough=0.3, metal=0.0),
              kabel=PH.farbe("ls_ez_kabel", (22, 22, 22), rough=0.5, metal=0.0),
@@ -95,16 +97,37 @@ def mats(zust):
 
 
 def isolator(M, m, y, zf, kaputt=False):
-    """Ring-Isolator vorn am Pfosten: Halter, Porzellankoerper (Taille), Drahtrille."""
-    z0 = zf + PB / 2
-    M.tube(m["zink"], (0, y, z0 - 0.005), (0, y, z0 + 0.018), 0.006, segs=6, caps=True, col=False)
-    if kaputt:
-        M.tube(m["iso"], (0, y, z0 + 0.012), (0, y, z0 + 0.026), 0.016, r1=0.013, segs=10, caps=False, col=False)
-        M.tube(m["iso_bruch"], (0, y, z0 + 0.026), (0, y, z0 + 0.027), 0.013, r1=0.004, segs=10, caps=True, col=False)
-        return
-    M.tube(m["iso"], (0, y, z0 + 0.012), (0, y, z0 + 0.03), 0.017, r1=0.011, segs=12, caps=False, col=False)
-    M.tube(m["iso"], (0, y, z0 + 0.03), (0, y, z0 + 0.046), 0.011, r1=0.017, segs=12, caps=False, col=False)
-    M.tube(m["iso"], (0, y, z0 + 0.046), (0, y, z0 + 0.05), 0.017, r1=0.008, segs=12, caps=True, col=False)
+    """Porzellan-Isolator wie alt: Halterstift, gerippte Glocke (3 Rippen) rotbraun matt, leicht schraeg zur Seite; gebrochen = Stumpf."""
+    z0 = zf + PB / 2; d = np.array([-0.75, 0.0, 0.66]); d /= np.linalg.norm(d)        # wie alt: an der vorderen Kante schraeg zur Seite
+    p = lambda t: tuple(np.array([-PB / 2 + 0.012, y, z0 - 0.012]) + d * t)
+    M.tube(m["zink"], p(-0.005), p(0.02), 0.005, segs=6, caps=True, col=False)
+    profil = [(0.012, 0.010), (0.022, 0.019), (0.028, 0.013), (0.036, 0.019), (0.042, 0.013), (0.05, 0.018), (0.058, 0.012), (0.064, 0.006)]
+    if kaputt: profil = profil[:3] + [(0.031, 0.016)]
+    for (t0, r0), (t1, r1) in zip(profil[:-1], profil[1:]):
+        M.tube(m["iso"], p(t0), p(t1), r0, r1=r1, segs=14, caps=False, col=False)
+    t_e, r_e = profil[-1]
+    M.tube(m["iso_bruch"] if kaputt else m["iso"], p(t_e), p(t_e + 0.002), r_e, r1=0.002, segs=14, caps=True, col=False)
+
+
+def gehaeuse_mat(st):
+    """Kunststoffgehaeuse des Zaungeraets: hellgrau, Staub, Schmutzkante unten, Gruenbelag; verwittert vergilbt."""
+    v = min(st, 2); key = ("geh", v)
+    if key in _C: return _C[key]
+    N = 512; rng = np.random.default_rng(zlib.crc32(b"p76geh%d" % v))
+    def r(c): return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
+    base = np.array(((206, 204, 194), (190, 180, 150), (180, 170, 142))[v], np.float32)
+    yy = np.linspace(0, 1, N)[:, None]
+    col = np.ones((N, N, 3), np.float32) * base * (1 + (r((8, 8)) - 0.5) * 0.12)[..., None]
+    staub = np.clip(r((24, 24)) - 0.45, 0, 1) * (0.5 + 0.3 * v)
+    col = col * (1 - staub[..., None] * 0.35) + np.array((150, 140, 120), np.float32) * staub[..., None] * 0.35
+    gruen = np.clip(r((14, 14)) * 1.2 - 0.6, 0, 1) * (0.4 + 0.4 * v) * np.clip(yy * 1.4, 0, 1)
+    col = col * (1 - gruen[..., None] * 0.5) + np.array((92, 104, 62), np.float32) * gruen[..., None] * 0.5
+    kante = np.clip(1 - np.abs(((yy * 4) % 1.0) - 0.97) / 0.05, 0, 1) * 0.0
+    img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
+    nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 150, 0))
+    m = Mat("ls_ez_gehaeuse_%d" % v, "x", custom=(PH._jpg(img, N, 88), PH._jpg(nm, 8), PH._jpg(orm, 8)), metal=1.0, rough=1.0, uv=2.0)
+    m.noatlas = True; _C[key] = m
+    return m
 
 
 def draht(M, m, pts):
@@ -146,12 +169,23 @@ def baue(lage, zust, out, grund=False):
         a = sz * math.radians(26)
         R = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
         M.xform(oben, None, (0, -KNICK, -zf)); M.xform(oben, R, (0, KNICK, zf))
+    if st:                                                                 # Rostlaeufer unter den Isolatoren und am Fuss (vorn)
+        for i, y in enumerate(ISO):
+            if st == 3 and y >= KNICK: continue
+            for k in range(1 + (st > 1)):
+                x = rng.uniform(-0.012, 0.012); L = rng.uniform(0.06, 0.16) * (1 + 0.3 * k); w = rng.uniform(0.004, 0.008)
+                zz = zf + PB / 2 + 0.0008
+                M.quad(m["laeufer"], (x - w, y - 0.012, zz), (x + w, y - 0.012, zz), (x + w * 0.2, y - 0.012 - L, zz), (x - w * 0.3, y - 0.012 - L * 0.9, zz), hint=np.array([0, 0, 1.0]))
+        for sg in (1, -1):
+            for k in range(3):
+                x = rng.uniform(-0.035, 0.035); h = rng.uniform(0.04, 0.12); w = rng.uniform(0.006, 0.014); zz = zf + sg * (PB / 2 + 0.0008)
+                M.quad(m["laeufer"], (x - w, 0.03, zz), (x + w, 0.03, zz), (x + w * 0.3, 0.03 + h, zz), (x - w * 0.4, 0.03 + h * 0.8, zz), hint=np.array([0, 0, sg]))
     # Draehte
-    zd = zf + PB / 2 + 0.03
+    zd = zf + PB / 2 + 0.018
     for i, y in enumerate(ISO):
         if st <= 1 or (st == 2 and i not in (1, 4)):
             sag = 0.004 + 0.012 * st
-            draht(M, m, [(-0.5, y - sag, zd), (0, y, zd), (0.5, y - sag, zd)])
+            draht(M, m, [(-0.5, y - sag, zd), (-0.06, y + 0.004, zd), (0.5, y - sag, zd)])
         elif st == 2 and i == 4:                                           # oberer Draht gerissen: rechts haengt ein Ende herab
             draht(M, m, [(-0.5, y - 0.01, zd), (0, y, zd)])
             pts = [(0, y, zd)] + [(0.04 + 0.2 * t + 0.02 * math.sin(t * 9), y - 0.75 * t ** 1.3, zd + 0.06 * t) for t in np.linspace(0.15, 1, 7)]
@@ -199,7 +233,7 @@ def baue(lage, zust, out, grund=False):
     M.cols[:] = cols
     extras = dict(funktion="statisch", form="pfosten", variante="alt", lage=lage, zustand=zust, block_masse=[1, 2, 1], remaster_von_alt=True,
                   alt_masse_m=[1.0, 2.05, 0.4], textur_quelle=TQ, braucht_strom=st < 3, verbrauch_w=10 if st < 3 else 0, strom_fallback="keiner",
-                  schaden_bei_strom=st < 2, quellen=["CC0 stahl_verzinkt_rostadern, alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"])
+                  schaden_bei_strom=st < 2, quellen=["Poly Haven CC0 metal_plate_02, CC0 alu_profil_anthrazit_pulverlack (aus alten GLBs), Poly Haven CC0 rusty_metal_02"])
     if st == 3: extras["zustand_info"] = "Pfosten bei 1,1 m zur Zellmitte geknickt, Draehte gerissen am Boden, Schild verbogen am Pfosten, Geraet zerschlagen"
     M.einpassen((-0.5, -0.02, -0.5), (0.5, 2.0, 0.5), rand=-0.005)
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=extras)
