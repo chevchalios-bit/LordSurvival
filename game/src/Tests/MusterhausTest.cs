@@ -122,6 +122,35 @@ public static class MusterhausTest
             bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
             res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
         }
+        // Messschalter LS_POI_OHNE_MOEBEL (Leistungsprüfer): 0 = unverändert, 1 ohne Deko-Möbel, 2 zusätzlich ohne Requisiten-Modelle
+        {
+            var errs = new List<string>();
+            var w = new WorldGen(new WorldConfig { Seed = "H8", Generator = "ls-gen-3.1" });
+            var pv = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i))).Where(x => x.s.Name.Contains("Birkenhausen") && x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt && PoiVorschau.RoadSide(w, x.b) is (2, >= 1f and < 12f)
+                && !w.Bunkers.Any(bk => bk.Settlement == w.Settlements.IndexOf(x.s) && bk.Building == x.i)).FirstOrDefault();   // Musterhaus-Bauplatz (hat die Möbel)
+            if (pv.b == null) errs.Add("kein Haus");
+            else
+            {
+                Musterhaus.Prepare(pv.b);
+                int Meshes(int stufe)
+                {
+                    int vorher = PoiBlocks.OhneMoebel; PoiBlocks.OhneMoebel = stufe;
+                    try
+                    {
+                        var st = new Structure(0, "messprobe", 1);
+                        PoiBlocks.Build(st, pv.b, pv.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null, new Rng(Rng.Mix(w.SeedHash, (ulong)(pv.s.Id * 1000 + pv.i) + 0xB10C)));
+                        int n = 0; void Z(Node k) { if (k is MeshInstance3D) n++; foreach (var c in k.GetChildren()) Z(c); } Z(st.Root); return n;
+                    }
+                    finally { PoiBlocks.OhneMoebel = vorher; }
+                }
+                int m0 = Meshes(0), m1 = Meshes(1), m2 = Meshes(2), m0b = Meshes(0);
+                if (m0 != m0b) errs.Add($"Stufe 0 nicht stabil {m0}/{m0b}");
+                if (!(m1 < m0)) errs.Add($"Stufe 1 entfernt nichts ({m0} → {m1})");
+                if (!(m2 <= m1)) errs.Add($"Stufe 2 nicht ≤ Stufe 1 ({m1} → {m2})");
+                res.Add(("Messschalter LS_POI_OHNE_MOEBEL: Stufen 0/1/2 entfernen Modelle, 0 stabil", errs.Count == 0, errs.Count == 0 ? $"Meshes {m0} → {m1} → {m2}" : string.Join("; ", errs)));
+            }
+            if (pv.b == null) res.Add(("Messschalter LS_POI_OHNE_MOEBEL", false, "kein Haus"));
+        }
         // glb:<name>[:grad[:zustand]] (ls-poi-Format, Lord 15.12.): Lesen, Zustand, Kippung
         {
             var errs = new List<string>();

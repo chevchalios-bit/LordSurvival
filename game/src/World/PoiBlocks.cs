@@ -144,6 +144,8 @@ public static partial class PoiBlocks
     public static float? PreviewPlinth;
     /// <summary>Nur Vorschau: Schnitthöhe (Weltzelle) für Grundrissbilder, darüber wird nichts gebaut.</summary>
     public static float? SchnittY;
+    /// <summary>Nur Messung (Leistungsprüfer, VRAM/Draw-Calls): LS_POI_OHNE_MOEBEL=1 lässt Möbel-/Deko-Modelle der Deko-Anker (m:, dm:, glb:) weg, =2 zusätzlich die Modelle der Requisiten (dann Kästen). Ohne Variable 0 = unverändert. Weltcode und Hash bleiben unberührt.</summary>
+    public static int OhneMoebel = int.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_OHNE_MOEBEL"), out var om) ? om : 0;
     /// <summary>Nur Tests: zusätzliche Deko-Anker, die Build vor dem Zeichnen anhängt (glb:-Zweig prüfen).</summary>
     public static List<(Vector3 pos, Vector2 outDir, string set)> TestDeko;
 
@@ -1266,7 +1268,7 @@ public static partial class PoiBlocks
         foreach (var (c, sz, name, mat) in p.Props)
         {
             float yaw = YawOf(c, sz, name);
-            if (DekoModelle.Place(st.Root, name, c - new Vector3(0, sz.Y / 2, 0), yaw, SeedOf(c)) != null)
+            if (OhneMoebel < 2 && DekoModelle.Place(st.Root, name, c - new Vector3(0, sz.Y / 2, 0), yaw, SeedOf(c)) != null)
             {
                 foreach (var (kr, ky0, ky1) in DekoKollision.Boxen(name, c, sz, yaw, SeedOf(c))) w.Obstacles.Add(kr, ky0, ky1);   // Kollision nach Form (Ober-QS A1)
                 continue;
@@ -1279,6 +1281,7 @@ public static partial class PoiBlocks
         // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
         foreach (var (pos, dir, set) in p.Deko)
         {
+            if (OhneMoebel > 0 && (set.StartsWith("m:") || set.StartsWith("dm:") || set.StartsWith(PoiGlb.Vorsilbe, StringComparison.Ordinal))) continue;   // nur Messung (LS_POI_OHNE_MOEBEL)
             if (set.StartsWith("m:"))
             {
                 // Möbelmodell (Asset-Thread): Ursprung unten mittig (Hängeleuchte am Deckenpunkt), Vorderseite +Z; Kollision steckt im Modell
