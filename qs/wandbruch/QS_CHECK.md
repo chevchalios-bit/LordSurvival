@@ -81,3 +81,10 @@ Master v19: „Hordennacht-Budget“, Leistung (CLAUDE.md: kein Bild über 13,99
 - Mehrkern: Ausdünnen-Vorrat ist [ThreadStatic], Wiederverwendungstabelle gehört dem einen laufenden Neuaufbau-Task.
 - Cloud-Messlauf mit Raketen nicht möglich (Software-Render: 1 Rakete in 10 min) → Messung nur am PC (LS_MESS_LOCH=1, Vergleich LS_NETZ_VOLL=1).
 - Tests: WandBruchTest 49/49, Hash-Proben 98216E4B / F397F858 / 262E9099 unverändert.
+
+## Runde 2 nach PC-Messung 461d3be5 (Leistungsprüfer 18.12.) – 5485fb16
+- PC: Physik 140 → 4–8 ms behoben; P1 bleibt durch GC Gen1/Gen2 (~350 MB je Bild mit Rakete, Bild 42–57 ms), einmal wand_ms 3,1 s.
+- Abhilfe: Werkbank je Faden in Fracture (Gitter-/Punktfelder, Listen, Kantentabelle, Nachbarlisten), Werkbank-Baukästen beim Vorrechnen, Zwischenspeicher eine Kopie, Netzgrößen je Schlüssel vorab, Vorbereiten ohne verwaltete Zwischenkopie (Variant.CreateFrom(Span)).
+- Cloud-Test (Haus 30×20×8, 4 Raketen, samt Vorbereiten): ~40 MB je Rakete (vorher 156–279 MB), Test-Grenze ≤ 80 MB. Netz bit-gleich (Hash-Proben unverändert). Suite 346/346, Rauchtest ok.
+- Mehrkern: Werkbank-Speicher je Faden bleibt belegt (einige MB je Pool-Faden), dafür keine Belegung je Rakete.
+- Offen: Hänger 3,1 s nicht nachstellbar (Cloud-Messlauf zu langsam) → PC-Messung.
