@@ -228,7 +228,7 @@ def mats(form, zust):
     m = dict(st=st,
              beton=PH.mat("ls_beton", 1.0, name="ls_bzs_beton_%d" % min(st, 2), n=1024, metal=0.0, dunkel=(1.0, 0.9, 0.88)[min(st, 2)]),
              bruch=bruch_mat(),
-             haut=PH.mat("concrete_wall_006", 2.0, name="ls_bzs_haut", n=512, metal=0.0, tint=(128, 122, 102), flach=0.3),
+             haut=PH.mat("concrete_wall_006", 2.0, name="ls_bzs_haut2", n=512, metal=0.0, tint=(112, 106, 88), flach=0.1, dunkel=0.92),
              draht=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_bzs_draht_%d" % min(st, 1), tint=(40, 42, 44), n=256, metal=0.6,
                           rost_von="rusty_metal_02" if v else None, rost=0.5, rost_fein=2, rost_ton=0.6),
              halter=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_bzs_halter_%d" % min(st, 1), tint=(44, 48, 52), n=512, metal=0.5,
@@ -436,6 +436,8 @@ def wand(M, m, form, zf, st, rng, sz):
         for (z1_, h1, d1), (z2_, h2, d2) in zip(zack[:-1], zack[1:]):           # Bruchende gezackt (Bruchmaterial)
             M.quad(m["bruch"], (0.0, 0.0, z1_), (0.0, 0.0, z2_), (d2, h2, z2_), (d1, h1, z1_), hint=np.array([1.0, 0, 0]))
             M.quad(m["bruch"], (0.0, 0.1, z1_), (d1, h1, z1_), (d2, h2, z2_), (0.0, 0.1, z2_), hint=np.array([1.0, 1.0, 0]))
+        mo3 = moos_mats(st)[1]                                                  # Schmutz-/Moosflecken oben
+        decal(M, mo3, (-0.41, 0.1015, TK - 0.01), (-0.01, 0.1015, TK - 0.01), (-0.01, 0.1015, -TK + 0.01), (-0.41, 0.1015, -TK + 0.01), np.array([0, 1.0, 0]))
         M.tube(m["eisen"], (-0.05, 0.05, -0.06), (0.12, 0.07, -0.05), 0.005, segs=6, caps=True, col=False)
         M.tube(m["eisen"], (-0.05, 0.05, 0.06), (0.09, 0.02, 0.08), 0.005, segs=6, caps=True, col=False)
         w = rng.uniform(-0.3, 0.3); t_ = math.radians(-9)
