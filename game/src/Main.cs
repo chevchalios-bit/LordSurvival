@@ -958,20 +958,22 @@ public partial class Main : Node3D
                 // zur Fichte, Kamera 4 m davor. Gegenproben LS_AUS=bodenscans (ohne Stücke) / LS_AUS=waldstreu (ohne Streu-Teppich).
                 if (nadel)
                 {
+                    // Leistungsprüfer 18.12.: Stück lag 809 m weg (Abschnitt der Fichte noch nicht in lod 0) → bis 15 s auf ein Stück ≤ 30 m warten.
+                    // Orte kommen aus TreeModels.BodenScanOrte (auch bei LS_AUS=bodenscans berechnet) → Gegenproben zeigen dieselbe Stelle.
                     Vector3? scan = null; float best = 1e9f;
-                    foreach (var nd in GetTree().Root.FindChildren("BodenScan_*", "MultiMeshInstance3D", true, false))
+                    for (int w = 0; w < 30 && best > 30f; w++)
                     {
-                        var mmi = (MultiMeshInstance3D)nd;
-                        for (int i = 0; i < mmi.Multimesh.InstanceCount; i++)
-                        {
-                            var o = mmi.GlobalTransform * mmi.Multimesh.GetInstanceTransform(i).Origin;
-                            float d = new Vector2(o.X, o.Z).DistanceTo(stamm.Value);
-                            if (d < best) { best = d; scan = o; }
-                        }
+                        lock (TreeModels.BodenScanOrte)
+                            foreach (var o in TreeModels.BodenScanOrte)
+                            {
+                                float d = new Vector2(o.X, o.Z).DistanceTo(stamm.Value);
+                                if (d < best) { best = d; scan = o; }
+                            }
+                        if (best > 30f) await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
                     }
+                    if (best > 30f) { GD.PushWarning($"BILD Waldboden-nah: kein Scan-Ort ≤ 30 m (nächster {best:0} m)"); scan = null; }
                     var sv = scan ?? new Vector3(stamm.Value.X + 3f, 0, stamm.Value.Y);   // ohne Stücke (Gegenprobe): gleiche Stelle wie mit
-                    if (scan == null && TreeModels.BodenScansAktiv) GD.PushWarning("BILD Waldboden-nah: kein Scan-Stück geladen");
-                    var sp = new Vector2(sv.X, sv.Z); var richt = (sp - auge.Value).Normalized();
+                                        var sp = new Vector2(sv.X, sv.Z); var richt = (sp - auge.Value).Normalized();
                     GD.Print($"BILD Waldboden-nah: Stück {sp.X:0.0},{sp.Y:0.0} ({best:0.0} m von Fichte), Scans {(TreeModels.BodenScansAktiv ? "an" : "aus")}, Streu {(Art.StreuAktiv ? "an" : "aus")}");
                     await Shot("waldboden_nah", sp - richt * 4f, 1.6f, sp, -0.3f, hour: 10.5);
                 }

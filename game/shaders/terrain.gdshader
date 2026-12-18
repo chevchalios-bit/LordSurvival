@@ -47,12 +47,12 @@ varying float wald;
 // als Teppich über dem Bodenscan, nur wo Wald steht (UV.x = WorldGen.Forest je Ecke, TerrainManager). Zwei Abtastungen:
 // A Nadelteppich bzw. Laub (Fleckwahl), B Zweige/Zapfen (Regionswahl, gedreht). Lagen: tools/baeume/waldstreu_atlas.py.
 uniform bool streu_aktiv = false;
-uniform sampler2DArray streu_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray streu_alb : source_color, filter_linear_mipmap, repeat_enable;   // Liste P: ohne Anisotropie (flach weit weg trägt die Makrofarbe)
 uniform float streu_meter = 2.0;
 uniform vec3 streu_ton = vec3(0.66, 0.70, 0.66);   // Scans sind orange fotografiert (Fichtenstreu im Wald grau-braun, Referenz 01)
 uniform float streu_saett = 0.55;
 uniform float streu_deck = 2.6;                   // Deckung des Teppichs (Alpha × Faktor): durchgehend statt Flecken
-uniform float streu_fern = 60.0;
+uniform float streu_fern = 45.0;   // Liste P 18.12.: 60 → 45 m
 uniform float streu_relief = 0.035;   // Relief aus der Streu-Helligkeit (Bildschirmableitungen, keine Abtastung): Zweige/Zapfen werfen Licht
 uniform vec3 moos_ton = vec3(1.05, 1.2, 0.85);   // Moos (Lagen 8/9) sattgrün wie Referenz 02
 
@@ -296,9 +296,10 @@ void fragment() {
 		// Waldstreu: Deckung steigt mit der Walddichte, Wege/Erde frei, zur Ferne weich aus (dort trägt die Makrofarbe)
 		float st_m = streu_aktiv ? smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m) * (1.0 - smoothstep(streu_fern * 0.6, streu_fern, dist)) * (1.0 - bb.g) : 0.0;
 		// Grasinseln (GrassField.LichtInsel, bitgleich): dort Wiesenboden statt Streu
-		float insel = smoothstep(0.55, 0.75, wr(wpos.xz * 0.12 + vec2(5.3, -8.1)) * 0.7 + wr(wpos.xz * 0.4 + vec2(1.7, 9.2)) * 0.3);
+		float insel = 0.0;
+		if (streu_aktiv && wald > 0.15) insel = smoothstep(0.55, 0.75, wr(wpos.xz * 0.12 + vec2(5.3, -8.1)) * 0.7 + wr(wpos.xz * 0.4 + vec2(1.7, 9.2)) * 0.3);   // Liste P: nur im Wald rechnen
 		st_m *= 1.0 - 0.75 * insel;
-		if (streu_aktiv) c = mix(c, c * 0.4 + grass * 0.9, 0.6 * insel * smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m));   // grüne Grasnarbe unter den Halmen
+		if (insel > 0.0) c = mix(c, c * 0.4 + grass * 0.9, 0.6 * insel * smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m));   // grüne Grasnarbe unter den Halmen
 		if (st_m > 0.01) {
 			float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
 			float la = 0.0;                                                                              // durchgehender Nadelteppich (keine Fleckwahl: harte Kanten)
@@ -325,6 +326,7 @@ void fragment() {
 			}
 			c = mix(c, fb, dB);
 			// Relief (Lord-Referenz 01/02: Zweige liegen erhaben): Höhe = Helligkeit der Streu, Oberflächengradient nach Mikkelsen
+			if (fern_k < 0.999) {   // Liste P: Relief nur nah (ab 45 m ohnehin null)
 			float hs = (dot(fa, LW) * dA + dot(fb, LW) * dB * 1.5) * (1.0 - fern_k);
 			vec3 dpx = dFdx(wpos), dpy = dFdy(wpos);
 			vec3 r1 = cross(dpy, wnrm), r2 = cross(wnrm, dpx);
@@ -332,6 +334,7 @@ void fragment() {
 			vec3 sg = sign(det) * (dFdx(hs) * r1 + dFdy(hs) * r2) / max(abs(det), 1e-6);
 			vec2 rel = -sg.xz * streu_relief;
 			s_n.xy += rel / max(1.0, length(rel) / 0.6);
+			}
 			s_rough = mix(s_rough, 0.9, max(dA, dB));
 			s_n.xy *= 1.0 - 0.6 * dA;            // Streu deckt Kiesel/Steine des Scans zu
 			s_ao *= mix(1.0, 0.8, dB);            // unter Zweigen dunkler (Kontakt)

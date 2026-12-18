@@ -247,7 +247,10 @@ public static class TreeModels
 
     /// <summary>Je Baum mit 16 % ein Scan-Stück 2–9 m vom Stamm (Stämme liegen, Stümpfe stehen), leicht gekippt und 4 cm eingesunken;
     /// mit Schatten bis 0,45 × nahM (große Stücke schweben sonst).</summary>
-    private static List<Vector3> BodenScansStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, string[] namen, bool nadel)
+    /// <summary>Orte aller zuletzt gestreuten Boden-Scan-Stücke (auch bei LS_AUS=bodenscans berechnet, dann ohne Netz) – für das Bild waldboden_nah,
+    /// damit Gegenproben dieselbe Stelle zeigen. Höchstens 4000 Einträge.</summary>
+    public static readonly List<Vector3> BodenScanOrte = new();
+    private static List<Vector3> BodenScansStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, string[] namen, bool nadel, bool setzen = true)
     {
         var orte = new List<Vector3>();
         var r = new Rng((ulong)(Math.Abs(center.X * 11f + center.Z * 23f)) + 777);
@@ -261,6 +264,12 @@ public static class TreeModels
                 var b = new Basis(Vector3.Up, r.Range(0, MathF.Tau)) * new Basis(Vector3.Right, r.Range(-0.05f, 0.05f));
                 listen[(int)r.Range(0f, namen.Length - 0.001f)].Add(new Transform3D(b.Scaled(new Vector3(sk, sk, sk)), t.Origin + new Vector3(MathF.Cos(a) * d, -0.09f, MathF.Sin(a) * d)));
             }
+        lock (BodenScanOrte)
+        {
+            foreach (var l in listen) foreach (var tr in l) BodenScanOrte.Add(tr.Origin);
+            if (BodenScanOrte.Count > 4000) BodenScanOrte.RemoveRange(0, BodenScanOrte.Count - 4000);
+        }
+        if (!setzen) { foreach (var l in listen) foreach (var tr in l) orte.Add(tr.Origin); return orte; }
         for (int i = 0; i < namen.Length; i++)
         {
             var m = BodenScan(namen[i]);
@@ -268,7 +277,7 @@ public static class TreeModels
             if (listen[i].Count == 0) continue;
             var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = m, InstanceCount = listen[i].Count };
             for (int k = 0; k < listen[i].Count; k++) mm.SetInstanceTransform(k, listen[i][k]);
-            holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = BodenScanMat(namen[i], nadel), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM * 0.45f, Name = "BodenScan_" + i });
+            holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = BodenScanMat(namen[i], nadel), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM * 0.32f, VisibilityRangeEndMargin = 4f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self, Name = "BodenScan_" + i });
             BodenScansGesetzt += listen[i].Count;
             foreach (var tr in listen[i]) orte.Add(tr.Origin);
         }
@@ -299,7 +308,7 @@ public static class TreeModels
     /// <summary>Je Baum 0–4 Farne (0,8–3,2 m vom Stamm, Maß 1,3–2,3) und mit 35 % ein Totast; feste Saat je Abschnitt.</summary>
     private static void WaldbodenStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM, bool nadel)
     {
-        var scanOrte = BodenScansAktiv ? BodenScansStreuen(holder, groups, center, nahM, nadel ? BodenScanNadel : BodenScanLaub, nadel) : new List<Vector3>();
+        var scanOrte = BodenScansStreuen(holder, groups, center, nahM, nadel ? BodenScanNadel : BodenScanLaub, nadel, BodenScansAktiv);   // ohne Scans gleiche Orte (Bodendecker/Bild gleich)
         var r = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 4242);
         var farn = new List<Transform3D>[FarnNamen.Length]; var ast = new List<Transform3D>[TotastNamen.Length];
         for (int i = 0; i < farn.Length; i++) farn[i] = new();
