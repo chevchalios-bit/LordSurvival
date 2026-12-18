@@ -235,6 +235,7 @@ public sealed partial class WorldGen
     private readonly byte[] _road;        // 0..255 Asphaltanteil
     private readonly byte[] _roadKind;    // Straßenart je Punkt für den Straßenshader (TA, COLOR.a = Wert/32): 0 keine, 1–9 RoadClass+1, 10 Gehweg, 11 Kopfsteinpflaster, 12 Platz/Parkplatz, ab 13 Einfahrten (bis 31; 10+ Stadtplaner); bei Überlappung gewinnt der höhere Wert
     private readonly byte[] _dirt;        // 0..255 Erd-/Hofanteil
+    private readonly byte[] _ort;         // ls-gen-3.3: Ortsboden 0..255 (eigene Karte, Geländeshader UV2.y); älter: leer
     private readonly Noise2 _n1, _n2, _n3, _forest;
 
     public readonly List<Settlement> Settlements = new();
@@ -547,6 +548,7 @@ public sealed partial class WorldGen
         _road = new byte[N * N];
         _roadKind = new byte[N * N];
         _dirt = new byte[N * N];
+        _ort = new byte[N * N];
         _hole = new byte[N * N];
 
         Log.AppendLine($"Generator {cfg.Generator} · Seed \"{cfg.Seed}\" · Größe {cfg.Size} m · Hash {SeedHash:X16}");
@@ -587,6 +589,7 @@ public sealed partial class WorldGen
         WriteSettlementReport();
         WriteBunkerReport();
         PadBuildings();
+        if (Cfg.AtLeast("ls-gen-3.3")) StampOrtsWege();
         // Gelände um Block-Häuser ist jetzt eingeebnet/angeschüttet: Händler auf die neue Höhe setzen (Code-QS #18: Handelsposten schwebte)
         if (BlockHouses) foreach (var t in Traders) t.Pos = new Vector3(t.Pos.X, Height(t.Pos.X, t.Pos.Z), t.Pos.Z);
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
@@ -756,6 +759,10 @@ public sealed partial class WorldGen
     /// <summary>Straßenart setzen (Stadtplaner: Gehweg/Pflaster/Platz); der höhere Wert gewinnt.</summary>
     public void MarkRoadKind(int k, byte kind) { if (kind > _roadKind[k]) _roadKind[k] = kind; }
     public float RoadMaskAtIndex(int i, int j) => _road[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
+    /// <summary>Ortsboden 0..1 (ls-gen-3.3, Master S18/Ortsboden-Umbau): Ort fleckig 0,2–0,5, Wege/Höfe bis 1, Rand ~20 m verrauscht auslaufend.</summary>
+    public float OrtsbodenAtIndex(int i, int j) => _ort[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
+    public float Ortsboden(float x, float z) => OrtsbodenAtIndex((int)MathF.Round((x + Half) / Cell), (int)MathF.Round((z + Half) / Cell));
+    public bool HasOrtsboden => Cfg.AtLeast("ls-gen-3.3");
     public float DirtMaskAtIndex(int i, int j) => _dirt[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
 
     public float RoadMask(float x, float z)
@@ -921,6 +928,36 @@ public sealed partial class WorldGen
             }
             for (int q = 0; q < list.Count; q++) _h[list[q]] = nv[q];
         }
+    }
+
+
+    /// <summary>ls-gen-3.3: Ortsboden volle Stärke auf Höfen/Grundstücksflächen (weicher Rand 2 m) und Zufahrten/Wegen im Ort; Grundstücke mit eigenem Boden bleiben 0.</summary>
+    private void StampOrtsWege()
+    {
+        foreach (var b in Houses)
+        {
+            if (!PoiBlocks.Handles(this, b.Kind)) continue;
+            foreach (var r in new[] { b.Yard, b.Lot })
+            {
+                if (r.Size == Vector2.Zero) continue;
+                const float rand = 2f;
+                int i0 = Math.Max(0, (int)((r.Position.X - rand + Half) / Cell)), i1 = Math.Min(N - 1, (int)((r.End.X + rand + Half) / Cell) + 1);
+                int j0 = Math.Max(0, (int)((r.Position.Y - rand + Half) / Cell)), j1 = Math.Min(N - 1, (int)((r.End.Y + rand + Half) / Cell) + 1);
+                for (int j = j0; j <= j1; j++)
+                    for (int i = i0; i <= i1; i++)
+                    {
+                        float x = -Half + i * Cell, z = -Half + j * Cell; int k = j * N + i;
+                        if (_ort[k] == 0) continue;   // nur im Ortsgebiet
+                        float dx = MathF.Max(MathF.Max(r.Position.X - x, x - r.End.X), 0f), dz = MathF.Max(MathF.Max(r.Position.Y - z, z - r.End.Y), 0f);
+                        float d = MathF.Sqrt(dx * dx + dz * dz);
+                        if (d >= rand) continue;
+                        _ort[k] = (byte)Math.Max((int)_ort[k], (int)(255f * (1f - Smooth(d / rand))));
+                    }
+            }
+        }
+        // Zufahrten (RoadKind 13–31) und Wege im Ortsgebiet
+        for (int k = 0; k < _ort.Length; k++)
+            if (_ort[k] > 0 && _roadKind[k] >= 13) _ort[k] = 255;
     }
 
     private void PadDoor(Building b, Opening o)
@@ -1099,7 +1136,15 @@ public sealed partial class WorldGen
                     int k = j * N + i;
                     _h[k] = _h[k] + (s.BaseHeight - _h[k]) * t;
                     float dm = s.Type == SettlementType.City ? 0.55f : 0.7f;
-                    if (d < s.Radius) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * dm * (1f - d / s.Radius * 0.5f)));
+                    if (Cfg.AtLeast("ls-gen-3.3"))
+                    {
+                        // Ortsboden eigene Karte: Ortsgebiet fleckig 0,2–0,5, Rand ~20 m mit Rauschen weich auf 0 (kein harter Erdrand)
+                        float nz = Math.Clamp(_n2.Fbm(x * 0.05f, z * 0.05f, 3), -1f, 1f), nr = _n2.Fbm(x * 0.03f + 40f, z * 0.03f - 17f, 2);
+                        float dd = d + nr * 8f, fall = 1f - Smooth((dd - s.Radius) / 20f);
+                        float v = (0.35f + 0.15f * nz) * fall * (1f - 0.3f * (d / s.Radius));
+                        if (d < s.Radius + 20f && v > 0) _ort[k] = (byte)Math.Max((int)_ort[k], (int)(255 * Math.Clamp(v, 0f, 1f)));
+                    }
+                    else if (d < s.Radius) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * dm * (1f - d / s.Radius * 0.5f)));
                 }
         }
     }
@@ -1119,6 +1164,7 @@ public sealed partial class WorldGen
                 float d = MathF.Sqrt(dx * dx + dz * dz);
                 if (d >= rand) continue;
                 int k = j * N + i;
+                if (HasOrtsboden) _ort[k] = (byte)Math.Min((int)_ort[k], (int)(255f * Smooth(d / rand)));
                 _dirt[k] = (byte)Math.Min((int)_dirt[k], (int)(255f * Smooth(d / rand)));   // idempotent (Bau/Welt R75b): Obergrenze statt Multiplikation
             }
     }

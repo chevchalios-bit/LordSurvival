@@ -149,6 +149,7 @@ public static partial class TestRunner
         Run(RimSteepTest);
         Run(RimInnerTest);
         Run(FlatPlotTest);
+        Run(OrtsbodenTest);
         Run(FarRingTest);
         Run(RoadKindTest);
         Run(LodNormalTest);
@@ -1446,6 +1447,41 @@ public static partial class TestRunner
         Check("ls-gen-3.3: Grundstücke eben (≤ 2 cm), Böschung ≤ 1:1,4 ohne Stufen, Straßeneinschnitte ohne Felswand (6 Seeds)",
             houses > 50 && flatBad <= houses / 25 && cellsBad <= cellsN / 500 && ringSteep <= ringN / 50 && roadSteep <= roadN / 30,
             $"{houses} Häuser, {cellsN} Punkte auf ihren Flächen, > 2 cm {cellsBad}, schlimmster {worstFlat:0.000} m; Böschungsring {ringSteep}/{ringN} über 0,7 (max {worstSlope:0.00}); Straßenrand max {roadWorst:0.00}, {roadSteep}/{roadN} über 0,8; Höhenhash 3.2 {HeightHash(w32):X16}");
+    }
+
+
+    /// <summary>ls-gen-3.3 Ortsboden-Umbau: eigene Karte, kein harter Erdrand (Stufe ≤ 0,08 je 2 m außerhalb Höfen/Zufahrten/Fahrbahnen), Wege/Höfe voll, alte Versionen ohne Ortsboden.</summary>
+    private static void OrtsbodenTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "C3", "H8", "V18", "K9" };
+        long n = 0, steep = 0; float worst = 0; long inTown = 0, paths = 0, pathsFull = 0;
+        foreach (var seed in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.3" });
+            var rects = w.Houses.Where(b => PoiBlocks.Handles(w, b.Kind)).SelectMany(b => new[] { b.Yard, b.Lot, b.Plot }).Where(r => r.Size != Vector2.Zero).Select(r => r.Grow(8f)).ToList();
+            foreach (var st in w.Settlements)
+            {
+                int i0 = (int)((st.Pos.X - st.Radius - 30 + w.Half) / 2f), i1 = (int)((st.Pos.X + st.Radius + 30 + w.Half) / 2f);
+                int j0 = (int)((st.Pos.Y - st.Radius - 30 + w.Half) / 2f), j1 = (int)((st.Pos.Y + st.Radius + 30 + w.Half) / 2f);
+                for (int j = Math.Max(1, j0); j < Math.Min(w.N - 1, j1); j++)
+                    for (int i = Math.Max(1, i0); i < Math.Min(w.N - 1, i1); i++)
+                    {
+                        float x = -w.Half + i * 2f, z = -w.Half + j * 2f; float o = w.OrtsbodenAtIndex(i, j);
+                        if (o > 0) inTown++;
+                        if (w.RoadKindAtIndex(i, j) >= 13 && o > 0) { paths++; if (o > 0.99f) pathsFull++; }
+                        var p = new Vector2(x, z);
+                        if (OnRoad(w, x, z) || OnRoad(w, x + 2, z) || OnRoad(w, x, z + 2) || rects.Any(r => r.HasPoint(p))) continue;
+                        float dx = MathF.Abs(o - w.OrtsbodenAtIndex(i + 1, j)), dz = MathF.Abs(o - w.OrtsbodenAtIndex(i, j + 1)), d = MathF.Max(dx, dz);
+                        n++; if (d > 0.08f) steep++; worst = MathF.Max(worst, d);
+                    }
+            }
+        }
+        var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
+        bool oldEmpty = true; for (int q = 0; q < old.N && oldEmpty; q += 7) for (int r = 0; r < old.N; r += 7) if (old.OrtsbodenAtIndex(r, q) != 0) { oldEmpty = false; break; }
+        GD.Print($"Ortsboden: {n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; Ortsgebiet {inTown} Zellen; Zufahrten {paths}, davon voll {pathsFull}");
+        Check("ls-gen-3.3 Ortsboden: weicher Rand (Stufe ≤ 0,08/2 m), Ortsgebiet vorhanden, Zufahrten voll, 3.2 ohne Ortsboden",
+            n > 1000 && steep <= n / 1000 && inTown > 500 && (paths == 0 || pathsFull * 10 >= paths * 9) && oldEmpty,
+            $"{n} Proben, über 0,08: {steep}, größte Stufe {worst:0.000}; {inTown} Ortszellen; Zufahrten voll {pathsFull}/{paths}; 3.2 leer {oldEmpty}");
     }
 
     private static void SkirtTest()
