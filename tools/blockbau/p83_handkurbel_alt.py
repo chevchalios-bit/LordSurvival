@@ -16,7 +16,7 @@ from p77_jva_sicherheitstuer_alt import jp
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p83"
 H = 1.10; R = 0.25
-LACK = (60, 67, 75)            # am Altbild gemessen (gleiches Licht: alt 96/104/115), Pruefstelle v1: neu war heller/himmelblauer
+LACK = (50, 54, 60)            # Render-Messung Pruefstelle v2: alt 92/101/112, neu war 110/125/140 -> x0,83, Pruefstelle v1: neu war heller/himmelblauer
 
 
 def rz(a): c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
@@ -27,7 +27,8 @@ def mats(zust):
     if zust in _M: return _M[zust]
     st = {"heil": 0, "verwittert": 1, "verbogen": 2}[zust]
     m = dict(
-        lack=PH.mat("metal_plate_02", 0.35, name="ls_hk_lack_%d" % st, tint=LACK, metal=0.15, rough=0.62, flach=0.6, ruhig=0.7, ausschnitt=(0.52, 0.18, 0.66, 0.42), rough_add=0.08 * st,
+        lack=PH.mat("metal_plate_02", 0.35, name="ls_hk_lack_%d" % st, tint=LACK, metal=0.15 - 0.05 * min(st, 1), rough=0.62, flach=0.6, ruhig=0.7, ausschnitt=(0.52, 0.18, 0.66, 0.42), rough_add=0.16 * st,
+                    grau=(0.0, 0.4, 0.35)[st], dunkel=(1.0, 1.06, 1.0)[st],   # verwittert: ausgeblichen, stumpf
                     saat=11 + st),                                                                # Rost nur als Aufleger an Kanten/Bolzen/Fuge
         rost=PH.mat("rusty_metal_02", 0.4, name="ls_hk_rost_%d" % st, tint=(88, 66, 52), metal=0.5, rough=0.8, dunkel=(1.0, 1.05, 1.1)[st]),   # dunkelbraun, kein Ocker
         stahl=PH.mat("metal_plate_02", 0.3, name="ls_hk_stahl_%d" % st, tint=(108, 110, 112), metal=0.95, rough=0.5 + 0.06 * st, flach=0.7, ruhig=0.8, ausschnitt=(0.52, 0.18, 0.66, 0.42),
@@ -36,7 +37,7 @@ def mats(zust):
                     rost_von="rusty_metal_02", rost=(0.25, 0.35, 0.45)[st], rost_farbe=(0.30, 0.21, 0.16), saat=31 + st),   # dunkles Stahlgrau, angerostet
         stumpf=PH.mat("metal_plate_02", 0.3, name="ls_hk_stumpf_%d" % st, tint=(86, 88, 90), metal=0.75, rough=0.68 + 0.05 * st, dunkel=0.85, flach=0.7, ruhig=0.8,
                       ausschnitt=(0.52, 0.18, 0.66, 0.42), rost_von="rusty_metal_02", rost=(0.05, 0.15, 0.22)[st], saat=41 + st),   # gebuersteter stumpfer Stahl
-        auflage=auflage_mat(st),
+        auflage=auflage_mat(st), schmutz=schmutz_mat(st),
         fett=PH.farbe("ls_hk_fett_%d" % st, (24, 21, 16), 0.22 + 0.1 * st, 0.0),
         schild=schild_mat(st))
     _M[zust] = m
@@ -69,7 +70,7 @@ def schild_mat(st):
         x, y = rng.uniform(0, W), rng.uniform(0, Hh); L = rng.uniform(20, 90); ang = rng.uniform(-0.4, 0.4)
         d.line((x, y, x + L * math.cos(ang), y + L * math.sin(ang)), fill=(150, 140, 118), width=int(rng.integers(1, 3)))
     if st:                                                                         # abgeloeste Ecke (helle Kleberflaeche)
-        d.polygon([(W - 1, Hh - 1), (W - 1 - 60 * st, Hh - 1), (W - 1, Hh - 1 - 45 * st)], fill=(150, 146, 136))
+        d.polygon([(W - 1, Hh - 1), (W - 1 - 120 * st, Hh - 1), (W - 1, Hh - 1 - 95 * st)], fill=(150, 146, 136))
     nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 150, 0))
     m = Mat("ls_hk_schild_%d" % st, "x", custom=(jp(im), jp(nm), jp(orm)), metal=1.0, rough=1.0); m.noatlas = True
     return m
@@ -78,7 +79,7 @@ def schild_mat(st):
 def auflage_mat(st):
     """Rost-Aufleger (RGBA, Alpha-Blend): Hof um einen Bolzen oben + verjuengter Laeufer nach unten; Spalte 2: Kantenband (Rost unten dicht).
     Gezeichnet in RGB + separatem Alpha (PIL-Fuellung ueberschreibt sonst Alpha), vormultipliziert weichgezeichnet."""
-    rng = np.random.default_rng(830 + st); W, Hh = 512, 512; s = (0.45, 0.75, 0.95)[st]
+    rng = np.random.default_rng(830 + st); W, Hh = 512, 512; s = (0.3, 0.9, 1.0)[st]
     al = Image.new("L", (W, Hh), 0); da = ImageDraw.Draw(al)
     # linke Haelfte: Bolzenhof + Laeufer (u 0..0,5)
     cx, cy = W * 0.25, Hh * 0.1
@@ -105,6 +106,21 @@ def auflage_mat(st):
     b = io.BytesIO(); Image.fromarray(rgba, "RGBA").save(b, "PNG")
     nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 235, 30))
     m = Mat("ls_hk_auflage_%d" % st, "x", custom=(b.getvalue(), jp(nm), jp(orm)), metal=1.0, rough=1.0, alpha=1.0); m.noatlas = True
+    return m
+
+
+def schmutz_mat(st):
+    """Schmutz in Ecken/Fugen (RGBA ueber eine ganze Flaeche, UV 0..1): dunkel an Raendern und unten, wolkig."""
+    rng = np.random.default_rng(840 + st); N = 256
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
+    rd = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))
+    n = np.asarray(Image.fromarray((rng.random((12, 12)) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
+    a = (np.clip(1 - rd / 0.1, 0, 1) ** 1.5 * 0.9 + 0.35 * yy ** 3) * (0.6 + 0.6 * n) * (0.22, 0.6, 0.7)[st]
+    col = np.zeros((N, N, 3), np.float32) + np.array([48, 42, 34]) * (0.8 + 0.4 * n[..., None])
+    import io
+    b = io.BytesIO(); Image.fromarray(np.dstack([col, np.clip(a, 0, 1) * 255]).astype(np.uint8), "RGBA").save(b, "PNG")
+    nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 240, 0))
+    m = Mat("ls_hk_schmutz_%d" % st, "x", custom=(b.getvalue(), jp(nm), jp(orm)), metal=1.0, rough=1.0, alpha=1.0); m.noatlas = True
     return m
 
 
@@ -161,6 +177,8 @@ def kurbel(name, gross, zust, out):
     M.box(m["lack"], -gx + ox, gx + ox, H - gx * 0.95, H + gx * 0.95, 0.03, 0.03 + gz, ch=0.014)            # Getriebekasten
     M.box(m["lack"], -gx + ox - 0.006, gx + ox + 0.006, H - gx * 0.95 - 0.006, H + gx * 0.95 + 0.006, 0.03 + gz * 0.62, 0.03 + gz * 0.66, ch=0.002, col=False)   # Deckelfuge/Flansch
     zg = 0.03 + gz + 0.0006
+    quad(M, m["schmutz"], -gx + ox + 0.004, gx + ox - 0.004, H - gx * 0.95 + 0.004, H + gx * 0.95 - 0.004, zg - 0.0002, 0.0, 1.0, 0.0, 1.0)
+    quad(M, m["schmutz"], -pw + 0.004, pw - 0.004, H - ph / 2 + 0.004, H + ph / 2 - 0.004, 0.0301, 0.0, 1.0, 0.0, 1.0)
     quad(M, m["auflage"], -gx + ox + 0.006, gx + ox - 0.006, H - gx * 0.95 + 0.004, H - gx * 0.95 + 0.05, zg, 0.5, 1.0, 0.0, 1.0)       # Rost unten am Deckel
     for sx in (-1, 1):
         quad(M, m["auflage"], ox + sx * (gx - 0.02) - 0.025, ox + sx * (gx - 0.02) + 0.025, H + gx * 0.95 - 0.13, H + gx * 0.95 - 0.008, zg, 0.0, 0.5, 0.0, 0.8)   # Laeufer von Deckelschrauben
