@@ -12,14 +12,14 @@ namespace LordSurvival.UI.Character;
 /// </summary>
 public sealed class SkillsHost : ISkillsHost
 {
-    private readonly ActionSkills _s; private readonly Action _close;
-    public SkillsHost(ActionSkills s, Action close) { _s = s; _close = close; Rebuild(); }
+    private readonly ActionSkills _s; private readonly Action _close; private readonly BookShelf _lib;
+    public SkillsHost(ActionSkills s, Action close, BookShelf lib = null) { _s = s; _close = close; _lib = lib ?? new BookShelf(); Rebuild(); }
 
     public int Points => 0;
     public IReadOnlyList<AttrView> Attributes { get; private set; } = new List<AttrView>();
     public IReadOnlyList<ActionSkillView> Actions { get; private set; } = new List<ActionSkillView>();
     public IReadOnlyList<KnowledgeView> Knowledge { get; } = new List<KnowledgeView>();
-    public IReadOnlyList<BookSeriesView> Books { get; } = new List<BookSeriesView>();
+    public IReadOnlyList<BookSeriesView> Books { get; private set; } = new List<BookSeriesView>();
     public IReadOnlyList<ChallengeView> Challenges { get; } = new List<ChallengeView>();
 
     private static readonly Dictionary<string, string> Labels = new()
@@ -45,6 +45,7 @@ public sealed class SkillsHost : ISkillsHost
             acts.Add(new ActionSkillView(d.Name, lv, lv >= ActionSkills.D.MaxLevel ? 1f : _s.Xp.GetValueOrDefault(id) / _s.XpToNext(id)));
         }
         Attributes = attrs.Values.ToList(); Actions = acts;
+        Books = BookShelf.D.Series.Select(kv => new BookSeriesView(kv.Value.Name, _lib.Have(kv.Key), kv.Value.Parts, _lib.SeriesDone(kv.Key) ? (_lib.Read.Contains(kv.Value.Books.First(b => b.Complete).Id) ? "Abschluss gelesen" : "Abschluss lesbar") : "Abschluss nach allen Bänden")).ToList();
     }
 
     private static string Fmt(float v, string key) => key is "ResistCold" or "ResistHeat" or "CarryCapacity" ? $"+{v:0.#}" : $"{v * 100:+0.##;-0.##} %";

@@ -2273,7 +2273,7 @@ public partial class Main : Node3D
         }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed(LordSurvival.Core.SN.S("fertigkeiten")) && !_dialogOpen) { OpenWindow(new UI.Character.SkillsWindow(new UI.Character.SkillsHost(_player.Skills, CloseDialog))); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("fertigkeiten")) && !_dialogOpen) { OpenWindow(new UI.Character.SkillsWindow(new UI.Character.SkillsHost(_player.Skills, CloseDialog, _player.Library))); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("tagebuch")) && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
         for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed(LordSurvival.Core.SN.Slot[sl])) { string qs = _player.SelectSlot(sl); _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
         // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)
@@ -2831,7 +2831,7 @@ public partial class Main : Node3D
             GameMinutes = _clock.GameMinutes, RealPlaySeconds = _realPlay,
             Weather = _env.Weather.ToString(), Wetness = _env.Wetness, NextWeatherHours = _env.NextChangeHours,
             PX = _player.GlobalPosition.X, PY = _player.GlobalPosition.Y, PZ = _player.GlobalPosition.Z, Yaw = _player.Yaw, Pitch = _player.Pitch,
-            Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water, BodyTemp = _player.Surv.BodyTemp, BodyWet = _player.Surv.BodyWet, SkillLevels = new Dictionary<string, int>(_player.Skills.Level), SkillXp = new Dictionary<string, float>(_player.Skills.Xp),
+            Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water, BodyTemp = _player.Surv.BodyTemp, BodyWet = _player.Surv.BodyWet, SkillLevels = new Dictionary<string, int>(_player.Skills.Level), SkillXp = new Dictionary<string, float>(_player.Skills.Xp), BooksRead = _player.Library.Read.ToList(),
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(), Rounds = new Dictionary<string, int>(_player.Rounds),
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
@@ -2899,6 +2899,7 @@ public partial class Main : Node3D
         foreach (var kv in d.SkillLevels ?? new()) _player.Skills.Level[kv.Key] = kv.Value;
         foreach (var kv in d.SkillXp ?? new()) _player.Skills.Xp[kv.Key] = kv.Value;
         _player.Skills.Dirty = true;
+        _player.Library.Read.Clear(); foreach (var bk in d.BooksRead ?? new()) _player.Library.Read.Add(bk);
         s.Effects.Clear();
         foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src, Level = e.level });
         _player.Inv.Items.Clear();

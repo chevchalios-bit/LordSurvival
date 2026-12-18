@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G11: Buchserien (UL: 19 Serien, Lesen, Abschluss, Wirkung, Fenster)", BookRules);
         Try("Regel G10: Fertigkeiten-Fenster zeigt Aktivitäts-Skills (Host, Stufe, Fortschritt, nur durch Benutzen)", SkillsHostRules);
         Try("Regel G9: Beute-Wiederauffüllung und Stoffwechsel nach Vorbild", LootRespawnAndMetabolism);
         Try("Regel G8: Verstohlenheit (Lords Mod: 5 min, 1 h Sperre, bricht bei Angriff/Schaden)", StealthRules);
@@ -268,6 +269,21 @@ public static class GameDesignTest
         if (MathF.Abs((100 - d.Water) - 72f) > 1f) bad.Add("Durstfaktor wirkt nicht");
         GameRules.ResetAll();
         return (bad.Count == 0, bad.Count == 0 ? $"Kiste nach 7 Tagen neu, 0 = nie; Vorbild-Rate Wasser −{100 - b.Water:0} und Essen −{100 - b.Food:0} je Stunde (bisher Wasser −{100 - a.Water:0}, Essen −{100 - a.Food:0})" : string.Join("; ", bad));
+    }
+
+    private static (bool, string) BookRules()
+    {
+        var bad = new List<string>(); var lib = new BookShelf(); var d = BookShelf.D.Series;
+        if (d.Count != 19 || d.Values.Sum(s => s.Books.Count) != 152 || d.Values.Any(s => s.Parts != 7)) bad.Add($"Daten: {d.Count} Serien");
+        var nach = d["skillNightStalker"]; string last = nach.Books.First(b => b.Complete).Id;
+        if (lib.ReadBook(last)) bad.Add("Abschluss ohne Bände lesbar");
+        string silent = "perkNightStalkerSilentNight"; if (!lib.ReadBook(silent) || lib.ReadBook(silent)) bad.Add("Lesen/doppelt");
+        float noise = lib.Sum("NoiseMultiplier"); if (MathF.Abs(noise + 0.05f) > 1e-4f) bad.Add($"Lärmwirkung {noise}");
+        foreach (var b in nach.Books.Where(b => !b.Complete)) lib.ReadBook(b.Id);
+        if (lib.Have("skillNightStalker") != 7 || !lib.SeriesDone("skillNightStalker") || !lib.ReadBook(last)) bad.Add("Serie nicht abschließbar");
+        var h = new UI.Character.SkillsHost(new ActionSkills(), () => { }, lib); var v = h.Books.First(x => x.Name == nach.Name);
+        if (h.Books.Count != 19 || v.Have != 7 || v.Total != 7) bad.Add("Fenster-Bücherliste");
+        return (bad.Count == 0, bad.Count == 0 ? $"19 Serien, 152 Bände, Abschluss erst nach 7 Bänden, Lärm {noise * 100:0} % nach einem Band, Fenster zeigt {v.Have}/{v.Total}" : string.Join("; ", bad));
     }
 
     private static (bool, string) SkillsHostRules()

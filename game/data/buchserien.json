@@ -1,0 +1,1761 @@
+{
+ "_info": "Buchserien nach Undead Legacy progression.xml (<book>, gelesen 18.12.2026, nur Zahlen). Je Serie 7 Bände + Abschluss („Complete“, wirkt nach allen 7). Wirkungsnamen/Tags sind UL-Namen. Lesen schaltet die Wirkung dauerhaft frei. Gegenstände/Beute der Bände und die meisten Wirkungen sind noch nicht verdrahtet. Texte nicht gelesen (Schlüssel).",
+ "serien": {
+  "skillFiremansAlmanac": {
+   "name": "Feuerwehr-Almanach",
+   "buecher": [
+    {
+     "id": "perkFiremansAlmanacHeat",
+     "text_schluessel": "ulmBookFiremansAlmanac1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "base_add",
+       "wert": 2.0,
+       "tags": "axe"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacAxes",
+     "text_schluessel": "ulmBookFiremansAlmanac2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacSpeed",
+     "text_schluessel": "ulmBookFiremansAlmanac3Desc",
+     "effekte": [
+      {
+       "wirkung": "AttacksPerMinute",
+       "art": "perc_add",
+       "wert": 0.05,
+       "tags": "axe"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacMolotov",
+     "text_schluessel": "ulmBookFiremansAlmanac4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacPrevention",
+     "text_schluessel": "ulmBookFiremansAlmanac5Desc",
+     "effekte": [
+      {
+       "wirkung": "BuffResistance",
+       "art": "base_add",
+       "wert": 0.25,
+       "tags": "buffBurningMolotov,buffBurningElement,buffBurningEnvironment,buffBurningEnvironmentHack"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacHarvest",
+     "text_schluessel": "ulmBookFiremansAlmanac6Desc",
+     "effekte": [
+      {
+       "wirkung": "BlockDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "coalBurnedDmg"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacEquipment",
+     "text_schluessel": "ulmBookFiremansAlmanac7Desc",
+     "effekte": [
+      {
+       "wirkung": "VehicleSelfDamage",
+       "art": "perc_add",
+       "wert": -0.25,
+       "tags": "vehicle"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkFiremansAlmanacComplete",
+     "text_schluessel": "ulmBookFiremansAlmanacCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "StaminaChangeOT",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "running"
+      },
+      {
+       "wirkung": "StatWeightMax",
+       "art": "base_add",
+       "wert": 50.0,
+       "tags": ""
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillNightStalker": {
+   "name": "Nachtpirscher",
+   "buecher": [
+    {
+     "id": "perkNightStalkerStealthDamage",
+     "text_schluessel": "ulmBookNightStalker1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerSilentNight",
+     "text_schluessel": "ulmBookNightStalker2Desc",
+     "effekte": [
+      {
+       "wirkung": "LightMultiplier",
+       "art": "perc_add",
+       "wert": -0.05,
+       "tags": ""
+      },
+      {
+       "wirkung": "NoiseMultiplier",
+       "art": "perc_add",
+       "wert": -0.05,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerBlades",
+     "text_schluessel": "ulmBookNightStalker3Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "perkDeepCuts"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerThiefAdrenaline",
+     "text_schluessel": "ulmBookNightStalker4Desc",
+     "effekte": [
+      {
+       "wirkung": "StatWeightMax",
+       "art": "base_add",
+       "wert": 50.0,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerArchery",
+     "text_schluessel": "ulmBookNightStalker5Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "bow,crossbow"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerTwilightThief",
+     "text_schluessel": "ulmBookNightStalker6Desc",
+     "effekte": [
+      {
+       "wirkung": "PlayerExpGain",
+       "art": "perc_add",
+       "wert": 0.05,
+       "tags": "Kill"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerSlumberParty",
+     "text_schluessel": "ulmBookNightStalker7Desc",
+     "effekte": [
+      {
+       "wirkung": "DamageBonus",
+       "art": "base_add",
+       "wert": 0.5,
+       "tags": ""
+      },
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.5,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkNightStalkerComplete",
+     "text_schluessel": "perkNightStalkerCompleteLongDesc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 2.0,
+       "tags": "knife"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillLuckyLooter": {
+   "name": "Glücklicher Plünderer",
+   "buecher": [
+    {
+     "id": "perkLuckyLooterDukes",
+     "text_schluessel": "ulmBookLuckyLooter1Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "dukes"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterAmmunition",
+     "text_schluessel": "ulmBookLuckyLooter2Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "ammo"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterBrass",
+     "text_schluessel": "ulmBookLuckyLooter3Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "brass"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterLead",
+     "text_schluessel": "ulmBookLuckyLooter4Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "lead"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterBooks",
+     "text_schluessel": "ulmBookLuckyLooter5Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "junk"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterFood",
+     "text_schluessel": "ulmBookLuckyLooter6Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "food"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterMedical",
+     "text_schluessel": "ulmBookLuckyLooter7Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "medical"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkLuckyLooterComplete",
+     "text_schluessel": "ulmBookLuckyLooterCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "LootDropProb",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": ""
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillEnforcer": {
+   "name": "Der Vollstrecker",
+   "buecher": [
+    {
+     "id": "perkEnforcerDamage",
+     "text_schluessel": "ulmBookEnforcer1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "perkEnforcer"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerApparel",
+     "text_schluessel": "ulmBookEnforcer2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerPunks",
+     "text_schluessel": "ulmBookEnforcer3Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 1.0,
+       "tags": "perkEnforcer"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerIntimidation",
+     "text_schluessel": "ulmBookEnforcer4Desc",
+     "effekte": [
+      {
+       "wirkung": "BarteringBuying",
+       "art": "base_add",
+       "wert": 0.05,
+       "tags": ""
+      },
+      {
+       "wirkung": "BarteringSelling",
+       "art": "base_add",
+       "wert": 0.05,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerAPAmmo",
+     "text_schluessel": "ulmBookEnforcer5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerHPAmmo",
+     "text_schluessel": "ulmBookEnforcer6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerCriminalPursuit",
+     "text_schluessel": "ulmBookEnforcer7Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkEnforcerComplete",
+     "text_schluessel": "ulmBookEnforcerCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  },
+  "skillBatterUp": {
+   "name": "Schlagholz",
+   "buecher": [
+    {
+     "id": "perkBatterUpBigHits",
+     "text_schluessel": "ulmBookBatterUp1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "club"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpStealingBases",
+     "text_schluessel": "ulmBookBatterUp2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpSlowPitch",
+     "text_schluessel": "ulmBookBatterUp3Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpKnockdown",
+     "text_schluessel": "ulmBookBatterUp4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpMaintenance",
+     "text_schluessel": "ulmBookBatterUp5Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "club"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpFoulBalls",
+     "text_schluessel": "ulmBookBatterUp6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpMetalChain",
+     "text_schluessel": "ulmBookBatterUp7Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBatterUpComplete",
+     "text_schluessel": "ulmBookBatterUpCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  },
+  "skillGreatHeist": {
+   "name": "Der große Coup",
+   "buecher": [
+    {
+     "id": "perkGreatHeistSafes",
+     "text_schluessel": "ulmBookGreatHeist1Desc",
+     "effekte": [
+      {
+       "wirkung": "BlockDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "safes"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistGems",
+     "text_schluessel": "ulmBookGreatHeist2Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "gems"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistGoldRush",
+     "text_schluessel": "ulmBookGreatHeist3Desc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "dukes"
+      },
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "money"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistClaimed",
+     "text_schluessel": "ulmBookGreatHeist4Desc",
+     "effekte": [
+      {
+       "wirkung": "LandClaimDamageModifier",
+       "art": "perc_subtract",
+       "wert": 0.2,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistAdrenalineFall",
+     "text_schluessel": "ulmBookGreatHeist5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistSprintSneak",
+     "text_schluessel": "ulmBookGreatHeist6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistMotionDetection",
+     "text_schluessel": "ulmBookGreatHeist7Desc",
+     "effekte": [
+      {
+       "wirkung": "TurretWakeUp",
+       "art": "base_set",
+       "wert": 3.0,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkGreatHeistComplete",
+     "text_schluessel": "ulmBookGreatHeistCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "LockPickTier",
+       "art": "base_add",
+       "wert": 25.0,
+       "tags": ""
+      },
+      {
+       "wirkung": "LockPickDurability",
+       "art": "perc_add",
+       "wert": 0.25,
+       "tags": ""
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillWasteTreasures": {
+   "name": "Schätze der Ödnis",
+   "buecher": [
+    {
+     "id": "perkWasteTreasuresHoney",
+     "text_schluessel": "ulmBookWasteTreasures1Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "WasteTreasuresHoneyHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresCoffins",
+     "text_schluessel": "ulmBookWasteTreasures2Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "WasteTreasuresCoffinHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresAcid",
+     "text_schluessel": "ulmBookWasteTreasures3Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "WasteTreasuresAcidHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresWater",
+     "text_schluessel": "ulmBookWasteTreasures4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresDoors",
+     "text_schluessel": "ulmBookWasteTreasures5Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "WasteTreasuresDoorHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresCloth",
+     "text_schluessel": "ulmBookWasteTreasures6Desc",
+     "effekte": [
+      {
+       "wirkung": "CraftingTier",
+       "art": "base_add",
+       "wert": 1.0,
+       "tags": "perkWasteTreasuresCloth"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresSinks",
+     "text_schluessel": "ulmBookWasteTreasures7Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "WasteTreasuresSinkHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkWasteTreasuresComplete",
+     "text_schluessel": "ulmBookWasteTreasuresCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "dukes"
+      },
+      {
+       "wirkung": "LootQuantity",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "money"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillHuntingJournal": {
+   "name": "Jagdtagebuch",
+   "buecher": [
+    {
+     "id": "perkHuntingJournalBears",
+     "text_schluessel": "ulmBookHuntingJournal1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalWolves",
+     "text_schluessel": "ulmBookHuntingJournal2Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalCoyotes",
+     "text_schluessel": "ulmBookHuntingJournal3Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalMountainLions",
+     "text_schluessel": "ulmBookHuntingJournal4Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalDeer",
+     "text_schluessel": "ulmBookHuntingJournal5Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalVultures",
+     "text_schluessel": "ulmBookHuntingJournal6Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalSelfDefense",
+     "text_schluessel": "ulmBookHuntingJournal7Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkHuntingJournalComplete",
+     "text_schluessel": "ulmBookHuntingJournalCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "butcherHarvest"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillArtOfMining": {
+   "name": "Kunst des Bergbaus",
+   "buecher": [
+    {
+     "id": "perkArtOfMiningLuckyStrike",
+     "text_schluessel": "ulmBookArtOfMining1Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "artOfMiningLuckyStrikeHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningDiamondTools",
+     "text_schluessel": "ulmBookArtOfMining2Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "miningTool"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningCoffee",
+     "text_schluessel": "ulmBookArtOfMining3Desc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "oreHarvest"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningBlackStrap",
+     "text_schluessel": "ulmBookArtOfMining4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningPallets",
+     "text_schluessel": "ulmBookArtOfMining5Desc",
+     "effekte": [
+      {
+       "wirkung": "RecipeTagUnlocked",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "ulmBackpackMiner"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningAvalanche",
+     "text_schluessel": "ulmBookArtOfMining6Desc",
+     "effekte": [
+      {
+       "wirkung": "FallingBlockDamage",
+       "art": "perc_add",
+       "wert": -0.5,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningDamage",
+     "text_schluessel": "ulmBookArtOfMining7Desc",
+     "effekte": [
+      {
+       "wirkung": "BlockDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "miningTool"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkArtOfMiningComplete",
+     "text_schluessel": "ulmBookArtOfMiningCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "HarvestCount",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "oreHarvest"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillArchery": {
+   "name": "Bogenschießen",
+   "buecher": [
+    {
+     "id": "perkRangersArrowRecovery",
+     "text_schluessel": "ulmBookRangers1Desc",
+     "effekte": [
+      {
+       "wirkung": "ProjectileStickChance",
+       "art": "perc_add",
+       "wert": 0.25,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersExplodingBolts",
+     "text_schluessel": "ulmBookRangers2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersCripplingShot",
+     "text_schluessel": "ulmBookRangers3Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersAPAmmo",
+     "text_schluessel": "ulmBookRangers4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersFlamingArrows",
+     "text_schluessel": "ulmBookRangers5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersForestGuide",
+     "text_schluessel": "ulmBookRangers6Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "bow,crossbow"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersKnockdown",
+     "text_schluessel": "ulmBookRangers7Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkRangersComplete",
+     "text_schluessel": "ulmBookRangersCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "archery"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillPistolPete": {
+   "name": "Pistolen-Pete",
+   "buecher": [
+    {
+     "id": "perkPistolPeteTakeAim",
+     "text_schluessel": "ulmBookPistolPete1Desc",
+     "effekte": [
+      {
+       "wirkung": "MaxRange",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "pistol"
+      },
+      {
+       "wirkung": "DamageFalloffRange",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "pistol"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteSwissKnees",
+     "text_schluessel": "ulmBookPistolPete2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteSteadyHand",
+     "text_schluessel": "ulmBookPistolPete3Desc",
+     "effekte": [
+      {
+       "wirkung": "IncrementalSpreadMultiplier",
+       "art": "perc_add",
+       "wert": -0.1,
+       "tags": "pistol"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteMaintenance",
+     "text_schluessel": "ulmBookPistolPete4Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "pistol"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteHPAmmo",
+     "text_schluessel": "ulmBookPistolPete5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteAPAmmo",
+     "text_schluessel": "ulmBookPistolPete6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteDamage",
+     "text_schluessel": "ulmBookPistolPete7Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "pistol"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkPistolPeteComplete",
+     "text_schluessel": "ulmBookPistolPeteCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "TargetArmor",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": ""
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillShotguns": {
+   "name": "Schrotflinten-Messias",
+   "buecher": [
+    {
+     "id": "perkShotgunMessiahDamage",
+     "text_schluessel": "ulmBookShotgunMessiah1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "shotgun"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahBreachingSlugs",
+     "text_schluessel": "ulmBookShotgunMessiah2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahLimbShot",
+     "text_schluessel": "ulmBookShotgunMessiah3Desc",
+     "effekte": [
+      {
+       "wirkung": "DismemberChance",
+       "art": "base_add",
+       "wert": 0.2,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahSlugs",
+     "text_schluessel": "ulmBookShotgunMessiah4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahMaintenance",
+     "text_schluessel": "ulmBookShotgunMessiah5Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "shotgun"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahMagazine",
+     "text_schluessel": "ulmBookShotgunMessiah6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahPartyStarter",
+     "text_schluessel": "ulmBookShotgunMessiah7Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "shotgun"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkShotgunMessiahComplete",
+     "text_schluessel": "ulmBookShotgunMessiahCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "MaxRange",
+       "art": "base_add",
+       "wert": 2.0,
+       "tags": "shotgun"
+      },
+      {
+       "wirkung": "DamageFalloffRange",
+       "art": "base_add",
+       "wert": 2.0,
+       "tags": "shotgun"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillSniper": {
+   "name": "Scharfschützen",
+   "buecher": [
+    {
+     "id": "perkSniperDamage",
+     "text_schluessel": "ulmBookSniper1Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperCripplingShot",
+     "text_schluessel": "ulmBookSniper2Desc",
+     "effekte": [
+      {
+       "wirkung": "DismemberChance",
+       "art": "base_add",
+       "wert": 0.15,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperHeadShot",
+     "text_schluessel": "ulmBookSniper3Desc",
+     "effekte": [
+      {
+       "wirkung": "DismemberChance",
+       "art": "base_add",
+       "wert": 0.15,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperReload",
+     "text_schluessel": "ulmBookSniper4Desc",
+     "effekte": [
+      {
+       "wirkung": "ReloadSpeedMultiplier",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "sniperRifle"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperControlledBreathing",
+     "text_schluessel": "ulmBookSniper5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperAPAmmo",
+     "text_schluessel": "ulmBookSniper6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperHPAmmo",
+     "text_schluessel": "ulmBookSniper7Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSniperComplete",
+     "text_schluessel": "ulmBookSniperCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "sniperRifle"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillAutoWeapons": {
+   "name": "Automatikwaffen",
+   "buecher": [
+    {
+     "id": "perkAutoWeaponsDamage",
+     "text_schluessel": "ulmBookAutoWeapons1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsUncontrolledBurst",
+     "text_schluessel": "ulmBookAutoWeapons2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsMaintenance",
+     "text_schluessel": "ulmBookAutoWeapons3Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "machineGun"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsDrumMag",
+     "text_schluessel": "ulmBookAutoWeapons4Desc",
+     "effekte": [
+      {
+       "wirkung": "ReloadSpeedMultiplier",
+       "art": "perc_add",
+       "wert": 0.15,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsRecoil",
+     "text_schluessel": "ulmBookAutoWeapons5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsRagdoll",
+     "text_schluessel": "ulmBookAutoWeapons6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsMachineGuns",
+     "text_schluessel": "ulmBookAutoWeapons7Desc",
+     "effekte": [
+      {
+       "wirkung": "SpreadMultiplierHip",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "machineGun"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkAutoWeaponsComplete",
+     "text_schluessel": "ulmBookAutoWeaponsCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  },
+  "skillUrbanCombat": {
+   "name": "Häuserkampf",
+   "buecher": [
+    {
+     "id": "perkUrbanCombatLanding",
+     "text_schluessel": "ulmBookUrbanCombat1Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatCigar",
+     "text_schluessel": "ulmBookUrbanCombat2Desc",
+     "effekte": [
+      {
+       "wirkung": "BarteringBuying",
+       "art": "base_add",
+       "wert": 0.05,
+       "tags": ""
+      },
+      {
+       "wirkung": "BarteringSelling",
+       "art": "base_add",
+       "wert": 0.05,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatSneaking",
+     "text_schluessel": "ulmBookUrbanCombat3Desc",
+     "effekte": [
+      {
+       "wirkung": "SilenceBlockSteps",
+       "art": "base_set",
+       "wert": 1.0,
+       "tags": "trashPile"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatJumping",
+     "text_schluessel": "ulmBookUrbanCombat4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatLandMines",
+     "text_schluessel": "ulmBookUrbanCombat5Desc",
+     "effekte": [
+      {
+       "wirkung": "LandMineTriggerDelay",
+       "art": "base_add",
+       "wert": 2.0,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatAdrenalineRush",
+     "text_schluessel": "ulmBookUrbanCombat6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatRoomClearing",
+     "text_schluessel": "ulmBookUrbanCombat7Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": ""
+      },
+      {
+       "wirkung": "GeneralDamageResist",
+       "art": "base_add",
+       "wert": 0.05,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkUrbanCombatComplete",
+     "text_schluessel": "ulmBookUrbanCombatCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  },
+  "skillTechJunkie": {
+   "name": "Technik-Junkie",
+   "buecher": [
+    {
+     "id": "perkTechJunkie1Damage",
+     "text_schluessel": "ulmBookTechJunkie1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "perkTurrets,deployed"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie2Maintenance",
+     "text_schluessel": "ulmBookTechJunkie2Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "perkTurrets"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie3APAmmo",
+     "text_schluessel": "ulmBookTechJunkie3Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie4Shells",
+     "text_schluessel": "ulmBookTechJunkie4Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie5Repulsor",
+     "text_schluessel": "ulmBookTechJunkie5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie6BatonCharge",
+     "text_schluessel": "ulmBookTechJunkie6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie7Hydraulics",
+     "text_schluessel": "ulmBookTechJunkie7Desc",
+     "effekte": [
+      {
+       "wirkung": "RoundsPerMinute",
+       "art": "perc_add",
+       "wert": 0.033,
+       "tags": "turretMelee"
+      },
+      {
+       "wirkung": "RoundsPerMinute",
+       "art": "perc_add",
+       "wert": 0.033,
+       "tags": "turretMelee,deployed"
+      },
+      {
+       "wirkung": "RoundsPerMinute",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "turretRanged"
+      },
+      {
+       "wirkung": "RoundsPerMinute",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "turretRanged,deployed"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkTechJunkie8Complete",
+     "text_schluessel": "ulmBookTechJunkieCompleteDesc",
+     "effekte": [
+      {
+       "wirkung": "RoundsPerMinute",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "perkTurrets,deployed"
+      }
+     ],
+     "komplett": true
+    }
+   ]
+  },
+  "skillBarBrawling": {
+   "name": "Kneipenschläger",
+   "buecher": [
+    {
+     "id": "perkBarBrawling1BasicMoves",
+     "text_schluessel": "ulmBookBarBrawling1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "knuckles"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling2DropABomb",
+     "text_schluessel": "ulmBookBarBrawling2Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling3KillerInstinct",
+     "text_schluessel": "ulmBookBarBrawling3Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling4FinishingMoves",
+     "text_schluessel": "ulmBookBarBrawling4Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "knuckles,perkBrawler"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling5AdrenalineHealing",
+     "text_schluessel": "ulmBookBarBrawling5Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling6RageMode",
+     "text_schluessel": "ulmBookBarBrawling6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling7BoozedUp",
+     "text_schluessel": "ulmBookBarBrawling7Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkBarBrawling8Complete",
+     "text_schluessel": "ulmBookBarBrawlingCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  },
+  "skillSpearHunter": {
+   "name": "Speerjäger",
+   "buecher": [
+    {
+     "id": "perkSpearHunter1Damage",
+     "text_schluessel": "ulmBookSpearHunter1Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "polearm"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter2Maintenance",
+     "text_schluessel": "ulmBookSpearHunter2Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "polearm"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter3Bleed",
+     "text_schluessel": "ulmBookSpearHunter3Desc",
+     "effekte": [
+      {
+       "wirkung": "StaminaLoss",
+       "art": "perc_add",
+       "wert": -0.15,
+       "tags": "polearm"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter4KillMove",
+     "text_schluessel": "ulmBookSpearHunter4Desc",
+     "effekte": [
+      {
+       "wirkung": "TargetArmor",
+       "art": "perc_add",
+       "wert": -0.05,
+       "tags": "polearm"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter5RapidStrike",
+     "text_schluessel": "ulmBookSpearHunter5Desc",
+     "effekte": [
+      {
+       "wirkung": "AttacksPerMinute",
+       "art": "perc_add",
+       "wert": 0.1,
+       "tags": "polearm"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter6PenetratingShaft",
+     "text_schluessel": "ulmBookSpearHunter6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter7QuickStrike",
+     "text_schluessel": "ulmBookSpearHunter7Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSpearHunter8Complete",
+     "text_schluessel": "ulmBookSpearHunterCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  },
+  "skillSledgeSaga": {
+   "name": "Vorschlaghammer-Saga",
+   "buecher": [
+    {
+     "id": "perkSledgeSagaKnockdown",
+     "text_schluessel": "ulmBookSledgeSaga1Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaDegradation",
+     "text_schluessel": "ulmBookSledgeSaga2Desc",
+     "effekte": [
+      {
+       "wirkung": "DegradationPerUse",
+       "art": "perc_add",
+       "wert": -0.2,
+       "tags": "sledge"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaCrippledMorale",
+     "text_schluessel": "ulmBookSledgeSaga3Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaPulverizingFinishers",
+     "text_schluessel": "ulmBookSledgeSaga4Desc",
+     "effekte": [
+      {
+       "wirkung": "EntityDamage",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "sledge"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaSavageReaper",
+     "text_schluessel": "ulmBookSledgeSaga5Desc",
+     "effekte": [
+      {
+       "wirkung": "PlayerExpGain",
+       "art": "perc_add",
+       "wert": 0.2,
+       "tags": "Kill"
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaConcussiveStrike",
+     "text_schluessel": "ulmBookSledgeSaga6Desc",
+     "effekte": [],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaArmorCrusher",
+     "text_schluessel": "ulmBookSledgeSaga7Desc",
+     "effekte": [
+      {
+       "wirkung": "TargetArmor",
+       "art": "perc_add",
+       "wert": -0.25,
+       "tags": ""
+      }
+     ],
+     "komplett": false
+    },
+    {
+     "id": "perkSledgeSagaComplete",
+     "text_schluessel": "ulmBookSledgeSagaCompleteDesc",
+     "effekte": [],
+     "komplett": true
+    }
+   ]
+  }
+ }
+}

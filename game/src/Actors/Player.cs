@@ -24,6 +24,8 @@ public partial class Player : CharacterBody3D
     public readonly ActionSkills Skills = new();
     /// <summary>Verstohlenheit (Lords Mod): Ducken + Stillstehen.</summary>
     public readonly Stealth Hide = new();
+    /// <summary>Gelesene Buchserien (UL).</summary>
+    public readonly BookShelf Library = new();
     private float _lastHp = 100f;
     public readonly Inventory Inv = new();
     public ZombieSim Sim;
@@ -140,7 +142,7 @@ public partial class Player : CharacterBody3D
             if (Riding != null) n = Riding.NoiseRadius;   // Fahrrad: leise (Master v19 Kap. 11h)
             else if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
             if (_noiseBoostT > 0) n = MathF.Max(n, _noiseBoost);
-            if (_crouch) n *= 1f + Skills.Effect("schleichen", "Noise");
+            if (_crouch) n *= 1f + Skills.Effect("schleichen", "Noise") + Library.Sum("NoiseMultiplier");
             if (Hide.On) n *= Stealth.NoiseMul;
             return n;
         }
@@ -150,7 +152,7 @@ public partial class Player : CharacterBody3D
     {
         float s = 16f + 34f * daylight;
         if (Lamp.LightEnergy > 0 && daylight < 0.5f) s += 22f;
-        if (_crouch) s *= 0.6f * (1f + Skills.Effect("schleichen", "Light"));
+        if (_crouch) s *= 0.6f * (1f + Skills.Effect("schleichen", "Light") + Library.Sum("LightMultiplier"));
         if (Hide.On) s *= Stealth.LightMul;
         return s;
     }
