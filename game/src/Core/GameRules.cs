@@ -56,6 +56,8 @@ public static class GameRules
     public static float LearnFactor = 1f;
     /// <summary>Verstohlenheit (Stealth) an/aus.</summary>
     public static bool StealthOn = false;
+    /// <summary>Stoffwechsel: 0 = bisher (Weltuhr), 1 = Vorbild (echte Stunden: Wasser 36/h UL, Essen 30/h 7DtD).</summary>
+    public static int Metabolism = 0;
 
     private static Doc Load()
     {
@@ -130,6 +132,7 @@ public static class GameRules
         DamageTaken = Get("spielerschaden_erhalten") / 100f;
         InfectionRate = Get("infektion_faktor") / 100f;
         RespawnHealth = Get("wiedereinstieg_gesundheit");
+        Metabolism = (int)Get("stoffwechsel");
         StealthOn = Get("verstohlenheit") > 0.5f;
         LearnFactor = Get("lernen_durch_tun") > 0.5f ? Get("lernen_tempo") / 100f : 0f;
         TempStrength = Get("temperatur") > 0.5f ? Get("temperatur_staerke") / 100f : 0f;

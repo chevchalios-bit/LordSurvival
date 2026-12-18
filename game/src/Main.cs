@@ -35,6 +35,7 @@ public partial class Main : Node3D
     private readonly WorldClock _clock = new();
     private readonly List<BuildingFactory.ContainerInfo> _containers = new();
     private readonly HashSet<int> _looted = new();
+    private int _lootDay = -1;   // Tageswechsel für die Beute-Wiederauffüllung
     private readonly Containers _boxes = new();   // Kisteninhalte (Board V9, World/Containers.cs)
     private readonly List<Structure> _structs = new();
     private InteractWorld _iw = new();
@@ -2396,6 +2397,8 @@ public partial class Main : Node3D
             if (_rnd.NextDouble() < 0.15) { bool fresh = !_player.Surv.Has(EffectType.Infection); _player.Surv.Infect("Zombiebiss"); if (fresh) _hud.Message("Die Wunde entzündet sich: Infektion. Antibiotika helfen.", _now, 5); }
         }
         _player.Surv.Tick(dt, _player.Sprinting, dt * _clock.GameMinutesPerRealSecond);
+        _boxes.NowDay = (float)(_clock.GameMinutes / 1440.0);
+        if ((int)_boxes.NowDay != _lootDay) { _lootDay = (int)_boxes.NowDay; foreach (var rid in _boxes.Respawn((int)GameRules.Get("beute_respawn"))) _looted.Remove(rid); }
         if (GameRules.TempStrength > 0f || _player.Surv.BodyTemp != Climate.Normal)
             _player.Skills.OnClimate(dt, _player.Surv.ColdStage, _player.Surv.HeatStage);
         if (GameRules.TempStrength > 0f || _player.Surv.BodyTemp != Climate.Normal)

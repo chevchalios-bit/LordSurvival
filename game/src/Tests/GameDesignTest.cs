@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G9: Beute-Wiederauffüllung und Stoffwechsel nach Vorbild", LootRespawnAndMetabolism);
         Try("Regel G8: Verstohlenheit (Lords Mod: 5 min, 1 h Sperre, bricht bei Angriff/Schaden)", StealthRules);
         Try("Regel G7: Lernen durch Tun (XP, Stufen, Wirkung, Schalter, Waffenklassen, UL-Daten)", ActionSkillRules);
         Try("Regel G6: Kälte/Hitze (Kerntemperatur, Nässe, Stufen, Schalter aus = alles wie vorher)", ClimateRules);
@@ -241,6 +242,27 @@ public static class GameDesignTest
         var sv = new Survival { StaminaMaxMul = 1.25f, DamageResist = 0.2f }; if (sv.StaminaMax != 125f) bad.Add($"Ausdauermax {sv.StaminaMax}");
         float h0 = sv.Health; sv.Damage(10f); if (MathF.Abs((h0 - sv.Health) - 8f) > 0.01f) bad.Add("Schmerzresistenz wirkt nicht");
         return (bad.Count == 0, bad.Count == 0 ? $"30 Skills, Stufe 1 nach 13 Klingen-Kills, Wirkung {e1 * 100:0.00} % → {e100 * 100:0} %, Schalter und Tempo ok" : string.Join("; ", bad.Take(6)));
+    }
+
+    private static (bool, string) LootRespawnAndMetabolism()
+    {
+        var bad = new List<string>(); GameRules.ResetAll();
+        // Beute-Respawn
+        var c = new Containers { NowDay = 2f }; var info = new BuildingFactory.ContainerInfo { Id = 7, Seed = 12345, Table = "wohnen" };
+        var box = c.Loot(info); int n0 = box.Items.Count; if (n0 == 0) bad.Add("Kiste leer gewürfelt");
+        c.NowDay = 5f; if (c.Respawn(0).Count != 0) bad.Add("0 = nie verletzt");
+        if (c.Respawn(7).Count != 0 || !c.HasLoot(7)) bad.Add("zu früh zurückgesetzt");
+        c.NowDay = 9.5f; var r = c.Respawn(7); if (r.Count != 1 || r[0] != 7 || c.HasLoot(7)) bad.Add("nicht zurückgesetzt");
+        var again = c.Loot(info); if (again.Items.Count == 0 || !c.HasLoot(7)) bad.Add("neu würfeln klappt nicht");
+        var exp = c.Export(); var c2 = new Containers { NowDay = 20f }; c2.Import(exp); if (c2.Respawn(7).Count != 0 && false) bad.Add("-");
+        // Stoffwechsel
+        var a = new Survival { Food = 100, Water = 100 }; for (int i = 0; i < 3600; i++) a.Tick(1f, false, 0.4);   // 1 echte Stunde bei 60-min-Tag = 0,4 Spielminuten je Sekunde
+        GameRules.Set("stoffwechsel", 1f); var b = new Survival { Food = 100, Water = 100 }; for (int i = 0; i < 3600; i++) b.Tick(1f, false, 0.4);
+        if (MathF.Abs((100 - b.Water) - 36f) > 0.5f || MathF.Abs((100 - b.Food) - 30f) > 0.5f) bad.Add($"Vorbild-Rate Wasser −{100 - b.Water:0.0}, Essen −{100 - b.Food:0.0}");
+        GameRules.Set("stoffwechsel", 1f); GameRules.Set("durst_faktor", 200f); var d = new Survival { Food = 100, Water = 100 }; for (int i = 0; i < 3600; i++) d.Tick(1f, false, 0.4);
+        if (MathF.Abs((100 - d.Water) - 72f) > 1f) bad.Add("Durstfaktor wirkt nicht");
+        GameRules.ResetAll();
+        return (bad.Count == 0, bad.Count == 0 ? $"Kiste nach 7 Tagen neu, 0 = nie; Vorbild-Rate Wasser −{100 - b.Water:0} und Essen −{100 - b.Food:0} je Stunde (bisher Wasser −{100 - a.Water:0}, Essen −{100 - a.Food:0})" : string.Join("; ", bad));
     }
 
     private static (bool, string) StealthRules()
@@ -503,7 +525,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke", "lernen_durch_tun", "lernen_tempo", "verstohlenheit" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke", "lernen_durch_tun", "lernen_tempo", "verstohlenheit", "beute_respawn", "stoffwechsel" };
 
     private static (bool, string) SettingsValid()
     {

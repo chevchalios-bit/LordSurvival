@@ -17,6 +17,8 @@ public sealed class ContainerRec
     public string Name;
     public Dictionary<string, int> Items = new();
     public Dictionary<string, List<float[]>> Durables;
+    /// <summary>Spieltag der ersten Füllung (für Beute-Wiederauffüllung, -1 = unbekannt).</summary>
+    public float Day = -1f;
 }
 
 /// <summary>
@@ -34,7 +36,23 @@ public sealed class Containers
     private readonly Dictionary<int, Inventory> _storage = new();  // nach Stationsindex
     private readonly Dictionary<int, string> _names = new();
 
-    public void Clear() { _loot.Clear(); _storage.Clear(); _names.Clear(); }
+    private readonly Dictionary<int, float> _day = new();      // Spieltag der Füllung je Beutekiste
+    /// <summary>Aktueller Spieltag (Main setzt ihn je Bild); Stempel für die Wiederauffüllung.</summary>
+    public float NowDay;
+    private readonly Dictionary<int, int> _gen = new();         // Anzahl Wiederauffüllungen (neuer Würfelwurf); nicht gespeichert
+
+    public void Clear() { _loot.Clear(); _storage.Clear(); _names.Clear(); _day.Clear(); _gen.Clear(); }
+
+    /// <summary>Beute-Wiederauffüllung (7DtD LootRespawnDays, UL Beute-Respawn): Kisten, deren Füllung mindestens <paramref name="days"/> Tage zurückliegt, werden geleert
+    /// und würfeln beim nächsten Durchsuchen neu. 0 = nie. Gibt die zurückgesetzten Kisten zurück (Main nimmt sie aus „durchsucht“).</summary>
+    public List<int> Respawn(int days)
+    {
+        var res = new List<int>();
+        if (days <= 0) return res;
+        foreach (var (id, d) in _day) if (NowDay - d >= days) res.Add(id);
+        foreach (var id in res) { _loot.Remove(id); _day.Remove(id); _gen[id] = _gen.GetValueOrDefault(id) + 1; }
+        return res;
+    }
 
     /// <summary>Wurde die Kiste schon gefüllt (also einmal durchsucht)?</summary>
     public bool HasLoot(int id) => _loot.ContainsKey(id);
@@ -53,8 +71,8 @@ public sealed class Containers
         if (_loot.TryGetValue(info.Id, out var box)) return box;
         box = new Inventory();
         int q = LootQuality(info, lootStage);
-        foreach (var (k, v) in Inventory.RollLoot(info.Seed, info.Table, info.State, lootStage)) box.Add(k, v, q);
-        _loot[info.Id] = box;
+        foreach (var (k, v) in Inventory.RollLoot(info.Seed ^ (ulong)_gen.GetValueOrDefault(info.Id) * 0x9E3779B97F4A7C15UL, info.Table, info.State, lootStage)) box.Add(k, v, q);
+        _loot[info.Id] = box; _day[info.Id] = NowDay;
         return box;
     }
 
@@ -135,7 +153,7 @@ public sealed class Containers
     public List<ContainerRec> Export()
     {
         var res = new List<ContainerRec>();
-        foreach (var (id, b) in _loot) res.Add(new ContainerRec { Loot = id, Items = new(b.Items), Durables = b.ExportDurables() });
+        foreach (var (id, b) in _loot) res.Add(new ContainerRec { Loot = id, Items = new(b.Items), Durables = b.ExportDurables(), Day = _day.GetValueOrDefault(id, NowDay) });
         foreach (var (id, b) in _storage)
             if (b.Items.Count > 0 || _names.ContainsKey(id))
                 res.Add(new ContainerRec { Station = id, Name = _names.GetValueOrDefault(id), Items = new(b.Items), Durables = b.ExportDurables() });
@@ -146,13 +164,13 @@ public sealed class Containers
     public void Import(List<ContainerRec> recs, IEnumerable<int> searched = null)
     {
         Clear();
-        foreach (var id in searched ?? Array.Empty<int>()) _loot[id] = new Inventory();
+        foreach (var id in searched ?? Array.Empty<int>()) { _loot[id] = new Inventory(); _day[id] = NowDay; }
         if (recs == null) return;
         foreach (var r in recs)
         {
             var b = new Inventory();
             b.AddAll(r.Items.Where(kv => Inventory.Defs.ContainsKey(kv.Key) && kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value), r.Durables);
-            if (r.Loot >= 0) _loot[r.Loot] = b;
+            if (r.Loot >= 0) { _loot[r.Loot] = b; _day[r.Loot] = r.Day >= 0f ? r.Day : NowDay; }
             else if (r.Station >= 0) { _storage[r.Station] = b; if (!string.IsNullOrEmpty(r.Name)) _names[r.Station] = r.Name; }
         }
     }

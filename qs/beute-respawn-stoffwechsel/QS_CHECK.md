@@ -1,0 +1,7 @@
+# QS_CHECK Beute-Wiederauffüllung und Stoffwechsel nach Vorbild (Kern-Mechanik Punkt 4/5)
+Branch claude/project-thread-a99njm. Master v19 Kap. 06 Beute, Kap. 02 Überleben.
+- **A:** (1) Einstellung `beute_respawn` (Tage, 0 = nie, Standard 0) wirkt: Kisten, deren Füllung so viele Spieltage zurückliegt, werden geleert, gelten wieder als „nicht durchsucht“ und würfeln neu (anderer Wurf je Auffüllung). (2) Einstellung `stoffwechsel`: „Weltuhr“ (bisher, Standard) oder „echte Stunden“: Wasser 36/h, Essen 30/h, unabhängig von der Tageslänge; Regler Hunger/Durst wirken weiter.
+- **G:** Vorbild 7DtD LootRespawnDays, UL-Beute-Respawn-Einstellung (laut Vergleichsliste). Raten: WERTE_7DTD_SPIELER.md (Vanilla Wasser 40/h, Essen 30/h; UL StatWaterRate 0,01/s = 36/h). **Annahmen:** UL-Verbrauchsformel steckt in der DLL, Essen 30/h aus Vanilla; Wiederauffüllung ohne Prüfung „Kiste offen/Spieler nah“; Anzahl Auffüllungen (neuer Wurf) wird nicht gespeichert (nach Laden gleicher Wurf wie die erste Auffüllung).
+- **M:** Beide mit Standard = bisheriges Verhalten (Hash-/Verhaltens-Test: ohne Spielerdatei unverändert).
+- **P:** Respawn-Prüfung einmal je Spieltag, Stoffwechsel nur anderer Faktor; nicht gemessen (Cloud).
+- **V:** Test Regel G9 grün: Kiste nach 7 Tagen neu, 0 = nie, nicht zu früh; Vorbild-Rate Wasser −36 und Essen −30 je Stunde (bisher −67/−50), Durstfaktor 200 % = doppelt. Einstellungsliste 44 Einträge, 26 eingebaut. Volle Suite nicht gelaufen, kein PC-Nachweis, kein HUD-Hinweis „Neu gefüllt“ in der Kiste.

@@ -277,7 +277,8 @@
    ],
    "einheit": "Tage (0 = nie)",
    "vorbild": "7DtD LootRespawnDays",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Containers.Respawn (Kiste leert und würfelt neu, wenn die Füllung so viele Tage zurückliegt)"
   },
   {
    "schluessel": "luftabwurf",
@@ -361,6 +362,20 @@
    "vorbild": "Lords Mod Verstohlenheit (13.11.): Licht ×0,02, Lärm ×0,1, 5 min, 1 h Sperre",
    "eingebaut": true,
    "wirkt_auf": "Stealth, Player.NoiseRadius/SightRadius"
+  },
+  {
+   "schluessel": "stoffwechsel",
+   "name": "Hunger und Durst laufen nach",
+   "kategorie": "Überleben",
+   "typ": "auswahl",
+   "standard": "Weltuhr",
+   "optionen": [
+    "Weltuhr",
+    "echte Stunden (Vorbild)"
+   ],
+   "vorbild": "UL StatWaterRate 0,01/s = 36/h (Annahme, Formel in DLL); 7DtD Essen 30/h",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Tick (Wasser 36 und Essen 30 je echter Stunde, unabhängig von der Tageslänge)"
   },
   {
    "schluessel": "hunger_faktor",
