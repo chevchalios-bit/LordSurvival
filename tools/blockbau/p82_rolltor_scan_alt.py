@@ -77,7 +77,7 @@ def blende_mat(zust):
     if st not in _BM:
         f = ((1, 1, 1), (0.92, 0.9, 0.84), (0.9, 0.88, 0.81), (0.84, 0.81, 0.74))[st]
         _BM[st] = PH.mat("metal_plate_02", 1.0, name="ls_rsd_blende_%d" % st, tint=tuple(int(c * k) for c, k in zip((196, 194, 190), f)), metal=0.0,
-                         rough_add=0.1 * st, rost_von="rusty_metal_02" if st else None, rost=(0, 0.1, 0.18, 0.3)[st], rost_flecken=(0, 0.12, 0.2, 0.3)[st], saat=st, flach=0.3)
+                         rough_add=0.1 * st, rost_von="rusty_metal_02" if st else None, rost=(0, 0.1, 0.18, 0.3)[st], rost_flecken=(0, 0.12, 0.2, 0.3)[st], saat=st, flach=0.85, ruhig=0.8)   # Pruefstelle: glattes Blech, kein Fliesenraster
     return _BM[st]
 
 

@@ -35,9 +35,14 @@ def mats(zust):
         def lade(n, size=1024):
             return np.asarray(Image.open(os.path.join(T, n)).convert("RGB").resize((size, size), Image.LANCZOS), np.float32)
         wd, wn, wa = lade("modular_chainlink_fence_wire_diff_2k.jpg"), lade("modular_chainlink_fence_wire_nor_gl_2k.jpg"), lade("modular_chainlink_fence_wire_arm_2k.jpg", 512)
-        al = np.asarray(Image.open(os.path.join(T, "modular_chainlink_fence_wire_alpha_2k.png")).convert("L").resize((1024, 1024), Image.LANCZOS), np.float32)
-        lum = wd.mean(2, keepdims=True); lum = lum / max(1.0, float(np.median(lum[al > 128])))
-        ton = np.array(((62, 67, 76), (60, 62, 64), (58, 54, 50))[st], np.float32); col = ton * np.clip(lum, 0.5, 1.5) ** 0.6
+        # BB1 1812b (Note 4): Draht zu duenn fuer Alpha bei FXAA, auf 20 m unsichtbar, nah "loser Schleier" -> Draht ~1,7x breiter (Maske bei 2K
+        # gedehnt), Farbe der Drahtflaeche mitgedehnt (sonst dunkle Raender), Ton heller (verzinkt-grau statt schiefer), damit er vor Gras steht
+        from PIL import ImageFilter
+        al2 = Image.open(os.path.join(T, "modular_chainlink_fence_wire_alpha_2k.png")).convert("L").filter(ImageFilter.MaxFilter(9))
+        al = np.asarray(al2.resize((1024, 1024), Image.LANCZOS), np.float32)
+        lumi = Image.fromarray(np.asarray(Image.open(os.path.join(T, "modular_chainlink_fence_wire_diff_2k.jpg")).convert("L"))).filter(ImageFilter.MaxFilter(9))
+        lum = np.asarray(lumi.resize((1024, 1024), Image.LANCZOS), np.float32)[..., None]; lum = lum / max(1.0, float(np.median(lum[al > 128])))
+        ton = np.array(((104, 110, 116), (96, 98, 98), (88, 80, 72))[st], np.float32); col = ton * np.clip(lum, 0.6, 1.4) ** 0.6
         if st:
             f = P68.P58._rausch(rng, (14, 14), 1024)[..., None]; mk = np.clip((f - 0.55) * 4, 0, 1) * 0.5
             col = col * (1 - mk) + np.array((58, 44, 36)) * mk
