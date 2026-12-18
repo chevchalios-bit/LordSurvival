@@ -104,8 +104,10 @@ def auflage_mat(zust, w, hp, beulen):
             x = u + (l * math.cos(ang)) / bi * W; y = vv - (l * math.sin(ang)) / hp * H
             dx, dy = math.cos(ang) * L2, -math.sin(ang) * L2
             d.polygon([(x - dx, y - dy), (x + rng.uniform(1, 5), y - rng.uniform(2, 6)), (x + dx, y + dy), (x - rng.uniform(1, 5), y + rng.uniform(2, 6))], fill=(78, 66, 58, 220))
-    lay = lay.filter(ImageFilter.GaussianBlur(0.8)); la = np.asarray(lay, np.float32)
-    al2 = la[..., 3] / 255; rgb = rgb * (1 - al2[..., None]) + la[..., :3] * al2[..., None]; a = 1 - (1 - a) * (1 - al2)
+    la = np.asarray(lay, np.float32); pm = np.dstack([la[..., :3] * la[..., 3:4] / 255, la[..., 3]])          # vormultipliziert weichzeichnen,
+    pm = np.dstack([np.asarray(Image.fromarray(np.clip(pm[..., c], 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) for c in range(4)])
+    al2 = pm[..., 3] / 255; c2 = pm[..., :3] / np.maximum(al2[..., None], 1e-3)                                  # sonst dunkle Raender (Lehre p80)
+    na = al2 + a * (1 - al2); rgb = (c2 * al2[..., None] + rgb * (a * (1 - al2))[..., None]) / np.maximum(na[..., None], 1e-3); a = na
     img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a * 255, 0, 255)]).astype(np.uint8), "RGBA")
     b0 = io.BytesIO(); img.save(b0, "PNG")
     nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 225, 0))
