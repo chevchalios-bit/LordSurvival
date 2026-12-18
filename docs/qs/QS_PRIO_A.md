@@ -760,6 +760,13 @@ Muster nacharbeitet, **nicht ausgerollt**, kein Spielbild, keine Note. Bild `bil
 - v2: Fallstab hoeher (rechtes Ende y 0,20) und rechts an einem Stoffband von der Walze gehalten (links Arm, rechts Band; gerade, Ecke, Ende); Laub am Zellenboden entfernt; zerbrochener rechter Arm haengt am Wandhalter. Alles in der Zelle: AABB gerade x +-1,02, y 0,17..0,98, z -0,03..0,608 (v1 y min 0,003); Ecke/Ende x +-0,5, z max 0,608.
 - Offen: Band und Lappen ohne Kollision; nichts in Godot geprueft. Heil, verwittert, beschaedigt unveraendert.
 
+### Kiosk-Schiebefenster v2 (18.12., Master v19 Kap. 04d/13d)
+
+Muster nacharbeitet, Lage `mitte`, **nicht ausgerollt**, nicht im Index, kein Spielbild, keine Note. GLB `bilder_prio_a/kiosk_muster_glb/` (4 Zustaende), Bild `bilder_prio_a/kiosk_v2.jpg` (Blender; Kamera wie Lauf 00:30: Azimut 15 Grad, FOV 38, Ziel 0,5/1,5; Zahlteller-Naheinstellung wie bb1_034_teller; unten Vorher aus `bb1/kiosk`). Generator `p40_kiosk_fenster.py`.
+- Zahlteller: statt Mulde eine **kleine eigene Theke**: erhabener Edelstahlsockel (3,8 cm), blanker Rand 8 mm, Gummimatte mit 8 Querrillen, Muenzen. Passt in die Zelle (Sockel hinter der Theken-Vorderkante).
+- Zustaende: verwittert Rostfahnen auf der Theke, vergilbte Dichtung, Schmutz (wie bisher); beschaedigt Sockelecke rechts abgebrochen (gezackte Bruchkante), Scherben auf der Theke, Schiebefluegel 2,4 Grad schief aus der Schiene; zerstoert rechtes Thekenblech weggerissen und nach unten gebogen, vom Sockel nur Stumpf mit aufgebogenem Rand, Scherben auf der Theke, Fluegel 6 Grad schief und abgesackt (Oberkante auf y 0,998 begrenzt).
+- Offen: Fluegelkollision/Clip open-close mit der Schieflage nicht geprueft; nichts in Godot gelaufen; Lagen vorn/hinten nicht neu erzeugt.
+
 ## Klinker: Halb-, Viertel- und Kronenformen nach oben/unten/links/rechts (17.12., Master v19 Kap. 04d/13d)
 
 Muster, **nicht ausgerollt**, Index und Spielmodelle unverändert, keine Note. Generator `tools/blockbau/p63_klinker_formen_muster.py`, GLBs `bilder_prio_a/klinker_formen_muster_glb/` (32: 16 Formen, heil und verwittert), Bild `bilder_prio_a/klinker_formen_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).

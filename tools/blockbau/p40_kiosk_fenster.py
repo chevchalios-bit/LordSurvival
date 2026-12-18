@@ -244,23 +244,53 @@ def baue(k):
     for x, y in ((-0.919, 0.093), (-0.001, 0.093), (-0.919, 0.907), (-0.001, 0.907)): _schraube(t, k, x, y, z + 0.033)
     t.box(M["BESCHLAG"], -0.075, -0.045, 0.40, 0.60, z + 0.033, z + 0.046, ch=0.006, col=False)     # Griffleiste
     t.box(M["BESCHLAG_D"], -0.067, -0.053, 0.42, 0.58, z + 0.046, z + 0.048, ch=0.0, col=False)
+    if k.zust in ("beschaedigt", "zerstoert"):                  # v2: Schiebefluegel aus der Schiene gesprungen, schief
+        ang = math.radians(2.4 if k.zust == "beschaedigt" else 6.0); dy_ = 0.0 if k.zust == "beschaedigt" else -0.02
+        ca, sa = math.cos(ang), math.sin(ang)
+        for d in t.prims.values():
+            d["P"] = [np.array([dp[0] + (q[0] - dp[0]) * ca - (q[1] - dp[1]) * sa, min(max(dp[1] + (q[0] - dp[0]) * sa + (q[1] - dp[1]) * ca + dy_, 0.003), 0.998), q[2]]) for q in d["P"]]
     t.xform(({}, 0), None, (-dp[0], -dp[1], -dp[2])); t.cols.clear()
-    # Theke aussen mit Zahlmulde, Ablage innen
+    # Theke aussen mit Zahlteller als kleine eigene Theke (v2 18.12.: erhabener Sockel mit Rand und Gummimatte statt Mulde)
     vz = min(z + 0.24, 0.5); hz = max(z - 0.17, -0.5)
     mx0, mx1, mz0, mz1 = -0.68, -0.24, z + 0.068, vz - 0.022
-    for a, c, d, e in ((-0.98, mx0, z + 0.05, vz), (mx1, 0.98, z + 0.05, vz), (mx0, mx1, z + 0.05, mz0), (mx0, mx1, mz1, vz)):
-        R.box(stahl, a, c, 0.012, 0.052, d, e, ch=0.004, col=False)
-    ein = min(0.028, (mz1 - mz0) * 0.28)                        # Mulde: schraege Waende, tiefer Boden
-    o = [(mx0, 0.052, mz0), (mx1, 0.052, mz0), (mx1, 0.052, mz1), (mx0, 0.052, mz1)]
-    u = [(mx0 + ein, 0.0135, mz0 + ein), (mx1 - ein, 0.0135, mz0 + ein), (mx1 - ein, 0.0135, mz1 - ein), (mx0 + ein, 0.0135, mz1 - ein)]
-    cx, cz = (mx0 + mx1) / 2, (mz0 + mz1) / 2
-    for i in range(4):
-        j = (i + 1) % 4; mitte = ((o[i][0] + o[j][0]) / 2, (o[i][2] + o[j][2]) / 2)
-        R.quad(wanne if i in (0, 2) else stahl, o[i], o[j], u[j], u[i], hint=(cx - mitte[0], 0.6 * abs(cx - mitte[0]) + 0.6 * abs(cz - mitte[1]), cz - mitte[1]))
-    _scheibe_pv(R, wanne, [u[3], u[2], u[1], u[0]], hint=(0, 1, 0))
-    for a, c, d, e in ((mx0 - 0.011, mx1 + 0.011, mz0 - 0.011, mz0 + 0.001), (mx0 - 0.011, mx1 + 0.011, mz1 - 0.001, mz1 + 0.011),
-                       (mx0 - 0.011, mx0 + 0.001, mz0 + 0.001, mz1 - 0.001), (mx1 - 0.001, mx1 + 0.011, mz0 + 0.001, mz1 - 0.001)):
-        R.box(blank, a, c, 0.051, 0.059, d, e, ch=0.003, col=False)                                    # erhabene, blank gegriffene Muldenkante
+    zer, bes = k.zust == "zerstoert", k.zust == "beschaedigt"
+    rechts = 0.45 if zer else 0.98                                           # zerstoert: rechtes Thekenblech weggerissen und nach unten gebogen
+    for a_, c_, d_, e_ in ((-0.98, mx0, z + 0.05, vz), (mx1, rechts, z + 0.05, vz), (mx0, mx1, z + 0.05, mz0), (mx0, mx1, mz1, vz)):
+        R.box(stahl, a_, c_, 0.012, 0.052, d_, e_, ch=0.004, col=False)
+    R.box(stahl, mx0, mx1, 0.012, 0.052, mz0, mz1, ch=0.0, col=False)        # Fuellung unter dem Zahlteller
+    if zer:
+        R.quad(stahl, (0.45, 0.052, z + 0.05), (0.45, 0.052, vz), (0.64, 0.0, vz - 0.06), (0.64, 0.0, z + 0.09), hint=(0.4, 1, 0.3))
+        R.quad(stahl, (0.45, 0.012, z + 0.05), (0.64, 0.0, z + 0.09), (0.64, 0.0, vz - 0.06), (0.45, 0.012, vz), hint=(0.4, -1, 0.3))
+    gummi = C.flach((34, 33, 31), "ls_gummimatte", 0.9)
+    px0, px1, pz0, pz1 = mx0 - 0.025, mx1 + 0.025, mz0 - 0.025, mz1 + 0.018
+    if bes: px1 = mx1 - 0.07                                                  # beschaedigt: rechte Ecke des Sockels abgebrochen
+    if not zer:
+        R.box(stahl, px0, px1, 0.052, 0.090, pz0, pz1, ch=0.008, col=False)                      # der Sockel (Zahlteller-Theke), 3,8 cm hoch
+        for a_, c_, d_, e_ in ((px0, px1, pz0, pz0 + 0.012), (px0, px1, pz1 - 0.012, pz1), (px0, px0 + 0.012, pz0, pz1), (px1 - 0.012, px1, pz0, pz1)):
+            if bes and a_ > mx1 - 0.2 and d_ == pz0 and False: continue
+            R.box(blank, a_, c_, 0.088, 0.096, d_, e_, ch=0.003, col=False)                       # erhabener, blank gegriffener Rand
+        gx1 = px1 - 0.012
+        R.box(gummi, px0 + 0.012, gx1, 0.088, 0.0915, pz0 + 0.012, pz1 - 0.012, ch=0.0, col=False)   # Gummimatte
+        for i in range(1, 9):                                                                        # Rillen quer zur Entnahmerichtung
+            zz = pz0 + 0.012 + (pz1 - pz0 - 0.024) * i / 9
+            R.box(gummi, px0 + 0.012, gx1, 0.0915, 0.0932, zz - 0.003, zz + 0.003, ch=0.0, col=False)
+        for q in range(2 + (2 if not k.alt else 0)):                                              # ein paar Muenzen
+            cxm = k.rng.uniform(px0 + 0.05, gx1 - 0.04); czm = k.rng.uniform(pz0 + 0.04, pz1 - 0.04); w_ = k.rng.uniform(0, 3.1)
+            R.tube(blank, (cxm, 0.0932, czm), (cxm + 0.0011 * math.cos(w_), 0.0948, czm + 0.0011 * math.sin(w_)), 0.011 + 0.003 * (q % 2), segs=10, col=False)
+        if bes:                                                                                   # Bruchflaeche: gezackte Kante und Splitter
+            for q in range(5):
+                zq = pz0 + (pz1 - pz0) * (q + 0.5) / 5
+                R.tri(stahl, (px1, 0.052, zq - 0.012), (px1, 0.090, zq), (px1 + 0.025 + 0.02 * (q % 2), 0.052, zq + 0.01), hint=(1, 0.3, 0))
+    else:                                                                                         # nur der Stumpf mit aufgebogenem Rand
+        R.box(stahl, px0, px0 + 0.20, 0.052, 0.060, pz0, pz1, ch=0.003, col=False)
+        for q in range(3):
+            x0_ = px0 + 0.02 + 0.07 * q; zq = pz0 + 0.02 * q
+            R.quad(blank, (x0_, 0.058, zq), (x0_ + 0.05, 0.058, zq), (x0_ + 0.055, 0.12 + 0.02 * q, zq + 0.06), (x0_ + 0.005, 0.10 + 0.02 * q, zq + 0.07), hint=(0, 0.5, 1))
+    if zer or bes:                                                                                # Glasscherben auf der Theke
+        for q in range(9 if zer else 4):
+            sx = k.rng.uniform(-0.9, 0.4); sz = k.rng.uniform(z + 0.06, vz - 0.03); g_ = k.rng.uniform(0.02, 0.06); w_ = k.rng.uniform(0, 6.28)
+            R.tri(M["SCHERBE"], *[(sx + g_ * math.cos(w_ + t_ * 2.09), 0.0535 if sx < mx0 - 0.03 or sx > mx1 + 0.03 else 0.0975, sz + g_ * 0.7 * math.sin(w_ + t_ * 2.09)) for t_ in range(3)], hint=(0, 1, 0))
+    ein = 0.0; o = u = None
     R.box(stahl, -0.98, 0.98, 0.0, 0.052, vz - 0.014, vz, ch=0.003, col=False)                        # Tropfkante
     R.box(blank, -0.979, 0.979, 0.049, 0.057, vz - 0.016, vz - 0.001, ch=0.003, col=False)            # Vorderkante (Abrieb)
     if k.alt:                                                  # Dreck am Fuss der Flaechen, Kruemel auf der Theke und in der Mulde
@@ -268,10 +298,18 @@ def baue(k):
         for i in range(70):
             x = k.rng.uniform(-0.95, 0.95); zz = k.rng.uniform(z + 0.052, vz - 0.02); g = k.rng.uniform(0.004, 0.014)
             if i < 40: zz = z + 0.052 + k.rng.uniform(0, 0.014)
-            yy = 0.0145 if mx0 < x < mx1 and mz0 < zz < mz1 else 0.0526
-            if yy < 0.02: x = min(max(x, mx0 + ein + g), mx1 - ein - g); zz = min(max(zz, mz0 + ein), mz1 - ein)
+            yy = 0.0526
+            if px0 - 0.01 < x < px1 + 0.01 and pz0 - 0.01 < zz < pz1 + 0.01 and not zer: continue
             w = k.rng.uniform(0, 6.28)
             R.tri(d, *[(x + g * math.cos(w + q * 2.09), yy, zz + g * 0.6 * math.sin(w + q * 2.09)) for q in range(3)], hint=(0, 1, 0))
+    if k.alt:                                                   # v2: Rostfahnen und Wasserflecken auf der Theke
+        rost = _fleckmat("ls_rostansatz", (122, 74, 42), (80, 46, 26), 0.9, 75)
+        for q in range(6 if not zer else 3):
+            x0_ = k.rng.uniform(-0.9, 0.4) if zer else k.rng.uniform(-0.9, 0.9)
+            if not zer and px0 - 0.03 < x0_ < px1 + 0.03: x0_ = px1 + 0.08 + 0.1 * q * 0.1
+            if x0_ > rechts - 0.03: continue
+            z0_ = z + 0.056; ln = k.rng.uniform(0.07, 0.16); bq = k.rng.uniform(0.01, 0.03)
+            R.tri(rost, (x0_ - bq, 0.0527, z0_), (x0_ + bq, 0.0527, z0_), (x0_ + bq * k.rng.uniform(-0.6, 0.6), 0.0527, min(z0_ + ln, vz - 0.02)), hint=(0, 1, 0))
     for x in (-0.97, -0.49, 0.0, 0.49, 0.97):
         for y in (0.03, 0.97): _schraube(R, k, x, y, z + 0.05)
     for y in (0.36, 0.64):
