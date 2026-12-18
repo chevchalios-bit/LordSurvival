@@ -99,15 +99,30 @@ def tafel_mat(form, seite, st):
     # Risse + Abplatzer mit Rostfahne (beschaedigt/zerstoert)
     riss = Image.new("L", (N, N), 0); dr = ImageDraw.Draw(riss); abpl = Image.new("L", (N, N), 0); da = ImageDraw.Draw(abpl)
     if st >= 2:
+        kr = {"gerade": 0.78, "ende": 0.6, "ecke": 0.78}[form] if st == 2 else None
+        starts = [(kr - 0.02, YP - 0.01, -1.9)] if kr else []
+        abpl_pos = []
+        rng2 = np.random.default_rng(zlib.crc32(repr(("p75abpl", form, seite, st)).encode()))
         for _ in range((3, 6)[st - 2]):
-            x, y = rng.uniform(-0.9, 0.9), rng.uniform(0.6, 2.1); pts = []
-            ang = rng.uniform(-2.2, -0.9)
-            for j in range(int(rng.integers(10, 22))):
-                pts.append((x / PER * N, (1 - y / PER) * N)); ang += rng.normal(0, 0.35)
-                x += math.cos(ang) * 0.035; y += math.sin(ang) * 0.035
-            for o in (0, N): dr.line([(a + o, b) for a, b in pts], fill=230, width=1)
-        for _ in range((3, 6)[st - 2]):
-            x, y = rng.uniform(-0.9, 0.9), rng.choice([rng.uniform(0.45, 0.7), rng.uniform(1.6, 2.15)]); rr = rng.uniform(0.03, 0.08)
+            abpl_pos.append((rng2.uniform(-0.9, 0.9), rng2.choice([rng2.uniform(0.5, 0.7), rng2.uniform(1.6, 2.1)]), rng2.uniform(0.03, 0.08)))
+        for (x, y, rr) in abpl_pos[:2]: starts.append((x, y - rr * 0.6, rng.uniform(-2.0, -1.2)))
+        rlauf = Image.new("L", (N, N), 0); drl = ImageDraw.Draw(rlauf)
+        for x, y, ang in starts:
+            pts = []
+            for j in range(int(rng.integers(14, 24))):
+                pts.append((x / PER * N, (1 - y / PER) * N)); ang += rng.normal(0, 0.3)
+                ang = min(max(ang, -2.6), -0.5); x += math.cos(ang) * 0.03; y += math.sin(ang) * 0.03
+            for o in (0, N):
+                dr.line([(a_ + o, b_) for a_, b_ in pts], fill=255, width=2)
+                drl.line([(a_ + o, b_ + 6) for a_, b_ in pts], fill=150, width=10)
+                if len(pts) > 6:                                                 # Seitenast
+                    k = len(pts) // 2; q = [pts[k]]
+                    for j in range(6): q.append((q[-1][0] + rng.normal(0.6, 1.5) * 4, q[-1][1] + 5 + rng.normal(0, 1)))
+                    dr.line([(a_ + o, b_) for a_, b_ in q], fill=200, width=1)
+            e = pts[-1]                                                          # Laeufer unter dem Rissende
+            for o in (0, N): drl.line([(e[0] + o, e[1]), (e[0] + o + rng.normal(0, 3), e[1] + rng.uniform(0.15, 0.4) * px)], fill=160, width=12)
+        dunkel += np.asarray(rlauf.filter(ImageFilter.GaussianBlur(7)), np.float32) / 255 * 0.3
+        for (x, y, rr) in abpl_pos:
             poly = [((x + math.cos(t) * rr * rng.uniform(0.6, 1.2)) / PER * N, (1 - (y + math.sin(t) * rr * rng.uniform(0.5, 1.0)) / PER) * N)
                     for t in np.linspace(0, 2 * math.pi, 14, endpoint=False)]
             for o in (0, N): da.polygon([(a + o, b) for a, b in poly], fill=255)
@@ -115,7 +130,7 @@ def tafel_mat(form, seite, st):
                 c = x / PER * N + (N if x < 0 else 0); r0 = (1 - y / PER) * N
                 rl = Image.new("L", (N, N), 0); ImageDraw.Draw(rl).polygon([(c - rr * px * 0.4, r0), (c + rr * px * 0.4, r0), (c + 2, r0 + rng.uniform(0.2, 0.5) * px), (c - 2, r0 + rng.uniform(0.2, 0.5) * px)], fill=200)
                 rost += np.asarray(rl.filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
-    riss = np.asarray(riss.filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+    riss = np.asarray(riss.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255
     abpl = np.asarray(abpl.filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
     # zusammensetzen
     col *= (1 - np.clip(dunkel, 0, 0.6))[..., None]
@@ -125,7 +140,7 @@ def tafel_mat(form, seite, st):
     ab = abpl[..., None]
     rauh = 1 + (_rausch(rng, (300, 300), N) - 0.5) * 0.25
     col = col * (1 - ab) + np.array((150, 145, 128), np.float32) * rauh[..., None] * ab        # frischer Bruch heller, koernig
-    col *= (1 - riss * 0.5)[..., None]
+    col *= (1 - riss * 0.8)[..., None]
     img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
     if "nm" not in _C:
         _C["nm"] = PH._jpg(Image.fromarray(nm), N, 90)
@@ -140,14 +155,15 @@ def mats(form, zust):
     st = ST[zust]; v = st > 0
     m = dict(st=st,
              beton=PH.mat("ls_beton", 1.0, name="ls_bzs_beton_%d" % min(st, 2), n=1024, metal=0.0, dunkel=(1.0, 0.9, 0.88)[min(st, 2)]),
-             bruch=PH.mat("ls_beton", 1.0, name="ls_bzs_bruch", n=512, metal=0.0, tint=(146, 142, 128), rough_add=0.1),
+             bruch=PH.mat("ls_beton", 1.0, name="ls_bzs_bruch", n=512, metal=0.0, tint=(132, 128, 116), rough_add=0.1),
              draht=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_bzs_draht_%d" % min(st, 1), tint=(40, 42, 44), n=256, metal=0.6,
                           rost_von="rusty_metal_02" if v else None, rost=0.5, rost_fein=2, rost_ton=0.6),
              halter=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_bzs_halter_%d" % min(st, 1), tint=(44, 48, 52), n=512, metal=0.5,
                            rost_von="rusty_metal_02" if v else None, rost=0.35, rost_fein=2, rost_ton=0.6, rost_flecken=0.15 if v else 0.0, saat=5),
              fuge=PH.farbe("ls_bzs_fuge", (52, 50, 44), rough=0.95, metal=0.0),
              eisen=PH.farbe("ls_bzs_bewehrung", (92, 54, 34), rough=0.85, metal=0.4),
-             moos=PH.farbe("ls_bzs_moos", (58, 72, 34), rough=0.95, metal=0.0))
+             moos=PH.farbe("ls_bzs_moos", (40, 58, 26), rough=0.95, metal=0.0),
+             staub=PH.farbe("ls_bzs_staub", (96, 92, 82), rough=1.0, metal=0.0))
     m["moos"].double = True
     m["vorn"] = tafel_mat(form, "v", st); m["hinten"] = tafel_mat(form, "h", st)
     return m
@@ -221,8 +237,23 @@ def drahtzug(M, m, zf, st, rng, xl=-0.92, xr=0.92, kappe_r=XE):
     for x in (xl, xr):
         if x > kappe_r - 0.03: continue
         M.box(m["halter"], x - 0.02, x + 0.02, YK - 0.03, 2.506, zf - 0.004, zf + 0.004, ch=0.0, col=False)
+    rechts_frei = xr > kappe_r - 0.03                                        # Halter rechts fehlt (Kappe abgebrochen)
     for i, y in enumerate(DRAHT):
         riss = (st == 2 and i == 2) or (st == 3)
+        if rechts_frei and not riss:                                         # Draht haengt ueber die Bruchkante herab und rollt sich ein
+            xe = kappe_r + 0.015; ye = YK + 0.006
+            pts = [np.array([xl, y, zf]), np.array([0.5 * (xl + xe), 0.5 * (y + ye) - 0.03, zf]), np.array([xe, ye, zf + 0.01 * (i - 1)])]
+            hang = rng.uniform(0.35, 0.6) + 0.12 * i
+            for j in range(1, 7):
+                t = j / 6
+                pts.append(np.array([xe + 0.06 * t + 0.02 * math.sin(t * 7 + i), ye - hang * t, zf + 0.13 + 0.03 * math.sin(t * 5 + i)]))
+            c = pts[-1]
+            for j in range(1, 9):                                            # Schlaufe am Ende
+                a_ = j / 8 * 2 * math.pi
+                pts.append(c + np.array([0.05 * math.sin(a_), -0.05 + 0.05 * math.cos(a_), 0.015 * math.sin(2 * a_)]))
+            for a_, b_ in zip(pts[:-1], pts[1:]):
+                M.tube(m["draht"], tuple(a_), tuple(b_), 0.0035, segs=5, caps=False, col=False)
+            continue
         if not riss:
             sag = 0.006 + 0.01 * (st == 1)
             mid = (0.5 * (xl + xr), y - sag, zf)
@@ -238,13 +269,45 @@ def drahtzug(M, m, zf, st, rng, xl=-0.92, xr=0.92, kappe_r=XE):
                 M.tube(m["draht"], tuple(a), tuple(b), 0.0035, segs=5, caps=False, col=False)
 
 
-def brocken(M, m, x, z, rng, g=0.12):
-    mk = M.mark()
-    a, b, c = g * rng.uniform(0.6, 1.0), g * rng.uniform(0.35, 0.6), g * rng.uniform(0.5, 0.9)
-    M.box(m["bruch"], -a / 2, a / 2, 0, b, -c / 2, c / 2, ch=0.01, col=False)
-    w = rng.uniform(0, 2 * math.pi); t = rng.uniform(-0.25, 0.25)
-    R = np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]]) @ np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
-    M.xform(mk, R, (x, -0.01, z))
+def brocken(M, m, x, z, rng, g=0.12, eisen=False):
+    """Unregelmaessiges Bruchstueck: verformter Koerper (7 Segmente, 3 Ringe), Unterseite flach auf dem Boden;
+    Aussenhaut (alte Oberflaeche) oben mit Kachel-Beton, Bruchflaechen rau und heller; optional Bewehrungsstueck."""
+    a, h, c = g * rng.uniform(0.7, 1.0), g * rng.uniform(0.35, 0.6), g * rng.uniform(0.55, 0.9)
+    nseg = 7; th = np.sort(rng.uniform(0, 2 * math.pi, nseg)); th = th + np.linspace(0, 0.3, nseg)
+    ringe = [(0.0, 1.0), (h * rng.uniform(0.45, 0.6), rng.uniform(0.85, 1.05)), (h, rng.uniform(0.35, 0.6))]
+    P = [[np.array([math.cos(t) * a * k * rng.uniform(0.75, 1.15) / 2, y, math.sin(t) * c * k * rng.uniform(0.75, 1.15) / 2]) for t in th] for y, k in ringe]
+    oben = np.array([rng.uniform(-0.1, 0.1) * a, h * rng.uniform(1.0, 1.15), rng.uniform(-0.1, 0.1) * c]); unten = np.array([0.0, 0.0, 0.0])
+    w = rng.uniform(0, 2 * math.pi); t_ = rng.uniform(-0.2, 0.2)
+    R = np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]]) @ np.array([[1, 0, 0], [0, math.cos(t_), -math.sin(t_)], [0, math.sin(t_), math.cos(t_)]])
+    T = lambda q: tuple(R @ q + np.array([x, -0.006, z]))
+    zent = np.array([0.0, h * 0.45, 0.0]); alt = rng.integers(0, nseg)
+    def tri(p1, p2, p3, haut=False):
+        n = np.cross(p2 - p1, p3 - p1); mid = (p1 + p2 + p3) / 3
+        M.tri(m["beton"] if haut else m["bruch"], T(p1), T(p2), T(p3), hint=R @ (mid - zent))
+    for r in range(2):
+        for j in range(nseg):
+            k = (j + 1) % nseg
+            haut = (r == 1 and j in (alt, (alt + 1) % nseg))
+            tri(P[r][j], P[r][k], P[r + 1][k], haut); tri(P[r][j], P[r + 1][k], P[r + 1][j], haut)
+    for j in range(nseg):
+        k = (j + 1) % nseg
+        tri(P[2][j], P[2][k], oben, haut=j % 3 == 0); M.tri(m["bruch"], T(P[0][j]), T(P[0][k]), T(unten), hint=np.array([0, -1.0, 0]))
+    if eisen:
+        q0 = R @ np.array([0, h * 0.5, 0]) + np.array([x, 0, z]); d = R @ np.array([1.0, rng.uniform(0.1, 0.5), rng.uniform(-0.3, 0.3)])
+        M.tube(m["eisen"], tuple(q0), tuple(q0 + d * rng.uniform(0.12, 0.25)), 0.005, segs=6, caps=True, col=False)
+
+
+def splitt(M, m, x0, x1, z0, z1, rng, n=40):
+    """Splitt/Staub: Staubfleck am Boden + kleine Bruchkoerner."""
+    x0, x1 = sorted((x0, x1)); z0, z1 = sorted((z0, z1))
+    cx, cz = 0.5 * (x0 + x1), 0.5 * (z0 + z1); rx, rz = 0.5 * (x1 - x0), 0.5 * (z1 - z0)
+    pts = [(cx + math.cos(t) * rx * rng.uniform(0.7, 1.1), 0.003, cz + math.sin(t) * rz * rng.uniform(0.7, 1.1)) for t in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
+    for i in range(12):
+        M.tri(m["staub"], (cx, 0.003, cz), pts[i], pts[(i + 1) % 12], hint=np.array([0, 1.0, 0]))
+    for _ in range(n):
+        g = rng.uniform(0.012, 0.03); x = rng.uniform(x0, x1); z = rng.uniform(z0, z1)
+        mk = M.mark(); M.box(m["beton"], -g / 2, g / 2, 0, g * 0.6, -g / 2, g / 2, ch=0.0, col=False)
+        w = rng.uniform(0, 6.28); M.xform(mk, np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]]), (x, -0.002, z))
 
 
 def wand(M, m, form, zf, st, rng, sz):
@@ -260,10 +323,20 @@ def wand(M, m, form, zf, st, rng, sz):
             balken(M, m, a2, b2, 0.0, YS, TS, zf)
     # Moos auf der Sockeloberseite (Nordseite)
     if st:
-        for _ in range(8 + 6 * min(st, 2)):
-            x = rng.uniform(-0.95, 0.95); s = rng.choice([-1, 1]); w = rng.uniform(0.04, 0.14); d = rng.uniform(0.02, 0.05)
-            z0 = zf + s * TP; z1 = zf + s * min(TS - 0.012, TP + d)
-            M.quad(m["moos"], (x, YS + 0.002, z0), (x + w, YS + 0.002, z0), (x + w * 0.8, YS + 0.002, z1), (x + w * 0.2, YS + 0.002, z1), hint=np.array([0, 1, 0]))
+        for _ in range(14 + 12 * min(st, 2)):                                     # Moospolster auf der Sockeloberseite
+            x = rng.uniform(-0.97, 0.95); s = rng.choice([-1, 1]); w = rng.uniform(0.05, 0.18)
+            z0 = zf + s * TP; z1 = zf + s * (TS - 0.004); y = YS + 0.003 + rng.uniform(0, 0.002)
+            pts = [(x + w * t, y, z0 + (z1 - z0) * rng.uniform(0.0, 0.15)) for t in (0.0, 0.5, 1.0)] + \
+                  [(x + w * t, y, z0 + (z1 - z0) * rng.uniform(0.6, 1.0)) for t in (1.0, 0.7, 0.3, 0.0)]
+            c = tuple(np.mean(np.array(pts), 0))
+            for i in range(len(pts)):
+                M.tri(m["moos"], c, pts[i], pts[(i + 1) % len(pts)], hint=np.array([0, 1, 0]))
+        for xj in (-0.5, 0.0, 0.5):                                               # Moos in den Sockelfugen (vorn/hinten)
+            for s in (1, -1):
+                if rng.random() < 0.25: continue
+                hj = rng.uniform(0.1, 0.32); wj = rng.uniform(0.012, 0.025)
+                M.quad(m["moos"], (xj - wj, 0.0, zf + s * (TS + 0.002)), (xj + wj, 0.0, zf + s * (TS + 0.002)), (xj + wj * 0.4, hj, zf + s * (TS + 0.002)), (xj - wj * 0.6, hj * 0.9, zf + s * (TS + 0.002)), hint=np.array([0, 0, s]))
+                M.quad(m["moos"], (xj - wj, YS + 0.003, zf + s * TP), (xj + wj, YS + 0.003, zf + s * TP), (xj + wj, YS + 0.003, zf + s * TS), (xj - wj, YS + 0.003, zf + s * TS), hint=np.array([0, 1, 0]))
     # Platte (zerstoert: oben rechts gezackt ausgebrochen)
     xr = 0.85 if form == "ende" else 0.99
     if st == 3:
@@ -286,13 +359,15 @@ def wand(M, m, form, zf, st, rng, sz):
         for dz in (-0.06, 0.06):
             M.tube(m["eisen"], (kr - 0.05, YP + 0.05, zf + dz), (kr + rng.uniform(0.06, 0.12), YP + 0.05 + rng.uniform(-0.02, 0.05), zf + dz + rng.uniform(-0.02, 0.02)), 0.005, segs=6, caps=True, col=False)
         if st == 2:                                                          # Kappenrest auf der Platte bleibt nicht - Stueck liegt am Fuss
-            brocken(M, m, 0.75, zf + sz * 0.3, rng, g=0.2)
+            brocken(M, m, 0.72, zf + sz * 0.3, rng, g=0.2, eisen=True); brocken(M, m, 0.88, zf + sz * 0.22, rng, g=0.09)
+            splitt(M, m, 0.55, 0.98, zf + sz * 0.17, zf + sz * 0.4, rng, n=25)
     drahtzug(M, m, zf, st, rng, xr=0.8 if form == "ende" else 0.92, kappe_r=kr)
     if st == 3:
         mk = M.mark(); balken(M, m, -0.5, 0.0, 0, 0.1, TK, 0.0, ch=0.01)     # abgebrochenes Kappenstueck liegt flach im Feld
         w = rng.uniform(-0.25, 0.25); R = np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]])
         M.xform(mk, R, (0.45, 0.0, zf + sz * 0.3))
-        for _ in range(7): brocken(M, m, rng.uniform(-0.1, 0.9), zf + sz * rng.uniform(0.18, 0.32), rng, g=rng.uniform(0.07, 0.16))
+        for i in range(8): brocken(M, m, rng.uniform(-0.1, 0.9), zf + sz * rng.uniform(0.18, 0.34), rng, g=rng.uniform(0.06, 0.2), eisen=i < 3)
+        splitt(M, m, -0.2, 0.95, zf + sz * 0.16, zf + sz * 0.42, rng, n=60)
     cols = [("box", (-XE, XE, 0.0, YS, zf - TS, zf + TS)), ("box", (-0.99, xr, YS, YP if st < 3 else YS + 0.9, zf - TP, zf + TP)),
             ("box", (-XE, kr, YP, YK, zf - TK, zf + TK))]
     return cols
