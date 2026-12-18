@@ -132,6 +132,13 @@ public partial class Player : CharacterBody3D
         return f.LengthSquared() > 1e-6f ? MathF.Asin(Math.Clamp(f.Normalized().Y, -1f, 1f)) : 0f;
     }
 
+    /// <summary>Nickwinkel der Karosserie (bergab negativ), für den Blick beim Einsteigen ins Vierrad.</summary>
+    public static float FahrzeugNicken(Vehicles.Vehicle v)
+    {
+        var f = -v.GlobalTransform.Basis.Z;
+        return f.LengthSquared() > 1e-6f ? MathF.Asin(Math.Clamp(f.Normalized().Y, -1f, 1f)) : 0f;
+    }
+
     /// <summary>Kopf beim Fahren nach vorn gebeugt (VehicleDef.AugeVor, waagerecht in Fahrtrichtung).</summary>
     private Vector3 AugeVor
     {

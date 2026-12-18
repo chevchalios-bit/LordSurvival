@@ -163,7 +163,7 @@ public partial class Main
         else _riderArms.MitKoerper = false;
         // Blick beim Aufsteigen in Fahrtrichtung, leicht gesenkt (PC-Bild 16.12.: Blick ging zur Seite)
         var vf = -v.GlobalTransform.Basis.Z;
-        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), -Mathf.DegToRad(v.Def.BlickAufsteigen) + (v.Def.Sattel != null && !v.Vierrad ? Player.ZweiradNicken(v) : 0f));
+        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), -Mathf.DegToRad(v.Def.BlickAufsteigen) + (v.Vierrad ? Player.FahrzeugNicken(v) : v.Def.Sattel != null ? Player.ZweiradNicken(v) : 0f));   // Vierrad am Hang: Blick relativ zur Karosserie (PC 0431e Lada sah zum Dach)
         if (!v.Motor || v.Benzin > 0f) _hud.Message($"{v.Def.Name}: {v.Def.Steuerung}", _now, 6);
     }
 
