@@ -1,3 +1,5 @@
+**Erledigt 18.12.:** Kapitel 01e, 03a, 04e, 04f und die übrigen noch gültigen Passagen sind in v20 zurückgeholt (Anhang „Teil 2“, Geltungsvermerke dort). Die folgende Liste ist der Rohabgleich.
+
 # v18-Zeilen, die im Master v19 (Repo) fehlen
 
 Stand 18.12.2026. Maschineller Abgleich Zeile für Zeile, 219 Zeilen. Vollständige Kapitel 01e, 03a, 04e, 04f sind in v20 wiederhergestellt. Der Rest steht hier mit v18-Zeilennummer. Vieles davon ist inzwischen als Nachtrag in v19 sinngemäß enthalten (z. B. Atmo-Mod, Rezepte nach UL, Öffnungen aus ganzen Blöcken, Master-Treue), manches nicht (z. B. Block-Limit, das Lord am 16.12. aufgehoben hat). Nicht automatisch zurückgespielt.
