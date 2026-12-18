@@ -221,6 +221,7 @@ public static class TreeModels
     {
         ["fels_moos_01"] = new Color(1.35f, 1.55f, 1.3f), ["fels_moos_02"] = new Color(1.35f, 1.55f, 1.3f),
         ["aeste_fichte_01"] = new Color(0.78f, 0.92f, 1.15f),
+        ["zapfen"] = new Color(0.82f, 0.72f, 0.62f),
     };
 
     private static readonly Dictionary<string, Material> _bodenMat = new();
@@ -232,6 +233,7 @@ public static class TreeModels
         if (_bodenMat.TryGetValue(key, out var vorh)) return vorh;
         var sm = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/boden_scan.gdshader") };
         name = name.Replace("_klein", "");   // Kleinzeug: vereinfachtes Netz, gleiche Texturen wie das große Stück
+        if (name.StartsWith("zapfen_")) name = "zapfen";   // alle 6 Zapfen teilen einen Atlas
         sm.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(BodenPfad + name + "_albedo.webp"));
         sm.SetShaderParameter("normal_tex", GD.Load<Texture2D>(BodenPfad + name + "_normal.webp"));
         sm.SetShaderParameter("orm_tex", GD.Load<Texture2D>(BodenPfad + name + "_orm.webp"));
@@ -243,6 +245,7 @@ public static class TreeModels
         else sm.SetShaderParameter("streu", 0f);
         sm.SetShaderParameter("boden_lage", lage);
         sm.SetShaderParameter("boden_ton", Art.GroundTone[lage]);
+        if (name == "zapfen") { sm.SetShaderParameter("streu", 0f); sm.SetShaderParameter("angleich", 0.3f); sm.SetShaderParameter("fuss_m", 0.008f); }   // Cloud zp1/zp2: Fußzone (Standard ≫ 5 cm Zapfen) färbte den ganzen Zapfen dunkel wie Boden
         return _bodenMat[key] = sm;
     }
 
@@ -375,6 +378,37 @@ public static class TreeModels
                 KleinzeugGesetzt += kl[i].Count;
             }
         }
+        // Zapfen (Lord 18.12. 12:29 „6,7“): unter Fichten Nester aus 6–20 Zapfen 0,3–4 m vom Stamm, liegend, zufällig gedreht,
+        // nur ganz nah ohne Schatten. Laubwald ohne Zapfen.
+        if (BodenScansAktiv && nadel)
+        {
+            var zl = new List<Transform3D>[ZapfenNamen.Length];
+            for (int i = 0; i < zl.Length; i++) zl[i] = new();
+            foreach (var gr in groups) foreach (var (t, _) in gr)
+            {
+                int anz = 6 + (int)r.Range(0f, 14.99f);
+                float na = r.Range(0, MathF.Tau), nd = r.Range(0.6f, 2.5f);   // Nestmitte; Rest streut weiter
+                for (int q = 0; q < anz; q++)
+                {
+                    Vector3 o;
+                    if (q % 3 != 2) { float a = r.Range(0, MathF.Tau), d = r.Range(0f, 0.7f); o = new Vector3(MathF.Cos(na) * nd + MathF.Cos(a) * d, 0, MathF.Sin(na) * nd + MathF.Sin(a) * d); }
+                    else { float a = r.Range(0, MathF.Tau), d = r.Range(0.3f, 4f); o = new Vector3(MathF.Cos(a) * d, 0, MathF.Sin(a) * d); }
+                    float sk = r.Range(1.5f, 2.2f);
+                    var b = new Basis(Vector3.Up, r.Range(0, MathF.Tau)) * new Basis(Vector3.Forward, r.Range(-0.15f, 0.15f));
+                    zl[(int)r.Range(0f, ZapfenNamen.Length - 0.001f)].Add(new Transform3D(b.Scaled(new Vector3(sk, sk, sk)), t.Origin + o + new Vector3(0, 0.005f, 0)));
+                }
+            }
+            for (int i = 0; i < ZapfenNamen.Length; i++)
+            {
+                var zm = BodenScan(ZapfenNamen[i]);
+                if (zm == null || zl[i].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = zm, InstanceCount = zl[i].Count };
+                for (int k = 0; k < zl[i].Count; k++) mm.SetInstanceTransform(k, zl[i][k]);
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = BodenScanMat(ZapfenNamen[i], nadel), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+                    VisibilityRangeEnd = nahM * 0.09f, VisibilityRangeEndMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self, Name = "Zapfen_" + i });
+                ZapfenGesetzt += zl[i].Count;
+            }
+        }
         // Bodendecker-Polster (Sauerklee, Bärentraube): je Polster EINE Art wie in echt, 5–14 Pflanzen gemischt aus allen
         // Varianten dieser Art, am Fuß der Scan-Stücke und zufällig unter Bäumen (Referenz 04). Lord 18.12.: nichts darf sich wiederholen.
         var klee = new List<Transform3D>[BodendeckerNamen.Length];
@@ -467,6 +501,9 @@ public static class TreeModels
     public static readonly string[] KleinNamen = { "fels_01_klein", "fels_moos_01_klein" };   // Reisig vereinfacht = Klumpen (Cloud k2) → verworfen
     public static readonly (float min, float max, float sink)[] KleinMass = { (0.12f, 0.32f, 0.25f), (0.08f, 0.2f, 0.22f) };
     public static int KleinzeugGesetzt;
+    /// <summary>Fichtenzapfen (Megascans „Small Pine Cones“ über Fab, je 160 Dreiecke, ein Atlas zapfen_*), tools/baeume/zapfen_blender.py.</summary>
+    public static readonly string[] ZapfenNamen = { "zapfen_01", "zapfen_02", "zapfen_03", "zapfen_04", "zapfen_05", "zapfen_06" };
+    public static int ZapfenGesetzt;
     public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0 || Array.IndexOf(WeidenNamen, name) >= 0 || Array.IndexOf(BodendeckerNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
@@ -756,7 +793,7 @@ public static class TreeModels
         int bodenDa = 0;   // Waldboden (Stufe 5b) ebenfalls im Ladebild; fehlende Netze laut melden (PC 15.12.: still ohne Farne)
         foreach (var n in FarnNamen.Concat(TotastNamen)) { if (Bodenstueck(n) != null) bodenDa++; else GD.PushError($"WALD Boden: {BodenPfad}{n}.glb fehlt (Import/Export?)"); }
         GD.Print($"WALD Boden: {bodenDa}/{FarnNamen.Length + TotastNamen.Length} Netze geladen");
-        if (BodenScansAktiv) { int sc = BodenScanNamen.Count(n => BodenScan(n) != null); int kz = KleinNamen.Count(n => BodenScan(n) != null); GD.Print($"WALD Boden-Scans: {sc}/{BodenScanNamen.Count()} geladen, Kleinzeug {kz}/{KleinNamen.Length}"); }
+        if (BodenScansAktiv) { int sc = BodenScanNamen.Count(n => BodenScan(n) != null); int kz = KleinNamen.Count(n => BodenScan(n) != null); int zz = ZapfenNamen.Count(n => BodenScan(n) != null); GD.Print($"WALD Boden-Scans: {sc}/{BodenScanNamen.Count()} geladen, Kleinzeug {kz}/{KleinNamen.Length}, Zapfen {zz}/{ZapfenNamen.Length}"); }
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
         if (StraeucherAktiv) foreach (var n in StrauchNamen.Concat(WeidenNamen)) Birke(n);
@@ -808,7 +845,7 @@ public static class TreeModels
                 if (mesh != null) n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
             }
         if (BodenScansAktiv)   // Kleinzeug: ohne Schatten, mit Ausblendung wie im Spiel
-            foreach (var name in KleinNamen)
+            foreach (var name in KleinNamen.Concat(ZapfenNamen))
             {
                 var mesh = BodenScan(name);
                 if (mesh != null) n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = ProbeBlendEnden[0],
