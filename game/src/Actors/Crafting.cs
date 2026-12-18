@@ -39,10 +39,11 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
-    /// <summary>Beta 0.43.1 (Ober-QS 18.12.): Fahrrad und Geländewagen erst in 0.43.2 (Ich-Sicht unter Note 9). Rezepte bleiben in <see cref="All"/>
+    /// <summary>Beta 0.43.1 (Ober-QS 18.12.): nur das Quad; Fahrrad, Geländewagen und Motorrad erst in 0.43.2 (Ich-Sicht unter Note 9). Rezepte bleiben in <see cref="All"/>
     /// (Tests, Spielstände), werden aber nicht angeboten; Fundrad am Start entfällt. Umgebung LS_ALLE_FAHRZEUGE=1 zeigt alles (Proben/Tests).</summary>
     public static readonly HashSet<string> NichtInDieserVersion = System.Environment.GetEnvironmentVariable("LS_ALLE_FAHRZEUGE") == "1" ? new() :
-        new() { "fahrrad", "fahrradrahmen", "fahrradlenker", "fahrradrad", "fahrradkette", "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor" };
+        new() { "fahrrad", "fahrradrahmen", "fahrradlenker", "fahrradrad", "fahrradkette", "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor",
+            "motorrad", "motorradrahmen", "motorradlenker", "motorradrad", "motorradmotor", "aufkleber_rabe", "aufkleber_rabenmark" };   // Ober-QS 18.12. 06:00: Motorrad ebenfalls 0.43.2
     /// <summary>Wird das Rezept in Werkbank/Schmiede/Handfenster angeboten?</summary>
     public static bool Sichtbar(Recipe r) => !NichtInDieserVersion.Contains(r.Id);
 
