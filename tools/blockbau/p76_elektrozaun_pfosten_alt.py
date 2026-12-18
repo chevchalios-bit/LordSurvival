@@ -112,28 +112,48 @@ def pfosten_mat(st):
     wolke = 0.5 * r(20, 5) + 0.3 * r(80, 20) + 0.2 * r(320, 80)
     riefe = r(64, 1024, Image.BILINEAR) * 0.6 + r(16, 512, Image.BILINEAR) * 0.4   # laengs gestreckt = Ziehriefen
     korn = r(H // 2, W // 2, Image.BILINEAR)
-    base = np.array(((64, 66, 64), (72, 72, 68), (70, 69, 65))[v], np.float32)
-    hell = 1 + (wolke - 0.5) * 0.30 + (riefe - 0.5) * 0.10 + (korn - 0.5) * 0.08
+    base = np.array(((70, 72, 70), (76, 76, 72), (74, 73, 69))[v], np.float32)
+    hell = 1 + (wolke - 0.5) * 0.62 + (riefe - 0.5) * 0.16 + (korn - 0.5) * 0.08   # Wolken deutlich (~+-15 %), Ziehriefen sichtbar (Pruefstelle 18.12.)
     col = base[None, None, :] * hell[..., None]
-    zink = np.clip((r(48, 12) * 0.7 + r(200, 50) * 0.3) - (0.70 - 0.08 * v), 0, 1) * 2.2      # helle Zink-/Weissrostflecken
-    col = col * (1 - zink[..., None] * 0.45) + np.array((118, 118, 112), np.float32) * zink[..., None] * 0.45
-    rmask = np.zeros((H, W), np.float32)
+    zink = np.clip((r(40, 10) * 0.65 + r(160, 40) * 0.35) - 0.58, 0, 1) * 3.0                # helle Zinkflecken (Original fleckig grau)
+    zink = np.clip(zink, 0, 1) * (0.7 + 0.3 * r(400, 100))
+    col = col * (1 - zink[..., None] * 0.5) + np.array((128, 129, 124), np.float32) * zink[..., None] * 0.5
+    dunkelw = np.clip(r(30, 8) - 0.62, 0, 1) * 2.5                                           # dunkle Wolken (Handschmutz, Oxid)
+    col = col * (1 - 0.22 * dunkelw[..., None])
+    # Rost nur in Clustern: Kanten (Pfostenecken = Streifenraender), unter den Haltern, am Fuss; dazwischen frei; dunkelbraun
+    xpx = np.arange(W)[None, :] / W * 0.4; band = (xpx % 0.1) - 0.01                       # Position auf der Seite 0..0.08 m
+    kante = np.exp(-np.minimum(np.abs(band), np.abs(band - PB)) / 0.005)
+    seite = (xpx // 0.1).astype(int)
+    hm = (2.0 - yy[:, 0][:, None] * 2.0)                                                     # Hoehe in m je Zeile
+    cl = np.clip(r(60, 6) * 1.25 - 0.62, 0, 1) * 2.5                                         # wenige Nester entlang der Kanten
+    speck = np.clip(r(1200, 300, Image.BILINEAR) * 1.3 - 0.45, 0, 1) ** 1.5 * 1.8              # unregelmaessige Koernung im Nest
+    fuss = np.clip((yy - 0.9) / 0.1, 0, 1) ** 1.3 * (0.5 + 0.5 * r(30, 40))
+    rmask = np.zeros((H, W), np.float32); lauf = np.zeros((H, W), np.float32)
     if v:
-        punkt = np.clip(r(800, 200) * r(120, 30) * 1.6 - (0.78 - 0.05 * v), 0, 1) * 4
-        fleck = np.clip(r(36, 9) - (0.80 - 0.05 * v), 0, 1) * 3 * r(400, 100)
-        rmask = np.clip(punkt + fleck, 0, 1)
-    fuss = np.clip((yy - 0.86) / 0.14, 0, 1) ** 1.5 * (0.5 + 0.5 * r(30, 40))   # Spritzschmutz/Rost am Fuss
-    rmask = np.clip(rmask + fuss * (0.25 + 0.3 * v) * r(300, 80), 0, 1)
-    rost = np.array((92, 54, 34), np.float32) * (0.8 + 0.4 * r(200, 50))[..., None]
+        rmask = np.clip(kante * cl * speck * (0.9 + 0.4 * (v - 1)), 0, 1)
+        for y in ISO:                                                                           # unter dem Halter: Nest + Laeufer (vorn links / Seite links vorn)
+            for k_, sc in ((0, 0.012), (3, 0.068)):
+                xc = (k_ * 0.1 + 0.01 + sc) / 0.4 * W; yc = (2.0 - (y - 0.016)) / 2.0 * H
+                L = rng.uniform(0.12, 0.24) * (1 + 0.3 * (v - 1)) / 2.0 * H; w0 = rng.uniform(18, 24)
+                yr = np.arange(H)[:, None] - yc; t = np.clip(yr / L, 0, 1)
+                xw = xc + 3 * np.sin(yr / 37.0 + y * 5) + 2 * np.sin(yr / 11.0)
+                breit = w0 * (1 - t) ** 0.8 + 1.5
+                prof = np.exp(-((np.arange(W)[None, :] - xw) / breit) ** 2) * (1 - t) ** 1.3 * (yr > -6)
+                lauf = np.maximum(lauf, prof * 0.92)
+                nest = np.exp(-(((np.arange(W)[None, :] - xc) / 34) ** 2 + ((np.arange(H)[:, None] - yc + 10) / 60) ** 2))
+                rmask = np.maximum(rmask, np.clip(nest * speck * 1.4, 0, 1))
+    rmask = np.clip(rmask + fuss * (0.3 + 0.35 * v) * speck, 0, 1)
+    rost = np.array((70, 44, 30), np.float32) * (0.8 + 0.45 * r(200, 50))[..., None]       # dunkelbraun, nie orange
     col = col * (1 - rmask[..., None]) + rost * rmask[..., None]
-    col = col * (1 - fuss[..., None] * 0.35) + np.array((70, 62, 50), np.float32) * fuss[..., None] * 0.35
+    col = col * (1 - lauf[..., None]) + np.array((100, 62, 40), np.float32) * lauf[..., None]
+    col = col * (1 - fuss[..., None] * 0.35) + np.array((66, 58, 48), np.float32) * fuss[..., None] * 0.35
     img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
-    hoehe = (riefe * 0.15 + korn * 0.12 + rmask * 0.8 + wolke * 0.25)
+    hoehe = (riefe * 0.25 + korn * 0.12 + rmask * 0.8 + wolke * 0.25)
     gy, gx = np.gradient(hoehe * 2.5)
     nrm = np.dstack([-gx, gy, np.ones_like(gx)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
     nm = Image.fromarray(((nrm * 0.5 + 0.5) * 255).astype(np.uint8)).resize((512, 2048))
-    rough = np.clip(0.52 + 0.12 * (wolke - 0.5) + 0.3 * rmask + 0.15 * zink, 0, 1)
-    metal = np.clip(0.5 - 0.45 * rmask - 0.2 * zink, 0, 1)
+    rough = np.clip(0.40 + 0.16 * (wolke - 0.5) + 0.35 * rmask + 0.2 * lauf + 0.12 * zink + 0.15 * dunkelw, 0, 1)
+    metal = np.clip(0.62 - 0.55 * rmask - 0.4 * lauf - 0.15 * zink, 0, 1)
     orm = Image.fromarray(np.dstack([np.full((H, W), 255, np.uint8), (rough * 255).astype(np.uint8), (metal * 255).astype(np.uint8)])).resize((256, 1024))
     def jp(im, q=90):
         b = io.BytesIO(); im.save(b, "JPEG", quality=q); return b.getvalue()
@@ -239,21 +259,6 @@ def baue(lage, zust, out, grund=False):
         a = sz * math.radians(26)
         R = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
         M.xform(oben, None, (0, -KNICK, -zf)); M.xform(oben, R, (0, KNICK, zf))
-    if st:                                                                 # Rostlaeufer unter den Isolatoren und am Fuss (vorn)
-        for i, y in enumerate(ISO):
-            if st == 3 and y >= KNICK: continue
-            xl = -PB / 2 + 0.008; Ls = rng.uniform(0.08, 0.18) * (1 + 0.4 * (st > 1)); zz = zf + PB / 2 + 0.0008
-            M.quad(m["laeufer"], (xl - 0.006, y - 0.017, zz), (xl + 0.007, y - 0.017, zz), (xl + 0.002, y - 0.017 - Ls, zz), (xl - 0.003, y - 0.017 - Ls * 0.85, zz), hint=np.array([0, 0, 1.0]))
-            xx = -PB / 2 - 0.0008; zl = zf + PB / 2 - 0.012; Lt = Ls * rng.uniform(0.5, 0.8)
-            M.quad(m["laeufer"], (xx, y - 0.017, zl - 0.007), (xx, y - 0.017, zl + 0.006), (xx, y - 0.017 - Lt, zl + 0.002), (xx, y - 0.017 - Lt * 0.9, zl - 0.004), hint=np.array([-1.0, 0, 0]))
-            for k in range(st > 1):
-                x = rng.uniform(-0.012, 0.012); L = rng.uniform(0.06, 0.16) * (1 + 0.3 * k); w = rng.uniform(0.004, 0.008)
-                zz = zf + PB / 2 + 0.0008
-                M.quad(m["laeufer"], (x - w, y - 0.012, zz), (x + w, y - 0.012, zz), (x + w * 0.2, y - 0.012 - L, zz), (x - w * 0.3, y - 0.012 - L * 0.9, zz), hint=np.array([0, 0, 1.0]))
-        for sg in (1, -1):
-            for k in range(3):
-                x = rng.uniform(-0.035, 0.035); h = rng.uniform(0.04, 0.12); w = rng.uniform(0.006, 0.014); zz = zf + sg * (PB / 2 + 0.0008)
-                M.quad(m["laeufer"], (x - w, 0.03, zz), (x + w, 0.03, zz), (x + w * 0.3, 0.03 + h, zz), (x - w * 0.4, 0.03 + h * 0.8, zz), hint=np.array([0, 0, sg]))
     # Draehte
     zd = zf + PB / 2 + 0.018
     for i, y in enumerate(ISO):
