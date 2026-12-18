@@ -39,6 +39,13 @@ public sealed class VfxSettings
     /// <summary>Platzhalterformen für Teile ohne eigenes Modell zeigen (QS: aus, bis die AAB-Teile über PartMesh da sind).</summary>
     public bool PlaceholderParts = false;
 
+    /// <summary>Wasser aus beschädigten Hydranten (Marker wasser_austritt / wasser_tropfen). Schalter zum Abschalten und Testen.</summary>
+    public bool WaterLeaks = true;
+    /// <summary>Entfernung (m), bis zu der Hydranten-Wasser läuft.</summary>
+    public float WaterDistance = 40f;
+    /// <summary>Gleichzeitige kräftige Strahlen und leichte Tropfstellen (Pool).</summary>
+    public int WaterMaxStrong = 4, WaterMaxLight = 8;
+
     public float AmountScale => Quality switch { 0 => 0.35f, 1 => 0.6f, 3 => 1f, _ => 0.85f };
     public float BloodScale => Gore switch { 0 => 0f, 1 => 0.4f, _ => 1f };
 
@@ -73,6 +80,9 @@ public sealed class VfxSettings
         Quality = Math.Clamp(Quality, 0, 3);
         MaxGoreParts = Math.Clamp(MaxGoreParts, 0, 128);
         GorePartLife = Math.Clamp(GorePartLife, 5f, 600f);
+        WaterDistance = Math.Clamp(WaterDistance, 10f, 120f);
+        WaterMaxStrong = Math.Clamp(WaterMaxStrong, 0, 12);
+        WaterMaxLight = Math.Clamp(WaterMaxLight, 0, 24);
     }
 
     /// <summary>user://balance/vfx.json lesen oder mit Startwerten anlegen.</summary>

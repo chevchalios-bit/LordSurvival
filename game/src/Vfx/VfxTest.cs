@@ -26,6 +26,7 @@ public static class VfxTest
         Try("VFX Einstellungen vfx.json", SettingsTest);
         Try("VFX Gore V3 Abtrennen und Platzhalter", SeverV3Test);
         Try("VFX Blut trocknet (matte Glanzkarten)", DryTest);
+        Try("VFX Hydranten-Wasser", WasserTest);
         return res;
     }
 
@@ -140,5 +141,27 @@ public static class VfxTest
         bool all = VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodPoolOrm) && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodSplatOrm[0])
                    && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodRunOrm[0]) && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodDripOrm[0]);
         return (all && n >= 17, $"{n} matte Karten");
+    }
+
+    /// <summary>Hydranten-Wasser: Markererkennung, Flugzeit, Platzvergabe (nächste zuerst, Obergrenzen, 40 m), Einstellungen.</summary>
+    private static (bool, string) WasserTest()
+    {
+        bool cls = VfxWasser.Classify("wasser_austritt.001") == VfxWasser.KindStrong && VfxWasser.Classify("Wasser_Tropfen") == VfxWasser.KindLight
+                   && VfxWasser.Classify("Empty", new[] { "marker", "wasser_austritt" }) == VfxWasser.KindStrong && VfxWasser.Classify("Hydrant") == VfxWasser.KindNone;
+        float fall = VfxWasser.FlightTime(1.0f, 0f, 0f);   // freier Fall aus 1 m: 0,4515 s
+        bool flight = MathF.Abs(fall - MathF.Sqrt(2f / 9.81f)) < 1e-4f && VfxWasser.FlightTime(0f, 0f, 0f) == 0f && VfxWasser.FlightTime(1f, 3f, 0f) > fall;
+        int n = 40; var d2 = new float[n]; var kind = new int[n]; var take = new bool[n];
+        for (int i = 0; i < n; i++) { d2[i] = (i * 3f) * (i * 3f); kind[i] = i % 2 == 0 ? VfxWasser.KindStrong : VfxWasser.KindLight; }
+        int taken = VfxWasser.Assign(d2, kind, n, 40f, 4, 8, take);
+        int strong = 0, light = 0; bool near = true, far = false;
+        for (int i = 0; i < n; i++) { if (take[i]) { if (kind[i] == VfxWasser.KindStrong) strong++; else light++; if (i * 3f > 40f) far = true; } }
+        for (int i = 0; i < 8; i++) if (!take[i]) near = false;   // die ersten Marker (0..21 m) kommen dran
+        bool assign = strong == 4 && light <= 8 && taken == strong + light && !far && near;
+        var s = VfxSettings.FromJson("{ \"WaterDistance\": 9000, \"WaterMaxStrong\": -4 }", out _);
+        bool cfg = s.WaterDistance == 120f && s.WaterMaxStrong == 0 && new VfxSettings().WaterLeaks;
+        long a0 = GC.GetAllocatedBytesForCurrentThread();
+        for (int k = 0; k < 1000; k++) VfxWasser.Assign(d2, kind, n, 40f, 4, 8, take);
+        long alloc = GC.GetAllocatedBytesForCurrentThread() - a0;
+        return (cls && flight && assign && cfg && alloc == 0, $"Marker erkannt {cls}, Flugzeit {fall:0.000} s (frei aus 1 m) {flight}, Platzvergabe {strong} Strahlen + {light} Tropfstellen von {n} Markern (nur ≤ 40 m, nächste zuerst) {assign}, Einstellungen begrenzt {cfg}, Vergabe {alloc} B Speicher");
     }
 }

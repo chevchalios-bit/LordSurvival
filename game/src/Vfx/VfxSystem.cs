@@ -30,6 +30,7 @@ public partial class VfxSystem : Node3D
     public VfxSettings Cfg { get; private set; }
     public ZombieSim Sim { get; set; }
     public GoreState Gore { get; private set; }
+    public VfxWasser Water { get; private set; }
 
     // Zähler für Leistungsanzeige und Tests
     public long BurstsFired, BurstsCulled, DecalsPlaced, RaysCast;
@@ -93,6 +94,7 @@ public partial class VfxSystem : Node3D
         }
         BuildParts();
         BuildDrying();
+        if (IsInsideTree()) AddChild(Water = new VfxWasser(Cfg));
         if (Cfg.ParticleCollision)
         {
             // eine Höhenfeld-Kollision, die der Kamera folgt: Splitter und Tropfen bleiben auf dem Boden liegen
