@@ -152868,6 +152868,563 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Fensterglas raus, Staebe verbogen"
+  },
+  "ls_block_feuerwehr_hallentor_3x3": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.689
+  },
+  "ls_block_feuerwehr_hallentor_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.98,
+    2.98,
+    0.413
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linke Seite halb gefaltet festgeklemmt, rechter Innenfluegel oben ausgerissen und verkantet, Scheiben raus"
+  },
+  "ls_block_feuerwehr_hallentor_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.689
+  },
+  "ls_block_feuerwehr_hallentor_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.98,
+    2.98,
+    0.58
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linke Seite halb gefaltet festgeklemmt, rechter Innenfluegel oben ausgerissen und verkantet, Scheiben raus"
+  },
+  "ls_block_feuerwehr_hallentor_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.689
+  },
+  "ls_block_feuerwehr_hallentor_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    3.0,
+    0.28
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "schwenkraum_m": 0.687
+  },
+  "ls_block_feuerwehr_hallentor_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.98,
+    2.98,
+    0.414
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "feuerwehr",
+   "bauart": "falttor_3x3",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    3.0,
+    0.36
+   ],
+   "oeffnung_licht": [
+    2.74,
+    2.82
+   ],
+   "oeffnet": "falten",
+   "braucht_strom": false,
+   "verbrauch_w": 0,
+   "strom_fallback": "keiner",
+   "textur_quelle": "fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)",
+   "quellen": [
+    "Poly Haven CC0 old_planks_02, concrete_wall_006, rusty_metal_02; CC0 stahl_verzinkt_rostadern (aus alten GLBs)"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linke Seite halb gefaltet festgeklemmt, rechter Innenfluegel oben ausgerissen und verkantet, Scheiben raus"
   }
  }
 }
