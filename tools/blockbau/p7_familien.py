@@ -195,8 +195,8 @@ def kuehlraum_tuer(name, zust="zu"):
     blatt.box(CHROM, 0.55, 0.62, 0.9, 1.3, 0.08, 0.14, ch=0.004, col=False); blatt.box(CHROM, 0.55, 0.85, 1.05, 1.15, 0.12, 0.15, ch=0.004, col=False)
     blatt.box(ST_GRAU, 0.65, 0.78, 1.08, 1.1, 0.15, 0.17, ch=0.0, col=False)
     if zust == "zu":
-        fertig(name, m, parts={"blatt": blatt}, anims=[dict(name="open", node="blatt", times=[0, 1.0], values=[(0, 0, 0), (0, 0, 0)]),
-                                                  dict(name="close", node="blatt", times=[0, 1.0], values=[(0, 0, 0), (0, 0, 0)][::-1])])   # close = zeitgespiegeltes open (Master v19 13d, Tuerknoten-Entscheidung)
+        fertig(name, m, parts={"blatt": blatt}, anims=[dict(name="open", node="blatt", times=[0, 1.0], values=[(0, 0, 0), (1.7, 0, 0)]),
+                                                  dict(name="close", node="blatt", times=[0, 1.0], values=[(0, 0, 0), (1.7, 0, 0)][::-1])])   # close = zeitgespiegeltes open (Master v19 13d, Tuerknoten-Entscheidung)
     else:
         mk = blatt.mark(); blatt.xform(({k: 0 for k in blatt.prims}, 0), rot_y(-1.2), (-0.9, 0.0, 0.04) if False else (0, 0, 0))
         anhaengen(m, blatt); fertig(name, m)
