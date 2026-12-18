@@ -161,7 +161,7 @@ def pruefe_funktion(nm, e, z, fehler, hinweise, g=None, alt=False):
         if e.get("strom_fallback") not in STROM_FALLBACK: fehler["braucht_strom ohne gueltigen strom_fallback"].append("%s: %s" % (nm, e.get("strom_fallback")))
     if c is not None and g is not None and not (isinstance(c, dict) and (c.get("offen") or c.get("zugang") == "deckel")) and not (any(k.startswith(CONTAINER_KNOTEN) for k in knoten) and {"open", "close"} <= clips):
         fehler["Container ohne Knoten tuer_/klappe_/schublade_ mit Clips open/close (offenes Fach: container.offen=true)"].append(nm)
-    if e.get("braucht_strom") is True and any(w in nm for w in DAUERBETRIEB) and not ({"an", "aus"} <= clips or any(e.get(k) is not None for k in AN_AUS)):
+    if e.get("braucht_strom") is True and any(w in nm for w in DAUERBETRIEB) and not any(w in nm for w in KEIN_GERAET) and not ({"an", "aus"} <= clips or any(e.get(k) is not None for k in AN_AUS)):
         fehler["Dauerbetrieb-Geraet ohne an/aus-Zustand (Clips an/aus oder an_aus/licht_zustand)"].append(nm)
     if any(w in nm.replace("schranke", "") for w in GERAET_WORTE) and not any(w in nm for w in KEIN_GERAET) and st is None and c is None:
         (hinweise if alt else fehler)["klingt nach Geraet/Behaelter, aber ohne station/container" + (" (bestehende ID)" if alt else "")].append(nm)
