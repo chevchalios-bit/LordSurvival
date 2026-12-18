@@ -48,6 +48,7 @@ def mats(v, zust):
                             rost_von="rusty_metal_02" if verw else None, rost=r, rost_fein=3, rost_ton=0.6)
     else:
         m["fuell"] = lack
+    m["spur_lauf"] = spuren_mat(v, zust, "lauf"); m["spur_fuss"] = spuren_mat(v, zust, "fuss"); m["spur_blech"] = spuren_mat(v, zust, "blech")
     return m
 
 
@@ -73,6 +74,82 @@ def schild_einfahrt(zust):
     return _SCH[zust]
 
 
+_SPU = {}
+def spuren_mat(v, zust, art):
+    """Gebrauchsspuren als RGBA-Aufleger (BB1 1812d, Hoftor Note 7: Laufprofil/Unterkante zu sauber, kein Kantenabrieb).
+    art "lauf": Laufprofil 1 x 0,14 m (u laeuft ueber die Laenge, Kachel 1 m): Strassenschmutz von unten, Spritzer, waagerechte Schleifspuren
+    der Rollen (blank) und Gummiabrieb, abgeplatzter Lack an der Oberkante, ab verwittert Rostnester an der Unterkante.
+    art "fuss": Rohr-/Pfostenfuss 0,1 x 0,6 m: Spritzwasser, Schmutzsaum, Kantenabrieb an beiden Laengskanten."""
+    key = (v, zust, art)
+    if key in _SPU: return _SPU[key]
+    import io, zlib
+    from PIL import Image, ImageDraw, ImageFilter
+    from glbbau import Mat
+    st = {"heil": 0.5, "verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
+    lack = VARIANTEN[v][1] is not None
+    W, Hh = {"lauf": (1024, 144), "fuss": (96, 576), "blech": (1024, 400)}[art]
+    yy = np.linspace(0, 1, Hh, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)      # 0 oben, 1 unten
+    xx = np.linspace(0, 1, W, dtype=np.float32)[None, :] * np.ones((Hh, 1), np.float32)
+    def rausch(cx, cy):
+        return np.asarray(Image.fromarray((rng.random((cy, cx)) * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32) / 255
+    col = np.zeros((Hh, W, 3), np.float32); al = np.zeros((Hh, W), np.float32)
+    def leg(a, c):
+        nonlocal col, al
+        a = np.clip(a, 0, 1); na = al + a * (1 - al)
+        col = (col * al[..., None] * (1 - a[..., None]) + np.array(c, np.float32) * a[..., None]) / np.maximum(na[..., None], 1e-4); al = na
+    n1 = rausch(3, 10) if art == "fuss" else rausch(12, 5); n2 = rausch(8, 48) if art == "fuss" else rausch(80, 30)
+    hoch = {"lauf": 1.0, "fuss": 0.45, "blech": 0.75}[art]                                        # Schmutzsaum-Hoehe relativ
+    leg(np.clip((yy - (1 - hoch * (0.55 + 0.25 * n1))) / 0.35, 0, 1) ** 1.4 * (0.32 + 0.22 * st) * (0.5 + 0.7 * n2), (66, 58, 46))
+    spr = Image.new("L", (W, Hh), 0); d = ImageDraw.Draw(spr)
+    for _ in range(int((260 if art == "lauf" else 60) * st)):
+        x, y = rng.uniform(0, W), Hh * (1 - abs(rng.normal(0, 0.18 if art == "fuss" else 0.35))); r_ = rng.uniform(0.6, 2.0)
+        d.ellipse((x - r_, y - r_, x + r_, y + r_), fill=int(rng.uniform(70, 170)))
+    leg(np.asarray(spr.filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255 * 0.85, (84, 74, 58))
+    im = Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA")
+    ov = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    blank = (146, 148, 146) if lack else (160, 162, 160)
+    if art == "lauf":
+        for _ in range(int(14 + 20 * st)):                                         # Schleifspuren waagerecht (Rollen/Anfahren), blank bzw. Gummi
+            y = rng.uniform(0.2, 0.9) * Hh; x = rng.uniform(0, W); L_ = rng.uniform(40, 260); c = blank if rng.random() < 0.6 else (30, 30, 30)
+            d.line((x, y, x + L_, y + rng.uniform(-2, 2)), fill=c + (int(rng.uniform(50, 140)),), width=int(rng.integers(1, 3)))
+        if lack:                                                                  # Lackabplatzer an der Oberkante (Kante)
+            for _ in range(int(10 * st + 4)):
+                x = rng.uniform(0, W); w_ = rng.uniform(3, 14); h_ = rng.uniform(2, 7)
+                d.polygon([(x, 0), (x + w_, 0), (x + w_ * 0.7, h_), (x + w_ * 0.2, h_ * 0.8)], fill=blank + (170,))
+    elif art == "fuss":
+        for xk in (0, W - 1):                                                     # Kantenabrieb an den Laengskanten
+            for _ in range(int(10 * st + 4)):
+                y = rng.uniform(0.1, 1) * Hh; h_ = rng.uniform(4, 22); w_ = rng.uniform(2, 6)
+                d.polygon([(xk, y), (xk, y + h_), (abs(xk - w_ * 0.6), y + h_ * 0.7), (abs(xk - w_), y + h_ * 0.2)], fill=blank + (int(rng.uniform(140, 230)),))
+    im = Image.alpha_composite(im, ov)
+    if zust != "heil":                                                            # Rostnester an der Unterkante bzw. am Fuss, mit kurzen Laeufern nach unten
+        rs = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(rs)
+        for _ in range(int(4 * st) + 1):                                          # dunkelbraun, unregelmaessig, mit kurzem Laeufer (kein Orange-Punkt)
+            x = rng.uniform(0, W); y = Hh * rng.uniform(0.8, 1.0); r_ = rng.uniform(4, 10) * st
+            pts = [(x + math.cos(a_) * r_ * rng.uniform(0.5, 1.5) * 1.5, y + math.sin(a_) * r_ * rng.uniform(0.4, 1.1)) for a_ in np.linspace(0, 2 * math.pi, 10, endpoint=False)]
+            d.polygon(pts, fill=(64, 44, 32, 170))
+            pk = [(x + (px - x) * 0.45, y + (py - y) * 0.45) for (px, py) in pts]; d.polygon(pk, fill=(86, 52, 34, 190))
+            d.line((x, y, x + rng.uniform(-1, 1), min(Hh - 1, y + r_ * 2.5)), fill=(70, 46, 32, 110), width=max(1, int(r_ * 0.4)))
+        rs = rs.filter(ImageFilter.GaussianBlur(1.6)); im = Image.alpha_composite(im, rs)
+    bio = io.BytesIO(); im.save(bio, "PNG")
+    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "PNG")
+    b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 225, 0)).save(b1, "PNG")
+    g = Mat("ls_hoftor_spuren_%s_%s_%s" % (v, zust, art), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0); g.noatlas = True
+    _SPU[key] = g
+    return g
+
+
+def aufleger(B, mat, x0, x1, y0, y1, z, s, u1=1.0):
+    """Rechteck in Ebene z, Blick s*z; UV u 0..u1, v 0 oben."""
+    h = np.array([0, 0, float(s)])
+    if s > 0:
+        B.tri(mat, (x0, y0, z), (x1, y0, z), (x1, y1, z), hint=h, uvs=[(0, 1), (u1, 1), (u1, 0)])
+        B.tri(mat, (x0, y0, z), (x1, y1, z), (x0, y1, z), hint=h, uvs=[(0, 1), (u1, 0), (0, 0)])
+    else:
+        B.tri(mat, (x1, y0, z), (x0, y0, z), (x0, y1, z), hint=h, uvs=[(0, 1), (u1, 1), (u1, 0)])
+        B.tri(mat, (x1, y0, z), (x0, y1, z), (x1, y1, z), hint=h, uvs=[(0, 1), (u1, 0), (0, 0)])
+
+
 def fluegel(B, m, L, zust, rng):
     """Fluegel lokal: x 0..L (rechtes Ende = Schliesskante bei x = L), y Y0..H-0.02, z um 0."""
     yt = H - 0.03; yb = Y0
@@ -91,6 +168,10 @@ def fluegel(B, m, L, zust, rng):
     for (a, b, c, e) in ((0, L, yt - RA, yt), (0, RA, yb + 0.14, yt - RA), (L - RA, L, yb + 0.14, yt - RA), (L * 0.5 - RA / 2, L * 0.5 + RA / 2, yb + 0.14, yt - RA)):
         B.box(m["lack"], a, b, c, e, -RA / 2, RA / 2, ch=0.004, col=False)
     B.cols.append(("box", (0.0, L, yb, yt, -0.05, 0.05)))
+    for sz in (1, -1):                                                              # Gebrauchsspuren: Laufprofil + Rahmenfuesse (BB1 1812d)
+        aufleger(B, m["spur_lauf"], 0.0, L, yb, yb + 0.14, sz * 0.0458, sz, u1=L)
+        for (a_, b_) in ((0, RA), (L - RA, L), (L * 0.5 - RA / 2, L * 0.5 + RA / 2)):
+            aufleger(B, m["spur_fuss"], a_, b_, yb + 0.14, yb + 0.74, sz * (RA / 2 + 0.0008), sz)
     fy0, fy1 = yb + 0.14, yt - RA
     felder = [(RA, L * 0.5 - RA / 2), (L * 0.5 + RA / 2, L - RA)]
     if m["art"] == "matte":         # Doppelstabmatte 6/5/6: senkrechte 5 mm im Raster 50, waagerechte Doppelstaebe 6 mm alle 200
@@ -133,6 +214,12 @@ def fluegel(B, m, L, zust, rng):
                     P = [[(x, y, s * (0.012 + prof(x)) + dz(x, y)) for x in xs] for y in ys]
                     UV = [[(x * m["fuell"].uv * s, -y * m["fuell"].uv) for x in xs] for y in ys]
                     B.gitter(m["fuell"], P, UV, hint=np.array([0, 0, s * 1.0]))
+                    ys2 = [y for y in ys if y <= fy0 + 0.4] + ([fy0 + 0.4] if not dicht else [])     # Schmutzsaum unten auf dem Blech, folgt dem Profil
+                    ys2 = sorted(set(round(y, 5) for y in ys2 if fy0 <= y <= fy0 + 0.4))
+                    if len(ys2) >= 2:
+                        P2 = [[(x, y, s * (0.012 + prof(x) + 0.0009) + dz(x, y)) for x in xs] for y in ys2]
+                        UV2 = [[(x * s, (fy0 + 0.4 - y) / 0.4) for x in xs] for y in ys2]
+                        B.gitter(m["spur_blech"], P2, UV2, hint=np.array([0, 0, s * 1.0]))
     # Hinweisschild "Einfahrt freihalten" aussen auf dem linken Feld (Blechtafel mit Schild, folgt grob der Delle)
     sx0, sx1, sy0, sy1 = L * 0.25 - 0.2, L * 0.25 + 0.2, 1.12, 1.42
     zs = 0.034 + dz(L * 0.25, 1.27)
@@ -162,6 +249,7 @@ def baue(v, w, lage, zust, out):
         R.box(m["lack"], x0, x0 + PF, 0.0, H, zc - PF / 2, zc + PF / 2, ch=0.004)
         R.box(m["lack"], x0 - 0.002, x0 + PF + 0.002, H - 0.004, H + 0.004, zc - PF / 2 - 0.002, zc + PF / 2 + 0.002, ch=0.002, col=False)   # Kappe
         R.box(m["beton"], x0 - 0.06, x0 + PF + 0.06, -0.01, 0.025, zc - 0.11, zc + 0.11, ch=0.008, col=False)
+        for sz in (1, -1): aufleger(R, m["spur_fuss"], x0, x0 + PF, 0.025, 0.625, zc + sz * (PF / 2 + 0.0008), sz)        # Pfostenfuss
     R.box(m["zink"], xr - PF - 0.05, xr - PF, 0.9, 1.2, zc - 0.06, zc + 0.06, ch=0.004, col=False)                 # Fangtasche
     for xx in (xl + PF + 0.05, xl + PF + 0.55):                                                                  # Rollenboecke
         R.box(m["zink"], xx - 0.08, xx + 0.08, 0.0, Y0 + 0.02, zc - 0.11, zc + 0.11, ch=0.004)
