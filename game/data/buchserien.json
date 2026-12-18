@@ -1,8 +1,8 @@
 {
- "_info": "Buchserien nach Undead Legacy progression.xml (<book>, gelesen 18.12.2026, nur Zahlen). Je Serie 7 Bände + Abschluss („Complete“, wirkt nach allen 7). Wirkungsnamen/Tags sind UL-Namen. Lesen schaltet die Wirkung dauerhaft frei. Gegenstände/Beute der Bände und die meisten Wirkungen sind noch nicht verdrahtet. Texte nicht gelesen (Schlüssel). EIGENE WERTE (Lord 18.12.): UL-Zahlen je Eintrag deterministisch um −8…+8 % abgewandelt (nichts 1:1); Namen der Serien und Bände sind eigene Lore-Namen (Vorschläge, Lord darf umbenennen).",
+ "_info": "Buchserien nach Undead Legacy progression.xml (<book>, gelesen 18.12.2026, nur Zahlen). Je Serie 7 Bände + Abschluss („Complete“, wirkt nach allen 7). Wirkungsnamen/Tags sind UL-Namen. Lesen schaltet die Wirkung dauerhaft frei. Gegenstände/Beute der Bände und die meisten Wirkungen sind noch nicht verdrahtet. Texte nicht gelesen (Schlüssel). EIGENE WERTE (Lord 18.12.): UL-Zahlen je Eintrag deterministisch um −8…+8 % abgewandelt (nichts 1:1); Namen der Serien aus der Rabenmark-Lore (Orte/Firmen der Billboards und Bau-Blätter, /mnt/project-files/lore/namensliste_rabenmark.md); Lord darf umbenennen.",
  "serien": {
   "skillFiremansAlmanac": {
-   "name": "Brandwacht-Kalender",
+   "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach",
    "buecher": [
     {
      "id": "perkFiremansAlmanacHeat",
@@ -16,14 +16,14 @@
       }
      ],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil I"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil I"
     },
     {
      "id": "perkFiremansAlmanacAxes",
      "text_schluessel": "ulmBookFiremansAlmanac2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil II"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil II"
     },
     {
      "id": "perkFiremansAlmanacSpeed",
@@ -37,14 +37,14 @@
       }
      ],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil III"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil III"
     },
     {
      "id": "perkFiremansAlmanacMolotov",
      "text_schluessel": "ulmBookFiremansAlmanac4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil IV"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil IV"
     },
     {
      "id": "perkFiremansAlmanacPrevention",
@@ -58,7 +58,7 @@
       }
      ],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil V"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil V"
     },
     {
      "id": "perkFiremansAlmanacHarvest",
@@ -72,7 +72,7 @@
       }
      ],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil VI"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil VI"
     },
     {
      "id": "perkFiremansAlmanacEquipment",
@@ -86,7 +86,7 @@
       }
      ],
      "komplett": false,
-     "name": "Brandwacht-Kalender, Teil VII"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach, Teil VII"
     },
     {
      "id": "perkFiremansAlmanacComplete",
@@ -106,12 +106,12 @@
       }
      ],
      "komplett": true,
-     "name": "Brandwacht-Kalender: Das ganze Werk"
+     "name": "Brandwacht-Kalender der Kreisfeuerwehr Kaltenbach: Das ganze Werk"
     }
    ]
   },
   "skillNightStalker": {
-   "name": "Nachtgänger",
+   "name": "Krähenwald: Das Pirschbuch",
    "buecher": [
     {
      "id": "perkNightStalkerStealthDamage",
@@ -125,7 +125,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil I"
+     "name": "Krähenwald: Das Pirschbuch, Teil I"
     },
     {
      "id": "perkNightStalkerSilentNight",
@@ -145,7 +145,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil II"
+     "name": "Krähenwald: Das Pirschbuch, Teil II"
     },
     {
      "id": "perkNightStalkerBlades",
@@ -159,7 +159,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil III"
+     "name": "Krähenwald: Das Pirschbuch, Teil III"
     },
     {
      "id": "perkNightStalkerThiefAdrenaline",
@@ -173,7 +173,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil IV"
+     "name": "Krähenwald: Das Pirschbuch, Teil IV"
     },
     {
      "id": "perkNightStalkerArchery",
@@ -187,7 +187,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil V"
+     "name": "Krähenwald: Das Pirschbuch, Teil V"
     },
     {
      "id": "perkNightStalkerTwilightThief",
@@ -201,7 +201,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil VI"
+     "name": "Krähenwald: Das Pirschbuch, Teil VI"
     },
     {
      "id": "perkNightStalkerSlumberParty",
@@ -221,7 +221,7 @@
       }
      ],
      "komplett": false,
-     "name": "Nachtgänger, Teil VII"
+     "name": "Krähenwald: Das Pirschbuch, Teil VII"
     },
     {
      "id": "perkNightStalkerComplete",
@@ -235,12 +235,12 @@
       }
      ],
      "komplett": true,
-     "name": "Nachtgänger: Das ganze Werk"
+     "name": "Krähenwald: Das Pirschbuch: Das ganze Werk"
     }
    ]
   },
   "skillLuckyLooter": {
-   "name": "Findlings Glück",
+   "name": "Krähenau Army Surplus: Fundkatalog",
    "buecher": [
     {
      "id": "perkLuckyLooterDukes",
@@ -254,7 +254,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil I"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil I"
     },
     {
      "id": "perkLuckyLooterAmmunition",
@@ -268,7 +268,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil II"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil II"
     },
     {
      "id": "perkLuckyLooterBrass",
@@ -282,7 +282,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil III"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil III"
     },
     {
      "id": "perkLuckyLooterLead",
@@ -296,7 +296,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil IV"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil IV"
     },
     {
      "id": "perkLuckyLooterBooks",
@@ -310,7 +310,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil V"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil V"
     },
     {
      "id": "perkLuckyLooterFood",
@@ -324,7 +324,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil VI"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil VI"
     },
     {
      "id": "perkLuckyLooterMedical",
@@ -338,7 +338,7 @@
       }
      ],
      "komplett": false,
-     "name": "Findlings Glück, Teil VII"
+     "name": "Krähenau Army Surplus: Fundkatalog, Teil VII"
     },
     {
      "id": "perkLuckyLooterComplete",
@@ -352,12 +352,12 @@
       }
      ],
      "komplett": true,
-     "name": "Findlings Glück: Das ganze Werk"
+     "name": "Krähenau Army Surplus: Fundkatalog: Das ganze Werk"
     }
    ]
   },
   "skillEnforcer": {
-   "name": "Streifendienst: Der Wachtmeister",
+   "name": "Streifenbuch der Polizeiinspektion Rabenmark",
    "buecher": [
     {
      "id": "perkEnforcerDamage",
@@ -371,14 +371,14 @@
       }
      ],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil I"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil I"
     },
     {
      "id": "perkEnforcerApparel",
      "text_schluessel": "ulmBookEnforcer2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil II"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil II"
     },
     {
      "id": "perkEnforcerPunks",
@@ -392,7 +392,7 @@
       }
      ],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil III"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil III"
     },
     {
      "id": "perkEnforcerIntimidation",
@@ -412,40 +412,40 @@
       }
      ],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil IV"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil IV"
     },
     {
      "id": "perkEnforcerAPAmmo",
      "text_schluessel": "ulmBookEnforcer5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil V"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil V"
     },
     {
      "id": "perkEnforcerHPAmmo",
      "text_schluessel": "ulmBookEnforcer6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil VI"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil VI"
     },
     {
      "id": "perkEnforcerCriminalPursuit",
      "text_schluessel": "ulmBookEnforcer7Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Streifendienst: Der Wachtmeister, Teil VII"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark, Teil VII"
     },
     {
      "id": "perkEnforcerComplete",
      "text_schluessel": "ulmBookEnforcerCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Streifendienst: Der Wachtmeister: Das ganze Werk"
+     "name": "Streifenbuch der Polizeiinspektion Rabenmark: Das ganze Werk"
     }
    ]
   },
   "skillBatterUp": {
-   "name": "Knüppel und Keule: Hofgeschichten",
+   "name": "Vereinschronik TSV Rabenmark 1924",
    "buecher": [
     {
      "id": "perkBatterUpBigHits",
@@ -459,28 +459,28 @@
       }
      ],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil I"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil I"
     },
     {
      "id": "perkBatterUpStealingBases",
      "text_schluessel": "ulmBookBatterUp2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil II"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil II"
     },
     {
      "id": "perkBatterUpSlowPitch",
      "text_schluessel": "ulmBookBatterUp3Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil III"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil III"
     },
     {
      "id": "perkBatterUpKnockdown",
      "text_schluessel": "ulmBookBatterUp4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil IV"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil IV"
     },
     {
      "id": "perkBatterUpMaintenance",
@@ -494,33 +494,33 @@
       }
      ],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil V"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil V"
     },
     {
      "id": "perkBatterUpFoulBalls",
      "text_schluessel": "ulmBookBatterUp6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil VI"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil VI"
     },
     {
      "id": "perkBatterUpMetalChain",
      "text_schluessel": "ulmBookBatterUp7Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Knüppel und Keule: Hofgeschichten, Teil VII"
+     "name": "Vereinschronik TSV Rabenmark 1924, Teil VII"
     },
     {
      "id": "perkBatterUpComplete",
      "text_schluessel": "ulmBookBatterUpCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Knüppel und Keule: Hofgeschichten: Das ganze Werk"
+     "name": "Vereinschronik TSV Rabenmark 1924: Das ganze Werk"
     }
    ]
   },
   "skillGreatHeist": {
-   "name": "Der Kassenraub von Hallbruck",
+   "name": "Der Überfall auf die Volksbank Rabenmark",
    "buecher": [
     {
      "id": "perkGreatHeistSafes",
@@ -534,7 +534,7 @@
       }
      ],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil I"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil I"
     },
     {
      "id": "perkGreatHeistGems",
@@ -548,7 +548,7 @@
       }
      ],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil II"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil II"
     },
     {
      "id": "perkGreatHeistGoldRush",
@@ -568,7 +568,7 @@
       }
      ],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil III"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil III"
     },
     {
      "id": "perkGreatHeistClaimed",
@@ -582,21 +582,21 @@
       }
      ],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil IV"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil IV"
     },
     {
      "id": "perkGreatHeistAdrenalineFall",
      "text_schluessel": "ulmBookGreatHeist5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil V"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil V"
     },
     {
      "id": "perkGreatHeistSprintSneak",
      "text_schluessel": "ulmBookGreatHeist6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil VI"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil VI"
     },
     {
      "id": "perkGreatHeistMotionDetection",
@@ -610,7 +610,7 @@
       }
      ],
      "komplett": false,
-     "name": "Der Kassenraub von Hallbruck, Teil VII"
+     "name": "Der Überfall auf die Volksbank Rabenmark, Teil VII"
     },
     {
      "id": "perkGreatHeistComplete",
@@ -630,12 +630,12 @@
       }
      ],
      "komplett": true,
-     "name": "Der Kassenraub von Hallbruck: Das ganze Werk"
+     "name": "Der Überfall auf die Volksbank Rabenmark: Das ganze Werk"
     }
    ]
   },
   "skillWasteTreasures": {
-   "name": "Ödland-Funde",
+   "name": "Nordchem Kaltenbach: Die Fundakten",
    "buecher": [
     {
      "id": "perkWasteTreasuresHoney",
@@ -649,7 +649,7 @@
       }
      ],
      "komplett": false,
-     "name": "Ödland-Funde, Teil I"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil I"
     },
     {
      "id": "perkWasteTreasuresCoffins",
@@ -663,7 +663,7 @@
       }
      ],
      "komplett": false,
-     "name": "Ödland-Funde, Teil II"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil II"
     },
     {
      "id": "perkWasteTreasuresAcid",
@@ -677,14 +677,14 @@
       }
      ],
      "komplett": false,
-     "name": "Ödland-Funde, Teil III"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil III"
     },
     {
      "id": "perkWasteTreasuresWater",
      "text_schluessel": "ulmBookWasteTreasures4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Ödland-Funde, Teil IV"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil IV"
     },
     {
      "id": "perkWasteTreasuresDoors",
@@ -698,7 +698,7 @@
       }
      ],
      "komplett": false,
-     "name": "Ödland-Funde, Teil V"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil V"
     },
     {
      "id": "perkWasteTreasuresCloth",
@@ -712,7 +712,7 @@
       }
      ],
      "komplett": false,
-     "name": "Ödland-Funde, Teil VI"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil VI"
     },
     {
      "id": "perkWasteTreasuresSinks",
@@ -726,7 +726,7 @@
       }
      ],
      "komplett": false,
-     "name": "Ödland-Funde, Teil VII"
+     "name": "Nordchem Kaltenbach: Die Fundakten, Teil VII"
     },
     {
      "id": "perkWasteTreasuresComplete",
@@ -746,12 +746,12 @@
       }
      ],
      "komplett": true,
-     "name": "Ödland-Funde: Das ganze Werk"
+     "name": "Nordchem Kaltenbach: Die Fundakten: Das ganze Werk"
     }
    ]
   },
   "skillHuntingJournal": {
-   "name": "Revierbuch des Jägers",
+   "name": "Waffen und Jagd Falk: Das Jagdjournal",
    "buecher": [
     {
      "id": "perkHuntingJournalBears",
@@ -765,7 +765,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil I"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil I"
     },
     {
      "id": "perkHuntingJournalWolves",
@@ -779,7 +779,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil II"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil II"
     },
     {
      "id": "perkHuntingJournalCoyotes",
@@ -793,7 +793,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil III"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil III"
     },
     {
      "id": "perkHuntingJournalMountainLions",
@@ -807,7 +807,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil IV"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil IV"
     },
     {
      "id": "perkHuntingJournalDeer",
@@ -821,7 +821,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil V"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil V"
     },
     {
      "id": "perkHuntingJournalVultures",
@@ -835,7 +835,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil VI"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil VI"
     },
     {
      "id": "perkHuntingJournalSelfDefense",
@@ -849,7 +849,7 @@
       }
      ],
      "komplett": false,
-     "name": "Revierbuch des Jägers, Teil VII"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal, Teil VII"
     },
     {
      "id": "perkHuntingJournalComplete",
@@ -863,12 +863,12 @@
       }
      ],
      "komplett": true,
-     "name": "Revierbuch des Jägers: Das ganze Werk"
+     "name": "Waffen und Jagd Falk: Das Jagdjournal: Das ganze Werk"
     }
    ]
   },
   "skillArtOfMining": {
-   "name": "Stollenfibel der Tagebau-Knappen",
+   "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf)",
    "buecher": [
     {
      "id": "perkArtOfMiningLuckyStrike",
@@ -882,7 +882,7 @@
       }
      ],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil I"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil I"
     },
     {
      "id": "perkArtOfMiningDiamondTools",
@@ -896,7 +896,7 @@
       }
      ],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil II"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil II"
     },
     {
      "id": "perkArtOfMiningCoffee",
@@ -910,14 +910,14 @@
       }
      ],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil III"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil III"
     },
     {
      "id": "perkArtOfMiningBlackStrap",
      "text_schluessel": "ulmBookArtOfMining4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil IV"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil IV"
     },
     {
      "id": "perkArtOfMiningPallets",
@@ -931,7 +931,7 @@
       }
      ],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil V"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil V"
     },
     {
      "id": "perkArtOfMiningAvalanche",
@@ -945,7 +945,7 @@
       }
      ],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil VI"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil VI"
     },
     {
      "id": "perkArtOfMiningDamage",
@@ -959,7 +959,7 @@
       }
      ],
      "komplett": false,
-     "name": "Stollenfibel der Tagebau-Knappen, Teil VII"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf), Teil VII"
     },
     {
      "id": "perkArtOfMiningComplete",
@@ -973,12 +973,12 @@
       }
      ],
      "komplett": true,
-     "name": "Stollenfibel der Tagebau-Knappen: Das ganze Werk"
+     "name": "Glückauf: Das Knappenbuch (Bergwerk Glückauf): Das ganze Werk"
     }
    ]
   },
   "skillArchery": {
-   "name": "Sehne und Federkiel",
+   "name": "Camping Rabenbach: Die Bogenfibel",
    "buecher": [
     {
      "id": "perkRangersArrowRecovery",
@@ -992,35 +992,35 @@
       }
      ],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil I"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil I"
     },
     {
      "id": "perkRangersExplodingBolts",
      "text_schluessel": "ulmBookRangers2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil II"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil II"
     },
     {
      "id": "perkRangersCripplingShot",
      "text_schluessel": "ulmBookRangers3Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil III"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil III"
     },
     {
      "id": "perkRangersAPAmmo",
      "text_schluessel": "ulmBookRangers4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil IV"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil IV"
     },
     {
      "id": "perkRangersFlamingArrows",
      "text_schluessel": "ulmBookRangers5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil V"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil V"
     },
     {
      "id": "perkRangersForestGuide",
@@ -1034,14 +1034,14 @@
       }
      ],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil VI"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil VI"
     },
     {
      "id": "perkRangersKnockdown",
      "text_schluessel": "ulmBookRangers7Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Sehne und Federkiel, Teil VII"
+     "name": "Camping Rabenbach: Die Bogenfibel, Teil VII"
     },
     {
      "id": "perkRangersComplete",
@@ -1055,12 +1055,12 @@
       }
      ],
      "komplett": true,
-     "name": "Sehne und Federkiel: Das ganze Werk"
+     "name": "Camping Rabenbach: Die Bogenfibel: Das ganze Werk"
     }
    ]
   },
   "skillPistolPete": {
-   "name": "Der kurze Lauf",
+   "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen",
    "buecher": [
     {
      "id": "perkPistolPeteTakeAim",
@@ -1080,14 +1080,14 @@
       }
      ],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil I"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil I"
     },
     {
      "id": "perkPistolPeteSwissKnees",
      "text_schluessel": "ulmBookPistolPete2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil II"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil II"
     },
     {
      "id": "perkPistolPeteSteadyHand",
@@ -1101,7 +1101,7 @@
       }
      ],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil III"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil III"
     },
     {
      "id": "perkPistolPeteMaintenance",
@@ -1115,21 +1115,21 @@
       }
      ],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil IV"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil IV"
     },
     {
      "id": "perkPistolPeteHPAmmo",
      "text_schluessel": "ulmBookPistolPete5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil V"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil V"
     },
     {
      "id": "perkPistolPeteAPAmmo",
      "text_schluessel": "ulmBookPistolPete6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil VI"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil VI"
     },
     {
      "id": "perkPistolPeteDamage",
@@ -1143,7 +1143,7 @@
       }
      ],
      "komplett": false,
-     "name": "Der kurze Lauf, Teil VII"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen, Teil VII"
     },
     {
      "id": "perkPistolPeteComplete",
@@ -1157,12 +1157,12 @@
       }
      ],
      "komplett": true,
-     "name": "Der kurze Lauf: Das ganze Werk"
+     "name": "Zivilschutz-Merkblatt: Faustfeuerwaffen: Das ganze Werk"
     }
    ]
   },
   "skillShotguns": {
-   "name": "Flintenpredigt",
+   "name": "Jagdverein Birkental: Flintenkunde",
    "buecher": [
     {
      "id": "perkShotgunMessiahDamage",
@@ -1176,14 +1176,14 @@
       }
      ],
      "komplett": false,
-     "name": "Flintenpredigt, Teil I"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil I"
     },
     {
      "id": "perkShotgunMessiahBreachingSlugs",
      "text_schluessel": "ulmBookShotgunMessiah2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Flintenpredigt, Teil II"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil II"
     },
     {
      "id": "perkShotgunMessiahLimbShot",
@@ -1197,14 +1197,14 @@
       }
      ],
      "komplett": false,
-     "name": "Flintenpredigt, Teil III"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil III"
     },
     {
      "id": "perkShotgunMessiahSlugs",
      "text_schluessel": "ulmBookShotgunMessiah4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Flintenpredigt, Teil IV"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil IV"
     },
     {
      "id": "perkShotgunMessiahMaintenance",
@@ -1218,14 +1218,14 @@
       }
      ],
      "komplett": false,
-     "name": "Flintenpredigt, Teil V"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil V"
     },
     {
      "id": "perkShotgunMessiahMagazine",
      "text_schluessel": "ulmBookShotgunMessiah6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Flintenpredigt, Teil VI"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil VI"
     },
     {
      "id": "perkShotgunMessiahPartyStarter",
@@ -1239,7 +1239,7 @@
       }
      ],
      "komplett": false,
-     "name": "Flintenpredigt, Teil VII"
+     "name": "Jagdverein Birkental: Flintenkunde, Teil VII"
     },
     {
      "id": "perkShotgunMessiahComplete",
@@ -1259,19 +1259,19 @@
       }
      ],
      "komplett": true,
-     "name": "Flintenpredigt: Das ganze Werk"
+     "name": "Jagdverein Birkental: Flintenkunde: Das ganze Werk"
     }
    ]
   },
   "skillSniper": {
-   "name": "Auf weite Sicht: Fernschützenheft",
+   "name": "Steinbruch Kaltenbach: Weitschuss-Hefte",
    "buecher": [
     {
      "id": "perkSniperDamage",
      "text_schluessel": "ulmBookSniper1Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil I"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil I"
     },
     {
      "id": "perkSniperCripplingShot",
@@ -1285,7 +1285,7 @@
       }
      ],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil II"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil II"
     },
     {
      "id": "perkSniperHeadShot",
@@ -1299,7 +1299,7 @@
       }
      ],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil III"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil III"
     },
     {
      "id": "perkSniperReload",
@@ -1313,28 +1313,28 @@
       }
      ],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil IV"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil IV"
     },
     {
      "id": "perkSniperControlledBreathing",
      "text_schluessel": "ulmBookSniper5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil V"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil V"
     },
     {
      "id": "perkSniperAPAmmo",
      "text_schluessel": "ulmBookSniper6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil VI"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil VI"
     },
     {
      "id": "perkSniperHPAmmo",
      "text_schluessel": "ulmBookSniper7Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Auf weite Sicht: Fernschützenheft, Teil VII"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte, Teil VII"
     },
     {
      "id": "perkSniperComplete",
@@ -1348,12 +1348,12 @@
       }
      ],
      "komplett": true,
-     "name": "Auf weite Sicht: Fernschützenheft: Das ganze Werk"
+     "name": "Steinbruch Kaltenbach: Weitschuss-Hefte: Das ganze Werk"
     }
    ]
   },
   "skillAutoWeapons": {
-   "name": "Dauerfeuer: Merkblätter der Reservisten",
+   "name": "Rabenforst-Dienstvorschrift (Standortdepot)",
    "buecher": [
     {
      "id": "perkAutoWeaponsDamage",
@@ -1367,14 +1367,14 @@
       }
      ],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil I"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil I"
     },
     {
      "id": "perkAutoWeaponsUncontrolledBurst",
      "text_schluessel": "ulmBookAutoWeapons2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil II"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil II"
     },
     {
      "id": "perkAutoWeaponsMaintenance",
@@ -1388,7 +1388,7 @@
       }
      ],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil III"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil III"
     },
     {
      "id": "perkAutoWeaponsDrumMag",
@@ -1402,21 +1402,21 @@
       }
      ],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil IV"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil IV"
     },
     {
      "id": "perkAutoWeaponsRecoil",
      "text_schluessel": "ulmBookAutoWeapons5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil V"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil V"
     },
     {
      "id": "perkAutoWeaponsRagdoll",
      "text_schluessel": "ulmBookAutoWeapons6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil VI"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil VI"
     },
     {
      "id": "perkAutoWeaponsMachineGuns",
@@ -1430,26 +1430,26 @@
       }
      ],
      "komplett": false,
-     "name": "Dauerfeuer: Merkblätter der Reservisten, Teil VII"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot), Teil VII"
     },
     {
      "id": "perkAutoWeaponsComplete",
      "text_schluessel": "ulmBookAutoWeaponsCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Dauerfeuer: Merkblätter der Reservisten: Das ganze Werk"
+     "name": "Rabenforst-Dienstvorschrift (Standortdepot): Das ganze Werk"
     }
    ]
   },
   "skillUrbanCombat": {
-   "name": "Gassenkampf",
+   "name": "Rabenmark Center: Gassenkampf-Handbuch",
    "buecher": [
     {
      "id": "perkUrbanCombatLanding",
      "text_schluessel": "ulmBookUrbanCombat1Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Gassenkampf, Teil I"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil I"
     },
     {
      "id": "perkUrbanCombatCigar",
@@ -1469,7 +1469,7 @@
       }
      ],
      "komplett": false,
-     "name": "Gassenkampf, Teil II"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil II"
     },
     {
      "id": "perkUrbanCombatSneaking",
@@ -1483,14 +1483,14 @@
       }
      ],
      "komplett": false,
-     "name": "Gassenkampf, Teil III"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil III"
     },
     {
      "id": "perkUrbanCombatJumping",
      "text_schluessel": "ulmBookUrbanCombat4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Gassenkampf, Teil IV"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil IV"
     },
     {
      "id": "perkUrbanCombatLandMines",
@@ -1504,14 +1504,14 @@
       }
      ],
      "komplett": false,
-     "name": "Gassenkampf, Teil V"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil V"
     },
     {
      "id": "perkUrbanCombatAdrenalineRush",
      "text_schluessel": "ulmBookUrbanCombat6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Gassenkampf, Teil VI"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil VI"
     },
     {
      "id": "perkUrbanCombatRoomClearing",
@@ -1531,19 +1531,19 @@
       }
      ],
      "komplett": false,
-     "name": "Gassenkampf, Teil VII"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch, Teil VII"
     },
     {
      "id": "perkUrbanCombatComplete",
      "text_schluessel": "ulmBookUrbanCombatCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Gassenkampf: Das ganze Werk"
+     "name": "Rabenmark Center: Gassenkampf-Handbuch: Das ganze Werk"
     }
    ]
   },
   "skillTechJunkie": {
-   "name": "Lötkolben-Hefte der Bastler",
+   "name": "Lurschs 3D-Druck: Bastlerhefte",
    "buecher": [
     {
      "id": "perkTechJunkie1Damage",
@@ -1557,7 +1557,7 @@
       }
      ],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil I"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil I"
     },
     {
      "id": "perkTechJunkie2Maintenance",
@@ -1571,35 +1571,35 @@
       }
      ],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil II"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil II"
     },
     {
      "id": "perkTechJunkie3APAmmo",
      "text_schluessel": "ulmBookTechJunkie3Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil III"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil III"
     },
     {
      "id": "perkTechJunkie4Shells",
      "text_schluessel": "ulmBookTechJunkie4Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil IV"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil IV"
     },
     {
      "id": "perkTechJunkie5Repulsor",
      "text_schluessel": "ulmBookTechJunkie5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil V"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil V"
     },
     {
      "id": "perkTechJunkie6BatonCharge",
      "text_schluessel": "ulmBookTechJunkie6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil VI"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil VI"
     },
     {
      "id": "perkTechJunkie7Hydraulics",
@@ -1631,7 +1631,7 @@
       }
      ],
      "komplett": false,
-     "name": "Lötkolben-Hefte der Bastler, Teil VII"
+     "name": "Lurschs 3D-Druck: Bastlerhefte, Teil VII"
     },
     {
      "id": "perkTechJunkie8Complete",
@@ -1645,12 +1645,12 @@
       }
      ],
      "komplett": true,
-     "name": "Lötkolben-Hefte der Bastler: Das ganze Werk"
+     "name": "Lurschs 3D-Druck: Bastlerhefte: Das ganze Werk"
     }
    ]
   },
   "skillBarBrawling": {
-   "name": "Schankraum-Schläger",
+   "name": "Tonis Bar: Geschichten vom Tresen",
    "buecher": [
     {
      "id": "perkBarBrawling1BasicMoves",
@@ -1664,21 +1664,21 @@
       }
      ],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil I"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil I"
     },
     {
      "id": "perkBarBrawling2DropABomb",
      "text_schluessel": "ulmBookBarBrawling2Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil II"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil II"
     },
     {
      "id": "perkBarBrawling3KillerInstinct",
      "text_schluessel": "ulmBookBarBrawling3Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil III"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil III"
     },
     {
      "id": "perkBarBrawling4FinishingMoves",
@@ -1692,40 +1692,40 @@
       }
      ],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil IV"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil IV"
     },
     {
      "id": "perkBarBrawling5AdrenalineHealing",
      "text_schluessel": "ulmBookBarBrawling5Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil V"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil V"
     },
     {
      "id": "perkBarBrawling6RageMode",
      "text_schluessel": "ulmBookBarBrawling6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil VI"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil VI"
     },
     {
      "id": "perkBarBrawling7BoozedUp",
      "text_schluessel": "ulmBookBarBrawling7Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Schankraum-Schläger, Teil VII"
+     "name": "Tonis Bar: Geschichten vom Tresen, Teil VII"
     },
     {
      "id": "perkBarBrawling8Complete",
      "text_schluessel": "ulmBookBarBrawlingCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Schankraum-Schläger: Das ganze Werk"
+     "name": "Tonis Bar: Geschichten vom Tresen: Das ganze Werk"
     }
    ]
   },
   "skillSpearHunter": {
-   "name": "Speerwurf der Auenjäger",
+   "name": "Die Auenjäger vom Äpfelbach-Hof",
    "buecher": [
     {
      "id": "perkSpearHunter1Damage",
@@ -1739,7 +1739,7 @@
       }
      ],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil I"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil I"
     },
     {
      "id": "perkSpearHunter2Maintenance",
@@ -1753,7 +1753,7 @@
       }
      ],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil II"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil II"
     },
     {
      "id": "perkSpearHunter3Bleed",
@@ -1767,7 +1767,7 @@
       }
      ],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil III"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil III"
     },
     {
      "id": "perkSpearHunter4KillMove",
@@ -1781,7 +1781,7 @@
       }
      ],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil IV"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil IV"
     },
     {
      "id": "perkSpearHunter5RapidStrike",
@@ -1795,40 +1795,40 @@
       }
      ],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil V"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil V"
     },
     {
      "id": "perkSpearHunter6PenetratingShaft",
      "text_schluessel": "ulmBookSpearHunter6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil VI"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil VI"
     },
     {
      "id": "perkSpearHunter7QuickStrike",
      "text_schluessel": "ulmBookSpearHunter7Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Speerwurf der Auenjäger, Teil VII"
+     "name": "Die Auenjäger vom Äpfelbach-Hof, Teil VII"
     },
     {
      "id": "perkSpearHunter8Complete",
      "text_schluessel": "ulmBookSpearHunterCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Speerwurf der Auenjäger: Das ganze Werk"
+     "name": "Die Auenjäger vom Äpfelbach-Hof: Das ganze Werk"
     }
    ]
   },
   "skillSledgeSaga": {
-   "name": "Die Schmiedehammer-Saga",
+   "name": "Kalkwerk Aschendorf: Das Hammerbuch",
    "buecher": [
     {
      "id": "perkSledgeSagaKnockdown",
      "text_schluessel": "ulmBookSledgeSaga1Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil I"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil I"
     },
     {
      "id": "perkSledgeSagaDegradation",
@@ -1842,14 +1842,14 @@
       }
      ],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil II"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil II"
     },
     {
      "id": "perkSledgeSagaCrippledMorale",
      "text_schluessel": "ulmBookSledgeSaga3Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil III"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil III"
     },
     {
      "id": "perkSledgeSagaPulverizingFinishers",
@@ -1863,7 +1863,7 @@
       }
      ],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil IV"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil IV"
     },
     {
      "id": "perkSledgeSagaSavageReaper",
@@ -1877,14 +1877,14 @@
       }
      ],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil V"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil V"
     },
     {
      "id": "perkSledgeSagaConcussiveStrike",
      "text_schluessel": "ulmBookSledgeSaga6Desc",
      "effekte": [],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil VI"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil VI"
     },
     {
      "id": "perkSledgeSagaArmorCrusher",
@@ -1898,14 +1898,14 @@
       }
      ],
      "komplett": false,
-     "name": "Die Schmiedehammer-Saga, Teil VII"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch, Teil VII"
     },
     {
      "id": "perkSledgeSagaComplete",
      "text_schluessel": "ulmBookSledgeSagaCompleteDesc",
      "effekte": [],
      "komplett": true,
-     "name": "Die Schmiedehammer-Saga: Das ganze Werk"
+     "name": "Kalkwerk Aschendorf: Das Hammerbuch: Das ganze Werk"
     }
    ]
   }
