@@ -140,14 +140,18 @@ def mat(farbe, zust):
         L = d.mean(-1, keepdims=True); lack = np.array([38.0, 62.0, 44.0]) * np.clip(L / 42.0, 0.55, 1.6) ** 0.8
         d = lack * (1 - rostig[..., None] * 0.85) + d * rostig[..., None] * 0.85
         a[..., 1] = np.clip(a[..., 1] * 0.82, 0, 255)       # Lack etwas glatter
-    st = {"heil": 0.0, "verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.45}[zust]
+    st = {"heil": 0.0, "verwittert": 0.9, "beschaedigt": 1.3, "zerstoert": 1.6}[zust]
     rp = os.path.join(PH.ROOT, "rusty_metal_02_diff_2k.jpg")
     if st > 0 and os.path.exists(rp):
-        ro = np.asarray(Image.open(rp).convert("RGB").resize((2048, 2048)), np.float32) * np.array([0.85, 0.78, 0.74])
-        m = np.clip((_rausch(rng, (14, 14), 2048) - (0.60 - 0.07 * st)) * 3.5, 0, 1) * (0.45 + 0.2 * st)
-        m = np.maximum(m, np.clip(rostig * (0.5 + 0.35 * st), 0, 1))                          # vorhandener Rost breitet sich aus
-        d = d * (1 - 0.10 * st) * (1 - m[..., None]) + ro * m[..., None]
-        a[..., 1] = np.clip(a[..., 1] + 22 * st, 0, 255)
+        ro = np.asarray(Image.open(rp).convert("RGB").resize((2048, 2048)), np.float32) * np.array([0.6, 0.47, 0.4])   # dunkelbraun statt ocker (Pruefstelle: kein Orange-Rost)
+        # BB1 1812b: Zustaende auf 10 m kaum zu unterscheiden -> Rost grossflaechiger, Grundton je Stufe brauner/matter
+        m = np.clip((_rausch(rng, (14, 14), 2048) - (0.52 - 0.1 * st)) * 3.0, 0, 1) * (0.6 + 0.25 * st)
+        m = np.maximum(m, np.clip(rostig * (0.6 + 0.4 * st), 0, 1))                           # vorhandener Rost breitet sich aus
+        m = np.clip(m + 0.12 * st * _rausch(rng, (40, 40), 2048), 0, 1)                         # feine Rostpunkte ueberall
+        film = np.array([64.0, 46.0, 34.0]); k = 0.16 * st                                       # brauner Oxidfilm ueber dem Lack
+        d = (d * (1 - k) + film * k) * (1 - 0.08 * st)
+        d = d * (1 - m[..., None]) + ro * m[..., None]
+        a[..., 1] = np.clip(a[..., 1] + 30 * st, 0, 255); a[..., 2] = np.clip(a[..., 2] * (1 - 0.25 * min(st, 1.2)), 0, 255)
     M = Mat("ls_eisentor_%s_%s" % key, "x", custom=(_jpg(d), _jpg(nn, 92), _jpg(a)), metal=1.0, rough=1.0); M.noatlas = True
     _MC[key] = M
     return M
@@ -259,7 +263,7 @@ def baue(form, farbe, lage, zust, out):
         n, h = fluegel(sg, k, sx, riegel)
         einfuegen(M, mt, h, t=(xb, 0, zp))                                     # Bandlaschen fest am Pfosten
         if zust in ("beschaedigt", "zerstoert"):
-            L = abs(n["P"][:, 0]).max(); A = (0.06 if zust == "beschaedigt" else 0.10) * float(rng.choice([-1, 1]))
+            L = abs(n["P"][:, 0]).max(); A = (0.09 if zust == "beschaedigt" else 0.12) * float(rng.choice([-1, 1]))
             if kn == "blatt" or zust == "zerstoert":
                 n = delle(n, rng, -sg * rng.uniform(0.3, 0.7) * L, rng.uniform(0.7, 1.4), A, 0.22)
             xs = stabmitten(n, sg)
@@ -267,7 +271,7 @@ def baue(form, farbe, lage, zust, out):
                 xb_ = xs[int(rng.integers(len(xs)))]                             # ein Stab verbogen
                 n = unterteilen(n, lambda c: (np.abs(c[:, 0] - xb_) < 0.03) & (c[:, 1] > 0.2) & (c[:, 1] < 2.0))
                 s = np.abs(n["P"][:, 0] - xb_) < 0.03; yy = np.clip((n["P"][:, 1] - 0.22) / 1.7, 0, 1)
-                n["P"][s, 0] += 0.022 * np.sin(np.pi * yy[s]) * float(rng.choice([-1, 1])); n["P"][s, 2] += (0.05 if zust == "beschaedigt" else 0.12) * np.sin(np.pi * yy[s])
+                n["P"][s, 0] += 0.022 * np.sin(np.pi * yy[s]) * float(rng.choice([-1, 1])); n["P"][s, 2] += (0.08 if zust == "beschaedigt" else 0.12) * np.sin(np.pi * yy[s])
             if zust == "zerstoert" and kn == "blatt" and len(xs) > 3:
                 i0 = int(rng.integers(1, len(xs) - 2)); n = staebe_raus(n, xs[i0:i0 + 2])
         B = Mesh(); einfuegen(B, mt, n)
