@@ -152911,7 +152911,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten.glb",
@@ -152955,7 +152955,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten_beschaedigt.glb",
@@ -152999,7 +152999,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.689
+   "schwenkraum_m": 0.724
   },
   "ls_block_feuerwehr_hallentor_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten_verwittert.glb",
@@ -153043,7 +153043,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_hinten_zerstoert.glb",
@@ -153055,7 +153055,7 @@
    "masse_m": [
     2.98,
     2.98,
-    0.413
+    0.458
    ],
    "unterkante_y": 0.01,
    "lage": "hinten",
@@ -153126,7 +153126,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte_beschaedigt.glb",
@@ -153170,7 +153170,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.689
+   "schwenkraum_m": 0.724
   },
   "ls_block_feuerwehr_hallentor_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte_verwittert.glb",
@@ -153214,7 +153214,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_mitte_zerstoert.glb",
@@ -153226,7 +153226,7 @@
    "masse_m": [
     2.98,
     2.98,
-    0.58
+    0.642
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -153297,7 +153297,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn_beschaedigt.glb",
@@ -153341,7 +153341,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.689
+   "schwenkraum_m": 0.724
   },
   "ls_block_feuerwehr_hallentor_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn_verwittert.glb",
@@ -153385,7 +153385,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 2.4,
-   "schwenkraum_m": 0.687
+   "schwenkraum_m": 0.718
   },
   "ls_block_feuerwehr_hallentor_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/feuerwehr_hallentor_alt/ls_block_feuerwehr_hallentor_3x3_vorn_zerstoert.glb",
@@ -153397,7 +153397,7 @@
    "masse_m": [
     2.98,
     2.98,
-    0.414
+    0.458
    ],
    "unterkante_y": 0.01,
    "lage": "vorn",

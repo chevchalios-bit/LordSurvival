@@ -21,6 +21,7 @@ from glbbau import Mesh, Mat, write_glb
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from p77_jva_sicherheitstuer_alt import spiegeln, jp
 import p46_stahltuer_alt as P46
+import p60_holztuer_alt as P60
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p78"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
@@ -34,7 +35,7 @@ FT = 0.05
 XL = -B3 / 2 + ZB                        # linke Bandachse
 WL = (B3 - 2 * ZB - 0.012) / 4           # Fluegelbreite
 Y0, Y1 = 0.025, H3 - ZS - 0.01
-YW0, YW1 = 2.02, 2.68                     # Fenster
+YW0, YW1 = 1.98, 2.78                     # Fenster (alt: fast bis unter den Sturz)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 TQ = ("fab-angeglichen:old_planks_02 (Original mat_rahmen_lack_feuerwehr unbelegt; Brettbild eigen, Lack auf Altton 90/36/37), "
       "cc0:concrete_wall_006 (Umfassung), cc0:stahl_verzinkt_rostadern (Beschlaege)")
@@ -59,7 +60,7 @@ def brettbild(st, k, seite):
     streif = r(48, W // 3, Image.BILINEAR)                                               # Faserstreifen laengs
     nb = 6; bb = WL / nb; bi = np.minimum((xs / bb).astype(int), nb - 1)
     bt = rng.uniform(-0.07, 0.07, nb)[bi]                                                  # Brett-Ton
-    base = np.array(((150, 46, 44), (142, 58, 54), (138, 56, 52))[v], np.float32)          # Vorschau-Ton (Spiel ~90/36/37)
+    base = np.array(((122, 37, 36), (118, 50, 46), (114, 48, 44))[v], np.float32)          # gemessen gegen Altbild (Tafel 90/38/38)
     col = base[None, None] * (1 + bt + 0.05 * g + 0.06 * (streif - 0.5) + 0.12 * (r(10, 3) - 0.5))[..., None]
     nut = np.exp(-(((xs % bb) - 0.0) / 0.0025) ** 2) + np.exp(-(((xs % bb) - bb) / 0.0025) ** 2)
     col *= (1 - 0.55 * np.clip(nut, 0, 1))[..., None]
@@ -67,14 +68,15 @@ def brettbild(st, k, seite):
     unten = np.clip((0.45 - ys) / 0.45, 0, 1) ** 1.5 * (0.5 + 0.5 * r(16, 12)) * (0.5 + 0.25 * v)
     col = col * (1 - unten[..., None] * 0.45) + np.array((62, 46, 36), np.float32) * unten[..., None] * 0.45
     schleier = np.clip(r(14, 5) * 0.7 + r(60, 20) * 0.3 - (0.52 - 0.08 * v), 0, 1) * 1.8
-    col = col * (1 - np.clip(schleier, 0, 1)[..., None] * 0.25)
-    holz = np.array((122, 116, 104), np.float32) * (1 + 0.15 * g)[..., None]                  # graues Altholz unter dem Lack
+    col = col * (1 - np.clip(schleier, 0, 1)[..., None] * 0.42)                              # dunkle Wischwolken (dunkler als Grund)
+    holz = np.array((96, 88, 76), np.float32) * (1 + 0.15 * g)[..., None]                  # graues Altholz unter dem Lack
     ab = np.zeros((H, W), np.float32)
     if v:
-        kante = np.exp(-np.minimum(xs, WL - xs) / 0.01) + np.exp(-np.minimum(ys, hl - ys) / 0.015) + 0.8 * np.clip(nut, 0, 1)
-        ab = np.clip(kante * (r(200, 30) * 1.3 - 0.5) * (1.4 + 0.6 * (v - 1)), 0, 1)
-        flk = np.clip(r(300, 60) * r(70, 14) * 2.0 - (1.2 - 0.12 * v), 0, 1) * 5         # kleine Abblaetterungen (kein Tarnmuster)
-        ab = np.clip(ab + flk * (ys < hl * 0.8), 0, 1)
+        zone = np.clip((0.55 - ys) / 0.25, 0, 1)                                          # Bodenzone
+        band = sum(np.exp(-((ys - yb) / 0.07) ** 2) for yb in (0.35, 1.45, 2.55)) * np.exp(-xs / 0.14)
+        kante = np.exp(-np.minimum(xs, WL - xs) / 0.008) + np.exp(-ys / 0.02) + 0.9 * np.clip(nut, 0, 1) * zone + band
+        cl = np.clip(r(40, 8) * 1.4 - 0.45, 0, 1) * 1.6                                     # nur in Nestern
+        ab = np.clip(np.clip(kante + zone * 0.8, 0, 1.5) * cl * (r(260, 50) * 1.4 - 0.35) * (1.6 + 0.6 * (v - 1)), 0, 1)
         bleich = 0.12 + 0.08 * (v - 1)
         col = col * (1 - bleich) + np.array((170, 120, 110), np.float32) * bleich
     col = col * (1 - ab[..., None]) + holz * ab[..., None]
@@ -94,7 +96,7 @@ def brettbild(st, k, seite):
     gy, gx = np.gradient(hoehe * 2.0)
     nrm = np.dstack([-gx, gy, np.ones_like(gx)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
     nm = Image.fromarray(((nrm * 0.5 + 0.5) * 255).astype(np.uint8))
-    rough = np.clip(0.55 + 0.1 * (streif - 0.5) + 0.3 * ab + 0.1 * schleier + 0.1 * v, 0, 1)
+    rough = np.clip(0.26 + 0.08 * (streif - 0.5) + 0.45 * ab + 0.12 * schleier + 0.12 * v, 0, 1)   # Lack glaenzend (alt: Glanzstreifen)
     orm = Image.fromarray(np.dstack([np.full((H, W), 255, np.uint8), (rough * 255).astype(np.uint8), np.zeros((H, W), np.uint8)])).resize((256, 1024))
     m = Mat("ls_fwt_brett_%s_%d_%d" % (seite, st, k), "x", custom=(jp(img), jp(nm.resize((256, 1024))), jp(orm)), metal=1.0, rough=1.0, uv=1.0)
     m.noatlas = True; _C[key] = m
@@ -141,7 +143,7 @@ def fluegel(m, st, k, rng):
     """Fluegel k (0..3, links nach rechts) lokal: x 0..WL ab Bandkante, z 0 = Blattmitte. Rechts (k>=2) wird danach gespiegelt."""
     B = Mesh(); zv = FT / 2
     mv, mh = brettbild(st, k, "vorn"), brettbild(st, k, "hinten")
-    st_, sp = 0.09, 0.03                                                                    # Fensterholm, Sprosse
+    st_, sp = 0.07, 0.025                                                                   # Fensterholm, Sprosse
     xm = WL / 2
     for n, mat, z in ((1, mv, zv), (-1, mh, -zv)):
         flaeche(B, mat, 0, WL, Y0, YW0, z, n, n); flaeche(B, mat, 0, WL, YW1, Y1, z, n, n)
@@ -151,13 +153,8 @@ def fluegel(m, st, k, rng):
     for (a, b) in ((st_, xm - sp), (xm + sp, WL - st_)):                                  # Fensterlaibungen
         for (c, d) in ((YW0, YW0 + 0.003), (YW1 - 0.003, YW1)): B.box(m["kante"], a, b, c, d, -zv + 0.001, zv - 0.001, ch=0.0, col=False)
         for x in (a, b - 0.003): B.box(m["kante"], x, x + 0.003, YW0, YW1, -zv + 0.001, zv - 0.001, ch=0.0, col=False)
-        kaputt = (st == 2 and k == 1 and a < xm) or (st == 3 and k in (1, 3))
-        if not kaputt:
-            B.box(m["glas"], a, b, YW0, YW1, -0.004, 0.004, ch=0.0, col=False)
-        elif st == 2:                                                                    # eingeschlagen: Scherben am Rand
-            for (p0, p1, p2) in (((a, YW0), (a + 0.09, YW0), (a, YW0 + 0.2)), ((b, YW1), (b - 0.12, YW1), (b, YW1 - 0.16)), ((a, YW1), (a + 0.06, YW1), (a, YW1 - 0.1)), ((b, YW0), (b, YW0 + 0.13), (b - 0.07, YW0))):
-                B.tri(m["glas"], (p0[0], p0[1], 0.0), (p1[0], p1[1], 0.0), (p2[0], p2[1], 0.0), hint=np.array([0, 0, 1.0]))
-                B.tri(m["glas"], (p0[0], p0[1], 0.0), (p1[0], p1[1], 0.0), (p2[0], p2[1], 0.0), hint=np.array([0, 0, -1.0]))
+        zs_ = ZUSTAENDE[st] if ((st == 2 and k == 1 and a < xm) or (st == 3 and k in (1, 2))) else ("verwittert" if st else "heil")
+        P60.scheibe(B, P60.glas_mat(zs_, web=(k == 0 and a < xm)), a, b, YW0, YW1, 0.0, zs_, rng)
         for sz in (1, -1):                                                                  # Kittleiste/Fensterrahmen innen
             for (c, d) in ((YW0, YW0 + 0.022), (YW1 - 0.022, YW1)): B.box(m["rahmen"], a, b, c, d, sz * 0.004, sz * 0.016, ch=0.002, col=False)
             for x in (a, b - 0.022): B.box(m["rahmen"], x, x + 0.022, YW0, YW1, sz * 0.004, sz * 0.016, ch=0.002, col=False)
@@ -167,18 +164,25 @@ def fluegel(m, st, k, rng):
     # Faltbaender (an der Bandkante dieses Fluegels), Riegelbolzen unten, Stangengriff an den mittleren Fluegeln
     for y in (0.35, 1.45, 2.55):
         for sz in (1, -1):
+            if st == 3 and k == 2 and y > 2:                                                 # Faltband oben ausgerissen: Lappen verbogen, Holz gesplittert
+                mk = B.mark(); B.box(m["zink"], 0.0, 0.11, -0.03, 0.03, *((0.0, 0.006) if sz > 0 else (-0.006, 0.0)), ch=0.002, col=False)
+                w_ = sz * math.radians(-35); R = np.array([[math.cos(w_), 0, math.sin(w_)], [0, 1, 0], [-math.sin(w_), 0, math.cos(w_)]])
+                B.xform(mk, R, (0.0, y, sz * zv))
+                continue
             B.box(m["zink"], 0.0, 0.11, y - 0.03, y + 0.03, sz * zv, sz * (zv + 0.006), ch=0.002, col=False)
             for x in (0.03, 0.08): A.kalotte(B, m["niet"], x, y, sz * (zv + 0.006), 0.006, sz)
     if k in (0, 3):
         B.box(m["zink"], 0.05, 0.1, 0.06, 0.3, zv + 0.018, zv + 0.03, ch=0.003, col=False)
         B.tube(m["zink"], (0.075, 0.07, zv + 0.034), (0.075, 0.3, zv + 0.034), 0.009, segs=8, caps=True, col=False)
-    if k in (1, 2):
-        for y in (1.1, 1.75): B.tube(m["zink"], (WL - 0.06, y, zv), (WL - 0.06, y, zv + 0.06), 0.009, segs=8, caps=True, col=False)
-        B.tube(m["zink"], (WL - 0.06, 1.05, zv + 0.06), (WL - 0.06, 1.8, zv + 0.06), 0.013, segs=10, caps=True, col=False)
-        B.tube(m["zink"], (WL - 0.06, 1.35, -zv), (WL - 0.06, 1.35, -zv - 0.05), 0.01, segs=8, caps=True, col=False)
-        B.tube(m["zink"], (WL - 0.06, 1.35, -zv - 0.05), (WL - 0.2, 1.35, -zv - 0.05), 0.01, segs=8, caps=True, col=False)
+    if k in (1, 2):                                                                         # kurze Buegelgriffe (~40 cm) dicht an der Mittelfuge
+        xg = WL - 0.045
+        for y in (1.12, 1.52): B.tube(m["zink"], (xg, y, zv), (xg, y, zv + 0.055), 0.009, segs=8, caps=True, col=False)
+        B.tube(m["zink"], (xg, 1.1, zv + 0.055), (xg, 1.54, zv + 0.055), 0.012, segs=10, caps=True, col=False)
+        for sz in (1, -1): B.box(m["zink"], xg - 0.02, xg + 0.02, 1.08, 1.13, sz * zv, sz * (zv + 0.004), ch=0.001, col=False); B.box(m["zink"], xg - 0.02, xg + 0.02, 1.51, 1.56, sz * zv, sz * (zv + 0.004), ch=0.001, col=False)
+    if k == 1: B.box(m["rahmen"], WL - 0.012, WL + 0.03, Y0 + 0.01, Y1 - 0.005, zv, zv + 0.012, ch=0.003, col=False)          # Schlagleiste vorn (deckt die Mittelfuge)
+    if k == 2: B.box(m["rahmen"], WL - 0.012, WL + 0.03, Y0 + 0.01, Y1 - 0.005, -zv - 0.012, -zv, ch=0.003, col=False)        # Schlagleiste hinten
     if st >= 2 and k in (1, 2):
-        P46.knick(B, WL, 0.03 if st == 2 else 0.05, rng)
+        P46.knick(B, WL, 0.07 if st == 2 else 0.06, rng)
     B.cols.append(("box", (0.0, WL, Y0, Y1, -zv, zv)))
     return B
 
@@ -219,7 +223,7 @@ def baue(lage, zust, out, grund=False):
         b = sg * a
         e0 = np.array([XL, 0, zf]) + Ry(b) @ np.array([WL, 0, 0])
         e3 = np.array([xr, 0, zf]) + Ry(-b) @ np.array([-WL, 0, 0])
-        return [(b, np.array([XL, 0, zf])), (-b, e0), (-b, np.array([xr, 0, zf])), (b, e3)]
+        return [(b, np.array([XL, 0, zf])), (-b, e0), (b, e3), (-b, np.array([xr, 0, zf]))]     # k0 aussen links, k1 innen links, k2 innen rechts, k3 aussen rechts
     extras = dict(block_masse=[3, 3, 1], lage=lage, zustand=zust, variante="feuerwehr", bauart="falttor_3x3", remaster_von_alt=True,
                   alt_masse_m=[3.0, 3.0, 0.36], oeffnung_licht=[round(B3 - 2 * ZB - 0.02, 3), round(Y1 - 0.02, 3)], oeffnet="falten",
                   braucht_strom=False, verbrauch_w=0, strom_fallback="keiner", textur_quelle=TQ,
@@ -228,10 +232,10 @@ def baue(lage, zust, out, grund=False):
         pose = lagen(math.radians(28))
         for k in (0, 1):
             a, t = pose[k]; F[k].xform(({}, 0), Ry(a), t)
-        F[2].xform(({}, 0), Ry(-sg * math.radians(6)), (xr, 0, zf))
+        F[3].xform(({}, 0), Ry(-sg * math.radians(6)), (xr, 0, zf))
         e = np.array([xr, 0, zf]) + Ry(-sg * math.radians(6)) @ np.array([-WL, 0, 0])
-        w = math.radians(-3.0); Rz = np.array([[math.cos(w), -math.sin(w), 0], [math.sin(w), math.cos(w), 0], [0, 0, 1.0]])
-        F[3].xform(({}, 0), Ry(sg * math.radians(22)) @ Rz, (e[0], -0.015, e[2]))
+        w = math.radians(3.0); Rz = np.array([[math.cos(w), -math.sin(w), 0], [math.sin(w), math.cos(w), 0], [0, 0, 1.0]])
+        F[2].xform(({}, 0), Ry(sg * math.radians(22)) @ Rz, (e[0], -0.015, e[2]))      # innen rechts: oberes Band ausgerissen, sackt zur Mitte
         for f in F: P46.merge(M, f)
         M.einpassen((-1.5, 0.0, -0.5), (1.5, 3.0, 0.5), rand=0.01)
         os.environ["LS_COLNAME"] = "-colonly"
