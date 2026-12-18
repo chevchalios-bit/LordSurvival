@@ -35,16 +35,70 @@ def mats(zust):
     st = ZUST.index(zust)
     verw = st > 0
     return dict(
-        blatt=PH.mat("metal_plate_02", 2.2, name="ls_kr_blatt_%d" % min(st, 2), n=1024, tint=(226, 228, 224), grau=0.85, ruhig=0.6, flach=0.85, ausschnitt=(0.31, 0.31, 0.37, 0.37),
-                     dunkel=1.0 - 0.05 * st, metal=0.15, rough_add=0.15 + 0.05 * st),
+        blatt=blatt_mat(st),
         zarge=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_kr_zarge_%d" % min(st, 2), n=512, metal=0.9, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                      **(dict(rost_von="rusty_metal_02", rost=0.25 + 0.1 * st, rost_fein=2, rost_ton=0.5, rough_add=0.2) if verw else {})),
         chrom=PH.mat("ls_chrom_matt", 1.0, name="ls_kr_chrom_%d" % min(st, 2), n=256, metal=0.7, dunkel=1.5, rough_add=0.08 * st),
-        tritt=PH.farbe("ls_kr_tritt_%d" % min(st, 2), (150 - 12 * st, 150 - 14 * st, 148 - 16 * st), rough=0.35 + 0.08 * st, metal=0.85),
+        tritt=tritt_mat(st),
         hebel=PH.farbe("ls_kr_hebel", (20, 20, 21), rough=0.45, metal=0.3),
         gummi=PH.farbe("ls_kr_dichtung", (18, 18, 18), rough=0.85),
         rot=PH.farbe("ls_kr_notoeffner", (150, 22, 18), rough=0.4),
         spuren=spuren_mat(zust))
+
+
+_B = {}
+
+
+def _rausch(rng, N, g):
+    from PIL import Image
+    return np.asarray(Image.fromarray((rng.random((g, g)) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255 - 0.5
+
+
+def _png(a):
+    from PIL import Image
+    b = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(b, "PNG"); return b.getvalue()
+
+
+def _hoehe_normal(h, k):
+    gy, gx = np.gradient(h); n = np.dstack([-gx * k, -gy * k, np.ones_like(h)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
+    return (n * 0.5 + 0.5) * 255
+
+
+def blatt_mat(st):
+    """Gebrochenes Grauweiss mit feiner Struktur (Orangenhaut-Lack auf Isopaneel, Pruefstelle 18.12.: nicht reinweiss/glatt),
+    leichte Wolken; UV deckt das ganze Blatt einmal ab (keine Kachelfugen)."""
+    if st in _B: return _B[st]
+    rng = np.random.default_rng(870 + st); N = 1024
+    wolke = _rausch(rng, N, 6) * 0.6 + _rausch(rng, N, 20) * 0.4
+    korn = _rausch(rng, N, 360) * 0.6 + _rausch(rng, N, 160) * 0.4
+    base = np.array([206, 206, 199], np.float32) - np.array([6, 8, 14], np.float32) * st
+    a = base[None, None, :] * (1 + 0.07 * wolke[..., None] + 0.05 * korn[..., None])
+    nm = _hoehe_normal(korn * 1.0 + wolke * 0.2, 2.6)
+    orm = np.dstack([np.full((N, N), 255.0), np.clip(150 + 40 * korn + 20 * st, 0, 255), np.full((N, N), 10.0)])
+    g = Mat("ls_kr_blatt_%d" % st, "x", custom=(_png(a), _png(nm), _png(orm)), metal=1.0, rough=1.0, uv=1.0); g.noatlas = True
+    _B[st] = g; return g
+
+
+def tritt_mat(st):
+    """Edelstahl-Trittblech hell gebuerstet, Kratzer und Schuhabrieb (Pruefstelle 18.12.)."""
+    key = ("t", st)
+    if key in _B: return _B[key]
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = np.random.default_rng(880 + st); W, Hh = 1024, 128
+    gb = _rausch(rng, 1024, 512)[:Hh, :] * 0.5 + np.repeat(_rausch(rng, 1024, 600)[:1, :], Hh, 0) * 0.8     # Buerststrich waagerecht
+    a = np.dstack([np.full((Hh, W), 178.0 - 8 * st)] * 3) * (1 + 0.06 * gb[..., None])
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im)
+    for _ in range(40 + 30 * st):                     # Kratzer hell/dunkel
+        x = rng.uniform(0, W); y = rng.uniform(0, Hh); L = rng.uniform(15, 120); c = (218, 218, 215, 150) if rng.random() < 0.8 else (120, 118, 114, 90)
+        d.line((x, y, x + L, y + rng.normal(0, 4)), fill=c, width=1)
+    lay = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for _ in range(5 + 3 * st):                      # Schuhabrieb (dunkle Gummistreifen)
+        x = rng.uniform(0, W); y = rng.uniform(Hh * 0.35, Hh); dl.ellipse((x - rng.uniform(15, 40), y - 5, x + rng.uniform(15, 40), y + 5), fill=(50, 48, 46, int(rng.uniform(40, 90))))
+    im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(2.5)))
+    nm = np.dstack([np.full((Hh, W), 128.0), 128 + 10 * gb, np.full((Hh, W), 255.0)])
+    orm = np.dstack([np.full((Hh, W), 255.0), np.clip(85 + 40 * gb + 15 * st, 0, 255), np.full((Hh, W), 235.0)])
+    g = Mat("ls_kr_tritt_%d" % st, "x", custom=(_png(np.asarray(im.convert("RGB"), np.float32)), _png(nm), _png(orm)), metal=1.0, rough=1.0, uv=1.0); g.noatlas = True
+    _B[key] = g; return g
 
 
 def spuren_mat(zust):
@@ -56,11 +110,13 @@ def spuren_mat(zust):
     rng = np.random.default_rng(zlib.crc32(("kr" + zust).encode()))
     W, Hh = 900, 1000; im = Image.new("RGBA", (W, Hh), (0, 0, 0, 0))
     q = 4; lay = Image.new("RGBA", (W // q, Hh // q), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for _ in range(int(40 * st)):                     # Schmutzflecken wie alt (grau-braun, unregelmaessig)
-        x, y = rng.uniform(0, W // q), rng.uniform(0, Hh // q); r = rng.uniform(1.5, 5) * (1 + 0.3 * (st - 0.8))
-        for _k in range(int(rng.integers(3, 8))):           # Fleckengruppe wie alt: mehrere kleine, kraeftige braun-graue Tupfer
-            cx, cy = x + rng.normal(0, r * 0.7), y + rng.normal(0, r * 0.7); rr = r * rng.uniform(0.2, 0.55)
-            d.ellipse((cx - rr, cy - rr * rng.uniform(0.6, 1.2), cx + rr, cy + rr), fill=(104, 88, 64, int(rng.uniform(90, 160))))
+    for _ in range(int(26 * st)):                     # Fleckengruppen wie alt (Schimmel-/Schmutzcharakter): Hof + viele Tupfer, braun-grau, unscharf
+        x, y = rng.uniform(0, W // q), rng.uniform(0, Hh // q); r = rng.uniform(3, 9) * (1 + 0.3 * (st - 0.8))
+        d.ellipse((x - r * 1.3, y - r, x + r * 1.3, y + r), fill=(120, 108, 84, int(rng.uniform(25, 45))))
+        for _k in range(int(rng.integers(6, 16))):
+            cx, cy = x + rng.normal(0, r * 0.6), y + rng.normal(0, r * 0.6); rr = rng.uniform(0.6, 2.2)
+            d.polygon([(cx + math.cos(t) * rr * rng.uniform(0.5, 1.5), cy + math.sin(t) * rr * rng.uniform(0.5, 1.5)) for t in np.linspace(0, 6.28, 7, endpoint=False)],
+                      fill=(int(rng.uniform(90, 120)), int(rng.uniform(80, 98)), int(rng.uniform(60, 76)), int(rng.uniform(80, 150))))
     for _ in range(int(6 * st)):                      # senkrechte Schlieren (abgelaufenes Wischwasser)
         x = rng.uniform(0, W // q); y = rng.uniform(0, Hh // q * 0.6); L = rng.uniform(20, 70)
         d.line((x, y, x + rng.normal(0, 1.5), y + L * 0.4), fill=(110, 100, 84, 22), width=1)
@@ -71,15 +127,18 @@ def spuren_mat(zust):
     for _ in range(int(14 * st)):                     # Fuss-/Wagenspuren unten (ueber dem Trittblech)
         cx, cy = rng.uniform(0.1, 0.9) * W // q, Hh // q * rng.uniform(0.80, 0.86); rr = rng.uniform(3, 8)
         d.ellipse((cx - rr * 1.6, cy - rr * 0.6, cx + rr * 1.6, cy + rr * 0.6), fill=(46, 42, 38, int(rng.uniform(50, 110))))
-    lay = lay.filter(ImageFilter.GaussianBlur(0.7)).resize((W, Hh), Image.BICUBIC); im = Image.alpha_composite(im, lay)
+    lay = lay.filter(ImageFilter.GaussianBlur(0.9)).resize((W, Hh), Image.BICUBIC); im = Image.alpha_composite(im, lay)
     if zust != "heil":                                # vergilbt + Rostlaeufer unter den Baendern
-        gelb = Image.new("RGBA", (W, Hh), (150, 126, 76, int(34 * st))); im = Image.alpha_composite(gelb, im)
+        gelb = Image.new("RGBA", (W, Hh), (150, 124, 74, int(36 * st))); im = Image.alpha_composite(gelb, im)
+        yy = np.linspace(0, 1, Hh)[:, None]; dr = np.zeros((Hh, W, 4), np.uint8); dr[..., :3] = (88, 74, 56)
+        dr[..., 3] = (np.clip((yy - 0.55) / 0.45, 0, 1) ** 1.5 * 120 * (st - 0.8) * np.ones((1, W))).astype(np.uint8)   # Grauschleier von unten
+        im = Image.alpha_composite(im, Image.fromarray(dr))
         d = ImageDraw.Draw(im)
         for yb in (0.25, 1.0, 1.75):
             v = int((1 - (yb - Y0) / (Y1 - Y0)) * Hh)
             for _ in range(3):
-                x = rng.uniform(6, 30); L = rng.uniform(40, 130) * st
-                d.line((x, v, x + rng.normal(0, 2), v + L), fill=(110, 62, 34, 120), width=int(rng.integers(2, 5)))
+                x = rng.uniform(40, 230); L = rng.uniform(40, 130) * st
+                d.line((x, v, x + rng.normal(0, 3), v + L * 1.5), fill=(118, 64, 32, 170), width=int(rng.integers(4, 9)))
     if zust in ("beschaedigt", "zerstoert"):          # Kratzer (Hubwagen) mit hellem Grund
         d = ImageDraw.Draw(im)
         for _ in range(int(18 * st)):
@@ -117,30 +176,30 @@ def zarge(M, m, zf):
 def blatt(m, zust, rng):
     """Blatt lokal: Bandachse x=0, Blatt x 0..BW, z=0 Blattmitte."""
     B = Mesh(); z1 = FT / 2
-    B.box(m["blatt"], 0.004, BW, Y0, Y1, -z1, z1 - 0.045, ch=0.006, col=False)   # Kasten duenner, Front als eigenes Raster (Dellen schneiden sonst durch)
+    B.box(m["blatt"], 0.004, BW, Y0, Y1, -z1, z1 - 0.075, ch=0.006, col=False)   # Kasten duenner, Front als eigenes Raster (Dellen schneiden sonst durch)
     xs = np.linspace(0.006, BW - 0.002, 2); ys = np.linspace(Y0 + 0.002, Y1 - 0.002, 2)
     dz = (lambda x, y: 0.0)
     if zust in ("beschaedigt", "zerstoert"):            # Hubwagen-Delle unten
-        cx, cy = rng.uniform(0.5, 1.3), rng.uniform(0.25, 0.45); t = 0.018 if zust == "beschaedigt" else 0.035
-        dz = lambda x, y: -t * max(0.0, 1 - math.hypot((x - cx) / 0.32, (y - cy) / 0.18)) ** 1.5
+        cx, cy = rng.uniform(0.6, 1.2), rng.uniform(0.45, 0.6); t = 0.05 if zust == "beschaedigt" else 0.06
+        dz = lambda x, y: -t * max(0.0, 1 - math.hypot((x - cx) / 0.42, (y - cy) / 0.24)) ** 1.2 - 0.012 * max(0.0, 1 - abs(y - cy) / 0.03) * max(0.0, 1 - abs(x - cx) / 0.5)
         xs = np.linspace(0.006, BW - 0.002, 40); ys = np.linspace(Y0 + 0.002, Y1 - 0.002, 50)
     xs = [0.004] + list(xs) + [BW]; ys = [Y0] + list(ys) + [Y1]
-    P = [[(x, y, (z1 - 0.045) if (i in (0, len(xs) - 1) or j in (0, len(ys) - 1)) else z1 + 0.0008 + dz(x, y)) for i, x in enumerate(xs)] for j, y in enumerate(ys)]
+    P = [[(x, y, (z1 - 0.075) if (i in (0, len(xs) - 1) or j in (0, len(ys) - 1)) else z1 + 0.0008 + dz(x, y)) for i, x in enumerate(xs)] for j, y in enumerate(ys)]
     UV = [[((x - 0.004) / (BW - 0.004), 1 - (y - Y0) / (Y1 - Y0)) for x in xs] for y in ys]
     B.gitter(m["blatt"], [[(x, y, z - 0.0006) for (x, y, z) in r] for r in P], UV, hint=np.array([0, 0, 1.0]))
     B.gitter(m["spuren"], P, UV, hint=np.array([0, 0, 1.0]))
     for (a, b, c, d) in ((0.0, BW, Y0 - 0.006, Y0 + 0.01), (0.0, BW, Y1 - 0.01, Y1 + 0.004), (0.0, 0.012, Y0, Y1), (BW - 0.012, BW + 0.004, Y0, Y1)):
         B.box(m["gummi"], a, b, c, d, -z1 - 0.004, -z1 + 0.02, ch=0.0, col=False)                  # umlaufende Dichtung (Stufenfalz hinten)
-    B.box(m["tritt"], 0.03, BW - 0.03, Y0 + 0.02, 0.30, z1 + 0.0015, z1 + 0.0035, ch=0.001, col=False)   # Trittblech Edelstahl
+    B.box(m["tritt"], 0.03, BW - 0.03, Y0 + 0.02, 0.20, z1 + 0.0015, z1 + 0.0035, ch=0.001, col=False)   # Trittblech Edelstahl
     for y in (0.25, 1.0, 1.75):                                                                     # 3 schwere Baender
         B.tube(m["chrom"], (-0.012, y - 0.08, z1 - 0.01), (-0.012, y + 0.08, z1 - 0.01), 0.022, segs=14, col=False)
         B.box(m["chrom"], -0.004, 0.24, y - 0.035, y + 0.035, z1, z1 + 0.008, ch=0.003, col=False)
         for xx in (0.07, 0.19): B.tube(m["chrom"], (xx, y, z1 + 0.008), (xx, y, z1 + 0.013), 0.009, segs=6, col=False)
     gx = BW - 0.08                                                                                  # Hebelverschluss (Gehaeuse + schwarzer T-Hebel wie alt)
-    B.box(m["chrom"], gx - 0.04, gx + 0.04, 0.95, 1.25, z1, z1 + 0.045, ch=0.008, col=False)
-    B.tube(m["hebel"], (gx, 1.08, z1 + 0.045), (gx, 1.08, z1 + 0.07), 0.016, segs=10, col=False)
-    B.box(m["hebel"], gx - 0.26, gx + 0.012, 1.065, 1.095, z1 + 0.062, z1 + 0.088, ch=0.008, col=False)
-    B.tube(m["chrom"], (gx, 1.18, z1 + 0.045), (gx, 1.18, z1 + 0.052), 0.011, segs=8, col=False)   # Schliesszylinder
+    B.box(m["hebel"], gx - 0.045, gx + 0.045, 0.80, 1.36, z1, z1 + 0.055, ch=0.01, col=False)          # grosse schwarze Platte (wie alt)
+    B.box(m["hebel"], gx - 0.03, gx + 0.03, 1.02, 1.10, z1 + 0.05, z1 + 0.085, ch=0.008, col=False)    # Lagerbock
+    B.box(m["hebel"], gx - 0.32, gx + 0.03, 1.03, 1.095, z1 + 0.07, z1 + 0.125, ch=0.014, col=False)  # dicker Quergriff nach links
+    B.tube(m["chrom"], (gx, 1.22, z1 + 0.05), (gx, 1.22, z1 + 0.056), 0.012, segs=8, col=False)      # Schliesszylinder
     B.box(m["chrom"], gx - 0.035, gx + 0.035, 0.95, 1.2, -z1 - 0.03, -z1, ch=0.006, col=False)    # innen: Notoeffner (rot)
     B.tube(m["rot"], (gx, 1.08, -z1 - 0.03), (gx, 1.08, -z1 - 0.09), 0.012, segs=8, col=False)
     B.tube(m["rot"], (gx, 1.08, -z1 - 0.09), (gx, 1.08, -z1 - 0.11), 0.045, segs=16, col=False)
@@ -168,18 +227,21 @@ def baue(lage, zust, out, nm, offen=False):
               textur_quelle="cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
               quellen=["Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"])
     if nm.endswith("_2x2"): ex["alt_masse_m"] = [2.0, 2.1, 0.23]
+    if nm.endswith("_2x2_offen"): ex["alt_masse_m"] = [2.0, 2.1, 1.721]
     if offen or zust == "zerstoert":
         mk = ({}, 0)
         if offen:
-            frei = 0.5 - auf * zf - FT / 2 - 0.02
-            a = auf * math.asin(min(1.0, frei / BW)); R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-            B.xform(mk, R, (xb, 0.0, zf)); info = "offen %d Grad (statisch, so weit die Zelle erlaubt)" % round(abs(math.degrees(a)))
+            a = auf * math.radians(90); R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+            B.xform(mk, R, (xb, 0.0, zf))
+            P_ = np.array([p for d in B.prims.values() for p in d["P"]]); B.xform(mk, None, (max(0.0, -0.998 - P_[:, 0].min()), 0.0, 0.0))   # Notoeffner nicht ueber die Zellkante
+            info = "offen 90 Grad (statisch, schwenkt wie alt aus der Zelle)"
         else:
             a = math.radians(rng.uniform(1.2, 2.0)); R = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
             frei = 0.5 - auf * zf - FT / 2 - 0.03; yaw = auf * min(math.radians(rng.uniform(6, 10)), math.asin(max(0.02, frei / BW)))
             Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
             B.xform(mk, Ry @ R, (xb, -0.012, zf)); info = "oberes Band ausgerissen, Blatt abgesackt und verkantet, Delle unten"
-        merge(M, B); M.einpassen((-1.0, 0.0, -0.5), (1.0, 2.0, 0.5), rand=0.0 if offen else 0.01)
+        merge(M, B)
+        if not offen: M.einpassen((-1.0, 0.0, -0.5), (1.0, 2.0, 0.5), rand=0.01)
         os.environ["LS_COLNAME"] = "-colonly"
         r = write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(ex, funktion="statisch", clips=[], zustand_info=info, **({"ruhelage": "offen"} if offen else {})))
         os.environ["LS_COLNAME"] = "-col"; return r

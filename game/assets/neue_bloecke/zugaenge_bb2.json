@@ -161054,7 +161054,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -161100,7 +161100,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -161141,7 +161141,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -161182,7 +161182,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "hinten",
@@ -161258,7 +161258,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -161299,7 +161299,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -161340,7 +161340,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -161416,7 +161416,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.58
+    1.924
    ],
    "unterkante_y": 0.0,
    "lage": "mitte",
@@ -161439,8 +161439,13 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "offen 14 Grad (statisch, so weit die Zelle erlaubt)",
-   "ruhelage": "offen"
+   "zustand_info": "offen 90 Grad (statisch, schwenkt wie alt aus der Zelle)",
+   "ruhelage": "offen",
+   "alt_masse_m": [
+    2.0,
+    2.1,
+    1.721
+   ]
   },
   "ls_block_kuehlraum_tuer_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/kuehlraumtuer_alt/ls_block_kuehlraum_tuer_2x2_vorn.glb",
@@ -161452,7 +161457,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -161493,7 +161498,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -161534,7 +161539,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.298
+    0.335
    ],
    "unterkante_y": 0.0,
    "lage": "vorn",
@@ -161575,7 +161580,7 @@
    "masse_m": [
     1.98,
     1.98,
-    0.306
+    0.315
    ],
    "unterkante_y": 0.01,
    "lage": "vorn",
