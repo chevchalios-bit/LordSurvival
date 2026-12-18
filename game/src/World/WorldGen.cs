@@ -653,7 +653,7 @@ public sealed partial class WorldGen
     public enum DigResult { Dug, TooDeep, Building, OpenedBunker }
 
     /// <summary>
-    /// Graben am nächsten Stützpunkt (Kapitel 04: freies Graben). Höchstens 6 m unter Ursprung.
+    /// Graben am nächsten Stützpunkt (Kapitel 04: freies Graben). Bis zum Grundgestein (Block-Limit, tiefster Punkt − 160 m), Lord 18.12.: nicht nur 6 m.
     /// Trifft die Grube eine Bunkerdecke, öffnet sich das Gelände darüber.
     /// </summary>
     /// <summary>Wie tief an einem Gitterpunkt gegraben wurde (m).</summary>
@@ -778,7 +778,6 @@ public sealed partial class WorldGen
                 }
             }
         }
-        if (nh < OriginalHeight(vx, vz) - 6f) return DigResult.TooDeep;
         SetDetail(i1, j1, DetailV1(i1, j1) - amount);
         return DigResult.Dug;
     }
@@ -787,7 +786,7 @@ public sealed partial class WorldGen
 
     public enum FillResult { Filled, TooHigh, Building, Hole }
 
-    /// <summary>Aufschütten am nächsten 1-m-Punkt (Plan Graben G2, Vorbild 7 Days). Höchstens 6 m über dem Ursprung, nicht auf Gebäudeflächen oder Bunkerlöchern.</summary>
+    /// <summary>Aufschütten am nächsten 1-m-Punkt (Plan Graben G2, Vorbild 7 Days). Höchstens bis zur Baugrenze, nicht auf Gebäudeflächen oder Bunkerlöchern.</summary>
     public FillResult Fill(float x, float z, float amount, out int vi, out int vj)
     {
         (vi, vj) = VertexOf(x, z);
@@ -795,7 +794,7 @@ public sealed partial class WorldGen
         float vx = -Half + i1, vz = -Half + j1;
         if (Obstacles.Inside(vx, vz, 1.0f)) return FillResult.Building;
         if (IsHole(vi, vj) || IsHole(vi - 1, vj - 1) || IsHole(vi - 1, vj) || IsHole(vi, vj - 1)) return FillResult.Hole;
-        if (Height(vx, vz) + amount > OriginalHeight(vx, vz) + 6f) return FillResult.TooHigh;
+        if (Height(vx, vz) + amount > BuildMaxY) return FillResult.TooHigh;
         SetDetail(i1, j1, DetailV1(i1, j1) + amount);
         return FillResult.Filled;
     }

@@ -75,10 +75,10 @@ public static partial class TestRunner
         bool raster = MathF.Abs(nahe - nahe0) < 1e-4f && halb < h0 - 0.4f && halb > tief + 0.01f
             && w.ChunkHasDetail((int)((fx + w.Half) / 64f), (int)((fz + w.Half) / 64f), 64f) && !w.ChunkHasDetail(0, 0, 64f);
         int f = 0; var res = WorldGen.FillResult.Filled;
-        while (f < 100 && res == WorldGen.FillResult.Filled) { res = w.Fill(fx, fz, 0.25f, out _, out _); f++; }
+        while (f < 4000 && res == WorldGen.FillResult.Filled) { res = w.Fill(fx, fz, 0.25f, out _, out _); f++; }
         float oben = w.Height(fx, fz);
-        bool zurueck = tief < h0 - 1.5f && res == WorldGen.FillResult.TooHigh && MathF.Abs(oben - (h0 + 6f)) < 0.3f && w.EditCount > 0;
+        bool zurueck = tief < h0 - 1.5f && res == WorldGen.FillResult.TooHigh && MathF.Abs(oben - w.BuildMaxY) < 0.3f && w.EditCount > 0;
         bool items = LordSurvival.Actors.Inventory.Defs.ContainsKey("erde") && LordSurvival.Actors.Inventory.Defs.ContainsKey("sand") && LordSurvival.Actors.Inventory.Defs.ContainsKey("lehm");
-        Check("Aufschütten: Delta wie Graben, Grenze +6 m, Items Erde/Sand/Lehm", zurueck && items && raster, $"Ursprung {h0:0.00}, gegraben {tief:0.00}, aufgeschüttet bis {oben:0.00} nach {f} Schüben ({res}), Items {items}, 1-m-Raster {raster} (Nachbar {nahe:0.00}/{nahe0:0.00}, Mitte {halb:0.00})");
+        Check("Aufschütten: Delta wie Graben, Grenze Baugrenze, Items Erde/Sand/Lehm", zurueck && items && raster, $"Ursprung {h0:0.00}, gegraben {tief:0.00}, aufgeschüttet bis {oben:0.00} nach {f} Schüben ({res}), Items {items}, 1-m-Raster {raster} (Nachbar {nahe:0.00}/{nahe0:0.00}, Mitte {halb:0.00})");
     }
 }
