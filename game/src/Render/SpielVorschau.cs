@@ -177,13 +177,14 @@ public partial class SpielVorschau : Node3D
                 var c = e.Split(',');
                 float P(int i, float d) => c.Length > i ? float.Parse(c[i], System.Globalization.CultureInfo.InvariantCulture) : d;
                 bool scan = TreeModels.BodenScanNamen.Contains(c[0]);   // Waldboden-Scan in echter Größe
+                bool klee = TreeModels.SauerkleeNamen.Contains(c[0]);   // Bodendecker: auf Geländehöhe (sonst 15 cm eingesunken wie Stämme)
                 bool stueck = TreeModels.FarnNamen.Contains(c[0]) || TreeModels.TotastNamen.Contains(c[0]);   // Farn/Totast wie WaldbodenStreuen
                 var mesh = scan ? TreeModels.BodenScan(c[0]) : stueck ? TreeModels.Bodenstueck(c[0]) : TreeModels.Birke(c[0]);
                 scan |= stueck;
                 if (mesh == null) { GD.PrintErr($"VORSCHAU: Baum {c[0]} fehlt"); continue; }
                 float s5 = (scan ? 1f : 0.7f) * P(3, 1f);
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh, InstanceCount = 1 };
-                mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), scan ? -0.2f : -0.15f, P(2, 0f))));
+                mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), klee ? -0.01f : scan ? -0.2f : -0.15f, P(2, 0f))));
                 mm.SetInstanceColor(0, Colors.White);
                 AddChild(new MultiMeshInstance3D { Multimesh = mm, Name = "Baum_" + c[0] });
             }
@@ -384,7 +385,7 @@ public partial class SpielVorschau : Node3D
                     if ((float)rng.Next() > gd) continue;
                 }
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz)))) * (1f - GrassField.ForestShade * F("walddichte", 0f))) continue;   // wie GrassField.Density: unter Walddach kaum Gras
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz)))) * (1f - GrassField.WaldSchatten(px, pz) * F("walddichte", 0f))) continue;   // wie GrassField.Density: unter Walddach kaum Gras
                 float sc = 0.7f + (float)rng.Next() * 0.6f, yaw = (float)rng.Next() * MathF.Tau, hue = (float)rng.Next(), dry = Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1);
                 var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
                 // Binsen in der Aue wie im Spiel (GrassField.Binse), Aue-Gewicht aus der verzahnten Grenze

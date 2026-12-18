@@ -23,7 +23,10 @@ def main(quelle, glb, aus, kopf=KOPF, name="strauch"):
     alb = farbe.copy(); alb.putalpha(alpha)
     speichern(alb, os.path.join(aus, name + "_laub_albedo.webp"), 2048)
     speichern(lade("Normal").convert("RGB"), os.path.join(aus, name + "_laub_normal.webp"), 1024, normal=True)
-    rau = np.asarray(lade("Roughness").convert("L").resize((1024, 1024), Image.LANCZOS))
+    if os.path.exists(os.path.join(quelle, kopf + "Roughness.jpg")):
+        rau = np.asarray(lade("Roughness").convert("L").resize((1024, 1024), Image.LANCZOS))
+    else:   # Pakete ohne Rauheitskarte (Sauerklee): Blätter matt 0,8
+        rau = np.full((1024, 1024), 204, np.uint8)
     smra = np.stack([np.full(rau.shape, 128, np.uint8), np.zeros_like(rau), rau, np.full(rau.shape, 255, np.uint8)], -1)
     speichern(Image.fromarray(smra, "RGBA"), os.path.join(aus, name + "_laub_smra.webp"), 1024, verlustfrei=True)
     for f in sorted(os.listdir(glb)):

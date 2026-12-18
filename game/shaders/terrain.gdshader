@@ -295,6 +295,10 @@ void fragment() {
 		s_ao = mix(1.0, n.a, scan_m * (1.0 - 0.6 * fern_k));
 		// Waldstreu: Deckung steigt mit der Walddichte, Wege/Erde frei, zur Ferne weich aus (dort trägt die Makrofarbe)
 		float st_m = streu_aktiv ? smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m) * (1.0 - smoothstep(streu_fern * 0.6, streu_fern, dist)) * (1.0 - bb.g) : 0.0;
+		// Grasinseln (GrassField.LichtInsel, bitgleich): dort Wiesenboden statt Streu
+		float insel = smoothstep(0.55, 0.75, wr(wpos.xz * 0.12 + vec2(5.3, -8.1)) * 0.7 + wr(wpos.xz * 0.4 + vec2(1.7, 9.2)) * 0.3);
+		st_m *= 1.0 - 0.75 * insel;
+		if (streu_aktiv) c = mix(c, c * 0.4 + grass * 0.9, 0.6 * insel * smoothstep(0.15, 0.55, wald) * (1.0 - dirt_m));   // grüne Grasnarbe unter den Halmen
 		if (st_m > 0.01) {
 			float nadel_k = clamp(0.45 + 0.4 * smoothstep(85.0, 105.0, wpos.y) + ba.b - ba.r, 0.0, 1.0);   // wie BaumOrte: über 95 m 85 % Nadelbäume
 			float la = 0.0;                                                                              // durchgehender Nadelteppich (keine Fleckwahl: harte Kanten)

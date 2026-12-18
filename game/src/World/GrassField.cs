@@ -142,7 +142,7 @@ public partial class GrassField : Node3D
         if (bm == null && w.Height(x, z) > 140f) return 0;
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
         float f = weg ? WegGras : 1f - dirt * 1.6f;
-        f *= 1f - ForestShade * w.Forest(x, z);   // Optik T3: unter geschlossenem Buchendach kaum Gras (Referenzwald), vorher 0,6
+        f *= 1f - WaldSchatten(x, z) * w.Forest(x, z);   // Optik T3: unter geschlossenem Dach kaum Gras; Lord 18.12.: Gras in Lichtinseln, nicht durchgängig
         if (bm != null)
         {
             // Weltplan W2: Dichte je Biom (mit der Optik abgestimmt), weich nach Biomgewichten gemischt; statt der festen
@@ -156,6 +156,17 @@ public partial class GrassField : Node3D
         }
         return Math.Clamp(f, 0, 1);
     }
+
+    /// <summary>Lichtinseln im Wald (Lord 18.12. „Boden darf Gras haben, nur nicht durchgängig“): Flecken ~5–8 m, 0 = Nadel-/Laubstreu,
+    /// 1 = Grasinsel. Bitgleich zu terrain.gdshader (wr), dort dünnt die Waldstreu in den Inseln aus.</summary>
+    public static float LichtInsel(float x, float z)
+    {
+        float n = WertRauschen(x * 0.12f + 5.3f, z * 0.12f - 8.1f) * 0.7f + WertRauschen(x * 0.4f + 1.7f, z * 0.4f + 9.2f) * 0.3f;
+        float t = Math.Clamp((n - 0.55f) / 0.2f, 0f, 1f);
+        return t * t * (3 - 2 * t);
+    }
+    /// <summary>Wie stark Walddach Gras unterdrückt: außerhalb der Lichtinseln 0,95, in den Inseln 0,2 (vorher überall ForestShade 0,85).</summary>
+    public static float WaldSchatten(float x, float z) => 0.95f - 0.75f * LichtInsel(x, z);
 
     /// <summary>Horste: Gras wächst in lockeren Ballen mit Lücken dazwischen (0,35..1,35), Wertebereich gemittelt ≈ 1.</summary>
     public static float Horst(float x, float z)
