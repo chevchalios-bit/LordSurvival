@@ -38,13 +38,13 @@ def rost_mat(zust):
         for _ in range(14):
             cx, cy = u0 * q + rng.normal(0, r * 0.45), v0 * q + rng.normal(0, r * 0.45); rr = r * rng.uniform(0.3, 0.7)
             d.ellipse((cx - rr * rng.uniform(0.8, 1.4), cy - rr * rng.uniform(0.6, 1.1), cx + rr * rng.uniform(0.8, 1.4), cy + rr * rng.uniform(0.6, 1.1)),
-                      fill=(132 - 14 * st, 72 - 8 * st, 38, int(rng.uniform(65, 110) + 20 * st)))
+                      fill=(110 - 12 * st, 66 - 6 * st, 40, int(rng.uniform(65, 110) + 20 * st)))
         im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(r * 0.28)).resize((N, N), Image.BICUBIC))
     lay = Image.new("RGBA", (q, q), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for _ in range(int(30 + 20 * st)):                # Kantenrost
         t = rng.random(); s = rng.integers(4); r = rng.uniform(1, 3.5) * (1 + 0.3 * st)
         u, v = [(t, 0.02), (t, 0.98), (0.02, t), (0.98, t)][s]
-        d.ellipse((u * q - r, v * q - r, u * q + r, v * q + r), fill=(110, 62, 34, int(rng.uniform(90, 150))))
+        d.ellipse((u * q - r, v * q - r, u * q + r, v * q + r), fill=(92, 56, 36, int(rng.uniform(90, 150))))
     im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(1.2)).resize((N, N), Image.BICUBIC))
     bio = io.BytesIO(); im.save(bio, "PNG")
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "PNG")
@@ -97,7 +97,7 @@ def mats(zust):
         klinker=PH.mat("industrie_klinker_rotbraun", 1.0, name="ls_dl_klinker_%d" % s2, n=1024, metal=0.0, dunkel=1.0 - 0.05 * s2, rough_add=0.05 * s2),
         blech=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_dl_blech_%d" % s2, n=512, metal=0.85, rough_add=0.1 * s2,
                      **(dict(rost_von="rusty_metal_02", rost=0.2 + 0.1 * s2, rost_fein=2, rost_ton=0.5) if st else {})),
-        deckel=PH.mat("stahl_verzinkt_rostadern", 0.9, name="ls_dl_deckel_%d" % s2, n=1024, tint=(96, 104, 112), metal=0.9, ruhig=0.15,
+        deckel=PH.mat("stahl_verzinkt_rostadern", 0.9, name="ls_dl_deckel_%d" % s2, n=1024, tint=(98, 100, 102), metal=0.5, rough_add=0.2, ruhig=0.15,
                       dunkel=0.72 - 0.05 * s2, rost_von="rusty_metal_02", rost=0.06 + 0.06 * s2, rost_fein=1, rost_ton=0.7, saat=88),
         rost=rost_mat(zust), **{"kranz%d" % i: kranz_mat(zust, i) for i in range(4)},
         dunkel=PH.farbe("ls_dl_schacht", (22, 20, 18), rough=0.95),

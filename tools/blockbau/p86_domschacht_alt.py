@@ -21,7 +21,7 @@ RO = 0.30          # Domoeffnung Radius
 
 def mats(zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
-    deckel = PH.mat("stahl_verzinkt_rostadern", 0.84, name="ls_ds_deckel_%d" % st, n=1024, tint=(92, 100, 108), metal=0.9, ruhig=0.15,
+    deckel = PH.mat("stahl_verzinkt_rostadern", 0.84, name="ls_ds_deckel_%d" % st, n=1024, tint=(98, 100, 102), metal=0.5, rough_add=0.2, ruhig=0.15,
                     dunkel=0.72 - 0.05 * st, rost_von="rusty_metal_02", rost=0.06 + 0.06 * st, rost_fein=1, rost_ton=0.7, saat=86)
     platte = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_ds_platte_%d" % st, n=1024, metal=0.8, rough_add=0.1 * st, dunkel=1.0 - 0.06 * st,
                     rost_von="rusty_metal_02" if st else None, rost=0.12 * st, rost_fein=2, rost_ton=0.6, saat=87)
@@ -46,8 +46,8 @@ def rost_mat(zust):
         lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         for _ in range(3):                                     # unregelmaessig: drei versetzte Ellipsen, Kern braun, Rand orange-braun
             cx, cy = u * N + rng.normal(0, r * 0.3), v * N + rng.normal(0, r * 0.3); rr = r * rng.uniform(0.5, 1.0)
-            d.ellipse((cx - rr * rng.uniform(0.7, 1.3), cy - rr * rng.uniform(0.7, 1.3), cx + rr, cy + rr), fill=(142, 76, 38, int(a * 0.8)))
-        d.ellipse((u * N - r * 0.35, v * N - r * 0.35, u * N + r * 0.35, v * N + r * 0.35), fill=(96, 54, 32, a))
+            d.ellipse((cx - rr * rng.uniform(0.7, 1.3), cy - rr * rng.uniform(0.7, 1.3), cx + rr, cy + rr), fill=(112, 66, 40, int(a * 0.8)))
+        d.ellipse((u * N - r * 0.35, v * N - r * 0.35, u * N + r * 0.35, v * N + r * 0.35), fill=(80, 50, 32, a))
         return lay.filter(ImageFilter.GaussianBlur(max(1.5, r * 0.35)))
     dunk = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     for (u0, v0, r0) in ((0.15, 0.55, 0.15), (0.80, 0.24, 0.13), (0.50, 0.88, 0.14), (0.88, 0.70, 0.07)):   # grosse weiche Rostwolken wie alt (links, rechts oben, unten mittig)
