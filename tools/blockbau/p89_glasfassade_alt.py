@@ -98,7 +98,7 @@ def fassade(M, m, zc, zust, rng, tuer):
         bx = rng.uniform(0.9, 1.3) * rng.choice([-1, 1])
         M.box(m["dunkel"], bx - 0.09, bx + 0.09, SO - 0.06, SO + 0.001, zc + 0.098, zc + 0.101, ch=0.0, col=False)
     if zust == "zerstoert":                                          # Scherben am Boden, in der Zelle
-        P60.scherben_boden(M, m["fglas"][False], -1.35, 1.35, max(-0.47, zc - 0.4), min(0.47, zc + 0.4), rng)
+        P60.scherben_boden(M, m["fglas"][False], -1.3, 1.3, max(-0.42, zc - 0.18), min(0.42, zc + 0.18), rng)
     # Pfosten
     pf = [x0 + PB, x1 - PB] + ([-TB, TB] if tuer else [x0 + B / 3, x0 + 2 * B / 3])
     for x in pf:
