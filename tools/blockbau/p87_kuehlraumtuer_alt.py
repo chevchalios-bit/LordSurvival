@@ -248,7 +248,7 @@ def baue(lage, zust, out, nm, offen=False):
               textur_quelle="cc0:ls_stahl_anthrazit+ls_chrom_matt (Original aus altem GLB), Blatt cc0:metal_plate_02 weiss lackiert (Original Putzscan), Rost cc0:rusty_metal_02",
               quellen=["Poly Haven CC0 metal_plate_02, rusty_metal_02; alt_texturen_cc0 ls_stahl_anthrazit, ls_chrom_matt"])
     if nm.endswith("_2x2"): ex["alt_masse_m"] = [2.0, 2.1, 0.23]
-    if nm.endswith("_2x2_offen"): ex["alt_masse_m"] = [2.0, 2.1, 1.721]
+    if nm.endswith("_offen"): ex["alt_masse_m"] = [2.0, 2.1, 1.721]
     if offen or zust == "zerstoert":
         mk = ({}, 0)
         if offen:
@@ -282,6 +282,7 @@ if __name__ == "__main__":
     for l in LAGEN:
         for z in ZUST:
             jobs.append((l, z, "ls_block_kuehlraum_tuer_2x2_%s%s" % (l, "" if z == "heil" else "_" + z), False))
+        jobs.append((l, "heil", "ls_block_kuehlraum_tuer_2x2_%s_offen" % l, True))         # Index-IDs <lage>_offen (BB1)
     for l, z, nm, of in jobs:
         if nur and nm not in nur: continue
         r = baue(l, z, OUT, nm, of); print(r["name"], r["dreiecke"], flush=True)
