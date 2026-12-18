@@ -17,7 +17,7 @@
  {
   "name": "ls_block_jva_sicherheitstuer_1x2_mitte_zerstoert",
   "dreiecke": 10566,
-  "bytes": 343244
+  "bytes": 343240
  },
  {
   "name": "ls_block_jva_sicherheitstuer_1x2_vorn",
@@ -32,12 +32,12 @@
  {
   "name": "ls_block_jva_sicherheitstuer_1x2_vorn_beschaedigt",
   "dreiecke": 1320,
-  "bytes": 337056
+  "bytes": 337052
  },
  {
   "name": "ls_block_jva_sicherheitstuer_1x2_vorn_zerstoert",
   "dreiecke": 10566,
-  "bytes": 343212
+  "bytes": 343208
  },
  {
   "name": "ls_block_jva_sicherheitstuer_1x2_hinten",
@@ -57,7 +57,7 @@
  {
   "name": "ls_block_jva_sicherheitstuer_1x2_hinten_zerstoert",
   "dreiecke": 10566,
-  "bytes": 343244
+  "bytes": 343248
  },
  {
   "name": "ls_block_jva_sicherheitstuer_1x2",

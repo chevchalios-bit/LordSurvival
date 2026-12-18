@@ -172,6 +172,7 @@ def blatt(m, st, rng):
     B = Mesh(); bw = 1.0 - 2 * ZB - 0.008; y0, y1 = 0.012, H - ZB - 0.006; hb = y1 - y0; zv = FT / 2
     zust = ZUSTAENDE[st]
     dl = P46.dellen_liste(zust, rng, bw) if st >= 2 else []
+    dl = [(tf, [(a, b, rx * 1.6, ry * 1.6, g) for (a, b, rx, ry, g) in tl], wk, cx, cy) for (tf, tl, wk, cx, cy) in dl]   # Pruefstelle: Dellen groesser/flacher
     dl = [(t, teile, wk, cx, cy - y0) for (t, teile, wk, cx, cy) in dl if not (1.3 < cy < 1.85 and abs(cx - bw / 2) < 0.18)]   # nicht ins Fenster
     fx0, fx1, fy0, fy1 = bw / 2 - 0.075, bw / 2 + 0.075, 1.42, 1.76                      # Sichtfenster
     # Kern (Kanten + Rueckseite), Vorderseite als Raster mit Dellen und Fensterausschnitt
