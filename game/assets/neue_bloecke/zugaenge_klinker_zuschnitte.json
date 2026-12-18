@@ -1,0 +1,45 @@
+{
+ "quelle": "GLB-Bounding-Box (alle POSITION-Accessoren) der eingecheckten Klinker-Zuschnitte, 18.12.; schuetzt vor Ueberschreiben durch --voll (Masterkatalog 1x1x1.014)",
+ "teile": {
+  "ls_block_wandset_klinker_halb_links_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_halb_links_1x1.glb",
+   "masse_m": [
+    1.003,
+    1.0,
+    1.014
+   ]
+  },
+  "ls_block_wandset_klinker_halb_rechts_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_halb_rechts_1x1.glb",
+   "masse_m": [
+    1.003,
+    1.0,
+    1.014
+   ]
+  },
+  "ls_block_wandset_klinker_viertel_ol_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_viertel_ol_1x1.glb",
+   "masse_m": [
+    1.003,
+    0.5,
+    1.014
+   ]
+  },
+  "ls_block_wandset_klinker_viertel_or_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_viertel_or_1x1.glb",
+   "masse_m": [
+    1.003,
+    0.5,
+    1.014
+   ]
+  },
+  "ls_block_wandset_klinker_viertel_ul_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_viertel_ul_1x1.glb",
+   "masse_m": [
+    1.003,
+    0.5,
+    1.014
+   ]
+  }
+ }
+}
