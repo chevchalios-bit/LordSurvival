@@ -28,6 +28,7 @@ namespace LordSurvival;
 /// </summary>
 public partial class Main
 {
+    private int _fpFuellVorher;
     private const int WacheMaxBerichte = 30, WacheMaxOrdner = 200, WacheRingBilder = 240;
     private FehlerLogger _logger;
     private bool _wacheAn, _wacheProbe;
@@ -128,11 +129,12 @@ public partial class Main
         if (!_wacheAn || _wacheSeitStart < 10) { _wacheMittel = ms; return; }   // Ladephase und Weltaufbau ausgenommen (Leistungsprüfer 8.12.)
 
         // Ruckler/Freeze nur, wenn das Spiel sonst flüssig läuft: in der Cloud (3–20 FPS) oder ohne Fenster wäre jedes Bild ein „Freeze“
+        int fuellJetzt = _spurBild?.Fuellungen ?? 0, fuellDelta = fuellJetzt - _fpFuellVorher; _fpFuellVorher = fuellJetzt;
         bool flüssig = _wacheMittel < FrameStats.RucklerMs && DisplayServer.GetName() != "headless" && _now >= _wacheRuheBis;
         if (flüssig && ms > FrameStats.RucklerMs)
         {
             _rucklerGesamt++;
-            if (_fpPhase != null) GD.Print($"FPRUCKLER t={_now:0.0} s, {ms:0.0} ms, Merkmale {RucklerText(_frameFlags)}, Gelände-Uploads {_terrain?.LastUploads ?? 0}, Spuren-Füllungen {_spurBild?.Fuellungen ?? 0}, nach Probe-Zeile „{_fpPhase}“");   // Ursachenbeleg Fahrzeugproben (Ober-QS 18.12.)
+            if (_fpPhase != null) GD.Print($"FPRUCKLER t={_now:0.0} s, {ms:0.0} ms, Merkmale {RucklerText(_frameFlags)}, Gelände-Uploads {_terrain?.LastUploads ?? 0}, Spuren-Füllungen {_spurBild?.Fuellungen ?? 0} (in diesem Bild {fuellDelta}), Prozess {Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000:0.0} ms, Physik {Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000:0.0} ms, Navigation {Performance.GetMonitor(Performance.Monitor.TimeNavigationProcess) * 1000:0.0} ms, nach Probe-Zeile „{_fpPhase}“");   // Prozess/Physik = Godot-Messung des letzten Bildes: Rest bis zur Bildzeit = Zeichnen/GPU/Warten (Ober-QS 18.12. 0431j)   // Ursachenbeleg Fahrzeugproben (Ober-QS 18.12.)
             if (_rucklerAnzahl < _rucklerZeit.Length) { _rucklerZeit[_rucklerAnzahl] = _now; _rucklerMs[_rucklerAnzahl] = ms; _rucklerFlags[_rucklerAnzahl] = _frameFlags; _rucklerAnzahl++; }
             if (_rucklerAnzahl == 1) _wacheBuendelAb = _now + 60;
         }
