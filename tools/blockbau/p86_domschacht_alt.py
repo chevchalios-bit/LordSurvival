@@ -22,11 +22,54 @@ RO = 0.30          # Domoeffnung Radius
 def mats(zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     deckel = PH.mat("stahl_verzinkt_rostadern", 0.84, name="ls_ds_deckel_%d" % st, n=1024, tint=(92, 100, 108), metal=0.9, ruhig=0.15,
-                    dunkel=0.62 - 0.05 * st, rost_von="rusty_metal_02", rost=0.3 + 0.15 * st, rost_fein=2, rost_ton=0.8, rost_flecken=0.12 + 0.06 * st, saat=86, rost_farbe=(1.15, 0.72, 0.5))
+                    dunkel=0.72 - 0.05 * st, rost_von="rusty_metal_02", rost=0.06 + 0.06 * st, rost_fein=1, rost_ton=0.7, saat=86)
     platte = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_ds_platte_%d" % st, n=1024, metal=0.8, rough_add=0.1 * st, dunkel=1.0 - 0.06 * st,
                     rost_von="rusty_metal_02" if st else None, rost=0.12 * st, rost_fein=2, rost_ton=0.6, saat=87)
-    return dict(deckel=deckel, platte=platte, bolzen=PH.farbe("ls_ds_bolzen_%d" % st, (58 - 6 * st, 58 - 8 * st, 60 - 10 * st), rough=0.55, metal=0.8),
+    return dict(deckel=deckel, platte=platte, rost=rost_mat(zust), dom=PH.mat("ls_stahl_anthrazit", 0.5, name="ls_ds_dom_%d" % st, n=512, metal=0.7, dunkel=0.45, rough_add=0.15,
+                rost_von="rusty_metal_02", rost=0.2 + 0.1 * st, rost_fein=2, rost_ton=0.5, saat=88), bolzen=PH.farbe("ls_ds_bolzen_%d" % st, (58 - 6 * st, 58 - 8 * st, 60 - 10 * st), rough=0.55, metal=0.8),
                 loch=PH.farbe("ls_ds_loch", (10, 10, 9), rough=0.9), dichtung=PH.farbe("ls_ds_dichtung", (24, 24, 24), rough=0.85))
+
+
+_RM = {}
+
+
+def rost_mat(zust):
+    """Rost als weicher RGBA-Aufleger ueber dem ganzen Deckel (Pruefstelle 18.12.: kleine, zahlreiche, weiche, braun-orange Flecken
+    um Schrauben und Kanten statt grosser satter Kleckse). UV wie Deckel (u = (x+DL)/0,84, v = z/0,84). Zerstoert: dunkler Riss an der Hebelecke."""
+    if zust in _RM: return _RM[zust]
+    import io
+    from PIL import Image, ImageDraw, ImageFilter
+    from glbbau import Mat
+    st = {"heil": 0.9, "verwittert": 1.15, "beschaedigt": 1.3, "zerstoert": 1.55}[zust]; rng = np.random.default_rng(zlib.crc32(("rost" + zust).encode()))
+    N = 512; im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    def fleck(u, v, r, a):
+        lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for _ in range(3):                                     # unregelmaessig: drei versetzte Ellipsen, Kern braun, Rand orange-braun
+            cx, cy = u * N + rng.normal(0, r * 0.3), v * N + rng.normal(0, r * 0.3); rr = r * rng.uniform(0.5, 1.0)
+            d.ellipse((cx - rr * rng.uniform(0.7, 1.3), cy - rr * rng.uniform(0.7, 1.3), cx + rr, cy + rr), fill=(142, 76, 38, int(a * 0.8)))
+        d.ellipse((u * N - r * 0.35, v * N - r * 0.35, u * N + r * 0.35, v * N + r * 0.35), fill=(96, 54, 32, a))
+        return lay.filter(ImageFilter.GaussianBlur(max(1.5, r * 0.35)))
+    for k in range(8):                                         # um jede Schraube
+        a_ = 2 * math.pi * k / 8 + math.pi / 8; u, v = 0.5 + 0.14 * math.cos(a_) / 0.84, 0.5 + 0.14 * math.sin(a_) / 0.84
+        if rng.random() < 0.75: im = Image.alpha_composite(im, fleck(u, v, rng.uniform(5, 10) * st, int(rng.uniform(110, 170))))
+    im = Image.alpha_composite(im, fleck(0.5, 0.5, 16 * st, 150))                 # um den Bolzenkopf
+    for _ in range(int(26 * st)):                              # Kantenrost (Spalt Deckel/Rahmen haelt Wasser)
+        t = rng.random(); seite = rng.integers(4); r = rng.uniform(4, 11) * st
+        u, v = [(t, 0.02), (t, 0.98), (0.02, t), (0.98, t)][seite]
+        im = Image.alpha_composite(im, fleck(u, v, r, int(rng.uniform(90, 160))))
+    for _ in range(int(16 * st)):                              # kleine Einzelpunkte auf der Flaeche
+        im = Image.alpha_composite(im, fleck(rng.uniform(0.08, 0.92), rng.uniform(0.08, 0.92), rng.uniform(4, 13), int(rng.uniform(80, 150))))
+    if zust == "zerstoert":                                    # Riss von der Hebelecke Richtung Mitte, dunkel mit Rostsaum
+        d = ImageDraw.Draw(im); x, y = rng.choice([0.04, 0.96]) * N, 0.96 * N; tx, ty = 0.5 * N, 0.62 * N
+        pts = [(x, y)]
+        for i in range(1, 9):
+            f = i / 9; pts.append((x + (tx - x) * f + rng.normal(0, 6), y + (ty - y) * f + rng.normal(0, 6)))
+        d.line(pts, fill=(96, 56, 34, 200), width=7); d.line(pts, fill=(14, 12, 10, 255), width=3)
+    bio = io.BytesIO(); im.save(bio, "PNG")
+    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "PNG")
+    b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 235, 0)).save(b1, "PNG")
+    g = Mat("ls_ds_rost_%s" % zust, "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0); g.noatlas = True
+    _RM[zust] = g; return g
 
 
 def platte(R, m):
@@ -46,7 +89,17 @@ def platte(R, m):
         R.tri(m["platte"], (x0, 0, z0), (x1, GP, z1), (x0, GP, z0), hint=np.array([-(x0 + x1), 0, -(z0 + z1)]))
     for (a, b, c, d) in ((-0.5, 0.5, -0.5, -0.497), (-0.5, 0.5, 0.497, 0.5), (-0.5, -0.497, -0.5, 0.5), (0.497, 0.5, -0.5, 0.5)):
         R.box(m["platte"], a, b, 0.0, GP, c, d, ch=0.0, col=False)
-    R.box(m["loch"], -RO, RO, -0.004, -0.002, -RO, RO, ch=0.0, col=False)                                  # dunkler Dom unten
+    n2 = 40; DR = RO - 0.012                                                                                  # Tankdom im Loch (Pruefstelle: nicht durch den Block sehen)
+    for k in range(n2):
+        a0, a1 = 2 * math.pi * k / n2, 2 * math.pi * (k + 1) / n2
+        R.tri(m["loch"], (0, 0.004, 0), (RO * math.cos(a1), 0.004, RO * math.sin(a1)), (RO * math.cos(a0), 0.004, RO * math.sin(a0)), hint=np.array([0, 1.0, 0]))
+    R.tube(m["dom"], (0, 0.004, 0), (0, 0.014, 0), DR, segs=40, col=False)                                     # Domflansch
+    for k in range(10):                                                                                         # Flanschschrauben
+        a = 2 * math.pi * k / 10; R.tube(m["bolzen"], (DR * 0.88 * math.cos(a), 0.014, DR * 0.88 * math.sin(a)), (DR * 0.88 * math.cos(a), 0.021, DR * 0.88 * math.sin(a)), 0.011, segs=6, col=False)
+    R.tube(m["dom"], (0, 0.014, 0), (0, 0.020, 0), DR * 0.72, r1=DR * 0.6, segs=40, col=False)                # gewoelbter Domdeckel
+    R.tube(m["bolzen"], (0.07, 0.016, 0.05), (0.07, 0.040, 0.05), 0.03, segs=14, col=False)                    # Fuellstutzen mit Kappe
+    R.tube(m["bolzen"], (0.07, 0.040, 0.05), (0.07, 0.046, 0.05), 0.036, segs=14, col=False)
+    R.tube(m["bolzen"], (-0.09, 0.016, -0.06), (-0.09, 0.034, -0.06), 0.018, segs=10, col=False)               # Peilrohr
     R.box(m["dichtung"], -DL + 0.02, DL - 0.02, GP, GP + 0.003, -DL + 0.02, -DL + 0.035, ch=0.0, col=False)   # Dichtstreifen hinten
     R.cols.append(("box", (-0.5, 0.5, 0.0, GP, -0.5, 0.5)))
 
@@ -61,19 +114,22 @@ def deckel(D, m, zust, rng):
     for (y, s) in ((DT, 1), (0.0, -1)):
         P = [[(x, y + dz_(x, z), z) for x in xs] for z in zs]; UV = [[((x + DL) / 0.84, z / 0.84) for x in xs] for z in zs]
         D.gitter(m["deckel"], P, UV, hint=np.array([0, s * 1.0, 0]))
+    D.gitter(m["rost"], [[(x, DT + 0.0007 + dz_(x, z), z) for x in xs] for z in zs], [[((x + DL) / 0.84, z / 0.84) for x in xs] for z in zs], hint=np.array([0, 1.0, 0]))
     for (x0, x1, z0, z1) in ((-DL, DL, 0, 0.004), (-DL, DL, 2 * DL - 0.004, 2 * DL), (-DL, -DL + 0.004, 0, 2 * DL), (DL - 0.004, DL, 0, 2 * DL)):
         D.box(m["deckel"], x0, x1, 0.0, DT + dz_((x0 + x1) / 2, (z0 + z1) / 2), z0, z1, ch=0.0, col=False)
     cz = DL
     D.tube(m["bolzen"], (0, DT, cz), (0, DT + 0.018, cz), 0.045, segs=18, col=False)                            # mittiger Bolzenkopf
     D.tube(m["bolzen"], (0, DT + 0.018, cz), (0, DT + 0.022, cz), 0.045, r1=0.038, segs=18, col=False)
-    fehlt = set(rng.choice(8, 2 if zust == "beschaedigt" else (4 if zust == "zerstoert" else 0), replace=False).tolist()) if zust in ("beschaedigt", "zerstoert") else set()
+    fehlt = set(rng.choice(8, 2 if zust == "beschaedigt" else (5 if zust == "zerstoert" else 0), replace=False).tolist()) if zust in ("beschaedigt", "zerstoert") else set()
     for k in range(8):                                                                                           # 8 Schrauben im Kreis
         a = 2 * math.pi * k / 8 + math.pi / 8; x, z = 0.14 * math.cos(a), cz + 0.14 * math.sin(a)
         if k in fehlt:
             D.tube(m["loch"], (x, DT, z), (x, DT + 0.0008, z), 0.009, segs=8, col=False); continue
         D.tube(m["bolzen"], (x, DT, z), (x, DT + 0.011, z), 0.014, segs=6, col=False)
-    for xx in (-DL * 0.6, DL * 0.6):                                                                             # Scharnierlappen
-        D.box(m["bolzen"], xx - 0.04, xx + 0.04, 0.0, DT + 0.004, -0.01, 0.05, ch=0.002, col=False)
+    for xx in (-DL * 0.6, DL * 0.6):                                                                             # Band: Lappen + Rolle am Deckel
+        D.box(m["bolzen"], xx - 0.035, xx + 0.035, DT, DT + 0.005, 0.004, 0.09, ch=0.0015, col=False)
+        for zz in (0.025, 0.06): D.tube(m["bolzen"], (xx - 0.018, DT + 0.005, zz), (xx - 0.018, DT + 0.009, zz), 0.007, segs=6, col=False)
+        D.tube(m["bolzen"], (xx - 0.035, 0.009, -0.004), (xx + 0.035, 0.009, -0.004), 0.011, segs=12, col=False)
     D.cols.append(("box", (-DL, DL, 0.0, DT, 0.0, 2 * DL)))
 
 
@@ -81,12 +137,21 @@ def baue(zust, out, offen=False):
     nm = "ls_block_domschacht_deckel_1x1" + ("_offen" if offen else ("" if zust == "heil" else "_" + zust))
     rng = np.random.default_rng(zlib.crc32(nm.encode())); m = mats(zust); R = Mesh(); platte(R, m)
     D = Mesh(); deckel(D, m, zust, rng); hz = -DL
-    for xx in (-DL * 0.6, DL * 0.6):                                                                             # Bandboecke auf der Platte
-        R.box(m["bolzen"], xx - 0.055, xx - 0.042, GP, GP + 0.03, hz - 0.02, hz + 0.01, ch=0.002, col=False)
-        R.box(m["bolzen"], xx + 0.042, xx + 0.055, GP, GP + 0.03, hz - 0.02, hz + 0.01, ch=0.002, col=False)
+    ay, az = GP + 0.002 + 0.009, hz - 0.004                                                                      # Bandachse (Welt)
+    for xx in (-DL * 0.6, DL * 0.6):                                                                             # Band: Rollen + Lappen auf der Platte, Bolzen durch
+        for s_ in (-1, 1):
+            R.tube(m["bolzen"], (xx + s_ * 0.037, ay, az), (xx + s_ * 0.062, ay, az), 0.011, segs=12, col=False)
+            R.box(m["bolzen"], min(xx + s_ * 0.037, xx + s_ * 0.062), max(xx + s_ * 0.037, xx + s_ * 0.062), GP, GP + 0.004, az - 0.06, az - 0.004, ch=0.001, col=False)
+        R.tube(m["bolzen"], (xx - 0.068, ay, az), (xx + 0.068, ay, az), 0.0045, segs=8, col=False)
+        R.tube(m["bolzen"], (xx - 0.071, ay, az), (xx - 0.066, ay, az), 0.0075, segs=8, col=False)
     ex = dict(block_masse=[1, 1, 1], ausrichtung="waagerecht", lage="boden", zustand=zust, variante="domschacht", familie="domschacht_alt",
               remaster_von_alt=True, alt_masse_m=[1.0, 0.045, 1.0], textur_quelle="cc0:stahl_verzinkt_rostadern (Deckel), cc0:ls_stahl_anthrazit (Platte), aus alter GLB",
               quellen=["CC0 stahl_verzinkt_rostadern, ls_stahl_anthrazit (alt_texturen_cc0), Poly Haven rusty_metal_02"], braucht_strom=False, strom_fallback="keiner", verbrauch_w=0)
+    if zust == "zerstoert":                                                                                      # herausgefallene Schrauben auf der Platte
+        for k in range(3):
+            x, z = rng.uniform(0.34, 0.46) * rng.choice([-1, 1]), rng.uniform(-0.3, 0.42); a = rng.uniform(0, math.pi)
+            R.tube(m["bolzen"], (x, GP + 0.007, z), (x + 0.03 * math.cos(a), GP + 0.007, z + 0.03 * math.sin(a)), 0.0065, segs=6, col=False)
+            R.tube(m["bolzen"], (x - 0.004 * math.cos(a), GP + 0.007, z - 0.004 * math.sin(a)), (x, GP + 0.007, z), 0.013, segs=6, col=False)
     if offen or zust == "zerstoert":
         a_ = -math.radians(96 if offen else rng.uniform(28, 38)); roll = 0.0 if offen else math.radians(rng.uniform(3, 6))
         Rx = np.array([[1, 0, 0], [0, math.cos(a_), -math.sin(a_)], [0, math.sin(a_), math.cos(a_)]])

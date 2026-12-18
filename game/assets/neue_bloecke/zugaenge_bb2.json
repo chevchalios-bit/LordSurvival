@@ -160860,10 +160860,10 @@
    ],
    "masse_m": [
     1.0,
-    0.073,
+    0.069,
     1.0
    ],
-   "unterkante_y": -0.004,
+   "unterkante_y": 0.0,
    "ausrichtung": "waagerecht",
    "lage": "boden",
    "zustand": "heil",
@@ -160901,10 +160901,10 @@
    ],
    "masse_m": [
     1.0,
-    0.076,
+    0.073,
     1.0
    ],
-   "unterkante_y": -0.004,
+   "unterkante_y": 0.0,
    "ausrichtung": "waagerecht",
    "lage": "boden",
    "zustand": "beschaedigt",
@@ -160942,10 +160942,10 @@
    ],
    "masse_m": [
     1.0,
-    0.871,
+    0.867,
     1.0
    ],
-   "unterkante_y": -0.004,
+   "unterkante_y": 0.0,
    "ausrichtung": "waagerecht",
    "lage": "boden",
    "zustand": "heil",
@@ -160977,10 +160977,10 @@
    ],
    "masse_m": [
     1.0,
-    0.073,
+    0.069,
     1.0
    ],
-   "unterkante_y": -0.004,
+   "unterkante_y": 0.0,
    "ausrichtung": "waagerecht",
    "lage": "boden",
    "zustand": "verwittert",
@@ -161018,10 +161018,10 @@
    ],
    "masse_m": [
     1.0,
-    0.513,
+    0.573,
     1.0
    ],
-   "unterkante_y": -0.004,
+   "unterkante_y": 0.0,
    "ausrichtung": "waagerecht",
    "lage": "boden",
    "zustand": "zerstoert",
