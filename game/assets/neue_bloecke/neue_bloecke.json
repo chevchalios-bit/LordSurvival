@@ -382,52 +382,76 @@
    ]
   },
   "ls_block_attika_aussenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1.glb",
    "masse_m": [
-    0.738,
-    0.587,
-    0.694
-   ]
+    0.696,
+    0.584,
+    0.696
+   ],
+   "zustand": "heil",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1.glb"
   },
   "ls_block_attika_ende_links_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1.glb",
    "masse_m": [
-    0.69,
-    0.635,
-    0.388
-   ]
+    0.7,
+    0.591,
+    0.406
+   ],
+   "zustand": "heil",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1.glb"
   },
   "ls_block_attika_ende_rechts_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1.glb",
    "masse_m": [
-    0.69,
-    0.635,
-    0.388
-   ]
+    0.7,
+    0.591,
+    0.406
+   ],
+   "zustand": "heil",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1.glb"
   },
   "ls_block_attika_gerade_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1.glb",
    "masse_m": [
     1.0,
-    0.587,
-    0.388
-   ]
+    0.591,
+    0.406
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1.glb"
   },
   "ls_block_attika_gerade_b_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1.glb",
    "masse_m": [
     1.0,
-    0.587,
-    0.388
-   ]
+    0.591,
+    0.406
+   ],
+   "zustand": "heil",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1.glb"
   },
   "ls_block_attika_innenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1.glb",
    "masse_m": [
-    0.738,
-    0.587,
-    0.694
-   ]
+    0.7,
+    0.584,
+    0.7
+   ],
+   "zustand": "heil",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1.glb"
   },
   "ls_block_aufsteller_kreide_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_aufsteller_kreide_1x1.glb",
@@ -854,124 +878,184 @@
    ]
   },
   "ls_block_dachrinne_halbrund_aussenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1.glb",
    "masse_m": [
     0.687,
-    0.524,
+    0.136,
     0.687
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1.glb"
   },
   "ls_block_dachrinne_halbrund_bestand_ablauf_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1.glb",
    "masse_m": [
     1.0,
-    0.524,
-    0.195
-   ]
+    0.517,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1.glb"
   },
   "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1.glb",
-   "masse_m": [
-    0.52,
-    0.524,
-    0.195
-   ]
-  },
-  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1.glb",
-   "masse_m": [
-    1.0,
-    0.524,
-    0.195
-   ]
-  },
-  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1.glb",
    "masse_m": [
     0.5,
-    0.524,
-    0.195
-   ]
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1.glb"
   },
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1.glb",
    "masse_m": [
-    0.52,
-    0.524,
-    0.195
-   ]
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1.glb"
   },
   "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1.glb",
    "masse_m": [
     1.0,
-    0.524,
-    0.195
-   ]
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1.glb"
   },
   "ls_block_dachrinne_halbrund_innenecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1.glb",
    "masse_m": [
-    0.52,
-    0.524,
-    0.507
-   ]
+    0.494,
+    0.136,
+    0.494
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1.glb"
   },
   "ls_block_dachrinne_kasten_bestand_ecke_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1.glb",
    "masse_m": [
-    1.0,
+    1.003,
     0.125,
-    1.0
-   ]
+    1.003
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1.glb"
   },
   "ls_block_dachrinne_kasten_bestand_ende_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1.glb",
    "masse_m": [
     1.0,
     0.125,
-    0.15
-   ]
+    0.153
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1.glb"
   },
   "ls_block_dachrinne_kasten_bestand_gerade_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1.glb",
    "masse_m": [
     1.0,
     0.125,
-    0.15
-   ]
+    0.153
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1.glb"
   },
   "ls_block_dachrinne_kasten_bestand_traufe_1_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1.glb",
    "masse_m": [
     1.0,
     0.145,
-    0.15
-   ]
+    0.153
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1.glb"
   },
   "ls_block_dachrinne_kasten_bestand_traufe_2_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1.glb",
    "masse_m": [
     1.0,
     0.145,
-    0.15
-   ]
+    0.153
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1.glb"
   },
   "ls_block_dachrinne_rund_bestand_gross_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1.glb",
    "masse_m": [
     1.0,
-    0.502,
+    0.503,
     1.0
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1.glb"
   },
   "ls_block_dachrinne_rund_bestand_klein_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1.glb",
    "masse_m": [
     1.0,
     0.252,
     0.5
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1.glb"
   },
   "ls_block_deckenventilator_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_deckenventilator_1x1.glb",
@@ -1038,12 +1122,16 @@
    ]
   },
   "ls_block_eckpfeiler_ziegel_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1.glb",
    "masse_m": [
     0.76,
-    1.086,
+    1.096,
     0.76
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1.glb"
   },
   "ls_block_eimer_holz_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_eimer_holz_1x1.glb",
@@ -1118,100 +1206,148 @@
    ]
   },
   "ls_block_fallrohr_auslauf_duennwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1.glb",
    "masse_m": [
-    0.42,
-    1.029,
-    0.356
-   ]
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1.glb"
   },
   "ls_block_fallrohr_auslauf_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1.glb",
    "masse_m": [
-    0.42,
-    1.029,
-    0.495
-   ]
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1.glb"
   },
   "ls_block_fallrohr_bodeneinlauf_dn110_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1.glb",
    "masse_m": [
     0.122,
     1.0,
     0.122
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1.glb"
   },
   "ls_block_fallrohr_frei_dn100_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1.glb",
    "masse_m": [
     0.106,
     1.0,
     0.106
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1.glb"
   },
   "ls_block_fallrohr_gerade_duennwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1.glb",
    "masse_m": [
-    0.42,
-    1.029,
-    0.235
-   ]
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1.glb"
   },
   "ls_block_fallrohr_gerade_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1.glb",
    "masse_m": [
-    0.42,
-    1.029,
-    0.495
-   ]
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1.glb"
   },
   "ls_block_fallrohr_kastenrinne_ablauf_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1.glb",
    "masse_m": [
     1.0,
     0.996,
-    0.149
-   ]
+    0.153
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1.glb"
   },
   "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1.glb",
    "masse_m": [
     0.098,
     0.698,
     0.654
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1.glb"
   },
   "ls_block_fallrohr_knie_duennwand_wandzelle_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1.glb",
    "masse_m": [
-    0.09,
-    0.436,
-    0.365
-   ]
+    0.096,
+    0.437,
+    0.368
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1.glb"
   },
   "ls_block_fallrohr_knie_kastenrinne_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1.glb",
    "masse_m": [
     0.098,
     1.015,
-    0.959
-   ]
+    0.962
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1.glb"
   },
   "ls_block_fallrohr_knie_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1.glb",
    "masse_m": [
     0.098,
     1.015,
-    0.639
-   ]
+    0.642
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1.glb"
   },
   "ls_block_fallrohr_revision_vollwand_1x1": {
-   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1.glb",
    "masse_m": [
-    0.432,
-    1.095,
-    0.498
-   ]
+    0.12,
+    1.0,
+    0.123
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1.glb"
   },
   "ls_block_farbeimer_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_farbeimer_1x1.glb",
@@ -3194,25 +3330,37 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ecke_1x1.glb",
    "masse_m": [
     1.0,
-    1.004,
-    0.644
-   ]
+    0.534,
+    0.664
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_markise_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_markise_ende_1x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ende_1x1.glb",
    "masse_m": [
     1.04,
-    0.944,
-    0.684
-   ]
+    0.5,
+    0.69
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_markise_ende_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_markise_gerade_2x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_gerade_2x1.glb",
    "masse_m": [
     2.04,
-    1.035,
+    0.534,
     0.674
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_markise_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_markise_laden": {
    "pfad": "res://assets/neue_bloecke/ls_block_markise_laden.glb",
@@ -4381,124 +4529,184 @@
    ]
   },
   "ls_block_stahlstuetze_ipe_1x3": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_ipe_1x3.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3.glb",
    "masse_m": [
     0.28,
     3.0,
     0.28
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_ipe_1x3_abgeknickt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_ipe_1x3_abgeknickt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_abgeknickt.glb",
    "masse_m": [
-    0.28,
-    1.61,
-    1.363
-   ]
+    0.635,
+    2.747,
+    0.635
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_ipe_1x3_abgeknickt",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_ipe_1x3_schief": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_ipe_1x3_schief.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_schief.glb",
    "masse_m": [
     0.28,
-    3.019,
-    0.604
-   ]
+    2.99,
+    0.601
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_ipe_1x3_schief",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_kopf_gabel_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_kopf_gabel_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1.glb",
    "masse_m": [
     0.22,
     0.18,
     0.2
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_kopf_konsole_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_kopf_konsole_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1.glb",
    "masse_m": [
     0.2,
-    0.08,
-    0.72
-   ]
+    0.088,
+    0.722
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_kopf_platte_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_kopf_platte_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1.glb",
    "masse_m": [
     0.2,
     0.07,
     0.2
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rohr_1x3": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rohr_1x3.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3.glb",
    "masse_m": [
     0.28,
     3.0,
     0.28
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rohr_1x3_abgeknickt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rohr_1x3_abgeknickt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_abgeknickt.glb",
    "masse_m": [
-    0.28,
-    1.612,
-    1.363
-   ]
+    0.635,
+    2.747,
+    0.635
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_abgeknickt",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rohr_1x3_rost": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rohr_1x3_rost.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost.glb",
    "masse_m": [
     0.28,
     3.0,
     0.28
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rohr_1x3_schief": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rohr_1x3_schief.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_schief.glb",
    "masse_m": [
     0.28,
-    3.019,
-    0.604
-   ]
+    2.99,
+    0.601
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_schief",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rohr_gabel_1x3": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rohr_gabel_1x3.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3.glb",
    "masse_m": [
     0.28,
     3.128,
     0.28
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rohr_konsole_1x3": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rohr_konsole_1x3.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3.glb",
    "masse_m": [
     0.28,
-    3.048,
-    0.76
-   ]
+    3.05,
+    0.762
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rund_1x3": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rund_1x3.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3.glb",
    "masse_m": [
     0.28,
     3.0,
     0.28
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rund_1x3_abgeknickt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rund_1x3_abgeknickt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_abgeknickt.glb",
    "masse_m": [
-    0.28,
-    1.617,
-    1.363
-   ]
+    0.635,
+    2.747,
+    0.635
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rund_1x3_abgeknickt",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahlstuetze_rund_1x3_schief": {
-   "pfad": "res://assets/neue_bloecke/ls_block_stahlstuetze_rund_1x3_schief.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_schief.glb",
    "masse_m": [
     0.28,
-    3.019,
-    0.604
-   ]
+    2.99,
+    0.601
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rund_1x3_schief",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_stahltreppe_industrie_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_stahltreppe_industrie_1x1.glb",
@@ -4895,18 +5103,26 @@
   "ls_block_vordach_glas_ecke_1x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1.glb",
    "masse_m": [
-    1.1,
-    1.076,
-    0.81
-   ]
+    1.08,
+    0.72,
+    0.784
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_glas_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_vordach_glas_gerade_3x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1.glb",
    "masse_m": [
     3.0,
-    1.076,
-    0.804
-   ]
+    0.72,
+    0.784
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_glas_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_vordach_glasstahl_gerade_3x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_vordach_glasstahl_gerade_3x1.glb",
@@ -4925,52 +5141,76 @@
    ]
   },
   "ls_block_vordach_stahl_blende_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_blende_1x1.glb",
    "masse_m": [
     1.0,
     0.39,
-    0.062
-   ]
+    0.094
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1.glb"
   },
   "ls_block_vordach_stahl_blende_2x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_blende_2x1.glb",
    "masse_m": [
     2.0,
     0.39,
-    0.062
-   ]
+    0.094
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1.glb"
   },
   "ls_block_vordach_stahl_blende_3x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_blende_3x1.glb",
    "masse_m": [
     3.0,
     0.39,
-    0.062
-   ]
+    0.094
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1.glb"
   },
   "ls_block_vordach_stahl_blende_3x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_blende_3x1_beschaedigt.glb",
    "masse_m": [
     3.0,
-    0.753,
-    0.819
-   ]
+    0.407,
+    0.18
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1_beschaedigt.glb"
   },
   "ls_block_vordach_stahl_blende_ecke_1x1_links": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_blende_ecke_1x1_links.glb",
    "masse_m": [
-    1.0,
+    1.012,
     0.39,
-    0.917
-   ]
+    0.939
+   ],
+   "zustand": "heil",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links.glb"
   },
   "ls_block_vordach_stahl_blende_ecke_1x1_rechts": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_blende_ecke_1x1_rechts.glb",
    "masse_m": [
-    1.0,
+    1.012,
     0.39,
-    0.917
-   ]
+    0.939
+   ],
+   "zustand": "heil",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts.glb"
   },
   "ls_block_vordach_stahl_ecke_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_vordach_stahl_ecke_1x1.glb",
@@ -5013,156 +5253,232 @@
    ]
   },
   "ls_block_vordach_wellblech_blaugrau_gerade_3x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_blaugrau_gerade_3x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1.glb",
    "masse_m": [
-    3.0,
-    0.23,
-    1.001
-   ]
+    3.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ecke_aussen_1x1_links": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ecke_aussen_1x1_links.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links.glb",
    "masse_m": [
-    1.0,
-    0.885,
-    1.001
-   ]
+    1.01,
+    0.887,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts.glb",
    "masse_m": [
-    1.0,
-    0.885,
-    1.001
-   ]
+    1.01,
+    0.887,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ecke_innen_1x1_links": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ecke_innen_1x1_links.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links.glb",
    "masse_m": [
-    1.0,
-    0.235,
-    1.001
-   ]
+    1.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ecke_innen_1x1_rechts": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ecke_innen_1x1_rechts.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts.glb",
    "masse_m": [
-    1.0,
-    0.235,
-    1.001
-   ]
+    1.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ende_1x1_links": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ende_1x1_links.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links.glb",
    "masse_m": [
-    1.0,
-    0.23,
-    1.001
-   ]
+    1.01,
+    0.236,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ende_1x1_links_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ende_1x1_links_beschaedigt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.27,
-    1.071
-   ]
+    1.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ende_1x1_rechts": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ende_1x1_rechts.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts.glb",
    "masse_m": [
-    1.0,
-    0.23,
-    1.001
-   ]
+    1.01,
+    0.236,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.271,
-    1.07
-   ]
+    1.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gerade_1x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_1x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1.glb",
    "masse_m": [
-    1.0,
-    0.23,
-    1.001
-   ]
+    1.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gerade_1x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_1x1_beschaedigt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.271,
-    1.07
-   ]
+    1.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gerade_1x1_truemmer": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_1x1_truemmer.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_truemmer.glb",
    "masse_m": [
-    1.711,
-    0.69,
-    1.048
-   ]
+    1.0,
+    0.212,
+    0.963
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1_truemmer",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gerade_2x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_2x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1.glb",
    "masse_m": [
-    2.0,
-    0.23,
-    1.001
-   ]
+    2.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gerade_3x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_wellblech_gerade_3x1.glb",
    "masse_m": [
     3.0,
-    1.076,
+    0.28,
     0.804
-   ]
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_vordach_wellblech_gerade_3x1_beschaedigt": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_3x1_beschaedigt.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_wellblech_gerade_3x1_beschaedigt.glb",
    "masse_m": [
     3.0,
-    0.276,
-    1.07
-   ]
+    0.393,
+    0.804
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
   },
   "ls_block_vordach_wellblech_gerade_3x1_truemmer": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_3x1_truemmer.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_3x1_truemmer.glb",
    "masse_m": [
-    2.622,
-    0.69,
-    1.048
-   ]
+    2.964,
+    0.212,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_3x1_truemmer",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gerade_4x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gerade_4x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1.glb",
    "masse_m": [
-    4.0,
-    0.23,
-    1.001
-   ]
+    4.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_gruen_gerade_3x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_gruen_gerade_3x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1.glb",
    "masse_m": [
-    3.0,
-    0.23,
-    1.001
-   ]
+    3.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_vordach_wellblech_rost_gerade_3x1": {
-   "pfad": "res://assets/neue_bloecke/ls_block_vordach_wellblech_rost_gerade_3x1.glb",
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1.glb",
    "masse_m": [
-    3.0,
-    0.23,
-    1.001
-   ]
+    3.01,
+    0.228,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   },
   "ls_block_wachturm_holz_3x3x9": {
    "pfad": "res://assets/neue_bloecke/ls_block_wachturm_holz_3x3x9.glb",
@@ -83618,6 +83934,3187 @@
    "zustand": "zerstoert",
    "funktion": "statisch",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "heil",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "verwittert",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "beschaedigt",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "zerstoert",
+   "variante": "schiebefenster",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0; eigene Texturen"
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "heil",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "verwittert",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "beschaedigt",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "zerstoert",
+   "variante": "schiebefenster",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0; eigene Texturen"
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "heil",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "verwittert",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "beschaedigt",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "zerstoert",
+   "variante": "schiebefenster",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0; eigene Texturen"
+  },
+  "ls_block_steckdose_1fach": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0115
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_mitte_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_hinten_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_1fach_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_1fach_vorn_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn_verwittert.glb",
+   "masse_m": [
+    0.223,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.2234,
+    0.0854,
+    0.0121
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_mitte_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_hinten_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_3fach_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_3fach_vorn_zerstoert.glb",
+   "masse_m": [
+    0.228,
+    0.0898,
+    0.0226
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn_verwittert.glb",
+   "masse_m": [
+    0.295,
+    0.085,
+    0.01
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.2954,
+    0.0854,
+    0.0125
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_mitte_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_hinten_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_steckdose_4fach_netz_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_steckdose_4fach_netz_vorn_zerstoert.glb",
+   "masse_m": [
+    0.2997,
+    0.0898,
+    0.0247
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "heil",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn_verwittert.glb",
+   "masse_m": [
+    0.081,
+    0.085,
+    0.0133
+   ],
+   "zustand": "verwittert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.0814,
+    0.0854,
+    0.0141
+   ],
+   "zustand": "beschaedigt",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_mitte_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_hinten_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_lichtschalter_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/elektro_lokal/ls_block_lichtschalter_vorn_zerstoert.glb",
+   "masse_m": [
+    0.0861,
+    0.0898,
+    0.0189
+   ],
+   "zustand": "zerstoert",
+   "textur_quelle": "fab:Outlets"
+  },
+  "ls_block_attika_gerade_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.591,
+    0.406
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1_verwittert.glb"
+  },
+  "ls_block_attika_gerade_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.591,
+    0.406
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_gerade_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.602,
+    0.398
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_gerade_b_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.591,
+    0.406
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1_verwittert.glb"
+  },
+  "ls_block_attika_gerade_b_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.591,
+    0.406
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_gerade_b_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.596,
+    0.398
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_aussenecke_1x1_verwittert": {
+   "masse_m": [
+    0.696,
+    0.584,
+    0.696
+   ],
+   "zustand": "verwittert",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1_verwittert.glb"
+  },
+  "ls_block_attika_aussenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.696,
+    0.584,
+    0.696
+   ],
+   "zustand": "beschaedigt",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_aussenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.696,
+    0.603,
+    0.696
+   ],
+   "zustand": "zerstoert",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_innenecke_1x1_verwittert": {
+   "masse_m": [
+    0.7,
+    0.584,
+    0.7
+   ],
+   "zustand": "verwittert",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1_verwittert.glb"
+  },
+  "ls_block_attika_innenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.7,
+    0.584,
+    0.7
+   ],
+   "zustand": "beschaedigt",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_innenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.7,
+    0.603,
+    0.697
+   ],
+   "zustand": "zerstoert",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_ende_links_1x1_verwittert": {
+   "masse_m": [
+    0.7,
+    0.591,
+    0.406
+   ],
+   "zustand": "verwittert",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1_verwittert.glb"
+  },
+  "ls_block_attika_ende_links_1x1_beschaedigt": {
+   "masse_m": [
+    0.7,
+    0.591,
+    0.406
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_ende_links_1x1_zerstoert": {
+   "masse_m": [
+    0.7,
+    0.602,
+    0.394
+   ],
+   "zustand": "zerstoert",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1_verwittert": {
+   "masse_m": [
+    0.7,
+    0.591,
+    0.406
+   ],
+   "zustand": "verwittert",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1_verwittert.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1_beschaedigt": {
+   "masse_m": [
+    0.7,
+    0.591,
+    0.406
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1_zerstoert": {
+   "masse_m": [
+    0.7,
+    0.596,
+    0.398
+   ],
+   "zustand": "zerstoert",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.165,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.192,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_verwittert": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_beschaedigt": {
+   "masse_m": [
+    0.5,
+    0.145,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_zerstoert": {
+   "masse_m": [
+    0.5,
+    0.159,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_verwittert": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_beschaedigt": {
+   "masse_m": [
+    0.5,
+    0.145,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_zerstoert": {
+   "masse_m": [
+    0.5,
+    0.151,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.165,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.192,
+    0.177
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_verwittert": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_beschaedigt": {
+   "masse_m": [
+    0.5,
+    0.145,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_zerstoert": {
+   "masse_m": [
+    0.5,
+    0.159,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.517,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.517,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.511,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1_verwittert": {
+   "masse_m": [
+    0.687,
+    0.136,
+    0.687
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.687,
+    0.165,
+    0.682
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.682,
+    0.193,
+    0.682
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1_verwittert": {
+   "masse_m": [
+    0.494,
+    0.136,
+    0.494
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.494,
+    0.17,
+    0.494
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.494,
+    0.19,
+    0.494
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.153
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.16,
+    0.153
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.196,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.153
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.16,
+    0.153
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.196,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1_verwittert": {
+   "masse_m": [
+    1.003,
+    0.125,
+    1.003
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1_beschaedigt": {
+   "masse_m": [
+    1.003,
+    0.161,
+    1.003
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1_zerstoert": {
+   "masse_m": [
+    1.003,
+    0.184,
+    1.003
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.153
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.18,
+    0.153
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.216,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.153
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.18,
+    0.153
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.216,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1_verwittert": {
+   "masse_m": [
+    1.014,
+    0.503,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1_beschaedigt": {
+   "masse_m": [
+    1.015,
+    0.503,
+    1.001
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1_zerstoert": {
+   "masse_m": [
+    1.002,
+    0.503,
+    1.001
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.252,
+    0.5
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.252,
+    0.501
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.252,
+    0.5
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1_verwittert": {
+   "masse_m": [
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1_zerstoert": {
+   "masse_m": [
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.12,
+    0.991,
+    0.236
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.12,
+    0.991,
+    0.229
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1_verwittert": {
+   "masse_m": [
+    0.122,
+    1.001,
+    0.122
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1_beschaedigt": {
+   "masse_m": [
+    0.122,
+    1.0,
+    0.122
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1_zerstoert": {
+   "masse_m": [
+    0.122,
+    1.0,
+    0.122
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1_verwittert": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.106
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1_beschaedigt": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.106
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1_zerstoert": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.106
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1_verwittert": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1_zerstoert": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.109
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.153
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.153
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.153
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_verwittert": {
+   "masse_m": [
+    0.098,
+    0.698,
+    0.654
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_beschaedigt": {
+   "masse_m": [
+    0.098,
+    0.698,
+    0.654
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_zerstoert": {
+   "masse_m": [
+    0.1,
+    0.698,
+    0.654
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1_verwittert": {
+   "masse_m": [
+    0.096,
+    0.437,
+    0.368
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1_beschaedigt": {
+   "masse_m": [
+    0.096,
+    0.437,
+    0.368
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1_zerstoert": {
+   "masse_m": [
+    0.097,
+    0.437,
+    0.368
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1_verwittert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.962
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1_beschaedigt": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.962
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1_zerstoert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.962
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.642
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.642
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.642
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.123
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.123
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.12,
+    1.0,
+    0.142
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal027, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_eckpfeiler_ziegel_1x1_verwittert": {
+   "masse_m": [
+    0.76,
+    1.096,
+    0.76
+   ],
+   "zustand": "verwittert",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1_verwittert.glb"
+  },
+  "ls_block_eckpfeiler_ziegel_1x1_beschaedigt": {
+   "masse_m": [
+    0.76,
+    1.096,
+    0.76
+   ],
+   "zustand": "beschaedigt",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1_beschaedigt.glb"
+  },
+  "ls_block_eckpfeiler_ziegel_1x1_zerstoert": {
+   "masse_m": [
+    0.69,
+    0.825,
+    0.684
+   ],
+   "zustand": "zerstoert",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.39,
+    0.094
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.399,
+    0.172
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.442,
+    0.927
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1_verwittert": {
+   "masse_m": [
+    2.0,
+    0.39,
+    0.094
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1_beschaedigt": {
+   "masse_m": [
+    2.0,
+    0.407,
+    0.179
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1_zerstoert": {
+   "masse_m": [
+    2.0,
+    0.5,
+    0.927
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_3x1_verwittert": {
+   "masse_m": [
+    3.0,
+    0.39,
+    0.094
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_3x1_zerstoert": {
+   "masse_m": [
+    3.0,
+    0.493,
+    0.927
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links_verwittert": {
+   "masse_m": [
+    1.012,
+    0.39,
+    0.939
+   ],
+   "zustand": "verwittert",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links_beschaedigt": {
+   "masse_m": [
+    1.012,
+    0.41,
+    0.927
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links_zerstoert": {
+   "masse_m": [
+    1.012,
+    0.442,
+    0.927
+   ],
+   "zustand": "zerstoert",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts_verwittert": {
+   "masse_m": [
+    1.012,
+    0.39,
+    0.939
+   ],
+   "zustand": "verwittert",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts_beschaedigt": {
+   "masse_m": [
+    1.012,
+    0.409,
+    0.927
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts_zerstoert": {
+   "masse_m": [
+    1.012,
+    0.442,
+    0.927
+   ],
+   "zustand": "zerstoert",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts_zerstoert.glb"
+  },
+  "ls_block_vordach_glas_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.72,
+    0.784
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_glas_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_glas_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.72,
+    0.784
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_glas_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_glas_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    0.906,
+    0.516
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_glas_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_glas_ecke_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1_verwittert.glb",
+   "masse_m": [
+    1.08,
+    0.72,
+    0.784
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_glas_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_glas_ecke_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.061,
+    0.72,
+    0.784
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_glas_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_glas_ecke_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1_zerstoert.glb",
+   "masse_m": [
+    1.08,
+    0.906,
+    0.451
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_glas_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_wellblech_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_wellblech_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.28,
+    0.804
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_wellblech_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_wellblech_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    0.685,
+    0.61
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_gerade_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_gerade_2x1_verwittert.glb",
+   "masse_m": [
+    2.04,
+    0.534,
+    0.674
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_markise_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_gerade_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_gerade_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.04,
+    0.624,
+    0.674
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_markise_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_gerade_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_gerade_2x1_zerstoert.glb",
+   "masse_m": [
+    2.04,
+    0.96,
+    0.557
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_markise_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_ecke_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ecke_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.534,
+    0.664
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_markise_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_ecke_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ecke_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.002,
+    0.604,
+    0.664
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_markise_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_ecke_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ecke_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.009,
+    0.497
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_markise_ecke_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_ende_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ende_1x1_verwittert.glb",
+   "masse_m": [
+    1.04,
+    0.5,
+    0.69
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_markise_ende_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_ende_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ende_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.04,
+    0.571,
+    0.69
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_markise_ende_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_markise_ende_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_markise_ende_1x1_zerstoert.glb",
+   "masse_m": [
+    0.991,
+    0.981,
+    0.497
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_markise_ende_1x1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063, Carpet016"
+  },
+  "ls_block_vordach_wellblech_gerade_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.799,
+    0.447
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_verwittert.glb",
+   "masse_m": [
+    2.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_zerstoert.glb",
+   "masse_m": [
+    2.01,
+    0.765,
+    0.422
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_verwittert.glb",
+   "masse_m": [
+    4.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_beschaedigt.glb",
+   "masse_m": [
+    4.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_zerstoert.glb",
+   "masse_m": [
+    4.01,
+    0.84,
+    0.472
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.01,
+    0.832,
+    0.485
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.01,
+    0.846,
+    0.41
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.01,
+    0.845,
+    0.41
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_beschaedigt.glb",
+   "masse_m": [
+    1.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.75,
+    0.641
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.887,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_beschaedigt.glb",
+   "masse_m": [
+    1.01,
+    0.887,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.871,
+    0.41
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_links_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_links_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.912,
+    0.66
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_beschaedigt.glb",
+   "masse_m": [
+    1.01,
+    0.295,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.795,
+    0.641
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.887,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_beschaedigt.glb",
+   "masse_m": [
+    1.01,
+    0.887,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.871,
+    0.41
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_rechts_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_verwittert.glb",
+   "masse_m": [
+    1.01,
+    0.238,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_rechts_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_zerstoert.glb",
+   "masse_m": [
+    1.01,
+    0.912,
+    0.66
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_zerstoert.glb",
+   "masse_m": [
+    0.814,
+    0.7,
+    0.899
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_zerstoert.glb",
+   "masse_m": [
+    0.8,
+    0.734,
+    0.915
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_zerstoert.glb",
+   "masse_m": [
+    0.803,
+    0.617,
+    0.87
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost_zerstoert.glb",
+   "masse_m": [
+    0.823,
+    0.622,
+    0.915
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.128,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.13,
+    0.321
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3_zerstoert.glb",
+   "masse_m": [
+    0.817,
+    0.693,
+    0.894
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.05,
+    0.762
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.046,
+    0.84
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3_zerstoert.glb",
+   "masse_m": [
+    0.831,
+    0.682,
+    0.91
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1_verwittert.glb",
+   "masse_m": [
+    0.2,
+    0.07,
+    0.2
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.2,
+    0.074,
+    0.2
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1_zerstoert.glb",
+   "masse_m": [
+    0.196,
+    0.07,
+    0.2
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1_verwittert.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1_zerstoert.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1_verwittert.glb",
+   "masse_m": [
+    0.2,
+    0.088,
+    0.722
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.205,
+    0.088,
+    0.724
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1_zerstoert.glb",
+   "masse_m": [
+    0.217,
+    0.08,
+    0.737
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
   }
  }
 }
