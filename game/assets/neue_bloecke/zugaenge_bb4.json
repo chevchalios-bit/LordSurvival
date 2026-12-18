@@ -1,0 +1,91 @@
+{
+ "quelle": "BB4",
+ "teile": {
+  "ls_block_hydrant_oberflur_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb4/hydrant/ls_block_hydrant_oberflur_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.99,
+    0.998,
+    0.99
+   ],
+   "unterkante_y": 0.0,
+   "zustand": "heil",
+   "funktion": "statisch",
+   "textur_quelle": "cc0:concrete_wall_008+rusty_metal_02+metal_plate_02+blue_metal_plate+dirt (Poly Haven), Lack eigen nach Original 110/14/10",
+   "quelle": "Remaster BB4 (alte ID Welle 9, Look behalten)",
+   "bb4": "h01"
+  },
+  "ls_block_hydrant_oberflur_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb4/hydrant/ls_block_hydrant_oberflur_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.99,
+    1.011,
+    0.99
+   ],
+   "unterkante_y": -0.008,
+   "wasser": {
+    "knoten": "wasser_tropfen",
+    "staerke": "leicht",
+    "nass_decal": true
+   },
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "textur_quelle": "cc0:concrete_wall_008+rusty_metal_02+metal_plate_02+blue_metal_plate+dirt (Poly Haven), Lack eigen nach Original 110/14/10",
+   "quelle": "Remaster BB4 (alte ID Welle 9, Look behalten)",
+   "bb4": "h01"
+  },
+  "ls_block_hydrant_oberflur_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb4/hydrant/ls_block_hydrant_oberflur_1x1_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.99,
+    0.998,
+    0.99
+   ],
+   "unterkante_y": 0.0,
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "textur_quelle": "cc0:concrete_wall_008+rusty_metal_02+metal_plate_02+blue_metal_plate+dirt (Poly Haven), Lack eigen nach Original 110/14/10",
+   "quelle": "Remaster BB4 (alte ID Welle 9, Look behalten)",
+   "bb4": "h01"
+  },
+  "ls_block_hydrant_oberflur_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb4/hydrant/ls_block_hydrant_oberflur_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.999,
+    1.012,
+    0.998
+   ],
+   "unterkante_y": 0.0,
+   "wasser": {
+    "knoten": "wasser_austritt",
+    "staerke": "stark",
+    "nass_decal": true
+   },
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "textur_quelle": "cc0:concrete_wall_008+rusty_metal_02+metal_plate_02+blue_metal_plate+dirt (Poly Haven), Lack eigen nach Original 110/14/10",
+   "quelle": "Remaster BB4 (alte ID Welle 9, Look behalten)",
+   "bb4": "h01"
+  }
+ }
+}
