@@ -13083,9 +13083,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_beschaedigt.glb",
    "masse_m": [
-    0.983,
-    1.859,
-    0.951
+    0.975,
+    1.86,
+    0.956
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13134,8 +13134,8 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.745,
-    0.898
+    1.744,
+    0.912
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13628,7 +13628,7 @@
   "ls_block_wuchtmaschine_gruen_alt_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2.glb",
    "masse_m": [
-    0.933,
+    0.903,
     1.328,
     0.943
    ],
@@ -13652,9 +13652,9 @@
   "ls_block_wuchtmaschine_gruen_alt_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2_beschaedigt.glb",
    "masse_m": [
-    0.942,
-    1.271,
-    0.867
+    0.912,
+    1.269,
+    0.866
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13676,7 +13676,7 @@
   "ls_block_wuchtmaschine_gruen_alt_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2_verwittert.glb",
    "masse_m": [
-    0.933,
+    0.903,
     1.328,
     0.943
    ],
@@ -13700,9 +13700,9 @@
   "ls_block_wuchtmaschine_gruen_alt_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2_zerstoert.glb",
    "masse_m": [
-    0.992,
-    1.109,
-    0.86
+    0.962,
+    1.111,
+    0.861
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13725,7 +13725,7 @@
   "ls_block_wuchtmaschine_gelb_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2.glb",
    "masse_m": [
-    0.933,
+    0.903,
     1.24,
     0.83
    ],
@@ -13749,7 +13749,7 @@
   "ls_block_wuchtmaschine_gelb_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2_beschaedigt.glb",
    "masse_m": [
-    0.964,
+    0.934,
     1.242,
     0.819
    ],
@@ -13773,7 +13773,7 @@
   "ls_block_wuchtmaschine_gelb_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2_verwittert.glb",
    "masse_m": [
-    0.933,
+    0.903,
     1.24,
     0.83
    ],
@@ -13797,9 +13797,9 @@
   "ls_block_wuchtmaschine_gelb_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2_zerstoert.glb",
    "masse_m": [
-    0.957,
-    1.133,
-    0.899
+    0.927,
+    1.136,
+    0.896
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -14127,7 +14127,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_zerstoert.glb",
    "masse_m": [
     2.0,
-    1.577,
+    1.601,
     1.0
    ],
    "zustand": "zerstoert",

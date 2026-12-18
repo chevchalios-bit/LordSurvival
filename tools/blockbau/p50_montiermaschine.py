@@ -196,6 +196,7 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
             if abs(v.co.y - yf) > 0.002: continue          # nur Punkte auf der Frontflaeche
             g = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2))
             v.co.y += 0.048 * max(0.0, g - 0.02) / 0.98
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)   # v6b: ein Viereck unter der Delle zeigte nach innen (schwarzes Quadrat)
         for f in bm.faces: f.smooth = True
         bm.to_mesh(korpus.data); bm.free()
         for pg in korpus.data.polygons: pg.use_smooth = abs(pg.normal.y) > 0.3 and pg.center.y < y0 + 0.03 and 0.29 < pg.center.z < 0.53
@@ -208,8 +209,27 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         bm.faces.new(pts); uvl = bm.loops.layers.uv.new("UVMap")
         for f in bm.faces:
             for l in f.loops: l[uvl].uv = (l.vert.co.x * 3, l.vert.co.z * 3)
-        me = bpy.data.meshes.new("abplatzer"); bm.to_mesh(me); bm.free(); me.materials.append(WB.mat_einfach("matte_grundierung_blech", (0.16, 0.13, 0.11), 0.7, 0.3))
+        me = bpy.data.meshes.new("abplatzer"); bm.to_mesh(me); bm.free(); me.materials.append(WB.mat_einfach("matte_grundierung_grau", (0.21, 0.21, 0.20), 0.6, 0.2))   # graue Grundierung statt dunklem Kern
         o = bpy.data.objects.new("abplatzer", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
+        riss = WB.mat_einfach("matte_lackriss", (0.10, 0.095, 0.09), 0.8, 0.0)
+        bm = bmesh.new()
+        for k in range(7):   # sternfoermige Lackrisse vom Abplatzer weg, flach auf der Mulde
+            a_ = k / 7 * 2 * math.pi + r.uniform(-0.3, 0.3); l0, l1 = 0.03, 0.03 + r.uniform(0.02, 0.045)
+            pts = []
+            for (ll, wd) in ((l0, 0.0012), (l1, 0.0003)):
+                for sg in (-1, 1):
+                    xx = 0.14 + ll * math.cos(a_) * 1.2 - sg * wd * math.sin(a_); zz = 0.41 + ll * math.sin(a_) + sg * wd * math.cos(a_)
+                    g = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2))
+                    pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0009 + 0.048 * max(0.0, g - 0.02) / 0.98, zz)))
+            bm.faces.new((pts[0], pts[2], pts[3], pts[1]))
+        uvl = bm.loops.layers.uv.new("UVMap")
+        for f in bm.faces:
+            for l in f.loops: l[uvl].uv = (l.vert.co.x * 3, l.vert.co.z * 3)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        for f in bm.faces:
+            if f.normal.y > 0: f.normal_flip()
+        me = bpy.data.meshes.new("lackriss"); bm.to_mesh(me); bm.free(); me.materials.append(riss)
+        o = bpy.data.objects.new("lackriss", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
 
     # --- Drehteller, Spannbacken, Paste/Abrieb ---
     tc = Vector((0.0, -0.05, 0.80))
