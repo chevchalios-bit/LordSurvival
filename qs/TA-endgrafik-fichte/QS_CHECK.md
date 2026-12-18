@@ -158,3 +158,12 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Selbstnote (streng): Einzelbaum 7 (Form glaubwürdig, Krone im Spiel lichter und dunkler als in der Quelle, Laubton prüfen). Wirkung im Wald erst mit PC-Bild bewertbar.
 - **Spielnachweis/Liste P:** beim Leistungsprüfer angemeldet (nächster gebündelter Lauf): LS_BILD =wald, =wald_nah mit/ohne LS_AUS=jungfichten, Wald 120 s GPU/p99/VRAM/Regel R. Offen.
 - **R10b Material:** Jungfichten-Laub ohne Nachtönung (laub_ton 1), alpha_schwelle 0,3 statt 0,4, mip_deckung 0,2, keine Kantenausblendung (Fab-Atlas ist feiner und schon grün) → Krone deutlich dichter (`stufe5c_fichte/jungfichten_r10b_nah.png`). Selbstnote Einzelbaum 7,5. BaumScanTest 45/45.
+
+## Runde 11 (Strauchschicht im Birkenwald)
+- **Quellenprüfung:** Fab-Lieferung 17.12. (`Neu_17-12`): Megascans „Black Locust“ (Robinie, 8 Varianten, LOD0–1, 4K-Atlas mit Opacity/Translucency) genommen; Dwarf Birch/Willow noch nicht gesichtet (nicht übertragen); Quercus rubra zu schwer (400k). Eigene Jungbirken bleiben. Kein Eigenbau.
+- Umwandlung: `tools/baeume/straeucher_export_blender.py` (FBX LOD1 VarA/B/C/H/D → strauch_01–05, 2.841–19.820 Dreiecke, 0,5–1,5 m) und `straeucher_umwandeln.py` (Albedo 2k mit Opacity, Normal/SMRA 1k). FALLE: Opacity-Karte des Pakets steht auf 76/255 statt Weiß → gestreckt.
+- Einbau: `TreeModels.StrauchNamen`, nur im `BirkenHalter` (Robinien wachsen nicht im Fichtenschatten): je Birke 0–3 Sträucher 1,5–7 m, Maß 0,9–1,8, Helligkeit ±12 %, ohne Schatten, bis 0,4 × nahM (56 m). Material wie Laub (volles Durchlicht, alpha 0,3). `LS_AUS=straeucher`. Vorwärmen + PipelineProbe enthalten sie.
+- Test „Strauchschicht Robinie …“: 30 Birken → 51 Sträucher nah, fern 0, Fichtenwald 0, LS_AUS 0; Halter-Test zählt Sträucher getrennt. BaumScanTest 46/46.
+- Bild `stufe5c_fichte/straeucher_r11_nah.png` (Jungbirke mit 5 Robinien, 11 Uhr, Cloud).
+- Selbstnote (streng): Einzelstrauch 7 (Form und Blattwerk echt, etwas dunkel und licht, junge Austriebe statt dichtem Gebüsch). Wirkung im Wald erst mit PC-Bild.
+- **Spielnachweis/Liste P:** beim Leistungsprüfer angemeldet mit LS_AUS=straeucher als zweite Gegenprobe. Offen.

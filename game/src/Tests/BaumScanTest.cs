@@ -33,6 +33,7 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
+        Try("Stufe 5b R11: Strauchschicht Robinie (Fab) nur im Birkenwald, nah, ohne Schatten; LS_AUS=straeucher = ohne", Straeucher);
         Try("Stufe 5b R10: Jungfichten + Setzlinge (Fab) im Nadelwald-Unterholz, nur nah, ohne Schatten; LS_AUS=jungfichten = ohne", Jungfichten);
         Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
         Try("Stufe 5b R7: Fichtenkrone von unten: Durchlicht 0,35, flache Karten ausblenden, Kartenrückseite dunkler, dürre Äste dunkel; Birke unverändert", KroneUnten);
@@ -228,6 +229,35 @@ public static class BaumScanTest
         return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
     }
 
+    private static (bool, string) Straeucher()
+    {
+        var fehler = new List<string>(); var info = new List<string>();
+        foreach (var n in TreeModels.StrauchNamen)
+        {
+            var m = TreeModels.Birke(n);
+            if (m == null || m.GetSurfaceCount() != 1) { fehler.Add(n + " fehlt/Flächen"); continue; }
+            float h = m.GetAabb().End.Y; int tri = ((int[])m.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Index]).Length / 3;
+            bool laub = m.SurfaceGetMaterial(0) is ShaderMaterial l && (bool)l.GetShaderParameter("is_laub");
+            if (h < 0.3f || h > 2f || tri > 20000 || !laub) fehler.Add($"{n}: {h:0.0} m, {tri} Dreiecke, Laub {laub}");
+            info.Add($"{n} {h:0.0} m/{tri}");
+        }
+        var st = TreeModels.StrauchNamen.Select(TreeModels.Birke).ToHashSet();
+        int Zahl(Node3D h) => h.GetChildren().OfType<MultiMeshInstance3D>().Where(x => st.Contains(x.Multimesh.Mesh))
+            .Sum(x => x.CastShadow == GeometryInstance3D.ShadowCastingSetting.Off && x.VisibilityRangeEnd > 0 ? x.Multimesh.InstanceCount : -1000);
+        var a = TreeModels.BirkenHalter(Liste(30), 0, new Vector3(32, 0, 32), 140f);
+        var f = TreeModels.BirkenHalter(Liste(30), 1, new Vector3(32, 0, 32), 140f);
+        var nd = TreeModels.NadelHalter(Liste(30), 0, new Vector3(32, 0, 32), 110f);
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("straeucher", true);
+        Node3D b;
+        try { b = TreeModels.BirkenHalter(Liste(30), 0, new Vector3(32, 0, 32), 140f); }
+        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("straeucher", false); }
+        int za = Zahl(a), zf = Zahl(f), zn = Zahl(nd), zb = Zahl(b);
+        a.Free(); f.Free(); nd.Free(); b.Free();
+        if (za <= 0 || zf != 0 || zn != 0 || zb != 0) fehler.Add($"Sträucher nah {za}, fern {zf}, Fichtenwald {zn}, LS_AUS {zb}");
+        info.Add($"30 Birken → {za} Sträucher nah, fern {zf}, Fichtenwald {zn}, LS_AUS {zb}");
+        return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
+    }
+
     private static (bool, string) NadelNah()
     {
         float an = TerrainManager.NadelNahM;
@@ -298,7 +328,7 @@ public static class BaumScanTest
         try
         {
             var mmN = nah.GetChildren().OfType<MultiMeshInstance3D>().ToList();
-            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz")).ToList();
+            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz") && !m.Name.ToString().StartsWith("Strauch")).ToList();   // Strauchschicht prüft Test R11
             int unter = mmN.Where(m => m.Name.ToString().StartsWith("Unterholz")).Sum(m => m.Multimesh.InstanceCount);
             var imp = mmN.Where(m => m.VisibilityRangeBegin > 0).ToList();
             int summe = voll.Sum(m => m.Multimesh.InstanceCount);

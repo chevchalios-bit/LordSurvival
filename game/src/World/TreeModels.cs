@@ -207,6 +207,12 @@ public static class TreeModels
     /// „Fir trees pack“ (Fab Standard License, nur privat), umgewandelt mit tools/baeume/jungfichten_*.py. LS_AUS=jungfichten = ohne.</summary>
     public static readonly string[] JungfichtenNamen = { "jungfichte_01", "jungfichte_02", "jungfichte_03", "jungfichte_04", "jungfichte_s1", "jungfichte_s2", "jungfichte_s3" };
     public static bool JungfichtenAktiv => TerrainManager.NadelAktiv && !LordSurvival.Env.EnvController.Aus("jungfichten");
+    /// <summary>Strauchschicht im Laubwald: junge Robinien (Megascans „Black Locust“ über Fab, Fab Standard License, nur privat),
+    /// 0,5–1,5 m im Modell, umgewandelt mit tools/baeume/straeucher_*.py. Eine Fläche (Laub und Zweige im selben Atlas). LS_AUS=straeucher = ohne.</summary>
+    public static readonly string[] StrauchNamen = { "strauch_01", "strauch_02", "strauch_03", "strauch_04", "strauch_05" };
+    private const string StrauchPfad = "res://assets/baeume/strauch/";
+    public static bool StraeucherAktiv => !LordSurvival.Env.EnvController.Aus("straeucher");
+    public static bool IstStrauch(string name) => Array.IndexOf(StrauchNamen, name) >= 0;
     public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0 || Array.IndexOf(JungfichtenNamen, name) >= 0;
     private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
@@ -232,19 +238,20 @@ public static class TreeModels
     /// <summary>Material eines Scan-Nadelbaums: Texturen &lt;art&gt;_laub_* / &lt;art&gt;_rinde_* (fichte_01 → fichte_*).</summary>
     /// <summary>Fichtenkrone von unten (R7): Nadeln dick → wenig Durchlicht; flach angesehene Karten ausblenden. LS_AUS=kronenunten = R6.</summary>
     public const float DurchlichtFichte = 0.35f, KanteAusFichte = 0.22f;
-    private static ShaderMaterial NadelMat(string name, bool laub)
+    private static ShaderMaterial NadelMat(string name, bool laub, string pfad = NadelPfad)
     {
         int us = name.LastIndexOf('_');
         string k = (us > 0 ? name[..us] : name) + (laub ? "_laub" : "_rinde");
         if (_nadelMat.TryGetValue(k, out var m)) return m;
         m = new ShaderMaterial { Shader = GD.Load<Shader>(laub ? "res://shaders/baum_scan.gdshader" : "res://shaders/baum_rinde.gdshader") };   // Rinde ohne Alpha-Pfad
         m.SetShaderParameter("is_laub", laub);
-        m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(NadelPfad + k + "_albedo.webp"));
-        m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(NadelPfad + k + "_normal.webp"));
-        m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(NadelPfad + k + "_smra.webp"));
-        bool jung = k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
+        m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(pfad + k + "_albedo.webp"));
+        m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(pfad + k + "_normal.webp"));
+        m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(pfad + k + "_smra.webp"));
+        bool strauch = pfad == StrauchPfad;   // Laubstrauch: volles Durchlicht wie die Birken
+        bool jung = strauch || k.StartsWith("jungfichte");   // Fab-Atlas ist schon kräftig grün und feiner → nicht nachtönen, mehr Deckung, keine Kantenausblendung
         if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", jung ? 0.3f : 0.4f); m.SetShaderParameter("laub_ton", jung ? Vector3.One : new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", jung ? 0.2f : 0.1f);
-            if (!LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
+            if (!strauch && !LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); if (!jung) m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
         else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;
         return m;
@@ -256,8 +263,8 @@ public static class TreeModels
         if (_birken.TryGetValue(name, out var cached)) return cached;
         KaltLadungen++;
         Mesh mesh = null;
-        bool nadel = IstNadel(name);
-        string pfad = (nadel ? NadelPfad : BirkenPfad) + name + ".glb";
+        bool nadel = IstNadel(name), strauch = IstStrauch(name);
+        string pfad = (nadel ? NadelPfad : strauch ? StrauchPfad : BirkenPfad) + name + ".glb";
         var scene = ResourceLoader.Exists(pfad) ? GD.Load<PackedScene>(pfad) : null;
         if (scene != null)
         {
@@ -265,7 +272,9 @@ public static class TreeModels
             mesh = FindMesh(root);
             root.Free();
         }
-        if (mesh != null && nadel)
+        if (mesh != null && strauch)
+            for (int f = 0; f < mesh.GetSurfaceCount(); f++) mesh.SurfaceSetMaterial(f, NadelMat(name, true, StrauchPfad));
+        else if (mesh != null && nadel)
         {
             mesh.SurfaceSetMaterial(0, NadelMat(name, false));
             if (mesh.GetSurfaceCount() > 1) mesh.SurfaceSetMaterial(1, NadelMat(name, true));
@@ -416,6 +425,34 @@ public static class TreeModels
                 holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.5f, Name = "Unterholz_" + g });
             }
         }
+        // Strauchschicht nur im Laubwald (Robinien wachsen nicht im Fichtenschatten): je Birke 0–3 Sträucher 1,5–7 m entfernt,
+        // Maß 0,9–1,8 (0,5–2,7 m hoch), ohne Schatten, bis 0,4 × nahM.
+        if (names == BirkenNamen && StraeucherAktiv && lod == 0 && list.Count > 0)
+        {
+            var sg = new List<(Transform3D t, Color c)>[StrauchNamen.Length];
+            for (int g = 0; g < sg.Length; g++) sg[g] = new();
+            var rs = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 313);
+            for (int g = 0; g < names.Length; g++)
+                foreach (var (t, _) in groups[g])
+                {
+                    int anz = rs.Chance(0.3) ? 3 : rs.Chance(0.5) ? 2 : rs.Chance(0.5) ? 1 : 0;
+                    for (int q = 0; q < anz; q++)
+                    {
+                        float a = rs.Range(0, MathF.Tau), d = rs.Range(1.5f, 7f), sk = rs.Range(0.9f, 1.8f), hv = rs.Range(0.85f, 1.1f);
+                        int v = (int)rs.Range(0f, StrauchNamen.Length - 0.01f);
+                        sg[v].Add((new Transform3D(new Basis(Vector3.Up, rs.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)),
+                            t.Origin + new Vector3(MathF.Cos(a) * d, 0f, MathF.Sin(a) * d)), new Color(hv * rs.Range(0.95f, 1.08f), hv, hv * rs.Range(0.9f, 1f))));
+                    }
+                }
+            for (int g = 0; g < sg.Length; g++)
+            {
+                var m = Birke(StrauchNamen[g]);
+                if (m == null || sg[g].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = m, InstanceCount = sg[g].Count };
+                for (int k = 0; k < sg[g].Count; k++) { mm.SetInstanceTransform(k, sg[g][k].t); mm.SetInstanceColor(k, sg[g][k].c); }
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.4f, Name = "Strauch_" + g });
+            }
+        }
         int n = list.Count;
         if (n > 0)
         {
@@ -454,6 +491,7 @@ public static class TreeModels
         foreach (var n in JungbirkenNamen) Birke(n);
         if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         if (JungfichtenAktiv) foreach (var n in JungfichtenNamen) Birke(n);
+        if (StraeucherAktiv) foreach (var n in StrauchNamen) Birke(n);
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -484,7 +522,8 @@ public static class TreeModels
             if (custom) mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
             return mm;
         }
-        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()).Concat(JungfichtenAktiv ? JungfichtenNamen : Array.Empty<string>()))
+        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()).Concat(JungfichtenAktiv ? JungfichtenNamen : Array.Empty<string>())
+                                          .Concat(StraeucherAktiv ? StrauchNamen : Array.Empty<string>()))
         {
             var mesh = Birke(name);
             if (mesh == null) continue;
