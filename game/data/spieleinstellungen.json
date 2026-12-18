@@ -223,7 +223,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD ZombieBMMove",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "wanderhorden",
@@ -497,7 +497,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamagePlayer",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "blockschaden_zombies",
@@ -511,7 +511,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamageAI",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "blockschaden_blutmond",
@@ -525,7 +525,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamageAIBM",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "landclaim_groesse",

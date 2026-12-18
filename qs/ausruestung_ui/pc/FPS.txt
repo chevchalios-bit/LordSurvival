@@ -1,0 +1,8 @@
+UI-Bilder zu PR 99, Commit 511240f63 (Master v19 Kap. 13d), 17.12.
+Build: Debug (Editor-Binaerdatei), Vulkan Forward+, RTX 4080. Kein Release, keine Messung fuer das Leistungsziel.
+
+ui_vorschau, Fenster "Rucksack/Herstellen" offen, 1920x1080, VSync aus, ohne Spielwelt dahinter:
+  1387 und 1409 FPS (0,72 / 0,70 ms je Bild), nur zwei Sekundenwerte.
+Ausruestungsprobe (im Spiel, --print-fps): Sekundenwerte 1 bis 4539 FPS, alle waehrend Laden/Oeffnen.
+  Nicht verwertbar: Frametime mit offenem Ausruestungsfenster im Spiel NICHT gemessen.
+Ausruestungsprobe: alle Schritte ok, Exit 0 (AUSRUESTUNGSPROBE.md).

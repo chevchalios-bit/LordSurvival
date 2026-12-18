@@ -27,6 +27,15 @@ public static class Treasure
     public const string Item = "schatzkarte";
     public const float FindRadius = 2.5f, Depth = 0.8f, NearRadius = 8f;
 
+    /// <summary>
+    /// Die Karte bleibt als Gegenstand im Rucksack, bis ihr Versteck ausgegraben ist (Lord 17.12.: „Schatzkarte nicht im Rucksack“).
+    /// Je offene Karte gehört ein Stück im Rucksack; nur Stücke darüber sind neu und müssen noch gelesen werden.
+    /// </summary>
+    public static int Unread(int held, int open) => Math.Max(0, held - open);
+
+    /// <summary>Alter Spielstand: Karten wurden früher beim Lesen verbraucht → fehlende Stücke für offene Karten nachlegen.</summary>
+    public static int Missing(int held, int open) => Math.Max(0, open - held);
+
     public static TreasureMap Make(WorldGen w, ulong seed, int serial, Vector2 from)
     {
         var r = new Rng(Rng.Mix(seed ^ 0x5C4A7, (ulong)serial));
