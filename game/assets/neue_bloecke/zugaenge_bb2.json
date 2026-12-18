@@ -160850,6 +160850,199 @@
    "clips": [],
    "familie": "kanaldeckel_alt",
    "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_domschacht_deckel_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/domschacht_alt/ls_block_domschacht_deckel_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.073,
+    1.0
+   ],
+   "unterkante_y": -0.004,
+   "ausrichtung": "waagerecht",
+   "lage": "boden",
+   "zustand": "heil",
+   "variante": "domschacht",
+   "familie": "domschacht_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.045,
+    1.0
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern (Deckel), cc0:ls_stahl_anthrazit (Platte), aus alter GLB",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, ls_stahl_anthrazit (alt_texturen_cc0), Poly Haven rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.939
+  },
+  "ls_block_domschacht_deckel_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/domschacht_alt/ls_block_domschacht_deckel_1x1_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.076,
+    1.0
+   ],
+   "unterkante_y": -0.004,
+   "ausrichtung": "waagerecht",
+   "lage": "boden",
+   "zustand": "beschaedigt",
+   "variante": "domschacht",
+   "familie": "domschacht_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.045,
+    1.0
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern (Deckel), cc0:ls_stahl_anthrazit (Platte), aus alter GLB",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, ls_stahl_anthrazit (alt_texturen_cc0), Poly Haven rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.939
+  },
+  "ls_block_domschacht_deckel_1x1_offen": {
+   "pfad": "res://assets/neue_bloecke/bb2/domschacht_alt/ls_block_domschacht_deckel_1x1_offen.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.871,
+    1.0
+   ],
+   "unterkante_y": -0.004,
+   "ausrichtung": "waagerecht",
+   "lage": "boden",
+   "zustand": "heil",
+   "variante": "domschacht",
+   "familie": "domschacht_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.045,
+    1.0
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern (Deckel), cc0:ls_stahl_anthrazit (Platte), aus alter GLB",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, ls_stahl_anthrazit (alt_texturen_cc0), Poly Haven rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Deckel offen aufgeklappt (statisch, wie alt)"
+  },
+  "ls_block_domschacht_deckel_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/domschacht_alt/ls_block_domschacht_deckel_1x1_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.073,
+    1.0
+   ],
+   "unterkante_y": -0.004,
+   "ausrichtung": "waagerecht",
+   "lage": "boden",
+   "zustand": "verwittert",
+   "variante": "domschacht",
+   "familie": "domschacht_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.045,
+    1.0
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern (Deckel), cc0:ls_stahl_anthrazit (Platte), aus alter GLB",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, ls_stahl_anthrazit (alt_texturen_cc0), Poly Haven rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.939
+  },
+  "ls_block_domschacht_deckel_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/domschacht_alt/ls_block_domschacht_deckel_1x1_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.513,
+    1.0
+   ],
+   "unterkante_y": -0.004,
+   "ausrichtung": "waagerecht",
+   "lage": "boden",
+   "zustand": "zerstoert",
+   "variante": "domschacht",
+   "familie": "domschacht_alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.045,
+    1.0
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern (Deckel), cc0:ls_stahl_anthrazit (Platte), aus alter GLB",
+   "quellen": [
+    "CC0 stahl_verzinkt_rostadern, ls_stahl_anthrazit (alt_texturen_cc0), Poly Haven rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Deckel aufgehebelt, Ecke verbogen, Schrauben fehlen, verkantet im Rahmen"
   }
  }
 }
