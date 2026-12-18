@@ -351,7 +351,7 @@ def glas_mat(zust, riss=None, web=True, ton=None, milch=False, frei=False):
     return g
 
 
-def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
+def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng, rand=None):
     """Scheibe als Flaeche (UV 0..1). beschaedigt: Loch mit radialen Rissen, spitze Scherben im Rahmen, Spruenge ueber die Restflaeche;
     zerstoert: nur Scherbenreste am Rahmen."""
     uv = lambda x, y: ((x - xa) / (xb - xa), 1 - (y - ya) / (yb - ya))
@@ -381,13 +381,13 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
         r0 = lochr * rng.uniform(0.7, 1.5); r1 = lochr * rng.uniform(0.7, 1.5)
         if zust == "zerstoert" or i == rest:                                # nur Reste am Rahmen (beschaedigt: eine Scherbe herausgefallen, Rest im Falz): innere Spitze weit draussen
             p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
-            fr = (0.8, 0.94) if tn else (0.55, 0.85); f0, f1 = rng.uniform(*fr), rng.uniform(*fr)
+            fr = rand or ((0.8, 0.94) if tn else (0.55, 0.85)); f0, f1 = rng.uniform(*fr), rng.uniform(*fr)
             i0 = (cx + (p0[0] - cx) * f0, cy + (p0[1] - cy) * f0); i1 = (cx + (p1[0] - cx) * f1, cy + (p1[1] - cy) * f1)
         else:
             i0 = (cx + math.cos(a0) * r0, cy + math.sin(a0) * r0); i1 = (cx + math.cos(a1) * r1, cy + math.sin(a1) * r1)
             p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
         if zust == "zerstoert" and tn:                                       # grosse Scheibe: Restband im Falz, Innenkante gezackt (Streifen statt Faecher)
-            dz = rng.uniform(-0.0012, 0.0012); A = np.linspace(a0, a1, 10); ff = rng.uniform(0.8, 0.95, 10); ff[rng.random(10) < 0.2] = rng.uniform(0.66, 0.78)
+            dz = rng.uniform(-0.0012, 0.0012); A = np.linspace(a0, a1, 10); ff = rng.uniform(*(rand or (0.8, 0.95)), 10); ff[rng.random(10) < 0.2] = rng.uniform(*((rand[0] - 0.05, rand[0]) if rand else (0.66, 0.78)))
             ff[0], ff[-1] = f0, f1
             def T(P_, Q_, R_):
                 B.tri(mat, (P_[0], P_[1], z + dz), (Q_[0], Q_[1], z + dz), (R_[0], R_[1], z + dz), hint=np.array([0, 0, 1.0]), uvs=[uv(*P_), uv(*Q_), uv(*R_)])
