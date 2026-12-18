@@ -230,7 +230,7 @@ public partial class VfxWasser : Node3D
                 Direction = Vector3.Up, Spread = strong ? 45f : 55f, InitialVelocityMin = strong ? 0.5f : 0.3f, InitialVelocityMax = strong ? 1.7f : 0.8f,
                 Gravity = new Vector3(0, -Gravity, 0), ScaleMin = 0.08f, ScaleMax = 0.3f, Color = new Color(0.95f, 0.97f, 1f, 0.85f), ParticleFlagAlignY = true,
             };
-            _spray = Particles("Gischt", strong ? Math.Max(5, (int)(16 * sc)) : Math.Max(3, (int)(8 * sc)), strong ? 0.8 : 0.5, BurstLayers.DropMesh, _ps, 0.4f);
+            _spray = Particles("Gischt", strong ? Math.Max(6, (int)(22 * sc)) : Math.Max(3, (int)(8 * sc)), strong ? 0.8 : 0.5, BurstLayers.DropMesh, _ps, 0.4f);
             // Schaumnebel
             _pfoam = new ParticleProcessMaterial
             {
@@ -239,7 +239,7 @@ public partial class VfxWasser : Node3D
                 ScaleMin = 0.25f, ScaleMax = 0.5f, AngleMin = 0, AngleMax = 360,
                 ScaleCurve = new CurveTexture { Curve = Ramp(0.4f, 1.3f) }, AlphaCurve = new CurveTexture { Curve = Ramp(1f, 0f) },
             };
-            _foam = Particles("Schaum", strong ? Math.Max(3, (int)(6 * sc)) : 0, 1.3, new QuadMesh { Size = new Vector2(0.55f, 0.55f), Material = foamMat }, _pfoam, 0.6f);
+            _foam = Particles("Schaum", strong ? Math.Max(4, (int)(9 * sc)) : 0, 1.3, new QuadMesh { Size = new Vector2(0.55f, 0.55f), Material = foamMat }, _pfoam, 0.6f);
             if (!strong) _foam.Visible = false;
             // Sprühnebel an der Austrittsstelle (nur stark)
             var pm = new ParticleProcessMaterial
@@ -320,7 +320,7 @@ public partial class VfxWasser : Node3D
         {
             var o = marker.GlobalPosition;
             Vector3 dir = Direction(marker);
-            float speed = _strong ? 2.1f : 0.3f;
+            float speed = _strong ? 2.6f : 0.3f;
             if (!_strong) dir = (dir * 0.4f + Vector3.Down).Normalized();   // Tropfen: aus der Öffnung nach unten laufen lassen
             float gy = o.Y - 0.8f;
             if (space != null)
@@ -336,13 +336,13 @@ public partial class VfxWasser : Node3D
             _jet.SetInstanceShaderParameter("jet_dir", dir);
             _jet.SetInstanceShaderParameter("speed", speed);
             _jet.SetInstanceShaderParameter("t_end", tEnd);
-            _jet.SetInstanceShaderParameter("radius0", _strong ? 0.02f : 0.006f);
+            _jet.SetInstanceShaderParameter("radius0", _strong ? 0.05f : 0.006f);
             float sd = (float)(GD.Randf() * 20.0);
             _jet.SetInstanceShaderParameter("seed", sd);
             if (_strong)
             {
                 _shell.SetInstanceShaderParameter("jet_dir", dir); _shell.SetInstanceShaderParameter("speed", speed); _shell.SetInstanceShaderParameter("t_end", tEnd);
-                _shell.SetInstanceShaderParameter("radius0", 0.045f); _shell.SetInstanceShaderParameter("seed", sd + 3f);
+                _shell.SetInstanceShaderParameter("radius0", 0.07f); _shell.SetInstanceShaderParameter("seed", sd + 3f);
                 _mist.GlobalPosition = o + dir * 0.08f; ((ParticleProcessMaterial)_mist.ProcessMaterial).Direction = dir;
                 _mist.Emitting = true; _mist.Restart();
             }
@@ -354,10 +354,11 @@ public partial class VfxWasser : Node3D
             _wet.Size = _strong ? new Vector3(0.34f, 0.5f, 0.75f) : new Vector3(0.2f, 0.5f, 0.55f);
             _grow = _strong ? 0.55f : 0.35f; _growMax = 1f;
             _pool.GlobalTransform = new Transform3D(Basis.Identity, land + Vector3.Up * 0.012f);
+            _pool.SetInstanceShaderParameter("flow_dir", new Vector2(dir.X, dir.Z));
             _pool.SetInstanceShaderParameter("strong", _strong ? 1f : 0f);
             _pool.SetInstanceShaderParameter("seed", (float)(GD.Randf() * 20.0));
             _pool.SetInstanceShaderParameter("grow", _grow = _strong ? 0.55f : 0.35f);
-            _pool.Scale = _strong ? new Vector3(0.6f, 1f, 0.6f) : new Vector3(0.4f, 1f, 0.4f);
+            _pool.Scale = _strong ? new Vector3(0.85f, 1f, 0.85f) : new Vector3(0.4f, 1f, 0.4f);
             // Partikel: Flug entlang des Strahls (Quelle am Marker), Gischt am Aufprallpunkt
             _flight.Position = Vector3.Zero; _flight.Lifetime = tEnd;
             _pf.Direction = dir; _pf.InitialVelocityMin = speed * 0.92f; _pf.InitialVelocityMax = speed * 1.05f;

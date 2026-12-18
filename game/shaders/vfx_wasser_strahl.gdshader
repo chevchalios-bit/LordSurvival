@@ -74,7 +74,7 @@ void fragment() {
 	float core = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float frayN = n21(vec2(UV.x * 9.0 + seed, u * 30.0 - TIME * speed * 1.3));
 	float edge = smoothstep(0.05 + u * 0.3, 0.5, core + (frayN - 0.5) * (0.4 + u));
-	float a = (0.4 + 0.4 * fres + aer * 0.35) * mask * mix(edge, 1.0, 0.2);
+	float a = (0.7 + 0.3 * fres + aer * 0.3) * mask * mix(edge, 1.0, 0.2);
 	if (shell > 0.5) {
 		float mist = smoothstep(0.35, 0.8, frayN + n21(vec2(UV.x * 4.0, u * 12.0 - TIME * 2.0)) * 0.4 - 0.2) * mask;
 		ALBEDO = foam; EMISSION = foam * 0.2; ROUGHNESS = 0.9;

@@ -6,6 +6,7 @@ render_mode blend_mix, depth_draw_never, cull_disabled, specular_schlick_ggx, sh
 instance uniform float grow = 1.0;      // 0..1 Ausbreitung des Flecks
 instance uniform float strong = 1.0;    // 1 Strahl, 0 Tropfen
 instance uniform float seed = 0.0;
+instance uniform vec2 flow_dir = vec2(1.0, 0.0);   // Fließrichtung des Aufpralls (Welt x,z), Schaum und Fleck laufen davon weg
 uniform float radius_m = 1.4;           // Halbmesser bei grow = 1 (die PlaneMesh ist 2*radius_m breit)
 uniform vec3 wet_color : source_color = vec3(0.035, 0.04, 0.045);
 
@@ -24,8 +25,11 @@ float ring(vec2 p, vec2 c, float a, float amp) {
 
 void fragment() {
 	vec2 p = (UV - 0.5) * 2.0 * radius_m;      // Meter, Mitte = Aufprallpunkt
-	float d = length(p);
-	float R = radius_m * mix(0.25, 1.0, grow);
+	vec2 fd = normalize(flow_dir + vec2(0.0001));
+	vec2 fp = vec2(dot(p, fd), dot(p, vec2(-fd.y, fd.x)));   // längs / quer zum Fluss
+	float d = length(vec2((fp.x - 0.12 * strong) * 0.8, fp.y));       // Ellipse, in Fließrichtung gestreckt
+	float d0 = length(p);
+	float R = radius_m * 0.8 * mix(0.25, 1.0, grow);
 	float edge = n21(p * 3.1 + seed) * 0.45 + n21(p * 7.7 + seed * 2.0) * 0.2;
 	float wet = 1.0 - smoothstep(R * 0.55, R * (1.0 + edge * 0.55), d * (1.0 + edge * 0.35));
 	// Wellen
@@ -47,12 +51,14 @@ void fragment() {
 	float fr = 0.0;
 	if (strong > 0.5) {
 		float rr = 0.14 + 0.03 * sin(TIME * 7.0);
-		fr = (1.0 - smoothstep(0.0, 0.12, abs(d - rr))) * n21(p * 22.0 + TIME * 3.0);
-		fr += (1.0 - smoothstep(0.0, 0.5, d)) * n21(p * 17.0 - TIME * 2.0) * 0.35;
+		fr = (1.0 - smoothstep(0.0, 0.1, abs(d0 - rr))) * n21(p * 22.0 + TIME * 3.0) * 0.6;
+		// breite weiße Schaumfläche, die sich flach ausbreitet (Referenzfotos: Schaumteppich am Aufprall)
+		float sheet = 1.0 - smoothstep(0.05, 0.34 + 0.04 * sin(TIME * 2.0), d);
+		fr += sheet * smoothstep(0.25, 0.6, n21(vec2(fp.x * 3.0 - TIME * 1.6, fp.y * 14.0)) * 0.65 + n21(vec2(fp.x * 9.0 - TIME * 2.5, fp.y * 31.0 + seed)) * 0.45);
 	}
-	fr = clamp(fr, 0.0, 1.0) * wet * 0.55;
-	ALBEDO = mix(wet_color, vec3(0.78, 0.82, 0.85), fr);
+	fr = clamp(fr, 0.0, 1.0) * wet * 0.75;
+	ALBEDO = mix(wet_color, vec3(0.9, 0.93, 0.95), fr);
 	ROUGHNESS = mix(0.08, 0.7, fr);
 	SPECULAR = 0.8;
-	ALPHA = clamp(wet * 0.62 + fr * 0.5, 0.0, 0.85) * (1.0 - smoothstep(0.85, 1.0, d / radius_m));
+	ALPHA = clamp(wet * 0.4 + fr * 0.55, 0.0, 0.85) * (1.0 - smoothstep(0.85, 1.0, d / radius_m));
 }
