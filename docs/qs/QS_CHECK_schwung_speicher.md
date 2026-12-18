@@ -16,3 +16,6 @@ In der Cloud (Einzellauf `LS_TEST=Waffen` und volle Suite) **grün**: Ausnahmen 
 
 ## M/V/A
 Keine Optik-, Maßstab- oder Gebäudeänderung.
+
+## Nachtrag 18.12.: Axt im Bild am PC rot – Ursache gefunden
+PC-Messzeile (QS_LAUF_1812b, Windows): AUS DEM BILD bei Machete @0,75, Axt @0,85, Hammer @0,85 – ohne „Clip nicht 1:1“, also 1:1-Nachweis erfüllt. Die Ausnahmeliste `Ego7AusDemBild` (Schlüssel „…@0.75“) griff nicht, weil der Schlüssel mit `{ph:0.00}` kulturabhängig formatiert wurde: unter Windows de-DE entsteht „0,75“. Fix: InvariantCulture an beiden Stellen. Die Liste wurde **nicht erweitert**; sie enthält unverändert nur die von Lord (S19, 10.12. 15:34) benannten 7DtD-Fälle, am PC gemessen Handgelenk 1,28–1,38 (= Original-Nachweis). Cloud (en/invariant) war immer grün, am PC ist Bestätigung im nächsten Lauf nötig. Die Probe „Ausrüstung Taste P“ ist nicht Waffen-Code (Auswertung der Zeilen „fehlt“ trotz ok) – Eigentümer prüfen.
