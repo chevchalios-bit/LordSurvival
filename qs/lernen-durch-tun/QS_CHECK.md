@@ -27,3 +27,8 @@ Branch claude/project-thread-a99njm. Master v19 Kap. 02/07e (Fortschritt, Skills
 
 ## Nachtrag Buch-Wirkungen verdrahtet
 Verdrahtet (Test G11): Schaden, Nachladen, Streuung je Waffenklasse über die Reihe (Pistolen-, Scharfschützen-, Schrot-, Bogen-, Speer-, Keulen-, Hammer-, Faust-Reihen), Traglast (UL-Einheiten auf 32 kg umgerechnet, auch Stärke-Skill), Erfahrung je Kill, Schadensminderung, Lauf-Ausdauer, Licht/Lärm. **Nicht verdrahtet:** Handel, Beute-Mengen je Art, Abbau/Ausbeute, Türme, Schlösser, Fahrzeugschaden, Landanspruch, Abtrennen. UL-Bücher sind normale Items (Gewicht 50, Forschungsmaterial als Schrott) mit Perk-Freischaltung; Original-Items.xml nur kurz angesehen.
+
+## Nachtrag 18.12.: Bücher nach Orten verteilt
+- `beute.json`: je Reihe eine Beutegruppe `buecher_<reihe>` (7 Bände), je Reihe 1–2 passende Kistenarten (Feuerwehr-Reihe im Feuerwehrspind, Polizei/Einsatz im Polizeiwagen und Aktenschrank, Waffenreihen im Waffentresor/Polizeiwagen, Bergbau/Hammer in Werkzeugkiste, Jagd/Bogen/Speer in Scheunenkiste, Technik im Technik-/Laborschrank, Müllschätze im Müll usw.), Häufigkeit „sehr selten“. Aus Regal/Schreibtisch/Nachttisch/Aktenschrank ist die Sammelgruppe entfernt. Gruppe `buecher` bleibt als Gesamtliste.
+- Cloud-Test GameDesignTest: 54 bestanden, 0 nicht bestanden (R-H1, R-L1–L5, G7, G11, G12). Volle Suite weiter nur am PC.
+- Annahme: Zuordnung eigene Wahl (UL-Beutedateien nicht verglichen).
