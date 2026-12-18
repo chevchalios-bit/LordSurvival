@@ -39,22 +39,25 @@ public static partial class TestRunner
         for (int k = 0; k < 6; k++) w.Dig(fx, fz, 0.4f, out _, out _);
         var (vi, vj) = w.VertexOf(fx, fz);
         float tiefe = w.DugDepth(vi, vj);
+        float hx = w.Height(fx, fz);
         var d = new SaveData();
         foreach (var (k, v) in w.Edits) d.TerrainEdits[k] = v;
+        foreach (var (k, v) in w.DetailEdits()) d.TerrainDetail[k] = v;
         foreach (var c in w.DugHoles) d.DugHoles.Add(c);
         var opts = new JsonSerializerOptions { IncludeFields = true };
         var back = JsonSerializer.Deserialize<SaveData>(JsonSerializer.Serialize(d, opts), opts);
         var frisch = new WorldGen(new WorldConfig { Seed = "LORD-16" });
-        float vorLaden = frisch.HeightAtIndex(vi, vj);
+        float vorLaden = frisch.Height(fx, fz);
         foreach (var (k, h) in back.TerrainEdits) frisch.SetHeightAtIndex(k % frisch.N, k / frisch.N, frisch.PadAt(k) is float pad ? MathF.Min(h, pad) : h);
+        foreach (var (k, h) in back.TerrainDetail) frisch.SetDetailByKey(k, h);
         foreach (var c in back.DugHoles) frisch.SetDugHole(c);
-        bool laden = tiefe > 1.5f && MathF.Abs(frisch.HeightAtIndex(vi, vj) - w.HeightAtIndex(vi, vj)) < 1e-4f
-            && frisch.DugDepth(vi, vj) > 1.5f && vorLaden > frisch.HeightAtIndex(vi, vj) + 1.5f && frisch.Edits.Count == w.Edits.Count;
+        bool laden = tiefe > 1.5f && MathF.Abs(frisch.Height(fx, fz) - hx) < 1e-4f
+            && frisch.DugDepth(vi, vj) > 1.5f && vorLaden > frisch.Height(fx, fz) + 1.5f && frisch.EditCount == w.EditCount;
         // unberührte Welt bleibt bit-gleich: Hash ohne Grabung gleich dem Hash vor dem Laden fremder Edits
         bool bitgleich = new WorldGen(new WorldConfig { Seed = "LORD-16" }).FinalHeightHash() == hashVor;
 
         Check("Boden: Tabelle Humus/Lehm/Sand/Fels, Profil deterministisch, Graben speichern und laden, Seed bit-gleich", tabelle && profil && laden && bitgleich,
-            $"Tabelle {tabelle}, Profil {profil} ({seen.Count} Arten in {n} Proben), Laden {laden} (Tiefe {tiefe:0.0} m, {w.Edits.Count} Punkte), bit-gleich {bitgleich}");
+            $"Tabelle {tabelle}, Profil {profil} ({seen.Count} Arten in {n} Proben), Laden {laden} (Tiefe {tiefe:0.0} m, {w.EditCount} Punkte), bit-gleich {bitgleich}");
     }
 
     // Plan Graben G2: Aufschütten (Delta wie Graben), Grenzen, Items vorhanden
@@ -63,14 +66,19 @@ public static partial class TestRunner
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         float fx = 150f, fz = 60f;
         var (vi, vj) = w.VertexOf(fx, fz);
-        float h0 = w.HeightAtIndex(vi, vj);
+        float h0 = w.Height(fx, fz);
         for (int k = 0; k < 4; k++) w.Dig(fx, fz, 0.4f, out _, out _);
-        float tief = w.HeightAtIndex(vi, vj);
+        float tief = w.Height(fx, fz);
+        // 1-m-Raster: nur der Punkt und seine 1-m-Zellen ändern sich, 2,5 m weiter bleibt das Gelände wie im Generator
+        float nahe = w.Height(fx + 2.5f, fz), nahe0 = new WorldGen(new WorldConfig { Seed = "LORD-16" }).Height(fx + 2.5f, fz);
+        float halb = w.Height(fx + 0.5f, fz);
+        bool raster = MathF.Abs(nahe - nahe0) < 1e-4f && halb < h0 - 0.4f && halb > tief + 0.01f
+            && w.ChunkHasDetail((int)((fx + w.Half) / 64f), (int)((fz + w.Half) / 64f), 64f) && !w.ChunkHasDetail(0, 0, 64f);
         int f = 0; var res = WorldGen.FillResult.Filled;
         while (f < 100 && res == WorldGen.FillResult.Filled) { res = w.Fill(fx, fz, 0.25f, out _, out _); f++; }
-        float oben = w.HeightAtIndex(vi, vj);
-        bool zurueck = tief < h0 - 1.5f && res == WorldGen.FillResult.TooHigh && MathF.Abs(oben - (h0 + 6f)) < 0.3f && w.Edits.ContainsKey(vj * w.N + vi);
+        float oben = w.Height(fx, fz);
+        bool zurueck = tief < h0 - 1.5f && res == WorldGen.FillResult.TooHigh && MathF.Abs(oben - (h0 + 6f)) < 0.3f && w.EditCount > 0;
         bool items = LordSurvival.Actors.Inventory.Defs.ContainsKey("erde") && LordSurvival.Actors.Inventory.Defs.ContainsKey("sand") && LordSurvival.Actors.Inventory.Defs.ContainsKey("lehm");
-        Check("Aufschütten: Delta wie Graben, Grenze +6 m, Items Erde/Sand/Lehm", zurueck && items, $"Ursprung {h0:0.00}, gegraben {tief:0.00}, aufgeschüttet bis {oben:0.00} nach {f} Schüben ({res}), Items {items}");
+        Check("Aufschütten: Delta wie Graben, Grenze +6 m, Items Erde/Sand/Lehm", zurueck && items && raster, $"Ursprung {h0:0.00}, gegraben {tief:0.00}, aufgeschüttet bis {oben:0.00} nach {f} Schüben ({res}), Items {items}, 1-m-Raster {raster} (Nachbar {nahe:0.00}/{nahe0:0.00}, Mitte {halb:0.00})");
     }
 }

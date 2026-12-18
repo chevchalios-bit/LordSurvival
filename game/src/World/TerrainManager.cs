@@ -49,7 +49,7 @@ public partial class TerrainManager : Node3D
     {
         public TerrainManager Owner;
         public int Cx, Cz, Lod;
-        public bool Collision, Trees, Ok, HasTrees;
+        public bool Collision, Trees, Ok, HasTrees, Fine;   // Fine: 1-m-Raster (Abschnitt mit Grabungen)
         public Vector3[] Verts, Normals, Faces;
         public Color[] Colors;
         public int[] Indices;
@@ -68,7 +68,7 @@ public partial class TerrainManager : Node3D
     private Job RentJob(int cx, int cz, int lod, bool col, bool trees)
     {
         var j = _jobPool.Count > 0 ? _jobPool.Pop() : new Job { Owner = this };
-        j.Cx = cx; j.Cz = cz; j.Lod = lod; j.Collision = col; j.Trees = trees;
+        j.Cx = cx; j.Cz = cz; j.Lod = lod; j.Collision = col; j.Trees = trees; j.Fine = lod == 0 && _w.ChunkHasDetail(cx, cz, ChunkSize);
         j.Ok = false; j.HasTrees = false; j.VertCount = j.IndexCount = j.FaceCount = 0;
         j.Pines.Clear(); j.Broads.Clear(); j.Stumps.Clear(); j.PineKeys.Clear(); j.BroadKeys.Clear();
         return j;
@@ -376,22 +376,33 @@ public partial class TerrainManager : Node3D
     {
         int step = j.Lod == 0 ? 1 : j.Lod == 1 ? 4 : 8; // Rasterpunkte (2 m)
         int perChunk = (int)(ChunkSize / WorldGen.Cell);
-        int n = perChunk / step;
+        bool fine = j.Fine;                      // 1-m-Raster: doppelt so viele Punkte je Seite
+        int sub = fine ? 2 : 1;
+        int n = perChunk * sub / step;
         int i0 = j.Cx * perChunk, k0 = j.Cz * perChunk;
         int vcount = (n + 1) * (n + 1);
         int skirt = 4 * (n + 1);
         // Puffer auf die feinste Stufe ausgelegt, einmal je Auftrag im Pool
-        int maxN = perChunk, maxV = (maxN + 1) * (maxN + 1) + 4 * (maxN + 1), maxI = maxN * maxN * 6 + 4 * maxN * 6;
-        if (j.Verts == null || j.Verts.Length < vcount + skirt)
-        { j.Verts = new Vector3[maxV]; j.Normals = new Vector3[maxV]; j.Colors = new Color[maxV]; j.Indices = new int[maxI]; }
+        int maxN = perChunk * sub, maxV = (maxN + 1) * (maxN + 1) + 4 * (maxN + 1), maxI = maxN * maxN * 6 + 4 * maxN * 6;
+        if (j.Verts == null || j.Verts.Length < vcount + skirt || j.Verts.Length < maxV)
+        { j.Verts = new Vector3[maxV]; j.Normals = new Vector3[maxV]; j.Colors = new Color[maxV]; j.Indices = new int[maxI]; j.Faces = null; }
         var verts = j.Verts; var norms = j.Normals; var cols = j.Colors; var idx = j.Indices;
         for (int b = 0; b <= n; b++)
             for (int a = 0; a <= n; a++)
             {
-                int gi = i0 + a * step, gk = k0 + b * step;
-                float x = -_w.Half + gi * WorldGen.Cell, z = -_w.Half + gk * WorldGen.Cell;
                 int v = b * (n + 1) + a;
-                verts[v] = new Vector3(x, _w.HeightAtIndex(gi, gk), z);
+                if (fine)
+                {
+                    float x = -_w.Half + i0 * WorldGen.Cell + a, z = -_w.Half + k0 * WorldGen.Cell + b;
+                    verts[v] = new Vector3(x, _w.Height(x, z), z);
+                    norms[v] = new Vector3(_w.Height(x - 1, z) - _w.Height(x + 1, z), 2f, _w.Height(x, z - 1) - _w.Height(x, z + 1)).Normalized();
+                    int ci = i0 + a / 2, ck = k0 + b / 2;
+                    cols[v] = new Color(_w.DirtMaskAtIndex(ci, ck), _w.RoadMaskAtIndex(ci, ck), _w.WearAtIndex(ci, ck), 1);
+                    continue;
+                }
+                int gi = i0 + a * step, gk = k0 + b * step;
+                float x2 = -_w.Half + gi * WorldGen.Cell, z2 = -_w.Half + gk * WorldGen.Cell;
+                verts[v] = new Vector3(x2, _w.HeightAtIndex(gi, gk), z2);
                 { int s = Math.Max(1, step);
                   norms[v] = LodNormal(_w.HeightAtIndex(gi - s, gk), _w.HeightAtIndex(gi + s, gk), _w.HeightAtIndex(gi, gk - s), _w.HeightAtIndex(gi, gk + s), s); }
                 cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
@@ -401,7 +412,7 @@ public partial class TerrainManager : Node3D
             for (int a = 0; a < n; a++)
             {
                 // offene Zellen (Schacht, gegrabener Durchbruch) nur in voller Auflösung auslassen
-                if (step == 1 && _w.IsHole(i0 + a, k0 + b)) continue;
+                if (step == 1 && (fine ? _w.IsHole(i0 + a / 2, k0 + b / 2) : _w.IsHole(i0 + a, k0 + b))) continue;
                 int v0 = b * (n + 1) + a, v1 = v0 + 1, v2 = v0 + n + 1, v3 = v2 + 1;
                 // Godot: Vorderseite im Uhrzeigersinn
                 idx[ic++] = v0; idx[ic++] = v1; idx[ic++] = v2;
@@ -410,7 +421,7 @@ public partial class TerrainManager : Node3D
         int mainIdx = ic;
         // Schürzen gegen Risse zwischen Detailstufen; Vorderseite nach außen, damit Risse vom Nachbarn aus verdeckt werden
         int sv = vcount;
-        int win = SkirtWin(step);
+        int win = SkirtWin(step) * sub;
         for (int side = 0; side < 4; side++)
         {
             bool flip = side == 1 || side == 2;
@@ -436,7 +447,7 @@ public partial class TerrainManager : Node3D
 
         if (j.Collision)
         {
-            if (j.Faces == null) j.Faces = new Vector3[maxN * maxN * 6];
+            if (j.Faces == null || j.Faces.Length < maxN * maxN * 6) j.Faces = new Vector3[maxN * maxN * 6];
             var faces = j.Faces;
             for (int q = 0; q < mainIdx; q++) faces[q] = verts[idx[q]];
             j.FaceCount = mainIdx;

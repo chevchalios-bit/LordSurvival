@@ -336,7 +336,7 @@ public partial class Main : Node3D
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         SmokeLine($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
         SmokeLine($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}, Bauteile {_build.Alive} (vorher {_smokeBuilds})");
-        SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
+        SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.EditCount} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         SmokeLine($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         SmokeLine($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
             if (_containers.Count >= 2)
@@ -1555,7 +1555,7 @@ public partial class Main : Node3D
             await Frames(3);
         }
         await Frames(60);
-        SmokeLine($"RAUCHTEST M2: Grabungen {_w.Edits.Count}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
+        SmokeLine($"RAUCHTEST M2: Grabungen {_w.EditCount}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
 
         // f) Strom in Stufe 3
         var b3 = _w.Bunkers.FirstOrDefault(b => b.LockedRoom >= 0);
@@ -1903,7 +1903,7 @@ public partial class Main : Node3D
         }
         _smokeStates = _iw.All.Count(i => i.State != 0);
         _smokeDead = _structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive));
-        _smokeEdits = _w.Edits.Count;
+        _smokeEdits = _w.EditCount;
         _smokeBz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0);
         SmokeLine($"RAUCHTEST M2: Bunkerzombies {_smokeBz} in {_bunkersPopulated.Count} Anlagen, Treffer auf Spieler im Bunker möglich: {_player.Surv.Health:0} Gesundheit");
         await Teleport(new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y));
@@ -2948,6 +2948,7 @@ public partial class Main : Node3D
             if (it.MaxHp > 0 && it.Hp < it.MaxHp) d.InteractHp[it.Id] = it.Hp;
         }
         foreach (var (k, v) in _w.Edits) d.TerrainEdits[k] = v;
+        foreach (var (k, v) in _w.DetailEdits()) d.TerrainDetail[k] = v;
         d.DugHoles = _w.DugHoles.ToList();
         d.FelledTrees = _terrain.Felled.ToList();
         d.BunkersFound = _bunkersFound.ToList();
@@ -3190,6 +3191,7 @@ public partial class Main : Node3D
         // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
         if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
         foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, _w.PadAt(k) is float pad ? MathF.Min(h, pad) : h);   // alte Stände: nie über den Abtrag unter Häusern
+        if (d.TerrainDetail != null) foreach (var (k, h) in d.TerrainDetail) _w.SetDetailByKey(k, h);
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();

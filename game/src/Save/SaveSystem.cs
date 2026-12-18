@@ -84,6 +84,8 @@ public sealed class SaveData
     public Dictionary<int, int> InteractStates = new();
     public Dictionary<int, float> InteractHp = new();
     public Dictionary<int, float> TerrainEdits = new();
+    /// <summary>1-m-Detailschicht (Graben/Aufschütten ab G2b), Schlüssel j · (Größe+1) + i; fehlt in alten Ständen.</summary>
+    public Dictionary<int, float> TerrainDetail = new();
     public List<int> DugHoles = new();
     public List<long> FelledTrees = new();   // gefällte Bäume (Kapitel 05), Schlüssel aus Harvest.TreeKey
     public List<int> BunkersFound = new();
