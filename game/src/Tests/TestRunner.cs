@@ -171,6 +171,7 @@ public static partial class TestRunner
         Run(SiegeTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
+        Run(BodenArtenUndGrabenSpeichern);
         Run(BunkerZombies);
         Run(BunkerSealed);
         Run(BunkerRays);
