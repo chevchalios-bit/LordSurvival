@@ -52,9 +52,12 @@ public partial class Main
         return sb.ToString();
     }
 
+    /// <summary>Letzte Probe-Zeile (für Ruckler-Zuordnung, null = keine Probe).</summary>
+    private string _fpPhase;
     private void FpLine(string s)
     {
         GD.Print("FAHRRADPROBE " + s);
+        _fpPhase = s.Length > 60 ? s[..60] : s;
         _fp.AppendLine(s);
         if (s.Contains("FEHLER", StringComparison.Ordinal)) _fpFails++;
     }
@@ -113,6 +116,7 @@ public partial class Main
     private async Task FpFreierPlatz(Vehicle v)
     {
         var sp = SmokeFreeSpot();
+        GD.Print($"FPZEIT t={_now:0.0} s: Versetzen auf freien Platz {sp.X:0},{sp.Z:0} (von {v.GlobalPosition.X:0},{v.GlobalPosition.Z:0})");
         v.Versetzen(new Transform3D(new Basis(Vector3.Up, v.Sim.Yaw), new Vector3(sp.X, _w.Height(sp.X, sp.Z) + 0.6f, sp.Z)));
         if (_player.Riding == v) { _player.GlobalPosition = v.SeatFoot; _player.ResetPhysicsInterpolation(); }
         await FpTicks(180);

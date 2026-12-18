@@ -132,6 +132,7 @@ public partial class Main
         if (flüssig && ms > FrameStats.RucklerMs)
         {
             _rucklerGesamt++;
+            if (_fpPhase != null) GD.Print($"FPRUCKLER t={_now:0.0} s, {ms:0.0} ms, Merkmale {RucklerText(_frameFlags)}, Gelände-Uploads {_terrain?.LastUploads ?? 0}, Spuren-Füllungen {_spurBild?.Fuellungen ?? 0}, nach Probe-Zeile „{_fpPhase}“");   // Ursachenbeleg Fahrzeugproben (Ober-QS 18.12.)
             if (_rucklerAnzahl < _rucklerZeit.Length) { _rucklerZeit[_rucklerAnzahl] = _now; _rucklerMs[_rucklerAnzahl] = ms; _rucklerFlags[_rucklerAnzahl] = _frameFlags; _rucklerAnzahl++; }
             if (_rucklerAnzahl == 1) _wacheBuendelAb = _now + 60;
         }
