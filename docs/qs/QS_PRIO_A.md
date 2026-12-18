@@ -753,6 +753,13 @@ Merkmale gegen das Original (`remaster_w14_vordach_gefaelle`):
 - Offen: Rost ab verwittert kräftig (Geschmack); Rinne bleibt recht glatt; die Stöße sind nur Textur, keine zweite Blechkante; nichts in Godot geprüft.
 - Leistung: rund 5,9k Dreiecke (wie p44). `vorab_pruefung.py` 0 Fehler.
 
+### Markise zerstoert v2 (18.12., Master v19 Kap. 04d/13d)
+
+Muster nacharbeitet, **nicht ausgerollt**, kein Spielbild, keine Note. Bild `bilder_prio_a/markise_zerstoert_v2.jpg` (Blender, Kamera schraeg von vorn und von der Seite, unten Vorher). Generator `p61_markise_muster.py`.
+- Befund v1: Fallstab war nur am linken Ende gehalten, das rechte Ende hing frei bei y 0,055; Laub lag am Zellenboden in der Luft.
+- v2: Fallstab hoeher (rechtes Ende y 0,20) und rechts an einem Stoffband von der Walze gehalten (links Arm, rechts Band; gerade, Ecke, Ende); Laub am Zellenboden entfernt; zerbrochener rechter Arm haengt am Wandhalter. Alles in der Zelle: AABB gerade x +-1,02, y 0,17..0,98, z -0,03..0,608 (v1 y min 0,003); Ecke/Ende x +-0,5, z max 0,608.
+- Offen: Band und Lappen ohne Kollision; nichts in Godot geprueft. Heil, verwittert, beschaedigt unveraendert.
+
 ## Klinker: Halb-, Viertel- und Kronenformen nach oben/unten/links/rechts (17.12., Master v19 Kap. 04d/13d)
 
 Muster, **nicht ausgerollt**, Index und Spielmodelle unverändert, keine Note. Generator `tools/blockbau/p63_klinker_formen_muster.py`, GLBs `bilder_prio_a/klinker_formen_muster_glb/` (32: 16 Formen, heil und verwittert), Bild `bilder_prio_a/klinker_formen_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).

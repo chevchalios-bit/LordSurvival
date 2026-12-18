@@ -290,7 +290,7 @@ def baue(k, form):
             x = b + rng.uniform(0.0, 0.10); n += 1
         # Fallstab haengt an einem Arm schraeg, ein grosses Stoffstueck noch daran
         halt = {"gerade": -0.8, "ecke": -0.40, "ende": -0.30}[form]
-        p0 = np.array([sx0 + 0.02, 0.36, 0.52]); p1 = np.array([0.30 if form == "gerade" else 0.44, 0.055, 0.60])
+        p0 = np.array([sx0 + 0.02, 0.42, 0.52]); p1 = np.array([0.30 if form == "gerade" else 0.40, 0.20, 0.58])      # v2: rechtes Ende haengt an einem Stoffband (nichts schwebt)
         W.rohr(R, alu, p0, p1, 0.024, 12)
         for p in (p0, p1): W.rohr(R, plast, p, p + (p1 - p0) / np.linalg.norm(p1 - p0) * 0.018, 0.027, 12)
         lx0, lx1 = sx0 + 0.04, sx0 + br * 0.36
@@ -301,13 +301,18 @@ def baue(k, form):
             q[1] -= 0.06 * math.sin(math.pi * v) * (0.5 + u); q[2] += 0.03 * math.sin(math.pi * v) + 0.015 * math.sin(u * 14 + v * 5) * v
             q[1] = max(q[1], 0.03); return q
         flaeche(R, sm, lappen, 16, 10, lambda u, v: ((lx0 - sx0 + (lx1 - lx0) * u) / br, v * 0.86))
+        bx = p1[0] - 0.03; bb = 0.085                                              # Stoffband von der Walze zum rechten Ende des Fallstabs
+        def band(u, v):
+            top = np.array([bx - bb / 2 + bb * u, 0.858, 0.11]); bot = np.array([bx - bb / 2 + bb * u + 0.02 * math.sin(v * 3), p1[1] + 0.03, p1[2] - 0.01])
+            q = top + (bot - top) * v; q[2] += 0.05 * math.sin(math.pi * v) + 0.012 * math.sin(u * 9 + v * 6); q[1] -= 0.03 * math.sin(math.pi * v); return q
+        flaeche(R, sm, band, 4, 12, lambda u, v: ((bx - sx0 - bb / 2 + bb * u) / br, v * 0.86))
         if form == "gerade":
             arm(R, alu, stahl, dicht, (-0.8, 0.748, 0.10), (-0.56, 0.54, 0.30), tuple(p0 + (p1 - p0) * ((-0.8 - p0[0]) / (p1[0] - p0[0]))))
             arm(R, alu, stahl, dicht, (0.8, 0.748, 0.10), (0.60, 0.52, 0.28), (0.8, 0.3, 0.5), bruch=True)
         else:
             s = {"ecke": (0.0, 0.745, 0.07), "ende": (0.0, 0.785, 0.12)}[form]
             arm(R, alu, stahl, dicht, s, (halt - 0.05, 0.52, 0.30), tuple(p0 + (p1 - p0) * 0.18))
-        W.laub(R, rng, sx0 + 0.1, sx1 - 0.1, 6, 0.04, 0.45, 0.0)
+        pass                                                                       # v2: kein Laub am Zellenboden (schwebte in der Luft)
         cols = [("box", (-hw, hw, 0.70, 0.98, -0.02, 0.17))]
     for d in R.prims.values():                                                      # in der Zelle: nichts unter y 0, nichts breiter als das Original
         d["P"] = [np.array([min(max(p[0], -max(hw, 1.02 if form == "gerade" else 0.52)), max(hw, 1.02 if form == "gerade" else 0.52)), max(p[1], 0.002), p[2]]) for p in d["P"]]
