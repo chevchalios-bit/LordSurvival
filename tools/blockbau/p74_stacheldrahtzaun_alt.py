@@ -56,6 +56,10 @@ def holzbild(name, ton, st, risse=150, kontrast=0.72):
     for _ in range(30):
         x, y, r = rng.uniform(0, N), rng.uniform(0, N), rng.uniform(6, 20)
         d.ellipse((x - r * 0.5, y - r * 2, x + r * 0.5, y + r * 2), fill=(150, 144, 134, int(rng.uniform(20, 50))))
+    if st:                                                         # Feuchtefuss: unterste ~12 cm (v-Enden der Kachel) dunkel/gruenlich
+        vv = np.minimum(np.arange(N), N - 1 - np.arange(N)) / N
+        f = np.clip(1 - vv / 0.06, 0, 1)[:, None] * (0.7 + 0.3 * rausch((6, 24)))
+        col = col * (1 - 0.42 * f[..., None]) + np.array((40, 52, 30), np.float32) * 0.42 * f[..., None]
     c = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).convert("RGBA")
     c = Image.alpha_composite(c, lay.filter(ImageFilter.GaussianBlur(0.7))).convert("RGB")
     rough = np.asarray(arm.resize((N, N)), np.uint8).copy(); rough[..., 2] = 0; rough[..., 1] = np.clip(rough[..., 1].astype(int) + 30, 0, 255)
@@ -65,13 +69,55 @@ def holzbild(name, ton, st, risse=150, kontrast=0.72):
     return m
 
 
+def strebebild(st):
+    """Strebe: Scan weathered_planks unter dunkel rotbraunem Anstrich wie alt (Spielbild 120/78/65), matt/kreidig, Abplatzer
+    laengs der Faser und an Trockenrissen (graues Holz); verwittert ausgeblichen, mehr Abplatzer."""
+    key = ("strebe", st)
+    if key in _C: return _C[key]
+    v = min(st, 2)
+    al, nm, arm = PH.lade("weathered_planks"); N = 1024
+    a = np.asarray(al.resize((N, N), Image.LANCZOS), np.float32); lum = a.mean(2); lum = lum / np.median(lum)
+    k = math.log(0.72) / math.log(max(0.2, float(np.quantile(lum, 0.1)))); lum = np.clip(lum, 0.05, 3) ** k
+    lum = np.where(lum > 1.2, 1.2 + (lum - 1.2) * 0.25, lum)
+    rng = np.random.default_rng(zlib.crc32(("p74strebe%d" % v).encode()))
+    def rausch(c):
+        return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
+    holz = np.array(((112, 96, 80), (128, 118, 104), (118, 108, 96))[v], np.float32) * lum[..., None] * (1 + (rausch((4, 12)) - 0.5) * 0.18)[..., None]
+    ft = np.array(((122, 74, 60), (164, 124, 108), (150, 110, 96))[v], np.float32)
+    kreide = 1 + (rausch((30, 90)) - 0.5) * 0.24 + (rausch((6, 20)) - 0.5) * 0.14
+    farbe_c = ft * (0.8 + 0.2 * lum[..., None]) * kreide[..., None]
+    # Abplatzer laengs der Faser (Rauschen in v gestreckt) + an Rissen
+    chip = rausch((110, 110)) * 0.5 + rausch((36, 36)) * 0.5
+    deck = (chip > np.quantile(chip, (0.14, 0.3, 0.36)[v])).astype(np.float32)
+    rissm = Image.new("L", (N, N), 0); dr = ImageDraw.Draw(rissm); risse = []
+    for _ in range(int(110 + 70 * v)):
+        x, y = rng.uniform(0, N), rng.uniform(0, N); L = rng.uniform(25, 150)
+        pts = [(x + rng.normal(0, 1.2) * j / 4, y + L * j / 4) for j in range(5)]; risse.append(pts)
+        dr.line(pts, fill=255, width=int(rng.integers(4, 10)))
+    rissm = np.asarray(rissm.filter(ImageFilter.GaussianBlur(2.2)), np.float32) / 255 * (rausch((20, 60)) > 0.4)
+    deck = np.clip(deck - rissm * 1.4, 0, 1)
+    deck = np.asarray(Image.fromarray((deck * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32)[..., None] / 255
+    col = holz * (1 - deck) + farbe_c * deck
+    lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for pts in risse:
+        d.line(pts, fill=(30, 22, 18, int(rng.uniform(130, 230))), width=int(rng.integers(1, 3)))
+    c = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).convert("RGBA")
+    c = Image.alpha_composite(c, lay.filter(ImageFilter.GaussianBlur(0.7))).convert("RGB")
+    rough = np.asarray(arm.resize((N, N)), np.uint8).copy(); rough[..., 2] = 0
+    rough[..., 1] = np.maximum(np.clip(rough[..., 1].astype(int) + 40, 0, 255), 215).astype(np.uint8)
+    m = Mat("ls_sdz_strebe_%d" % v, "x", custom=(PH._jpg(c, N, 90), PH._jpg(nm.resize((N, N)), N, 90), PH._jpg(Image.fromarray(rough), N, 88)),
+            metal=1.0, rough=1.0, uv=0.5)
+    m.noatlas = True; _C[key] = m
+    return m
+
+
 def mats(zust):
     st = ST[zust]; v = min(st, 2)
-    pf = holzbild("ls_sdz_pfosten_%d" % v, ((100, 80, 68), (112, 102, 92), (104, 94, 86))[v], st)
-    st_ = holzbild("ls_sdz_strebe_%d" % v, ((150, 84, 62), (140, 96, 78), (132, 92, 76))[v], st, risse=90, kontrast=0.8)
-    beton = PH.mat("ls_beton", 1.0, name="ls_sdz_kragen_%d" % v, n=512, metal=0.0, tint=((170, 156, 130), (150, 140, 120), (140, 132, 116))[v], flach=0.2)
-    draht = PH.farbe("ls_sdz_draht_%d" % v, ((118, 120, 120), (92, 74, 60), (84, 66, 52))[v], 0.5 + 0.15 * v, 0.85)
-    krampe = PH.farbe("ls_sdz_krampe_%d" % v, ((104, 104, 102), (80, 62, 48), (74, 58, 46))[v], 0.6, 0.8)
+    pf = holzbild("ls_sdz_pfosten_%d" % v, ((94, 75, 64), (106, 104, 98), (100, 96, 90))[v], st)
+    st_ = strebebild(st)
+    beton = PH.mat("ls_beton", 1.0, name="ls_sdz_kragen_%d" % v, n=512, metal=0.0, tint=((170, 156, 130), (128, 126, 108), (132, 126, 110))[v], flach=0.2)
+    draht = PH.farbe("ls_sdz_draht_%d" % v, ((118, 120, 120), (98, 60, 38), (88, 58, 40))[v], 0.5 + 0.15 * v, 0.85 - 0.3 * min(v, 1))
+    krampe = PH.farbe("ls_sdz_krampe_%d" % v, ((104, 104, 102), (86, 54, 36), (74, 52, 38))[v], 0.6, 0.8 - 0.3 * min(v, 1))
     erde = PH.farbe("ls_sdz_erde", (58, 48, 38), 0.95, 0.0)
     moos = PH.farbe("ls_sdz_moos", (50, 60, 28), 1.0, 0.0); moos.double = True
     gras = PH.farbe("ls_sdz_gras", (70, 88, 40), 0.9, 0.0); gras.double = True
@@ -99,6 +145,12 @@ def pfosten(M, m, x, zf, rng, neig=(0.0, 0.0), kragen_bruch=False):
             M.xform(mk2, np.array([[1, 0, 0], [0, math.cos(0.12 * s), -math.sin(0.12 * s)], [0, math.sin(0.12 * s), math.cos(0.12 * s)]]), (x + d, 0.0, zf + d))
         M.box(m["bruch"], x - 0.004, x + 0.004, 0.0, 0.04, zf - 0.055, zf + 0.055, ch=0.0, col=False)
     M.tube(m["erde"], (x, -0.004, zf), (x, 0.004, zf), 0.066, segs=14, caps=True, col=False)
+    if st and not kragen_bruch:                                                                      # Moosflecken am Kragen
+        for _ in range(4 + 3 * min(st, 2)):
+            a = rng.uniform(0, 2 * math.pi); da = rng.uniform(0.25, 0.6); y0 = 0.0; y1 = rng.uniform(0.015, 0.042)
+            q = [np.array([x + math.cos(a + e) * 0.0606, yy, zf + math.sin(a + e) * 0.0606]) for e, yy in ((-da / 2, y0), (da / 2, y0), (da / 4, y1), (-da / 3, y1 * 0.8))]
+            nrm = np.array([math.cos(a), 0, math.sin(a)])
+            M.tri(m["moos"], tuple(q[0]), tuple(q[1]), tuple(q[2]), hint=nrm); M.tri(m["moos"], tuple(q[0]), tuple(q[2]), tuple(q[3]), hint=nrm)
     if st:
         for _ in range(3 + 2 * min(st, 2)):                                                         # Moos/Gras am Fuss
             a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.062, 0.075); h = rng.uniform(0.04, 0.1); w = 0.012
