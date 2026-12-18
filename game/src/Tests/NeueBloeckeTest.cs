@@ -261,10 +261,12 @@ public static class NeueBloeckeTest
                     var ap = node?.FindChildren("*", "AnimationPlayer", true, false).OfType<Godot.AnimationPlayer>().FirstOrDefault();
                     if (ap == null || !ap.HasAnimation("open")) continue;
                     n++;
-                    var fl = node.FindChildren("blatt*", "Node3D", true, false).OfType<Godot.Node3D>()
-                        .Where(x => System.Text.RegularExpressions.Regex.IsMatch(x.Name.ToString(), "^blatt[0-9]*$") && x.GetChildCount() > 0 && x is not Godot.MeshInstance3D).ToList();
-                    if (fl.Count == 0) fl = node.FindChildren("blatt*", "", true, false).OfType<Godot.Node3D>().Where(x => System.Text.RegularExpressions.Regex.IsMatch(x.Name.ToString(), "^blatt[0-9]*$")).ToList();
-                    if (fl.Count == 0) { errs.Add(id + ": kein Knoten blatt*"); continue; }
+                    // Flügelknoten: blatt, blatt2 … (Block-Bauer) sowie Fluegel, Fluegel2 … und tuer_1, tuer_2 … (Container-Konvention BB3); eng gehalten, kein Freibrief für andere Namen
+                    var fluegelName = new System.Text.RegularExpressions.Regex("^(blatt[0-9]*|Fluegel[0-9]*|tuer_[0-9]+)$");
+                    var alle = node.FindChildren("*", "Node3D", true, false).OfType<Godot.Node3D>().Where(x => fluegelName.IsMatch(x.Name.ToString())).ToList();
+                    var fl = alle.Where(x => x.GetChildCount() > 0 && x is not Godot.MeshInstance3D).ToList();
+                    if (fl.Count == 0) fl = alle;
+                    if (fl.Count == 0) { errs.Add(id + ": kein Knoten blatt*/Fluegel*/tuer_<n>"); continue; }
                     if (fl.Count > 1) fluegel2++;
                     foreach (var clip in new[] { "open", "close" })
                     {
