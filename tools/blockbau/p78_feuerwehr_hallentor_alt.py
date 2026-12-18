@@ -154,7 +154,7 @@ def fluegel(m, st, k, rng):
         for (c, d) in ((YW0, YW0 + 0.003), (YW1 - 0.003, YW1)): B.box(m["kante"], a, b, c, d, -zv + 0.001, zv - 0.001, ch=0.0, col=False)
         for x in (a, b - 0.003): B.box(m["kante"], x, x + 0.003, YW0, YW1, -zv + 0.001, zv - 0.001, ch=0.0, col=False)
         zs_ = ZUSTAENDE[st] if ((st == 2 and k == 1 and a < xm) or (st == 3 and k in (1, 2))) else ("verwittert" if st else "heil")
-        P60.scheibe(B, P60.glas_mat(zs_, web=(k == 0 and a < xm)), a, b, YW0, YW1, 0.0, zs_, rng)
+        P60.scheibe(B, P60.glas_mat(zs_, web=(k == 0 and a < xm), frei=True), a, b, YW0, YW1, 0.0, zs_, rng)
         for sz in (1, -1):                                                                  # Kittleiste/Fensterrahmen innen
             for (c, d) in ((YW0, YW0 + 0.022), (YW1 - 0.022, YW1)): B.box(m["rahmen"], a, b, c, d, sz * 0.004, sz * 0.016, ch=0.002, col=False)
             for x in (a, b - 0.022): B.box(m["rahmen"], x, x + 0.022, YW0, YW1, sz * 0.004, sz * 0.016, ch=0.002, col=False)

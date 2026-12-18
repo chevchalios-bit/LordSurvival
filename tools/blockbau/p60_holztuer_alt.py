@@ -270,10 +270,10 @@ def zarge_haus(M, m, b, zc):
 _GLAS = {}
 
 
-def glas_mat(zust, riss=None, web=True, ton=None, milch=False):
+def glas_mat(zust, riss=None, web=True, ton=None, milch=False, frei=False):
     """Fensterglas als Aufleger-Textur (UV 0..1 je Scheibe): dunkel spiegelnd, gruenlicher Rand, Staub-/Regenschlieren, Schmutz in den
     Kittfalz-Ecken, Fliegendreck und ein Spinnweb in einer Ecke. Eigen (prozedural), Alpha-Blend."""
-    key = (zust, riss, web, ton, milch)
+    key = (zust, riss, web, ton, milch, frei)
     if key in _GLAS: return _GLAS[key]
     from PIL import Image, ImageDraw, ImageFilter
     import io
@@ -296,6 +296,14 @@ def glas_mat(zust, riss=None, web=True, ton=None, milch=False):
     streif = np.tile(rng.random(28)[None, :], (N, 1))
     streif = np.asarray(Image.fromarray((streif * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
     lauf = np.clip((streif - 0.7) * 3.0, 0, 1) * np.clip(yy * 1.3, 0, 1) * (0.5 + 0.5 * rausch((8, 32))) * (0.22 + 0.3 * st)
+    if frei:                                                              # Pruefstelle p78: Schlieren unregelmaessig statt Spaltenraster
+        lauf = np.zeros((N, N), np.float32)
+        for _ in range(int(rng.integers(7, 14))):
+            x0 = rng.uniform(0.03, 0.97); y0 = rng.uniform(0.0, 0.45); L = rng.uniform(0.25, 0.9); bw = rng.uniform(0.004, 0.014)
+            wob = x0 + 0.012 * np.sin(yy * rng.uniform(9, 23) + rng.uniform(0, 6.3)) + rng.uniform(-0.02, 0.02) * (yy - y0)
+            s = np.clip((yy - y0) / L, 0, 1) * (yy > y0); breit = bw * (1.0 - 0.6 * s)
+            lauf = np.maximum(lauf, np.exp(-((xx - wob) / np.maximum(breit, 1e-3)) ** 2) * (1 - s ** 1.5) * (yy > y0) * rng.uniform(0.5, 1.0))
+        lauf = lauf * (0.6 + 0.4 * rausch((8, 32))) * (0.22 + 0.3 * st)
     hell = np.clip(staub + lauf, 0, 1)
     col = col * (1 - hell[..., None]) + np.array([104, 100, 90]) * hell[..., None]; al = np.clip(al + 0.22 * hell, 0, 1)
     # Schmutz in den Ecken des Kittfalzes
@@ -337,7 +345,7 @@ def glas_mat(zust, riss=None, web=True, ton=None, milch=False):
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG")
     rau = np.clip(55 + 110 * hell[::8, ::8] + 40 * st, 0, 255)                     # Schmutz/Schlieren matter als das blanke Glas
     b1 = io.BytesIO(); Image.fromarray(np.dstack([np.full_like(rau, 255), rau, np.zeros_like(rau)]).astype(np.uint8)).save(b1, "JPEG")
-    g = Mat("ls_ht_glas_%s%s%s%s" % (zust, "_riss" if riss else "", "" if web else "_ow", "_t%02x%02x%02x" % tuple(ton[0]) if ton else ""), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
+    g = Mat("ls_ht_glas_%s%s%s%s" % (zust, "_riss" if riss else "", "" if web else "_ow", "_t%02x%02x%02x" % tuple(ton[0]) if ton else "") + ("_sf" if frei else ""), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
     g._web = web; g._ton = ton
     _GLAS[key] = g
     return g
