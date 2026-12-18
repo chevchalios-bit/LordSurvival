@@ -10,3 +10,4 @@
 - Release-Export-Beleg: NICHT erbracht, hier keine Export-Vorlagen. Offen für den PC-Lauf (Release-Build, `--poi-katalog`); Reflection-Serialisierung ist durch den Resolver ausdrücklich gesetzt.
 - Hash/Enum: unberührt (kein Weltcode).
 - Selbstnote: 8/10 (Fix belegt und gegengeprobt; Release-Beleg und Oberflächenbild fehlen). Unter 9 wegen fehlendem Release-Beleg – Abgabe an Code-QS mit offenem Punkt, nicht mit Freigabeanspruch.
+- Lizenzen/Größe (18.12.): siehe docs/LIZENZEN.md (Abschnitt „POI-Editor-Nachsicherung“). Pushfreigabe Lord 15.12. 07:12 (Verweis PC-Thread). Billboard-Herkunft offen, Antwort PC-Thread steht aus.

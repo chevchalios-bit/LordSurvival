@@ -110,7 +110,7 @@ Tank-Aufkleber (motorrad/aufkleber/) und Bauskripte tools/fahrzeuge/ sind eigene
 Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfahren (Strahlentest für verdeckte Flächen, Höhenschnitt-Vergleich) angelehnt an arthur-pedro/blender-object-bundle (MIT), Code neu geschrieben, nichts kopiert. Grün, keine Nennungspflicht.
 Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.
 
-POI-Editor-Nachsicherung (Branch poi-editor-fix, 18.12.): zwei Dateigruppen kamen vom lokalen PC-Stand dazu.
+POI-Editor-Nachsicherung (Branch poi-editor-fix, 18.12.): zwei Dateigruppen kamen vom lokalen PC-Stand dazu. Pushfreigabe: Lord 15.12. 07:12 „Mach es so“ (Punkt 1: lokalen Stand sichern/pushen, u. a. _billboards, _schilder); Wortlaut im PC-Thread cmsg_01VsgkmRnFh9fqpGcftS11cCCDDqt9y5Hy2vhCBtA1AAof (laut Projektgedächtnis, vom Ober-QS bestätigt). Die Größe (≈167 MB, bleibt in der main-Historie) ist damit mitgetragen.
 
 | Datei(en) im Spiel | Inhalt | Quelle | Lizenz | Nennung Pflicht? | Stand |
 |---|---|---|---|---|---|
