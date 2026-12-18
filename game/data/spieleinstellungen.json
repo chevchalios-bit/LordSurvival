@@ -224,21 +224,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD ZombieBMMove",
-   "eingebaut": false
-  },
-  {
-   "schluessel": "zombie_dichte",
-   "name": "Zombiedichte (Orte, 10a)",
-   "kategorie": "Zombies",
-   "typ": "prozent",
-   "standard": 100,
-   "bereich": [
-    0,
-    300
-   ],
-   "einheit": "%",
-   "vorbild": "7DtD MaxSpawnedZombies",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "wanderhorden",
@@ -246,14 +232,15 @@
    "kategorie": "Zombies",
    "typ": "schalter",
    "standard": true,
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "HordeDirector.Update (Wanderhorden-Ereignisse; Blutmond bleibt)"
   },
   {
    "schluessel": "zombie_wahrnehmung",
    "name": "Wilde Wahrnehmung",
    "kategorie": "Zombies",
    "typ": "auswahl",
-   "standard": "normal",
+   "standard": "aus",
    "optionen": [
     "aus",
     "nur Tag",
@@ -261,7 +248,8 @@
     "immer"
    ],
    "vorbild": "7DtD ZombieFeralSense",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "ZombieSim.SenseMul (wild_bonus der Art, Hör-/Sichtweite)"
   },
   {
    "schluessel": "beute_menge",
@@ -485,7 +473,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamagePlayer",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "blockschaden_zombies",
@@ -499,7 +487,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamageAI",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "blockschaden_blutmond",
@@ -513,7 +501,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamageAIBM",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "landclaim_groesse",

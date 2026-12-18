@@ -32,6 +32,9 @@ public partial class Slot : Control
     public string CountText;     // ersetzt die Menge, z. B. „0/1“
     public Color? CountColor;
     public Color? Background;
+    public Texture2D Ghost;      // Schattenbild für leere Plätze (Kopf, Maske, Schuhe …)
+    public float GhostScale = 0.5f;
+    public Color GhostColor = new(0.66f, 0.76f, 0.82f, 0.78f);   // Bild-QS 17.12.: Schattenbild mind. 3:1
 
     public bool CanDrag = true;
     public Func<SlotDrag, bool> Accepts;
@@ -71,6 +74,9 @@ public partial class Slot : Control
         _box.SetBorderWidthAll(0);
         DrawStyleBox(_box, r);
         DrawTextureRect(UiStyle.Hatch, r.Grow(-2), true);
+        // Lichtfleck in Qualitätsfarbe hinter dem Gegenstand, Schattenkante unten, Eckmarke oben rechts (Feinschliff 17.12.)
+        if (Id != null) DrawTextureRect(UiStyle.Glow, r.Grow(-1), false, hasQ ? UiStyle.QualityFg[q] * new Color(1, 1, 1, 0.8f) : new Color(0.55f, 0.65f, 0.7f, 0.35f));
+        DrawRect(new Rect2(1, Size.Y * 0.62f, Size.X - 2, Size.Y * 0.38f - 1), new Color(0, 0, 0, 0.14f));
         bool hot = _hover || HasFocus();
         var border = Selected || hot ? UiStyle.Accent : Locked ? new Color("8a7a4a") : hasQ ? UiStyle.QualityFg[q] * new Color(1, 1, 1, 0.75f) : UiStyle.SlotBorder;
         if (Dashed && !hot)
@@ -81,6 +87,7 @@ public partial class Slot : Control
             DrawStyleBox(_box, r);
         }
         if (hasQ) DrawRect(new Rect2(3, Size.Y - 6, Size.X - 6, 4), UiStyle.QualityFg[q]);
+        if (Size.X >= 44) { var cc = new Color(UiStyle.Accent, 0.6f); DrawLine(new Vector2(Size.X - 8, 2.5f), new Vector2(Size.X - 2.5f, 2.5f), cc); DrawLine(new Vector2(Size.X - 2.5f, 2.5f), new Vector2(Size.X - 2.5f, 8), cc); }
         if (Id != null)
         {
             var pic = UiStyle.ItemPic(Id);
@@ -114,8 +121,19 @@ public partial class Slot : Control
                 }
             }
         }
-        else if (CountText != null)
-            DrawString(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, CountColor ?? UiStyle.Ink);
+        else
+        {
+            if (Ghost != null)
+            {
+                float gs = MathF.Min(Size.X, Size.Y) * GhostScale;
+                DrawTextureRect(Ghost, new Rect2((Size.X - gs) / 2, (Size.Y - gs) / 2 - 4, gs, gs), false, GhostColor);
+            }
+            if (CountText != null)
+            {
+                DrawStringOutline(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, 3, new Color(0, 0, 0, 0.85f));
+                DrawString(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, CountColor ?? UiStyle.Ink);
+            }
+        }
         if (Badge != null && Id != null && UiStyle.Icon(Badge) is { } bt)
         {
             // wie im Vorbild: helles Zeichen ohne Kasten, mit dunklem Schatten
@@ -129,7 +147,7 @@ public partial class Slot : Control
             DrawString(UiStyle.CondBold, new Vector2(2, 13), Caption, HorizontalAlignment.Right, Size.X - 5, 12, CaptionColor);
         }
         else if (Caption != null)
-            DrawString(UiStyle.Body, new Vector2(3, Id == null ? Size.Y / 2 + 5 : Size.Y - 3), Caption, Id == null ? HorizontalAlignment.Center : HorizontalAlignment.Left, Id == null ? Size.X - 6 : -1, 11, Id == null ? UiStyle.Faint : CaptionColor);
+            DrawString(UiStyle.Body, new Vector2(3, Id == null ? (Ghost != null ? Size.Y - 6 : Size.Y / 2 + 5) : Size.Y - 3), Caption, Id == null ? HorizontalAlignment.Center : HorizontalAlignment.Left, Id == null ? Size.X - 6 : -1, 12, Id == null ? UiStyle.Dim : CaptionColor);
         if (Progress >= 0)
         {
             DrawRect(new Rect2(2, 2, Size.X - 4, 3), new Color(0, 0, 0, 0.5f));

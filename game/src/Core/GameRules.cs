@@ -47,7 +47,10 @@ public static class GameRules
 
     // Vorab gerechnete Faktoren für heiße Pfade (1 = Standard).
     public static bool PowerAttackOn = false, SlideCosts = true, StaminaLikeModel = true, DeathLikeModel = true;
-    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, DifficultyTaken = 1f, InfectionRate = 1f, RespawnHealth = 60f;
+    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, ZombieSpeedBlood = 1f, BlockDmgPlayer = 1f, BlockDmgZombie = 1f, BlockDmgBlood = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, InfectionRate = 1f, DifficultyTaken = 1f, RespawnHealth = 60f;
+    /// <summary>Wilde Wahrnehmung (0 aus, 1 nur Tag, 2 nur Nacht, 3 immer), Wanderhorden an/aus.</summary>
+    public static float WildSense = 0f;
+    public static bool Wanderhorden = true;
 
     private static Doc Load()
     {
@@ -116,9 +119,15 @@ public static class GameRules
     {
         ZombieSpeedDay = Get("zombie_tempo_tag") / 100f;
         ZombieSpeedNight = Get("zombie_tempo_nacht") / 100f;
+        ZombieSpeedBlood = Get("zombie_tempo_blutmond") / 100f;
+        BlockDmgPlayer = Get("blockschaden_spieler") / 100f;
+        BlockDmgZombie = Get("blockschaden_zombies") / 100f;
+        BlockDmgBlood = Get("blockschaden_blutmond") / 100f;
         LootAmount = Get("beute_menge") / 100f;
         HungerRate = Get("hunger_faktor") / 100f;
         ThirstRate = Get("durst_faktor") / 100f;
+        WildSense = Get("zombie_wahrnehmung");
+        Wanderhorden = Get("wanderhorden") > 0.5f;
         DamageGiven = Get("spielerschaden_gegeben") / 100f;
         PowerAttackOn = Get("kraftangriff") > 0f; SlideCosts = Get("rutschen_kosten") > 0f; StaminaLikeModel = Get("ausdauer_wie_vorbild") > 0f; DeathLikeModel = Get("tod_wie_vorbild") > 0f;
         DifficultyTaken = DifficultyTakenTable[Math.Clamp((int)Get("schwierigkeit") - 1, 0, 5)];

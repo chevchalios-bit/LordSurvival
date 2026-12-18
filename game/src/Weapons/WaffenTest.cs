@@ -38,6 +38,7 @@ public static class WaffenTest
         Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
         Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
+        Try("Waffen: Nahkampf-Schwung über Player ohne Belegung je Bild (Start, Treffer, Kamerarolle)", SchwungSpeicherTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
         Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
@@ -387,7 +388,7 @@ public static class WaffenTest
                 else { r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); l = cam.ToLocal(rig.GripR.GlobalPosition); }   // rechter Handknochen und Griffstelle am Stiel
                 bool drin = ego7 ? Drin7(r, l) : Drin(r) && Drin(l);   // l = Stiel an der rechten Hand
                 // Benannte Ausnahme: der 7DtD-Clip führt die Faust 1:1 aus dem Bild (Ober-QS fragt Lord: so lassen oder anpassen)
-                string schluessel = $"{d.Ego7?.Schlag}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
+                string schluessel = $"{d.Ego7?.Schlag}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";   // Schlüssel kulturunabhängig (Windows de-DE: "0,75" ≠ "0.75" → Ausnahmeliste griff am PC nicht)
                 if (!drin && ego7 && Ego7AusDemBild.Contains(schluessel)) ausnahmen.Add(schluessel);
                 else durchImBild &= drin;
                 if (ph == 0.80f) pD = r;
@@ -405,7 +406,7 @@ public static class WaffenTest
                     rig.DebugPhase = ph < 0 ? null : ph; Run(ph < 0 ? 30 : 2);
                     var (hw, gw) = Ego7HandGriff(rig); var r = cam.ToLocal(hw); var l = cam.ToLocal(gw);
                     bool drin = Drin7(r, l);
-                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
+                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";   // kulturunabhängig (siehe oben)
                     // 1:1-Nachweis: richtiger Clip, Armgruppe nur mit Wippen (< 2 cm, < 2°), keine Korrektur
                     bool einsZuEins = rig.Clip7 == clip && rig.Arme7.Transform.Origin.Length() < 0.02f && rig.Arme7.Transform.Basis.GetRotationQuaternion().GetAngle() < Mathf.DegToRad(2f);
                     if (drin) continue;
@@ -572,6 +573,56 @@ public static class WaffenTest
                     GD.Print($"RUHE {id} dreh {dx},{dy},{dz} verdeckt {v} lage {sl.X:0.00},{sl.Y:0.00},{sl.Z:0.00} / {fl.X:0.00},{fl.Y:0.00},{fl.Z:0.00} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} {t}");
                 }
         rig.DebugLageStiel = null; rig.DebugLageFlaeche = null; cam.Free();
+    }
+
+    /// <summary>Master v19 Kap. 10e/13d („0 B je Bild im Spieltakt“): Schwungstart, verzögerter Treffer und Rückstellen der Kamerarolle über den echten
+    /// Spielweg (Player.Attack). Früher CreateTimer + Lambda je Schwung/Treffer (9–21 KB in Bild 1–4, Code-QS/Ober-QS 15.12.). Misst das Maximum je Bild
+    /// über 90 Bilder mit und ohne Zombie im Treffbereich, für Rohr und Axt.</summary>
+    private static (bool, string) SchwungSpeicherTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
+        var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
+        var rnd = new Random(7);
+        var pl = new Actors.Player { Name = "SchwungSpeicherSpieler" }; pl.Message = _ => { };
+        host.AddChild(pl);
+        try
+        {
+            pl.Sim = sim; pl.Frozen = true;
+                        var sb = new System.Text.StringBuilder(); bool ok = true; int hp0 = 0;
+            pl.Inv.Add("rohr", 1); pl.Quick[pl.ActiveSlot] = "rohr";
+            { int zw = sim.Spawn(0f, -1.0f, rnd); sim.Lod[zw] = 0; sim.Scale[zw] = 1f; sim.Hp[zw] = 1e6f; pl.GlobalPosition = new Vector3(0f, sim.Y[zw], 0f); pl.SetLook(0f, 0f); pl.Cam.GlobalPosition = new Vector3(0f, sim.Y[zw] + 1.3f, 0f); pl.SwingHitForTest(); pl.SwingHitForTest(); }   // einmalige Erstaufrufe (JIT, Enum.TryParse) vorwärmen: gemessen wird der Spieltakt
+            foreach (var id in new[] { "rohr", "axt" })
+            {
+                pl.Inv.Add(id, 1); pl.Quick[pl.ActiveSlot] = id;
+                foreach (bool treffer in new[] { false, true })
+                {
+                    int z = -1;
+                    if (treffer) { z = sim.Spawn(0f, -1.0f, rnd); sim.Lod[z] = 0; sim.Scale[z] = 1f; sim.Hp[z] = 1e6f; }
+                    float y0 = z >= 0 ? sim.Y[z] : 0f;
+                    pl.GlobalPosition = new Vector3(0f, y0, 0f); pl.SetLook(0f, 0f); pl.Cam.GlobalPosition = new Vector3(0f, y0 + 1.3f, 0f);
+                    for (int i = 0; i < 20; i++) { pl._PhysicsProcess(1f / 60f); pl.Rig._Process(1f / 60f); }   // Waffe in der Hand, eingeschwungen
+                    pl.AttackForTest();
+                    long max = 0, first = 0; int hitFrame = -1; float hpv = z >= 0 ? sim.Hp[z] : 0f;
+                    for (int i = 0; i < 90; i++)
+                    {
+                        long b0 = GC.GetAllocatedBytesForCurrentThread();
+                        pl._PhysicsProcess(1f / 60f); pl.Rig._Process(1f / 60f);
+                        long b = GC.GetAllocatedBytesForCurrentThread() - b0;
+                        if (i < 4) first = Math.Max(first, b);
+                        max = Math.Max(max, b);
+                        if (z >= 0 && hitFrame < 0 && sim.Hp[z] < hpv) hitFrame = i;
+                    }
+                    bool gut = max <= 64 && (!treffer || hitFrame >= 0);
+                    ok &= gut; hp0++;
+                    sb.Append($"{id} {(treffer ? "mit Treffer (Bild " + hitFrame + ")" : "Fehlschlag")}: max {max} B/Bild, Bild 1–4 {first} B{(gut ? "" : " ZU VIEL/KEIN TREFFER")}; ");
+                }
+            }
+            return (ok, sb.ToString());
+        }
+        finally { host.RemoveChild(pl); pl.Free(); }
     }
 
     /// <summary>Beta P1 8.12. (Code-QS: über den echten Spielweg): Spieler mit Makarov im Gürtel, Zombie 5 m vor der Kamera,
@@ -758,10 +809,12 @@ public static class WaffenTest
                 if (ankerR > 0.12f) err.Add($"Anker {ankerR * 1000f:0} mm von der Hand");
                 if (MathF.Abs(d.Dauer - rig.ClipLaenge7(e.Schlag)) > 0.01f) err.Add($"Dauer {d.Dauer:0.000} statt Clip {rig.ClipLaenge7(e.Schlag):0.000}");
                 var h0 = Hand(); rig._Process(1f / 60f); float ruheSchritt = Hand().DistanceTo(h0) * 1000f;
-                rig.Swing(); var hv = Hand(); float erster = -1f, maxAnker = ankerR; double maxSchlagMs = 0;
+                rig.Swing(); var hv = Hand(); float erster = -1f, maxAnker = ankerR; double maxSchlagMs = 0; long maxStartB = 0;
                 for (int i = 0; i < 6; i++)
                 {
+                    long bs = GC.GetAllocatedBytesForCurrentThread();   // Schwungstart: Bild 1–4 (Clipwechsel/Überblendung) ebenfalls 0 B (Code-QS 11.12.)
                     var swS = Stopwatch.StartNew(); rig._Process(1f / 60f); maxSchlagMs = Math.Max(maxSchlagMs, swS.Elapsed.TotalMilliseconds); var h = Hand();
+                    maxStartB = Math.Max(maxStartB, GC.GetAllocatedBytesForCurrentThread() - bs);
                     if (erster < 0f) erster = h.DistanceTo(hv) * 1000f;
                     hv = h; maxAnker = MathF.Max(maxAnker, Anker().DistanceTo(h));
                 }
@@ -771,6 +824,7 @@ public static class WaffenTest
                 for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
                 long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
                 if (per > 64) err.Add($"{per} B je Bild");
+                if (maxStartB > 64) err.Add($"Schwungstart belegt {maxStartB} B im Bild 1–6 (Soll 0)");
                 if (maxWechselMs > 5 || maxSchlagMs > 5) err.Add($"Rig-Zeit beim ersten Wechsel {maxWechselMs:0.0} ms / ersten Schlag {maxSchlagMs:0.0} ms (Grenze 5 ms, Regel R)");
                 ok &= err.Count == 0;
                 sb.Append($"{w}: {e.Ruhe}/{e.Schlag} {d.Dauer:0.000} s, Anker {ankerR * 1000f:0}–{maxAnker * 1000f:0} mm, erstes Schlagbild {erster:0.0} mm (Ruhe {ruheSchritt:0.0}), {per} B/Bild, Rig erster Wechsel {maxWechselMs:0.00} ms, erster Schlag {maxSchlagMs:0.00} ms{(err.Count > 0 ? " FEHLER " + string.Join(", ", err) : "")}; ");
