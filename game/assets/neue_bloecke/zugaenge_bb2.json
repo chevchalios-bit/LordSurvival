@@ -160420,6 +160420,439 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Glas zerbrochen (bleibt in der Zelle)"
+  },
+  "ls_block_kanaldeckel_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.1,
+    1.0
+   ],
+   "unterkante_y": -0.06,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    0.692,
+    0.068,
+    0.692
+   ]
+  },
+  "ls_block_kanaldeckel_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.1,
+    1.0
+   ],
+   "unterkante_y": -0.06,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.111,
+    1.0
+   ],
+   "unterkante_y": -0.06,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "zustand_info": "Deckel verzogen, klappert",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.1,
+    1.0
+   ],
+   "unterkante_y": -0.06,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.402,
+    1.0
+   ],
+   "unterkante_y": -0.06,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen",
+   "funktion": "statisch",
+   "clips": [],
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.5,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.42,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.513,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.42,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "zustand_info": "Deckel verzogen, klappert",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.5,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.42,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.842,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.42,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen",
+   "funktion": "statisch",
+   "clips": [],
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.9,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.011,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.9,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "zustand_info": "Deckel verzogen, klappert",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.9,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 0.9,
+   "oeffnet": "nach_oben",
+   "schwenkraum_m": 0.694,
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
+  },
+  "ls_block_kanaldeckel_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/kanaldeckel_alt/ls_block_kanaldeckel_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    1.367,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kanal_scan",
+   "ausrichtung": "waagerecht",
+   "deckel_m": 0.79,
+   "schacht_tief_m": 0.9,
+   "quellen": [
+    "Poly Haven CC0: water_manhole_cover, rusty_metal_02, rust_coarse_01, concrete"
+   ],
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen",
+   "funktion": "statisch",
+   "clips": [],
+   "familie": "kanaldeckel_alt",
+   "textur_quelle": "cc0:water_manhole_cover (Poly Haven Scan, aus alter GLB)"
   }
  }
 }
