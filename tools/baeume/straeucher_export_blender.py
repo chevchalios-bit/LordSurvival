@@ -1,13 +1,14 @@
 # Robinien-Sträucher (Megascans „Black Locust“ wdvhberja über Fab, Fab Standard License, nur privat) als glb
 # (eine Fläche Laub+Zweige im gemeinsamen Atlas, Farbe.a = Abstand von der Achse für den Wind). Läuft mit dem pip-Paket bpy:
-#   python -I straeucher_export_blender.py -- <Ordner mit den FBX> <ausgabe>
+#   python -I straeucher_export_blender.py -- <Ordner mit den FBX> <ausgabe> [name=VarX_LODn,...]
+# Ohne drittes Argument die Robinien-Auswahl; Zwergbirke: zwergbirke_01=VarB_LOD1,zwergbirke_02=VarG_LOD1,zwergbirke_03=VarI_LOD1,zwergbirke_04=VarH_LOD1
 # Danach tools/baeume/straeucher_umwandeln.py für die Texturen.
 import bpy, sys, math, mathutils, os
 args = sys.argv[sys.argv.index('--') + 1:]
 src, aus = args[0], args[1]
 os.makedirs(aus, exist_ok=True)
 # LOD1 (3–20 Tsd. Dreiecke) reicht: Sträucher stehen nur im Nahbereich ohne Schatten
-wahl = {'strauch_01': 'VarA_LOD1', 'strauch_02': 'VarB_LOD1', 'strauch_03': 'VarC_LOD1', 'strauch_04': 'VarH_LOD1', 'strauch_05': 'VarD_LOD1'}
+wahl = dict(x.split('=') for x in args[2].split(',')) if len(args) > 2 else {'strauch_01': 'VarA_LOD1', 'strauch_02': 'VarB_LOD1', 'strauch_03': 'VarC_LOD1', 'strauch_04': 'VarH_LOD1', 'strauch_05': 'VarD_LOD1'}
 for name, teil in wahl.items():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     f = [x for x in os.listdir(src) if x.endswith(teil + '.fbx')][0]
