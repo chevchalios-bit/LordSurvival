@@ -15,9 +15,9 @@ public partial class VfxWasserVorschau : Node3D
     private VfxWasser _w;
     private readonly (string name, Vector3 pos, Vector3 look, int at)[] _shots =
     {
-        ("strahl_seite", new Vector3(3.4f, 1.1f, 0.6f), new Vector3(0.4f, 0.4f, 0), 150),
-        ("strahl_nah", new Vector3(1.6f, 0.5f, 1.3f), new Vector3(0.7f, 0.2f, 0), 190),
-        ("strahl_aufprall", new Vector3(2.2f, 0.7f, 2.0f), new Vector3(1.55f, 0.0f, 0), 230),
+        ("strahl_seite", new Vector3(2.6f, 0.9f, 1.4f), new Vector3(0.4f, 0.3f, 0), 150),
+        ("strahl_nah", new Vector3(1.3f, 0.5f, 0.9f), new Vector3(0.45f, 0.2f, 0), 190),
+        ("strahl_aufprall", new Vector3(1.6f, 0.6f, 1.2f), new Vector3(0.75f, 0.0f, 0), 230),
         ("tropfen_nah", new Vector3(-5.3f, 0.9f, 1.3f), new Vector3(-6.4f, 0.3f, 0), 270),
     };
 

@@ -14,6 +14,7 @@ uniform float breakup_start = 0.5;      // ab hier zerfällt der Strahl in Tropf
 uniform vec3 water_tint : source_color = vec3(0.66, 0.78, 0.84);
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
 uniform float refraction = 0.04;
+uniform float shell = 0.0;             // 1 = äußere Hülle: fransiger Sprühnebel um den Kern
 
 varying float v_t;
 varying vec3 v_vel;
@@ -35,8 +36,9 @@ void vertex() {
 	vec3 up2 = cross(side, tang);
 	// Querschnitt in UV.x als Winkel; Strahl verjüngt sich kurz (Kontraktion), dann streut er auf
 	float ang = UV.x * 6.2831853;
-	float r = radius0 * (1.0 - 0.25 * smoothstep(0.0, 0.2, u)) * (1.0 + 1.4 * smoothstep(breakup_start, 1.0, u));
+	float r = radius0 * (1.0 - 0.25 * smoothstep(0.0, 0.2, u)) * (1.0 + 1.3 * smoothstep(0.15, 1.0, u));
 	r *= 1.0 + 0.12 * sin(t * 40.0 + seed * 9.0 + ang * 2.0) * smoothstep(0.1, 0.6, u);   // Wellen im Strahl
+	r *= mix(1.0, 0.75 + 0.5 * n21(vec2(u * 14.0 + seed, 1.0)), shell);
 	vec3 radial = side * cos(ang) + up2 * sin(ang);
 	VERTEX = pos + radial * r;
 	NORMAL = radial;
@@ -68,5 +70,15 @@ void fragment() {
 	ROUGHNESS = mix(0.04, 0.55, aer);
 	SPECULAR = 0.9;
 	METALLIC = 0.0;
-	ALPHA = clamp((0.42 + 0.5 * fres + aer * 0.6) * mask, 0.0, 1.0);
+	// Kern: dicht und weiß in der Mitte; Rand fransig und halbtransparent (Schwelle aus Rauschen), Auflösung in Nebel zum Ende
+	float core = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	float frayN = n21(vec2(UV.x * 9.0 + seed, u * 30.0 - TIME * speed * 1.3));
+	float edge = smoothstep(0.05 + u * 0.3, 0.5, core + (frayN - 0.5) * (0.4 + u));
+	float a = (0.4 + 0.4 * fres + aer * 0.35) * mask * mix(edge, 1.0, 0.2);
+	if (shell > 0.5) {
+		float mist = smoothstep(0.35, 0.8, frayN + n21(vec2(UV.x * 4.0, u * 12.0 - TIME * 2.0)) * 0.4 - 0.2) * mask;
+		ALBEDO = foam; EMISSION = foam * 0.2; ROUGHNESS = 0.9;
+		a = mist * (0.10 + 0.34 * u) * (0.4 + 0.6 * core);
+	}
+	ALPHA = clamp(a, 0.0, 1.0);
 }

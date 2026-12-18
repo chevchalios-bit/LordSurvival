@@ -41,18 +41,18 @@ void fragment() {
 			h += ring(p, c, fract(TIME / per + float(i) * 3.0) * per, 0.8);
 		}
 	}
-	vec2 gr = vec2(dFdx(h), dFdy(h)) * 14.0;
+	vec2 gr = vec2(dFdx(h), dFdy(h)) * 5.0;
 	NORMAL = normalize(mat3(VIEW_MATRIX) * normalize(vec3(-gr.x * 0.5, 1.0, -gr.y * 0.5)));
 	// Schaumring am Aufprall (nur stark): weiß, körnig, pulsierend
 	float fr = 0.0;
 	if (strong > 0.5) {
-		float rr = 0.22 + 0.05 * sin(TIME * 7.0);
+		float rr = 0.14 + 0.03 * sin(TIME * 7.0);
 		fr = (1.0 - smoothstep(0.0, 0.12, abs(d - rr))) * n21(p * 22.0 + TIME * 3.0);
 		fr += (1.0 - smoothstep(0.0, 0.5, d)) * n21(p * 17.0 - TIME * 2.0) * 0.35;
 	}
-	fr = clamp(fr, 0.0, 1.0) * wet;
-	ALBEDO = mix(wet_color, vec3(0.9, 0.93, 0.95), fr);
-	ROUGHNESS = mix(0.03, 0.6, fr);
+	fr = clamp(fr, 0.0, 1.0) * wet * 0.55;
+	ALBEDO = mix(wet_color, vec3(0.78, 0.82, 0.85), fr);
+	ROUGHNESS = mix(0.08, 0.7, fr);
 	SPECULAR = 0.8;
 	ALPHA = clamp(wet * 0.62 + fr * 0.5, 0.0, 0.85) * (1.0 - smoothstep(0.85, 1.0, d / radius_m));
 }

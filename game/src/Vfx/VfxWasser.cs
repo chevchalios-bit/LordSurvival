@@ -9,8 +9,7 @@ namespace LordSurvival.Vfx;
 /// Kein Fluid-Sim: ein Schlauchnetz auf der Wurfparabel (Shader vfx_wasser_strahl), Gischt aus gepoolten GPU-Partikeln, Schaumring, Ringwellen und
 /// ein wachsender nasser Fleck (Shader vfx_wasser_pfuetze). Alles liegt in festen Pools; nur Marker innerhalb von WaterDistance (Standard 40 m) bekommen
 /// einen Platz, ab MaxStrong/MaxLight Plätzen die nächsten. Zum Abschalten: VfxSettings.WaterLeaks = false oder VfxWasser.Enabled = false.
-/// Markererkennung: Knotenname beginnt mit „wasser_austritt“ / „wasser_tropfen“ oder die GLB-extras (Meta „extras“) nennen den Schlüssel. Strahlrichtung:
-/// extras „richtung“ (x,y,z, Welt am Marker) oder sonst die Vorwärtsachse des Markers (−Z in Godot).
+/// Markererkennung: Knotenname beginnt mit „wasser_austritt“ / „wasser_tropfen“ oder die GLB-extras (Meta „extras“) nennen den Schlüssel. Strahlrichtung: −Z des Markers.
 /// </summary>
 public partial class VfxWasser : Node3D
 {
@@ -74,7 +73,7 @@ public partial class VfxWasser : Node3D
     private Fx[] _strong, _light;
     private float[] _d2 = Array.Empty<float>(); private int[] _kinds = Array.Empty<int>(); private bool[] _take = Array.Empty<bool>();
     private double _tick, _now;
-    private static ShaderMaterial _jetMat, _poolMat, _foamMat;
+    private static ShaderMaterial _jetMat, _shellMat, _poolMat, _foamMat;
 
     public int MarkerCount => _markers.Count;
     public int ActiveCount { get { int c = 0; foreach (var m in _markers) if (m.Slot >= 0) c++; return c; } }
@@ -95,13 +94,14 @@ public partial class VfxWasser : Node3D
         if (_strong != null) return;
         VfxTextures.Init(); BurstLayers.Init();
         _jetMat ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/vfx_wasser_strahl.gdshader") };
+        if (_shellMat == null) { _shellMat = new ShaderMaterial { Shader = _jetMat.Shader }; _shellMat.SetShaderParameter("shell", 1f); }
         _poolMat ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/vfx_wasser_pfuetze.gdshader") };
         _foamMat ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/vfx_smoke.gdshader") };
         _foamMat.SetShaderParameter("smoke_color", new Color(0.93f, 0.96f, 0.98f));
-        _foamMat.SetShaderParameter("density", 0.8f);
+        _foamMat.SetShaderParameter("density", 0.4f);
         _strong = new Fx[_cfg.WaterMaxStrong]; _light = new Fx[_cfg.WaterMaxLight];
-        for (int i = 0; i < _strong.Length; i++) { _strong[i] = new Fx(true, _cfg, _jetMat, _poolMat, _foamMat); AddChild(_strong[i]); }
-        for (int i = 0; i < _light.Length; i++) { _light[i] = new Fx(false, _cfg, _jetMat, _poolMat, _foamMat); AddChild(_light[i]); }
+        for (int i = 0; i < _strong.Length; i++) { _strong[i] = new Fx(true, _cfg, _jetMat, _shellMat, _poolMat, _foamMat); AddChild(_strong[i]); }
+        for (int i = 0; i < _light.Length; i++) { _light[i] = new Fx(false, _cfg, _jetMat, _shellMat, _poolMat, _foamMat); AddChild(_light[i]); }
     }
 
     private void OnNodeAdded(Node n)
@@ -167,6 +167,8 @@ public partial class VfxWasser : Node3D
         }
         // Hysterese: bereits aktive Marker dürfen 5 m weiter weg bleiben
         for (int i = 0; i < n; i++) if (_markers[i].Slot >= 0) { float r = MathF.Max(0f, MathF.Sqrt(_d2[i]) - 5f); _d2[i] = r * r; }
+        for (int i = 0; i < _strong.Length; i++) _strong[i].Tick(0.25f);
+        for (int i = 0; i < _light.Length; i++) _light[i].Tick(0.25f);
         Assign(_d2, _kinds, n, _cfg.WaterDistance, _strong.Length, _light.Length, _take);
         for (int i = 0; i < n; i++) if (!_take[i] && _markers[i].Slot >= 0) Release(_markers[i]);
         for (int i = 0; i < n; i++) if (_take[i] && _markers[i].Slot < 0) Acquire(_markers[i]);
@@ -192,19 +194,24 @@ public partial class VfxWasser : Node3D
     private sealed partial class Fx : Node3D
     {
         private readonly bool _strong;
-        private readonly MeshInstance3D _jet, _pool;
+        private readonly MeshInstance3D _jet, _shell, _pool;
+        private readonly GpuParticles3D _mist;
+        private readonly Decal _wet;
+        private float _grow, _growMax;
         private readonly GpuParticles3D _flight, _spray, _foam;
         private readonly ParticleProcessMaterial _pf, _ps;
         private readonly ParticleProcessMaterial _pfoam;
         private double _t0;
         public bool Busy { get; private set; }
 
-        public Fx(bool strong, VfxSettings cfg, ShaderMaterial jetMat, ShaderMaterial poolMat, ShaderMaterial foamMat)
+        public Fx(bool strong, VfxSettings cfg, ShaderMaterial jetMat, ShaderMaterial shellMat, ShaderMaterial poolMat, ShaderMaterial foamMat)
         {
             _strong = strong; TopLevel = true; Visible = false; Name = strong ? "Strahl" : "Tropfen";
             float far = cfg.WaterDistance;
             _jet = new MeshInstance3D { Mesh = JetMesh(strong ? 18 : 10, strong ? 8 : 5), MaterialOverride = jetMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, ExtraCullMargin = 12f, VisibilityRangeEnd = far + 8f };
             AddChild(_jet);
+            _shell = new MeshInstance3D { Mesh = _jet.Mesh, MaterialOverride = shellMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, ExtraCullMargin = 12f, VisibilityRangeEnd = far + 8f, Visible = strong };
+            AddChild(_shell);
             _pool = new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(2f, 2f) }, MaterialOverride = poolMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = far + 8f };
             AddChild(_pool);
             float sc = cfg.AmountScale;
@@ -212,28 +219,41 @@ public partial class VfxWasser : Node3D
             _pf = new ParticleProcessMaterial
             {
                 EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere, EmissionSphereRadius = strong ? 0.03f : 0.01f,
-                Spread = strong ? 5f : 25f, Gravity = new Vector3(0, -Gravity, 0), ScaleMin = strong ? 0.12f : 0.25f, ScaleMax = strong ? 0.45f : 0.55f,
+                Spread = strong ? 5f : 25f, Gravity = new Vector3(0, -Gravity, 0), ScaleMin = strong ? 0.06f : 0.15f, ScaleMax = strong ? 0.22f : 0.35f,
                 Color = new Color(0.95f, 0.97f, 1f, 0.85f), ParticleFlagAlignY = true,
             };
-            _flight = Particles("Flug", strong ? Math.Max(8, (int)(70 * sc)) : Math.Max(3, (int)(10 * sc)), 1.0, BurstLayers.DropMesh, _pf, 0.2f);
+            _flight = Particles("Flug", strong ? Math.Max(5, (int)(22 * sc)) : Math.Max(3, (int)(10 * sc)), 1.0, BurstLayers.DropMesh, _pf, 0.2f);
             // Gischt am Aufprall
             _ps = new ParticleProcessMaterial
             {
-                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Ring, EmissionRingAxis = Vector3.Up, EmissionRingRadius = 0.18f, EmissionRingInnerRadius = 0.05f, EmissionRingHeight = 0.02f,
-                Direction = Vector3.Up, Spread = 55f, InitialVelocityMin = strong ? 1.2f : 0.4f, InitialVelocityMax = strong ? 3.4f : 1.0f,
-                Gravity = new Vector3(0, -Gravity, 0), ScaleMin = 0.15f, ScaleMax = 0.6f, Color = new Color(0.95f, 0.97f, 1f, 0.85f), ParticleFlagAlignY = true,
+                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Ring, EmissionRingAxis = Vector3.Up, EmissionRingRadius = 0.1f, EmissionRingInnerRadius = 0.02f, EmissionRingHeight = 0.02f,
+                Direction = Vector3.Up, Spread = strong ? 45f : 55f, InitialVelocityMin = strong ? 0.5f : 0.3f, InitialVelocityMax = strong ? 1.7f : 0.8f,
+                Gravity = new Vector3(0, -Gravity, 0), ScaleMin = 0.08f, ScaleMax = 0.3f, Color = new Color(0.95f, 0.97f, 1f, 0.85f), ParticleFlagAlignY = true,
             };
-            _spray = Particles("Gischt", strong ? Math.Max(10, (int)(56 * sc)) : Math.Max(3, (int)(8 * sc)), strong ? 0.8 : 0.5, BurstLayers.DropMesh, _ps, 0.4f);
+            _spray = Particles("Gischt", strong ? Math.Max(5, (int)(16 * sc)) : Math.Max(3, (int)(8 * sc)), strong ? 0.8 : 0.5, BurstLayers.DropMesh, _ps, 0.4f);
             // Schaumnebel
             _pfoam = new ParticleProcessMaterial
             {
-                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Ring, EmissionRingAxis = Vector3.Up, EmissionRingRadius = 0.22f, EmissionRingInnerRadius = 0.0f, EmissionRingHeight = 0.02f,
+                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Ring, EmissionRingAxis = Vector3.Up, EmissionRingRadius = 0.12f, EmissionRingInnerRadius = 0.0f, EmissionRingHeight = 0.02f,
                 Direction = Vector3.Up, Spread = 40f, InitialVelocityMin = 0.2f, InitialVelocityMax = 0.7f, Gravity = new Vector3(0, 0.2f, 0), DampingMin = 1f, DampingMax = 2f,
-                ScaleMin = 0.5f, ScaleMax = 1.0f, AngleMin = 0, AngleMax = 360,
+                ScaleMin = 0.25f, ScaleMax = 0.5f, AngleMin = 0, AngleMax = 360,
                 ScaleCurve = new CurveTexture { Curve = Ramp(0.4f, 1.3f) }, AlphaCurve = new CurveTexture { Curve = Ramp(1f, 0f) },
             };
-            _foam = Particles("Schaum", strong ? Math.Max(6, (int)(18 * sc)) : 0, 1.3, new QuadMesh { Size = new Vector2(0.55f, 0.55f), Material = foamMat }, _pfoam, 0.6f);
+            _foam = Particles("Schaum", strong ? Math.Max(3, (int)(6 * sc)) : 0, 1.3, new QuadMesh { Size = new Vector2(0.55f, 0.55f), Material = foamMat }, _pfoam, 0.6f);
             if (!strong) _foam.Visible = false;
+            // Sprühnebel an der Austrittsstelle (nur stark)
+            var pm = new ParticleProcessMaterial
+            {
+                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere, EmissionSphereRadius = 0.05f, Direction = Vector3.Forward, Spread = 70f,
+                InitialVelocityMin = 0.3f, InitialVelocityMax = 1.2f, Gravity = new Vector3(0, -0.6f, 0), DampingMin = 1.5f, DampingMax = 3f,
+                ScaleMin = 0.25f, ScaleMax = 0.55f, AngleMin = 0, AngleMax = 360,
+                ScaleCurve = new CurveTexture { Curve = Ramp(0.4f, 1.6f) }, AlphaCurve = new CurveTexture { Curve = Ramp(0.9f, 0f) },
+            };
+            _mist = Particles("Nebel", strong ? Math.Max(3, (int)(5 * sc)) : 0, 0.9, new QuadMesh { Size = new Vector2(0.4f, 0.4f), Material = foamMat }, pm, 0.5f);
+            _mist.Visible = strong;
+            // nasser, dunkler Streifen am Gehäuse unter dem Austritt (Projektion entgegen der Strahlrichtung auf die Gehäusewand)
+            _wet = new Decal { Size = new Vector3(0.3f, 0.5f, 0.8f), TextureAlbedo = WetStreak(), NormalFade = 0.2f, DistanceFadeEnabled = true, DistanceFadeBegin = cfg.WaterDistance - 6f, DistanceFadeLength = 6f, CullMask = VfxSystem.DecalMask, Modulate = new Color(1, 1, 1, strong ? 0.9f : 0.6f) };
+            AddChild(_wet);
         }
 
         private GpuParticles3D Particles(string name, int amount, double life, Mesh mesh, ParticleProcessMaterial pm, float aabb)
@@ -246,6 +266,31 @@ public partial class VfxWasser : Node3D
             };
             AddChild(p);
             return p;
+        }
+
+        private static ImageTexture _streak;
+        /// <summary>Dunkler Nassstreifen: oben breit und kräftig, nach unten schmal und ausrinnend, Ränder aus Rauschen.</summary>
+        private static Texture2D WetStreak()
+        {
+            if (_streak != null) return _streak;
+            const int W = 64, H = 128; var img = Image.CreateEmpty(W, H, false, Image.Format.Rgba8);
+            var rng = new Core.Rng(4242);
+            var n = new float[W + 1];
+            for (int i = 0; i <= W; i++) n[i] = (float)rng.Next();
+            for (int y = 0; y < H; y++)
+            {
+                float v = y / (float)(H - 1);   // 0 oben (Austritt) .. 1 unten
+                for (int x = 0; x < W; x++)
+                {
+                    float dx = (x + 0.5f) / W * 2f - 1f;
+                    float wid = MathF.Max(0.12f, 0.95f - 0.8f * v) + (n[(x * 3 + y) % W] - 0.5f) * 0.18f;
+                    float a = Mathf.Clamp(1f - MathF.Abs(dx) / wid, 0f, 1f);
+                    a = MathF.Pow(a, 0.6f) * (1f - v * v) * (0.75f + 0.25f * n[(x + y * 5) % W]);
+                    img.SetPixel(x, y, new Color(0.04f, 0.045f, 0.05f, Mathf.Clamp(a, 0f, 0.92f)));
+                }
+            }
+            _streak = ImageTexture.CreateFromImage(img);
+            return _streak;
         }
 
         private static Curve Ramp(float a, float b) { var c = new Curve { MaxValue = 2f }; c.AddPoint(new Vector2(0, a)); c.AddPoint(new Vector2(1, b)); return c; }
@@ -275,7 +320,7 @@ public partial class VfxWasser : Node3D
         {
             var o = marker.GlobalPosition;
             Vector3 dir = Direction(marker);
-            float speed = _strong ? 5.2f : 0.35f;
+            float speed = _strong ? 2.1f : 0.3f;
             if (!_strong) dir = (dir * 0.4f + Vector3.Down).Normalized();   // Tropfen: aus der Öffnung nach unten laufen lassen
             float gy = o.Y - 0.8f;
             if (space != null)
@@ -291,13 +336,28 @@ public partial class VfxWasser : Node3D
             _jet.SetInstanceShaderParameter("jet_dir", dir);
             _jet.SetInstanceShaderParameter("speed", speed);
             _jet.SetInstanceShaderParameter("t_end", tEnd);
-            _jet.SetInstanceShaderParameter("radius0", _strong ? 0.045f : 0.007f);
-            _jet.SetInstanceShaderParameter("seed", (float)(GD.Randf() * 20.0));
+            _jet.SetInstanceShaderParameter("radius0", _strong ? 0.02f : 0.006f);
+            float sd = (float)(GD.Randf() * 20.0);
+            _jet.SetInstanceShaderParameter("seed", sd);
+            if (_strong)
+            {
+                _shell.SetInstanceShaderParameter("jet_dir", dir); _shell.SetInstanceShaderParameter("speed", speed); _shell.SetInstanceShaderParameter("t_end", tEnd);
+                _shell.SetInstanceShaderParameter("radius0", 0.045f); _shell.SetInstanceShaderParameter("seed", sd + 3f);
+                _mist.GlobalPosition = o + dir * 0.08f; ((ParticleProcessMaterial)_mist.ProcessMaterial).Direction = dir;
+                _mist.Emitting = true; _mist.Restart();
+            }
+            // Nassstreifen: Projektion von außen auf die Gehäusewand (−dir), Streifen läuft nach unten
+            var up = MathF.Abs(dir.Y) > 0.9f ? Vector3.Forward : Vector3.Up;
+            var yAx = dir; var zAx = (-up + up.Dot(yAx) * yAx).Normalized();   // Textur-Unterkante = Schwerkraft entlang der Wand
+            var xAx = yAx.Cross(zAx).Normalized();
+            _wet.GlobalTransform = new Transform3D(new Basis(xAx, yAx, zAx), o + dir * 0.02f + zAx * 0.22f);
+            _wet.Size = _strong ? new Vector3(0.34f, 0.5f, 0.75f) : new Vector3(0.2f, 0.5f, 0.55f);
+            _grow = _strong ? 0.55f : 0.35f; _growMax = 1f;
             _pool.GlobalTransform = new Transform3D(Basis.Identity, land + Vector3.Up * 0.012f);
             _pool.SetInstanceShaderParameter("strong", _strong ? 1f : 0f);
             _pool.SetInstanceShaderParameter("seed", (float)(GD.Randf() * 20.0));
-            _pool.SetInstanceShaderParameter("grow", _strong ? 0.55f : 0.35f);
-            _pool.Scale = _strong ? Vector3.One : new Vector3(0.45f, 1f, 0.45f);
+            _pool.SetInstanceShaderParameter("grow", _grow = _strong ? 0.55f : 0.35f);
+            _pool.Scale = _strong ? new Vector3(0.6f, 1f, 0.6f) : new Vector3(0.4f, 1f, 0.4f);
             // Partikel: Flug entlang des Strahls (Quelle am Marker), Gischt am Aufprallpunkt
             _flight.Position = Vector3.Zero; _flight.Lifetime = tEnd;
             _pf.Direction = dir; _pf.InitialVelocityMin = speed * 0.92f; _pf.InitialVelocityMax = speed * 1.05f;
@@ -308,22 +368,24 @@ public partial class VfxWasser : Node3D
             Visible = true; Busy = true;
         }
 
+        /// <summary>Alle 0,25 s: Pfütze breitet sich langsam aus (Abfluss).</summary>
+        public void Tick(float dt)
+        {
+            if (!Busy || _grow >= _growMax) return;
+            _grow = MathF.Min(_growMax, _grow + dt / 80f);
+            _pool.SetInstanceShaderParameter("grow", _grow);
+        }
+
         public void Stop()
         {
+            _mist.Emitting = false;
             _flight.Emitting = false; _spray.Emitting = false; _foam.Emitting = false;
             Visible = false; Busy = false;
         }
 
+        /// <summary>Strahlrichtung = −Z des Markers (BB4 18.12.: „Richtung = −Z des Markers“, extras „richtung“ nur Doppelangabe).</summary>
         private static Vector3 Direction(Node3D m)
         {
-            if (m.HasMeta("extras") && m.GetMeta("extras").Obj is Godot.Collections.Dictionary d && d.ContainsKey("richtung"))
-            {
-                var s = d["richtung"].AsString().Trim('[', ']', '(', ')').Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                if (s.Length == 3 && float.TryParse(s[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var x)
-                    && float.TryParse(s[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var y)
-                    && float.TryParse(s[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var z))
-                { var v = new Vector3(x, y, z); if (v.LengthSquared() > 1e-6f) return v.Normalized(); }
-            }
             var f = -m.GlobalBasis.Z;
             return f.LengthSquared() > 1e-6f ? f.Normalized() : Vector3.Up;
         }
