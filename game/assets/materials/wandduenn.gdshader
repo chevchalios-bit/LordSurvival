@@ -6,6 +6,7 @@ render_mode cull_back;
 uniform sampler2D alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D orm : filter_linear_mipmap_anisotropic, repeat_enable;
+#include "res://assets/materials/welt_makro.gdshaderinc"
 uniform bool holz = true;
 uniform int zustand = 0;
 varying vec3 lokal;            // Blockkoordinaten
@@ -73,6 +74,11 @@ void fragment() {
 		uv.x = u * 0.8 * richtung + r1 + 0.04 * rausch(vec2(u * 1.3, zeile));
 		dx = vec2(dx.x * 0.8 * richtung, dx.y); dy = vec2(dy.x * 0.8 * richtung, dy.y);
 		ton *= 0.84 + 0.30 * r3;
+		{   // Weltmakro (2 bis 8 m): Helligkeit und Waerme wandern grossflaechig, die Bretter springen nicht je Zelle; aus der Ferne etwas staerker, damit der Farbsprung je Block verschwimmt
+			float mk = wmk_mak(u, h, wand + 5.0);
+			ton *= 1.0 + (mk - 0.5) * 0.34;
+			ton *= mix(vec3(1.0), vec3(1.06, 0.99, 0.92), smoothstep(0.45, 0.8, wmk_mak(u + 11.0, h, wand)) * 0.8);
+		}
 		if (zustand >= 1 && r2 > 0.80) { ton *= vec3(0.92, 0.98, 1.07) * 1.12; }        // einzelne vergraute Bretter
 		float stoss_da = hash1(vec3(st, zeile, wand)) < 0.38 ? 1.0 : 0.0;
 		float fuge = abs(u - st * 0.5);

@@ -91,6 +91,11 @@ void fragment() {
 		vec2 fuv = vec2(u, -wpos.y) / 7.0 + vec2(h(vec2(ebene, 2.0)), h(vec2(ebene, 7.0)));
 		float fk = dot(textureGrad(alb, fuv, dFdx(fuv) * 3.0, dFdy(fuv) * 3.0).rgb - textureLod(alb, fuv, 20.0).rgb, vec3(0.333));
 		c *= 1.0 + clamp(fk * 2.0, -0.12, 0.08);
+		{   // zweite Oktave (2,6 m) aus demselben Scan und Weltmakro: aus 20 m kein Tafelraster
+			vec2 gv = vec2(u, -wpos.y) / 2.6 + vec2(h(vec2(ebene, 9.0)), h(vec2(ebene, 13.0)));
+			float gk = dot(textureLod(alb, gv, 5.0).rgb - textureLod(alb, gv, 20.0).rgb, vec3(0.333));
+			c *= (1.0 + clamp(gk * 1.6, -0.08, 0.06)) * wmk_ton(u, wpos.y, ebene);
+		}
 		if (an.y < 0.5) c *= verwitterung(u, wpos.y, oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0, ebene);
 	}
 	if (max(an.x, max(an.y, an.z)) < 0.96) c *= 0.74 + 0.3 * vn(wm * 60.0);      // Fase und Abplatzer: dunkle, koernige Bruchflaeche

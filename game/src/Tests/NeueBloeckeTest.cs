@@ -283,7 +283,7 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (errs.Count == 0, errs.Count == 0 ? $"{n} animierte Tore/Türen, davon {fluegel2} mit zweitem Flügel: alle Flügel mit Kanal und Kollision" : string.Join(" | ", errs.Take(6)));
         });
-        Try("Maschendraht: AlphaHash nur bei extras alpha_ferne oder Alpha-Material mit „draht“/„geflecht“; deckendes „draht“-Material und Laub bleiben (UNGETESTET, A2 BB2)", () =>
+        Try("Maschendraht: Fern-Schleier-Shader nur bei extras alpha_ferne oder Alpha-Material mit „draht“/„geflecht“; deckendes „draht“-Material und Laub bleiben (UNGETESTET, Paket 3b)", () =>
         {
             var a = new Godot.StandardMaterial3D { ResourceName = "ls_maschendraht_zink", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };      // Scissor mit Alpha + Name
             var b = new Godot.StandardMaterial3D { ResourceName = "laub", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };                      // Laub: bleibt Scissor
@@ -291,12 +291,16 @@ public static class NeueBloeckeTest
             c.SetMeta("extras", new Godot.Collections.Dictionary { ["alpha_ferne"] = "alpha_to_coverage" });
             var d = new Godot.StandardMaterial3D { ResourceName = "ls_zhm_draht", Transparency = Godot.BaseMaterial3D.TransparencyEnum.Disabled };                   // deckender Hof-Metallzaun: Gegenfall
             var root = new Godot.Node3D();
-            foreach (var mat in new[] { a, b, c, d }) { var mi = new Godot.MeshInstance3D { Mesh = new Godot.BoxMesh() }; mi.Mesh.SurfaceSetMaterial(0, mat); root.AddChild(mi); }
+            var meshes = new List<Godot.Mesh>();
+            foreach (var mat in new[] { a, b, c, d }) { var mi = new Godot.MeshInstance3D { Mesh = new Godot.BoxMesh() }; mi.Mesh.SurfaceSetMaterial(0, mat); root.AddChild(mi); meshes.Add(mi.Mesh); }
             DekoModelle.DrahtAlphaFerne(root);
-            var H = Godot.BaseMaterial3D.TransparencyEnum.AlphaHash; var S = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor; var X = Godot.BaseMaterial3D.TransparencyEnum.Disabled;
-            bool ok = a.Transparency == H && c.Transparency == H && b.Transparency == S && d.Transparency == X;
+            var S = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor; var X = Godot.BaseMaterial3D.TransparencyEnum.Disabled;
+            bool ok = meshes[0].SurfaceGetMaterial(0) is Godot.ShaderMaterial sa && sa.Shader != null && sa.Shader.ResourcePath.EndsWith("draht_ferne.gdshader")
+                && meshes[2].SurfaceGetMaterial(0) is Godot.ShaderMaterial
+                && meshes[1].SurfaceGetMaterial(0) is Godot.StandardMaterial3D sb && sb.Transparency == S
+                && meshes[3].SurfaceGetMaterial(0) is Godot.StandardMaterial3D sd && sd.Transparency == X;
             root.Free();
-            return (ok, ok ? "Scissor+Name und extras auf AlphaHash, Laub Scissor, deckendes ls_zhm_draht unverändert" : $"a {a.Transparency}, b {b.Transparency}, c {c.Transparency}, d {d.Transparency}");
+            return (ok, ok ? "Scissor+Name und extras auf Fern-Schleier-Shader, Laub Scissor, deckendes ls_zhm_draht unverändert" : "Zuordnung der Drahtmaterialien falsch");
         });
         Try("Variantenmuster: Wahl deterministisch, bei 4 Varianten über 32×32 Zellen jede ≥ 15 %, ohne „varianten“ bleibt der Hauptpfad (UNGETESTET, Master v19 Kap. 13d)", () =>
         {

@@ -623,10 +623,10 @@ void fragment() {
 			vec2 dv = vec2(tf.x - (rand + sp * schritt), tf.y - (0.68 + 0.22 * bm_h(tf.zw + 13.0)));
 			dv += (vec2(bm_h(tf.zw + saat), bm_h(tf.zw + saat + 5.0)) - 0.5) * 0.03;
 			float r = length(dv);
-			float da = 1.0 - smoothstep(30.0, 55.0, dist);
-			float loch = bm_scheibe(r, 0.023, px) * da;
+			float da = 1.0 - smoothstep(10.0, 26.0, dist);      // Ankerpunkte aus der Ferne aus (sonst Punktraster/Kachelmosaik ab 5 m)
+			float loch = bm_scheibe(r, 0.023, px) * da * (bm_h(tf.zw + 23.0) < 0.3 ? 0.3 : 1.0);      // nicht jede Tafel traegt sichtbare Anker
 			float unten = clamp(-dv.y / 0.022, -1.0, 1.0);
-			c *= 1.0 - loch * (0.52 - 0.36 * unten) * (1.0 - 0.35 * fern);
+			c *= 1.0 - loch * (0.52 - 0.36 * unten) * (1.0 - 0.6 * fern);
 			c *= 1.0 - 0.20 * bm_linie(abs(r - 0.029), 0.006, px) * da;
 			bn.xy = mix(bn.xy, clamp(vec2(0.5) - vec2(dv.x, -dv.y) / 0.022 * 0.38, 0.0, 1.0), loch * (1.0 - fern));
 			// Rostfahne (etwa 3 von 4 Ankern), sonst nur Schmutz; dazu ein Rosthof um das Loch
@@ -641,7 +641,14 @@ void fragment() {
 			float u = an.z > 0.5 ? wpos.x : wpos.z;
 			vec2 fuv = vec2(u, -wpos.y) / 7.0 + vec2(h31(vec3(ebene, 2.0, 5.0)), h31(vec3(ebene, 7.0, 1.0)));
 			float fk = dot(textureGrad(b_albv, fuv, dFdx(fuv) * 3.0, dFdy(fuv) * 3.0).rgb - textureLod(b_albv, fuv, 20.0).rgb, vec3(0.333));
-			c *= 1.0 + clamp(fk * 2.6, -0.20, 0.16) + (vn(wpos * 0.35) - 0.5) * 0.10;
+			float dweit = distance(CAMERA_POSITION_WORLD, wpos);
+			float kont = 1.0 - 0.5 * smoothstep(8.0, 22.0, dweit);      // Fleckungskontrast mit der Entfernung runter
+			c *= 1.0 + (clamp(fk * 2.6, -0.20, 0.16) + (vn(wpos * 0.35) - 0.5) * 0.10) * kont;
+			{   // zweite Oktave (2,6 m) aus dem Scan und Weltmakro: Wand aus 1-m-Bloecken liest sich nicht als Raster
+				vec2 gv = vec2(u, -wpos.y) / 2.6 + vec2(h31(vec3(ebene, 9.0, 5.0)), h31(vec3(ebene, 13.0, 1.0)));
+				float gk = dot(textureLod(b_albv, gv, 5.0).rgb - textureLod(b_albv, gv, 20.0).rgb, vec3(0.333));
+				c *= (1.0 + clamp(gk * 1.8, -0.10, 0.08) * kont) * mix(1.0, wmk_ton(u, wpos.y, ebene), kont);
+			}
 			if (an.y < 0.5) {
 				float oben = oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0;
 				c *= verwitterung(u, wpos.y, oben, ebene);
@@ -659,9 +666,10 @@ void fragment() {
 		if (wnrm.y < -0.5) c *= 1.22;                                          // Sturzunterseite im Schatten: Struktur lesbar halten
 		ALBEDO = c * 0.74;      // Helligkeit an das Referenzfoto (mittleres Grau) angeglichen
 		NORMAL_MAP = bn;
-		NORMAL_MAP_DEPTH = 1.6;
-		AO = bo.r;
-		ROUGHNESS = bo.g;
+		float weit = smoothstep(7.0, 22.0, distance(CAMERA_POSITION_WORLD, wpos));      // Fernsicht: Normale und Rauheitskontrast sinken, damit nichts in Punkte zerfaellt
+		NORMAL_MAP_DEPTH = mix(1.6, 0.45, weit);
+		AO = mix(bo.r, 1.0, weit * 0.5);
+		ROUGHNESS = mix(bo.g, 0.85, weit * 0.6);
 		METALLIC = 0.0;
 	}
 

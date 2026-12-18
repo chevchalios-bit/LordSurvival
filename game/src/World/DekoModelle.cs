@@ -149,8 +149,10 @@ public static class DekoModelle
             if (geschwister) mi.Visible = false;
         }
     }
-    /// <summary>Maschendraht/Geflecht (Alpha-Maske, GLB-extras alpha_ferne="alpha_to_coverage" oder Material „…draht…/…geflecht…“): Das Spiel läuft ohne MSAA (project.godot: nur FXAA, Main.cs Msaa3D aus),
-    /// Alpha-to-Coverage würde dort wie harter Scissor wirken und die dünnen Drähte in den Mips wegfressen. Daher AlphaHash (Deckung = Alphawert, Draht bleibt als Dither sichtbar, ohne Sortierfehler). Material wird einmal je Resource umgestellt.</summary>
+    /// <summary>Maschendraht/Geflecht (Alpha-Maske, GLB-extras alpha_ferne="alpha_to_coverage" oder Material „…draht…/…geflecht…“): Das Spiel läuft ohne MSAA (project.godot: nur FXAA),
+    /// Alpha-to-Coverage würde dort wie harter Scissor wirken und die dünnen Drähte in den Mips wegfressen; AlphaHash allein flimmert aber ab ~8 m als Punktrauschen.
+    /// Darum ein kleiner Shader (assets/materials/draht_ferne.gdshader): nah die Drahtmaske selbst, ab 8 m weich in einen Schleier mit Deckung = mittlere Alpha der Maske (Mip), kein Hash in der Ferne.
+    /// Material wird einmal je Resource umgestellt (Nachfolger ist ein ShaderMaterial, wird beim nächsten Aufruf übersprungen).</summary>
     public static void DrahtAlphaFerne(Node root)
     {
         foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
@@ -158,11 +160,22 @@ public static class DekoModelle
             var mi = (MeshInstance3D)c; var mesh = mi.Mesh; if (mesh == null) continue;
             for (int s = 0; s < mesh.GetSurfaceCount(); s++)
                 if (mesh.SurfaceGetMaterial(s) is BaseMaterial3D bm && IstDrahtMaterial(bm))
-                { bm.Transparency = BaseMaterial3D.TransparencyEnum.AlphaHash; bm.AlphaHashScale = 1.0f; bm.AlphaAntialiasingMode = BaseMaterial3D.AlphaAntiAliasing.Off; }
+                    mesh.SurfaceSetMaterial(s, DrahtFerne(bm));
         }
     }
+    static readonly Dictionary<ulong, ShaderMaterial> _draht = new();
+    static ShaderMaterial DrahtFerne(BaseMaterial3D bm)
+    {
+        if (_draht.TryGetValue(bm.GetInstanceId(), out var m) && GodotObject.IsInstanceValid(m)) return m;
+        m = new ShaderMaterial { ResourceName = bm.ResourceName, Shader = GD.Load<Shader>("res://assets/materials/draht_ferne.gdshader") };
+        m.SetShaderParameter("alb", bm.AlbedoTexture);
+        m.SetShaderParameter("farbe", bm.AlbedoColor);
+        m.SetShaderParameter("rau", bm.Roughness);
+        m.SetShaderParameter("met", bm.Metallic);
+        return _draht[bm.GetInstanceId()] = m;
+    }
     /// <summary>
-    /// Draht-Material fuer AlphaHash: (1) extras alpha_ferne gesetzt (ausdruecklicher Hinweis des Bauers), oder (2) das Material hat wirklich Alpha
+    /// Draht-Material fuer den Fern-Schleier: (1) extras alpha_ferne gesetzt (ausdruecklicher Hinweis des Bauers), oder (2) das Material hat wirklich Alpha
     /// (glTF alphaMode MASK/BLEND = Transparenz aktiv, nicht Disabled) UND „draht“/„geflecht“ im Namen. Der Name allein reicht NICHT:
     /// deckende Metallzaeune (z. B. ls_zhm_draht, BB2 Hof-Metallzaun) bleiben unveraendert. Laub (Scissor ohne Hinweis/Namen) bleibt Scissor.
     /// </summary>
