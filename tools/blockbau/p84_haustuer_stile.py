@@ -223,6 +223,45 @@ def gardine(B, zust, xa, xb, ya, yb, z):
             B.tri(g, (xa, ya, zz), (xa, yb, zz), (xb, yb, zz), hint=np.array([0, 0, h]), uvs=[(0, 1), (0, 0), (1, 0)])
 
 
+_SCHILD = {}
+def schild_mat(art, zust):
+    """Kleine Schilder (selbst gezeichnet): "nummer" = Emaille-Hausnummer blau/weiss, "name" = Papierkaertchen im Halter, "werbung" = Aufkleber.
+    Ab verwittert vergilbt, Emaille an Kante abgeplatzt."""
+    key = (art, zust)
+    if key in _SCHILD: return _SCHILD[key]
+    import io
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    from glbbau import Mat
+    st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]; rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
+    fp = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    if art == "nummer":
+        W, Hh = 240, 180; im = Image.new("RGB", (W, Hh), (28, 58, 120)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((8, 8, W - 9, Hh - 9), 16, outline=(232, 232, 226), width=8)
+        f = ImageFont.truetype(fp, 118); t = "12"; bb = d.textbbox((0, 0), t, font=f); d.text(((W - bb[2] + bb[0]) // 2 - bb[0], (Hh - bb[3] + bb[1]) // 2 - bb[1]), t, font=f, fill=(236, 236, 230))
+        for _ in range(3 + 5 * st):                                                     # Emaille-Abplatzer: dunkles Eisen mit Rosthof
+            x, y = (rng.uniform(0, W), rng.choice([rng.uniform(0, 14), rng.uniform(Hh - 14, Hh)])) if rng.random() < 0.7 else (rng.choice([rng.uniform(0, 14), rng.uniform(W - 14, W)]), rng.uniform(0, Hh))
+            r_ = rng.uniform(3, 8 + 4 * st); d.ellipse((x - r_ * 1.4, y - r_, x + r_ * 1.4, y + r_), fill=(84, 58, 40)); d.ellipse((x - r_ * 0.7, y - r_ * 0.5, x + r_ * 0.7, y + r_ * 0.5), fill=(36, 34, 32))
+    elif art == "name":
+        W, Hh = 320, 80; im = Image.new("RGB", (W, Hh), (232, 228, 214)); d = ImageDraw.Draw(im)
+        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34); d.text((22, 18), "Kowalski", font=f, fill=(40, 44, 70))
+    else:
+        W, Hh = 260, 110; im = Image.new("RGB", (W, Hh), (238, 236, 228)); d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, W - 1, Hh - 1), outline=(180, 30, 30), width=8); f = ImageFont.truetype(fp, 30)
+        for i, t in enumerate(("Bitte keine", "Werbung!")):
+            bb = d.textbbox((0, 0), t, font=f); d.text(((W - bb[2] + bb[0]) // 2 - bb[0], 16 + i * 40), t, font=f, fill=(30, 30, 30))
+    a = np.asarray(im, np.float32)
+    if st and art != "nummer": a = a * np.array((0.96, 0.92, 0.80)) * (0.92 - 0.05 * st)             # vergilbt
+    if st:
+        n = np.asarray(Image.fromarray((rng.random((6, 8)) * 255).astype(np.uint8)).resize((a.shape[1], a.shape[0]), Image.BICUBIC), np.float32)[..., None] / 255
+        a = a * (1 - 0.12 * st * n)
+    bio = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(bio, "PNG")
+    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "PNG")
+    b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 90 if art == "nummer" else 200, 0)).save(b1, "PNG")
+    g = Mat("ls_hs_schild_%s_%s" % (art, zust), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0); g.noatlas = True
+    _SCHILD[key] = g
+    return g
+
+
 def drucker(B, m, xd, z0, z1, art, rng, zust):
     """Beschlag aussen und innen: messing = Langschild + Knauf aussen/Druecker innen, edelstahl = Stossgriff aussen + Rosette innen."""
     for sg in (1, -1):
@@ -291,6 +330,11 @@ def blatt(stil, m, zust, rng):
         B.tube(m["eisen"], (bw / 2, 1.55, z1), (bw / 2, 1.55, z1 + 0.012), 0.014, segs=14, col=False)            # Spion
         B.tube(m["schwelle"], (bw / 2, 1.55, z1 + 0.012), (bw / 2, 1.55, z1 + 0.013), 0.007, segs=10, col=False)
         B.box(m["eisen"], bw / 2 - 0.08, bw / 2 + 0.08, 1.70, 1.74, z1, z1 + 0.003, ch=0.001, col=False)          # Namensschild-Halter
+        P60.aufleger(B, schild_mat("name", zust), bw / 2 - 0.07, bw / 2 + 0.07, 1.7045, 1.7355, z1 + 0.0032)
+        B.box(m["eisen"], 0.08, 0.24, 1.66, 1.78, z1, z1 + 0.004, ch=0.0015, col=False)                          # Emaille-Hausnummer
+        P60.aufleger(B, schild_mat("nummer", zust), 0.083, 0.237, 1.663, 1.777, z1 + 0.0042)
+        P60.aufleger(B, schild_mat("werbung", zust), bw / 2 - 0.09, bw / 2 + 0.03, 1.30, 1.35, z1 + 0.0062)       # Aufkleber
+        B.box(m["eisen"], 0.03, bw - 0.03, y0 + 0.02, y0 + 0.2, z1, z1 + 0.0015, ch=0.0008, col=False)            # Trittblech Edelstahl
     elif stil == "siebziger_holz":
         rahmen([(y0, y0 + 0.14), (y1 - F, y1)])
         cx, sr, CY = bw / 2, 0.1, (1.20, 1.45, 1.70)
