@@ -184,3 +184,4 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - PC-Bild birke_strauch zeigte keinen klaren Strauch (Einzelsträucher 0,5–1,5 m zu klein und verstreut).
 - Jetzt Horste wie echte Robinien-Wurzelbrut: je Birke mit 60 % ein Horst aus 3–6 Sträuchern (Maß 1,1–2,1 → 0,6–3,1 m), 2–6 m neben dem Stamm. Kamera birke_strauch 8 m vom Stamm, Blick etwas tiefer. 30 Birken → 75 Sträucher. BaumScanTest 46/46.
 - Bild `stufe5c_fichte/strauchhorst_r14.png` (Cloud). Selbstnote Strauchschicht 7,5.
+- **Spielnachweis/Liste P 20228c3 gegen main e860de1d (Leistungsprüfer 18.12. ~06:50, Wald 120 s je 2× im Wechsel):** GPU Ø +0,04 ms (2,878/2,859 gegen 2,823/2,826), p99 +0,53 ms (offen, nicht durch Schattenstufe lösbar), VRAM ca. +75 MB, Draw-Calls −90. Regel R alle 4 Läufe grün; gc0-Bild sporadisch, auch ohne Kopfbezug. birke_strauch: Strauch bei „an“ sichtbar, bei LS_AUS=straeucher weg (Logzeile korrekt).
