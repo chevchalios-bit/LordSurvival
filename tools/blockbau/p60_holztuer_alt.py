@@ -410,7 +410,7 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
             flaeche(poly, dz=rng.uniform(-0.0012, 0.0012), tilt=rng.uniform(-0.012, 0.012))
     if zust == "beschaedigt":                                               # 2 herausgebrochene Scherben liegen unten im Kittfalz, schraeg angelehnt
         for k in range(2):
-            x = rng.uniform(xa + 0.05, xb - 0.08); w2 = rng.uniform(0.03, 0.05); hh = rng.uniform(0.035, 0.06)
+            x = rng.uniform(min(xa + 0.05, xb - 0.08), xb - 0.08); w2 = rng.uniform(0.03, 0.05); hh = rng.uniform(0.035, 0.06)
             P = [(x, ya + 0.002), (x + w2, ya + 0.002), (x + w2 * rng.uniform(0.2, 0.8), ya + hh)]
             zz = [z + 0.004, z + 0.004, z + 0.004 + rng.uniform(0.008, 0.014)]
             B.tri(mat, (P[0][0], P[0][1], zz[0]), (P[1][0], P[1][1], zz[1]), (P[2][0], P[2][1], zz[2]), hint=np.array([0, 0, 1.0]),
