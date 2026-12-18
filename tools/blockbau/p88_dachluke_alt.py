@@ -53,12 +53,12 @@ def rost_mat(zust):
     _R[zust] = g; return g
 
 
-def kranz_mat(zust):
+def kranz_mat(zust, seite=0):
     """Spuren auf dem Klinker: Kalkausbluehungen, Schmutz von unten, ab verwittert Moos/Algen am Fuss und Rostlaeufer unter dem Blech."""
-    key = "k" + zust
+    key = "k%s%d" % (zust, seite); wett = (0.6, 1.4, 1.0, 0.4)[seite]   # Wetterseite = hinten
     if key in _R: return _R[key]
     from PIL import Image, ImageDraw, ImageFilter
-    st = ZUST.index(zust); rng = np.random.default_rng(890 + st); W, Hh = 512, 300
+    st = ZUST.index(zust); rng = np.random.default_rng(890 + st + 10 * seite); W, Hh = 512, 300
     im = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     yy = np.linspace(0, 1, Hh)[:, None]
     dr = np.zeros((Hh, W, 4), np.uint8); dr[..., :3] = (58, 52, 44)
@@ -74,14 +74,20 @@ def kranz_mat(zust):
             for k in range(10):
                 f0, f1 = k / 10, (k + 1) / 10; w0, w1 = b0 * (1 - 0.5 * f0), b0 * (1 - 0.5 * f1)
                 d.polygon([(x - w0 / 2, L * f0), (x + w0 / 2, L * f0), (x + w1 / 2, L * f1), (x - w1 / 2, L * f1)], fill=(150, 90, 44, int(150 * (1 - f0) ** 1.1)))
-        for _ in range(int(22 * st)):                 # Moos/Algen am Fuss
-            x = rng.uniform(0, W); y = Hh * rng.uniform(0.80, 1.0); r = rng.uniform(8, 22)
-            d.ellipse((x - r * 1.6, y - r * 0.6, x + r * 1.6, y + r * 0.6), fill=(64, 80, 40, int(rng.uniform(130, 200))))
+        hoch = np.convolve(rng.random(W + 64), np.ones(64) / 64, "valid")[:W]                      # ungleich hoher, ausgefranster Saum
+        for _ in range(int(300 * st * wett)):        # dunkel oliv, weich, in Gruppen mit Luecken
+            x = rng.uniform(0, W); h = (0.08 + 0.4 * hoch[int(x)] ** 2 * wett) * Hh
+            if hoch[int(x)] < 0.35: continue
+            y = Hh - rng.uniform(0, 1) ** 1.6 * h; r = rng.uniform(3, 9)
+            d.ellipse((x - r * 1.4, y - r, x + r * 1.4, y + r), fill=(int(rng.uniform(46, 60)), int(rng.uniform(62, 80)), int(rng.uniform(26, 36)), int(rng.uniform(120, 200))))
+        for _ in range(int(14 * st * wett)):         # Moos in den Lagerfugen (waagerechte Faeden)
+            y = Hh * rng.uniform(0.55, 0.95); x = rng.uniform(0, W); L = rng.uniform(10, 40)
+            d.line((x, y, x + L, y + rng.normal(0, 1)), fill=(46, 56, 30, 110), width=2)
     im = Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(4.0)))
     bio = io.BytesIO(); im.save(bio, "PNG")
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "PNG")
     b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 240, 0)).save(b1, "PNG")
-    g = Mat("ls_dl_kranz_%s" % zust, "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0); g.noatlas = True
+    g = Mat("ls_dl_kranz_%s_%d" % (zust, seite), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0); g.noatlas = True
     _R[key] = g; return g
 
 
@@ -93,7 +99,7 @@ def mats(zust):
                      **(dict(rost_von="rusty_metal_02", rost=0.2 + 0.1 * s2, rost_fein=2, rost_ton=0.5) if st else {})),
         deckel=PH.mat("stahl_verzinkt_rostadern", 0.9, name="ls_dl_deckel_%d" % s2, n=1024, tint=(96, 104, 112), metal=0.9, ruhig=0.15,
                       dunkel=0.72 - 0.05 * s2, rost_von="rusty_metal_02", rost=0.06 + 0.06 * s2, rost_fein=1, rost_ton=0.7, saat=88),
-        rost=rost_mat(zust), kranz=kranz_mat(zust),
+        rost=rost_mat(zust), **{"kranz%d" % i: kranz_mat(zust, i) for i in range(4)},
         dunkel=PH.farbe("ls_dl_schacht", (22, 20, 18), rough=0.95),
         leiter=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_dl_leiter_%d" % s2, n=256, metal=0.8, dunkel=0.9,
                       **(dict(rost_von="rusty_metal_02", rost=0.3 * s2, rost_fein=3, rost_ton=0.6) if st else {})),
@@ -122,10 +128,10 @@ def kranz(R, m, zust, rng):
         for (x, z) in ((-0.30, 0.465), (-0.40, 0.47)):                          # ausgebrochene Steinbrocken am Fuss
             R.box(m["klinker"], x - 0.045, x + 0.045, 0.0, 0.05, z - 0.025, z + 0.025, ch=0.008, col=False)
     e = 0.002                                         # Spuren-Aufleger auf den vier Aussenseiten
-    aufleger(R, m["kranz"], (-K, 0, K + e), (K, 0, K + e), (K, KH, K + e), (-K, KH, K + e), (0, 0, 1))
-    aufleger(R, m["kranz"], (K, 0, -K - e), (-K, 0, -K - e), (-K, KH, -K - e), (K, KH, -K - e), (0, 0, -1))
-    aufleger(R, m["kranz"], (K + e, 0, K), (K + e, 0, -K), (K + e, KH, -K), (K + e, KH, K), (1, 0, 0))
-    aufleger(R, m["kranz"], (-K - e, 0, -K), (-K - e, 0, K), (-K - e, KH, K), (-K - e, KH, -K), (-1, 0, 0))
+    aufleger(R, m["kranz0"], (-K, 0, K + e), (K, 0, K + e), (K, KH, K + e), (-K, KH, K + e), (0, 0, 1))
+    aufleger(R, m["kranz1"], (K, 0, -K - e), (-K, 0, -K - e), (-K, KH, -K - e), (K, KH, -K - e), (0, 0, -1))
+    aufleger(R, m["kranz3"], (K + e, 0, K), (K + e, 0, -K), (K + e, KH, -K), (K + e, KH, K), (1, 0, 0))
+    aufleger(R, m["kranz2"], (-K - e, 0, -K), (-K - e, 0, K), (-K - e, KH, K), (-K - e, KH, -K), (-1, 0, 0))
     R.box(m["dunkel"], -K + WS, K - WS, 0.0, 0.004, -K + WS, K - WS, ch=0.0, col=False)               # dunkler Schachtgrund
     for x in (-0.2, 0.2):                                                                             # Steigleiter innen (Holme ragen als Haltebuegel hoch)
         R.box(m["leiter"], x - 0.02, x + 0.02, 0.0, KH + 0.02, -K + WS + 0.005, -K + WS + 0.065, ch=0.004, col=False)
