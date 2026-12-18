@@ -16,7 +16,7 @@ from p77_jva_sicherheitstuer_alt import jp
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p83"
 H = 1.10; R = 0.25
-LACK = (70, 80, 92)            # Messwert altes Bild (blaugrau), im Licht gerendert ~95/105/118
+LACK = (60, 67, 75)            # am Altbild gemessen (gleiches Licht: alt 96/104/115), Pruefstelle v1: neu war heller/himmelblauer
 
 
 def rz(a): c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
@@ -28,11 +28,15 @@ def mats(zust):
     st = {"heil": 0, "verwittert": 1, "verbogen": 2}[zust]
     m = dict(
         lack=PH.mat("metal_plate_02", 0.35, name="ls_hk_lack_%d" % st, tint=LACK, metal=0.15, rough=0.62, flach=0.6, ruhig=0.7, ausschnitt=(0.52, 0.18, 0.66, 0.42), rough_add=0.08 * st,
-                    rost_von="rusty_metal_02", rost=(0.04, 0.16, 0.26)[st], rost_flecken=(0.03, 0.12, 0.2)[st], saat=11 + st,
-                    rost_farbe=(0.30, 0.20, 0.15)),
+                    saat=11 + st),                                                                # Rost nur als Aufleger an Kanten/Bolzen/Fuge
         rost=PH.mat("rusty_metal_02", 0.4, name="ls_hk_rost_%d" % st, tint=(88, 66, 52), metal=0.5, rough=0.8, dunkel=(1.0, 1.05, 1.1)[st]),   # dunkelbraun, kein Ocker
-        stahl=PH.mat("metal_plate_02", 0.3, name="ls_hk_stahl_%d" % st, tint=(108, 110, 112), metal=1.0, rough=0.42 + 0.08 * st, flach=0.7, ruhig=0.8, ausschnitt=(0.52, 0.18, 0.66, 0.42),
+        stahl=PH.mat("metal_plate_02", 0.3, name="ls_hk_stahl_%d" % st, tint=(108, 110, 112), metal=0.95, rough=0.5 + 0.06 * st, flach=0.7, ruhig=0.8, ausschnitt=(0.52, 0.18, 0.66, 0.42),
                      rost_von="rusty_metal_02", rost=(0.0, 0.12, 0.22)[st], rost_flecken=(0.0, 0.1, 0.18)[st], saat=21 + st),
+        zahn=PH.mat("metal_plate_02", 0.3, name="ls_hk_zahn_%d" % st, tint=(52, 52, 54), metal=0.7, rough=0.55, dunkel=0.75, ausschnitt=(0.52, 0.18, 0.66, 0.42),
+                    rost_von="rusty_metal_02", rost=(0.25, 0.35, 0.45)[st], rost_farbe=(0.30, 0.21, 0.16), saat=31 + st),   # dunkles Stahlgrau, angerostet
+        stumpf=PH.mat("metal_plate_02", 0.3, name="ls_hk_stumpf_%d" % st, tint=(86, 88, 90), metal=0.75, rough=0.68 + 0.05 * st, dunkel=0.85, flach=0.7, ruhig=0.8,
+                      ausschnitt=(0.52, 0.18, 0.66, 0.42), rost_von="rusty_metal_02", rost=(0.05, 0.15, 0.22)[st], saat=41 + st),   # gebuersteter stumpfer Stahl
+        auflage=auflage_mat(st),
         fett=PH.farbe("ls_hk_fett_%d" % st, (24, 21, 16), 0.22 + 0.1 * st, 0.0),
         schild=schild_mat(st))
     _M[zust] = m
@@ -53,10 +57,13 @@ def schild_mat(st):
         f = None
     d.text((226, 70), "HAND-", fill=(20, 20, 20), font=f); d.text((226, 128), "BETRIEB", fill=(20, 20, 20), font=f)
     a = np.asarray(im, np.float32)
-    k = (0.06, 0.22, 0.34)[st]                                                     # Ausbleichen + Schmutz
+    k = (0.2, 0.32, 0.42)[st]                                                      # Ausbleichen + Schmutz (schon heil vergilbt)
     a = a * (1 - k) + np.array([180, 170, 140]) * k
     n = np.asarray(Image.fromarray((rng.random((16, 32)) * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32)[..., None] / 255
     a = a * (0.86 + 0.14 * n) * (1 - 0.1 * st)
+    yy, xx = np.mgrid[0:Hh, 0:W].astype(np.float32); rd = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, Hh - 1 - yy))
+    ks = np.clip(1 - rd / 34.0, 0, 1)[..., None] * (0.45 + 0.15 * st) * (0.6 + 0.4 * n)               # Kantenschmutz
+    a = a * (1 - ks) + np.array([70, 60, 44]) * ks
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
     for _ in range(4 + 8 * st):                                                    # Kratzer
         x, y = rng.uniform(0, W), rng.uniform(0, Hh); L = rng.uniform(20, 90); ang = rng.uniform(-0.4, 0.4)
@@ -66,6 +73,44 @@ def schild_mat(st):
     nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 150, 0))
     m = Mat("ls_hk_schild_%d" % st, "x", custom=(jp(im), jp(nm), jp(orm)), metal=1.0, rough=1.0); m.noatlas = True
     return m
+
+
+def auflage_mat(st):
+    """Rost-Aufleger (RGBA, Alpha-Blend): Hof um einen Bolzen oben + verjuengter Laeufer nach unten; Spalte 2: Kantenband (Rost unten dicht).
+    Gezeichnet in RGB + separatem Alpha (PIL-Fuellung ueberschreibt sonst Alpha), vormultipliziert weichgezeichnet."""
+    rng = np.random.default_rng(830 + st); W, Hh = 512, 512; s = (0.45, 0.75, 0.95)[st]
+    al = Image.new("L", (W, Hh), 0); da = ImageDraw.Draw(al)
+    # linke Haelfte: Bolzenhof + Laeufer (u 0..0,5)
+    cx, cy = W * 0.25, Hh * 0.1
+    for r_, v in ((52, 70), (36, 140), (24, 210)): da.ellipse((cx - r_, cy - r_ * 0.9, cx + r_, cy + r_ * 0.9), fill=int(v * s))
+    for k in range(3):
+        x0 = cx + rng.uniform(-26, 26); L_ = Hh * rng.lognormal(math.log(0.28 + 0.1 * st), 0.4); b0 = rng.uniform(9, 18); a0 = rng.uniform(110, 190) * s
+        for j in range(14):                                                                          # Segmente: schmaler und blasser nach unten
+            f0, f1 = j / 14, (j + 1) / 14
+            pts = []
+            for f in (f0, f1):
+                y = cy + f * L_; w = b0 * (1 - 0.8 * f) * (0.8 + 0.4 * rng.random()); x = x0 + 5 * math.sin(f * 6 + k)
+                pts.append((x - w, y, x + w))
+            da.polygon([(pts[0][0], pts[0][1]), (pts[0][2], pts[0][1]), (pts[1][2], pts[1][1]), (pts[1][0], pts[1][1])], fill=int(a0 * (1 - f0) ** 1.6))
+    # rechte Haelfte: Kantenband (v 0 = Unterkante), dichter Rost unten, ausfransend nach oben
+    for xx in range(W // 2, W, 3):
+        h = Hh * rng.lognormal(math.log(0.12 + 0.08 * st), 0.5)
+        da.rectangle((xx, Hh - h, xx + 3, Hh), fill=int(rng.uniform(70, 170) * s))
+    al = al.filter(ImageFilter.GaussianBlur(3))
+    n = np.asarray(Image.fromarray((rng.random((64, 64)) * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32)[..., None] / 255
+    col = np.array([92, 58, 38], np.float32) * (0.7 + 0.5 * n)                                       # dunkelbraun, fleckig
+    A = np.asarray(al, np.float32) * (0.75 + 0.35 * n[..., 0])
+    rgba = np.dstack([np.clip(col, 0, 255), np.clip(A, 0, 255)]).astype(np.uint8)
+    import io
+    b = io.BytesIO(); Image.fromarray(rgba, "RGBA").save(b, "PNG")
+    nm = Image.new("RGB", (8, 8), (128, 128, 255)); orm = Image.new("RGB", (8, 8), (255, 235, 30))
+    m = Mat("ls_hk_auflage_%d" % st, "x", custom=(b.getvalue(), jp(nm), jp(orm)), metal=1.0, rough=1.0, alpha=1.0); m.noatlas = True
+    return m
+
+
+def quad(M, mat, x0, x1, y0, y1, z, u0, u1, v0, v1):
+    M.tri(mat, (x0, y0, z), (x1, y0, z), (x1, y1, z), hint=np.array([0, 0, 1.0]), uvs=[(u0, v1), (u1, v1), (u1, v0)])
+    M.tri(mat, (x0, y0, z), (x1, y1, z), (x0, y1, z), hint=np.array([0, 0, 1.0]), uvs=[(u0, v1), (u1, v0), (u0, v0)])
 
 
 def sweep(M, mat, pts, r, ref=(1, 0, 0), nv=12):
@@ -97,7 +142,7 @@ def zahnrad(M, mat, cx, cy, z0, z1, r_fuss, r_kopf, n):
 
 
 def bolzen(M, m, x, y, z):
-    M.tube(m["stahl"], (x, y, z), (x, y, z + 0.003), 0.017, segs=16, col=False)                       # Scheibe
+    M.tube(m["stumpf"], (x, y, z), (x, y, z + 0.003), 0.017, segs=16, col=False)                       # Scheibe
     M.tube(m["rost"], (x, y, z + 0.003), (x, y, z + 0.013), 0.012, segs=6, col=False)                   # Sechskant
     M.tube(m["rost"], (x, y, z + 0.013), (x, y, z + 0.02), 0.006, segs=8, col=False)                    # Gewindeende
 
@@ -108,24 +153,33 @@ def kurbel(name, gross, zust, out):
     zt = 0.19 if gross else 0.165; ox = 0.02 if verbogen else 0.0
     M.box(m["lack"], -pw, pw, H - ph / 2, H + ph / 2, 0.0, 0.03, ch=0.008)                                # Wandplatte
     for sx in (-1, 1):
-        for sy in (-1, 1): bolzen(M, m, sx * (pw - 0.035), H + sy * (ph / 2 - 0.035), 0.03)
+        for sy in (-1, 1):
+            bolzen(M, m, sx * (pw - 0.035), H + sy * (ph / 2 - 0.035), 0.03)
+            bx_, by_ = sx * (pw - 0.035), H + sy * (ph / 2 - 0.035); lw = 0.05; lh = min(0.16, by_ - (H - ph / 2) + 0.01)
+            quad(M, m["auflage"], bx_ - lw / 2, bx_ + lw / 2, by_ - lh + 0.01, by_ + 0.012, 0.0303, 0.0, 0.5, 0.0, min(1.0, lh / 0.16))   # Rosthof + Laeufer
+    quad(M, m["auflage"], -pw + 0.004, pw - 0.004, H - ph / 2 + 0.004, H - ph / 2 + 0.06, 0.0304, 0.5, 1.0, 0.0, 1.0)                  # Rost an der Unterkante
     M.box(m["lack"], -gx + ox, gx + ox, H - gx * 0.95, H + gx * 0.95, 0.03, 0.03 + gz, ch=0.014)            # Getriebekasten
     M.box(m["lack"], -gx + ox - 0.006, gx + ox + 0.006, H - gx * 0.95 - 0.006, H + gx * 0.95 + 0.006, 0.03 + gz * 0.62, 0.03 + gz * 0.66, ch=0.002, col=False)   # Deckelfuge/Flansch
+    zg = 0.03 + gz + 0.0006
+    quad(M, m["auflage"], -gx + ox + 0.006, gx + ox - 0.006, H - gx * 0.95 + 0.004, H - gx * 0.95 + 0.05, zg, 0.5, 1.0, 0.0, 1.0)       # Rost unten am Deckel
     for sx in (-1, 1):
-        for sy in (-1, 1): M.tube(m["stahl"], (ox + sx * (gx - 0.02), H + sy * (gx * 0.95 - 0.02), 0.03 + gz), (ox + sx * (gx - 0.02), H + sy * (gx * 0.95 - 0.02), 0.03 + gz + 0.005), 0.007, segs=6, col=False)
+        quad(M, m["auflage"], ox + sx * (gx - 0.02) - 0.025, ox + sx * (gx - 0.02) + 0.025, H + gx * 0.95 - 0.13, H + gx * 0.95 - 0.008, zg, 0.0, 0.5, 0.0, 0.8)   # Laeufer von Deckelschrauben
+    for sx in (-1, 1):
+        for sy in (-1, 1): M.tube(m["stumpf"], (ox + sx * (gx - 0.02), H + sy * (gx * 0.95 - 0.02), 0.03 + gz), (ox + sx * (gx - 0.02), H + sy * (gx * 0.95 - 0.02), 0.03 + gz + 0.005), 0.007, segs=6, col=False)
     M.tube(m["lack"], (ox, H, 0.03 + gz), (ox, H, zt - 0.03), 0.05, segs=24, col=False)                    # Lagerbuchse
     M.tube(m["lack"], (ox, H, zt - 0.03), (ox, H, zt - 0.02), 0.05, r1=0.042, segs=24, col=False)          # Fase
     M.tube(m["fett"], (ox, H, zt - 0.02), (ox, H, zt - 0.017), 0.039, segs=24, col=False)                   # Schmierfett-Kragen
-    M.tube(m["stahl"], (ox, H, zt - 0.02), (ox, H, zt), 0.032, segs=20, col=False)                        # Wellenstumpf
+    M.tube(m["stumpf"], (ox, H, zt - 0.02), (ox, H, zt), 0.032, segs=20, col=False)                        # Wellenstumpf
     # Warnaufkleber auf dem Getriebedeckel ueber der Buchse
-    sy0, sy1 = (H + 0.075, H + 0.165) if gross else (H + 0.058, H + 0.1)
+    sy0, sy1 = (H + 0.095, H + 0.14) if gross else (H + 0.066, H + 0.093)                      # Pruefstelle: halb so gross
+    sxo = ox - (0.06 if gross else 0.035)
     sw = (sy1 - sy0) * 2; zf = 0.03 + gz + 0.0008
-    M.tri(m["schild"], (ox - sw / 2, sy0, zf), (ox + sw / 2, sy0, zf), (ox + sw / 2, sy1, zf), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
-    M.tri(m["schild"], (ox - sw / 2, sy0, zf), (ox + sw / 2, sy1, zf), (ox - sw / 2, sy1, zf), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
+    M.tri(m["schild"], (sxo - sw / 2, sy0, zf), (sxo + sw / 2, sy0, zf), (sxo + sw / 2, sy1, zf), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
+    M.tri(m["schild"], (sxo - sw / 2, sy0, zf), (sxo + sw / 2, sy1, zf), (sxo - sw / 2, sy1, zf), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
     if gross:
-        zahnrad(M, m["rost"], -0.12, H + 0.22, 0.04, 0.07, 0.095, 0.118, 16)                          # Zahnrad oben links
+        zahnrad(M, m["zahn"], -0.12, H + 0.22, 0.04, 0.07, 0.095, 0.118, 16)                          # Zahnrad oben links
         M.tube(m["rost"], (-0.12, H + 0.22, 0.07), (-0.12, H + 0.22, 0.082), 0.024, segs=6, col=False)   # Mutter
-        M.tube(m["stahl"], (-0.12, H + 0.22, 0.03), (-0.12, H + 0.22, 0.04), 0.03, segs=16, col=False)
+        M.tube(m["stumpf"], (-0.12, H + 0.22, 0.03), (-0.12, H + 0.22, 0.04), 0.03, segs=16, col=False)
         for sx in (-1, 1): M.box(m["lack"], sx * (pw - 0.03) - 0.012, sx * (pw - 0.03) + 0.012, H - ph / 2, H + ph / 2, 0.03, 0.12, ch=0.004, col=False)
     # Haltebuegel (zweite Hand): rund gebogen, mit zwei Fussplatten an der Wand (alt schwebte der Griff 3 cm vor der Wand)
     hx = -(gx + 0.1)
@@ -137,14 +191,14 @@ def kurbel(name, gross, zust, out):
     for p, q in zip(bog, bog[1:]):
         for t in np.linspace(0, 1, 4)[:-1]: feinb.append(tuple(np.asarray(p) * (1 - t) + np.asarray(q) * t))
     feinb.append(bog[-1])
-    sweep(M, m["stahl"], feinb, 0.013, ref=(1, 0, 0))
+    sweep(M, m["stumpf"], feinb, 0.013, ref=(1, 0, 0))
     for yy in (H - 0.10, H + 0.10):
         M.box(m["lack"], hx - 0.03, hx + 0.03, yy - 0.03, yy + 0.03, 0.0, 0.008, ch=0.002, col=False)
         for sx in (-1, 1): M.tube(m["rost"], (hx + sx * 0.02, yy, 0.008), (hx + sx * 0.02, yy, 0.014), 0.005, segs=6, col=False)
     M.cols.append(("box", (-pw, pw, H - ph / 2, H + ph / 2, 0.0, 0.03 + gz)))
     # drehender Teil (Ursprung = Wellenmittelpunkt)
-    pv.tube(m["stahl"], (0, 0, 0.0), (0, 0, 0.05), 0.04, segs=20, col=False)
-    pv.tube(m["stahl"], (0, 0, 0.05), (0, 0, 0.056), 0.04, r1=0.03, segs=20, col=False)
+    pv.tube(m["stumpf"], (0, 0, 0.0), (0, 0, 0.05), 0.04, segs=20, col=False)
+    pv.tube(m["stumpf"], (0, 0, 0.05), (0, 0, 0.056), 0.04, r1=0.03, segs=20, col=False)
     pv.tube(m["rost"], (0, 0, 0.056), (0, 0, 0.062), 0.012, segs=6, col=False)                           # Sicherungsmutter
     mk = pv.mark()
     L = 0.17 if verbogen else R + 0.015
@@ -154,7 +208,7 @@ def kurbel(name, gross, zust, out):
     def griff(xg):
         pv.tube(m["rost"], (xg, 0, 0.012), (xg, 0, 0.026), 0.016, segs=12, col=False)
         pv.tube(m["stahl"], (xg, 0, 0.026), (xg, 0, 0.14), 0.016, segs=14, col=False)                     # Griffhuelse, blankgegriffen
-        pv.tube(m["stahl"], (xg, 0, 0.14), (xg, 0, 0.15), 0.022, r1=0.018, segs=14, col=False)            # Endscheibe
+        pv.tube(m["stumpf"], (xg, 0, 0.14), (xg, 0, 0.15), 0.022, r1=0.018, segs=14, col=False)            # Endscheibe
     if verbogen:
         mk2 = pv.mark()
         sweep(pv, m["rost"], [(x, 0.0, 0.026) for x in np.linspace(0.15, 0.27, 4)], 0.014, ref=(0, 0, 1), nv=10)
