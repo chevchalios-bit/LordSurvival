@@ -31,7 +31,7 @@ def mats(zust):
     v = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     return dict(v=v,
         rot=PH.mat("ls_stahl_feuerrot", 1.0, name="ls_hfw_rot3_%d" % v, n=1024, metal=0.55, tint=(84, 40, 50), dunkel=(1.0, 0.95, 0.9)[v], rough_add=-0.3,   # Weinrot-Glanzblech (alt 49/33/39)
-                   **(dict(rost_von="rusty_metal_02", rost=(0.0, 0.48, 0.62)[v], rost_fein=2, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17),
+                   **(dict(rost_von="rusty_metal_02", rost=(0.0, 0.18, 0.26)[v], rost_fein=3, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17),
                            saat=31) if v else {})),
         anthrazit=PH.mat("ls_stahl_anthrazit", 1.0, name="ls_hfw_zarge_%d" % min(v, 1), n=512, metal=0.8, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                          **(dict(rost_von="rusty_metal_02", rost=0.25, rost_fein=2, rost_ton=0.5, rost_farbe=(0.32, 0.22, 0.17)) if v else {})),
@@ -65,9 +65,9 @@ def auflage_mat(zust, w, hp, beulen):
     ys = np.arange(H)[:, None] / H * hp; xs = np.arange(W)[None, :] / W * bi           # ys = Abstand von oben
     sh = hp / NS
     fuge = sum(np.exp(-((ys - i * sh) / 0.035) ** 2) * np.clip((ys - i * sh) / 0.01 + 1, 0, 1) for i in range(1, NS))
-    unten = np.clip((ys - (hp - 0.6)) / 0.6, 0, 1) ** 1.2
-    cl = np.clip(r(16, 24) * 1.3 - 0.4, 0, 1)
-    rost = np.clip((fuge * 1.6 + unten * 1.5) * (0.5 + cl) * (r(300, 300) * 1.3 + 0.15) * (1.5 + 0.5 * (v - 1)), 0, 1)
+    cl = np.clip(r(16, 24) * 1.3 - 0.4, 0, 1); wolke = r(10, 16) * 0.55 + r(26, 40) * 0.3 + r(120, 160) * 0.15
+    unten = np.clip((ys - (hp - 0.55) + 0.35 * (wolke - 0.5) + 0.25 * (r(6, 10) - 0.5)) / 0.4, 0, 1) ** 1.3   # wolkig, unten dicht, oben auslaufend
+    rost = np.clip((fuge * 1.6 + unten * 1.5) * (0.5 + cl) * np.clip(wolke * 1.3 - 0.15, 0, 1) ** 1.4 * (1.5 + 0.5 * (v - 1)), 0, 1)
     bleich = np.clip(1 - ys / (hp * 0.55), 0, 1) * (0.5 + 0.1 * v) * (0.6 + 0.4 * r(8, 12))
     dreck = unten * (0.5 + 0.4 * r(12, 30)) * (0.6 + 0.2 * v)
     rgb = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)
@@ -76,7 +76,7 @@ def auflage_mat(zust, w, hp, beulen):
         al = np.clip(al, 0, 1); rgb = rgb * (1 - al[..., None]) + np.array(c, np.float32) * al[..., None]; a = 1 - (1 - a) * (1 - al)
     mix((168, 118, 122), bleich * 0.55)
     mix((62, 52, 40), dreck * 0.75)
-    mix((86, 50, 34), rost * 0.95)
+    mix((96, 56, 36), rost * 0.9)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for i in range(1, NS):                                                                   # Laeufer unter den Fugenleisten
         for _ in range(int(10 + 6 * v)):
@@ -86,11 +86,17 @@ def auflage_mat(zust, w, hp, beulen):
                 d.line([(x0 + 2 * math.sin(t * 5), y0 + L * t), (x0 + 2 * math.sin(t1 * 5), y0 + L * t1)], fill=(92, 50, 30, int(225 * (1 - t * 0.8))), width=max(1, int(w0 * (1 - t) + 1)))
     for (cx, cy, rx, ry, t, ang) in beulen:                                                  # Lack im Knick und am Beulenrand abgeplatzt
         u, vv = (cx + bi / 2) / bi * W, (-cy) / hp * H
-        for k in range(9):
-            q = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0.7, 1.05)
-            x, y = u + math.cos(q) * rx * rr / bi * W, vv + math.sin(q) * ry * rr / hp * H; sz = rng.uniform(8, 26)
+        ex, ey = rx / bi * W, ry / hp * H                                                    # Lichtkante: untere Innenwand zeigt nach oben (Himmel)
+        hl = Image.new("L", (W, H), 0); hd = ImageDraw.Draw(hl)
+        hd.arc((u - ex * 0.82, vv - ey * 0.82, u + ex * 0.82, vv + ey * 0.82), 25, 155, fill=150, width=max(4, int(ex * 0.09)))
+        hd.arc((u - ex * 0.98, vv - ey * 0.98, u + ex * 0.98, vv + ey * 0.98), 200, 340, fill=110, width=max(3, int(ex * 0.05)))
+        hl = np.asarray(hl.filter(ImageFilter.GaussianBlur(ex * 0.04)), np.float32) / 255
+        mix((176, 110, 114), hl * 0.35)
+        for k in range(12):
+            q = rng.uniform(0.15, 0.85) * math.pi if k < 8 else rng.uniform(0, 2 * math.pi); rr = rng.uniform(0.75, 1.0)
+            x, y = u + math.cos(q) * rx * rr / bi * W, vv + math.sin(q) * ry * rr / hp * H; sz = rng.uniform(9, 22)
             pts = [(x + sz * math.cos(b) * rng.uniform(0.25, 1.5), y + sz * 0.7 * math.sin(b) * rng.uniform(0.25, 1.5)) for b in np.linspace(0, 6.28, 13)[:-1]]
-            d.polygon(pts, fill=(80, 74, 70, 215))                                           # Grundierung matt grau-braun, ausgefranst
+            d.polygon(pts, fill=(98, 92, 86, 225))                                           # Grundierung matt grau-braun, ausgefranst
             ox, oy = rng.uniform(-0.4, 0.4) * sz, rng.uniform(-0.4, 0.4) * sz             # Rostkern versetzt, nicht konzentrisch
             d.polygon([(x + ox + (p[0] - x) * rng.uniform(0.2, 0.6), y + oy + (p[1] - y) * rng.uniform(0.2, 0.6)) for p in pts[::2]], fill=(72, 40, 26, 235))
         for k in range(10):                                                                  # entlang der Knickfalte: laengliche Abplatzer
@@ -238,7 +244,8 @@ def baue(w, h, lage, zust, out, grund=False, verklemmt=False):
         for (cx, cy, rx, ry, t, a) in beulen:
             d = math.hypot((x - cx) / rx, (y - cy) / ry)
             lx = (x - cx) * math.cos(a) + (y - cy) * math.sin(a); ly = -(x - cx) * math.sin(a) + (y - cy) * math.cos(a)
-            f = min(1.0, max(0.0, (1 - d) / 0.4)); f = f * f * (3 - 2 * f)                  # flacher Boden, steile Wand (Schlagbeule)
+            q0 = math.atan2((y - cy) / ry, (x - cx) / rx); d = d * (1 + 0.16 * math.sin(3 * q0 + a * 5) + 0.09 * math.sin(7 * q0 + a))   # unregelmaessiger Rand
+            f = min(1.0, max(0.0, (1 - d) / 0.62)); f = f * f * (3 - 2 * f)                  # flacher Boden, steile Wand (Schlagbeule)
             q = math.atan2((y - cy) / ry, (x - cx) / rx); fal = 0.18 * max(0.0, math.cos(5 * q + a * 3)) ** 6 * max(0.0, 1 - abs(d - 0.75) / 0.35)
             z -= t * (f * (1 - 0.25 * d) + fal) + 0.02 * max(0.0, 1 - abs(ly) / 0.04) * max(0.0, 1 - abs(lx) / (rx * 0.9))
         return max(z, -0.12)

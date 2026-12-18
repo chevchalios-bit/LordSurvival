@@ -107,7 +107,7 @@
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_vorn_zerstoert",
   "dreiecke": 132112,
-  "bytes": 3113748
+  "bytes": 3113752
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten",
@@ -122,7 +122,7 @@
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten_beschaedigt",
   "dreiecke": 1392,
-  "bytes": 3092536
+  "bytes": 3092540
  },
  {
   "name": "ls_block_hallentor_feuerwehr_5x4_hinten_zerstoert",
