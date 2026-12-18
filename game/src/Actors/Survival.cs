@@ -86,6 +86,9 @@ public sealed class Survival
 
     public void Remove(EffectType t) { for (int i = Effects.Count - 1; i >= 0; i--) if (Effects[i].Type == t) Effects.RemoveAt(i); }
 
+    /// <summary>Erholungspause nach Kraftangriff (Sekunden ohne Regeneration).</summary>
+    public void StunRegen(float seconds) { _staminaDelay = MathF.Max(_staminaDelay, seconds); }
+
     public bool UseStamina(float amount)
     {
         if (Stamina < amount) return false;

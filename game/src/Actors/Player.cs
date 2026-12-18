@@ -629,23 +629,36 @@ public partial class Player : CharacterBody3D
         return def.Id switch { "keule" => 17f, "rohr" => 16f, "machete" => 12f, "axt" => 18f, "vorschlaghammer" => 30f, "spitzhacke" => 18f, "schaufel" => 16f, _ => def.Ausdauer };
     }
 
-    private void Attack()
+    /// <summary>Kraftangriff (Rechtsklick, Schalter „kraftangriff“): nur mit Nahkampfwaffe in der Hand. Gibt true zurück, wenn die Taste dafür verbraucht wurde.</summary>
+    public bool PowerAttackKey()
+    {
+        if (!GameRules.PowerAttackOn || BuildMode || Input.MouseMode != Input.MouseModeEnum.Captured) return false;
+        var def = Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust");
+        if (def.Fern) return false;
+        Attack(true);
+        return true;
+    }
+
+    private void Attack(bool power = false)
     {
         if (_attackCd > 0 || BuildMode) return;
         var def = Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust");
         if (def.Fern) { Shoot(def); return; }
-        if (!Surv.UseStamina(MeleeStamina(def))) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
+        float cost = power ? PowerAttack.Cost(MeleeStamina(def)) : MeleeStamina(def);
+        float stun = power ? PowerAttack.StunSeconds(Surv.Stamina / MathF.Max(1f, Surv.StaminaMax)) : 0f;
+        if (!Surv.UseStamina(cost)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
+        if (power) Surv.StunRegen(stun);
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
-        GetTree().CreateTimer(def.HitDelay).Timeout += () => SwingHit(def);
+        GetTree().CreateTimer(def.HitDelay).Timeout += () => SwingHit(def, power);
     }
 
-    private void SwingHit(Weapons.WeaponDef def)
+    private void SwingHit(Weapons.WeaponDef def, bool power = false)
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven;
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven * (power ? PowerAttack.DamageFactor : 1f);
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)

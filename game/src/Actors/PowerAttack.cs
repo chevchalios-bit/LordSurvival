@@ -16,7 +16,7 @@ public static class PowerAttack
     public static float StunSeconds(float staminaFraction)
     {
         float s = 0.4f;
-        foreach (float th in new[] { 0.8f, 0.6f, 0.4f, 0.2f }) if (staminaFraction < th) s += 0.4f;
+        for (float th = 0.8f; th > 0.1f; th -= 0.2f) if (staminaFraction < th) s += 0.4f;
         return MathF.Min(2f, s);
     }
 }

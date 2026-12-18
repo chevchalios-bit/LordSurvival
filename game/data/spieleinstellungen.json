@@ -418,6 +418,16 @@
    "wirkt_auf": "Player Rutschen (Player.SlideAllowed)"
   },
   {
+   "schluessel": "kraftangriff",
+   "name": "Kraftangriff mit Rechtsklick (Nahkampf: doppelte Ausdauer, 1,5× Schaden, Erholungspause)",
+   "kategorie": "Spieler",
+   "typ": "schalter",
+   "standard": false,
+   "vorbild": "UL/7DtD Kraftangriff (sekundär)",
+   "eingebaut": true,
+   "wirkt_auf": "Player.PowerAttack, Main (Rechtsklick bei Nahkampfwaffe in der Hand)"
+  },
+  {
    "schluessel": "sprint_momentum",
    "name": "Sprint-Schwung (bis +12 % Tempo nach 1,5 s)",
    "kategorie": "Spieler",

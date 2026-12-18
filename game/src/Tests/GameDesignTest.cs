@@ -198,7 +198,8 @@ public static class GameDesignTest
             GameRules.Set("rutschen_kosten", 0); bool rollOld = MathF.Abs(Player.RollDamageFactor - 0.35f) < 1e-4f; GameRules.Set("rutschen_kosten", 1);
             bool vaultOk = Player.LedgeCost(0.8f) == 6f && Player.LedgeCost(1.25f) == 10f; GameRules.Set("rutschen_kosten", 0); bool vaultOld = Player.LedgeCost(0.8f) == 4f && Player.LedgeCost(1.25f) == 4f && Player.LedgeCost(1.5f) == 10f; GameRules.Set("rutschen_kosten", 1);
             bool power = PowerAttack.Cost(18f) == 36f && MathF.Abs(PowerAttack.StunSeconds(1f) - 0.4f) < 1e-4f && MathF.Abs(PowerAttack.StunSeconds(0.5f) - 1.2f) < 1e-4f && MathF.Abs(PowerAttack.StunSeconds(0.1f) - 2f) < 1e-4f;
-            bool loss0 = power && diff && mom && vorbild && slideOk && slideFree && rollOk && rollOld && vaultOk && vaultOld && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
+            var st2 = new Survival(); st2.StunRegen(1f); st2.Stamina = 50f; st2.Tick(0.5f, false, 0); bool stunOk = MathF.Abs(st2.Stamina - 50f) < 0.01f && !GameRules.PowerAttackOn;
+            bool loss0 = power && stunOk && diff && mom && vorbild && slideOk && slideFree && rollOk && rollOld && vaultOk && vaultOld && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
             GameRules.Set("spielerschaden_gegeben", 300); bool given = loss0 && loss1 && loss2 && MathF.Abs(GameRules.DamageGiven - 3f) < 0.001f;
             return (defaults && wired && given, $"Standard: 10 Schaden → {base10:0}, Verlust {lost0}, Wiedereinstieg {r0.Health:0}; 200 % Schaden → {s1.Health:0}, Infektion ×3 {i1.InfectionLevel:0.00} statt {inf0:0.00}, Wiedereinstieg {r1.Health:0}, 10 % Malus −{lost1}, Stufe bleibt {x2.Level}/{steps}, Schaden gegeben ×{GameRules.DamageGiven:0.0}");
         }
@@ -426,7 +427,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "schwierigkeit", "sprint_momentum", "ausdauer_wie_vorbild", "tod_wie_vorbild", "rutschen_kosten" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "schwierigkeit", "sprint_momentum", "ausdauer_wie_vorbild", "tod_wie_vorbild", "rutschen_kosten", "kraftangriff" };
 
     private static (bool, string) SettingsValid()
     {
