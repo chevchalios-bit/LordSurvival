@@ -1,0 +1,3 @@
+# QS_CHECK Strom-Einbau auf main (Spiel-Thread 19.12.)
+- Inhalt: Branch claude/project-thread-c37n3u (PowerGame, Geräte als BaseBuilder-Blöcke, Rucksack "Aufstellen", Fenster "Strom und Verteidigung in der Nähe", Speichern/Laden, Rauchtest "Strom (W)") auf aktuellen main nachgezogen (Konflikte nur Main.cs). Weitere QS_CHECK: docs/nachtraege/STROM_QS_CHECK.md. Dazu Symbole für Strom-Gegenstände (UiItems.StromIcon, vorhandener Symbolsatz, Platzhalter bis Block-Bauer-Bilder).
+- NICHT enthalten: Tore am Stromnetz. Eine Regel "Torantrieb ≤4 m" war geraten (Lord 19.12.: nichts raten) und ist wieder raus. Tore bleiben bei Nur-Strom gesperrt/Handkurbel, bis die Anbindung aus der UL-Datei belegt ist (Ordner-Freigabe nötig).
