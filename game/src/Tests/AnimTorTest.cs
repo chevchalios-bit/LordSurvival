@@ -13,6 +13,9 @@ public static class AnimTorTest
     {
         (bool, string) r;
         try { r = Tor(); } catch (Exception e) { r = (false, "Ausnahme " + e.Message); }
+        (bool, string) echt;
+        try { echt = EchtesTor(); } catch (Exception ex) { echt = (false, "Ausnahme " + ex.Message); }
+        yield return ("Animierte Tore: echtes Rolltor-GLB (Block-Bauer): Clip, Kollision im Blatt bewegt sich, Spielstand-Stellung", echt.Item1, echt.Item2);
         yield return ("Animierte Tore: Clip open/close, Blatt-Kollision bewegt sich mit, Laden springt in Stellung, Modell ohne Clip bleibt unberührt", r.Item1, r.Item2);
     }
 
@@ -58,5 +61,28 @@ public static class AnimTorTest
                 $"Modell ohne Clip null {keinClip}; Meta {meta}; zu {zu:0.00} m; läuft {laeuft}; offen {auf:0.00} m, Kollision {colY:0.00} m; wieder zu {wiederZu}; Laden: offen {sprung}, zu {sprungZu}");
         }
         finally { host.RemoveChild(m); m.Free(); host.RemoveChild(ohne); ohne.Free(); }
+    }
+
+    /// <summary>Echtes Block-Bauer-Modell (assets/test_tore, Alu-Rolltor 3x3): kommt als PackedScene mit AnimationPlayer (open/close) und Blatt-Kollision.</summary>
+    static (bool, string) EchtesTor()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree; var host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var ps = GD.Load<PackedScene>("res://assets/test_tore/rolltor_alu_3x3_mitte.glb"); if (ps == null) return (false, "GLB fehlt");
+        var m = ps.Instantiate<Node3D>(); host.AddChild(m);
+        try
+        {
+            var iw = new InteractWorld(); var it = iw.CreateAnimated(m, "Rolltor");
+            if (it == null) return (false, "kein Clip open erkannt");
+            var blatt = m.FindChild("blatt", true, false) as Node3D; var kol = blatt?.FindChildren("*", "StaticBody3D", true, false);
+            bool meta = kol != null && kol.Count > 0; if (meta) foreach (var k in kol) meta &= k.HasMeta("interact");
+            float y0 = ((Node3D)kol[0]).GlobalPosition.Y; bool zu = it.State == 0 && !it.Anim.IsPlaying();
+            iw.SetState(it, 1); bool laeuft = it.Anim.IsPlaying(); it.Anim.Advance(3.0);
+            float y1 = ((Node3D)kol[0]).GlobalPosition.Y; bool hoch = y1 > y0 + 1.0f;
+            iw.SetState(it, 0); it.Anim.Advance(3.0); float y2 = ((Node3D)kol[0]).GlobalPosition.Y; bool runter = MathF.Abs(y2 - y0) < 0.05f;
+            iw.Snap = true; iw.SetState(it, 1); float y3 = ((Node3D)kol[0]).GlobalPosition.Y; bool sprung = !it.Anim.IsPlaying() && MathF.Abs(y3 - y1) < 0.05f; iw.Snap = false;
+            return (meta && zu && laeuft && hoch && runter && sprung, $"Blatt-Kollision Meta {meta}; zu Y {y0:0.00}; läuft {laeuft}; offen Y {y1:0.00}; wieder zu {y2:0.00}; Laden offen Y {y3:0.00}");
+        }
+        finally { host.RemoveChild(m); m.Free(); }
     }
 }
