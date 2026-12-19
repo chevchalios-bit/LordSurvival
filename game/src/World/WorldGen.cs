@@ -653,24 +653,107 @@ public sealed partial class WorldGen
     public enum DigResult { Dug, TooDeep, Building, OpenedBunker }
 
     /// <summary>
-    /// Graben am nächsten Stützpunkt (Kapitel 04: freies Graben). Höchstens 6 m unter Ursprung.
+    /// Graben am nächsten Stützpunkt (Kapitel 04: freies Graben). Bis zum Grundgestein (Block-Limit, tiefster Punkt − 160 m), Lord 18.12.: nicht nur 6 m.
     /// Trifft die Grube eine Bunkerdecke, öffnet sich das Gelände darüber.
     /// </summary>
     /// <summary>Wie tief an einem Gitterpunkt gegraben wurde (m).</summary>
     public float DugDepth(int vi, int vj)
     {
         int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
-        return _original.TryGetValue(k, out var o) ? MathF.Max(0, o - _h[k]) : 0f;
+        float d2 = _original.TryGetValue(k, out var o) ? MathF.Max(0, o - _h[k]) : 0f;
+        if (_detailCount == 0) return d2;
+        float d1 = 0f;   // tiefster 1-m-Punkt im Umkreis von 1 m um den 2-m-Punkt
+        for (int dj = -1; dj <= 1; dj++) for (int di = -1; di <= 1; di++) d1 = MathF.Max(d1, -DetailAtIndex(vi * 2 + di, vj * 2 + dj));
+        return d2 + d1;
     }
+
+    // ---------------------------------------------------------------- 1-m-Detailschicht (Plan Graben G2b, Vorbild 7 Days: 1-m-Blöcke)
+    // Das Höhenfeld bleibt 2 m fein (Seed bit-gleich). Graben und Aufschütten ändern nur ein dünn besetztes 1-m-Delta in 16-m-Kacheln.
+    private const int TileSize = 16;
+    private readonly Dictionary<int, float[]> _tiles = new();
+    private byte[] _tileFlag;
+    private int _tileW, _detailCount;
+    private int N1 => (int)Cfg.Size + 1;
+
+    private void InitTiles() { if (_tileFlag != null) return; _tileW = (N1 + TileSize - 1) / TileSize; _tileFlag = new byte[_tileW * _tileW]; }
+
+    private float DetailV(int i, int j)
+    {
+        int t = (j >> 4) * _tileW + (i >> 4);
+        if (_tileFlag[t] == 0) return 0f;
+        return _tiles[t][(j & 15) * TileSize + (i & 15)];
+    }
+
+    /// <summary>Delta des 1-m-Rasterpunkts (i, j), 0 wenn unverändert.</summary>
+    public float DetailAtIndex(int i, int j) { if (_detailCount == 0 || i < 0 || j < 0 || i >= N1 || j >= N1) return 0f; return DetailV(i, j); }
+
+    private void SetDetail(int i, int j, float d)
+    {
+        if (i < 0 || j < 0 || i >= N1 || j >= N1) return;
+        InitTiles();
+        int t = (j >> 4) * _tileW + (i >> 4);
+        if (!_tiles.TryGetValue(t, out var a)) { a = new float[TileSize * TileSize]; _tiles[t] = a; _tileFlag[t] = 1; }
+        int k = (j & 15) * TileSize + (i & 15);
+        if (a[k] == 0f && d != 0f) _detailCount++; else if (a[k] != 0f && d == 0f) _detailCount--;
+        a[k] = d;
+    }
+
+    private float DetailAt(float x, float z)
+    {
+        float fx = Math.Clamp(x + Half, 0, N1 - 1.001f), fz = Math.Clamp(z + Half, 0, N1 - 1.001f);
+        int i = (int)fx, j = (int)fz;
+        float u = fx - i, v = fz - j;
+        int t0 = (j >> 4) * _tileW + (i >> 4), t1 = ((j + 1) >> 4) * _tileW + ((i + 1) >> 4);
+        if (_tileFlag[t0] == 0 && _tileFlag[t1] == 0 && _tileFlag[(j >> 4) * _tileW + ((i + 1) >> 4)] == 0 && _tileFlag[((j + 1) >> 4) * _tileW + (i >> 4)] == 0) return 0f;
+        float a = DetailV(i, j), b = DetailV(i + 1, j), c = DetailV(i, j + 1), d = DetailV(i + 1, j + 1);
+        // gleiche Dreiecksteilung wie das Gelände-Mesh (1-m-Zellen)
+        return u + v <= 1f ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+    }
+
+    /// <summary>Hat ein 64-m-Abschnitt (samt 1-m-Rand zum Nachbarn) Detailpunkte? Dann baut TerrainManager ihn mit 1-m-Raster.</summary>
+    public bool ChunkHasDetail(int cx, int cz, float chunkSize)
+    {
+        if (_detailCount == 0) return false;
+        int i0 = (int)(cx * chunkSize) - 1, j0 = (int)(cz * chunkSize) - 1, i1 = (int)((cx + 1) * chunkSize) + 1, j1 = (int)((cz + 1) * chunkSize) + 1;
+        for (int ty = Math.Max(0, j0 >> 4); ty <= Math.Min(_tileW - 1, j1 >> 4); ty++)
+            for (int tx = Math.Max(0, i0 >> 4); tx <= Math.Min(_tileW - 1, i1 >> 4); tx++)
+                if (_tileFlag[ty * _tileW + tx] != 0) return true;
+        return false;
+    }
+
+    /// <summary>Alle Detailpunkte zum Speichern: Schlüssel = j · N1 + i.</summary>
+    public IEnumerable<KeyValuePair<int, float>> DetailEdits()
+    {
+        if (_detailCount == 0) yield break;
+        int n1 = N1;
+        foreach (var (t, a) in _tiles)
+            for (int k = 0; k < a.Length; k++)
+                if (a[k] != 0f) yield return new(((t / _tileW) * TileSize + k / TileSize) * n1 + (t % _tileW) * TileSize + k % TileSize, a[k]);
+    }
+
+    public void SetDetailByKey(int key, float d) => SetDetail(key % N1, key / N1, d);
+    /// <summary>Anzahl veränderter Punkte (altes 2-m-Raster plus 1-m-Detail).</summary>
+    public int EditCount => Edits.Count + _detailCount;
+
+    /// <summary>Höhe wie ursprünglich (Generator, ohne Grabungen im 2-m-Raster und ohne Detail) am Ort, für die ±6-m-Grenze.</summary>
+    private float OriginalHeight(float x, float z)
+    {
+        float fx = Math.Clamp((x + Half) / Cell, 0, N - 1.001f), fz = Math.Clamp((z + Half) / Cell, 0, N - 1.001f);
+        int i = (int)fx, j = (int)fz; float u = fx - i, v = fz - j; int k = j * N + i;
+        float H(int q) => _original.TryGetValue(q, out var o) ? o : _h[q];
+        return u + v <= 1f ? H(k) + (H(k + 1) - H(k)) * u + (H(k + N) - H(k)) * v : H(k + N + 1) + (H(k + N) - H(k + N + 1)) * (1 - u) + (H(k + 1) - H(k + N + 1)) * (1 - v);
+    }
+
+    /// <summary>Wie tief das Gelände an dieser Stelle unter der ursprünglichen Oberfläche liegt (m, ≥ 0).</summary>
+    public float DepthBelowOriginal(float x, float z) => MathF.Max(0f, OriginalHeight(x, z) - Height(x, z));
 
     public DigResult Dig(float x, float z, float amount, out int vi, out int vj)
     {
-        (vi, vj) = VertexOf(x, z);
-        float vx = -Half + vi * Cell, vz = -Half + vj * Cell;
+        (vi, vj) = VertexOf(x, z);   // 2-m-Index für Neuaufbau und Meldungen
+        int i1 = (int)MathF.Round(x + Half), j1 = (int)MathF.Round(z + Half);
+        float vx = -Half + i1, vz = -Half + j1;
         if (Obstacles.Inside(vx, vz, 1.0f)) return DigResult.Building;
-        int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
-        float orig = _original.TryGetValue(k, out var o) ? o : _h[k];
-        float nh = _h[k] - amount;
+        float cur = Height(vx, vz), nh = cur - amount;
         if (nh < BedrockY + 1f) return DigResult.TooDeep;   // Grundgestein
         foreach (var b in Bunkers)
         {
@@ -680,14 +763,15 @@ public sealed partial class WorldGen
                 if (!wr.Grow(0.5f).HasPoint(new Vector2(vx, vz))) continue;
                 if (nh < b.CeilTop + 0.3f)
                 {
-                    SetHeightAtIndex(vi, vj, b.CeilTop + 0.3f);
-                    // nur Zellen öffnen, die ganz über der Decke liegen
+                    SetDetail(i1, j1, b.CeilTop + 0.3f - BaseHeight(vx, vz));
+                    // nur 2-m-Zellen öffnen, die ganz über der Decke liegen
                     var inner = wr.Grow(-0.3f);
+                    float fx = (vx + Half) / Cell, fz = (vz + Half) / Cell;
+                    int ci0 = (int)MathF.Floor(fx), cj0 = (int)MathF.Floor(fz);
                     int opened = 0;
-                    for (int dj = -1; dj <= 0; dj++)
-                        for (int di = -1; di <= 0; di++)
+                    for (int cj = fz == MathF.Floor(fz) ? cj0 - 1 : cj0; cj <= cj0; cj++)
+                        for (int ci = fx == MathF.Floor(fx) ? ci0 - 1 : ci0; ci <= ci0; ci++)
                         {
-                            int ci = vi + di, cj = vj + dj;
                             if (ci < 0 || cj < 0 || ci >= N - 1 || cj >= N - 1) continue;
                             var cell = new Rect2(-Half + ci * Cell, -Half + cj * Cell, Cell, Cell);
                             if (!inner.Encloses(cell)) continue;
@@ -697,9 +781,25 @@ public sealed partial class WorldGen
                 }
             }
         }
-        if (nh < orig - 6f) return DigResult.TooDeep;
-        SetHeightAtIndex(vi, vj, nh);
+        SetDetail(i1, j1, DetailV1(i1, j1) - amount);
         return DigResult.Dug;
+    }
+
+    private float DetailV1(int i, int j) => DetailAtIndex(i, j);
+
+    public enum FillResult { Filled, TooHigh, Building, Hole }
+
+    /// <summary>Aufschütten am nächsten 1-m-Punkt (Plan Graben G2, Vorbild 7 Days). Höchstens bis zur Baugrenze, nicht auf Gebäudeflächen oder Bunkerlöchern.</summary>
+    public FillResult Fill(float x, float z, float amount, out int vi, out int vj)
+    {
+        (vi, vj) = VertexOf(x, z);
+        int i1 = (int)MathF.Round(x + Half), j1 = (int)MathF.Round(z + Half);
+        float vx = -Half + i1, vz = -Half + j1;
+        if (Obstacles.Inside(vx, vz, 1.0f)) return FillResult.Building;
+        if (IsHole(vi, vj) || IsHole(vi - 1, vj - 1) || IsHole(vi - 1, vj) || IsHole(vi, vj - 1)) return FillResult.Hole;
+        if (Height(vx, vz) + amount > BuildMaxY) return FillResult.TooHigh;
+        SetDetail(i1, j1, DetailV1(i1, j1) + amount);
+        return FillResult.Filled;
     }
 
     public Bunker BunkerAt(Vector3 p)
@@ -738,6 +838,13 @@ public sealed partial class WorldGen
     public float Height(float x, float z)
     {
         if (Ortsrahmen != null) { var ov = Ortsrahmen(new Vector2(x, z)); x = ov.X; z = ov.Y; }
+        float b = BaseHeight(x, z);
+        return _detailCount > 0 ? b + DetailAt(x, z) : b;
+    }
+
+    /// <summary>Höhe aus dem 2-m-Höhenfeld (Generator plus alte Edits), ohne die 1-m-Detailschicht.</summary>
+    public float BaseHeight(float x, float z)
+    {
         float fx = Math.Clamp((x + Half) / Cell, 0, N - 1.001f);
         float fz = Math.Clamp((z + Half) / Cell, 0, N - 1.001f);
         int i = (int)fx, j = (int)fz;

@@ -23,6 +23,8 @@ public static class UiItems
         ["fahrradrahmen"] = "fahrzeug", ["motorradrahmen"] = "fahrzeug", ["quadrahmen"] = "fahrzeug", ["fahrradlenker"] = "fahrzeug", ["motorradlenker"] = "fahrzeug",
         ["fahrradrad"] = "rad", ["motorradrad"] = "rad", ["quadrad"] = "rad", ["fahrradkette"] = "seil", ["motorradmotor"] = "mischer",
         ["kamin"] = "feuer", ["aufkleber_rabe"] = "stern", ["aufkleber_rabenmark"] = "stern",
+        // Boden und Erze (Graben 18.12.): vorläufig vorhandene Symbole, eigene Bilder folgen (ItemStudio)
+        ["erde"] = "sack", ["kies"] = "stein", ["sand"] = "sack", ["kohle"] = "stein", ["eisenerz"] = "stein", ["bleierz"] = "stein", ["salpeter"] = "sack", ["oelschiefer"] = "stein", ["kupfererz"] = "stein", ["zinnerz"] = "stein", ["zinkerz"] = "stein", ["bauxit"] = "stein", ["golderz"] = "stein", ["silbererz"] = "stein", ["schwefel"] = "sack", ["salz"] = "sack", ["quarz"] = "stein", ["kalkstein"] = "stein",
         ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",
     };
 

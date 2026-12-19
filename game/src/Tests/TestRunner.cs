@@ -171,6 +171,9 @@ public static partial class TestRunner
         Run(SiegeTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
+        Run(BodenArtenUndGrabenSpeichern);
+        Run(ErdeAufschuetten);
+        Run(FahrzeugHaftungBodenart);
         Run(BunkerZombies);
         Run(BunkerSealed);
         Run(BunkerRays);
@@ -4431,7 +4434,7 @@ public static partial class TestRunner
             $"Teilschaden {(partial ? "ja" : "nein")}, Sturz hält/fällt {lintelStays}/{lintelFalls}, Decke hält bei 2 Wänden {ceilingStays}, Einsturz mit Dach {ceilingFalls} ({n} Teile), Trümmer {rubble}");
     }
 
-    // Kapitel 01b/04: freies Graben, Grenze 6 m, Durchbruch zur Bunkerdecke
+    // Kapitel 01b/04: freies Graben bis zum Grundgestein (Lord 18.12.: nicht nur 6 m), Durchbruch zur Bunkerdecke
     private static void DiggingAndBunkerBreach()
     {
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
@@ -4445,14 +4448,14 @@ public static partial class TestRunner
         int swings = 0; WorldGen.DigResult res = WorldGen.DigResult.Dug;
         while (swings < 100 && res == WorldGen.DigResult.Dug) { res = w.Dig(c.X, c.Y, 0.4f, out _, out _); swings++; }
         var (vi, vj) = w.VertexOf(c.X, c.Y);
-        bool opened = res == WorldGen.DigResult.OpenedBunker && w.IsHole(vi - 1, vj - 1) && w.DugHoles.Count > 0;
-        // freie Fläche: nach 6 m ist Schluss
+        bool opened = res == WorldGen.DigResult.OpenedBunker && (w.IsHole(vi - 1, vj - 1) || w.IsHole(vi, vj - 1) || w.IsHole(vi - 1, vj) || w.IsHole(vi, vj)) && w.DugHoles.Count > 0;   // 1-m-Punkt kann in jeder der 4 umliegenden 2-m-Zellen liegen
+        // freie Fläche: tiefer als 6 m, Schluss erst am Grundgestein
         float fx = b.Shaft.X + 300, fz = b.Shaft.Y + 300;
         int n2 = 0; var r2 = WorldGen.DigResult.Dug;
-        while (n2 < 100 && r2 == WorldGen.DigResult.Dug) { r2 = w.Dig(fx, fz, 0.4f, out _, out _); n2++; }
+        while (n2 < 3000 && r2 == WorldGen.DigResult.Dug) { r2 = w.Dig(fx, fz, 0.4f, out _, out _); n2++; }
         bool limit = r2 == WorldGen.DigResult.TooDeep || r2 == WorldGen.DigResult.Building || r2 == WorldGen.DigResult.OpenedBunker;
-        bool ok = opened && limit && w.Edits.Count >= 2;
-        Check("Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.Edits.Count}");
+        bool ok = opened && limit && w.EditCount >= 2;
+        Check("Graben: Grube bis zum Grundgestein, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.EditCount}");
     }
 
     // Ober-QS 0.41 (Beta P1-4): aus jedem Raum Sichtstrahlen in 6 Richtungen (je Fächer 9×9, ±40°); kein Strahl darf ins Freie,

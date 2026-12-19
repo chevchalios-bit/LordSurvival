@@ -40,10 +40,16 @@ public partial class Main
     {
         var v = Vehicle.Create(def, pos, yaw);
         v.Message = m => _hud?.Message(m, _now);
+        v.BodenAn = BodenUnterFahrzeug;
+        v.Regen = () => _env?.RainAmt ?? 0f;
         _worldRoot.AddChild(v);
         _vehicles.Add(v);
         return v;
     }
+
+    /// <summary>Bodenart und Straßenanteil unter einem Fahrzeug (Plan Graben G3): Fahrbahn aus der Straßenmaske, sonst Bodenart aus dem Gelände.</summary>
+    private (LordSurvival.World.BodenArt, float) BodenUnterFahrzeug(Vector3 p)
+        => (LordSurvival.World.Boden.An(_w, p.X, p.Z), Math.Clamp(_w.RoadMask(p.X, p.Z) * 2f, 0f, 1f));
 
     private void ClearVehicles()
     {

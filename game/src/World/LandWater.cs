@@ -250,7 +250,7 @@ public sealed partial class WorldGen
             }
     }
 
-    int LakeIndex(float x, float z)
+    public int LakeIndex(float x, float z)
     {
         int i = (int)MathF.Round((x + Half) / Landscape.C), j = (int)MathF.Round((z + Half) / Landscape.C);
         if (i < 0 || j < 0 || i >= Land.M || j >= Land.M) return -1;

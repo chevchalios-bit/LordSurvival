@@ -336,7 +336,7 @@ public partial class Main : Node3D
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         SmokeLine($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
         SmokeLine($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}, Bauteile {_build.Alive} (vorher {_smokeBuilds})");
-        SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
+        SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.EditCount} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         SmokeLine($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         SmokeLine($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
             if (_containers.Count >= 2)
@@ -1555,7 +1555,7 @@ public partial class Main : Node3D
             await Frames(3);
         }
         await Frames(60);
-        SmokeLine($"RAUCHTEST M2: Grabungen {_w.Edits.Count}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
+        SmokeLine($"RAUCHTEST M2: Grabungen {_w.EditCount}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
 
         // f) Strom in Stufe 3
         var b3 = _w.Bunkers.FirstOrDefault(b => b.LockedRoom >= 0);
@@ -1903,7 +1903,7 @@ public partial class Main : Node3D
         }
         _smokeStates = _iw.All.Count(i => i.State != 0);
         _smokeDead = _structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive));
-        _smokeEdits = _w.Edits.Count;
+        _smokeEdits = _w.EditCount;
         _smokeBz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0);
         SmokeLine($"RAUCHTEST M2: Bunkerzombies {_smokeBz} in {_bunkersPopulated.Count} Anlagen, Treffer auf Spieler im Bunker möglich: {_player.Surv.Health:0} Gesundheit");
         await Teleport(new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y));
@@ -1933,6 +1933,7 @@ public partial class Main : Node3D
         Key("nachladen", Godot.Key.R);   // Schusswaffe nachladen (außerhalb des Baumodus)
         Key("bau_rueckbau", Godot.Key.X);
         Key("bau_reparieren", Godot.Key.G);
+        Key("erde_schuetten", Godot.Key.Z);
         Key("bau_aufwerten", Godot.Key.U);
         Key("bau_kippen", Godot.Key.H);
         Key("bau_spiegeln", Godot.Key.N);
@@ -2337,6 +2338,7 @@ public partial class Main : Node3D
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_reparieren"))) { BuildAction(false); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_aufwerten"))) { UpgradeBuild(); return; }
         }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("erde_schuetten")) && !_dialogOpen) { FillTerrain(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("ausruestung")) && !_dialogOpen) { OpenCharacterWindow(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
@@ -2946,6 +2948,7 @@ public partial class Main : Node3D
             if (it.MaxHp > 0 && it.Hp < it.MaxHp) d.InteractHp[it.Id] = it.Hp;
         }
         foreach (var (k, v) in _w.Edits) d.TerrainEdits[k] = v;
+        foreach (var (k, v) in _w.DetailEdits()) d.TerrainDetail[k] = v;
         d.DugHoles = _w.DugHoles.ToList();
         d.FelledTrees = _terrain.Felled.ToList();
         d.BunkersFound = _bunkersFound.ToList();
@@ -3188,6 +3191,7 @@ public partial class Main : Node3D
         // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
         if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
         foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, _w.PadAt(k) is float pad ? MathF.Min(h, pad) : h);   // alte Stände: nie über den Abtrag unter Häusern
+        if (d.TerrainDetail != null) foreach (var (k, h) in d.TerrainDetail) _w.SetDetailByKey(k, h);
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();
@@ -3384,12 +3388,16 @@ public partial class Main : Node3D
             _build.MarkDirty(at);   // Bauten am Grabloch verlieren vielleicht den Boden
             _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
             _player.Noise(10f, 0.5f);
-            // Ertrag (Kap. 08: Rohstoffe aus dem Boden): Spitzhacke bricht Stein, Schaufel fördert Lehm
-            // Ertrag: Spitzhacke bricht Stein, Schaufel fördert Lehm und lose Steine, von Hand nur lose Steine und etwas Lehm
-            bool pick = inv.Count("spitzhacke") > 0, shovel = inv.Count("schaufel") > 0;
-            float roll = GD.Randf();
-            string got = pick ? (roll < 0.55f ? "stein" : null) : shovel ? (roll < 0.45f ? "lehm" : roll < 0.7f ? "stein" : null) : (roll < 0.35f ? "stein" : roll < 0.5f ? "lehm" : null);
-            if (got != null) { inv.Add(got, 1); _hud.Message($"+1 {Inventory.Defs[got].Name}", _now, 1.2f); }
+            // Ertrag nach Bodenart (Plan Graben G2): Humus→Erde, Lehm→Lehm, Sand→Sand, Fels→Stein (Fels nur mit Spitzhacke), Menge nach abgetragenem Volumen (1 m² je Schlag)
+            bool pick = inv.Count("spitzhacke") > 0;
+            float tiefe = _w.DepthBelowOriginal(at.X, at.Z);
+            var art = LordSurvival.World.Boden.SchichtAm(_w, at.X, at.Z, tiefe);
+            float menge = LordSurvival.World.Boden.ItemMenge(art, amount);
+            int n = (int)menge + (GD.Randf() < menge - (int)menge ? 1 : 0);
+            string got = art == LordSurvival.World.BodenArt.Fels && !pick ? null : LordSurvival.World.Boden.ItemId(art);
+            var erz = LordSurvival.World.Boden.ErzAm(_w, at.X, at.Z, tiefe);   // Erzader in dieser Tiefe: statt Boden ein Erzstück (Fels nur mit Spitzhacke)
+            if (erz != null && (erz.Wirt != LordSurvival.World.BodenArt.Fels || pick) && GD.Randf() < 0.5f) { got = erz.Id; n = 1; }
+            if (got != null && n > 0) { inv.Add(got, n); _hud.Message($"+{n} {Inventory.Defs[got].Name}", _now, 1.2f); }
             DigForTreasure(new Vector2(at.X, at.Z), vi, vj);
         }
     }
@@ -3876,6 +3884,30 @@ public partial class Main : Node3D
 
     /// <summary>Öffnungsblock zum Bauen wählen (Formenmenü, M2-27h); null = zurück zur Form.</summary>
     public void ChooseDoor(string key, BMat m) { _bDoor = BuildDoors.Find(key)?.Key; _bMat = m; _ghostKey = -2; }
+
+    /// <summary>Erde aufschütten (Taste Z, Plan Graben G2): verbraucht 1 Erde/Lehm/Sand je 0,25 m Aufschüttung wie das Vorbild; Bodenart = gewähltes Material.</summary>
+    private void FillTerrain()
+    {
+        var inv = _player.Inv;
+        string id = new[] { "erde", "lehm", "sand" }.FirstOrDefault(i => inv.Count(i) > 0);
+        if (id == null) { _hud.Message("Kein Material zum Aufschütten (Erde, Lehm oder Sand).", _now, 2); return; }
+        var cam = _player.Cam;
+        var from = cam.GlobalPosition; var dir = -cam.GlobalTransform.Basis.Z;
+        var r = Ray(from, from + dir * 4f);
+        if (r.Count == 0 || !(r["collider"].AsGodotObject() is Node c) || !c.HasMeta("terrain")) { _hud.Message("Hier lässt sich nichts aufschütten.", _now, 2); return; }
+        var at = (Vector3)r["position"];
+        switch (_w.Fill(at.X, at.Z, 0.25f, out int vi, out int vj))
+        {
+            case WorldGen.FillResult.Building: _hud.Message("Hier steht ein Fundament im Weg.", _now, 2); return;
+            case WorldGen.FillResult.Hole: _hud.Message("Über einer Öffnung lässt sich nichts aufschütten.", _now, 2); return;
+            case WorldGen.FillResult.TooHigh: _hud.Message("Höher geht es hier nicht.", _now, 2); return;
+        }
+        inv.Take(id, 1);
+        _terrain.Invalidate(vi, vj);
+        _build.MarkDirty(at);
+        _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
+        _player.Noise(8f, 0.4f);
+    }
 
     private void BuildAction(bool dismantle)
     {
