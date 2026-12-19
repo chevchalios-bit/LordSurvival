@@ -215,7 +215,6 @@ public sealed class WorldConfig
     public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
-    public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
 /// <summary>

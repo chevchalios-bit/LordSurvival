@@ -38,7 +38,9 @@ public partial class Player : CharacterBody3D
     private CollisionShape3D _shape;
     private CapsuleShape3D _capsule;
     private float _pitch;
-    private bool _crouch, _sprinting;
+    private bool _crouch, _sprinting, _crouchToggle;
+    /// <summary>Ducken-Umschaltung (7 Days): Taste kippt den Zustand, Sprint nach vorn stellt auf.</summary>
+    public static bool NextCrouch(bool on, bool pressed, bool sprintForward) => sprintForward ? false : pressed ? !on : on;
     private float _slideT; private Vector3 _slideDir;
     private float _rollWindow;
     private bool _wasOnFloor = true; private float _prevVy;
@@ -120,6 +122,7 @@ public partial class Player : CharacterBody3D
         GlobalPosition = v.SeatFoot;
         Velocity = v.Velocity;
         _wasOnFloor = true; _prevVy = 0; _sprinting = false; _climbing = false;
+        _crouchToggle = false;
         if (_crouch) SetCrouch(false);
         float bob = v.Sim.Pedaling ? MathF.Sin(v.Sim.CrankAngle * 2f) * 0.012f : 0f;
         _eyeY = Mathf.Lerp(_eyeY, v.Def.Auge + bob - v.Bump * 0.05f, Math.Clamp(dt * 10f, 0, 1));
@@ -163,6 +166,7 @@ public partial class Player : CharacterBody3D
         float dt = (float)delta;
         if (_noiseBoostT > 0) _noiseBoostT -= dt;
         if (_attackCd > 0) _attackCd -= dt;
+        NahkampfZeitgeber(dt);
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
@@ -205,7 +209,7 @@ public partial class Player : CharacterBody3D
                 Velocity = pull + Vector3.Down * 1.2f;
                 MoveAndSlide();
                 _wasOnFloor = true; _prevVy = 0; _sprinting = false;
-                SetCrouch(false);
+                _crouchToggle = false; SetCrouch(false);
                 KeepInWorld();
                 return;
             }
@@ -227,7 +231,7 @@ public partial class Player : CharacterBody3D
                 Velocity = lv;
                 MoveAndSlide();
                 _wasOnFloor = true; _prevVy = 0; _sprinting = false;
-                SetCrouch(false);
+                _crouchToggle = false; SetCrouch(false);
                 KeepInWorld();
                 if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
                 return;
@@ -246,10 +250,13 @@ public partial class Player : CharacterBody3D
             if (_drownMsg <= 0) { _drownMsg = 4f; Message?.Invoke("Keine Luft mehr! Nach oben!"); }
         }
         if (_drownMsg > 0) _drownMsg -= dt;
-        if (Swimming) { SwimStep(dt, wish, wl); return; }
+        if (Swimming) { _crouchToggle = false; SwimStep(dt, wish, wl); return; }
 
-        bool crouchKey = Input.IsActionPressed(LordSurvival.Core.SN.S("ducken"));
-        if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken"))) _rollWindow = 0.35f;
+        // wie 7 Days: C schaltet das Ducken um; Sprinten oder Schwimmen stellt wieder auf
+        bool duckPressed = Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken"));
+        _crouchToggle = NextCrouch(_crouchToggle, duckPressed, Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten")) && input.Y < -0.3f);
+        bool crouchKey = _crouchToggle;
+        if (duckPressed) _rollWindow = 0.35f;
         bool onFloor = IsOnFloor();
         float enc = Inv.Encumbrance;
 
@@ -257,7 +264,7 @@ public partial class Player : CharacterBody3D
         if (!onFloor) _sprinting = _sprinting && Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten"));
 
         // Rutschen aus dem Sprint
-        if (crouchKey && Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken")) && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
+        if (crouchKey && duckPressed && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
         {
             _slideT = 0.85f; _slideDir = new Vector3(Velocity.X, 0, Velocity.Z).Normalized();
             Noise(9f, 0.6f);
@@ -348,7 +355,7 @@ public partial class Player : CharacterBody3D
     /// <summary>Schwimmen: Auftrieb hält den Kopf über Wasser, Ducken taucht, Springen steigt auf. Gepäck und Erschöpfung ziehen nach unten.</summary>
     private void SwimStep(float dt, Vector3 wish, float wl)
     {
-        _sprinting = false; _slideT = 0; SetCrouch(false);
+        _sprinting = false; _slideT = 0; _crouchToggle = false; SetCrouch(false);
         float enc = Inv.Encumbrance;
         bool moving = wish.LengthSquared() > 0.01f;
         bool fast = Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten")) && Surv.Stamina > 5f;
@@ -546,7 +553,7 @@ public partial class Player : CharacterBody3D
         float dist = wall; int hit = Sim != null ? Sim.HitRay(o, dir, wall, 0f, out dist) : -1;
         if (hit >= 0)
         {
-            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id);
+            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven;
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
             Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
@@ -628,14 +635,23 @@ public partial class Player : CharacterBody3D
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
-        GetTree().CreateTimer(def.HitDelay).Timeout += () => SwingHit(def);
+        // 0 B je Schwung (Master v19 Kap. 10e/13d): kein CreateTimer/Lambda, Treffer und Kamerarolle laufen über Felder in _PhysicsProcess
+        _hitDef = def; _hitT = def.HitDelay;
+    }
+
+    private Weapons.WeaponDef _hitDef; private float _hitT = -1f, _rollT = -1f;
+    /// <summary>Verzögerter Nahkampftreffer und Rückstellen der Kamerarolle ohne SceneTreeTimer (keine Belegung je Schwung/Treffer).</summary>
+    private void NahkampfZeitgeber(float dt)
+    {
+        if (_hitT >= 0f) { _hitT -= dt; if (_hitT < 0f) { var d = _hitDef; _hitDef = null; _hitT = -1f; if (d != null) SwingHit(d); } }
+        if (_rollT >= 0f) { _rollT -= dt; if (_rollT < 0f) { _rollT = -1f; _camRoll = 0f; } }
     }
 
     private void SwingHit(Weapons.WeaponDef def)
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held);
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven;
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)
@@ -648,7 +664,7 @@ public partial class Player : CharacterBody3D
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         _camRoll = 0.03f * MathF.Min(1.5f, 0.6f + def.Wucht);
-        GetTree().CreateTimer(0.1).Timeout += () => _camRoll = 0f;
+        _rollT = 0.1f;
     }
 
     public void ToggleLamp()

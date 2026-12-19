@@ -169,7 +169,14 @@ public sealed class Inventory
     }
 
     /// <summary>Das Stück, das benutzt wird: beste Qualität, dann bester Zustand.</summary>
-    public Durable Best(string id) => Inst.TryGetValue(id, out var l) && l.Count > 0 ? l.OrderByDescending(x => x.Q).ThenByDescending(x => x.Cond).First() : null;
+    public Durable Best(string id)
+    {
+        // ohne LINQ (0 B je Schwung/Treffer, Master v19 Kap. 10e/13d): höchste Qualität, dann höchster Zustand, bei Gleichstand das erste Stück (wie OrderByDescending, stabil)
+        if (!Inst.TryGetValue(id, out var l) || l.Count == 0) return null;
+        Durable b = l[0];
+        for (int i = 1; i < l.Count; i++) { var x = l[i]; if (x.Q > b.Q || (x.Q == b.Q && x.Cond > b.Cond)) b = x; }
+        return b;
+    }
 
     /// <summary>Wirkfaktor des benutzten Stücks: Qualität, stark abgenutzt (unter 25 %) nur noch drei Viertel.</summary>
     public float Effect(string id) => Best(id) is { } b ? QualityFactor(b.Q) * (b.Cond < 0.25f ? 0.75f : 1f) : 1f;

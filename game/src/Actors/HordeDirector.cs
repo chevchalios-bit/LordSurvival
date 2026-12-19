@@ -97,6 +97,7 @@ public sealed class HordeDirector
         if (dead != null) foreach (int id in dead) Hordes.Remove(id);
 
         if (nowHours < NextEventHours) return null;
+        if (!LordSurvival.Core.GameRules.Wanderhorden) { NextEventHours = nowHours + 1.0; return null; }   // Schalter „Wanderhorden“ aus: Ereignis später neu prüfen
         SampleEvent(_rng, out int cls, out int size, out float interval);
         if (Hordes.Count >= MaxParallel) { NextEventHours = nowHours + 1.0; return null; } // verschieben statt verwerfen
         NextEventHours = nowHours + interval;
@@ -201,7 +202,8 @@ public sealed class HordeDirector
             float s = part < 0.12 ? _rng.Range(15, 45) : part < 0.87 ? _rng.Range(-55, 10) : _rng.Range(-180, -70);
             float lat = (float)((rnd.NextDouble() + rnd.NextDouble() - 1.0) * h.Width);
             var p = h.PointAt(s, lat);
-            int i = sim.Spawn(p.X, p.Y, rnd, ZState.Horde, h.Id);
+            byte sp = ZombieSpecies.Pick(ZombieSpecies.HashU(p.X, p.Y, h.Id), true, out byte va);
+            int i = sim.Spawn(p.X, p.Y, rnd, ZState.Horde, h.Id, long.MinValue, sp, va);
             if (i < 0) break;
             sim.RouteS[i] = s; sim.Lat[i] = lat;
             h.Alive++;

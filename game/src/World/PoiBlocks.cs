@@ -1183,8 +1183,11 @@ public static partial class PoiBlocks
     }
 
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
+        => BuildPlan(Design(w, b, bunker, r), st, b, s, containers, w, iw, bunker, r);
+
+    /// <summary>Zweiter Teil von Build: legt einen fertigen Plan an (Design entfällt). Auch für POI-Prefabs (PoiVorschau-Dateimodus, ls-poi): b liefert Grundfläche, Tür und Kennung.</summary>
+    public static Plan BuildPlan(Plan p, Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
-        var p = Design(w, b, bunker, r);
         if (SchnittY is float cut)
         {
             // Nur Vorschau (Grundriss je Geschoss, Bau/Welt S-Stellung): alles ab der Schnitthöhe weglassen
