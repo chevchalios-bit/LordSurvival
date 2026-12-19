@@ -43,6 +43,7 @@
     { "id": "seil",       "name": "Seil",            "masse": 0.3, "nutzung": "Zum Binden von Werkzeug und Bausätzen" },
     { "id": "harz",       "name": "Harz",            "masse": 0.1, "wert": 3, "nutzung": "Klebstoff aus Bäumen" },
     { "id": "klebeband",  "name": "Klebeband",       "masse": 0.2, "nutzung": "Zum Flicken und Binden" },
+    { "id": "ausbau_stufe", "name": "Stationsausbau", "masse": 0, "nutzung": "Hebt die Stufe der Station (kein Gegenstand)" },
     { "id": "brennofen",  "name": "Brennofen (Bausatz)",  "masse": 20, "nutzung": "Station: Ziegel, Kalk, Glas, Holzkohle", "station": "Brennofen" },
     { "id": "schmelzofen","name": "Schmelzofen (Bausatz)","masse": 25, "nutzung": "Station: Erze und Schrott zu Barren, Legierungen", "station": "Schmelzofen" },
     { "id": "moerser",    "name": "Mörser (Bausatz)",     "masse": 6,  "nutzung": "Station: Mahlen", "station": "Moerser" },
@@ -79,17 +80,17 @@
     { "id": "schmelz_zinn",    "name": "Zinnbarren aus Erz",       "station": "Schmelzofen", "ein": { "zinnerz": 2, "holzkohle": 1 }, "aus": ["zinnbarren", 1], "minuten": 25, "kategorie": "Barren" },
     { "id": "schmelz_zink",    "name": "Zinkbarren aus Erz",       "station": "Schmelzofen", "ein": { "zinkerz": 2, "holzkohle": 1 }, "aus": ["zinkbarren", 1], "minuten": 30, "kategorie": "Barren" },
     { "id": "schmelz_blei",    "name": "Bleibarren aus Erz",       "station": "Schmelzofen", "ein": { "bleierz": 2, "holzkohle": 1 }, "aus": ["bleibarren", 1], "minuten": 20, "kategorie": "Barren" },
-    { "id": "schmelz_alu",     "name": "Aluminiumbarren aus Bauxit","station": "Schmelzofen", "ein": { "bauxit": 3, "holzkohle": 2 }, "aus": ["aluminiumbarren", 1], "minuten": 60, "kategorie": "Barren" },
-    { "id": "schmelz_gold",    "name": "Goldbarren aus Erz",       "station": "Schmelzofen", "ein": { "golderz": 3, "holzkohle": 1 }, "aus": ["goldbarren", 1], "minuten": 45, "kategorie": "Barren" },
-    { "id": "schmelz_silber",  "name": "Silberbarren aus Erz",     "station": "Schmelzofen", "ein": { "silbererz": 3, "holzkohle": 1 }, "aus": ["silberbarren", 1], "minuten": 40, "kategorie": "Barren" },
-    { "id": "legierung_bronze","name": "Bronze (4)",               "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinnbarren": 1, "holzkohle": 1 }, "aus": ["bronzebarren", 4], "minuten": 40, "kategorie": "Legierungen" },
-    { "id": "legierung_messing","name": "Messing (4)",             "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinkbarren": 1, "holzkohle": 1 }, "aus": ["messingbarren", 4], "minuten": 40, "kategorie": "Legierungen" },
-    { "id": "legierung_stahl", "name": "Stahlbarren",              "station": "Schmelzofen", "ein": { "eisenbarren": 2, "holzkohle": 2 }, "aus": ["stahlbarren", 1], "minuten": 60, "kategorie": "Legierungen" },
+    { "id": "schmelz_alu",     "name": "Aluminiumbarren aus Bauxit","station": "Schmelzofen", "ein": { "bauxit": 3, "holzkohle": 2 }, "aus": ["aluminiumbarren", 1], "minuten": 60, "kategorie": "Barren", "stufe": 2 },
+    { "id": "schmelz_gold",    "name": "Goldbarren aus Erz",       "station": "Schmelzofen", "ein": { "golderz": 3, "holzkohle": 1 }, "aus": ["goldbarren", 1], "minuten": 45, "kategorie": "Barren", "stufe": 2 },
+    { "id": "schmelz_silber",  "name": "Silberbarren aus Erz",     "station": "Schmelzofen", "ein": { "silbererz": 3, "holzkohle": 1 }, "aus": ["silberbarren", 1], "minuten": 40, "kategorie": "Barren", "stufe": 2 },
+    { "id": "legierung_bronze","name": "Bronze (4)",               "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinnbarren": 1, "holzkohle": 1 }, "aus": ["bronzebarren", 4], "minuten": 40, "kategorie": "Legierungen", "stufe": 2 },
+    { "id": "legierung_messing","name": "Messing (4)",             "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinkbarren": 1, "holzkohle": 1 }, "aus": ["messingbarren", 4], "minuten": 40, "kategorie": "Legierungen", "stufe": 2 },
+    { "id": "legierung_stahl", "name": "Stahlbarren",              "station": "Schmelzofen", "ein": { "eisenbarren": 2, "holzkohle": 2 }, "aus": ["stahlbarren", 1], "minuten": 60, "kategorie": "Legierungen", "stufe": 3 },
 
     { "id": "esse_blech",   "name": "Blech aus Eisenbarren",   "station": "Schmiede", "ein": { "eisenbarren": 1 }, "aus": ["blech", 1], "minuten": 15, "kategorie": "Werkstoffe" },
     { "id": "esse_rohr",    "name": "Stahlrohr aus Eisenbarren","station": "Schmiede", "ein": { "eisenbarren": 1 }, "aus": ["rohr", 1], "minuten": 15, "kategorie": "Werkstoffe" },
     { "id": "esse_naegel",  "name": "Nägel aus Eisenbarren (20)","station": "Schmiede", "ein": { "eisenbarren": 1 }, "aus": ["naegel", 20], "minuten": 10, "kategorie": "Werkstoffe" },
-    { "id": "esse_draht",   "name": "Kupferdraht (4)",         "station": "Schmiede", "ein": { "kupferbarren": 1 }, "aus": ["kupferdraht", 4], "minuten": 15, "kategorie": "Elektrik" },
+    { "id": "esse_draht",   "name": "Kupferdraht (4)",         "station": "Schmiede", "ein": { "kupferbarren": 1 }, "aus": ["kupferdraht", 4], "minuten": 15, "kategorie": "Elektrik", "stufe": 2 },
 
     { "id": "moerser_quarzsand", "name": "Quarzsand (2)",  "station": "Moerser", "ein": { "quarz": 1 }, "aus": ["sand", 2], "minuten": 10, "kategorie": "Werkstoffe" },
     { "id": "moerser_kohle",     "name": "Kohlepulver (2)","station": "Moerser", "ein": { "holzkohle": 1 }, "aus": ["kohlepulver", 2], "minuten": 8, "kategorie": "Werkstoffe" },
@@ -98,13 +99,24 @@
     { "id": "beton_moertel_sand","name": "Mörtel aus Kalk (3)", "station": "Betonmischer", "ein": { "kalk": 1, "sand": 2, "wasser": 1 }, "aus": ["moertel", 3], "minuten": 20, "kategorie": "Werkstoffe" },
     { "id": "beton_kies",        "name": "Betonmischung aus Kies (3)", "station": "Betonmischer", "ein": { "zement": 1, "kies": 2, "sand": 1, "wasser": 1 }, "aus": ["betonmischung", 3], "minuten": 30, "kategorie": "Werkstoffe" },
 
-    { "id": "chemie_benzin_schiefer", "name": "Benzin aus Ölschiefer (3)", "station": "Chemie", "ein": { "oelschiefer": 3, "holzkohle": 1, "wasser": 1 }, "aus": ["benzin", 3], "minuten": 60, "kategorie": "Fahrzeuge" },
+    { "id": "chemie_benzin_schiefer", "name": "Benzin aus Ölschiefer (3)", "station": "Chemie", "ein": { "oelschiefer": 3, "holzkohle": 1, "wasser": 1 }, "aus": ["benzin", 3], "minuten": 60, "kategorie": "Fahrzeuge", "stufe": 2 },
 
     { "id": "gerben_leder",  "name": "Leder gerben", "station": "Gerbstation", "ein": { "rohhaut": 1, "salz": 1, "wasser": 1 }, "aus": ["leder", 1], "minuten": 40, "kategorie": "Werkstoffe" },
     { "id": "poekeln_fleisch","name": "Fleisch pökeln (2)", "station": "Poekelfass", "ein": { "rohes_fleisch": 2, "salz": 1 }, "aus": ["poekelfleisch", 2], "minuten": 60, "kategorie": "Versorgung" },
 
     { "id": "kochstelle_abkochen", "name": "Wasser abkochen (Kochstelle)", "station": "Kochstelle", "ein": { "brunnenwasser": 1 }, "aus": ["wasser", 1], "minuten": 10, "kategorie": "Versorgung", "werkzeug": "kochtopf" },
     { "id": "kochstelle_teich",    "name": "Teichwasser abkochen (Kochstelle)", "station": "Kochstelle", "ein": { "teichwasser": 1 }, "aus": ["wasser", 1], "minuten": 12, "kategorie": "Versorgung", "werkzeug": "kochtopf" },
-    { "id": "kochstelle_eintopf",  "name": "Eintopf (Kochstelle, 2)", "station": "Kochstelle", "ein": { "konserve": 2, "wasser": 1 }, "aus": ["eintopf", 2], "minuten": 20, "kategorie": "Versorgung", "werkzeug": "kochtopf" }
+    { "id": "kochstelle_eintopf",  "name": "Eintopf (Kochstelle, 2)", "station": "Kochstelle", "ein": { "konserve": 2, "wasser": 1 }, "aus": ["eintopf", 2], "minuten": 20, "kategorie": "Versorgung", "werkzeug": "kochtopf" },
+
+    { "id": "ausbau_werkbank_2", "name": "Ausbau auf Stufe 2", "station": "Werkbank", "ein": {"brett": 10, "naegel": 20, "blech": 4}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
+    { "id": "ausbau_werkbank_3", "name": "Ausbau auf Stufe 3", "station": "Werkbank", "ein": {"brett": 10, "blech": 10, "rohr": 4, "naegel": 30}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 },
+    { "id": "ausbau_schmiede_2", "name": "Ausbau auf Stufe 2", "station": "Schmiede", "ein": {"ziegel": 8, "blech": 6, "zement": 2}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
+    { "id": "ausbau_schmiede_3", "name": "Ausbau auf Stufe 3", "station": "Schmiede", "ein": {"ziegel": 12, "stahlbarren": 2, "rohr": 4}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 },
+    { "id": "ausbau_schmelzofen_2", "name": "Ausbau auf Stufe 2", "station": "Schmelzofen", "ein": {"ziegel": 12, "zement": 3, "blech": 4}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
+    { "id": "ausbau_schmelzofen_3", "name": "Ausbau auf Stufe 3", "station": "Schmelzofen", "ein": {"ziegel": 16, "zement": 4, "stahlbarren": 3}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 },
+    { "id": "ausbau_chemie_2", "name": "Ausbau auf Stufe 2", "station": "Chemie", "ein": {"glas": 4, "blech": 4, "rohr": 2}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
+    { "id": "ausbau_chemie_3", "name": "Ausbau auf Stufe 3", "station": "Chemie", "ein": {"glas": 8, "kupferdraht": 4, "stahlbarren": 1}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 },
+    { "id": "ausbau_brennofen_2", "name": "Ausbau auf Stufe 2", "station": "Brennofen", "ein": {"ziegel": 10, "zement": 2, "blech": 2}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
+    { "id": "ausbau_brennofen_3", "name": "Ausbau auf Stufe 3", "station": "Brennofen", "ein": {"ziegel": 14, "zement": 3, "stahlbarren": 2}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 }
   ]
 }

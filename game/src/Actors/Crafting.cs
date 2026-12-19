@@ -8,7 +8,7 @@ namespace LordSurvival.Actors;
 public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik, Kamin, Brennofen, Schmelzofen, Moerser, Gerbstation, Poekelfass, Kochstelle }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
-public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
+public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null, int Level = 1);
 
 /// <summary>Auftrag in der Warteschlange einer Station.</summary>
 public sealed class CraftJob
@@ -29,6 +29,7 @@ public sealed class StationState
     public Dictionary<string, int> Stock = new();   // Schmiede: Materialbestand (Schrott, Holzkohle); Lagerfeuer: Brennstoff und Zubehör
     public float Burn;                              // Lagerfeuer: Restbrennzeit des eingelegten Stücks (Spielminuten)
     public bool Removed;
+    public int Level = 1;                           // Stationsstufe 1–3 (Ausbau, Phase 2 Rezeptketten; alte Spielstände: 1)
     public const int OutputSlots = 6;
 }
 
@@ -253,6 +254,8 @@ public static class Craft
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
     {
         var parts = new List<string>();
+        if (st != null && IsUpgrade(r) && st.Level != r.Level) return st.Level > r.Level ? "schon ausgebaut" : $"erst Stufe {r.Level} ausbauen";
+        if (st != null && !IsUpgrade(r) && st.Level < r.Level) parts.Add($"Station Stufe {r.Level} (Ausbau)");
         if (r.Tool != null && (st == null || st.Stock.GetValueOrDefault(r.Tool) <= 0)) parts.Add($"Zubehör {Inventory.Defs[r.Tool].Name} in der Station");
         if (r.Knowledge != null && !known.Contains(r.Knowledge)) parts.Add($"Wissen „{Knowledge[r.Knowledge].name}“ ({Knowledge[r.Knowledge].source})");
         foreach (var (id, n) in r.In)
@@ -263,6 +266,12 @@ public static class Craft
         }
         return parts.Count == 0 ? null : "fehlt: " + string.Join(", ", parts);
     }
+
+    /// <summary>Ausbau-Rezept (Id „ausbau_…“): hebt die Stationsstufe um 1, Recipe.Level = Stufe, die die Station jetzt haben muss.</summary>
+    public static bool IsUpgrade(Recipe r) => r.Id.StartsWith("ausbau_", StringComparison.Ordinal);
+    public const int MaxLevel = 3;
+    /// <summary>Arbeitszeit-Faktor je Stufe: Stufe 2 −15 %, Stufe 3 −30 %.</summary>
+    public static float SpeedFactor(StationState st) => 1f - 0.15f * (Math.Clamp(st.Level, 1, MaxLevel) - 1);
 
     /// <summary>Einreihen: Zutaten sofort aus dem Gepäck buchen.</summary>
     public static string Enqueue(StationState st, Recipe r, Inventory inv, HashSet<string> known, int count = 1)
@@ -330,7 +339,7 @@ public static class Craft
                 if (st.Burn <= 0 && !Refuel(st)) break;                                                                                  // kein Brennstoff
                 avail = MathF.Min(minutes, st.Burn);
             }
-            float need = r.Minutes - job.Done;
+            float need = r.Minutes * SpeedFactor(st) - job.Done;
             if (avail < need)
             {
                 job.Done += avail; minutes -= avail;
@@ -340,7 +349,8 @@ public static class Craft
             minutes -= need;
             if (IsFire(st.Kind)) st.Burn -= need;
             job.Done = 0; job.Count--;
-            if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n, QualityOf(st.Kind));
+            if (IsUpgrade(r)) st.Level = Math.Min(MaxLevel, st.Level + 1);
+            else if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n, QualityOf(st.Kind));
             else st.Output[r.Out.id] = st.Output.GetValueOrDefault(r.Out.id) + r.Out.n;
             done.Add(r.Out);
             if (job.Count <= 0) st.Queue.RemoveAt(0);

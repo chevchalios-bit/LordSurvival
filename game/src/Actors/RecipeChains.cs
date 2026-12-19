@@ -36,7 +36,7 @@ public static class RecipeChains
             Recipes.Add(new Recipe(e.GetProperty("id").GetString(), e.GetProperty("name").GetString(), Enum.Parse<StationKind>(e.GetProperty("station").GetString()),
                 ins, (outA[0].GetString(), outA[1].GetInt32()), (float)e.GetProperty("minuten").GetDouble(),
                 e.TryGetProperty("wissen", out var k) ? k.GetString() : null, e.GetProperty("kategorie").GetString(),
-                e.TryGetProperty("werkzeug", out var t) ? t.GetString() : null));
+                e.TryGetProperty("werkzeug", out var t) ? t.GetString() : null, e.TryGetProperty("stufe", out var lv) ? lv.GetInt32() : 1));
         }
     }
 

@@ -3949,6 +3949,7 @@ public partial class Main : Node3D
                 sb.Append("Ausgabe: " + string.Join(", ", st.Output.Select(x => $"{x.Value} × {Inventory.Defs[x.Key].Name}")) + (st.Output.Count >= StationState.OutputSlots ? " (voll, Station wartet)" : "") + "\n");
                 buttons.Insert(0, ("Ausgabe nehmen", () => { int n = Craft.Collect(st, inv); OpenCraft(idx, $"{n} Teile eingesteckt. Last {inv.Mass:0.0} kg."); }));
             }
+            if (st.Kind is not (StationKind.Schlafplatz or StationKind.Lagerkiste or StationKind.Hand)) sb.Append($"Stufe {st.Level} von {Craft.MaxLevel}" + (st.Level > 1 ? $" (Arbeitszeit −{(1f - Craft.SpeedFactor(st)) * 100:0} %)" : "") + ".\n");
             if (st.Kind == StationKind.Schlafplatz)
             {
                 sb.Append(_bed == idx ? "Dein Wiedereinstieg nach dem Tod ist hier.\n" : "Nicht dein Wiedereinstieg.\n");
