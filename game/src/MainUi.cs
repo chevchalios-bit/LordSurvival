@@ -122,9 +122,10 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         else
         {
             var info = _containers[loot];
+            RefillIfDue(loot);
             bool fresh = !_boxes.HasLoot(loot);
             long tl = System.Diagnostics.Stopwatch.GetTimestamp();
-            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
+            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier), _clock.Day);
             BoxLootMs = (System.Diagnostics.Stopwatch.GetTimestamp() - tl) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
@@ -182,10 +183,18 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         _aerialTask = Task.Run(() => AerialMap.Cached(w));
     }
 
+    /// <summary>Spielregeln in user://spieleinstellungen.json (nur geänderte Schlüssel, R-E1).</summary>
+    private void SaveGameRules()
+    {
+        try { if (LordSurvival.Core.GameRules.SaveUser() is { Length: > 2 } json) System.IO.File.WriteAllText(System.IO.Path.Combine(SaveRoot, "spieleinstellungen.json"), json); }
+        catch (Exception e) { GD.PushWarning("Spielregeln speichern: " + e.Message); }
+    }
+
     private void ApplyGameSettings(GameSettings s)
     {
         _hud.QualityOpt.Selected = Math.Clamp(s.Quality, 0, 2);
         BloodMoon.EnemyCount = BloodMoon.EnemyCountSteps[Math.Clamp(s.HordePerPlayer, 0, BloodMoon.EnemyCountSteps.Length - 1)];   // 10g Einstellung
+        if (_clock != null && _w != null) { LordSurvival.Core.GameRules.Apply(_clock, BloodMoon.S); SaveGameRules(); }   // ein gesetzter Regelwert „hordenzombies_je_spieler“ gewinnt gegen den Menü-Slider
         if (_hud.View != null) { _hud.View.UiScale = s.TextScale; _hud.View.PerfVisible = s.PerfOverlay; }
         _hud.PerfVisible = s.PerfOverlay;
         if (_player != null)
@@ -395,6 +404,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         }
         foreach (int id in _discovered)
             if (id >= 0 && id < _w.Settlements.Count) res.Add(new MapPoint { Name = _w.Settlements[id].Name, Pos = _w.Settlements[id].Pos, Color = MarkPlace });
+        if (LordSurvival.Core.GameRules.Get("luftabwurf_markierung") > 0.5f)
+            foreach (var bp in _backpacks.Where(b => b.Airdrop)) res.Add(new MapPoint { Name = "Luftabwurf", Pos = new Vector2(bp.Body.GlobalPosition.X, bp.Body.GlobalPosition.Z), Color = MarkPlace });
         foreach (int id in _bunkersFound)
             if (id >= 0 && id < _w.Bunkers.Count && _w.Bunkers[id].Tier > 0 && _w.Bunkers[id].Level == 0)
                 res.Add(new MapPoint { Name = $"Bunker Stufe {_w.Bunkers[id].Tier}", Pos = _w.Bunkers[id].Shaft, Color = MarkBunker });
@@ -416,6 +427,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         }
         if (_quests.Active >= 0 && _quests.Active < _w.Quests.Count) Add("Auftrag", _w.Quests[_quests.Active].TargetPos, MarkQuest, 1e9f);
         foreach (var t in _w.Traders) Add("Händler", t.P2, MarkTrader, 1500f);
+        if (LordSurvival.Core.GameRules.Get("luftabwurf_markierung") > 0.5f) foreach (var bp in _backpacks.Where(b => b.Airdrop)) Add("Luftabwurf", new Vector2(bp.Body.GlobalPosition.X, bp.Body.GlobalPosition.Z), MarkPlace, 1e9f);
         if (((IMapHost)this).Bed is { } b) Add("Schlafplatz", b, new Color("b07ad0"), 1e9f);
         foreach (var wp in _waypoints) Add(wp.Name, wp.Pos, wp.Color, 1e9f);
         return res;

@@ -50,6 +50,8 @@ public static class GameDesignTest
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
         Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
+        Try("Regel 0.44: Menü-Einstellungen wirken (Tageslicht, Blutmond aus, Blutmond-Tempo, Blockschaden, Händlerpreise, Stürme, Beute neu, Tageslimit, Hordenzahl, Schalter)", MenuSettingsWired);
+        Try("Regel 0.44: Standardwerte der neuen Einstellungen ändern nichts (Uhr 6–20, Wetterwürfel, Preise, Blutmond)", MenuSettingsDefaults);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
     }
@@ -412,7 +414,76 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "tageslicht", "hordenzombies_je_spieler", "blutmond_an", "zombie_tempo_blutmond", "beute_respawn", "luftabwurf", "luftabwurf_markierung", "beenden_verlust", "blockschaden_spieler", "blockschaden_zombies", "blockschaden_blutmond", "landclaim_groesse", "landclaim_schutz", "auftraege_je_tag", "haendler_preise", "sturm_haeufigkeit", "debug_menue" };
+
+    private static (bool, string) MenuSettingsDefaults()
+    {
+        GameRules.ResetAll();
+        var clock = new WorldClock();
+        var bad = new List<string>();
+        // Uhr: Sonne bei Standard von 6 bis 20 Uhr, genau wie vor 0.44
+        clock.GameMinutes = 6 * 60; float a = clock.SunElevation; clock.GameMinutes = 13 * 60; float b = clock.SunElevation; clock.GameMinutes = 22 * 60; float c = clock.SunElevation;
+        if (MathF.Abs(a) > 1e-4f || MathF.Abs(b - 0.92f) > 1e-4f || c >= 0) bad.Add($"Sonne {a}/{b}/{c}");
+        // Wetter bei 100 % exakt die alten Schwellen
+        foreach (var (x, k) in new[] { (0.1, LordSurvival.Env.WeatherKind.Klar), (0.5, LordSurvival.Env.WeatherKind.Bewoelkt), (0.7, LordSurvival.Env.WeatherKind.Regen), (0.9, LordSurvival.Env.WeatherKind.Nebel), (0.97, LordSurvival.Env.WeatherKind.Gewitter) })
+            if (LordSurvival.Env.EnvController.PickWeather(x, GameRules.StormFreq) != k) bad.Add("Wetter " + x);
+        var t = new Trader { PriceFactor = 1f };
+        if (GameRules.TraderPrice != 1f || GameRules.ZombieSpeedBloodMoon != 1f || GameRules.BlockDamagePlayer != 1f || GameRules.BlockDamageZombies != 1f || GameRules.BlockDamageBloodMoon != 1f || !GameRules.BloodMoonOn || !GameRules.DebugMenu || GameRules.LootRespawnDays != 0 || GameRules.QuestDailyLimit != 0) bad.Add("Faktor ≠ Standard");
+        return (bad.Count == 0, bad.Count == 0 ? "Sonne 6/13/22 Uhr wie vor 0.44, Wetterschwellen unverändert, alle neuen Faktoren 100 %/an/0" : string.Join("; ", bad));
+    }
+
+    private static (bool, string) MenuSettingsWired()
+    {
+        try
+        {
+            GameRules.ResetAll();
+            var bad = new List<string>();
+            // Tageslicht: 18 h → Sonnenaufgang 4 Uhr, Untergang 22 Uhr
+            var clock = new WorldClock(); GameRules.Set("tageslicht", 18); GameRules.Apply(clock, new BloodMoonSettings());
+            clock.GameMinutes = 5 * 60; bool early = clock.SunElevation > 0.05f; clock.GameMinutes = 21 * 60; bool late = clock.SunElevation > 0.05f; clock.GameMinutes = 23 * 60; bool night = clock.SunElevation < 0;
+            if (!early || !late || !night) bad.Add($"Tageslicht 18 h {early}/{late}/{night}");
+            // Blutmond aus: keine Warnung, kein Start; an: Start
+            var s = new BloodMoonState(); ulong seed = 7; int d = BloodMoon.First(seed);
+            GameRules.Set("blutmond_an", 0);
+            double atNight = d * 1440.0 + 23 * 60;
+            var evOff = BloodMoon.Tick(s, seed, d * 1440.0 + 19 * 60, 0, d, 0, 0, out _); var evOff2 = BloodMoon.Tick(s, seed, atNight, 0, d, 0, 0, out _);
+            if (evOff != BloodMoon.Event.None || evOff2 != BloodMoon.Event.None || BloodMoon.Active(s)) bad.Add("Blutmond aus startet trotzdem");
+            GameRules.Set("blutmond_an", 1); var evOn = BloodMoon.Tick(s, seed, atNight, 0, d, 0, 0, out _);
+            if (evOn != BloodMoon.Event.Start) bad.Add("Blutmond an startet nicht " + evOn);
+            // Hordenzahl je Spieler
+            GameRules.Set("hordenzombies_je_spieler", 2); GameRules.Apply(null, new BloodMoonSettings());
+            if (BloodMoon.EnemyCount != 8) bad.Add("Hordenzahl " + BloodMoon.EnemyCount);
+            BloodMoon.EnemyCount = 64;
+            // Faktoren
+            GameRules.Set("zombie_tempo_blutmond", 150); GameRules.Set("blockschaden_spieler", 200); GameRules.Set("blockschaden_zombies", 50); GameRules.Set("blockschaden_blutmond", 300); GameRules.Set("haendler_preise", 200);
+            if (GameRules.ZombieSpeedBloodMoon != 1.5f || GameRules.BlockDamagePlayer != 2f || GameRules.BlockDamageZombies != 0.5f || GameRules.BlockDamageBloodMoon != 3f) bad.Add("Faktoren");
+            var tr = new Trader { PriceFactor = 1f };
+            GameRules.Set("haendler_preise", 100); int p1 = Trade.SellPrice(tr, "holz"), b1 = Trade.BuyPrice(tr, "holz");
+            GameRules.Set("haendler_preise", 200); int p2 = Trade.SellPrice(tr, "holz"), b2 = Trade.BuyPrice(tr, "holz");
+            if (p2 < p1 * 2 - 1 || p2 > p1 * 2 + 1 || b2 > b1) bad.Add($"Preise {p1}/{p2} Ankauf {b1}/{b2}");
+            // Stürme: 0 = nie Gewitter; 300 % = mehr Gewitter
+            GameRules.Set("sturm_haeufigkeit", 0); int g0 = 0, g3 = 0; int gDef;
+            for (int i = 0; i < 1000; i++) if (LordSurvival.Env.EnvController.PickWeather(i / 1000.0, GameRules.StormFreq) == LordSurvival.Env.WeatherKind.Gewitter) g0++;
+            GameRules.Set("sturm_haeufigkeit", 300);
+            for (int i = 0; i < 1000; i++) if (LordSurvival.Env.EnvController.PickWeather(i / 1000.0, GameRules.StormFreq) == LordSurvival.Env.WeatherKind.Gewitter) g3++;
+            gDef = 60;
+            if (g0 != 0 || g3 < gDef * 2.5f) bad.Add($"Stürme 0 %: {g0}, 300 %: {g3} von 1000");
+            // Beute neu: 3 Tage
+            GameRules.Set("beute_respawn", 3);
+            var boxes = new LordSurvival.World.Containers(); var info = new LordSurvival.World.BuildingFactory.ContainerInfo { Id = 5, Seed = 99, Table = "kueche" };
+            boxes.Loot(info, 1, 10);
+            if (boxes.Due(5, 12) || !boxes.Due(5, 13)) bad.Add("Beute-Frist");
+            boxes.Reset(5); if (boxes.HasLoot(5)) bad.Add("Reset");
+            GameRules.Set("beute_respawn", 0); boxes.Loot(info, 1, 10); if (boxes.Due(5, 999)) bad.Add("Beute neu bei 0 Tagen");
+            // Schalter, Verlust beim Beenden, Tageslimit
+            GameRules.Set("debug_menue", 0); GameRules.Set("beenden_verlust", 3); GameRules.Set("auftraege_je_tag", 2);
+            if (GameRules.DebugMenu || GameRules.QuitLossMode() != "alles" || GameRules.QuestDailyLimit != 2) bad.Add("Schalter");
+            // Schwierigkeit: Tabelle vorhanden, offene Werte = Faktor 1
+            GameRules.ResetAll(); GameRules.Set("schwierigkeit", 5); if (GameRules.DamageTaken != 1f || GameRules.D.Difficulty.Steps.Count != 6) bad.Add("Schwierigkeit");
+            return (bad.Count == 0, bad.Count == 0 ? "Tageslicht 18 h, Blutmond aus/an, Hordenzahl 8, Blutmond-Tempo, Blockschaden ×3, Preise ×2, Stürme 0/300 %, Beute neu nach 3 Tagen, Schalter, Schwierigkeit-Tabelle (Werte offen = 1)" : string.Join("; ", bad));
+        }
+        finally { GameRules.ResetAll(); BloodMoon.EnemyCount = 64; }
+    }
 
     private static (bool, string) SettingsValid()
     {

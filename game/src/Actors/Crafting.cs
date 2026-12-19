@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik, Kamin }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik, Kamin, Landanspruch }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -82,6 +82,7 @@ public static class Craft
         new("keule", "Holzkeule", StationKind.Hand, new[] { ("holz", 2) }, ("keule", 1), 15, null, "Waffen"),
         new("schlafsack", "Schlafsack", StationKind.Hand, new[] { ("stoff", 6) }, ("schlafsack", 1), 15, null, "Stationen"),
         new("lagerfeuer", "Lagerfeuer (Bausatz)", StationKind.Hand, new[] { ("holz", 4), ("stein", 3) }, ("lagerfeuer", 1), 20, null, "Stationen"),
+        new("landanspruch", "Landanspruchsblock (Bausatz)", StationKind.Werkbank, new[] { ("stein", 10), ("schrott", 6) }, ("landanspruch", 1), 60, null, "Stationen"),   // ANNAHME (Lords Regel: nichts raten): Zutaten und Zeit des Vorbilds nicht gelesen, Lord prüft
         new("lagerkiste", "Lagerkiste (Bausatz)", StationKind.Hand, new[] { ("holz", 8) }, ("lagerkiste", 1), 30, null, "Stationen"),   // Board V9
         new("werkbank", "Werkbank (Bausatz)", StationKind.Hand, new[] { ("holz", 10), ("schrott", 6) }, ("werkbank", 1), 60, null, "Stationen"),
         // Lagerfeuer (Holz ist zugleich Brennstoff)
@@ -156,7 +157,7 @@ public static class Craft
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
         ["lagerkiste"] = StationKind.Lagerkiste, ["ballistiktisch"] = StationKind.Ballistik,
-        ["kamin"] = StationKind.Kamin,
+        ["kamin"] = StationKind.Kamin, ["landanspruch"] = StationKind.Landanspruch,
     };
     /// <summary>Grundfläche in Bau-Feldern (Breite × Tiefe, ungedreht). Werkbank 2 × 1 wie im Vorbild (Maßstab M-27, docs/MASSSTAB.md, B41-7).</summary>
     public static (int w, int d) Footprint(StationKind k) => k switch
@@ -231,7 +232,7 @@ public static class Craft
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
     public static Recipe Find(string id) => All.FirstOrDefault(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", StationKind.Kamin => "Kamin", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Landanspruch => "Landanspruchsblock", StationKind.Ballistik => "Ballistiktisch", StationKind.Kamin => "Kamin", _ => "Betonmischer" };
 
     /// <summary>
     /// Größte herstellbare Anzahl bis <paramref name="limit"/> (0 = keins). Missing(n) ist in n monoton, daher Verdoppeln und

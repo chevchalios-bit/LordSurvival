@@ -35,6 +35,8 @@ public partial class Main : Node3D
     private readonly WorldClock _clock = new();
     private readonly List<BuildingFactory.ContainerInfo> _containers = new();
     private readonly HashSet<int> _looted = new();
+    /// <summary>Einstellung beute_respawn: fällige Beutekiste zurücksetzen, sie gilt wieder als ungeöffnet.</summary>
+    private void RefillIfDue(int id) { if (_boxes.Due(id, _clock.Day)) { _boxes.Reset(id); _looted.Remove(id); } }
     private readonly Containers _boxes = new();   // Kisteninhalte (Board V9, World/Containers.cs)
     private readonly List<Structure> _structs = new();
     private InteractWorld _iw = new();
@@ -1981,6 +1983,7 @@ public partial class Main : Node3D
         _w = w;
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
+        _airNext = -1; _airCount = 0;
         _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
@@ -2327,10 +2330,19 @@ public partial class Main : Node3D
         if (what == NotificationWMCloseRequest) Quit();
     }
 
+    /// <summary>Einstellung beenden_verlust (7DtD DropOnQuit): beim Beenden bleibt der Rucksack an der Stelle liegen (Gürtel/Rucksack wirken wie „alles“, bis es Gürtelgruppen gibt).</summary>
+    private void ApplyQuitLoss()
+    {
+        if (GameRules.QuitLossMode() == "nichts" || _player.Inv.Items.Count == 0) return;
+        PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
+        _player.Inv.Items.Clear(); _player.Inv.Inst.Clear();
+    }
+
     private void Quit()
     {
         if (_playing && !_player.Surv.Dead)
         {
+            ApplyQuitLoss();
             // abschließender Stand beim regulären Beenden, Abschluss bestätigen (Kapitel 13b)
             try { _saveTask?.Wait(5000); var f = _saves.Write(Snapshot(), false); GD.Print("Abschlussstand geschrieben und geprüft: " + f); }
             catch (Exception e) { GD.PushError("Abschlussstand fehlgeschlagen: " + e.Message); }
@@ -2378,14 +2390,14 @@ public partial class Main : Node3D
         {
             int rec = _build.RecOfBox(box);
             if (rec < 0) continue;
-            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg);
+            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg / ClaimDivisor(_build.St.Pieces[_build.PieceOfRec(rec)].C));
             var zp = new Vector3(_sim.X[zi], _sim.Y[zi] + 1.2f, _sim.Z[zi]);
             if (zp.DistanceTo(p) < 30f) { var bp = _build.St.Pieces[_build.PieceOfRec(rec)].C; var bd = (bp - zp).Normalized(); LordSurvival.Vfx.VfxSystem.I?.Impact(zp + bd * 0.5f, -bd, bd, LordSurvival.Vfx.VfxCatalog.FromMat(_build.St.Pieces[_build.PieceOfRec(rec)].Mat), 0.5f); }
             if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
             { _bloodMsg = _now + 8; _hud.Message(res.Destroyed ? "Ein Bauteil bricht unter den Schlägen!" : "Sie schlagen auf deine Bauten ein.", _now, 3); }
         }
         _tBlood -= dt;
-        if (_tBlood <= 0) { _tBlood = 0.5f; UpdateBloodMoon(p); }
+        if (_tBlood <= 0) { _tBlood = 0.5f; UpdateBloodMoon(p); UpdateAirdrop(p); }
         foreach (var a in _sim.Attacks)
         {
             if (_player.Surv.Dead) break;
@@ -2598,6 +2610,7 @@ public partial class Main : Node3D
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
         if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
+        RefillIfDue(id);
         if (_looted.Contains(id)) { OpenContainerWindow(id); return; }
         _searchId = id; _searchT = 0;
     }
@@ -2623,7 +2636,7 @@ public partial class Main : Node3D
         if (VehiclePrompt() is string vp) return vp;
         if (look == -2) return "E: Rucksack aufnehmen";
         if (look == -3) return Prompt(_lookInteract);
-        if (look >= 0) return _boxes.Prompt(look, _looted.Contains(look));
+        if (look >= 0) { RefillIfDue(look); return _boxes.Prompt(look, _looted.Contains(look)); }
         if (WaterInReach()) return _player.Inv.Count("leere_flasche") > 0 ? $"E: Flasche füllen (Teichwasser, {_player.Inv.Count("leere_flasche")} leer)" : "Wasser · zum Schöpfen fehlt eine leere Flasche";
         return null;
     }
@@ -2650,7 +2663,7 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Tod
 
-    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; public bool Bag; }
+    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; public bool Bag, Airdrop; }
     private readonly List<Backpack> _backpacks = new();
 
     private void Die()
@@ -2688,7 +2701,7 @@ public partial class Main : Node3D
         if (items.Count > 0) PlaceBackpack(pos, items, null, true);
     }
 
-    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null, bool bag = false)
+    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null, bool bag = false, bool airdrop = false)
     {
         var body = new StaticBody3D { Position = pos + new Vector3(0, 0.25f, 0) };
         body.SetMeta("backpack", _backpacks.Count);
@@ -2696,7 +2709,7 @@ public partial class Main : Node3D
         if (bag) body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.4f, 0.3f, 0.3f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.30f, 0.27f, 0.18f) } }, Position = new Vector3(0, -0.1f, 0) });   // Platzhalter Beutel (Modell: Asset-Thread)
         else body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.5f, 0.4f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.18f, 0.08f), EmissionEnabled = true, Emission = new Color(0.25f, 0.05f, 0f) } } });
         _worldRoot.AddChild(body);
-        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur, Bag = bag });
+        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur, Bag = bag, Airdrop = airdrop });
     }
 
     private void TakeBackpack(Node body)
@@ -2707,6 +2720,41 @@ public partial class Main : Node3D
         _hud.Message($"{(bp.Bag ? "Beutel" : "Rucksack")} aufgenommen. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 4);
         _backpacks.Remove(bp);
         bp.Body.QueueFree();
+    }
+
+    /// <summary>Landanspruch (7DtD LandClaimSize/OnlineDurabilityModifier): Bauteile im Quadrat um einen Landanspruchsblock halten Zombieschlägen länger stand
+    /// (Härte × landclaim_schutz in %, Standard 400 %). Ohne aufgestellten Block 1. OFFEN: Bezugsquelle (Rezept/Händler/Beute) – Quelle nicht lesbar, daher nur Debug-Menü.</summary>
+    private float ClaimDivisor(Vector3 c)
+    {
+        float half = GameRules.Get("landclaim_groesse") / 2f;
+        foreach (var st in _stations)
+            if (st.Kind == StationKind.Landanspruch && !st.Removed && MathF.Abs(c.X - st.X) <= half && MathF.Abs(c.Z - st.Z) <= half)
+                return MathF.Max(1f, GameRules.Get("landclaim_schutz") / 100f);
+        return 1f;
+    }
+
+    private double _airNext = -1; private int _airCount;
+
+    /// <summary>
+    /// Luftabwurf (Einstellung luftabwurf = alle N Spieltage, 0 = aus; 7DtD AirDropFrequency in Spielstunden). Alle N Tage fällt eine Versorgungskiste
+    /// 120 bis 260 m vom Spieler entfernt (Ort deterministisch aus Seed und Zähler); sie wird wie ein Rucksack aufgehoben. Markierung auf Karte und
+    /// Kompass nur bei luftabwurf_markierung (7DtD AirDropMarker). OFFEN (Quelle fehlt): Inhalt (hier Tabelle „lager“) und genauer Abwurfort des Vorbilds.
+    /// </summary>
+    private void UpdateAirdrop(Vector3 p)
+    {
+        int days = (int)GameRules.Get("luftabwurf");
+        if (days <= 0) { _airNext = -1; return; }
+        double now = _clock.TotalHours;
+        if (_airNext < 0) { _airNext = now + days * 24.0; return; }
+        if (now < _airNext) return;
+        _airNext = now + days * 24.0;
+        var r = new Rng(Rng.Mix(_w.SeedHash ^ 0xA1D0, (ulong)(++_airCount)));
+        float ang = r.Range(0f, MathF.Tau), dist = r.Range(120f, 260f);
+        float x = p.X + MathF.Cos(ang) * dist, z = p.Z + MathF.Sin(ang) * dist;
+        var pos = new Vector3(x, _w.Height(x, z) + 0.3f, z);
+        var items = Inventory.RollLoot(Rng.Mix(_w.SeedHash, (ulong)_airCount * 6151UL + 0xA1D), "lager", LootState.Normal, LootStageAt(pos, 0));
+        PlaceBackpack(pos, items, null, false, true);
+        _hud.Message(GameRules.Get("luftabwurf_markierung") > 0.5f ? "Ein Versorgungsabwurf ist gelandet. Er ist auf der Karte markiert." : "Ein Flugzeug fliegt vorbei. Irgendwo ist ein Versorgungsabwurf gelandet.", _now, 8);
     }
 
     /// <summary>Blutmond (Kapitel 10): eigener Zeitplan, Warnung, Wellen um den Spieler, Ersatzspawns, Ende im Morgengrauen.</summary>
@@ -2853,7 +2901,7 @@ public partial class Main : Node3D
         foreach (var bp in _backpacks)
         {
             var bpos = bp.Body.GlobalPosition;
-            d.Backpacks.Add(new BackpackRec { X = bpos.X, Y = bpos.Y - 0.25f, Z = bpos.Z, Items = new Dictionary<string, int>(bp.Items), Durables = bp.Durables });
+            d.Backpacks.Add(new BackpackRec { X = bpos.X, Y = bpos.Y - 0.25f, Z = bpos.Z, Items = new Dictionary<string, int>(bp.Items), Durables = bp.Durables, Airdrop = bp.Airdrop });
         }
         d.WeatherTarget = _env.Target.ToString(); d.WarningText = _env.WarningText;
         foreach (var st in _structs)
@@ -2874,7 +2922,7 @@ public partial class Main : Node3D
         d.Vending = _vend.ToList();
         d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours; d.QuestSpawned = _quests.Spawned;
         d.QuestProgress = _quests.Progress; d.QuestVisited = _quests.Visited; d.QuestWave = _questWave;
-        d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
+        d.QuestDay = _questDay; d.QuestDayCount = _questDayCount; d.AirdropNext = _airNext; d.AirdropCount = _airCount; d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
         d.QuestRewards = new Dictionary<int, string>(_quests.Chosen);
         return d;
     }
@@ -2960,7 +3008,7 @@ public partial class Main : Node3D
         _pop.Tiles.Clear();
         foreach (var t in d.Tiles)
             _pop.Tiles[t.Key] = new Population.TileState { Spawned = true, Target = t.Target, Alive = t.Alive, Killed = t.Killed, Repopulated = t.Repop, LastActivityHours = t.Last };
-        foreach (var bp in d.Backpacks) PlaceBackpack(new Vector3(bp.X, bp.Y, bp.Z), new Dictionary<string, int>(bp.Items), bp.Durables);
+        foreach (var bp in d.Backpacks) PlaceBackpack(new Vector3(bp.X, bp.Y, bp.Z), new Dictionary<string, int>(bp.Items), bp.Durables, false, bp.Airdrop);
         if (Enum.TryParse<WeatherKind>(d.WeatherTarget, out var wt)) _env.Target = wt;
         _env.WarningText = d.WarningText;
         if (d.Generator != _w.Cfg.Generator)
@@ -3141,6 +3189,7 @@ public partial class Main : Node3D
         _quests.AcceptedHours = d.QuestAccepted;
         _quests.Spawned = _quests.Active >= 0 && d.QuestSpawned;
         _quests.Progress = d.QuestProgress; _quests.Visited = d.QuestVisited; _questWave = (float)d.QuestWave;
+        _questDay = d.QuestDay; _questDayCount = d.QuestDayCount; _airNext = d.AirdropNext; _airCount = d.AirdropCount;
         foreach (var q in d.QuestsDone) if (q >= 0 && q < nq) _quests.Done.Add(q);
         foreach (var q in d.QuestsFailed) if (q >= 0 && q < nq) _quests.Failed.Add(q);
         foreach (var (k, v) in d.QuestRewards) _quests.Chosen[k] = v;
@@ -3167,7 +3216,7 @@ public partial class Main : Node3D
     private float StructureDamage(Harvest.ToolClass c)
     {
         var t = StructureTool(c);
-        float d = Harvest.BlockDamage(t, c);
+        float d = Harvest.BlockDamage(t, c) * GameRules.BlockDamagePlayer;   // Einstellung blockschaden_spieler (7DtD BlockDamagePlayer)
         if (t != null) { d *= _player.Inv.Effect(t); WearTool(t); }
         return d;
     }
@@ -3396,7 +3445,9 @@ public partial class Main : Node3D
                 OpenBoard(it.Tag);
                 break;
             case IKind.Station:
-                if (_stations[it.Tag].Kind == StationKind.Lagerkiste) OpenContainerWindow(-1, it.Tag); else OpenCraftWindow(it.Tag);
+                if (_stations[it.Tag].Kind == StationKind.Lagerkiste) OpenContainerWindow(-1, it.Tag);
+                else if (_stations[it.Tag].Kind == StationKind.Landanspruch) _hud.Message($"Landanspruch: {GameRules.Get("landclaim_groesse"):0} × {GameRules.Get("landclaim_groesse"):0} m, Bauteile {GameRules.Get("landclaim_schutz"):0} % so hart gegen Zombies.", _now, 6);
+                else OpenCraftWindow(it.Tag);
                 break;
             case IKind.Vending:
                 OpenVending(it.Tag);
@@ -4124,6 +4175,11 @@ public partial class Main : Node3D
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.2f, 0.16f, 0.14f), Material = _metalMat }, Position = new Vector3(-0.6f, 1.04f, 0.2f) });
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.08f, Height = 0.45f, Material = _metalMat }, Position = new Vector3(0.55f, 1.18f, -0.1f) });
         }
+        else if (st.Kind == StationKind.Landanspruch)
+        {
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.4f, 0), new Vector3(0.6f, 0.8f, 0.6f), _stoneMat, "Landanspruchsblock");
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.7f, 0.12f, 0.7f), Material = _metalMat }, Position = new Vector3(0, 0.86f, 0) });
+        }
         else if (st.Kind == StationKind.Betonmischer)
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.3f, 0), new Vector3(1.2f, 0.6f, 0.9f), _metalMat, "Betonmischer");
@@ -4359,6 +4415,18 @@ public partial class Main : Node3D
         if (ups > 0 && _hud != null) _hud.Message($"Stufe {_xp.Level} erreicht. Skillpunkte: {_xp.SkillPoints}.", _now, 5);
     }
 
+    private int _questDay = -1, _questDayCount;
+
+    /// <summary>Einstellung auftraege_je_tag (7DtD QuestProgressionDailyLimit, 0 = unbegrenzt): zählt diesen Auftrag zum Tagesfortschritt?
+    /// Aufträge über dem Limit geben weiter Belohnung und Erfahrung, aber keinen Händlerruf.</summary>
+    private bool QuestCountsToday()
+    {
+        int day = _clock.Day;
+        if (_questDay != day) { _questDay = day; _questDayCount = 0; }
+        _questDayCount++;
+        return GameRules.QuestDailyLimit <= 0 || _questDayCount <= GameRules.QuestDailyLimit;
+    }
+
     private string CompleteQuest(QuestDef q, Reward r, bool close = true)
     {
         if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { if (close) CloseDialog(); return "Das Auftragsgut fehlt im Rucksack."; }
@@ -4367,7 +4435,9 @@ public partial class Main : Node3D
         foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
         _quests.Complete(q, r);
         GainXp(Progression.QuestXp(q.Tier));
-        if (q.Trader >= 0) _traders[q.Trader].Rep += 1 + q.Tier / 2;   // Händlerruf
+        bool counts = QuestCountsToday();
+        if (q.Trader >= 0 && counts) _traders[q.Trader].Rep += 1 + q.Tier / 2;   // Händlerruf (Fortschritt der Stufe)
+        if (!counts) _hud.Message($"Tageslimit: Mehr als {GameRules.QuestDailyLimit} Aufträge am Tag bringen Belohnung, aber keinen Fortschritt.", _now, 6);
         if (close) CloseDialog();
         _hud.SetQuest(null);
         _hud.Message($"Belohnung: {r.Label}. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 6);

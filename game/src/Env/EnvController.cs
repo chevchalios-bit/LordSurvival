@@ -291,6 +291,15 @@ public partial class EnvController : Node3D
         WeatherKind.Nebel => "Nebel", WeatherKind.Gewitter => "Gewitter", _ => k.ToString(),
     };
 
+    /// <summary>Wetterwürfel. Einstellung „Stürme“ (7DtD StormFreq): Gewitter-Anteil 6 % × Faktor, die übrigen Wetter teilen den Rest im alten Verhältnis; 0 = nie Gewitter. Bei 100 % wie bisher.</summary>
+    public static WeatherKind PickWeather(double x, float storm)
+    {
+        if (storm == 1f)
+            return x < 0.38 ? WeatherKind.Klar : x < 0.62 ? WeatherKind.Bewoelkt : x < 0.82 ? WeatherKind.Regen : x < 0.94 ? WeatherKind.Nebel : WeatherKind.Gewitter;
+        double ps = Math.Clamp(0.06 * storm, 0.0, 0.6), k = (1.0 - ps) / 0.94;
+        return x < 0.38 * k ? WeatherKind.Klar : x < 0.62 * k ? WeatherKind.Bewoelkt : x < 0.82 * k ? WeatherKind.Regen : x < 1.0 - ps ? WeatherKind.Nebel : WeatherKind.Gewitter;
+    }
+
     /// <summary>Wetterwechsel über die Weltuhr. Gewitter wird eine Spielstunde vorher gewarnt.</summary>
     public string UpdateWeather(double nowHours)
     {
@@ -303,7 +312,7 @@ public partial class EnvController : Node3D
         else if (nowHours >= NextChangeHours)
         {
             double x = _rng.Next();
-            var next = x < 0.38 ? WeatherKind.Klar : x < 0.62 ? WeatherKind.Bewoelkt : x < 0.82 ? WeatherKind.Regen : x < 0.94 ? WeatherKind.Nebel : WeatherKind.Gewitter;
+            var next = PickWeather(x, LordSurvival.Core.GameRules.StormFreq);
             if (Weather == WeatherKind.Gewitter) msg = "Entwarnung: Das Gewitter zieht ab.";
             if (next == WeatherKind.Gewitter)
             {

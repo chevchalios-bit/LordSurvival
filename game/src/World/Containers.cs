@@ -17,6 +17,8 @@ public sealed class ContainerRec
     public string Name;
     public Dictionary<string, int> Items = new();
     public Dictionary<string, List<float[]>> Durables;
+    /// <summary>Spieltag der letzten Füllung (Einstellung beute_respawn); -1 = unbekannt (älterer Spielstand).</summary>
+    public int Day = -1;
 }
 
 /// <summary>
@@ -33,8 +35,9 @@ public sealed class Containers
     private readonly Dictionary<int, Inventory> _loot = new();     // nach ContainerInfo.Id
     private readonly Dictionary<int, Inventory> _storage = new();  // nach Stationsindex
     private readonly Dictionary<int, string> _names = new();
+    private readonly Dictionary<int, int> _lootDay = new();     // Spieltag der letzten Füllung je Beutekiste
 
-    public void Clear() { _loot.Clear(); _storage.Clear(); _names.Clear(); }
+    public void Clear() { _loot.Clear(); _storage.Clear(); _names.Clear(); _lootDay.Clear(); }
 
     /// <summary>Wurde die Kiste schon gefüllt (also einmal durchsucht)?</summary>
     public bool HasLoot(int id) => _loot.ContainsKey(id);
@@ -48,15 +51,29 @@ public sealed class Containers
 
     /// <summary>Bestand einer Beutekiste. Beim ersten Öffnen wird gewürfelt, danach bleibt es derselbe Bestand.</summary>
     /// <param name="lootStage">Beutestufe beim ersten Öffnen (R-X3: Spielerstufe, Biom, Ort-Stufe), wie in UL.</param>
-    public Inventory Loot(BuildingFactory.ContainerInfo info, int lootStage = 1)
+    public Inventory Loot(BuildingFactory.ContainerInfo info, int lootStage = 1, int day = -1)
     {
         if (_loot.TryGetValue(info.Id, out var box)) return box;
         box = new Inventory();
         int q = LootQuality(info, lootStage);
         foreach (var (k, v) in Inventory.RollLoot(info.Seed, info.Table, info.State, lootStage)) box.Add(k, v, q);
         _loot[info.Id] = box;
+        if (day >= 0) _lootDay[info.Id] = day;
         return box;
     }
+
+    /// <summary>Ist die durchsuchte Beutekiste fällig zum Neufüllen? (Einstellung beute_respawn = 7DtD LootRespawnDays, 0 = nie.)
+    /// Ohne gespeicherten Tag (älterer Spielstand) beginnt die Frist jetzt.</summary>
+    public bool Due(int id, int day)
+    {
+        int days = GameRules.LootRespawnDays;
+        if (days <= 0 || !_loot.ContainsKey(id)) return false;
+        if (!_lootDay.TryGetValue(id, out int d0)) { _lootDay[id] = day; return false; }
+        return day - d0 >= days;
+    }
+
+    /// <summary>Beutekiste zurücksetzen: der Inhalt wird beim nächsten Durchsuchen neu gewürfelt.</summary>
+    public void Reset(int id) { _loot.Remove(id); _lootDay.Remove(id); }
 
     public Inventory Storage(int station)
     {
@@ -96,9 +113,9 @@ public sealed class Containers
     }
 
     /// <summary>Fensterdaten einer Beutekiste (Tafel 6c, Facts nach Master 01d).</summary>
-    public ContainerData LootData(BuildingFactory.ContainerInfo info, WorldGen w, Action changed, int lootStage = 1)
+    public ContainerData LootData(BuildingFactory.ContainerInfo info, WorldGen w, Action changed, int lootStage = 1, int day = -1)
     {
-        var box = Loot(info, lootStage);
+        var box = Loot(info, lootStage, day);
         return new ContainerData
         {
             Box = box, Title = LootTitle(info.Table), Place = PlaceName(w, info.Pos, info.Table), Slots = LootSlots(info), Own = false,
@@ -107,7 +124,7 @@ public sealed class Containers
                 ("Ort", PlaceName(w, info.Pos, info.Table), null),
                 ("Durchsucht", "ja", null),
                 ("Schloss", "keins", null),
-                ("Neu gefüllt", "nein", UiStyle.Dim),
+                ("Neu gefüllt", GameRules.LootRespawnDays > 0 ? $"nach {GameRules.LootRespawnDays} Tagen" : "nein", UiStyle.Dim),
             },
             Changed = changed,
         };
@@ -135,7 +152,7 @@ public sealed class Containers
     public List<ContainerRec> Export()
     {
         var res = new List<ContainerRec>();
-        foreach (var (id, b) in _loot) res.Add(new ContainerRec { Loot = id, Items = new(b.Items), Durables = b.ExportDurables() });
+        foreach (var (id, b) in _loot) res.Add(new ContainerRec { Loot = id, Items = new(b.Items), Durables = b.ExportDurables(), Day = _lootDay.GetValueOrDefault(id, -1) });
         foreach (var (id, b) in _storage)
             if (b.Items.Count > 0 || _names.ContainsKey(id))
                 res.Add(new ContainerRec { Station = id, Name = _names.GetValueOrDefault(id), Items = new(b.Items), Durables = b.ExportDurables() });
@@ -152,7 +169,7 @@ public sealed class Containers
         {
             var b = new Inventory();
             b.AddAll(r.Items.Where(kv => Inventory.Defs.ContainsKey(kv.Key) && kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value), r.Durables);
-            if (r.Loot >= 0) _loot[r.Loot] = b;
+            if (r.Loot >= 0) { _loot[r.Loot] = b; if (r.Day >= 0) _lootDay[r.Loot] = r.Day; }
             else if (r.Station >= 0) { _storage[r.Station] = b; if (!string.IsNullOrEmpty(r.Name)) _names[r.Station] = r.Name; }
         }
     }

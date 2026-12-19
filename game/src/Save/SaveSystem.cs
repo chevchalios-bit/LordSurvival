@@ -36,7 +36,7 @@ public sealed class HordeRec
     public float[] RouteX, RouteZ;
 }
 
-public sealed class BackpackRec { public float X, Y, Z; public Dictionary<string, int> Items = new(); public Dictionary<string, List<float[]>> Durables; }
+public sealed class BackpackRec { public float X, Y, Z; public Dictionary<string, int> Items = new(); public Dictionary<string, List<float[]>> Durables; public bool Airdrop; }
 
 /// <summary>Eigener Kartenwegpunkt (Master v18 12a Karte).</summary>
 public sealed class WaypointRec { public string Name; public float X, Z; }
@@ -61,6 +61,9 @@ public sealed class SaveData
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
     public Dictionary<string, int> Rounds;   // Patronen im Magazin je Schusswaffe (W1 Makarov, Player.Rounds)
+    public double AirdropNext = -1;   // nächster Luftabwurf in Spielstunden (Einstellung luftabwurf), -1 = noch nicht geplant
+    public int AirdropCount;
+    public int QuestDay = -1, QuestDayCount;   // Aufträge mit Fortschritt am Spieltag (Einstellung auftraege_je_tag)
     public List<int> LootedContainers = new();
     public List<ContainerRec> Containers;   // Inhalt geöffneter Kisten und Lagerkisten (Board V9)
     public List<ZombieRec> Zombies = new();

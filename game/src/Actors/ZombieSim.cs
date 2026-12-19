@@ -242,6 +242,8 @@ public sealed partial class ZombieSim
     public readonly List<(int box, int zombie, float dmg)> BuildHits = new(64);
     /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
     public const float BlockDamage = 8f, BlockHitSec = 1.25f;
+    /// <summary>Einstellung Blockschaden durch Zombies (7DtD BlockDamageAI), für Blutmond-Gegner BlockDamageAIBM; 1 = Standard.</summary>
+    private float BlockFactor(int i) => BloodMark[i] == 1 ? GameRules.BlockDamageBloodMoon : GameRules.BlockDamageZombies;
 
     /// <summary>Wahrnehmungsfaktor der Art (Hör- und Sichtweite). „Wilde Wahrnehmung“ (Einstellung zombie_wahrnehmung: 0 aus, 1 nur Tag, 2 nur Nacht, 3 immer)
     /// gibt dazu den wild_bonus der Art. Nacht = Sichtweite des Spielers unter 25 m (wie beim Jagdtempo). Standard „aus“ = nur der Artfaktor.</summary>
@@ -373,7 +375,7 @@ public sealed partial class ZombieSim
                 if (Timer[i] <= 0 || Arrived(i, 1.5f)) { State[i] = HordeId[i] >= 0 ? ZState.Horde : ZState.Idle; Timer[i] = 6f; HomeX[i] = X[i]; HomeZ[i] = Z[i]; }
                 break;
             case ZState.Chase:
-                speed = Speed[i] * (p.SightRadius < 25f || ZombieSpecies.StatOf(Species[i], Variant[i]).DayLikeNight ? 3.6f * GameRules.ZombieSpeedNight : 3.0f * GameRules.ZombieSpeedDay); // nachts schneller; R-E1 einstellbar
+                speed = Speed[i] * (p.SightRadius < 25f || ZombieSpecies.StatOf(Species[i], Variant[i]).DayLikeNight ? 3.6f * GameRules.ZombieSpeedNight : 3.0f * GameRules.ZombieSpeedDay) * (BloodMark[i] == 1 ? GameRules.ZombieSpeedBloodMoon : 1f); // nachts schneller; R-E1 einstellbar, Blutmond-Faktor für Hordenzombies
                 if (Timer[i] <= 0)
                 {
                     // Spur verloren: Horde-Mitglieder kehren zum Zug zurück
@@ -513,7 +515,7 @@ public sealed partial class ZombieSim
             {
                 // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
                 AttackCd[i] = BlockHitSec;
-                BuildHits.Add((box, i, BlockDamage * ZombieSpecies.StatOf(Species[i], Variant[i]).Block));
+                BuildHits.Add((box, i, BlockDamage * ZombieSpecies.StatOf(Species[i], Variant[i]).Block * BlockFactor(i)));
             }
             Y[i] = GroundY(i, Y[i]);
         }
@@ -546,7 +548,7 @@ public sealed partial class ZombieSim
         if (op.Door)
         {
             if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
-            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage * ZombieSpecies.StatOf(Species[i], Variant[i]).Block)); }
+            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage * ZombieSpecies.StatOf(Species[i], Variant[i]).Block * BlockFactor(i))); }
             Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
             return false;
         }

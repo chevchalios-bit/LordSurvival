@@ -58,6 +58,7 @@ public sealed class Inventory
         ["kamin"] = new("kamin", "Kamin (Bausatz)", 24.0f, "im Rucksack aufstellen, rastet in eine Kaminöffnung ein"),
         ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
         ["lagerkiste"] = new("lagerkiste", "Lagerkiste (Bausatz)", 6.0f, "aufstellen: 30 Plätze zum Einlagern"),
+        ["landanspruch"] = new("landanspruch", "Landanspruchsblock (Bausatz)", 4.0f, "aufstellen: eigene Bauten im Umkreis halten Zombieschlägen länger stand (Einstellungen Größe und Schutz)"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),
         ["stein"] = new("stein", "Stein", 1.2f, "Rohstoff aus dem Boden (Spitzhacke)"),
         ["lehm"] = new("lehm", "Lehm", 1.0f, "Rohstoff aus dem Boden (Schaufel)"),

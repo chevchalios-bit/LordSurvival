@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using Godot;
@@ -158,6 +159,26 @@ public partial class SettingsWindow : DesignScreen
 
     private static readonly string[] OnOff = { "an", "aus" };
 
+    /// <summary>Spielregeln aus game/data/spieleinstellungen.json (R-E1), nur die eingebauten, nach Kategorie. Werte gehen in GameRules und nach „Übernehmen“ in user://spieleinstellungen.json.</summary>
+    private void SpielRegeln()
+    {
+        string cat = null;
+        foreach (var d in LordSurvival.Core.GameRules.D.Settings.Where(x => x.Wired && x.Key != "hordenzombies_je_spieler"))
+        {
+            if (d.Category != cat) { cat = d.Category; Group("Spielregeln · " + cat); }
+            var def = d; string key = d.Key; string tip = $"{d.Name}. Vorbild und Wirkung siehe Spielregeln (R-E1).";
+            float cur = LordSurvival.Core.GameRules.Get(key);
+            if (d.Type == "schalter") Seg(d.Name, tip, OnOff, cur > 0.5f ? 0 : 1, k => LordSurvival.Core.GameRules.Set(key, k == 0 ? 1 : 0));
+            else if (d.Type == "auswahl") Seg(d.Name, tip, d.Options, (int)cur, k => LordSurvival.Core.GameRules.Set(key, k));
+            else if (d.Range is { Length: 2 })
+            {
+                string unit = d.Type == "prozent" ? " %" : string.IsNullOrEmpty(d.Unit) ? "" : " " + d.Unit.Split(' ')[0];
+                float step = d.Range[1] - d.Range[0] > 100 ? 5f : 1f;
+                Slider(d.Name, tip, d.Range[0], d.Range[1], step, cur, v => LordSurvival.Core.GameRules.Set(key, v), v => $"{v:0}{unit}");
+            }
+        }
+    }
+
     private void Rebuild()
     {
         foreach (var c in _body.GetChildren()) { _body.RemoveChild(c); c.QueueFree(); }
@@ -263,6 +284,7 @@ public partial class SettingsWindow : DesignScreen
                     Slider("Hordenzombies je Spieler", "Höchstens so viele Blutmond-Zombies gleichzeitig je Spieler. Die Gruppenstufe kann weniger schicken, insgesamt sind es höchstens 150 (Leistungsgrenze).", 0, hs.Length - 1, 1, Math.Clamp(s.HordePerPlayer, 0, hs.Length - 1), v => s.HordePerPlayer = (int)v, v => hs[Math.Clamp((int)v, 0, hs.Length - 1)].ToString());
                 }
                 Seg("Autosicherung", "Fest nach Kapitel 13a: alle 5 Minuten, 10 Generationen.", new[] { "alle 5 min" }, 0, _ => { }, false, false);
+                SpielRegeln();
                 break;
         }
         Info(TabNames[_tab], "Zeile mit der Maus oder dem Controller wählen, um mehr zu erfahren.", false, false);

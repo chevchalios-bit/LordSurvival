@@ -37,6 +37,7 @@ public partial class Main
     internal void DebugTaste(InputEvent e)
     {
         if (e is not InputEventKey { Pressed: true, Echo: false } k) return;
+        if (!GameRules.DebugMenu) return;   // Einstellung debug_menue (F10 und F12)
         if (k.Keycode == Godot.Key.F12 && _playing) { Bericht("manuell", "Fehlerbericht von Hand (F12)", "Von Hand ausgelöst.", true); GetViewport().SetInputAsHandled(); return; }
         if (!_debugErlaubt || !_playing || _busy) return;
         if (k.Keycode == Godot.Key.F10 || (k.Keycode == Godot.Key.Escape && DebugOffen))

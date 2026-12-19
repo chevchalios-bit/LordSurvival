@@ -43,7 +43,7 @@ public static class Trade
     /// <summary>Grundwert je Gegenstand in Marken (Ankauf durch den Händler = 35 % davon, Verkauf = Wert × Preisfaktor).</summary>
     public static readonly Dictionary<string, int> Value = new()
     {
-        ["konserve"] = 12, ["wasser"] = 10, ["brunnenwasser"] = 3, ["verband"] = 14, ["schiene"] = 22, ["stoff"] = 4,
+        ["landanspruch"] = 300 /* Platzhalterwert, OFFEN: Vorbildwert nicht gelesen; wird nur nicht angeboten */, ["konserve"] = 12, ["wasser"] = 10, ["brunnenwasser"] = 3, ["verband"] = 14, ["schiene"] = 22, ["stoff"] = 4,
         ["schrott"] = 5, ["holz"] = 3, ["rohr"] = 18, ["vorschlaghammer"] = 140, ["spitzhacke"] = 95, ["schaufel"] = 60, ["axt"] = 80,
         ["sicherung"] = 40, ["antibiotika"] = 75, ["forschungsakte"] = 160, ["laborbesteck"] = 70,
         ["stein"] = 2, ["lehm"] = 2, ["naegel"] = 1, ["brett"] = 4, ["holzkohle"] = 4, ["blech"] = 12, ["kochtopf"] = 35, ["zement"] = 10,
@@ -88,9 +88,9 @@ public static class Trade
     public static int RepLevel(int rep) { int l = 0; for (int i = 1; i < RepSteps.Length; i++) if (rep >= RepSteps[i]) l = i; return l; }
     public static string RepName(int lvl) => lvl switch { 0 => "unbekannt", 1 => "bekannt", 2 => "geschätzt", 3 => "vertraut", _ => "Stammkunde" };
     public const int VolumePerRep = 150;
-    public static int SellPrice(Trader t, string id, int lvl = 0) => Math.Max(1, (int)MathF.Round(Value[id] * t.PriceFactor * (1f - 0.04f * lvl)));
+    public static int SellPrice(Trader t, string id, int lvl = 0) => Math.Max(1, (int)MathF.Round(Value[id] * t.PriceFactor * (1f - 0.04f * lvl) * GameRules.TraderPrice));   // Einstellung haendler_preise: Spieler zahlt mehr bei >100 %
     /// <summary>Ankaufspreis; 0 = zu wenig wert, der Händler nimmt es nicht (R-H3, z. B. einzelne Nägel).</summary>
-    public static int BuyPrice(Trader t, string id, int lvl = 0) => Math.Max(0, (int)MathF.Round(BuyBase(id) * 0.35f / t.PriceFactor * (1f + 0.04f * lvl)));
+    public static int BuyPrice(Trader t, string id, int lvl = 0) => Math.Max(0, (int)MathF.Round(BuyBase(id) * 0.35f / t.PriceFactor * (1f + 0.04f * lvl) / GameRules.TraderPrice));   // …und bekommt weniger
     /// <summary>Umsatz zählt zum Ruf: je 150 Marken ein Punkt.</summary>
     public static void AddVolume(TraderState st, int marken)
     {

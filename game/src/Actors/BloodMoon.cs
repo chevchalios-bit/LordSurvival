@@ -77,6 +77,8 @@ public static class BloodMoon
     public const int EndlessNum = 999;
     private static readonly int[] GroupFrom = { 0, 15, 40, 80 };   // vor S: S baut die Leiter daraus
     public static BloodMoonSettings S = new();
+    /// <summary>Einstellung „Blutmond“ an/aus (7DtD BloodMoonFrequency 0). Aus: keine Warnung und keine neue Nacht; eine laufende Nacht endet normal.</summary>
+    public static bool Enabled => GameRules.BloodMoonOn;
     /// <summary>Spieleinstellung „Hordenzombies je Spieler“ (wie Blood Moon Enemy Count im Vorbild, Lord 8.12.): höchstens so viele gleichzeitig je Spieler,
     /// zusätzlich zur Stufenleiter und zur Weltobergrenze AliveMax. Standard 64, höchstens 150 (Lord 8.12. 09:09, Nachtrag L).</summary>
     public static int EnemyCount = 64;
@@ -222,6 +224,7 @@ public static class BloodMoon
     public static BloodMoonPhase Phase(BloodMoonState s, double gameMinutes)
     {
         if (s.ActiveDay >= 0) return BloodMoonPhase.Night;
+        if (!Enabled) return BloodMoonPhase.None;
         int d = DayOf(gameMinutes);
         if (d == s.NextDay && HourOf(gameMinutes) >= WarnHour) return BloodMoonPhase.Warning;
         return BloodMoonPhase.None;
@@ -249,7 +252,7 @@ public static class BloodMoon
         if (s.ActiveDay < 0)
         {
             var (st, en) = NightOf(s.NextDay);
-            if (gameMinutes >= st && gameMinutes < en && s.DoneDay != s.NextDay)
+            if (Enabled && gameMinutes >= st && gameMinutes < en && s.DoneDay != s.NextDay)
             {
                 s.ActiveDay = s.NextDay;
                 s.GroupLevel = GroupLevel(day, kills, questsDone);

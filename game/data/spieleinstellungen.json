@@ -13,7 +13,8 @@
     6
    ],
    "vorbild": "7DtD GameDifficulty 0–5",
-   "eingebaut": false
+   "eingebaut": false,
+   "hinweis": "Mechanismus eingebaut (Tabelle schwierigkeit_stufen, wirkt auf Schaden erhalten/gegeben). OFFEN: die Faktoren des Vorbilds stehen nicht in den lesbaren Dateien; bis Lord sie liefert gilt Faktor 1. Darum eingebaut=false."
   },
   {
    "schluessel": "spielerschaden_gegeben",
@@ -80,14 +81,14 @@
    "name": "Tageslicht",
    "kategorie": "Zeit",
    "typ": "zahl",
-   "standard": 16,
+   "standard": 14,
    "bereich": [
     12,
     20
    ],
    "einheit": "Stunden",
-   "vorbild": "7DtD DayLightLength",
-   "eingebaut": false
+   "vorbild": "7DtD DayLightLength (Standard 14 h = bisherige Uhr 6–20 Uhr; 7DtD-Standard 18 h – Lords Entscheid offen)",
+   "eingebaut": true
   },
   {
    "schluessel": "blutmond_intervall",
@@ -156,8 +157,8 @@
    "typ": "auswahl",
    "standard": "64",
    "vorbild": "7DtD „Blood Moon Enemy Count“; Lord 8.12. 09:09: Standard 64, höchstens 150 (Nachtrag L); Deckel blutmond_gegner_max",
-   "eingebaut": false,
-   "wirkt_auf": "liefert die Gegner-KI in PR #40 (UI/Menu GameSettings.HordePerPlayer, BloodMoon.EnemyCountSteps); hier nur gelistet",
+   "eingebaut": true,
+   "wirkt_auf": "BloodMoon.EnemyCount (GameRules.Apply); das Menü (GameSettings.HordePerPlayer) gilt, solange der Schlüssel nicht gesetzt ist",
    "optionen": [
     "4",
     "6",
@@ -179,7 +180,7 @@
    "kategorie": "Blutmond",
    "typ": "schalter",
    "standard": true,
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "zombie_tempo_tag",
@@ -223,7 +224,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD ZombieBMMove",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "wanderhorden",
@@ -276,8 +277,8 @@
     60
    ],
    "einheit": "Tage (0 = nie)",
-   "vorbild": "7DtD LootRespawnDays",
-   "eingebaut": false
+   "vorbild": "7DtD LootRespawnDays (7DtD-Standard 7 Tage, hier Standard 0 = nie wie bisher)",
+   "eingebaut": true
   },
   {
    "schluessel": "luftabwurf",
@@ -290,8 +291,9 @@
     7
    ],
    "einheit": "Tage (0 = aus)",
-   "vorbild": "7DtD AirDropFrequency",
-   "eingebaut": false
+   "vorbild": "7DtD AirDropFrequency (7DtD-Standard 72 Spielstunden = 3 Tage, hier Standard 0 = aus wie bisher)",
+   "eingebaut": true,
+   "wirkt_auf": "Main.UpdateAirdrop (Kiste als Rucksack, Inhalt Tabelle „lager“ = OFFEN)"
   },
   {
    "schluessel": "luftabwurf_markierung",
@@ -300,7 +302,7 @@
    "typ": "schalter",
    "standard": true,
    "vorbild": "7DtD AirDropMarker",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "hunger_faktor",
@@ -377,7 +379,7 @@
     "alles"
    ],
    "vorbild": "7DtD DropOnQuit",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "wiedereinstieg_gesundheit",
@@ -409,7 +411,6 @@
    "eingebaut": true,
    "wirkt_auf": "PlayerXp.DeathPenalty (nimmt Prozent der Erfahrung der laufenden Stufe, nie eine Stufe)"
   },
-
   {
    "schluessel": "blockschaden_spieler",
    "name": "Blockschaden durch Spieler",
@@ -422,7 +423,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamagePlayer",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "blockschaden_zombies",
@@ -436,7 +437,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamageAI",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "blockschaden_blutmond",
@@ -450,7 +451,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD BlockDamageAIBM",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "landclaim_groesse",
@@ -464,7 +465,8 @@
    ],
    "einheit": "m",
    "vorbild": "7DtD LandClaimSize",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Main.ClaimDivisor (Landanspruchsblock als Station, Bezugsquelle OFFEN)"
   },
   {
    "schluessel": "landclaim_schutz",
@@ -478,7 +480,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD LandClaimOnlineDurabilityModifier",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "auftraege_je_tag",
@@ -491,8 +493,8 @@
     20
    ],
    "einheit": "(0 = unbegrenzt)",
-   "vorbild": "7DtD QuestProgressionDailyLimit",
-   "eingebaut": false
+   "vorbild": "7DtD QuestProgressionDailyLimit (7DtD-Standard 4, hier 0 = unbegrenzt wie bisher)",
+   "eingebaut": true
   },
   {
    "schluessel": "haendler_preise",
@@ -506,7 +508,7 @@
    ],
    "einheit": "%",
    "vorbild": "eigen",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "sturm_haeufigkeit",
@@ -520,7 +522,7 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD StormFreq (2.0)",
-   "eingebaut": false
+   "eingebaut": true
   },
   {
    "schluessel": "biom_fortschritt",
@@ -529,7 +531,8 @@
    "typ": "schalter",
    "standard": true,
    "vorbild": "7DtD BiomeProgression",
-   "eingebaut": false
+   "eingebaut": false,
+   "hinweis": "OFFEN: Biom-Gefahren (Strahlung, Kälte, Hitze) gibt es im Spiel noch nicht; die Gefahrenwerte stehen in buffs.xml des Vorbilds (nicht gelesen, Gerät getrennt). Nichts gebaut, nichts geraten."
   },
   {
    "schluessel": "debug_menue",
@@ -538,7 +541,7 @@
    "typ": "schalter",
    "standard": true,
    "vorbild": "7DtD Debug-Menü/Creative-Menü (nur für Tests)",
-   "eingebaut": false,
+   "eingebaut": true,
    "hinweis": "Standard AN, solange das Grundgerüst entsteht (Lord 8.12.). Heute über die Projekteinstellung lordsurvival/debug/menue (project.godot) abschaltbar; für ein Release auf AUS stellen. Automatische Fehlerberichte laufen unabhängig davon (aus nur mit LS_FEHLERBERICHTE=aus)."
   }
  ],
@@ -575,6 +578,47 @@
      "alle"
     ],
     "standard": "50"
+   }
+  ]
+ },
+ "schwierigkeit_stufen": {
+  "_info": "Schwierigkeit 1..6 (7DtD GameDifficulty 0–5, Standard Stufe 3). Die Faktoren stehen NICHT in den 7-Days-Dateien (serverconfig.xml/Data/Config nennen nur den Bereich 0–5), sie sind im Programmcode des Vorbilds. OFFEN: Werte aus Lords Quelle (7DtD-Spielcode/Wiki, UL) eintragen. Bis dahin null = Faktor 1, nichts geraten. Faktoren wirken zusätzlich zu spielerschaden_gegeben/_erhalten.",
+  "stufen": [
+   {
+    "stufe": 1,
+    "name": "Sehr leicht",
+    "schaden_erhalten": null,
+    "schaden_gegeben": null
+   },
+   {
+    "stufe": 2,
+    "name": "Leicht",
+    "schaden_erhalten": null,
+    "schaden_gegeben": null
+   },
+   {
+    "stufe": 3,
+    "name": "Normal",
+    "schaden_erhalten": 1.0,
+    "schaden_gegeben": 1.0
+   },
+   {
+    "stufe": 4,
+    "name": "Schwer",
+    "schaden_erhalten": null,
+    "schaden_gegeben": null
+   },
+   {
+    "stufe": 5,
+    "name": "Sehr schwer",
+    "schaden_erhalten": null,
+    "schaden_gegeben": null
+   },
+   {
+    "stufe": 6,
+    "name": "Wahnsinn",
+    "schaden_erhalten": null,
+    "schaden_gegeben": null
    }
   ]
  }
