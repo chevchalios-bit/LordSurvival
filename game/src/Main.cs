@@ -3898,7 +3898,6 @@ public partial class Main : Node3D
 
     private void TickCrafting(float minutes)
     {
-        Craft.OnResearch = k => { if (_known.Add(k)) _hud.Message($"Erforscht: {Craft.Knowledge[k].name}.", _now, 6); };
         foreach (var o in Craft.Tick(_hand, minutes, _player.Inv))
             _hud.Message($"Fertig: {o.n} × {Inventory.Defs[o.id].Name}.", _now, 3);
         for (int i = 0; i < _stations.Count; i++)

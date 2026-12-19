@@ -47,9 +47,6 @@
     { "id": "seil",       "name": "Seil",            "masse": 0.3, "nutzung": "Zum Binden von Werkzeug und Bausätzen" },
     { "id": "harz",       "name": "Harz",            "masse": 0.1, "wert": 3, "nutzung": "Klebstoff aus Bäumen" },
     { "id": "klebeband",  "name": "Klebeband",       "masse": 0.2, "nutzung": "Zum Flicken und Binden" },
-    { "id": "papier",           "name": "Papier",           "masse": 0.05, "wert": 1, "nutzung": "Zerlegen an der Werkbank ergibt Forschungspunkte" },
-    { "id": "forschungspunkt",  "name": "Forschungspunkt",  "masse": 0.01, "nutzung": "Wird beim Erforschen verbraucht" },
-    { "id": "forschung_ergebnis","name": "Forschungsergebnis","masse": 0, "nutzung": "Kein Gegenstand: schaltet Wissen frei" },
     { "id": "ausbau_stufe", "name": "Stationsausbau", "masse": 0, "nutzung": "Hebt die Stufe der Station (kein Gegenstand)" },
     { "id": "brennofen",  "name": "Brennofen (Bausatz)",  "masse": 20, "nutzung": "Station: Ziegel, Kalk, Glas, Holzkohle", "station": "Brennofen" },
     { "id": "schmelzofen","name": "Schmelzofen (Bausatz)","masse": 25, "nutzung": "Station: Erze und Schrott zu Barren, Legierungen", "station": "Schmelzofen" },
@@ -124,15 +121,6 @@
     { "id": "ausbau_chemie_2", "name": "Ausbau auf Stufe 2", "station": "Chemie", "ein": {"glas": 4, "blech": 4, "rohr": 2}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
     { "id": "ausbau_chemie_3", "name": "Ausbau auf Stufe 3", "station": "Chemie", "ein": {"glas": 8, "kupferdraht": 4, "stahlbarren": 1}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 },
     { "id": "ausbau_brennofen_2", "name": "Ausbau auf Stufe 2", "station": "Brennofen", "ein": {"ziegel": 10, "zement": 2, "blech": 2}, "aus": ["ausbau_stufe", 1], "minuten": 60, "kategorie": "Ausbau", "stufe": 1 },
-    { "id": "ausbau_brennofen_3", "name": "Ausbau auf Stufe 3", "station": "Brennofen", "ein": {"ziegel": 14, "zement": 3, "stahlbarren": 2}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 },
-
-    { "id": "forschen_schmieden", "name": "Erforschen: Schmieden", "station": "Werkbank", "ein": { "forschungspunkt": 8 }, "aus": ["forschung_ergebnis", 1], "minuten": 40, "kategorie": "Forschung", "stufe": 1 },
-    { "id": "forschen_baustoffkunde", "name": "Erforschen: Baustoffkunde", "station": "Werkbank", "ein": { "forschungspunkt": 10 }, "aus": ["forschung_ergebnis", 1], "minuten": 50, "kategorie": "Forschung", "stufe": 1 },
-    { "id": "forschen_arznei", "name": "Erforschen: Arznei herstellen", "station": "Chemie", "ein": { "forschungspunkt": 10 }, "aus": ["forschung_ergebnis", 1], "minuten": 50, "kategorie": "Forschung", "stufe": 1 },
-    { "id": "forschen_metallurgie", "name": "Erforschen: Metallurgie", "station": "Werkbank", "ein": { "forschungspunkt": 12 }, "aus": ["forschung_ergebnis", 1], "minuten": 60, "kategorie": "Forschung", "stufe": 2, "wissen": "schmieden" },
-    { "id": "forschen_elektrik", "name": "Erforschen: Elektrik", "station": "Werkbank", "ein": { "forschungspunkt": 15 }, "aus": ["forschung_ergebnis", 1], "minuten": 75, "kategorie": "Forschung", "stufe": 2, "wissen": "schmieden" },
-    { "id": "forschen_schiesspulver", "name": "Erforschen: Schießpulver", "station": "Chemie", "ein": { "forschungspunkt": 20 }, "aus": ["forschung_ergebnis", 1], "minuten": 100, "kategorie": "Forschung", "stufe": 2, "wissen": "arznei" },
-    { "id": "zerlegen_papier", "name": "Papier zerlegen (5)", "station": "Werkbank", "ein": { "papier": 5 }, "aus": ["forschungspunkt", 1], "minuten": 5, "kategorie": "Forschung" },
-    { "id": "zerlegen_akte", "name": "Forschungsakte zerlegen (8)", "station": "Werkbank", "ein": { "forschungsakte": 1 }, "aus": ["forschungspunkt", 8], "minuten": 10, "kategorie": "Forschung" }
+    { "id": "ausbau_brennofen_3", "name": "Ausbau auf Stufe 3", "station": "Brennofen", "ein": {"ziegel": 14, "zement": 3, "stahlbarren": 2}, "aus": ["ausbau_stufe", 1], "minuten": 120, "kategorie": "Ausbau", "stufe": 2 }
   ]
 }
