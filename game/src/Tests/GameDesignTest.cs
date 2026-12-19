@@ -286,6 +286,10 @@ public static class GameDesignTest
         }
         bool schrott = Craft.All.Any(r => r.Station == StationKind.Schmelzofen && r.In.Any(x => x.id == "schrott") && r.Out.id == "eisenbarren");
         if (!schrott) problems.Add("Schrott nicht einschmelzbar");
+        // Steinzeit-Start (M4-13): Axt, Hacke, Schaufel aus der Hand, ohne Schmiede, schlechtere Güte als an der Schmiede
+        foreach (var tool in new[] { "axt", "spitzhacke", "schaufel" })
+            if (!Craft.All.Any(r => r.Out.id == tool && r.Station == StationKind.Hand && r.In.All(x => x.id is "holz" or "stein" or "seil"))) problems.Add($"{tool}: kein Handrezept");
+        if (Craft.QualityOf(StationKind.Hand) >= Craft.QualityOf(StationKind.Schmiede)) problems.Add("Handgüte nicht schlechter als Schmiede");
         foreach (var e in new[] { "eisenbarren", "kupferbarren", "zinnbarren", "zinkbarren", "bleibarren", "aluminiumbarren", "goldbarren", "silberbarren", "bronzebarren", "messingbarren", "stahlbarren", "glas", "kalk", "leder", "poekelfleisch" })
             if (!Craft.All.Any(r => r.Out.id == e)) problems.Add($"{e}: kein Rezept");
         return (problems.Count == 0, problems.Count == 0 ? $"{RecipeChains.Items.Count} Gegenstände, {RecipeChains.Recipes.Count} Rezepte, 6 Stationen, alles erreichbar" : string.Join("; ", problems.Take(8)));
