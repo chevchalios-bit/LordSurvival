@@ -94,6 +94,8 @@ public sealed class Structure
     public bool CastShadow = true;
     public bool PlayerBuilt;        // eigene Bauten (gespeichert über BaseBuilder, nicht über PieceHp)
     public Action<int> OnKilled;    // je entferntem Teil
+    /// <summary>Für alle gebauten Strukturen: Teil zerbrochen (Brocken im Körperpool, Physics.CorpsePhysics, Kap. 04d). null = aus.</summary>
+    public static Action<Structure, Piece> Broken;
     public float VisibilityEnd;     // 0 = unbegrenzt
     public readonly List<Piece> Pieces = new();
     private Dictionary<int, List<int>> _dependents;
@@ -166,10 +168,14 @@ public sealed class Structure
         Body = new StaticBody3D { Name = "Kollision" };
         Body.SetMeta("structure", Id);
         Root.AddChild(Body);
+        // Netz (mit Außenanalyse Stufe 6) im Hintergrund bauen, während der Hauptfaden die Kollision anlegt (Regel R, Code-QS 15.12.):
+        // BuildArrays ist rein (läuft auch beim Umbau nach Schaden im Task), Godot-Objekte entstehen erst in Upload.
+        var snap = Pieces.ToArray();
+        var netz = Task.Run(() => BuildArrays(snap, null));
         _batch = true;
         foreach (var p in Pieces) if (p.Alive && p.Collide) AttachShape(p);
         _batch = false; FlushChunks();
-        Upload(BuildArrays(Pieces, null), null);
+        Upload(netz.Result, null);
         return Root;
     }
 
@@ -322,6 +328,7 @@ public sealed class Structure
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
+        AussenFlaechen aussen = null;   // Stufe 6: außen/innen je Fläche (CUSTOM0.r), erst bei der ersten Hausfläche aufgebaut
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
@@ -342,7 +349,7 @@ public sealed class Structure
                     if (!res.TryGetValue(tkey, out var tb)) res[tkey] = tb = new MeshBuilder();
                     int tstart = tb.Count;
                     Blocks.Mesh(tb, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), tf);
-                    if (p.Haus != 0) { b.Custom0(start, 0, p.Haus, 0, 0); tb.Custom0(tstart, 0, p.Haus, 0, 0); }
+                    if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); aussen.Markiere(tb, tstart, p.Haus); } else { b.Custom0(start, 0, p.Haus, 0, 0); tb.Custom0(tstart, 0, p.Haus, 0, 0); } }
                     continue;
                 }
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
@@ -369,7 +376,7 @@ public sealed class Structure
                     ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
                 }
             }
-            if (p.Haus != 0) b.Custom0(start, 0, p.Haus, 0, 0);
+            if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); } else b.Custom0(start, 0, p.Haus, 0, 0); }
         }
         return res;
     }
@@ -584,6 +591,7 @@ public sealed class Structure
             if (q.ShapeOwner != Piece.NoShape) { Body?.RemoveShapeOwner(q.ShapeOwner); _ownerPiece.Remove(q.ShapeOwner); q.ShapeOwner = Piece.NoShape; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
+            if (_built) Broken?.Invoke(this, q);
             if (!_dependents.TryGetValue(q.Id, out var deps)) continue;
             foreach (int d in deps)
             {

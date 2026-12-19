@@ -26,6 +26,8 @@ public sealed partial class ZombieSim
     private readonly float[] _leanVP = new float[Capacity], _leanVR = new float[Capacity];
     /// <summary>Schub beim Stolpern (m/s, Welt).</summary>
     private readonly float[] _pushX = new float[Capacity], _pushZ = new float[Capacity];
+    /// <summary>Letzter Treffer: Richtung (Schlag weg vom Angreifer) mal Wucht; gibt der Leiche im Körperpool den Stoß (Kap. 10f).</summary>
+    private readonly float[] _kickX = new float[Capacity], _kickZ = new float[Capacity];
     /// <summary>Blickrichtung beim Fallen: Die Figur fällt vom Treffer weg (Renderer dreht den Fall-Clip danach).</summary>
     public readonly float[] FallHeading = new float[Capacity];
     /// <summary>1 = fällt nach vorn auf den Bauch (Treffer von hinten), 0 = rückwärts.</summary>
@@ -108,7 +110,8 @@ public sealed partial class ZombieSim
         d2 = d2.Normalized();
         float force = damage * MathF.Max(0f, wucht);   // Wucht je Waffe skaliert nur die Reaktion
         float imp = Impulse(w, force);
-        float hpFrac = Math.Clamp(Hp[i] / 100f, 0f, 1f);
+        _kickX[i] = d2.X * imp; _kickZ[i] = d2.Y * imp;
+        float hpFrac = Math.Clamp(Hp[i] / (HpMax[i] > 0f ? HpMax[i] : 100f), 0f, 1f);
         var kind = Decide(zone, w, force, hpFrac, (float)rnd.NextDouble());
         // Bein gerade verloren: fällt immer
         if (!crawlBefore && (Maimed[i] & MaimCrawl) != 0) kind = ReactKind.Down;
@@ -199,7 +202,7 @@ public sealed partial class ZombieSim
     {
         React[i] = ReactKind.None; ReactT[i] = 0; ReactLen[i] = 0;
         LeanPitch[i] = LeanRoll[i] = _leanVP[i] = _leanVR[i] = 0;
-        _pushX[i] = _pushZ[i] = 0; Maimed[i] = 0; FallHeading[i] = 0; FallFwd[i] = 0;
+        _pushX[i] = _pushZ[i] = 0; _kickX[i] = _kickZ[i] = 0; Maimed[i] = 0; FallHeading[i] = 0; FallFwd[i] = 0;
     }
 
     /// <summary>Dauer des Aufstehens (s): Fall-Clip rückwärts.</summary>

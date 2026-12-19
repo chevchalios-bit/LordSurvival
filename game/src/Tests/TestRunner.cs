@@ -75,6 +75,12 @@ public static partial class TestRunner
         Run(PhysicsCapRestore);
         Run(VfxAtlasWarm);
         Run(ObstaclePushOutCells);
+        Run(FlowFieldTest);
+        Run(FlowFieldSampleBudget);
+        Run(BodyPoolPolicyTest);
+        Run(CorpseBodyLink);
+        Run(BodyPoolLive);
+        Run(CorpseDeathInTick);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -106,6 +112,16 @@ public static partial class TestRunner
         Run(HausKennungTest);
         Run(VorbildHpTest);
         Run(SeatingTest);
+        Run(FahrradFahrmodell);
+        Run(FahrradTeileUndRezept);
+        Run(MotorradFahrwerte);
+        Run(MotorradBenzinUndTeile);
+        Run(MotorradModell);
+        Run(MotorradAufkleber);
+        Run(VierradPhysikKern);
+        Run(QuadWerteUndModell);
+        Run(FahrzeugVerdrahtung);
+        Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
@@ -171,11 +187,16 @@ public static partial class TestRunner
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
+        foreach (var (n, ok, d) in AusruestungTest.Run()) Check(n, ok, d);   // Ausrüstungsfenster nach Lords Muster 17.12.
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
+        if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } ltT || ltT.Contains("AnimTor")) foreach (var (n, ok, d) in AnimTorTest.Run()) Check(n, ok, d);   // animierte Tore/Türen (Spiel-Thread 15.12.)
+        foreach (var (n, ok, d) in ZombieArtenTest.Run()) Check(n, ok, d);   // Zombie-Arten als Daten (R28 vorgezogen, Lord 17.12.)
+        foreach (var (n, ok, d) in VerwitterungTest.Run()) Check(n, ok, d);   // Stufe 6 Endgrafik: Außenflächen für Wetterspuren (TA)
         foreach (var (n, ok, d) in LordSurvival.Power.StromTest.Run()) Check(n, ok, d);   // Strom, Fallen, Geschütze (Game Designer, Kap. 11/10g, Lord 15.12.)
         foreach (var (n, ok, d) in BaumScanTest.Run()) Check(n, ok, d);   // Stufe 5 Endgrafik: Scan-Birken + Impostor (TA)
         foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in MusterhausTest.Run()) Check(n, ok, d);   // Musterhaus R1f: Zaun, Brennzelle, Straße (Lord 9.12.)
+        foreach (var (n, ok, d) in PoiPrefabTest.Run()) Check(n, ok, d);   // POI-Prefab Stufe 1: ls-poi JSON, Rundlauf, Prüfer (Lord 13.12.)
         foreach (var (n, ok, d) in GeneratorMatsTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in EndgrafikTest.Run()) Check(n, ok, d);   // Endgrafik Stufe 2/3 (Master v19 04a/04b, Nachtrag M)   // Musterhaus-Baustoffe nur für den Generator (Ober-QS 9.12.)   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
@@ -940,10 +961,14 @@ public static partial class TestRunner
         var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16}");
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
-        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
+        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"{Plattform} 2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0x37ED131BE1B3426AUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
-    const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
+    // Plattformabhängige Referenzen (Lord 15.12., Option B): MathF.Sin/Cos/Pow/Exp liefern unter Windows (ucrt) andere letzte Bits als unter Linux (glibc);
+    // der Hash läuft über die Roh-Bits. Linux = Einfrierstand 6.-8.12., Windows = Stand i5-13600KF (gleicher Code f4c1708 gemessen). 1.9 gilt auf beiden.
+    static readonly string Plattform = OperatingSystem.IsWindows() ? "Windows" : "Linux";
+    static readonly ulong Hash30 = OperatingSystem.IsWindows() ? 0x80132D62BE0642D5UL : 0x37ED131BE1B3426AUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
+    static readonly ulong OldHash20 = OperatingSystem.IsWindows() ? 0xDE448B7947810C36UL : 0xF7177D24607FA1B2UL;
+    const ulong OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
     {
@@ -2457,12 +2482,13 @@ public static partial class TestRunner
         var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
         if (old.BlockHouses || old.Settlements.Any(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation || b.State != PoiState.Intakt))) problems.Add("ls-gen-2.5 verändert");
         // B20: Grundwelt von ls-gen-2.5 bleibt bit-gleich (Höhen-Hash LORD-16 vor den POIs)
-        if (old.HeightHash() != 0x02F5917BF13C9C20UL) problems.Add($"ls-gen-2.5 Höhen-Hash {old.HeightHash():X16} statt 02F5917BF13C9C20");
+        ulong hash25 = OperatingSystem.IsWindows() ? 0x28A3D1D9257B409AUL : 0x02F5917BF13C9C20UL;
+        if (old.HeightHash() != hash25) problems.Add($"ls-gen-2.5 Höhen-Hash ({Plattform}) {old.HeightHash():X16} statt {hash25:X16}");
         // Ober-QS 8.12.: ls-gen-3.0 ist mit dem Merge von #18 eingefroren (gespeicherte 3.0-Welten) → Gelände nach Abtrag und Gebäudeplan bit-gleich
         var v30 = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.0" });
         ulong h30 = v30.FinalHeightHash();
         foreach (var hb in v30.Houses) { h30 ^= (ulong)hb.Kind * 31 + (ulong)hb.State * 7 + (ulong)(hb.Porch + 3 * (hb.AnnexSide + 1) + 17 * (hb.GarageSide + 1)) + (ulong)BitConverter.SingleToInt32Bits(hb.Center.X) * 131 + (ulong)BitConverter.SingleToInt32Bits(hb.Center.Y); h30 *= 1099511628211UL; }
-        if (h30 != Hash30) problems.Add($"ls-gen-3.0 verändert: Hash {h30:X16} statt {Hash30:X16}");
+        if (h30 != Hash30) problems.Add($"ls-gen-3.0 verändert ({Plattform}): Hash {h30:X16} statt {Hash30:X16}");
         // Möbel in Blockhäusern: jedes gut erhaltene Wohnhaus und jede Tankstelle hat mindestens zwei Möbel, Tankstelle Regal und Theke
         foreach (var seed in new[] { "LORD-16", "E5", "F6" })
         {
@@ -2813,7 +2839,15 @@ public static partial class TestRunner
             if (mb.C0.Count > mb.Count * 4) problems.Add($"CUSTOM0 {mb.C0.Count} Byte für {mb.Count} Punkte");
             while (mb.C0.Count < mb.Count * 4) mb.C0.Add(0);   // wie Commit: fehlende Punkte = 0
             int withH = 0, zero = 0, other = 0;
-            for (int i = 0; i < mb.C0.Count / 4; i++) { byte g = mb.C0[i * 4 + 1]; if (g == h) withH++; else if (g == 0) zero++; else other++; if (mb.C0[i * 4] != 0 || mb.C0[i * 4 + 2] != 0 || mb.C0[i * 4 + 3] != 0) other++; }
+            for (int i = 0; i < mb.C0.Count / 4; i++)
+            {
+                byte g = mb.C0[i * 4 + 1]; if (g == h) withH++; else if (g == 0) zero++; else other++;
+                // Stufe 6 (TA 15.12., VerwitterungTest): Hausflächen tragen r = außen (0/255), b = Höhe über Gelände, a = Abstand unter
+                // der Abtropfkante; Flächen ohne Haus bleiben in allen Nebenkanälen 0
+                byte r = mb.C0[i * 4];
+                if (g == 0 && (r != 0 || mb.C0[i * 4 + 2] != 0 || mb.C0[i * 4 + 3] != 0)) other++;
+                if (g == h && r != 0 && r != 255) other++;
+            }
             if (withH != 36 || zero != 36 || other != 0) problems.Add($"Punkte mit Kennung {withH}, ohne {zero}, falsch {other} (erwartet 36/36/0)");
         }
         // Kennung fest je Lage und gestreut

@@ -74,6 +74,26 @@ public sealed class Inventory
         ["bau_beton_boden"] = new("bau_beton_boden", "Betonboden", 4.0f, "Bauteil, setzen mit B"),
         ["bau_beton_wand"] = new("bau_beton_wand", "Betonwand", 4.0f, "Bauteil, setzen mit B"),
         ["ziegel"] = new("ziegel", "Ziegel", 0.8f, "Werkstoff: gebrannter Lehm, für Ziegelbauteile"),
+        // Fahrrad (Master v19 Kap. 11h/11i, Lord 15.12.): Teile wie im Vorbild (Rahmen, Lenker, 2 Räder) plus Kette als Pflichtteil
+        ["fahrrad"] = new("fahrrad", "Fahrrad", 17.0f, "aufstellen; E aufsteigen, E halten aufheben"),
+        ["fahrradrahmen"] = new("fahrradrahmen", "Fahrradrahmen", 3.2f, "Fahrzeugteil (Passform Fahrrad)"),
+        ["fahrradlenker"] = new("fahrradlenker", "Fahrradlenker", 1.0f, "Fahrzeugteil (Passform Fahrrad), mit Bremsen"),
+        ["fahrradrad"] = new("fahrradrad", "Fahrradrad", 2.0f, "Fahrzeugteil (Passform Fahrrad), Rad mit Reifen"),
+        ["fahrradkette"] = new("fahrradkette", "Fahrradkette", 0.4f, "Fahrzeugteil (Passform Fahrrad)"),
+        // Motorrad (Master v19 Kap. 11h/11i, Lord 15.12.): Teile wie im Vorbild 7 Days (Rahmen, Lenker, 2 Räder, Motor, Batterie) plus Tank;
+        // Gewicht als Gegenstand wie im Vorbild tragbar gehalten (echt ~120 kg), Benzin 1 Stück = 1 Liter
+        ["quad"] = new("quad", "Quad", 60.0f, "aufstellen; E aufsteigen (tankt Benzin aus dem Gepäck), E halten aufheben"),
+        ["quadrahmen"] = new("quadrahmen", "Quadrahmen", 20.0f, "Fahrzeugteil (Passform Quad), Rohrrahmen mit Gepäckträgern"),
+        ["quadrad"] = new("quadrad", "Quadrad", 9.0f, "Fahrzeugteil (Passform Quad), Geländereifen 25 Zoll auf Felge"),
+        ["motorrad"] = new("motorrad", "Motorrad", 40.0f, "aufstellen; E aufsteigen (tankt Benzin aus dem Gepäck), E halten aufheben"),
+        ["motorradrahmen"] = new("motorradrahmen", "Motorradrahmen", 12.0f, "Fahrzeugteil (Passform Motorrad), mit Tank"),
+        ["motorradlenker"] = new("motorradlenker", "Motorradlenker", 3.0f, "Fahrzeugteil (Passform Motorrad), mit Bremsen"),
+        ["motorradrad"] = new("motorradrad", "Motorradrad", 8.0f, "Fahrzeugteil (Passform Motorrad), Rad mit Stollenreifen"),
+        ["motorradmotor"] = new("motorradmotor", "Motorradmotor", 25.0f, "Fahrzeugteil (Passform Motorrad), Einzylinder mit Getriebe"),
+        ["aufkleber_rabe"] = new("aufkleber_rabe", "Tankaufkleber Rabe", 0.05f, "Handgemalter Rabe vor blassem Mond, für den Motorradtank. Benutzen, während man auf das Motorrad schaut."),
+        ["aufkleber_rabenmark"] = new("aufkleber_rabenmark", "Tankaufkleber Rabenmark Rider", 0.05f, "Club-Abzeichen „Rabenmark Rider“ mit Rabenschädel, 1987. Benutzen, während man auf das Motorrad schaut."),
+        ["batterie"] = new("batterie", "Batterie", 4.0f, "Fahrzeugteil (Motorrad, später Pkw)"),
+        ["benzin"] = new("benzin", "Benzin", 0.75f, "1 Liter; Motorrad tankt beim Aufsteigen"),
     };
 
     public readonly Dictionary<string, int> Items = new();
@@ -149,7 +169,14 @@ public sealed class Inventory
     }
 
     /// <summary>Das Stück, das benutzt wird: beste Qualität, dann bester Zustand.</summary>
-    public Durable Best(string id) => Inst.TryGetValue(id, out var l) && l.Count > 0 ? l.OrderByDescending(x => x.Q).ThenByDescending(x => x.Cond).First() : null;
+    public Durable Best(string id)
+    {
+        // ohne LINQ (0 B je Schwung/Treffer, Master v19 Kap. 10e/13d): höchste Qualität, dann höchster Zustand, bei Gleichstand das erste Stück (wie OrderByDescending, stabil)
+        if (!Inst.TryGetValue(id, out var l) || l.Count == 0) return null;
+        Durable b = l[0];
+        for (int i = 1; i < l.Count; i++) { var x = l[i]; if (x.Q > b.Q || (x.Q == b.Q && x.Cond > b.Cond)) b = x; }
+        return b;
+    }
 
     /// <summary>Wirkfaktor des benutzten Stücks: Qualität, stark abgenutzt (unter 25 %) nur noch drei Viertel.</summary>
     public float Effect(string id) => Best(id) is { } b ? QualityFactor(b.Q) * (b.Cond < 0.25f ? 0.75f : 1f) : 1f;

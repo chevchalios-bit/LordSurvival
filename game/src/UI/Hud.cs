@@ -20,7 +20,7 @@ public partial class Hud : CanvasLayer
     public Control Menu, Death;
     public Label MenuTitle, MenuInfo, DeathText;
     public LineEdit SeedEdit;
-    public OptionButton DensityOpt, QualityOpt;
+    public OptionButton QualityOpt;
     public Button BtnNew, BtnContinue, BtnStress, BtnResume, BtnSave, BtnQuit, BtnRespawn, BtnRespawnBed;
     public bool PerfVisible = true;
     /// <summary>Neue Spielanzeige (UI-Designer, Tafel HUD). Ist sie gesetzt, zeigt die alte Anzeige nichts mehr; Dialoge, Menü und Tod bleiben hier.</summary>
@@ -289,9 +289,6 @@ public partial class Hud : CanvasLayer
         L(row, 16, Ink).Text = "Seed ";
         SeedEdit = new LineEdit { Text = "LORD-16", CustomMinimumSize = new Vector2(220, 36) };
         row.AddChild(SeedEdit);
-        DensityOpt = new OptionButton();
-        DensityOpt.AddItem("Dichte 100 % (Spezifikation)"); DensityOpt.AddItem("Dichte 50 %"); DensityOpt.AddItem("Dichte 25 %");
-        row.AddChild(DensityOpt);
         var row2 = new HBoxContainer(); v.AddChild(row2);
         L(row2, 16, Ink).Text = "Grafik ";
         QualityOpt = new OptionButton();

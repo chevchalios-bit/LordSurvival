@@ -46,7 +46,10 @@ public static class GameRules
     private static readonly Dictionary<string, float> _values = new();
 
     // Vorab gerechnete Faktoren für heiße Pfade (1 = Standard).
-    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f;
+    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, ZombieSpeedBlood = 1f, BlockDmgPlayer = 1f, BlockDmgZombie = 1f, BlockDmgBlood = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, InfectionRate = 1f, RespawnHealth = 60f;
+    /// <summary>Wilde Wahrnehmung (0 aus, 1 nur Tag, 2 nur Nacht, 3 immer), Wanderhorden an/aus.</summary>
+    public static float WildSense = 0f;
+    public static bool Wanderhorden = true;
 
     private static Doc Load()
     {
@@ -105,13 +108,26 @@ public static class GameRules
     /// <summary>Hat der Spieler diesen Schlüssel geändert? (Nur dann überschreibt er z. B. blutmond.json.)</summary>
     public static bool IsSet(string key) => _values.ContainsKey(key);
 
+    /// <summary>Einstellung tod_verlust als Text (nichts / Gürtel / Rucksack / alles / alles löschen).</summary>
+    public static string DeathLossMode() { var d = Find("tod_verlust"); int i = (int)Get("tod_verlust"); return d.Options[Math.Clamp(i, 0, d.Options.Length - 1)]; }
+
     private static void Recalc()
     {
         ZombieSpeedDay = Get("zombie_tempo_tag") / 100f;
         ZombieSpeedNight = Get("zombie_tempo_nacht") / 100f;
+        ZombieSpeedBlood = Get("zombie_tempo_blutmond") / 100f;
+        BlockDmgPlayer = Get("blockschaden_spieler") / 100f;
+        BlockDmgZombie = Get("blockschaden_zombies") / 100f;
+        BlockDmgBlood = Get("blockschaden_blutmond") / 100f;
         LootAmount = Get("beute_menge") / 100f;
         HungerRate = Get("hunger_faktor") / 100f;
         ThirstRate = Get("durst_faktor") / 100f;
+        WildSense = Get("zombie_wahrnehmung");
+        Wanderhorden = Get("wanderhorden") > 0.5f;
+        DamageGiven = Get("spielerschaden_gegeben") / 100f;
+        DamageTaken = Get("spielerschaden_erhalten") / 100f;
+        InfectionRate = Get("infektion_faktor") / 100f;
+        RespawnHealth = Get("wiedereinstieg_gesundheit");
     }
 
     /// <summary>Überträgt geänderte Werte auf Uhr und Blutmond (Standardwerte lassen alles, wie es ist).</summary>

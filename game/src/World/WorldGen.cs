@@ -16,7 +16,8 @@ public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 /// Ab Supermarket die Arten der POI-Bau-Threads (ls-gen-3.1), verbindlich festgelegt vom POI-Designer 8.12. (Stadtplaner-Reihenfolge, dann Bauer 1).</summary>
 public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
     Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop, Stable, Shelter,
-    Inn, BankBranch, ChurchYard, Clinic }   // Landgasthof und Bankfiliale (Lord 15.12. „Alles ja“, Bau-Blätter gebaeude_planung/13 und 25), hinten angehängt (Spielstände); Bauer registrieren in Poi/Arten.cs; ChurchYard = St.-Jakobus-Kirche mit Stadtfriedhof (Kirchgasse 2), Clinic = Rabenmark-Klinikum (Lord 15.12.: zwei getrennte Kirchen/Krankenhäuser; Church = St. Jakob am Kirchplatz 1, Hospital = Kreiskrankenhaus)
+    Inn, BankBranch, ChurchYard, Clinic,
+    Factory, LogisticsHub, ColdStore, Silo, FuelDepot, Depot, Sawmill, Chemical, Station, Amt, Court, PowerPlant, Substation, WaterWorks, Hotel, Cinema, Broadcast, Office, PostOffice, Kindergarten, RescueStation, ClubHouse, Mine, Quarry, Airfield, AmusementPark, Pool, Stadium, Campsite, BusStation, Market, Cemetery, TrainShed, HeatingPlant, WindFarm, SolarFarm, Dam, TelecomTower, Harbor }   // Landgasthof und Bankfiliale (Lord 15.12. „Alles ja“, Bau-Blätter gebaeude_planung/13 und 25), hinten angehängt (Spielstände); Bauer registrieren in Poi/Arten.cs; ChurchYard = St.-Jakobus-Kirche mit Stadtfriedhof (Kirchgasse 2), Clinic = Rabenmark-Klinikum (Lord 15.12.: zwei getrennte Kirchen/Krankenhäuser; Church = St. Jakob am Kirchplatz 1, Hospital = Kreiskrankenhaus)
 
 public sealed class Building
 {
@@ -214,7 +215,6 @@ public sealed class WorldConfig
     public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
-    public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
 /// <summary>
@@ -1257,7 +1257,9 @@ public sealed class StaticGrid
 
     private long Key(int x, int z) => ((long)x << 32) ^ (uint)z;
 
-    public void SetOn(int id, bool on) { var b = Boxes[id]; b.On = on; Boxes[id] = b; }
+    /// <summary>Zählt jede Schaltung hoch (Flussfeld der Horde rechnet bei Änderung neu, Kap. 10).</summary>
+    public int Version;
+    public void SetOn(int id, bool on) { var b = Boxes[id]; if (b.On != on) Version++; b.On = on; Boxes[id] = b; }
 
     /// <summary>Box an neue Stelle legen, gleiche Kennung (Türblatt, M2-27h): aus alten Zellen austragen, in neue eintragen.</summary>
     public void Move(int id, Rect2 r, float y0, float y1)

@@ -86,8 +86,12 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_window != null && _window == _boxWin) _boxWin.HideKeep();   // wiederverwendbar: ausblenden, nicht freigeben
         else if (_window != null && _window == _bagWin) _bagWin.HideKeep();
         else if (_window != null && _window == _shapeWin) _shapeWin.HideKeep();
+        else if (_window != null && _window == _charWin) _charWin.HideKeep();
         else _window?.QueueFree();
         _window = null;
+        // Tab-Fehler 17.12.: Der Rucksack wird nur aus dem Bild geschoben (bleibt sichtbar), sein Platz behielt den Fokus. Godot
+        // wertet Tab dann als „nächstes Steuerelement“ und verschluckt es, bevor _UnhandledInput den Rucksack öffnen kann.
+        UI.Kit.UiFocus.Release(GetViewport());
         if (_hud.View != null) _hud.View.Visible = true;
     }
 
@@ -108,15 +112,18 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         _boxWin?.QueueFree(); _boxWin = null;
         if (_window != null && _window == _shapeWin) { _window = null; _dialogOpen = false; }
         _shapeWin?.QueueFree(); _shapeWin = null;
+        if (_window != null && _window == _charWin) { _window = null; _dialogOpen = false; }
+        _charWin?.QueueFree(); _charWin = null;
     }
 
     /// <summary>
     /// Behälterfenster nach Tafel 6c (Board V9): Beutekiste in der Welt (<paramref name="loot"/> ≥ 0, nach dem Durchsuchen)
     /// oder eigene Lagerkiste (<paramref name="station"/> ≥ 0). Inhalte hält World/Containers.cs, sie gehen in den Spielstand.
     /// </summary>
-    private void OpenContainerWindow(int loot, int station = -1)
+    private void OpenContainerWindow(int loot, int station = -1, bool searching = false)
     {
         UI.Loot.ContainerData c;
+        _boxPos = station >= 0 ? new Vector3(_stations[station].X, _stations[station].Y, _stations[station].Z) : _containers[loot].Pos;
         if (station >= 0)
             c = _boxes.StorageData(station, _stations[station], _w, null, () => RemoveStation(station));
         else
@@ -133,11 +140,15 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_boxWin == null) _boxWin = new UI.Loot.ContainerWindow(this, c); else _boxWin.Rebind(c);
         long tw = System.Diagnostics.Stopwatch.GetTimestamp();
         OpenWindow(_boxWin);
+        _boxWin.SetSearch(searching ? 0f : 1f);
         double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
         (BoxBindMs, BoxOpenMs) = ((tw - tb) * f, (System.Diagnostics.Stopwatch.GetTimestamp() - tw) * f);
     }
 
     private UI.Loot.ContainerWindow _boxWin;
+    /// <summary>Ort der geöffneten Kiste (für das Schließen bei Entfernung wie in 7 Days).</summary>
+    private Vector3 _boxPos;
+    private const float BoxReach = 4.2f;
     /// <summary>Rauchtest-Abschnitte beim Kistenöffnen (Leistungsprüfer 9.12.: erstes Öffnen 30 ms am PC).</summary>
     private double BoxLootMs, BoxBindMs, BoxOpenMs, HudHideMs;
     private int WarmSounds;
@@ -165,6 +176,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_bagWin == null) { _bagWin = new CraftWindow(this, -1); _bagWin.WarmUp(_uiLayer); }
         // Ober-QS/Leistungsprüfer 10.12. P1: Formenmenü ebenso vorbauen und zwei Bilder fast durchsichtig zeichnen (Glyphen, Symbole, Shader)
         if (_shapeWin == null) { _shapeWin = new UI.Build.ShapeMenu(this); _shapeWin.WarmUp(_uiLayer); }
+        // Ausrüstungsfenster ebenso: ein Fenster, vorgewärmt, beim Öffnen nur neu gefüllt (PC-Release 17.12.: erstes Öffnen 22 ms)
+        if (_charWin == null) { _charWin = new UI.Character.CharacterWindow(this, new CharHost(this)); _charWin.WarmUp(_uiLayer); }
     }
 
     private void OpenMap()
@@ -220,8 +233,9 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
             Cause = _player.Surv.Effects.Any(e => e.Type == EffectType.Infection && e.Level >= 100) ? "Die Infektion hat gewonnen." : "Von den Befallenen überrannt.",
         };
         d.Facts.Add(("Besiegt", _kills.ToString(), null));
+        d.Facts.Add(("Erfahrungsmalus", _xpLost > 0 ? $"−{_xpLost} Erfahrung" : "keiner", null));
         d.Facts.Add(("Rucksack", _player.Inv.Items.Count > 0 ? "liegt an der Todesstelle" : "leer", null));
-        d.Facts.Add(("Wiedereinstieg", "mit 60 Gesundheit, Wirkungen geheilt", null));
+        d.Facts.Add(("Wiedereinstieg", $"mit {Math.Min(_player.Surv.HealthMax, LordSurvival.Core.GameRules.RespawnHealth):0} Gesundheit, Wirkungen geheilt", null));
         var opts = new List<UI.Death.RespawnOption>
         {
             new("Schlafsack", "am eigenen Schlafplatz aufwachen", () => Respawn(true), _bed >= 0, "Kein Schlafsack ausgelegt"),
@@ -440,7 +454,6 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     void IMenuHost.SaveNow() => SaveNow(true);
     void IMenuHost.NewWorld(NewGameOptions o)
     {
-        _hud.DensityOpt.Selected = o.ZombieDensity >= 0.99f ? 0 : o.ZombieDensity >= 0.49f ? 1 : 2;
         ShowMenu(false);
         StartWorld(string.IsNullOrWhiteSpace(o.Seed) ? "LORD-16" : o.Seed.Trim(), null, o.StressTest);
     }

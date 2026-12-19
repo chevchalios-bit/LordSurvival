@@ -99,6 +99,17 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 pos, Vector2 outDir, string set)> Deko = new();
     }
 
+    /// <summary>Anzeigename für die Eingabeaufforderung eines animierten Blocks aus der Teile-ID.</summary>
+    /// <summary>Deko-Teil setzen; hat es einen Clip open/close, wird es als Tor/Tür bedienbar (Spiel-Thread 15.12.). Gleicher Weg für POI-Bau und Torprobe.</summary>
+    internal static Node3D PlaceDm(Node3D root, InteractWorld iw, string id, Vector3 pos, float yaw)
+    {
+        var n = DekoModelle.PlaceId(root, id, pos, yaw);
+        if (n != null) iw?.CreateAnimated(n, AnimText(id));
+        return n;
+    }
+
+    internal static string AnimText(string id) => id.Contains("rolltor") ? "Rolltor" : id.Contains("tor") ? "Tor" : id.Contains("tuer") ? "Tür" : id.Contains("klappe") || id.Contains("luke") ? "Klappe" : "Tor";
+
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
     /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
     /// <summary>Wandecke mittig (Katalog wv_em_4, Schenkel nach +x und +z, Drehung wie Blocks.Rotate).</summary>
@@ -144,6 +155,8 @@ public static partial class PoiBlocks
     public static float? PreviewPlinth;
     /// <summary>Nur Vorschau: Schnitthöhe (Weltzelle) für Grundrissbilder, darüber wird nichts gebaut.</summary>
     public static float? SchnittY;
+    /// <summary>Nur Tests: zusätzliche Deko-Anker, die Build vor dem Zeichnen anhängt (glb:-Zweig prüfen).</summary>
+    public static List<(Vector3 pos, Vector2 outDir, string set)> TestDeko;
 
     public static Vector3 CellCenter((int x, int y, int z) c) => new(c.x + 0.5f, c.y + 0.5f, c.z + 0.5f);
 
@@ -1178,8 +1191,11 @@ public static partial class PoiBlocks
     }
 
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
+        => BuildPlan(Design(w, b, bunker, r), st, b, s, containers, w, iw, bunker, r);
+
+    /// <summary>Zweiter Teil von Build: legt einen fertigen Plan an (Design entfällt). Auch für POI-Prefabs (PoiVorschau-Dateimodus, ls-poi): b liefert Grundfläche, Tür und Kennung.</summary>
+    public static Plan BuildPlan(Plan p, Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
-        var p = Design(w, b, bunker, r);
         if (SchnittY is float cut)
         {
             // Nur Vorschau (Grundriss je Geschoss, Bau/Welt S-Stellung): alles ab der Schnitthöhe weglassen
@@ -1189,6 +1205,7 @@ public static partial class PoiBlocks
             p.Deko.RemoveAll(e => e.pos.Y >= cut); p.Leaves.RemoveAll(e => e.y >= cut);
             p.ExtraCrates.RemoveAll(e => e.Item1.Y >= cut); p.Sleepers.RemoveAll(e => e.Item1.Y >= cut);
         }
+        if (TestDeko != null) p.Deko.AddRange(TestDeko);
         st.HausTag = Structure.HausHash(new Vector3(b.Center.X, 0, b.Center.Y));   // Haus-Kennung je Gebäude für den Shader (CUSTOM0.g, TA Lackfarbe), nur Optik
         var ids = new Dictionary<(int, int, int), int>();
         foreach (var c in p.Cells.Keys.OrderBy(k => p.Dist[k]).ThenBy(k => k.y).ThenBy(k => k.x).ThenBy(k => k.z))
@@ -1293,11 +1310,17 @@ public static partial class PoiBlocks
                     });
                 continue;
             }
+            if (set.StartsWith(PoiGlb.Vorsilbe, StringComparison.Ordinal))
+            {
+                // Eigener GLB-Block aus dem ls-poi-Format (Lord 15.12., Q15–Q17): "glb:<name>[:<grad>[:<zustand>]]", Modell aus PoiGlb.Dirs
+                PoiGlb.Setzen(st.Root, set, pos, dir, p.State);
+                continue;
+            }
             if (set.StartsWith("dm:"))
             {
                 // Bestimmtes Deko-Teil aus dem Deko-Satz (PR #63) mit fester Blickrichtung (Inneneinrichter 9.12.: Varianten je Raum gezielt wählen,
                 // Bilder an Innenwänden richtig herum). Fußpunkt = pos, Vorderseite +Z zeigt nach dir. Fehlt der Satz, entfällt das Teil.
-                DekoModelle.PlaceId(st.Root, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
+                PlaceDm(st.Root, iw, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
                 continue;
             }
             if (set.StartsWith("raumspiegel:"))

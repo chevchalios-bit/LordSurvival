@@ -96,3 +96,16 @@ Privatprojekt, Namensnennung nach CC BY 4.0:
 | bett_doppel | Bed with a bed cover | Helindu.Art | CC BY 4.0 (vorsorglich, Fab gratis) | Fab/Sketchfab |
 
 Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch, k_* (Old Worn Furniture Pack); fernseher_roehre (CRT TV). Eigenes Modell: kuehlschrank_alt (Asset-Thread).
+
+## Fahrzeuge (game/assets/fahrzeuge/, 15.12.)
+
+| Teil (glb) | Werk | Urheber | Lizenz | Quelle |
+|---|---|---|---|---|
+| quad/quad.glb | Quad Bike 3d | Tech developers (Deepu.Dra) | CC BY 4.0 – Namensnennung: „This work is based on "Quad Bike 3d" by Tech developers licensed under CC-BY-4.0“ | https://sketchfab.com/3d-models/quad-bike-3d-aa9d465112c8419a832f204e0d97fa52 |
+| fahrrad/fahrrad.glb | Vintage Roadster Bicycle | EmberAssets | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
+| motorrad/motorrad.glb | Post Apocalyptic Motorcycle | Fab-Gratisinhalt | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
+
+Tank-Aufkleber (motorrad/aufkleber/) und Bauskripte tools/fahrzeuge/ sind eigene Arbeit.
+
+Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfahren (Strahlentest für verdeckte Flächen, Höhenschnitt-Vergleich) angelehnt an arthur-pedro/blender-object-bundle (MIT), Code neu geschrieben, nichts kopiert. Grün, keine Nennungspflicht.
+Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.

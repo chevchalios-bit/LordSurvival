@@ -38,7 +38,9 @@ public partial class Player : CharacterBody3D
     private CollisionShape3D _shape;
     private CapsuleShape3D _capsule;
     private float _pitch;
-    private bool _crouch, _sprinting;
+    private bool _crouch, _sprinting, _crouchToggle;
+    /// <summary>Ducken-Umschaltung (7 Days): Taste kippt den Zustand, Sprint nach vorn stellt auf.</summary>
+    public static bool NextCrouch(bool on, bool pressed, bool sprintForward) => sprintForward ? false : pressed ? !on : on;
     private float _slideT; private Vector3 _slideDir;
     private float _rollWindow;
     private bool _wasOnFloor = true; private float _prevVy;
@@ -50,7 +52,13 @@ public partial class Player : CharacterBody3D
     private bool _climbing; private float _climbT, _climbDur; private Vector3 _climbFrom, _climbTo;
 
     public bool Crouching => _crouch;
-    public bool Sprinting => _sprinting;
+    public bool Sprinting => _sprinting || (Riding is { Motor: false, Sprinting: true });   // Motorrad: Vollgas kostet Benzin, keine Ausdauer
+    /// <summary>Fahrzeug, auf dem die Figur sitzt (Master v19 Kap. 11, Vehicles/Vehicle.cs); null = zu Fuß.</summary>
+    public Vehicles.Vehicle Riding;
+    /// <summary>Gegenstand aus dem Gürtel aufstellen (Fahrrad), von Main gesetzt. true = aufgestellt.</summary>
+    public Func<string, bool> OnPlace;
+    /// <summary>Tank-Aufkleber anbringen (Main), true = verbraucht.</summary>
+    public Func<string, bool> OnSticker;
     public bool Climbing => _climbing;
     public float Yaw => Rotation.Y;
     public float Pitch => _pitch;
@@ -107,13 +115,28 @@ public partial class Player : CharacterBody3D
             SetLook(Rotation.Y - mm.Relative.X * MouseSensitivity, _pitch - mm.Relative.Y * MouseSensitivity * (InvertY ? -1f : 1f));
     }
 
+    /// <summary>Fahren (Master v19 Kap. 11): Fußpunkt setzt das Fahrzeug, hier nur Augenhöhe, leichtes Mitneigen und Trittwippen.</summary>
+    private void RideStep(float dt)
+    {
+        var v = Riding;
+        GlobalPosition = v.SeatFoot;
+        Velocity = v.Velocity;
+        _wasOnFloor = true; _prevVy = 0; _sprinting = false; _climbing = false;
+        _crouchToggle = false;
+        if (_crouch) SetCrouch(false);
+        float bob = v.Sim.Pedaling ? MathF.Sin(v.Sim.CrankAngle * 2f) * 0.012f : 0f;
+        _eyeY = Mathf.Lerp(_eyeY, v.Def.Auge + bob - v.Bump * 0.05f, Math.Clamp(dt * 10f, 0, 1));
+        _camRoll = Mathf.Lerp(_camRoll, -v.Sim.Lean * 0.35f, Math.Clamp(dt * 8f, 0, 1));
+    }
+
     public float NoiseRadius
     {
         get
         {
             float n = 0;
             var hv = new Vector2(Velocity.X, Velocity.Z).Length();
-            if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
+            if (Riding != null) n = Riding.NoiseRadius;   // Fahrrad: leise (Master v19 Kap. 11h)
+            else if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
             if (_noiseBoostT > 0) n = MathF.Max(n, _noiseBoost);
             return n;
         }
@@ -143,9 +166,11 @@ public partial class Player : CharacterBody3D
         float dt = (float)delta;
         if (_noiseBoostT > 0) _noiseBoostT -= dt;
         if (_attackCd > 0) _attackCd -= dt;
+        NahkampfZeitgeber(dt);
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
+        if (Riding != null) { RideStep(dt); return; }
         if (SeatFoot is Vector3 seat) { GlobalPosition = seat; Velocity = Vector3.Zero; _eyeY = Mathf.Lerp(_eyeY, SeatEye, Math.Clamp(dt * 6f, 0, 1)); return; }
 
         if (_climbing) { ClimbStep(dt); return; }
@@ -184,7 +209,7 @@ public partial class Player : CharacterBody3D
                 Velocity = pull + Vector3.Down * 1.2f;
                 MoveAndSlide();
                 _wasOnFloor = true; _prevVy = 0; _sprinting = false;
-                SetCrouch(false);
+                _crouchToggle = false; SetCrouch(false);
                 KeepInWorld();
                 return;
             }
@@ -206,7 +231,7 @@ public partial class Player : CharacterBody3D
                 Velocity = lv;
                 MoveAndSlide();
                 _wasOnFloor = true; _prevVy = 0; _sprinting = false;
-                SetCrouch(false);
+                _crouchToggle = false; SetCrouch(false);
                 KeepInWorld();
                 if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
                 return;
@@ -225,10 +250,13 @@ public partial class Player : CharacterBody3D
             if (_drownMsg <= 0) { _drownMsg = 4f; Message?.Invoke("Keine Luft mehr! Nach oben!"); }
         }
         if (_drownMsg > 0) _drownMsg -= dt;
-        if (Swimming) { SwimStep(dt, wish, wl); return; }
+        if (Swimming) { _crouchToggle = false; SwimStep(dt, wish, wl); return; }
 
-        bool crouchKey = Input.IsActionPressed(LordSurvival.Core.SN.S("ducken"));
-        if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken"))) _rollWindow = 0.35f;
+        // wie 7 Days: C schaltet das Ducken um; Sprinten oder Schwimmen stellt wieder auf
+        bool duckPressed = Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken"));
+        _crouchToggle = NextCrouch(_crouchToggle, duckPressed, Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten")) && input.Y < -0.3f);
+        bool crouchKey = _crouchToggle;
+        if (duckPressed) _rollWindow = 0.35f;
         bool onFloor = IsOnFloor();
         float enc = Inv.Encumbrance;
 
@@ -236,7 +264,7 @@ public partial class Player : CharacterBody3D
         if (!onFloor) _sprinting = _sprinting && Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten"));
 
         // Rutschen aus dem Sprint
-        if (crouchKey && Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken")) && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
+        if (crouchKey && duckPressed && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
         {
             _slideT = 0.85f; _slideDir = new Vector3(Velocity.X, 0, Velocity.Z).Normalized();
             Noise(9f, 0.6f);
@@ -327,7 +355,7 @@ public partial class Player : CharacterBody3D
     /// <summary>Schwimmen: Auftrieb hält den Kopf über Wasser, Ducken taucht, Springen steigt auf. Gepäck und Erschöpfung ziehen nach unten.</summary>
     private void SwimStep(float dt, Vector3 wish, float wl)
     {
-        _sprinting = false; _slideT = 0; SetCrouch(false);
+        _sprinting = false; _slideT = 0; _crouchToggle = false; SetCrouch(false);
         float enc = Inv.Encumbrance;
         bool moving = wish.LengthSquared() > 0.01f;
         bool fast = Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten")) && Surv.Stamina > 5f;
@@ -507,9 +535,10 @@ public partial class Player : CharacterBody3D
         if (_reloadLeft >= 0f) return;
         _attackCd = Weapons.Ballistik.ShotInterval(def);
         int r = RoundsOf(def.Id);
-        if (r <= 0) { Rig?.DryFire(); Message?.Invoke("Magazin leer, nachladen mit R."); return; }
+        if (r <= 0) { Rig?.DryFire(); Audio.AudioHub.Instance?.Handling(Cam.GlobalPosition, def.Id, Audio.WaffenKlang.Leer); Message?.Invoke("Magazin leer, nachladen mit R."); return; }
         Rounds[def.Id] = r - 1;
         Rig?.Fire(r - 1 == 0);
+        KlangSchuss(def);
         Noise(90f, 3f);   // Schuss lockt weit an (Kapitel 10)
         var o = Cam.GlobalPosition; var fwd = -Cam.GlobalTransform.Basis.Z;
         var hv = new Vector2(Velocity.X, Velocity.Z).Length();
@@ -524,7 +553,7 @@ public partial class Player : CharacterBody3D
         float dist = wall; int hit = Sim != null ? Sim.HitRay(o, dir, wall, 0f, out dist) : -1;
         if (hit >= 0)
         {
-            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id);
+            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven;
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
             Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
@@ -535,6 +564,37 @@ public partial class Player : CharacterBody3D
         SetLook(Rotation.Y + Mathf.DegToRad((Random.Shared.NextSingle() - 0.5f) * 0.36f), _pitch + kv);
     }
 
+    /// <summary>Untergrund unter dem Spieler für Klänge (Hülsen, später Schritte); Main kann eine genauere Quelle setzen.</summary>
+    public Func<string> GroundSurface;
+    private string GroundSurfaceNow()
+    {
+        if (GroundSurface != null) return GroundSurface();
+        for (int i = 0; i < GetSlideCollisionCount(); i++)
+            if (GetSlideCollision(i).GetCollider() is Node n && n.HasMeta("structure")) return "beton";   // gebautes Bauteil
+        return "erde";
+    }
+
+    /// <summary>Schussklang an der Mündung mit Hall der Umgebung und Hülse am Boden (Sound-Designer 15.12., Master v19 Nachtrag O, Kap. 12).</summary>
+    private void KlangSchuss(Weapons.WeaponDef def)
+    {
+        var hub = Audio.AudioHub.Instance; if (hub == null) return;
+        var fwd = -Cam.GlobalTransform.Basis.Z; var right = Cam.GlobalTransform.Basis.X;
+        hub.Shot(Cam.GlobalPosition + fwd * 0.9f, def.Id);
+        hub.Casing(GlobalPosition + fwd * 0.6f + right * 0.55f, Audio.AudioHub.CasingArt(def.Klasse, def.Id), GroundSurfaceNow());
+    }
+
+    private int _reloadStage;
+    /// <summary>Nachladeklänge zu festen Anteilen der Nachladezeit (feine Zeitmarken je Waffe kommen mit den Regie-Clips, Waffen-Designer W5).</summary>
+    private void KlangNachladen(Weapons.WeaponDef def, string id, float frac)
+    {
+        var hub = Audio.AudioHub.Instance; if (hub == null) return;
+        if (_reloadStage == 0 && frac >= 0.0f) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.MagazinRaus); _reloadStage = 1; }
+        if (_reloadStage == 1 && frac >= 0.45f) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.MagazinRein); _reloadStage = 2; }
+        if (_reloadStage == 2 && frac >= 0.72f) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.MagazinAnschlag); _reloadStage = 3; }
+        if (_reloadStage == 3 && frac >= 0.88f && _reloadFromEmpty) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.VerschlussVor); _reloadStage = 4; }
+    }
+    private bool _reloadFromEmpty;
+
     /// <summary>Nachladen mit R: füllt das Magazin aus dem Munitionsvorrat.</summary>
     public void Reload()
     {
@@ -543,8 +603,9 @@ public partial class Player : CharacterBody3D
         if (!def.Fern || _reloadLeft >= 0f || def.Munition == null) return;
         int r = RoundsOf(id);
         if (Weapons.Ballistik.ReloadCount(r, def.Magazin, Inv.Count(def.Munition)) <= 0) { if (Inv.Count(def.Munition) == 0) Message?.Invoke("Keine passende Munition."); return; }
-        _reloadLeft = def.Nachladen; _reloadId = id;
+        _reloadLeft = def.Nachladen; _reloadId = id; _reloadStage = 0; _reloadFromEmpty = r == 0;
         Rig?.Reload(def.Nachladen, r == 0);
+        KlangNachladen(def, id, 0f);
     }
 
     private void ReloadStep(float dt)
@@ -553,6 +614,7 @@ public partial class Player : CharacterBody3D
         if (_reloadLeft < 0f) return;
         _reloadLeft -= dt;
         if (Craft.WeaponOf(Inv, Held) != _reloadId) { _reloadLeft = -1f; return; }   // Waffe gewechselt: abgebrochen
+        { var dn = Weapons.WeaponDefs.Get(_reloadId); if (dn.Nachladen > 0f) KlangNachladen(dn, _reloadId, 1f - _reloadLeft / dn.Nachladen); }
         if (_reloadLeft > 0f) return;
         _reloadLeft = -1f;
         var def = Weapons.WeaponDefs.Get(_reloadId);
@@ -573,14 +635,23 @@ public partial class Player : CharacterBody3D
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
-        GetTree().CreateTimer(def.HitDelay).Timeout += () => SwingHit(def);
+        // 0 B je Schwung (Master v19 Kap. 10e/13d): kein CreateTimer/Lambda, Treffer und Kamerarolle laufen über Felder in _PhysicsProcess
+        _hitDef = def; _hitT = def.HitDelay;
+    }
+
+    private Weapons.WeaponDef _hitDef; private float _hitT = -1f, _rollT = -1f;
+    /// <summary>Verzögerter Nahkampftreffer und Rückstellen der Kamerarolle ohne SceneTreeTimer (keine Belegung je Schwung/Treffer).</summary>
+    private void NahkampfZeitgeber(float dt)
+    {
+        if (_hitT >= 0f) { _hitT -= dt; if (_hitT < 0f) { var d = _hitDef; _hitDef = null; _hitT = -1f; if (d != null) SwingHit(d); } }
+        if (_rollT >= 0f) { _rollT -= dt; if (_rollT < 0f) { _rollT = -1f; _camRoll = 0f; } }
     }
 
     private void SwingHit(Weapons.WeaponDef def)
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held);
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven;
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)
@@ -593,7 +664,7 @@ public partial class Player : CharacterBody3D
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         _camRoll = 0.03f * MathF.Min(1.5f, 0.6f + def.Wucht);
-        GetTree().CreateTimer(0.1).Timeout += () => _camRoll = 0f;
+        _rollT = 0.1f;
     }
 
     public void ToggleLamp()
@@ -731,7 +802,7 @@ public partial class Player : CharacterBody3D
             }
     }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad", "quad", "aufkleber_rabe", "aufkleber_rabenmark" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -751,6 +822,15 @@ public partial class Player : CharacterBody3D
     {
         switch (id)
         {
+            case "fahrrad":
+            case "motorrad":
+            case "quad":
+                if (Inv.Count(id) > 0 && OnPlace != null && OnPlace(id)) Inv.Take(id);
+                break;
+            case "aufkleber_rabe":
+            case "aufkleber_rabenmark":
+                if (Inv.Count(id) > 0 && OnSticker != null && OnSticker(id)) Inv.Take(id);
+                break;
             case "eintopf":
                 if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + Survival.Nutrition["eintopf"].food); Surv.Water = MathF.Min(100, Surv.Water + Survival.Nutrition["eintopf"].water); Surv.Add(EffectType.WellFed, Survival.WellFedSeconds, "Eintopf", 1); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15, satt."); }
                 else Message?.Invoke("Kein Eintopf dabei.");

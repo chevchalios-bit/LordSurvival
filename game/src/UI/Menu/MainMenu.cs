@@ -13,6 +13,9 @@ namespace LordSurvival.UI.Menu;
 /// </summary>
 public partial class MainMenu : DesignScreen
 {
+    /// <summary>Versionszeile im Fuß des Hauptmenüs.</summary>
+    public static string VersionText(string version) => $"Version {version} · Godot 4";
+
     public const string Background = "res://assets/ui/menu/hintergrund.jpg";
     private Control _sub;
     private Button _first;
@@ -75,7 +78,7 @@ public partial class MainMenu : DesignScreen
             Item(left, "Neues Spiel", "Welt erzeugen, Seed und Regeln wählen", () => Open(new NewGameWindow(Host) { Back = CloseSub }));
             Item(left, "Spiel laden", "Welten verwalten, kopieren, löschen · kommt später", null);
             Item(left, "Mehrspieler", "Beitreten, selbst hosten, Server · kommt später", null);
-            Item(left, "Editoren", "Karten- und Gebäudeeditor · kommt später", null);
+            Item(left, "Editoren", "POI-Editor: Gebäude als Prefab bauen und prüfen", ShowEditors);
             Item(left, "Einstellungen", "Grafik, Ton, Steuerung, Gore", () => Open(new SettingsWindow(Host) { Back = CloseSub }));
             Item(left, "Mitwirkende", "Wer daran arbeitet, Lizenzen", ShowCredits);
             Item(left, "Beenden", "", () => Host.Quit());
@@ -119,7 +122,7 @@ public partial class MainMenu : DesignScreen
         }
 
         var foot = Place(Root, new HBoxContainer(), 80, 858, 1440, 24);
-        var v = UiStyle.Text($"Version {Host.Version} · Godot 4", 13, UiStyle.Faint); v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var v = UiStyle.Text(VersionText(Host.Version), 13, UiStyle.Faint); v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         foot.AddChild(v);
         foot.AddChild(UiStyle.Text("↑ ↓ wählen · Enter bestätigen · Esc zurück · Controller: A / B", 13, UiStyle.Faint));
     }
@@ -170,6 +173,33 @@ public partial class MainMenu : DesignScreen
         l.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.8f));
         l.AddThemeConstantOverride("shadow_offset_x", 1); l.AddThemeConstantOverride("shadow_offset_y", 2);
         return l;
+    }
+
+    /// <summary>Editoren (13.12.): Untermenü mit dem fest eingebauten POI-Editor; weitere Editoren kommen später dazu.</summary>
+    private void ShowEditors()
+    {
+        var p = UiStyle.PanelBox(20);
+        var v = new VBoxContainer(); v.AddThemeConstantOverride("separation", 8); p.AddChild(v);
+        v.AddChild(UiStyle.Head("Editoren", 22, UiStyle.Gold));
+        Item(v, "POI-Editor", "Gebäude als POI-Prefab bauen, prüfen und speichern (.lspoi.json)", () =>
+        {
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+            GetTree().Paused = false;
+            System.Environment.SetEnvironmentVariable("LS_POI_EDITOR_DATEI", null);   // immer neu beginnen, keine alte Startdatei
+            GetTree().ChangeSceneToFile(LordSurvival.Tools.PoiEditor.PoiEditorScene.ScenePath);
+        });
+        var poi = v.GetChild<Button>(v.GetChildCount() - 1);
+        Item(v, "Karteneditor", "kommt später", null);
+        var back = UiStyle.Btn("Zurück", true, 15); back.SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
+        back.Pressed += CloseSub;
+        v.AddChild(back);
+        var holder = new CenterContainer { Size = new Vector2(1600, 900) };
+        holder.AddChild(p);
+        var dim = new ColorRect { Color = new Color(0, 0, 0, 0.6f), Size = new Vector2(1600, 900) };
+        dim.AddChild(holder);
+        _sub = dim;
+        Root.AddChild(dim);
+        poi.CallDeferred(Control.MethodName.GrabFocus);
     }
 
     private void ShowCredits()
