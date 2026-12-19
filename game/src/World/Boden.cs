@@ -9,6 +9,9 @@ namespace LordSurvival.World;
 /// Tabelle Tragkraft/Haftung je Nässe (Daten, kalibrierbar), Schichtprofil nur BERECHNET aus der fertigen Welt (nie gespeichert,
 /// ändert kein Gelände, alte Seeds bleiben bit-gleich). Noch nicht in Fahrzeug oder Graben eingehängt (G2/G3).
 /// </summary>
+// UNGEPRÜFT (Lord 19.12.: nichts raten): ALLE Zahlen in dieser Datei sind Entwurfswerte von Claude, keine belegten Fakten – Haftung/Tragkraft/Härte/Einsturz,
+// Schichtdicken, Erz-Tiefen/-Häufigkeiten/-Gewichte, Items je m³, Biom-Zuordnung der Erze. Dass Kohle, Eisen, Blei, Nitrat und Ölschiefer in 7 Days vorkommen,
+// ist aus dem Gedächtnis und NICHT gegen die Spieldateien geprüft (Vorbild7Days-Markierung heißt „vermutet“). Abgleich mit Lord/7-Days-/UL-Dateien offen.
 public enum BodenArt : byte { Humus = 0, Lehm = 1, Sand = 2, Fels = 3, Kies = 4 }
 
 public static class Boden
