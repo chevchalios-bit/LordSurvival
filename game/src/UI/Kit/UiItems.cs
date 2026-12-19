@@ -26,7 +26,13 @@ public static class UiItems
         ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",
     };
 
-    public static string Icon(string id) => id == null ? null : id.StartsWith("bau_") ? "block" : IconOf.GetValueOrDefault(id, "paket");
+    public static string Icon(string id) => id == null ? null : id.StartsWith("bau_") ? "block" : IconOf.TryGetValue(id, out var ic) ? ic : StromIcon(id);
+
+    /// <summary>Strom, Fallen, Geschütze (Master v19 Kap. 11, 10g): eigene Symbole aus dem vorhandenen Satz, bis Modellbilder der Block-Bauer da sind.</summary>
+    static string StromIcon(string id) =>
+        id.StartsWith("batterie_") ? "batterie" : id.StartsWith("generator_") ? "mischer" : id.StartsWith("geschuetz_") ? "pistole" : id.StartsWith("munition_") ? "huelse"
+        : id.StartsWith("solar_") ? "blech" : id.StartsWith("wind_") ? "rad" : id == "flammenfalle" ? "feuer" : id == "mine_druck" ? "schrott"
+        : id.StartsWith("elektrozaun_") || id.StartsWith("klingenfalle_") || id.StartsWith("stachelfalle_") || id == "pfeilfalle" ? "nagel" : "paket";
 
     /// <summary>Gruppe für Filter und Infotafel („Arznei“, „Werkzeug“ …).</summary>
     public static string Group(string id)
