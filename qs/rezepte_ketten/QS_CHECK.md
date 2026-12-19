@@ -15,3 +15,8 @@ Master: Kap. 08 Herstellen (Master v20), Lords Dauerregel 8.12. (Rezepte/Station
 ## Phase 3a (19.12.): Wissen
 - Neues Wissen „Metallurgie“ (Bronze, Messing, Stahl, Aluminium, Gold, Silber) und „Baustoffkunde“ (Glas, Zement aus Kalk); „Elektrik“ sperrt Kupferdraht, „Schmieden“ den Schmelzofen-Bausatz. Quelle wie bisher: Forschungsunterlagen lesen (zufälliges unbekanntes Wissen) bzw. Übung. Daten im Block `wissen` von rezepte_ketten.json.
 - Befund PR 104: UL-Bücher (19 Serien) geben Kampf-/Skill-Boni, KEINE Rezepte. Rezept-Freischaltung in UL läuft über Forschung an Stationen (recipes_research.xml). Volles Forschungssystem (Forschungspunkte, Baum) = eigener Vorschlag, nicht gebaut.
+
+## Phase 3b (19.12.): Forschung wie UL (Struktur, Zahlen = Annahmen)
+- Forschungspunkte (Gegenstand) aus Papier (5 → 1) und Forschungsakten (1 → 8) an der Werkbank zerlegen. Erforschen als Rezept `forschen_<wissen>` an der Station: kostet Punkte, braucht Stationsstufe und Voraussetzung (Wissen), schaltet das Wissen dauerhaft frei (`Craft.OnResearch`, Main trägt in `_known` ein), nur einmal. Baum: Schmieden, Baustoffkunde, Arznei (Stufe 1); Metallurgie, Elektrik (Stufe 2, braucht Schmieden); Schießpulver (Stufe 2 an Chemie, braucht Arznei). Forschungsakte lesen (zufälliges Wissen) bleibt als Weg.
+- UL-Abgleich offen: Punktekosten, Zahl der Stufen, Baum-Form, Quellen der Punkte (recipes_research.xml, Ordnerfreigabe). Papier hat noch keine Quelle in Beute/Welt.
+- Test im Rezeptketten-Test (Voraussetzung, Stufe, Freischaltung, nur einmal, Punkte aus Papier/Akte). Build grün, Lauf erst mit der Suite am PC.

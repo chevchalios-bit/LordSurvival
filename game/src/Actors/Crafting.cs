@@ -255,6 +255,7 @@ public static class Craft
     {
         var parts = new List<string>();
         if (st != null && IsUpgrade(r) && st.Level != r.Level) return st.Level > r.Level ? "schon ausgebaut" : $"erst Stufe {r.Level} ausbauen";
+        if (IsResearch(r) && known.Contains(ResearchKey(r))) return "schon erforscht";
         if (st != null && !IsUpgrade(r) && st.Level < r.Level) parts.Add($"Station Stufe {r.Level} (Ausbau)");
         if (r.Tool != null && (st == null || st.Stock.GetValueOrDefault(r.Tool) <= 0)) parts.Add($"Zubehör {Inventory.Defs[r.Tool].Name} in der Station");
         if (r.Knowledge != null && !known.Contains(r.Knowledge)) parts.Add($"Wissen „{Knowledge[r.Knowledge].name}“ ({Knowledge[r.Knowledge].source})");
@@ -269,6 +270,11 @@ public static class Craft
 
     /// <summary>Ausbau-Rezept (Id „ausbau_…“): hebt die Stationsstufe um 1, Recipe.Level = Stufe, die die Station jetzt haben muss.</summary>
     public static bool IsUpgrade(Recipe r) => r.Id.StartsWith("ausbau_", StringComparison.Ordinal);
+    /// <summary>Forschungs-Rezept (Id „forschen_&lt;wissen&gt;“): schaltet nach Fertigstellung das Wissen frei (Forschungspunkte statt Zutaten).</summary>
+    public static bool IsResearch(Recipe r) => r.Id.StartsWith("forschen_", StringComparison.Ordinal);
+    public static string ResearchKey(Recipe r) => r.Id.Substring("forschen_".Length);
+    /// <summary>Wird beim Fertigstellen eines Forschungsauftrags aufgerufen (Main trägt das Wissen ein).</summary>
+    public static Action<string> OnResearch;
     public const int MaxLevel = 3;
     /// <summary>Arbeitszeit-Faktor je Stufe: Stufe 2 −15 %, Stufe 3 −30 %.</summary>
     public static float SpeedFactor(StationState st) => 1f - 0.15f * (Math.Clamp(st.Level, 1, MaxLevel) - 1);
@@ -349,7 +355,8 @@ public static class Craft
             minutes -= need;
             if (IsFire(st.Kind)) st.Burn -= need;
             job.Done = 0; job.Count--;
-            if (IsUpgrade(r)) st.Level = Math.Min(MaxLevel, st.Level + 1);
+            if (IsResearch(r)) OnResearch?.Invoke(ResearchKey(r));
+            else if (IsUpgrade(r)) st.Level = Math.Min(MaxLevel, st.Level + 1);
             else if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n, QualityOf(st.Kind));
             else st.Output[r.Out.id] = st.Output.GetValueOrDefault(r.Out.id) + r.Out.n;
             done.Add(r.Out);

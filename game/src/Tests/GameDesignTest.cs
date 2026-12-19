@@ -263,7 +263,7 @@ public static class GameDesignTest
         var problems = new List<string>();
         var have = new HashSet<string> { "holz", "stein", "lehm", "schrott", "stoff", "wasser", "brunnenwasser", "teichwasser", "konserve", "kohle" };
         foreach (var it in RecipeChains.Items) if (it.Value != null) have.Add(it.Id);   // Rohstoffe aus Boden, Beute, Tieren haben einen Grundwert
-        foreach (var id in new[] { "naegel", "brett", "blech", "rohr", "holzkohle", "ziegel", "zement", "kochtopf", "stoff" }) have.Add(id);
+        foreach (var id in new[] { "naegel", "brett", "blech", "rohr", "holzkohle", "ziegel", "zement", "kochtopf", "stoff", "forschungsakte" }) have.Add(id);
         bool changed = true;
         while (changed)
         {
@@ -309,6 +309,23 @@ public static class GameDesignTest
             if (Craft.Missing(alu, inv, known, 1, st) != null) problems.Add("Stufe-2-Rezept nach Ausbau gesperrt");
             if (Craft.Missing(up2, inv, known, 1, st) == null) problems.Add("Ausbau 2 zweimal erlaubt");
             if (Craft.SpeedFactor(st) >= 1f) problems.Add("Stufe 2 nicht schneller");
+        }
+        // Forschung (Phase 3): Punkte aus Papier/Akten, Voraussetzung, Stationsstufe, schaltet Wissen frei, nur einmal
+        {
+            var wb = new StationState { Kind = StationKind.Werkbank, Level = 1 }; var inv = new Inventory(); var known = new HashSet<string>();
+            var fm = Craft.Get("forschen_metallurgie"); var fs = Craft.Get("forschen_schmieden");
+            inv.Add("forschungspunkt", 40);
+            string gotKey = null; var old = Craft.OnResearch; Craft.OnResearch = k => { gotKey = k; known.Add(k); };
+            if (Craft.Missing(fm, inv, known, 1, wb) == null) problems.Add("Metallurgie ohne Voraussetzung und Stufe 2 erforschbar");
+            if (Craft.Enqueue(wb, fs, inv, known) != null) problems.Add("Forschen Schmieden nicht einreihbar");
+            Craft.Tick(wb, 500f);
+            if (gotKey != "schmieden" || !known.Contains("schmieden")) problems.Add("Forschung schaltet Wissen nicht frei");
+            if (wb.Output.Count != 0 || inv.Count("forschungspunkt") != 40 - 8) problems.Add("Forschung: Punkte/Ausgabe falsch");
+            if (Craft.Missing(fs, inv, known, 1, wb) == null) problems.Add("Wissen zweimal erforschbar");
+            wb.Level = 2;
+            if (Craft.Missing(fm, inv, known, 1, wb) != null) problems.Add("Metallurgie nach Voraussetzung und Ausbau gesperrt");
+            Craft.OnResearch = old;
+            if (!Craft.All.Any(r => r.Out.id == "forschungspunkt" && r.In.Any(x => x.id == "papier")) || !Craft.All.Any(r => r.Out.id == "forschungspunkt" && r.In.Any(x => x.id == "forschungsakte"))) problems.Add("Punkte nicht aus Papier und Akte herstellbar");
         }
         return (problems.Count == 0, problems.Count == 0 ? $"{RecipeChains.Items.Count} Gegenstände, {RecipeChains.Recipes.Count} Rezepte, 6 Stationen, alles erreichbar" : string.Join("; ", problems.Take(8)));
     }
