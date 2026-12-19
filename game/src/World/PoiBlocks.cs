@@ -99,6 +99,17 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 pos, Vector2 outDir, string set)> Deko = new();
     }
 
+    /// <summary>Anzeigename für die Eingabeaufforderung eines animierten Blocks aus der Teile-ID.</summary>
+    /// <summary>Deko-Teil setzen; hat es einen Clip open/close, wird es als Tor/Tür bedienbar (Spiel-Thread 15.12.). Gleicher Weg für POI-Bau und Torprobe.</summary>
+    internal static Node3D PlaceDm(Node3D root, InteractWorld iw, string id, Vector3 pos, float yaw)
+    {
+        var n = DekoModelle.PlaceId(root, id, pos, yaw);
+        if (n != null) iw?.CreateAnimated(n, AnimText(id));
+        return n;
+    }
+
+    internal static string AnimText(string id) => id.Contains("rolltor") ? "Rolltor" : id.Contains("tor") ? "Tor" : id.Contains("tuer") ? "Tür" : id.Contains("klappe") || id.Contains("luke") ? "Klappe" : "Tor";
+
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
     /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
     /// <summary>Wandecke mittig (Katalog wv_em_4, Schenkel nach +x und +z, Drehung wie Blocks.Rotate).</summary>
@@ -1309,7 +1320,7 @@ public static partial class PoiBlocks
             {
                 // Bestimmtes Deko-Teil aus dem Deko-Satz (PR #63) mit fester Blickrichtung (Inneneinrichter 9.12.: Varianten je Raum gezielt wählen,
                 // Bilder an Innenwänden richtig herum). Fußpunkt = pos, Vorderseite +Z zeigt nach dir. Fehlt der Satz, entfällt das Teil.
-                DekoModelle.PlaceId(st.Root, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
+                PlaceDm(st.Root, iw, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
                 continue;
             }
             if (set.StartsWith("raumspiegel:"))

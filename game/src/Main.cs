@@ -170,6 +170,7 @@ public partial class Main : Node3D
         else if (args.Contains("--motorradprobe")) RunFahrradprobe("motorrad");
         else if (args.Contains("--quadprobe")) RunFahrradprobe("quad");   // Vierrad (Vehicles/Vehicle.Vierrad.cs)   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
         if (args.Contains("--ausruestungsprobe")) RunAusruestungsprobe();
+        if (args.Contains("--torprobe")) RunTorprobe();
         if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--messlauf")) MessstreckeStart(args);
         else if (args.Contains("--pflichttest"))
@@ -2536,6 +2537,7 @@ public partial class Main : Node3D
         bool indoors = _indoors;
         LordSurvival.Core.AllocProbe.Mark(4, "Innen-Prüfung (Strahl)");
         _env.Tick(dt, _clock, cam.GlobalPosition, indoors);
+        _iw.Tick(dt);   // Handkurbeln (Tore ohne Strom)
         LordSurvival.Core.AllocProbe.Mark(5, "Umgebung (EnvController.Tick)");
         _terrain.UpdateAround(p, _player.Velocity);
         LordSurvival.Core.AllocProbe.Mark(6, "Gelände (UpdateAround)");
@@ -3209,7 +3211,7 @@ public partial class Main : Node3D
             var it = _iw.All[id];
             it.Hp = SaveSystem.LegacyInteractHp(hp, it.Kind, it.Kind == IKind.Door && it.Bunker >= 0 && it.MaxHp == BunkerFactory.BunkerDoorHp, it.MaxHp, d.HpLegacy);   // Format ≤ 3: anteilig
         }
-        foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
+        ApplyInteractStates(d.InteractStates);
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
         SyncLocks();
@@ -3399,9 +3401,27 @@ public partial class Main : Node3D
         IKind.Door => "Tür", IKind.Hatch => "Luke", IKind.Shelf => "Regal", IKind.Boards => "Bretter", IKind.Grate => "Gitter", IKind.SecDoor => "Sicherheitstür", _ => "Objekt",
     };
 
+    private void ApplyInteractStates(IEnumerable<KeyValuePair<int, int>> states)
+    {
+        _iw.Snap = true;   // animierte Tore springen in die gespeicherte Stellung, ohne den Clip zu spielen
+        foreach (var (id, state) in states) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
+        _iw.Snap = false;
+    }
+
     private string Prompt(Interactable it)
     {
         if (it.State == Interactable.Destroyed) return null;
+        if (it.Anim != null)
+        {
+            var drv = LordSurvival.Power.DoorPower.Resolve(it.Mode, _iw.HasPower?.Invoke(it) ?? false);
+            if (drv == LordSurvival.Power.DoorPower.Drive.Gesperrt) return it.PromptCache[0] ??= $"{it.Text}: braucht Strom";   // Texte je Zustand einmal bauen (Regel R: 0 B je Bild)
+            if (drv == LordSurvival.Power.DoorPower.Drive.Kurbel)
+            {
+                if (it.Cranking) return it.PromptCache[1] ??= "E: Kurbel anhalten";
+                return it.Crank < 0.5f ? (it.PromptCache[2] ??= $"E: {it.Text} mit der Handkurbel öffnen") : (it.PromptCache[3] ??= $"E: {it.Text} mit der Handkurbel schließen");
+            }
+            return it.Anim.IsPlaying() ? null : it.State == 0 ? (it.PromptCache[4] ??= $"E: {it.Text} öffnen") : (it.PromptCache[5] ??= $"E: {it.Text} schließen");
+        }
         bool power = it.Bunker >= 0 && _iw.Powered.Contains(it.Bunker);
         return it.Kind switch
         {
@@ -3428,6 +3448,15 @@ public partial class Main : Node3D
     private void Interact(Interactable it)
     {
         if (it == null || it.State == Interactable.Destroyed) return;
+        if (it.Anim != null)
+        {
+            if (it.Anim.IsPlaying() && !it.Cranking) return;   // Tor läuft noch
+            if (it.State == 1 && !it.Cranking && Blocking(it)) { _hud.Message("Du stehst im Weg.", _now, 2); return; }
+            var hint = _iw.Bedienen(it);
+            if (hint != null) _hud.Message(hint, _now, 3);
+            else _player.Noise(6f, 0.4f);
+            return;
+        }
         switch (it.Kind)
         {
             case IKind.Door or IKind.Hatch:
@@ -3520,6 +3549,11 @@ public partial class Main : Node3D
     private bool Blocking(Interactable it)
     {
         var p = _player.GlobalPosition;
+        if (it.Anim != null)   // Tor/Tür als Modell: steht der Spieler im Torbereich (Maße des Modells + 0,5 m), schließt es nicht
+        {
+            var loc = it.Pivot.ToLocal(p) - it.AnimCenter; var h = it.AnimSize * 0.5f;
+            return MathF.Abs(loc.X) < h.X + 0.5f && MathF.Abs(loc.Z) < h.Z + 0.5f && loc.Y > -h.Y - 0.2f && loc.Y < h.Y + 0.2f;
+        }
         var closed = it.BasePos + (it.Kind == IKind.Door ? new Basis(Vector3.Up, it.BaseYaw) * it.Body.Position : Vector3.Zero);
         var d = new Vector2(p.X - closed.X, p.Z - closed.Z).Length();
         return d < (it.Kind == IKind.Hatch ? 0.95f : 0.9f) && p.Y < closed.Y + 1.0f && p.Y > closed.Y - 2.4f;
