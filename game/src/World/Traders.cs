@@ -64,6 +64,7 @@ public static class Trade
     /// </summary>
     static Trade()
     {
+        RecipeChains.AddValues(Value);   // Rohstoffwerte der Rezeptketten
         WeaponParts.AddValues(Value);   // Grundwerte der Waffenteile (R-W2)
         for (int pass = 0; pass < 4; pass++)
             foreach (var r in Craft.All)

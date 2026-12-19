@@ -25,6 +25,7 @@ public static class GameDesignTest
             catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/"))); }
         }
         Try("UI: Schusswaffe Makarov zählt als Waffe und hat ein gerendertes Item-Bild", () => (UiItems.Group("makarov_pm") == "Waffe" && Godot.FileAccess.FileExists("res://assets/ui/items/makarov_pm.png"), $"Gruppe {UiItems.Group("makarov_pm")}"));
+        Try("Rezeptketten: alles herstellbar, Stationen mit Bausatz, Schrott einschmelzbar (rezepte_ketten.json)", RecipeChainsCheck);
         Try("Regel R-H1: jeder handelbare Gegenstand hat einen Grundwert", AllTradable);
         Try("Regel R-H2/R-H3: Wert aus dem Rezept, Ankauf höchstens Herstellwert, kein Handelsgewinn", NoArbitrage);
         Try("Regel R-B1: Belohnungswahl gleichwertig, Wert steigt mit der Stufe", RewardBalance);
@@ -254,6 +255,60 @@ public static class GameDesignTest
         int t5 = Progression.LootStage(10, Biome.Buchenwald, 5), start = Progression.LootStage(1, Biome.Buchenwald);
         bool ok = start == 1 && forest == 10 && burnt == 20 && mine == 30 && snow == 40 && waste == 50 && t5 == 27 && waste > snow;
         return (ok, $"Stufe 10: Wald {forest}, Brand {burnt}, Tagebau {mine}, Hochgebirge {snow}, Ödland {waste}; Wald Ort-Stufe 5: {t5}; Start {start}");
+    }
+
+    /// <summary>Rezeptketten (Entwurf 19.12.): jede Zutat ist erreichbar (Rohstoff oder Rezept), jede neue Station hat Bausatz und Rezepte, Schrott bleibt Rohstoff und wird eingeschmolzen.</summary>
+    private static (bool, string) RecipeChainsCheck()
+    {
+        var problems = new List<string>();
+        var have = new HashSet<string> { "holz", "stein", "lehm", "schrott", "stoff", "wasser", "brunnenwasser", "teichwasser", "konserve", "kohle" };
+        foreach (var it in RecipeChains.Items) if (it.Value != null) have.Add(it.Id);   // Rohstoffe aus Boden, Beute, Tieren haben einen Grundwert
+        foreach (var id in new[] { "naegel", "brett", "blech", "rohr", "holzkohle", "ziegel", "zement", "kochtopf", "stoff" }) have.Add(id);
+        bool changed = true;
+        while (changed)
+        {
+            changed = false;
+            foreach (var r in Craft.All)
+                if (!have.Contains(r.Out.id) && r.In.All(x => have.Contains(x.id)) && (r.Tool == null || have.Contains(r.Tool))) { have.Add(r.Out.id); changed = true; }
+        }
+        foreach (var r in RecipeChains.Recipes)
+        {
+            foreach (var (id, _) in r.In) if (!have.Contains(id)) problems.Add($"{r.Id}: Zutat {id} nicht erreichbar");
+            if (!Inventory.Defs.ContainsKey(r.Out.id)) problems.Add($"{r.Id}: Ergebnis {r.Out.id} ohne Gegenstand");
+            foreach (var (id, _) in r.In) if (!Inventory.Defs.ContainsKey(id)) problems.Add($"{r.Id}: Zutat {id} ohne Gegenstand");
+            if (r.Out.n >= 1 && !have.Contains(r.Out.id)) problems.Add($"{r.Id}: Ergebnis nicht herstellbar");
+        }
+        foreach (var st in new[] { StationKind.Brennofen, StationKind.Schmelzofen, StationKind.Moerser, StationKind.Gerbstation, StationKind.Poekelfass, StationKind.Kochstelle })
+        {
+            if (!Craft.Kits.Values.Contains(st)) problems.Add($"{st}: kein Bausatz");
+            else if (!Craft.All.Any(r => r.Out.id == Craft.KitOf(st) && r.Station is StationKind.Werkbank or StationKind.Hand)) problems.Add($"{st}: Bausatz nicht herstellbar");
+            if (!Craft.All.Any(r => r.Station == st)) problems.Add($"{st}: keine Rezepte");
+        }
+        bool schrott = Craft.All.Any(r => r.Station == StationKind.Schmelzofen && r.In.Any(x => x.id == "schrott") && r.Out.id == "eisenbarren");
+        if (!schrott) problems.Add("Schrott nicht einschmelzbar");
+        // Steinzeit-Start (M4-13): Axt, Hacke, Schaufel aus der Hand, ohne Schmiede, schlechtere Güte als an der Schmiede
+        foreach (var tool in new[] { "axt", "spitzhacke", "schaufel" })
+            if (!Craft.All.Any(r => r.Out.id == tool && r.Station == StationKind.Hand && r.In.All(x => x.id is "holz" or "stein" or "seil"))) problems.Add($"{tool}: kein Handrezept");
+        if (Craft.QualityOf(StationKind.Hand) >= Craft.QualityOf(StationKind.Schmiede)) problems.Add("Handgüte nicht schlechter als Schmiede");
+        foreach (var e in new[] { "eisenbarren", "kupferbarren", "zinnbarren", "zinkbarren", "bleibarren", "aluminiumbarren", "goldbarren", "silberbarren", "bronzebarren", "messingbarren", "stahlbarren", "glas", "kalk", "leder", "poekelfleisch" })
+            if (!Craft.All.Any(r => r.Out.id == e)) problems.Add($"{e}: kein Rezept");
+        // Stationsstufen (Phase 2): Stufe-2-Rezept gesperrt, Ausbau zahlt, hebt die Stufe, danach erlaubt und schneller; Stufe 3 erst nach Stufe 2
+        {
+            var st = new StationState { Kind = StationKind.Schmelzofen }; var inv = new Inventory(); var known = new HashSet<string>();
+            var alu = Craft.Get("schmelz_alu"); var up2 = Craft.Get("ausbau_schmelzofen_2"); var up3 = Craft.Get("ausbau_schmelzofen_3");
+            foreach (var (id, n) in up2.In) inv.Add(id, n);
+            foreach (var (id, n) in alu.In) inv.Add(id, n);
+            if (Craft.Missing(alu, inv, known, 1, st) == null) problems.Add("Stufe-2-Rezept auf Stufe 1 nicht gesperrt");
+            if (Craft.Missing(up3, inv, known, 1, st) == null) problems.Add("Ausbau 3 vor Ausbau 2 erlaubt");
+            if (Craft.Enqueue(st, up2, inv, known) != null) problems.Add("Ausbau 2 nicht einreihbar");
+            Craft.Tick(st, 500f);
+            if (st.Level != 2) problems.Add($"Stufe nach Ausbau {st.Level}");
+            if (inv.Count("ziegel") != 0 || st.Output.Count != 0) problems.Add("Ausbau: Zutaten nicht gebucht oder Ausgabe belegt");
+            if (Craft.Missing(alu, inv, known, 1, st) != null) problems.Add("Stufe-2-Rezept nach Ausbau gesperrt");
+            if (Craft.Missing(up2, inv, known, 1, st) == null) problems.Add("Ausbau 2 zweimal erlaubt");
+            if (Craft.SpeedFactor(st) >= 1f) problems.Add("Stufe 2 nicht schneller");
+        }
+        return (problems.Count == 0, problems.Count == 0 ? $"{RecipeChains.Items.Count} Gegenstände, {RecipeChains.Recipes.Count} Rezepte, 6 Stationen, alles erreichbar" : string.Join("; ", problems.Take(8)));
     }
 
     private static (bool, string) AllTradable()

@@ -115,6 +115,7 @@ public sealed class Inventory
     /// <summary>Blockkatalog (Board M2-27): Bauteile aller Formen je Material als Gegenstände.</summary>
     static Inventory()
     {
+        RecipeChains.AddDefs(Defs);   // Erze, Barren, Stationen der Rezeptketten (rezepte_ketten.json)
         WeaponParts.AddDefs(Defs);   // Waffenteile aus game/data/waffenteile.json (R-W2)
         var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };   // Tapete/Vertäfelung/Stülpschalung/Schindel: nur Generator, kein Gegenstand im Spielerbestand (Ober-QS 9.12., bis der Game Designer Rezepte/Werte festlegt)
         foreach (var (key, name, mass) in mats)
