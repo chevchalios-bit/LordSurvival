@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace LordSurvival.World;
@@ -31,6 +32,10 @@ public sealed class Interactable
     /// <summary>Animierter Block (Tor/Tür als GLB mit Clips open/close, Block-Bauer-Regel: Rahmen „…-col“, Blatt „blatt“ mit „blatt-col“): Spieler des Clips, Maße des Modells im Modellraum.</summary>
     public AnimationPlayer Anim;
     public Vector3 AnimCenter, AnimSize;
+    /// <summary>Stromregel des Tors (S21/S22): Frei = von Hand, NurStrom, StromOderKurbel; Quelle: Extras des Modells (braucht_strom, strom_fallback, kurbel).</summary>
+    public LordSurvival.Power.DoorPower.Mode Mode;
+    /// <summary>Kurbel: Umdrehungen bis ganz offen, Sekunden je Umdrehung, Fortschritt 0 (zu) .. 1 (offen), läuft gerade, Richtung auf.</summary>
+    public float Turns, SecPerTurn, Crank; public bool Cranking, CrankOpening;
 }
 
 /// <summary>Gemeinsames Bild gleicher beweglicher Kästen (Türblätter eines POIs): eine MultiMesh unter dem Eltern-Knoten der Drehpunkte.
@@ -98,6 +103,9 @@ public sealed class InteractWorld
     }
 
     private static readonly StringName DisabledName = "disabled";
+    /// <summary>Hat dieses Tor Strom? Im Spiel vom Stromnetz gesetzt (PowerWorld folgt in eigenem PR); ohne Netz = kein Strom.</summary>
+    public Func<Interactable, bool> HasPower;
+    private readonly List<Interactable> _cranking = new();
     private static readonly StringName OpenClip = "open", CloseClip = "close";
     /// <summary>Beim Laden: Zustände ohne Bewegung setzen (Clip springt ans Ende), sonst läuft der Clip.</summary>
     public bool Snap;
@@ -128,15 +136,73 @@ public sealed class InteractWorld
             it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = it.AnimSize } });
             model.AddChild(it.Body);
         }
+        ReadPowerExtras(model, it);
         All.Add(it);
         ApplyAnim(it, true);
         return it;
+    }
+
+    /// <summary>Extras der Block-Bauer-Modelle (Index-Felder braucht_strom, strom_fallback, kurbel.umdrehungen_gesamt) → Stromregel und Kurbeldaten.</summary>
+    private static void ReadPowerExtras(Node3D model, Interactable it)
+    {
+        foreach (var n in model.FindChildren("*", "Node3D", true, false).Prepend(model))
+        {
+            if (!n.HasMeta("extras") || n.GetMeta("extras").VariantType != Variant.Type.Dictionary) continue;
+            var d = n.GetMeta("extras").AsGodotDictionary();
+            if (!d.ContainsKey("braucht_strom")) continue;
+            bool strom = d["braucht_strom"].AsBool();
+            string fb = d.ContainsKey("strom_fallback") ? d["strom_fallback"].AsString() : "nein";
+            it.Mode = LordSurvival.Power.DoorPower.FromIndex(strom, fb);
+            if (d.ContainsKey("kurbel") && d["kurbel"].VariantType == Variant.Type.Dictionary)
+            {
+                var k = d["kurbel"].AsGodotDictionary();
+                it.Turns = k.ContainsKey("umdrehungen_gesamt") ? k["umdrehungen_gesamt"].AsSingle() : 10f;
+                it.SecPerTurn = k.ContainsKey("kurbel_sekunden_pro_umdrehung") ? k["kurbel_sekunden_pro_umdrehung"].AsSingle() : 1.5f;
+            }
+            return;
+        }
+    }
+
+    /// <summary>E auf ein animiertes Tor. null = gemacht; sonst Hinweistext für den Spieler. Stromregel: Frei → von Hand; mit Strom → Motor (Clip);
+    /// ohne Strom mit Handkurbel → Kurbel starten/anhalten (Fortschritt = Umdrehungen/Gesamt, Clip folgt der Position); sonst gesperrt.</summary>
+    public string Bedienen(Interactable it)
+    {
+        if (it.Anim == null) return null;
+        var drive = LordSurvival.Power.DoorPower.Resolve(it.Mode, HasPower?.Invoke(it) ?? false);
+        switch (drive)
+        {
+            case LordSurvival.Power.DoorPower.Drive.Gesperrt: return "Das Tor braucht Strom und lässt sich nicht von Hand bewegen.";
+            case LordSurvival.Power.DoorPower.Drive.Kurbel:
+                if (it.Cranking) { it.Cranking = false; _cranking.Remove(it); return null; }
+                if (it.Anim.IsPlaying()) return null;
+                it.CrankOpening = it.Crank < 0.5f ? true : it.Crank > 0.5f ? false : !it.CrankOpening;
+                if (it.State == 1 && it.Crank >= 1f) it.CrankOpening = false;
+                it.Cranking = true; _cranking.Add(it); it.Anim.Pause(); return null;
+            default:
+                SetState(it, it.State == 0 ? 1 : 0); it.Crank = it.State; return null;
+        }
+    }
+
+    /// <summary>Kurbeln je Bild: Fortschritt nach Umdrehungen (DoorPower.Crank), Clip auf die Position setzen; an den Enden Zustand ändern. Ohne Kurbelnde: nichts (0 B).</summary>
+    public void Tick(float dt)
+    {
+        for (int i = _cranking.Count - 1; i >= 0; i--)
+        {
+            var it = _cranking[i];
+            float dphi = (it.CrankOpening ? 1f : -1f) * dt / MathF.Max(0.1f, it.SecPerTurn) * 2f * MathF.PI;
+            it.Crank = LordSurvival.Power.DoorPower.Crank(it.Crank, dphi, it.Turns);
+            var clip = it.Anim.GetAnimation(OpenClip);
+            it.Anim.Play(OpenClip); it.Anim.Seek(it.Crank * clip.Length, true); it.Anim.Pause();
+            bool ende = (it.CrankOpening && it.Crank >= 1f) || (!it.CrankOpening && it.Crank <= 0f);
+            if (ende) { it.Cranking = false; _cranking.RemoveAt(i); it.State = it.Crank >= 1f ? 1 : 0; }
+        }
     }
 
     /// <summary>Clip zum Zustand: 1 = offen (Clip open), 0 = zu (Clip close, sonst open rückwärts); snap setzt nur die Endpose.</summary>
     private void ApplyAnim(Interactable it, bool snap)
     {
         var ap = it.Anim; bool open = it.State == 1;
+        if (snap) it.Crank = open ? 1f : 0f;
         if (snap)
         {
             ap.Play(OpenClip); ap.Seek(open ? ap.GetAnimation(OpenClip).Length : 0.0, true); ap.Pause();

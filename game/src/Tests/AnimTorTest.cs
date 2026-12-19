@@ -16,6 +16,9 @@ public static class AnimTorTest
         (bool, string) echt;
         try { echt = EchtesTor(); } catch (Exception ex) { echt = (false, "Ausnahme " + ex.Message); }
         yield return ("Animierte Tore: echtes Rolltor-GLB (Block-Bauer): Clip, Kollision im Blatt bewegt sich, Spielstand-Stellung", echt.Item1, echt.Item2);
+        (bool, string) kb;
+        try { kb = StromUndKurbel(); } catch (Exception ex) { kb = (false, "Ausnahme " + ex.Message); }
+        yield return ("Animierte Tore: Stromregel (S22) – ohne Strom Handkurbel, nur-Strom gesperrt, mit Strom Motor", kb.Item1, kb.Item2);
         yield return ("Animierte Tore: Clip open/close, Blatt-Kollision bewegt sich mit, Laden springt in Stellung, Modell ohne Clip bleibt unberührt", r.Item1, r.Item2);
     }
 
@@ -84,5 +87,36 @@ public static class AnimTorTest
             return (meta && zu && laeuft && hoch && runter && sprung, $"Blatt-Kollision Meta {meta}; zu Y {y0:0.00}; läuft {laeuft}; offen Y {y1:0.00}; wieder zu {y2:0.00}; Laden offen Y {y3:0.00}");
         }
         finally { host.RemoveChild(m); m.Free(); }
+    }
+
+    /// <summary>Stromregel aus den Extras des echten Block-Bauer-Rolltors (braucht_strom, strom_fallback handkurbel, 15 Umdrehungen à 1,2 s) und eines Nur-Strom-Tors.</summary>
+    static (bool, string) StromUndKurbel()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree; var host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var m = GD.Load<PackedScene>("res://assets/test_tore/rolltor_alu_3x3_mitte.glb").Instantiate<Node3D>(); host.AddChild(m);
+        var nur = Modell(true); host.AddChild(nur);
+        nur.SetMeta("extras", new Godot.Collections.Dictionary { ["braucht_strom"] = true, ["strom_fallback"] = "nein" });
+        try
+        {
+            var iw = new InteractWorld(); var it = iw.CreateAnimated(m, "Rolltor"); var it2 = iw.CreateAnimated(nur, "Stahltor");
+            bool modus = it.Mode == Power.DoorPower.Mode.StromOderKurbel && MathF.Abs(it.Turns - 15f) < 0.01f && MathF.Abs(it.SecPerTurn - 1.2f) < 0.01f && it2.Mode == Power.DoorPower.Mode.NurStrom;
+            var blatt = (Node3D)m.FindChild("blatt", true, false); var kol = (Node3D)blatt.FindChildren("*", "StaticBody3D", true, false)[0];
+            float y0 = kol.GlobalPosition.Y;
+            // ohne Strom: Nur-Strom-Tor gesperrt, Kurbeltor kurbelt
+            string hint = iw.Bedienen(it2); bool gesperrt = hint != null && it2.State == 0 && !it2.Anim.IsPlaying() && !it2.Cranking;
+            string h1 = iw.Bedienen(it); bool kurbelt = h1 == null && it.Cranking && it.State == 0;
+            for (int i = 0; i < 100; i++) iw.Tick(0.1f);   // 10 s = 8,3 Umdrehungen von 15
+            bool halb = it.Cranking && it.State == 0 && MathF.Abs(it.Crank - 10f / 1.2f / 15f) < 0.01f; float yHalb = kol.GlobalPosition.Y;
+            bool mitte = yHalb > y0 + 0.5f && yHalb < y0 + 2.4f;
+            for (int i = 0; i < 100; i++) iw.Tick(0.1f);   // weitere 10 s → ganz offen
+            bool offen = !it.Cranking && it.State == 1 && it.Crank >= 1f && kol.GlobalPosition.Y > y0 + 2.4f;
+            iw.Bedienen(it); for (int i = 0; i < 250; i++) iw.Tick(0.1f); bool zu = it.State == 0 && it.Crank <= 0f && MathF.Abs(kol.GlobalPosition.Y - y0) < 0.05f;
+            // mit Strom: Motor, beide Tore fahren per Clip
+            iw.HasPower = _ => true; string h2 = iw.Bedienen(it2); bool motor = h2 == null && it2.State == 1 && it2.Anim.IsPlaying();
+            return (modus && gesperrt && kurbelt && halb && mitte && offen && zu && motor,
+                $"Modus aus Extras {modus}; Nur-Strom ohne Strom gesperrt {gesperrt}; Kurbel startet {kurbelt}; nach 10 s Fortschritt {it.Crank:0.00}→Blatt halb {mitte}; nach 20 s offen {offen}; zurückgekurbelt zu {zu}; mit Strom fährt Motor {motor}");
+        }
+        finally { host.RemoveChild(m); m.Free(); host.RemoveChild(nur); nur.Free(); }
     }
 }

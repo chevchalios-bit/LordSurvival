@@ -2536,6 +2536,7 @@ public partial class Main : Node3D
         bool indoors = _indoors;
         LordSurvival.Core.AllocProbe.Mark(4, "Innen-Prüfung (Strahl)");
         _env.Tick(dt, _clock, cam.GlobalPosition, indoors);
+        _iw.Tick(dt);   // Handkurbeln (Tore ohne Strom)
         LordSurvival.Core.AllocProbe.Mark(5, "Umgebung (EnvController.Tick)");
         _terrain.UpdateAround(p, _player.Velocity);
         LordSurvival.Core.AllocProbe.Mark(6, "Gelände (UpdateAround)");
@@ -3404,7 +3405,13 @@ public partial class Main : Node3D
     private string Prompt(Interactable it)
     {
         if (it.State == Interactable.Destroyed) return null;
-        if (it.Anim != null) return it.Anim.IsPlaying() ? null : it.State == 0 ? $"E: {it.Text} öffnen" : $"E: {it.Text} schließen";
+        if (it.Anim != null)
+        {
+            var drv = LordSurvival.Power.DoorPower.Resolve(it.Mode, _iw.HasPower?.Invoke(it) ?? false);
+            if (drv == LordSurvival.Power.DoorPower.Drive.Gesperrt) return $"{it.Text}: braucht Strom";
+            if (drv == LordSurvival.Power.DoorPower.Drive.Kurbel) return it.Cranking ? "E: Kurbel anhalten" : $"E: {it.Text} mit der Handkurbel {(it.Crank < 0.5f ? "öffnen" : "schließen")}";
+            return it.Anim.IsPlaying() ? null : it.State == 0 ? $"E: {it.Text} öffnen" : $"E: {it.Text} schließen";
+        }
         bool power = it.Bunker >= 0 && _iw.Powered.Contains(it.Bunker);
         return it.Kind switch
         {
@@ -3431,7 +3438,15 @@ public partial class Main : Node3D
     private void Interact(Interactable it)
     {
         if (it == null || it.State == Interactable.Destroyed) return;
-        if (it.Anim != null && it.Anim.IsPlaying()) return;   // Tor läuft noch
+        if (it.Anim != null)
+        {
+            if (it.Anim.IsPlaying() && !it.Cranking) return;   // Tor läuft noch
+            if (it.State == 1 && !it.Cranking && Blocking(it)) { _hud.Message("Du stehst im Weg.", _now, 2); return; }
+            var hint = _iw.Bedienen(it);
+            if (hint != null) _hud.Message(hint, _now, 3);
+            else _player.Noise(6f, 0.4f);
+            return;
+        }
         switch (it.Kind)
         {
             case IKind.Door or IKind.Hatch:
