@@ -39,7 +39,7 @@ public static class AnimTorTest
         var lines = new List<string>();
         foreach (var l in text.Split('\n')) { int i = l.IndexOf("TORPROBE "); if (i >= 0) lines.Add(l[(i + 9)..].Trim()); }
         var fehler = lines.FindAll(l => l.Contains("FEHLER"));
-        string[] pflicht = { "POI-Weg legt das Tor", "Anblicken findet das Tor", "Anzeige ohne Strom: ", "Anzeige ohne neuen Text", "E startet die Handkurbel: ok", "Kurbel schreitet im Spiel fort", "E haelt die Kurbel an: ok", "Netz versorgt den Torantrieb: ok", "Anzeige mit Strom: ", "E startet den Clip open: ok", "Tor offen", "Laden: Tor steht offen, ohne Clip: ok", "Laden: Tor steht zu: ok", "Gegenprobe (ungebundene Taste): ok" };
+        string[] pflicht = { "POI-Weg legt das Tor", "Anblicken findet das Tor", "Anzeige ohne Strom: ", "Anzeige ohne neuen Text", "E startet die Handkurbel: ok", "Kurbel schreitet im Spiel fort", "E haelt die Kurbel an: ok", "Anzeige mit Strom: ", "E startet den Clip open: ok", "Tor offen", "Laden: Tor steht offen, ohne Clip: ok", "Laden: Tor steht zu: ok", "Gegenprobe (ungebundene Taste): ok" };
         var fehlt = new List<string>();
         foreach (var p in pflicht) if (!lines.Exists(l => l.StartsWith(p))) fehlt.Add(p);
         return ("Animierte Tore: Verdrahtung im echten Spiel (POI-Weg, Anblicken, Taste E, Kurbel im Bildtakt, Laden)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,

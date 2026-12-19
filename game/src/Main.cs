@@ -2122,7 +2122,6 @@ public partial class Main : Node3D
         _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _power = new LordSurvival.Power.PowerGame(_w, _sim, _build) { PlayerHit = PowerHitPlayer };
-        _iw.HasPower = GateHasPower;   // Tore mit Strom (Master v20 Z.1889/Z.2302): Torantrieb "tuer_strom" im Netz, versorgt, nahe am Tor
         _pop = new Population(_w, _sim);
         _zr = new ZombieRenderer();
         // Zombiemodelle mit Animation (assets/zombies), sonst die eigene Gliederfigur als Ersatz
@@ -3447,19 +3446,6 @@ public partial class Main : Node3D
     {
         IKind.Door => "Tür", IKind.Hatch => "Luke", IKind.Shelf => "Regal", IKind.Boards => "Bretter", IKind.Grate => "Gitter", IKind.SecDoor => "Sicherheitstür", _ => "Objekt",
     };
-
-    /// <summary>Tor hat Strom, wenn ein versorgter Torantrieb ("tuer_strom", 5 W) im Netz höchstens 4 m vom Tor sitzt (ohne Schleife über Zeichen, 0 B).</summary>
-    private bool GateHasPower(Interactable it)
-    {
-        var g = _power.World.Grid; var c = it.BasePos + it.AnimCenter;
-        for (int i = 0; i < g.Count; i++)
-        {
-            if (g.Removed[i] || !g.Powered[i] || g.Kind[i] != LordSurvival.Power.PKind.Consumer || g.DefId[i] != "tuer_strom") continue;
-            float dx = g.X[i] - c.X, dy = g.Y[i] - c.Y, dz = g.Z[i] - c.Z;
-            if (dx * dx + dy * dy + dz * dz <= 16f) return true;
-        }
-        return false;
-    }
 
     private void ApplyInteractStates(IEnumerable<KeyValuePair<int, int>> states)
     {
