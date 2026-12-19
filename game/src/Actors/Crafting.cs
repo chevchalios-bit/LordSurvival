@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik, Kamin }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik, Kamin, Brennofen, Schmelzofen, Moerser, Gerbstation, Poekelfass, Kochstelle }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -39,7 +39,7 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
-    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
+    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).Concat(RecipeChains.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
 
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
     private static IEnumerable<Recipe> BlockRecipes()
@@ -151,6 +151,8 @@ public static class Craft
     };
 
     /// <summary>Bausätze für Stationen.</summary>
+    static Craft() { foreach (var (kit, st) in RecipeChains.Kits) Kits.TryAdd(kit, st); }   // Stationen der Rezeptketten (rezepte_ketten.json)
+
     public static readonly Dictionary<string, StationKind> Kits = new()
     {
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
@@ -161,7 +163,7 @@ public static class Craft
     /// <summary>Grundfläche in Bau-Feldern (Breite × Tiefe, ungedreht). Werkbank 2 × 1 wie im Vorbild (Maßstab M-27, docs/MASSSTAB.md, B41-7).</summary>
     public static (int w, int d) Footprint(StationKind k) => k switch
     {
-        StationKind.Werkbank or StationKind.Schmiede or StationKind.Chemie or StationKind.Ballistik or StationKind.Betonmischer => (2, 1),
+        StationKind.Werkbank or StationKind.Schmiede or StationKind.Chemie or StationKind.Ballistik or StationKind.Betonmischer or StationKind.Schmelzofen or StationKind.Gerbstation => (2, 1),
         StationKind.Schlafplatz => (1, 2),
         _ => (1, 1),
     };
@@ -231,7 +233,7 @@ public static class Craft
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
     public static Recipe Find(string id) => All.FirstOrDefault(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", StationKind.Kamin => "Kamin", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", StationKind.Kamin => "Kamin", StationKind.Brennofen => "Brennofen", StationKind.Schmelzofen => "Schmelzofen", StationKind.Moerser => "Mörser", StationKind.Gerbstation => "Gerbstation", StationKind.Poekelfass => "Pökelfass", StationKind.Kochstelle => "Kochstelle", _ => "Betonmischer" };
 
     /// <summary>
     /// Größte herstellbare Anzahl bis <paramref name="limit"/> (0 = keins). Missing(n) ist in n monoton, daher Verdoppeln und

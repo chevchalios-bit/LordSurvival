@@ -4205,6 +4205,13 @@ public partial class Main : Node3D
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.2f, 0.16f, 0.14f), Material = _metalMat }, Position = new Vector3(-0.6f, 1.04f, 0.2f) });
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.08f, Height = 0.45f, Material = _metalMat }, Position = new Vector3(0.55f, 1.18f, -0.1f) });
         }
+        else if (st.Kind is StationKind.Brennofen or StationKind.Schmelzofen or StationKind.Moerser or StationKind.Gerbstation or StationKind.Poekelfass or StationKind.Kochstelle)
+        {
+            // Platzhalter bis zu den Block-Modellen (Rezeptketten, Entwurf 19.12.): Sockel mit Aufbau, Name aus der Station
+            var (w, d) = Craft.Footprint(st.Kind);
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.45f, 0), new Vector3(w * 0.9f, 0.9f, d * 0.9f), _stoneMat, Craft.StationName(st.Kind));
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.2f, BottomRadius = 0.3f, Height = 0.7f, Material = _metalMat }, Position = new Vector3(0, 1.25f, 0) });
+        }
         else if (st.Kind == StationKind.Betonmischer)
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.3f, 0), new Vector3(1.2f, 0.6f, 0.9f), _metalMat, "Betonmischer");
