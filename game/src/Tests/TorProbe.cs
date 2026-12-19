@@ -72,7 +72,13 @@ public partial class Main
         TpLine(!it.Cranking ? "E haelt die Kurbel an: ok" : "FEHLER Kurbel laeuft weiter");
 
         // 2) Mit Strom: Motor, Clip open
-        _iw.HasPower = _ => true;
+        var g = _power.World.Grid; var gp = foot + new Vector3(1f, 1f, 0f);
+        int gen = g.AddSource("generator_benzin_1", gp.X + 1f, gp.Y, gp.Z); g.AddFuel(gen, 10); g.On[gen] = true;
+        int drv = g.AddConsumer("tuer_strom", gp.X, gp.Y, gp.Z); g.Connect(gen, drv, out _);
+        pr = Prompt(it);
+        TpLine(pr != null && pr.Contains("Handkurbel") ? "Angeschlossen, Netz noch nicht getaktet: weiter Kurbel: ok" : "FEHLER Strom ohne Netztakt: " + pr);
+        await WarteBis(() => g.Powered[drv], 5);
+        TpLine(g.Powered[drv] ? "Netz versorgt den Torantrieb: ok" : "FEHLER Netz versorgt den Torantrieb nicht");
         pr = Prompt(it);
         TpLine(pr == "E: Rolltor öffnen" ? "Anzeige mit Strom: " + pr + ": ok" : "FEHLER Anzeige mit Strom: " + pr);
         await PressKey(Key.E);
@@ -80,7 +86,7 @@ public partial class Main
         await WarteBis(() => !it.Anim.IsPlaying(), 8);
         float auf = blatt.Position.Y;
         TpLine(!it.Anim.IsPlaying() && auf > zu + 1.5f ? $"Tor offen ({auf:0.00} m): ok" : $"FEHLER Tor nicht offen ({auf:0.00} m, zu {zu:0.00} m)");
-        _iw.HasPower = null;
+        g.Remove(drv); g.Remove(gen);
 
         // Laden: gespeicherter Zustand 1 setzt das Tor offen, ohne den Clip zu spielen
         _iw.SetState(it, 0);
