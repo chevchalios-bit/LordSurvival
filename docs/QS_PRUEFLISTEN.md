@@ -249,3 +249,10 @@ Anlass: 107 animierte Blöcke, im Spiel spielt keiner seinen Clip ab; Tests prü
 
 ## Liste B-Einbaulage (Lord 16.12. 06:03–06:05)
 - Fenster, Türen, Tore, Luken, Zäune, Geländer und Ähnliches gibt es in drei Einbaulagen im Block: mittig, vorne bündig, hinten bündig (ID-Teil _mitte/_vorn/_hinten). Fehlt eine Lage bei einer Blockart = P1 (Katalog prüfen, je Lage ein Bild).
+
+## Liste Q – Werte nur mit Quelle (Lord 19.12.2026 11:12, gilt für ALLE Threads)
+Lord: „Schon wieder ausgedachte Werte, lass das! Das gilt für alle.“
+- Keine geratenen oder ausgedachten Werte (Schaden, Kosten, Zeiten, Faktoren, Reichweiten, Tabellen, Annahmen).
+- Jeder Wert im QS_CHECK mit Quelle: 7-Days-Datei/Zeile, Undead-Legacy-Wert, Master-Kapitel mit Zitat, oder Lords Wort (Datum/Uhrzeit). Unbekanntes wird Lord gefragt, nicht geschätzt.
+- Werte mit „ANNAHME“, „geschätzt“, „Platzhalter“ oder ohne Quelle = P1, nicht freigebbar (Code-QS und Ober-QS sperren). Ausnahme nur, wenn Lord den Wert ausdrücklich bestätigt hat.
+- Bei jeder Abgabe prüfen: Konfigurationsdateien, Tabellen, Tests (Grenzwerte), Daten-JSON.
