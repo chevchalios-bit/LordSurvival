@@ -292,9 +292,11 @@ public static class GameDesignTest
         if (Craft.QualityOf(StationKind.Hand) >= Craft.QualityOf(StationKind.Schmiede)) problems.Add("Handgüte nicht schlechter als Schmiede");
         foreach (var e in new[] { "eisenbarren", "kupferbarren", "zinnbarren", "zinkbarren", "bleibarren", "aluminiumbarren", "goldbarren", "silberbarren", "bronzebarren", "messingbarren", "stahlbarren", "glas", "kalk", "leder", "poekelfleisch" })
             if (!Craft.All.Any(r => r.Out.id == e)) problems.Add($"{e}: kein Rezept");
+        foreach (var r in RecipeChains.Recipes) if (r.Knowledge != null && !Craft.Knowledge.ContainsKey(r.Knowledge)) problems.Add($"{r.Id}: Wissen {r.Knowledge} unbekannt");
+        if (!Craft.All.Any(r => r.Knowledge == "metallurgie") || !Craft.All.Any(r => r.Knowledge == "baustoffkunde")) problems.Add("Wissen Metallurgie/Baustoffkunde sperrt nichts");
         // Stationsstufen (Phase 2): Stufe-2-Rezept gesperrt, Ausbau zahlt, hebt die Stufe, danach erlaubt und schneller; Stufe 3 erst nach Stufe 2
         {
-            var st = new StationState { Kind = StationKind.Schmelzofen }; var inv = new Inventory(); var known = new HashSet<string>();
+            var st = new StationState { Kind = StationKind.Schmelzofen }; var inv = new Inventory(); var known = new HashSet<string> { "metallurgie", "schmieden" };
             var alu = Craft.Get("schmelz_alu"); var up2 = Craft.Get("ausbau_schmelzofen_2"); var up3 = Craft.Get("ausbau_schmelzofen_3");
             foreach (var (id, n) in up2.In) inv.Add(id, n);
             foreach (var (id, n) in alu.In) inv.Add(id, n);

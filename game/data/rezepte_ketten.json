@@ -1,5 +1,9 @@
 {
   "_hinweis": "Rezeptketten Erze, Barren, Baustoffe, Chemie, Leder, Pökeln (Entwurf 19.12., Lord: Rezepte wie Undead Legacy, Schrott bleibt). Mengen sind Annahmen nach dem Verhältnis aus docs/SPIELREGELN.md Abschnitt 7 und werden gegen UL recipes.xml geprüft, sobald Lord den UL-Ordner freigibt.",
+  "wissen": {
+    "metallurgie":   { "name": "Metallurgie",   "quelle": "Forschungsunterlagen lesen" },
+    "baustoffkunde": { "name": "Baustoffkunde", "quelle": "Forschungsunterlagen lesen" }
+  },
   "items": [
     { "id": "eisenerz",   "name": "Eisenerz",   "masse": 2.0, "wert": 4,  "nutzung": "Erz, im Schmelzofen zu Eisenbarren" },
     { "id": "kupfererz",  "name": "Kupfererz",  "masse": 2.0, "wert": 5,  "nutzung": "Erz, im Schmelzofen zu Kupferbarren" },
@@ -53,7 +57,7 @@
   ],
   "rezepte": [
     { "id": "kit_brennofen",   "name": "Brennofen (Bausatz)",   "station": "Werkbank", "ein": { "stein": 12, "ziegel": 8, "lehm": 4 }, "aus": ["brennofen", 1], "minuten": 90, "kategorie": "Stationen" },
-    { "id": "kit_schmelzofen", "name": "Schmelzofen (Bausatz)", "station": "Werkbank", "ein": { "ziegel": 16, "blech": 4, "rohr": 2, "zement": 2 }, "aus": ["schmelzofen", 1], "minuten": 120, "kategorie": "Stationen" },
+    { "id": "kit_schmelzofen", "name": "Schmelzofen (Bausatz)", "station": "Werkbank", "ein": { "ziegel": 16, "blech": 4, "rohr": 2, "zement": 2 }, "aus": ["schmelzofen", 1], "minuten": 120, "kategorie": "Stationen", "wissen": "schmieden" },
     { "id": "kit_moerser",     "name": "Mörser (Bausatz)",      "station": "Hand",     "ein": { "stein": 3, "holz": 1 }, "aus": ["moerser", 1], "minuten": 15, "kategorie": "Stationen" },
     { "id": "kit_gerbstation", "name": "Gerbstation (Bausatz)", "station": "Werkbank", "ein": { "brett": 6, "naegel": 6, "stoff": 2 }, "aus": ["gerbstation", 1], "minuten": 45, "kategorie": "Stationen" },
     { "id": "kit_poekelfass",  "name": "Pökelfass (Bausatz)",   "station": "Werkbank", "ein": { "brett": 8, "blech": 1, "naegel": 4 }, "aus": ["poekelfass", 1], "minuten": 40, "kategorie": "Stationen" },
@@ -70,8 +74,8 @@
     { "id": "ofen_holzkohle", "name": "Holzkohle (Brennofen, 3)", "station": "Brennofen", "ein": { "holz": 3 }, "aus": ["holzkohle", 3], "minuten": 40, "kategorie": "Brennstoffe" },
     { "id": "ofen_koks",      "name": "Koks aus Kohle",           "station": "Brennofen", "ein": { "kohle": 2 }, "aus": ["holzkohle", 2], "minuten": 30, "kategorie": "Brennstoffe" },
     { "id": "ofen_kalk",      "name": "Kalk brennen (2)",         "station": "Brennofen", "ein": { "kalkstein": 2, "holzkohle": 1 }, "aus": ["kalk", 2], "minuten": 40, "kategorie": "Werkstoffe" },
-    { "id": "ofen_glas",      "name": "Glas aus Sand (2)",        "station": "Brennofen", "ein": { "sand": 3, "kalk": 1, "holzkohle": 1 }, "aus": ["glas", 2], "minuten": 45, "kategorie": "Werkstoffe" },
-    { "id": "ofen_glas_quarz","name": "Glas aus Quarz (3)",       "station": "Brennofen", "ein": { "quarz": 2, "kalk": 1, "holzkohle": 1 }, "aus": ["glas", 3], "minuten": 45, "kategorie": "Werkstoffe" },
+    { "id": "ofen_glas",      "name": "Glas aus Sand (2)",        "station": "Brennofen", "ein": { "sand": 3, "kalk": 1, "holzkohle": 1 }, "aus": ["glas", 2], "minuten": 45, "kategorie": "Werkstoffe", "wissen": "baustoffkunde" },
+    { "id": "ofen_glas_quarz","name": "Glas aus Quarz (3)",       "station": "Brennofen", "ein": { "quarz": 2, "kalk": 1, "holzkohle": 1 }, "aus": ["glas", 3], "minuten": 45, "kategorie": "Werkstoffe", "wissen": "baustoffkunde" },
     { "id": "ofen_ziegel",    "name": "Ziegel brennen (4)",       "station": "Brennofen", "ein": { "lehm": 3, "holzkohle": 1 }, "aus": ["ziegel", 4], "minuten": 40, "kategorie": "Werkstoffe" },
 
     { "id": "schmelz_eisen",   "name": "Eisenbarren aus Erz",      "station": "Schmelzofen", "ein": { "eisenerz": 2, "holzkohle": 1 }, "aus": ["eisenbarren", 1], "minuten": 30, "kategorie": "Barren" },
@@ -80,22 +84,22 @@
     { "id": "schmelz_zinn",    "name": "Zinnbarren aus Erz",       "station": "Schmelzofen", "ein": { "zinnerz": 2, "holzkohle": 1 }, "aus": ["zinnbarren", 1], "minuten": 25, "kategorie": "Barren" },
     { "id": "schmelz_zink",    "name": "Zinkbarren aus Erz",       "station": "Schmelzofen", "ein": { "zinkerz": 2, "holzkohle": 1 }, "aus": ["zinkbarren", 1], "minuten": 30, "kategorie": "Barren" },
     { "id": "schmelz_blei",    "name": "Bleibarren aus Erz",       "station": "Schmelzofen", "ein": { "bleierz": 2, "holzkohle": 1 }, "aus": ["bleibarren", 1], "minuten": 20, "kategorie": "Barren" },
-    { "id": "schmelz_alu",     "name": "Aluminiumbarren aus Bauxit","station": "Schmelzofen", "ein": { "bauxit": 3, "holzkohle": 2 }, "aus": ["aluminiumbarren", 1], "minuten": 60, "kategorie": "Barren", "stufe": 2 },
-    { "id": "schmelz_gold",    "name": "Goldbarren aus Erz",       "station": "Schmelzofen", "ein": { "golderz": 3, "holzkohle": 1 }, "aus": ["goldbarren", 1], "minuten": 45, "kategorie": "Barren", "stufe": 2 },
-    { "id": "schmelz_silber",  "name": "Silberbarren aus Erz",     "station": "Schmelzofen", "ein": { "silbererz": 3, "holzkohle": 1 }, "aus": ["silberbarren", 1], "minuten": 40, "kategorie": "Barren", "stufe": 2 },
-    { "id": "legierung_bronze","name": "Bronze (4)",               "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinnbarren": 1, "holzkohle": 1 }, "aus": ["bronzebarren", 4], "minuten": 40, "kategorie": "Legierungen", "stufe": 2 },
-    { "id": "legierung_messing","name": "Messing (4)",             "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinkbarren": 1, "holzkohle": 1 }, "aus": ["messingbarren", 4], "minuten": 40, "kategorie": "Legierungen", "stufe": 2 },
-    { "id": "legierung_stahl", "name": "Stahlbarren",              "station": "Schmelzofen", "ein": { "eisenbarren": 2, "holzkohle": 2 }, "aus": ["stahlbarren", 1], "minuten": 60, "kategorie": "Legierungen", "stufe": 3 },
+    { "id": "schmelz_alu",     "name": "Aluminiumbarren aus Bauxit","station": "Schmelzofen", "ein": { "bauxit": 3, "holzkohle": 2 }, "aus": ["aluminiumbarren", 1], "minuten": 60, "kategorie": "Barren", "stufe": 2, "wissen": "metallurgie" },
+    { "id": "schmelz_gold",    "name": "Goldbarren aus Erz",       "station": "Schmelzofen", "ein": { "golderz": 3, "holzkohle": 1 }, "aus": ["goldbarren", 1], "minuten": 45, "kategorie": "Barren", "stufe": 2, "wissen": "metallurgie" },
+    { "id": "schmelz_silber",  "name": "Silberbarren aus Erz",     "station": "Schmelzofen", "ein": { "silbererz": 3, "holzkohle": 1 }, "aus": ["silberbarren", 1], "minuten": 40, "kategorie": "Barren", "stufe": 2, "wissen": "metallurgie" },
+    { "id": "legierung_bronze","name": "Bronze (4)",               "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinnbarren": 1, "holzkohle": 1 }, "aus": ["bronzebarren", 4], "minuten": 40, "kategorie": "Legierungen", "stufe": 2, "wissen": "metallurgie" },
+    { "id": "legierung_messing","name": "Messing (4)",             "station": "Schmelzofen", "ein": { "kupferbarren": 3, "zinkbarren": 1, "holzkohle": 1 }, "aus": ["messingbarren", 4], "minuten": 40, "kategorie": "Legierungen", "stufe": 2, "wissen": "metallurgie" },
+    { "id": "legierung_stahl", "name": "Stahlbarren",              "station": "Schmelzofen", "ein": { "eisenbarren": 2, "holzkohle": 2 }, "aus": ["stahlbarren", 1], "minuten": 60, "kategorie": "Legierungen", "stufe": 3, "wissen": "metallurgie" },
 
     { "id": "esse_blech",   "name": "Blech aus Eisenbarren",   "station": "Schmiede", "ein": { "eisenbarren": 1 }, "aus": ["blech", 1], "minuten": 15, "kategorie": "Werkstoffe" },
     { "id": "esse_rohr",    "name": "Stahlrohr aus Eisenbarren","station": "Schmiede", "ein": { "eisenbarren": 1 }, "aus": ["rohr", 1], "minuten": 15, "kategorie": "Werkstoffe" },
     { "id": "esse_naegel",  "name": "Nägel aus Eisenbarren (20)","station": "Schmiede", "ein": { "eisenbarren": 1 }, "aus": ["naegel", 20], "minuten": 10, "kategorie": "Werkstoffe" },
-    { "id": "esse_draht",   "name": "Kupferdraht (4)",         "station": "Schmiede", "ein": { "kupferbarren": 1 }, "aus": ["kupferdraht", 4], "minuten": 15, "kategorie": "Elektrik", "stufe": 2 },
+    { "id": "esse_draht",   "name": "Kupferdraht (4)",         "station": "Schmiede", "ein": { "kupferbarren": 1 }, "aus": ["kupferdraht", 4], "minuten": 15, "kategorie": "Elektrik", "stufe": 2, "wissen": "elektrik" },
 
     { "id": "moerser_quarzsand", "name": "Quarzsand (2)",  "station": "Moerser", "ein": { "quarz": 1 }, "aus": ["sand", 2], "minuten": 10, "kategorie": "Werkstoffe" },
     { "id": "moerser_kohle",     "name": "Kohlepulver (2)","station": "Moerser", "ein": { "holzkohle": 1 }, "aus": ["kohlepulver", 2], "minuten": 8, "kategorie": "Werkstoffe" },
 
-    { "id": "beton_zement_kalk", "name": "Zement aus Kalk (2)", "station": "Betonmischer", "ein": { "kalk": 2, "lehm": 1 }, "aus": ["zement", 2], "minuten": 30, "kategorie": "Werkstoffe" },
+    { "id": "beton_zement_kalk", "name": "Zement aus Kalk (2)", "station": "Betonmischer", "ein": { "kalk": 2, "lehm": 1 }, "aus": ["zement", 2], "minuten": 30, "kategorie": "Werkstoffe", "wissen": "baustoffkunde" },
     { "id": "beton_moertel_sand","name": "Mörtel aus Kalk (3)", "station": "Betonmischer", "ein": { "kalk": 1, "sand": 2, "wasser": 1 }, "aus": ["moertel", 3], "minuten": 20, "kategorie": "Werkstoffe" },
     { "id": "beton_kies",        "name": "Betonmischung aus Kies (3)", "station": "Betonmischer", "ein": { "zement": 1, "kies": 2, "sand": 1, "wasser": 1 }, "aus": ["betonmischung", 3], "minuten": 30, "kategorie": "Werkstoffe" },
 

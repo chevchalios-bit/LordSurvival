@@ -16,6 +16,8 @@ public static class RecipeChains
 
     public static readonly List<Item> Items = new();
     public static readonly List<Recipe> Recipes = new();
+    /// <summary>Wissen dieser Ketten (Metallurgie, Baustoffkunde); Quelle wie die übrigen: Forschungsunterlagen lesen.</summary>
+    public static readonly Dictionary<string, (string name, string source)> Knowledge = new();
     /// <summary>Bausätze für Stationen aus den Daten.</summary>
     public static IEnumerable<(string kit, StationKind st)> Kits => Items.Where(p => p.Station != null).Select(p => (p.Id, Enum.Parse<StationKind>(p.Station)));
 
@@ -25,6 +27,8 @@ public static class RecipeChains
         string name = asm.GetManifestResourceNames().First(n => n.EndsWith("rezepte_ketten.json", StringComparison.Ordinal));
         using var s = asm.GetManifestResourceStream(name);
         using var doc = JsonDocument.Parse(s);
+        if (doc.RootElement.TryGetProperty("wissen", out var wi))
+            foreach (var k in wi.EnumerateObject()) Knowledge[k.Name] = (k.Value.GetProperty("name").GetString(), k.Value.GetProperty("quelle").GetString());
         foreach (var e in doc.RootElement.GetProperty("items").EnumerateArray())
             Items.Add(new Item(e.GetProperty("id").GetString(), e.GetProperty("name").GetString(), (float)e.GetProperty("masse").GetDouble(),
                 e.TryGetProperty("wert", out var w) ? w.GetInt32() : null, e.GetProperty("nutzung").GetString(),

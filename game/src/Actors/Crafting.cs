@@ -152,7 +152,7 @@ public static class Craft
     };
 
     /// <summary>Bausätze für Stationen.</summary>
-    static Craft() { foreach (var (kit, st) in RecipeChains.Kits) Kits.TryAdd(kit, st); }   // Stationen der Rezeptketten (rezepte_ketten.json)
+    static Craft() { foreach (var (kit, st) in RecipeChains.Kits) Kits.TryAdd(kit, st); foreach (var (k, v) in RecipeChains.Knowledge) Knowledge.TryAdd(k, v); }   // Stationen der Rezeptketten (rezepte_ketten.json)
 
     public static readonly Dictionary<string, StationKind> Kits = new()
     {
