@@ -170,6 +170,7 @@ public partial class Main : Node3D
         else if (args.Contains("--motorradprobe")) RunFahrradprobe("motorrad");
         else if (args.Contains("--quadprobe")) RunFahrradprobe("quad");   // Vierrad (Vehicles/Vehicle.Vierrad.cs)   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
         if (args.Contains("--ausruestungsprobe")) RunAusruestungsprobe();
+        if (args.Contains("--torprobe")) RunTorprobe();
         if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--messlauf")) MessstreckeStart(args);
         else if (args.Contains("--pflichttest"))
@@ -3210,9 +3211,7 @@ public partial class Main : Node3D
             var it = _iw.All[id];
             it.Hp = SaveSystem.LegacyInteractHp(hp, it.Kind, it.Kind == IKind.Door && it.Bunker >= 0 && it.MaxHp == BunkerFactory.BunkerDoorHp, it.MaxHp, d.HpLegacy);   // Format ≤ 3: anteilig
         }
-        _iw.Snap = true;   // animierte Tore springen in die gespeicherte Stellung, ohne den Clip zu spielen
-        foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
-        _iw.Snap = false;
+        ApplyInteractStates(d.InteractStates);
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
         SyncLocks();
@@ -3402,15 +3401,26 @@ public partial class Main : Node3D
         IKind.Door => "Tür", IKind.Hatch => "Luke", IKind.Shelf => "Regal", IKind.Boards => "Bretter", IKind.Grate => "Gitter", IKind.SecDoor => "Sicherheitstür", _ => "Objekt",
     };
 
+    private void ApplyInteractStates(IEnumerable<KeyValuePair<int, int>> states)
+    {
+        _iw.Snap = true;   // animierte Tore springen in die gespeicherte Stellung, ohne den Clip zu spielen
+        foreach (var (id, state) in states) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
+        _iw.Snap = false;
+    }
+
     private string Prompt(Interactable it)
     {
         if (it.State == Interactable.Destroyed) return null;
         if (it.Anim != null)
         {
             var drv = LordSurvival.Power.DoorPower.Resolve(it.Mode, _iw.HasPower?.Invoke(it) ?? false);
-            if (drv == LordSurvival.Power.DoorPower.Drive.Gesperrt) return $"{it.Text}: braucht Strom";
-            if (drv == LordSurvival.Power.DoorPower.Drive.Kurbel) return it.Cranking ? "E: Kurbel anhalten" : $"E: {it.Text} mit der Handkurbel {(it.Crank < 0.5f ? "öffnen" : "schließen")}";
-            return it.Anim.IsPlaying() ? null : it.State == 0 ? $"E: {it.Text} öffnen" : $"E: {it.Text} schließen";
+            if (drv == LordSurvival.Power.DoorPower.Drive.Gesperrt) return it.PromptCache[0] ??= $"{it.Text}: braucht Strom";   // Texte je Zustand einmal bauen (Regel R: 0 B je Bild)
+            if (drv == LordSurvival.Power.DoorPower.Drive.Kurbel)
+            {
+                if (it.Cranking) return it.PromptCache[1] ??= "E: Kurbel anhalten";
+                return it.Crank < 0.5f ? (it.PromptCache[2] ??= $"E: {it.Text} mit der Handkurbel öffnen") : (it.PromptCache[3] ??= $"E: {it.Text} mit der Handkurbel schließen");
+            }
+            return it.Anim.IsPlaying() ? null : it.State == 0 ? (it.PromptCache[4] ??= $"E: {it.Text} öffnen") : (it.PromptCache[5] ??= $"E: {it.Text} schließen");
         }
         bool power = it.Bunker >= 0 && _iw.Powered.Contains(it.Bunker);
         return it.Kind switch

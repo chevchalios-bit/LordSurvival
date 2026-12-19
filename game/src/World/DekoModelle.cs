@@ -72,6 +72,9 @@ public static class DekoModelle
         return n;
     }
 
+    /// <summary>Teil für die Torprobe eintragen (Index des Block-Bauers liegt noch nicht auf main).</summary>
+    internal static void RegisterTest(string id, string path, Vector3 size) { if (!Load() && _parts == null) { _names = new(); _parts = new(); } _parts[id] = (path, size); }
+
     /// <summary>Gibt es das Teil im Deko-Satz?</summary>
     public static bool HasId(string id) => Load() && _parts.ContainsKey(id);
     /// <summary>Alle Teile mit Maß (B × H × T): Varianten-Tausch für S-Vielfalt (Bauernhaus nach Musterhaus, POI-Bauer 1).</summary>

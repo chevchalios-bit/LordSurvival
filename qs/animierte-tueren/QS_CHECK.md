@@ -19,3 +19,10 @@
 - Marker „braucht Strom“ (S22): kommt aus dem Index des Block-Bauers (Extras im GLB, vorhanden: braucht_strom true, strom_fallback handkurbel).
 - Leistung P: Tick läuft nur über die kurbelnden Tore (leere Liste = 0 B). Bedienen/E nur je Tastendruck.
 - NICHT per Test belegt (ehrlich): die eine Zeile in Main.Interact/Prompt/Update, die Bedienen/Tick aufruft (nur Build, Rauchtest mit Tor folgt mit dem mergbaren Block-Bauer-Branch); kein Stromnetz im Spiel angeschlossen (InteractWorld.HasPower = null → „kein Strom“; PowerWorld-Einbau ist eigener PR); Kurbel-Zwischenstand wird nicht gespeichert (Spielstand kennt nur zu/offen); Kurbel-Animation der Hände und Kurbelmodell setzen = später.
+
+## Nachtrag 19.12. (Ober-QS-Sperre 7,5/10, Liste W)
+- Torprobe im echten Spiel (`--torprobe`, game/src/Tests/TorProbe.cs, Wrapper-Test "Animierte Tore: Verdrahtung im echten Spiel"): echte Welt, echtes Block-Bauer-Rolltor über `PoiBlocks.PlaceDm` (derselbe Weg wie der POI-Bau), Anblicken per Strahl, Taste E über die Eingabeaktion "interagieren", Handkurbel (Fortschritt nur über Main-Bildtakt), Strom → Clip open, Laden (`ApplyInteractStates`), Gegenprobe ungebundene Taste. Master v20 Z.1889/Z.2302 (S21/S22).
+- Rote Gegenproben (je einzeln entfernt, Probe rot): `_iw.Tick(dt)` in Main → "Kurbel steht"; `CreateAnimated` in PlaceDm → "POI-Weg legt kein bedienbares Tor an"; Snap beim Laden → "Laden: Tor nicht offen / nicht zu".
+- P2 Regel R: Anzeigetexte je Zustand einmal gebaut (Interactable.PromptCache), Probe prüft ReferenceEquals zweier Aufrufe.
+- Doku-Zeilen: Diff gegen main enthält nur game/ und qs/animierte-tueren (Doku längst auf main).
+- Offen/ehrlich: Index-Teil `dm:` aus claude/bloecke-katalog-anmeldung noch nicht auf main (Probe trägt das Teil über DekoModelle.RegisterTest ein); Nur-Strom-Tore bleiben bis zum Strom-PR gesperrt (Beta-Hinweis); Kurbel-Zwischenstand wird nicht gespeichert.

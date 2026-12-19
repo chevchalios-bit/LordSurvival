@@ -30,6 +30,7 @@ public sealed class Interactable
     /// <summary>Kollision des Körpers (zwischengespeichert: Umschalten ohne Belegung).</summary>
     public CollisionShape3D Shape;
     /// <summary>Animierter Block (Tor/Tür als GLB mit Clips open/close, Block-Bauer-Regel: Rahmen „…-col“, Blatt „blatt“ mit „blatt-col“): Spieler des Clips, Maße des Modells im Modellraum.</summary>
+    public readonly string[] PromptCache = new string[6];
     public AnimationPlayer Anim;
     public Vector3 AnimCenter, AnimSize;
     /// <summary>Stromregel des Tors (S21/S22): Frei = von Hand, NurStrom, StromOderKurbel; Quelle: Extras des Modells (braucht_strom, strom_fallback, kurbel).</summary>

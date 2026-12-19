@@ -19,7 +19,31 @@ public static class AnimTorTest
         (bool, string) kb;
         try { kb = StromUndKurbel(); } catch (Exception ex) { kb = (false, "Ausnahme " + ex.Message); }
         yield return ("Animierte Tore: Stromregel (S22) – ohne Strom Handkurbel, nur-Strom gesperrt, mit Strom Motor", kb.Item1, kb.Item2);
+        yield return Verdrahtung();
         yield return ("Animierte Tore: Clip open/close, Blatt-Kollision bewegt sich mit, Laden springt in Stellung, Modell ohne Clip bleibt unberührt", r.Item1, r.Item2);
+    }
+
+    /// <summary>Verdrahtung im echten Spiel (Ober-QS 19.12., Liste W): Torprobe mit POI-Weg, Anblicken, Taste E, Kurbel im Bildtakt, Laden.</summary>
+    static (string, bool, string) Verdrahtung()
+    {
+        var exe = OS.GetExecutablePath();
+        var res = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
+        string oldXdg = OS.GetEnvironment("XDG_DATA_HOME");
+        string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ls_torprobe");
+        if (OS.GetName() == "Linux") OS.SetEnvironment("XDG_DATA_HOME", tmp);
+        var outp = new Godot.Collections.Array();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        int code = OS.Execute(exe, new[] { "--headless", "--path", res, "--", "--torprobe" }, outp, true);
+        if (OS.GetName() == "Linux") { if (string.IsNullOrEmpty(oldXdg)) OS.UnsetEnvironment("XDG_DATA_HOME"); else OS.SetEnvironment("XDG_DATA_HOME", oldXdg); }
+        var text = string.Join("\n", System.Linq.Enumerable.Select(outp, x => x.AsString()));
+        var lines = new List<string>();
+        foreach (var l in text.Split('\n')) { int i = l.IndexOf("TORPROBE "); if (i >= 0) lines.Add(l[(i + 9)..].Trim()); }
+        var fehler = lines.FindAll(l => l.Contains("FEHLER"));
+        string[] pflicht = { "POI-Weg legt das Tor", "Anblicken findet das Tor", "Anzeige ohne Strom: ", "Anzeige ohne neuen Text", "E startet die Handkurbel: ok", "Kurbel schreitet im Spiel fort", "E haelt die Kurbel an: ok", "Anzeige mit Strom: ", "E startet den Clip open: ok", "Tor offen", "Laden: Tor steht offen, ohne Clip: ok", "Laden: Tor steht zu: ok", "Gegenprobe (ungebundene Taste): ok" };
+        var fehlt = new List<string>();
+        foreach (var p in pflicht) if (!lines.Exists(l => l.StartsWith(p))) fehlt.Add(p);
+        return ("Animierte Tore: Verdrahtung im echten Spiel (POI-Weg, Anblicken, Taste E, Kurbel im Bildtakt, Laden)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
+            $"Torprobe Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));
     }
 
     /// <summary>Rolltor wie vom Block-Bauer: Rahmen mit „-col“, Blatt mit „blatt-col“, Clips open/close (1,8 s, +2,9 m).</summary>
